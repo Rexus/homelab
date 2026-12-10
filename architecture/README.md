@@ -21,11 +21,11 @@ Operations is a cross-tier aggregate whose child roles retain native tier classi
 than an additional Tier 1 deployment. Shared platform providers and the equipment beneath them are distinct.
 The three KaaS roles have independent API/state/administrative authority while consuming shared
 platform resources. Reusable definitions consume the native
-[configuration contract](models/architecture/logical/platform/PlatformConfiguration.sysml); the
+[configuration contract](models/platform/PlatformConfiguration.sysml); the
 accepted [ThreeHostBaseline](models/configurations/ThreeHostBaseline.sysml) places one member of each three-member cluster on
-each of exactly three shared Proxmox hosts. The native [platform realization](models/architecture/product/platform/PlatformProductArchitecture.sysml)
+each of exactly three shared Proxmox hosts. The native [platform realization](models/platform/PlatformProductArchitecture.sysml)
 owns those allocations; the overview does not display all nine members. The proposed
-[Control service realization](models/architecture/product/tier0/ControlServicesProductArchitecture.sysml)
+[Control service realization](models/control-services/ControlServicesProductArchitecture.sysml)
 connects per-service PostgreSQL and Vault state to candidate replicated block storage. Ceph remains
 a proposal, and the intended topology and durability contracts are not evidence of commissioning.
 Dashed custody dependencies describe authorized offline procedures, not an online
@@ -47,10 +47,12 @@ then [System Overall](generated/HomelabSystemOverall.svg). Use
 [configuration design](generated/HomelabConfigurationDesign.svg) when changing counts or placement
 constraints, and [three-host placement](generated/HomelabThreeHostPlacement.svg) for the selected
 baseline. The shared semantic home is
-[HomelabLogicalArchitecture.sysml](models/architecture/logical/HomelabLogicalArchitecture.sysml).
-The [project entry](models/HomelabProject.sysml) connects the concept, specification, functional,
-logical, product and verification packages. [Native views](models/views/HomelabViews.sysml) state
-their questions; the [overview layout](../scripts/skyview/Homelab.views.json) selects the rendered elements.
+[HomelabLogicalArchitecture.sysml](models/HomelabLogicalArchitecture.sysml).
+The [project entry](models/HomelabProject.sysml) connects the system and subsystem models.
+Five system entry files sit directly under `models/`. Focused models follow their subsystem or
+cross-system concern. [Software Intake](models/software-intake/SoftwareIntakeRequirements.sysml) keeps
+its requirements, scenarios, design and cases together. [Native views](models/views/HomelabViews.sysml)
+state their questions. The [overview layout](../scripts/skyview/Homelab.views.json) selects the rendered elements.
 The [placement reference context](models/views/HomelabPlacementViews.sysml) binds typed references
 to the existing occurrences; its [saved layout](../scripts/skyview/HomelabPlacement.views.json)
 shows nine KaaS members, nine selected Control stateful members and their nine exclusive volumes,
@@ -58,10 +60,9 @@ plus the three Ceph host-service, Proxmox and physical-host roles. It creates no
 The [configuration layout](../scripts/skyview/HomelabConfiguration.views.json) selects the reusable
 parameter contracts; worker and per-host OSD counts remain unknown in the selected baseline.
 
-Open [System Overall in SkyView](http://127.0.0.1:8081/?project=project-7b62c1b11ada656f&file=models%2Farchitecture%2Flogical%2FHomelabLogicalArchitecture.sysml&view=system-overall)
-or [three-host placement in SkyView](http://127.0.0.1:8081/?project=project-7b62c1b11ada656f&file=models%2Fviews%2FHomelabPlacementViews.sysml&view=three-host-placement).
-Open [configuration design in SkyView](http://127.0.0.1:8081/?project=project-7b62c1b11ada656f&file=models%2Farchitecture%2Flogical%2Fplatform%2FPlatformConfiguration.sysml&view=configuration-design)
-for the reusable contract. The [project-tree guide](../docs/04-development/skyview.md) locates each owning file.
+Open [SkyView](http://127.0.0.1:8081) and choose **Homelab architecture (system and subsystems)**.
+System Overall opens by default. The [project-tree guide](../docs/04-development/skyview.md) locates
+three-host placement, reusable configuration design and the owning files.
 Use the prepared project bundle described in the
 [publication guide](../docs/engineering/publication.md). Exported edits are proposals against their
 source revision; reconcile them into Git before regenerating. No automatic bidirectional semantic
@@ -75,28 +76,28 @@ native validation, configuration screening, publication and the live snapshot se
 
 | What to review | Native owners |
 | --- | --- |
-| Operating purpose and platform boundary | [Concept](models/concept/HomelabConcept.sysml), [System Overall source](models/architecture/logical/HomelabLogicalArchitecture.sysml) |
-| Shared hosting, network boundaries and Lab ownership | [Platform roles](models/architecture/logical/platform/PlatformLogicalArchitecture.sysml), [network admission](models/architecture/logical/platform/HomelabNetworkPolicy.sysml), [Lab environments](models/specification/HomelabLabEnvironmentSpecification.sysml) |
-| Service use and trusted access | [Published service access](models/specification/HomelabServiceAccess.sysml), [certificate enrollment](models/architecture/functional/HomelabCertificateEnrollment.sysml), [secret access](models/architecture/functional/HomelabSecretAccess.sysml) |
-| Approved supply, change and actual release outcome | [Software intake](models/specification/SoftwareIntakeUseCases.sysml), [guarded change](models/architecture/functional/HomelabChangeFunctionalArchitecture.sysml), [artifact supply](models/architecture/functional/HomelabArtifactSupply.sysml), [release feedback](models/architecture/functional/HomelabDeliveryIntegration.sysml) |
-| Independent operations and Control recovery | [Capability roles](models/architecture/logical/HomelabCapabilityArchitecture.sysml), [trust and evidence](models/architecture/logical/HomelabTrustAndEvidenceContracts.sysml), [Control write coverage](models/verification/HomelabControlWriteCoverage.sysml), [recovery requirements](models/specification/HomelabRecoveryRequirements.sysml) |
+| Operating purpose and platform boundary | [Concept](models/HomelabConcept.sysml), [System Overall source](models/HomelabLogicalArchitecture.sysml) |
+| Shared hosting, network boundaries and Lab ownership | [Platform roles](models/platform/PlatformLogicalArchitecture.sysml), [network admission](models/platform/HomelabNetworkPolicy.sysml), [Lab environments](models/lab-environments/HomelabLabEnvironmentSpecification.sysml) |
+| Service use and trusted access | [Published service access](models/service-access/HomelabServiceAccess.sysml), [certificate enrollment](models/trust/HomelabCertificateEnrollment.sysml), [secret access](models/trust/HomelabSecretAccess.sysml) |
+| Approved supply, change and actual release outcome | [Software intake](models/software-intake/SoftwareIntakeUseCases.sysml), [guarded change](models/change-management/HomelabChangeFunctionalArchitecture.sysml), [artifact supply](models/software-delivery/HomelabArtifactSupply.sysml), [release feedback](models/software-delivery/HomelabDeliveryIntegration.sysml) |
+| Independent operations and Control recovery | [Capability roles](models/HomelabCapabilityArchitecture.sysml), [trust and evidence](models/trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml), [Control write coverage](models/resilience/HomelabControlWriteCoverage.sysml), [recovery requirements](models/resilience/HomelabRecoveryRequirements.sysml) |
 
 ## Baseline scope
 
 | Concern | Authoritative source | Current limit |
 | --- | --- | --- |
-| Problem, owner needs and objective | [Concept](models/concept/HomelabConcept.sysml) | Operating purpose/authority/recovery concerns are connected alongside the engineering-project objective; additional independent stakeholders and site service scope remain open |
-| Authorized capacity, maintenance and release | [Change scenarios](models/specification/HomelabChangeUseCases.sysml), [functions](models/architecture/functional/HomelabChangeFunctionalArchitecture.sysml), [assessments](models/verification/HomelabChangeVerification.sysml) | Guarded exact-operation handoffs, denied-write state preservation, scoped writer and independent intent recovery captured; deployed enforcement and runtime assessments remain unqualified |
-| Public trust objects, protected evidence and recovery sets | [Contracts](models/architecture/logical/HomelabTrustAndEvidenceContracts.sysml), [assessments](models/verification/HomelabTrustAndEvidenceVerification.sysml) | Typed publication/copy/checkpoint boundaries and role-specific runtime allocations captured; endpoint freshness, original protection, dataset compatibility and site independence need their own evidence |
-| Maintenance, foundation bootstrap, host loss and recovery | [System specification](models/specification/HomelabSystemSpecification.sysml), [recovery requirements](models/specification/HomelabRecoveryRequirements.sysml) | Accepted scenarios and obligations captured; commissioned-service coverage, surviving capacity and site acceptance remain open |
-| Intake use cases and behavior | [Scenarios](models/specification/SoftwareIntakeUseCases.sysml), [functional architecture](models/architecture/functional/SoftwareIntakeFunctionalArchitecture.sysml) | HTTP/CONNECT and bootstrap-clone intent; no executed simulation or fresh runtime result |
-| Intake boundary and guardrails | [Logical intake](models/architecture/logical/tier2/SoftwareIntakeLogicalArchitecture.sysml), [requirements](models/specification/SoftwareIntakeRequirements.sysml) | Independent egress and retained recovery supply still need site bindings |
-| Tiered roles and capability responsibilities | [Overall logical model](models/architecture/logical/HomelabLogicalArchitecture.sysml), [capabilities](models/architecture/logical/HomelabCapabilityArchitecture.sysml) | KaaS authority, inventory/IPAM, Identity/Trust and custody responsibilities captured; product and site coverage remain bounded |
-| Shared providers, equipment and member placement | [Logical platform](models/architecture/logical/platform/PlatformLogicalArchitecture.sysml), [product selection](models/architecture/product/platform/PlatformProductArchitecture.sysml) | Accepted three-host placement is distinct from repository-observed local disks/attachments; physical inventory, enforcement and failure qualification remain open |
-| Reusable configuration and selected baseline | [Configuration contract](models/architecture/logical/platform/PlatformConfiguration.sysml), [ThreeHostBaseline](models/configurations/ThreeHostBaseline.sysml) | Counts constrain native collections and placement predicates; illustrative twenty-host/two-host screening is analytical, while selected worker/OSD values and site qualification remain open |
-| Control persistence proposal | [Control products](models/architecture/product/tier0/ControlServicesProductArchitecture.sysml) | Existing CNPG/Vault choices with explicit implementation gaps; Ceph remains proposed and no host-loss or durability assessment has run |
-| Intake product selection and reference example | [Product architecture](models/architecture/product/SoftwareIntakeProductArchitecture.sysml) | Generic Squid role, separate cache-pair example and distinct Tier 1 publication worker; no inferred deployed population or proxy scanning |
-| Verification intent | [Operating case](models/verification/HomelabVerificationCases.sysml), [recovery cases](models/verification/HomelabRecoveryVerificationCases.sysml), [intake cases](models/verification/SoftwareIntakeVerificationCases.sysml) | Native targets and criteria are authoritative; every new runtime assessment remains unexecuted |
+| Problem, owner needs and objective | [Concept](models/HomelabConcept.sysml) | Operating purpose/authority/recovery concerns are connected alongside the engineering-project objective; additional independent stakeholders and site service scope remain open |
+| Authorized capacity, maintenance and release | [Change scenarios](models/change-management/HomelabChangeUseCases.sysml), [functions](models/change-management/HomelabChangeFunctionalArchitecture.sysml), [assessments](models/change-management/HomelabChangeVerification.sysml) | Guarded exact-operation handoffs, denied-write state preservation, scoped writer and independent intent recovery captured; deployed enforcement and runtime assessments remain unqualified |
+| Public trust objects, protected evidence and recovery sets | [Contracts](models/trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml), [assessments](models/trust-and-evidence/HomelabTrustAndEvidenceVerification.sysml) | Typed publication/copy/checkpoint boundaries and role-specific runtime allocations captured; endpoint freshness, original protection, dataset compatibility and site independence need their own evidence |
+| Maintenance, foundation bootstrap, host loss and recovery | [System specification](models/HomelabSystemSpecification.sysml), [recovery requirements](models/resilience/HomelabRecoveryRequirements.sysml) | Accepted scenarios and obligations captured; commissioned-service coverage, surviving capacity and site acceptance remain open |
+| Intake use cases and behavior | [Scenarios](models/software-intake/SoftwareIntakeUseCases.sysml), [functional architecture](models/software-intake/SoftwareIntakeFunctionalArchitecture.sysml) | HTTP/CONNECT and bootstrap-clone intent; no executed simulation or fresh runtime result |
+| Intake boundary and guardrails | [Logical intake](models/software-intake/SoftwareIntakeLogicalArchitecture.sysml), [requirements](models/software-intake/SoftwareIntakeRequirements.sysml) | Independent egress and retained recovery supply still need site bindings |
+| Tiered roles and capability responsibilities | [Overall logical model](models/HomelabLogicalArchitecture.sysml), [capabilities](models/HomelabCapabilityArchitecture.sysml) | KaaS authority, inventory/IPAM, Identity/Trust and custody responsibilities captured; product and site coverage remain bounded |
+| Shared providers, equipment and member placement | [Logical platform](models/platform/PlatformLogicalArchitecture.sysml), [product selection](models/platform/PlatformProductArchitecture.sysml) | Accepted three-host placement is distinct from repository-observed local disks/attachments; physical inventory, enforcement and failure qualification remain open |
+| Reusable configuration and selected baseline | [Configuration contract](models/platform/PlatformConfiguration.sysml), [ThreeHostBaseline](models/configurations/ThreeHostBaseline.sysml) | Counts constrain native collections and placement predicates; illustrative twenty-host/two-host screening is analytical, while selected worker/OSD values and site qualification remain open |
+| Control persistence proposal | [Control products](models/control-services/ControlServicesProductArchitecture.sysml) | Existing CNPG/Vault choices with explicit implementation gaps; Ceph remains proposed and no host-loss or durability assessment has run |
+| Intake product selection and reference example | [Product architecture](models/software-intake/SoftwareIntakeProductArchitecture.sysml) | Generic Squid role, separate cache-pair example and distinct Tier 1 publication worker; no inferred deployed population or proxy scanning |
+| Verification intent | [Operating case](models/resilience/HomelabVerificationCases.sysml), [recovery cases](models/resilience/HomelabRecoveryVerificationCases.sysml), [intake cases](models/software-intake/SoftwareIntakeVerificationCases.sysml) | Native targets and criteria are authoritative; every new runtime assessment remains unexecuted |
 
 The models use native concern framing, use-case subjects/actors, connections at typed ports, allocation and
 verification objectives. An allocation records a design mapping; it does not prove complete realization.

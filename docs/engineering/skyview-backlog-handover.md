@@ -64,7 +64,7 @@ relationship-reference resolver backlog.
 search only the active file's `Elements`, not the project `External` declarations.
 
 **Reproduce:** Anchor a non-saving view preview in
-`models/architecture/product/platform/PlatformProductArchitecture.sysml`, selecting
+`models/platform/PlatformProductArchitecture.sysml`, selecting
 `HL-PROXMOX-HOST-A` and `HL-PRODUCT-IDP-DB`. Actual API result: **422**,
 `model identity "HL-PRODUCT-IDP-DB" not found`. The latter exists in
 `ControlServicesProductArchitecture.sysml` in the same project.
@@ -212,7 +212,7 @@ osdCountsByHost : Integer[storageHostCount] ordered nonunique
 
 The pinned v0.9.0 export emits only the attribute names and `Integer` types. Compare the
 `HL-CFG-CEPH-TYPE` card of the same `configuration-design` selection in these two builds.
-The [source declaration](../../architecture/models/architecture/logical/platform/PlatformConfiguration.sysml)
+The [source declaration](../../architecture/models/platform/PlatformConfiguration.sysml)
 contains both qualifiers. The two expanded text nodes add 62 bytes beyond the pre-existing CSS
 difference. Other content and geometry agree. The receipt refresh preflight retained the raw
 parity failure, qualified only that exact existing artifact pair, and separately checked the
@@ -328,7 +328,7 @@ source/tool provenance, reject code injection, and distinguish true/false/not-ev
 Keep the supported thin-wrapper route available.
 
 **Current workaround:** Generated test resources contain only literal invocations of
-the wrappers in [PlatformConfiguration.sysml](../../architecture/models/architecture/logical/platform/PlatformConfiguration.sysml).
+the wrappers in [PlatformConfiguration.sysml](../../architecture/models/platform/PlatformConfiguration.sysml).
 The existing pinned adapter executes them. JSON is test data, not another model or
 an implementation of quorum/storage policy. These examples select no worker/OSD
 inventory, accepted site variant or runtime result. See [publication](publication.md)
@@ -340,7 +340,7 @@ for the separate complete-project gate.
 Pilot's execution issues above. The owning native source validates with zero findings.
 
 **Reproduce:** Run `skyview inspect -in
-architecture/models/architecture/logical/platform/PlatformConfiguration.sysml`.
+architecture/models/platform/PlatformConfiguration.sysml`.
 Both the pinned `4e362c6` CLI and the then-local v0.10.1 CLI report **35 projection
 diagnostics (3 errors and 32 warnings) and 22 unsupported ranges**, projecting 57 elements from source SHA256
 `8e1fe69db41878e13697e2f33283dcdea424cab59c3492a1aebe6be8764933bb`.

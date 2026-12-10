@@ -19,7 +19,7 @@ A binding connects those owners without generating expected design from the impl
 | `HL-PRODUCT-PUBLICATION` | Tier 1 [acquisition](../../tier-1/ansible/roles/software_intake/files/runtime/tasks/source.yml), [scan](../../tier-1/ansible/roles/software_intake/files/runtime/tasks/scan.yml), [publication](../../tier-1/ansible/roles/software_intake/files/runtime/tasks/publish.yml) and [quarantine](../../tier-1/ansible/roles/software_intake/files/runtime/tasks/quarantine.yml) | Distinct optional verified-publication implementation; its gates are not features of the Tier 2 proxy or proof of current malware-definition qualification |
 | `HL-PLATFORM`, `HL-PRODUCT-PROXMOX`, `HL-HARDWARE` | [Guest VM module](../../tier-2/terraform/modules/vm/main.tf), [foundation procedure](../03-deployment/foundation/README.md) | Repository-selected execution, disk and attachment owners; the native accepted three-host allocation is to-be intent, not discovered devices, commissioned capacity or failure-domain proof |
 | `HL-KAAS-LAB`, `HL-KAAS-SERVICES`, `HL-KAAS-CONTROL` | [Kubernetes authority](../08-reference/capabilities/04-hosting/03-kubernetes.md), tier-local node roots in [Tier 0](../../tier-0/terraform/deployments/kubernetes/machines.tf), [Tier 1](../../tier-1/terraform/deployments/kubernetes/machines.tf) and [Tier 2](../../tier-2/terraform/deployments/kubernetes/machines.tf) | Existing separate-authority inputs support the accepted three-member topology; native placement allocates nine members across three hosts, while migration enforcement, endpoints and surviving capacity remain unqualified |
-| `HL-CFG-PLATFORM-TYPE`, `HL-THREE-HOST-CONFIGURATION` | [Configuration contract](../../architecture/models/architecture/logical/platform/PlatformConfiguration.sysml), [selected baseline](../../architecture/models/configurations/ThreeHostBaseline.sysml), existing [Tier 0 example](../../tier-0/terraform/deployments/kubernetes/terraform.tfvars.example) | Reusable native count/vector constraints and the selected three-host specialization; no automatic configuration-to-IaC synchronization or qualified worker/OSD inventory is established |
+| `HL-CFG-PLATFORM-TYPE`, `HL-THREE-HOST-CONFIGURATION` | [Configuration contract](../../architecture/models/platform/PlatformConfiguration.sysml), [selected baseline](../../architecture/models/configurations/ThreeHostBaseline.sysml), existing [Tier 0 example](../../tier-0/terraform/deployments/kubernetes/terraform.tfvars.example) | Reusable native count/vector constraints and the selected three-host specialization; no automatic configuration-to-IaC synchronization or qualified worker/OSD inventory is established |
 | `HL-PRODUCT-CEPH` | [RBD CSI profile](../../shared/ansible/roles/cluster_platform/templates/ceph-rbd.yml.j2), [storage qualification](../../shared/ansible/roles/cluster_platform/tasks/storage.yml) | Consumers of an existing Ceph pool; they do not commission the proposed replicated block service or establish its pool settings, host placement, durable flushes or degraded capacity |
 | `HL-PRODUCT-IDP-DB`, `HL-PRODUCT-INVENTORY-DB` | [Control CNPG template](../../tier-0/ansible/roles/control_applications/templates/database.yml.j2), [defaults](../../tier-0/ansible/roles/control_applications/defaults/main.yml) | Per-product databases with three-instance defaults and Kubernetes-host anti-affinity; synchronous durability and failover-quorum settings are absent here, and physical placement, fencing and client commit behavior remain unqualified |
 | `HL-PRODUCT-VAULT-RAFT` | [Control Vault values](../../tier-0/ansible/roles/control_applications/templates/vault-values.yml.j2), [seal guards](../../tier-0/ansible/roles/control_applications/tasks/vault-seal.yml) | Existing Raft and three-replica defaults with selectable seal inputs; dedicated member volumes, physical separation, flush/quorum behavior and independent unseal still require qualification; no seal migration is selected |
@@ -48,9 +48,9 @@ function/logical/product mappings. The preserved `HL-PRODUCT-SQUID` is a generic
 its separate reference-example context does not create an additional commissioned proxy or change
 that role's identity. Do not combine those selection contexts into a claimed running inventory.
 
-The [platform product model](../../architecture/models/architecture/product/platform/PlatformProductArchitecture.sysml)
+The [platform product model](../../architecture/models/platform/PlatformProductArchitecture.sysml)
 owns host/member allocations and the Ceph proposal; the
-[Control product model](../../architecture/models/architecture/product/tier0/ControlServicesProductArchitecture.sysml)
+[Control product model](../../architecture/models/control-services/ControlServicesProductArchitecture.sysml)
 owns the per-service persistence realization and its gaps. Existing local guest-disk observations
 remain distinct from that proposal. Neither a shared volume backend nor the Tier 1 Grafana database's
 settings establish the Control databases' native commit contract.
@@ -65,14 +65,14 @@ or evidence that existing Terraform/Ansible inputs implement the full configurat
 
 Candidate intake fixtures are [proxy policy](../../tests/test_tier_cache_policy.py),
 [Squid/APT retrieval](../../tests/test_tier_intake_product.py) and [package policy](../../tests/test_tier_package_policy.py).
-The [native cases](../../architecture/models/verification/SoftwareIntakeVerificationCases.sysml) own
+The [native cases](../../architecture/models/software-intake/SoftwareIntakeVerificationCases.sysml) own
 their subjects, objectives and acceptance variants. Fixture paths do not establish an executable
 case binding or a fresh result. [Publication-worker fixtures](../../tests/test_tier_intake_pipeline.py)
 and [repository fixtures](../../tests/test_tier_intake_repositories.py) similarly exercise a bounded
 implementation scope, not deployed isolation, general malware coverage or the complete logical supply chain.
 
-The [operating](../../architecture/models/verification/HomelabVerificationCases.sysml) and
-[recovery](../../architecture/models/verification/HomelabRecoveryVerificationCases.sysml) case families
+The [operating](../../architecture/models/resilience/HomelabVerificationCases.sysml) and
+[recovery](../../architecture/models/resilience/HomelabRecoveryVerificationCases.sysml) case families
 remain planned site assessments without runner/evidence bindings. Introduce a machine-readable
 binding only when a real check consumes it, preserving the exact native target and coverage. Do not
 duplicate model allocations or acceptance text in that adapter, or treat path existence as verification.

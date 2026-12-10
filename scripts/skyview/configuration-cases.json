@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "source": "architecture/models/architecture/logical/platform/PlatformConfiguration.sysml",
+  "source": "architecture/models/platform/PlatformConfiguration.sysml",
   "scope": "Illustrative native parameter-predicate checks only. These vectors do not select site variants, worker/OSD inventories, commissioned placement or runtime/failure-test results. SysML owns all formulas. Storage-host indices use the model's canonical ascending order; OSD/copy vectors follow that same order.",
   "cases": [
     {"id":"quorum-three-hosts","calculation":"PlatformConfiguration::EvaluateQuorumPlacement","arguments":[3,3,2,[1,1,1]],"expected":true},

@@ -38,13 +38,13 @@ does not restate requirement text or maintain a separate trace inventory.
 
 | Native scope | Requirement source | Assessment source | Current evidence |
 | --- | --- | --- | --- |
-| Operating independence | [System specification](../../architecture/models/specification/HomelabSystemSpecification.sysml) | [Homelab cases](../../architecture/models/verification/HomelabVerificationCases.sysml), including `HL-VC-TIER0-INDEPENDENCE` | Not executed; site Identity probes and loss window unresolved |
-| Tier recovery | [Recovery requirements](../../architecture/models/specification/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/models/verification/HomelabRecoveryVerificationCases.sysml), `HL-VC-TIER0-RECOVERY` and `HL-VC-TIER1-RECOVERY` | Not executed; commissioned subjects, independent inputs and accepted recovery procedures remain unqualified |
-| Control write durability, `HL-REQ-CONTROL-WRITES` | [Recovery requirements](../../architecture/models/specification/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/models/verification/HomelabRecoveryVerificationCases.sysml), `HL-VC-CONTROL-WRITES` | Not executed; complete dataset/success-boundary coverage, durable flushes and safe promotion/fencing remain unqualified |
-| Independent receipt for audit-required Control writes, `HL-REQ-CONTROL-AUDIT-RECEIPT` | [Recovery requirements](../../architecture/models/specification/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/models/verification/HomelabRecoveryVerificationCases.sysml), `HL-VC-CONTROL-AUDIT-RECEIPT` | Planned; observe the durable state, corresponding independent logging receipt and subsequent client success across host loss, retries and recovery |
-| KaaS host loss, `HL-REQ-KAAS-HOST-LOSS` | [Recovery requirements](../../architecture/models/specification/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/models/verification/HomelabRecoveryVerificationCases.sysml), `HL-VC-KAAS-HOST-LOSS` | Not executed; placement, endpoints, surviving capacity and numeric timing acceptance remain open |
-| Control/Lab independence, `HL-REQ-CONTROL-LAB-INDEPENDENCE` | [Recovery requirements](../../architecture/models/specification/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/models/verification/HomelabRecoveryVerificationCases.sysml), `HL-VC-CONTROL-LAB-LOSS` | Not executed; commissioned Control probes and independent startup/recovery inputs remain unqualified |
-| Recovered intake guardrails | [Intake requirements](../../architecture/models/specification/SoftwareIntakeRequirements.sysml) | [Intake cases](../../architecture/models/verification/SoftwareIntakeVerificationCases.sysml) | No fresh runtime assessment; isolated fixtures are candidate bindings, while deployed egress, custody and successful TLS routes need separate evidence |
+| Operating independence | [System specification](../../architecture/models/HomelabSystemSpecification.sysml) | [Homelab cases](../../architecture/models/resilience/HomelabVerificationCases.sysml), including `HL-VC-TIER0-INDEPENDENCE` | Not executed; site Identity probes and loss window unresolved |
+| Tier recovery | [Recovery requirements](../../architecture/models/resilience/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/models/resilience/HomelabRecoveryVerificationCases.sysml), `HL-VC-TIER0-RECOVERY` and `HL-VC-TIER1-RECOVERY` | Not executed; commissioned subjects, independent inputs and accepted recovery procedures remain unqualified |
+| Control write durability, `HL-REQ-CONTROL-WRITES` | [Recovery requirements](../../architecture/models/resilience/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/models/resilience/HomelabRecoveryVerificationCases.sysml), `HL-VC-CONTROL-WRITES` | Not executed; complete dataset/success-boundary coverage, durable flushes and safe promotion/fencing remain unqualified |
+| Independent receipt for audit-required Control writes, `HL-REQ-CONTROL-AUDIT-RECEIPT` | [Recovery requirements](../../architecture/models/resilience/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/models/resilience/HomelabRecoveryVerificationCases.sysml), `HL-VC-CONTROL-AUDIT-RECEIPT` | Planned; observe the durable state, corresponding independent logging receipt and subsequent client success across host loss, retries and recovery |
+| KaaS host loss, `HL-REQ-KAAS-HOST-LOSS` | [Recovery requirements](../../architecture/models/resilience/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/models/resilience/HomelabRecoveryVerificationCases.sysml), `HL-VC-KAAS-HOST-LOSS` | Not executed; placement, endpoints, surviving capacity and numeric timing acceptance remain open |
+| Control/Lab independence, `HL-REQ-CONTROL-LAB-INDEPENDENCE` | [Recovery requirements](../../architecture/models/resilience/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/models/resilience/HomelabRecoveryVerificationCases.sysml), `HL-VC-CONTROL-LAB-LOSS` | Not executed; commissioned Control probes and independent startup/recovery inputs remain unqualified |
+| Recovered intake guardrails | [Intake requirements](../../architecture/models/software-intake/SoftwareIntakeRequirements.sysml) | [Intake cases](../../architecture/models/software-intake/SoftwareIntakeVerificationCases.sysml) | No fresh runtime assessment; isolated fixtures are candidate bindings, while deployed egress, custody and successful TLS routes need separate evidence |
 
 All new runtime assessments remain **not executed**. Model capture, source inspection and a native
 verification objective do not establish fulfillment. No migration adds a satisfaction assertion.
@@ -55,8 +55,8 @@ them with provenance outside the new active model path; do not relabel or aggreg
 
 ## Configuration screening
 
-`HL-VC-CONFIGURATION` in the [recovery cases](../../architecture/models/verification/HomelabRecoveryVerificationCases.sysml)
-assesses the [reusable configuration predicates](../../architecture/models/architecture/logical/platform/PlatformConfiguration.sysml).
+`HL-VC-CONFIGURATION` in the [recovery cases](../../architecture/models/resilience/HomelabRecoveryVerificationCases.sysml)
+assesses the [reusable configuration predicates](../../architecture/models/platform/PlatformConfiguration.sysml).
 Its native baseline-coverage dependency identifies
 [ThreeHostBaseline](../../architecture/models/configurations/ThreeHostBaseline.sysml). This is an
 analytical configuration assessment with its own subject, not a requirement `verify` claim or a
@@ -123,9 +123,9 @@ This current regression result remains separate from the selected-baseline asses
 
 ## Scenario coverage
 
-The [published service access case](../../architecture/models/specification/HomelabServiceAccess.sysml)
+The [published service access case](../../architecture/models/service-access/HomelabServiceAccess.sysml)
 covers scoped entry, identity validation and service-local authorization, including refusal. The
-[artifact supply case](../../architecture/models/architecture/functional/HomelabArtifactSupply.sysml)
+[artifact supply case](../../architecture/models/software-delivery/HomelabArtifactSupply.sysml)
 covers scoped publication/pull and retrieval of the same approved artifact identity. Both are
 planned assessments. They select neither a commissioned listener nor a live registry result.
 
@@ -134,46 +134,46 @@ network admission, tenant isolation, exact release outcomes, certificate enrollm
 access and loss of the monitor itself. The architecture links each case to its implementation
 owners. Site configuration, credential and fault observations remain open.
 
-The [Control write coverage](../../architecture/models/verification/HomelabControlWriteCoverage.sysml)
+The [Control write coverage](../../architecture/models/resilience/HomelabControlWriteCoverage.sysml)
 maps reference owners and successful-write observations into `HL-VC-CONTROL-WRITES`. Its directory,
 issuer, infrastructure state and logging entries expose the cases the PostgreSQL/Vault proposal
 cannot cover by itself. Site inventory, storage and failover evidence remain open. The existing
 bounded-loss logging profile is explicit and cannot establish the zero acknowledged-loss target.
-The [logging contract](../../architecture/models/architecture/logical/HomelabTrustAndEvidenceContracts.sysml)
+The [logging contract](../../architecture/models/trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml)
 defines a separate durable receipt for the committed terminal outcome. The planned audit case
 correlates it with the original operation and checks recovery of a committed outcome still waiting
 for a receipt. The current logging pipeline has no qualified end-to-end receipt.
 
-The [change scenarios](../../architecture/models/specification/HomelabChangeUseCases.sysml) connect
+The [change scenarios](../../architecture/models/change-management/HomelabChangeUseCases.sysml) connect
 capacity/create/resize, Tier 0 baseline publication, consumer node maintenance and target release
-to the same [native guarded functions](../../architecture/models/architecture/functional/HomelabChangeFunctionalArchitecture.sysml).
-The [change assessments](../../architecture/models/verification/HomelabChangeVerification.sysml)
+to the same [native guarded functions](../../architecture/models/change-management/HomelabChangeFunctionalArchitecture.sysml).
+The [change assessments](../../architecture/models/change-management/HomelabChangeVerification.sysml)
 target exact-operation authority, state custody, protected baseline and independent change-state
 recovery. They are planned; no delegated interface or privileged enforcement is qualified here.
 
-The [trust/evidence assessments](../../architecture/models/verification/HomelabTrustAndEvidenceVerification.sysml)
+The [trust/evidence assessments](../../architecture/models/trust-and-evidence/HomelabTrustAndEvidenceVerification.sysml)
 cover public-object freshness/retrieval, protected originals versus approved copies, independently
 readable checkpoints, compatible recovery sets and role-specific runtime separation. Their typed
 subjects and contract dependencies do not manufacture a requirement `verify` target or a passing
 result. The bounded-loss logging profile remains an implementation gap against the broader accepted
 Control durability obligation; no partial service/checkpoint result closes whole-platform coverage.
 
-The system [foundation scenario](../../architecture/models/specification/HomelabSystemSpecification.sysml)
-and [assessment](../../architecture/models/verification/HomelabVerificationCases.sysml),
+The system [foundation scenario](../../architecture/models/HomelabSystemSpecification.sysml)
+and [assessment](../../architecture/models/resilience/HomelabVerificationCases.sysml),
 `HL-UC-FOUNDATION` and `HL-VC-FOUNDATION`, capture initial/recovery bootstrap and its connected/offline
 variants. This is planned scenario coverage with independent provider/input and handoff choices still
 open. It adds neither a new requirement nor an executed commissioning or recovery result.
 
 The same system specification owns `HL-UC-HOST-LOSS`; its native links identify the host-loss and
 write-durability obligations above. The
-[platform allocations](../../architecture/models/architecture/product/platform/PlatformProductArchitecture.sysml)
-and [Control persistence proposal](../../architecture/models/architecture/product/tier0/ControlServicesProductArchitecture.sysml)
+[platform allocations](../../architecture/models/platform/PlatformProductArchitecture.sysml)
+and [Control persistence proposal](../../architecture/models/control-services/ControlServicesProductArchitecture.sysml)
 identify the design under assessment, not its results. The accepted timing direction permits a few
 minutes of interruption, with no agreed numeric deadline; report measured times without inventing
 a timing pass. PostgreSQL/Vault checks alone cannot close coverage of all commissioned Control data.
 
-[Intake scenarios](../../architecture/models/specification/SoftwareIntakeUseCases.sysml) reference
-the bounded HTTP/CONNECT activities in the [functional model](../../architecture/models/architecture/functional/SoftwareIntakeFunctionalArchitecture.sysml).
+[Intake scenarios](../../architecture/models/software-intake/SoftwareIntakeUseCases.sysml) reference
+the bounded HTTP/CONNECT activities in the [functional model](../../architecture/models/software-intake/SoftwareIntakeFunctionalArchitecture.sysml).
 They describe intended branches and expected observations, not executed action performances or a simulation result.
 
 The native cases `HL-VC-INTAKE-MISS`, `HL-VC-INTAKE-HIT`, `HL-VC-INTAKE-FAILURE` and

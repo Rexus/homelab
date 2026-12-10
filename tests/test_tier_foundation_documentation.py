@@ -15,7 +15,7 @@ class FoundationDocumentation(TierRepositoryTestCase):
         for relative in ('architecture/models/HomelabProject.sysml',
                          'architecture/models/views/HomelabPlacementViews.sysml',
                          'architecture/models/configurations/ThreeHostBaseline.sysml',
-                         'architecture/models/architecture/logical/platform/PlatformConfiguration.sysml',
+                         'architecture/models/platform/PlatformConfiguration.sysml',
                          'architecture/generated/HomelabSystemOverall.svg',
                          'architecture/generated/HomelabSystemContext.svg',
                          'architecture/generated/HomelabThreeHostPlacement.svg',

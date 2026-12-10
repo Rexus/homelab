@@ -63,6 +63,11 @@ python3 scripts/skyview/workflow.py publish
 python3 scripts/skyview/workflow.py publish --check
 ```
 
+For a Windows checkout mounted in WSL, set `HOMELAB_BUNDLE_GIT` to an available Windows Git
+executable if Linux Git times out scanning the checkout. For example, use
+`export HOMELAB_BUNDLE_GIT='/mnt/c/Program Files/Git/cmd/git.exe'`. Validation and rendering still
+run through the pinned Linux toolchain.
+
 For a fresh Linux environment, use the release's documented JDK and
 `"$SKYVIEW_BIN" standards-setup -toolchain "$SKYVIEW_SYSML_HOME"` to provision its pinned standards
 bundle before verifying it. See the [standards setup guide](https://github.com/Rexus/SkyView/blob/4e362c6193861f718708cecd30b8d4bfd583b672/docs/standards.md).
@@ -89,7 +94,7 @@ revision above and preserve its LF bytes. The official executable reports adapte
 unconfigured.
 
 SkyView's offline CLI accepts a single source input. Context and Overall select native elements from
-`architecture/models/architecture/logical/HomelabLogicalArchitecture.sysml`, so that exact file is
+`architecture/models/HomelabLogicalArchitecture.sysml`, so that exact file is
 the rendering input for both CLI and browser. The published boundary explicitly refines its inherited
 public supply port; the complete project retains the owning capability definitions in separate files.
 Trust similarly refines the same inherited `offlinePublicObjects` interface. Without that native
@@ -112,7 +117,7 @@ create another host, member or operational volume. Complete native validation re
 The publication manifest records each view's actual input and selection file separately.
 
 Configuration design uses
-[PlatformConfiguration.sysml](../../architecture/models/architecture/logical/platform/PlatformConfiguration.sysml),
+[PlatformConfiguration.sysml](../../architecture/models/platform/PlatformConfiguration.sysml),
 subject `HL-CFG-PLATFORM-TYPE`, as its rendering input. It shows reusable contracts, while
 [ThreeHostBaseline.sysml](../../architecture/models/configurations/ThreeHostBaseline.sysml) selects
 concrete values and named subsets. It is not another host inventory or a picture of runtime state.
@@ -120,12 +125,12 @@ concrete values and named subsets. It is not another host inventory or a picture
 The real SkyView renderer resolves the saved
 selectors and relationships, rejects invalid routes/selections and writes the four SVGs. `--check`
 regenerates into scratch and compares the SVGs and manifest without modifying published files.
-It also prepares `.tmp/skyview/Homelab.skyview.zip`, containing the original separate model files,
-the standard project manifest, third-party notices and three editable saved-view files beside
-`models/architecture/logical/HomelabLogicalArchitecture.sysml` and
-`models/views/HomelabPlacementViews.sysml`, plus
-`models/architecture/logical/platform/PlatformConfiguration.sysml`. The provenance record retains original
-Git paths; the snapshot's model root is `models/`.
+It also prepares `.tmp/skyview/Homelab.skyview.zip`, rooted at Homelab with reviewable
+Git-tracked sources, guides, code and IaC. It keeps the original repository paths, includes the
+four freshly rendered outputs and manifest, and places editable saved selections alongside their
+three owning model files in the ZIP. Git metadata and untracked local files are outside the ZIP.
+The project contains only the validated native files from `architecture/models/`. Native evaluation
+fixtures under `tests/` remain available in the checkout for the tests that own them.
 
 These exports are the publication baseline. A Linux runner with the pinned official executable,
 verified standards and exact adapter can use the same `--check` entry point. The current gate
@@ -134,16 +139,10 @@ runs locally. Hosted CI is unconfigured.
 ## Use SkyView
 
 Open the local [SkyView workbench](http://127.0.0.1:8081), choose **Add project → Upload ZIP**, and import
-`.tmp/skyview/Homelab.skyview.zip` as a fresh independent project. Open
-`models/architecture/logical/HomelabLogicalArchitecture.sysml`,
-choose **Diagram**, and select `system-context` or `system-overall` from **Diagram view**. Keep the
-project's original files separate; use the model tree for native source navigation. For the detailed
-placement view, open `models/views/HomelabPlacementViews.sysml` and select `three-host-placement`.
-Its prepared [local route](http://127.0.0.1:8081/?project=project-7b62c1b11ada656f&file=models%2Fviews%2FHomelabPlacementViews.sysml&view=three-host-placement)
-uses the existing project ID; it requires the placement increment to be imported/refreshed first.
-For [configuration design](http://127.0.0.1:8081/?project=project-7b62c1b11ada656f&file=models%2Farchitecture%2Flogical%2Fplatform%2FPlatformConfiguration.sysml&view=configuration-design),
-open `models/architecture/logical/platform/PlatformConfiguration.sysml` and select
-`configuration-design`. This route requires the new configuration source and sidecar to be refreshed.
+`.tmp/skyview/Homelab.skyview.zip` as **Homelab architecture (system and subsystems)**. The upload creates
+an independent project and opens System Overall by default. The [project-tree guide](../04-development/skyview.md)
+locates the four saved views at their repository paths. Keep older review snapshots while they are
+still useful for comparison or for recovering a proposal.
 
 Save layout changes through SkyView and export its sidecar. Reconcile only the proposed layout into
 the owning selection file, review model identity/relationship fidelity, then republish. Exported source
@@ -237,8 +236,8 @@ stated one-host-loss contract. Selected worker and OSD values remain unknown; se
 The placement view selects 36 native elements: nine KaaS members, nine selected Control stateful
 members, nine exclusive volumes and three each of Ceph host services, Proxmox runtimes and physical
 hosts. The renderer cannot draw native allocation edges. Those allocations stay authoritative in
-the [platform product](../../architecture/models/architecture/product/platform/PlatformProductArchitecture.sysml)
-and [Control product](../../architecture/models/architecture/product/tier0/ControlServicesProductArchitecture.sysml)
+the [platform product](../../architecture/models/platform/PlatformProductArchitecture.sysml)
+and [Control product](../../architecture/models/control-services/ControlServicesProductArchitecture.sysml)
 models; host frames are presentation annotations, not composition or new allocation semantics.
 Tier bands repeat inside each host because overlapping cross-cutting frames are unsupported.
 Ceph remains proposed, and PostgreSQL primary/Vault leader authority is dynamic. Each selected

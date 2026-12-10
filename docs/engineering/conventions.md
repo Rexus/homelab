@@ -30,16 +30,19 @@ responsibilities. Do not read an allocation across those scopes as evidence of i
 
 ## Structure and names
 
-`architecture/models/HomelabProject.sysml` is the project entry. Use `concept`, `specification`,
-`architecture/{functional,logical,product}`, `verification`, `libraries` and `views` only as needed.
-`analysis`, tier2/tier1/tier0/platform detail and cross-cutting viewpoints are optional extensions.
-The agreed concern-based foundation takes precedence over a generic owner-based template; keep
-subsystem ownership and recursive refinement explicit when the model grows.
+`architecture/models/HomelabProject.sysml` is the project entry. The five system entry files
+listed in [AGENTS.md](../../AGENTS.md#language-method-and-ownership) form the first navigation level.
+Keep the detailed system-wide concerns beside their related models and cases, such as the Control
+write obligation and its assessment in `resilience/`. Keep subsystem material together by owner,
+such as `software-intake/` or `platform/`. Aim for about five files per owner and keep a larger
+coherent group together where useful. Native views live in `views/`, cross-owner configurations
+in `configurations/`, and vendored language libraries in `libraries/`.
 
-PascalCase filenames combine subject and artifact: `HomelabSystemSpecification.sysml`,
-`SoftwareIntakeFunctionalArchitecture.sysml`, `IdentityRequirements.sysml`. A small file may combine
-closely related concepts rather than spawning one file per element. Do not create empty packages
-or folders for methodological completeness. Only `.sysml` belongs in the native source tree.
+Use PascalCase filenames combining subject and artifact, such as `HomelabRecoveryRequirements.sysml`
+or `SoftwareIntakeFunctionalArchitecture.sysml`, and kebab-case folders. A small file may cover
+closely related artifacts. Create a file or subfolder when it improves navigation for an actual
+engineering question. System-level views and verification select or reference the native owners.
+Only `.sysml` belongs in the native source tree.
 
 Use stable short names such as `HL-INTAKE` and `HL-REQ-TIER0-INDEPENDENCE`; preserve them across file
 renames. Qualified names and owning contexts still matter: short names alone do not turn usages of
@@ -51,7 +54,7 @@ Generic definitions describe responsibilities, interfaces and admissible structu
 host/member/disk counts, A/B/C design slots and concrete placements in a separate native baseline
 configuration. Baseline identifiers remain stable references to that accepted selection; they are
 not a reason to embed its topology in a reusable type.
-The current owners are [PlatformConfiguration](../../architecture/models/architecture/logical/platform/PlatformConfiguration.sysml)
+The current owners are [PlatformConfiguration](../../architecture/models/platform/PlatformConfiguration.sysml)
 for the reusable contract and [ThreeHostBaseline](../../architecture/models/configurations/ThreeHostBaseline.sysml)
 for accepted values, named subsets and contextual specialization. Generic logical/product types
 consume those parameters through native collection multiplicities and bindings.

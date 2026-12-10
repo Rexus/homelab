@@ -2,8 +2,10 @@
 
 import argparse
 import hashlib
+from io import BytesIO
 import json
 import os
+import stat
 from pathlib import Path
 import subprocess
 import sys
@@ -15,9 +17,9 @@ from check_configurations import assess_selected
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 MODELS = ROOT / "architecture/models"
-RENDER_SOURCE = MODELS / "architecture/logical/HomelabLogicalArchitecture.sysml"
+RENDER_SOURCE = MODELS / "HomelabLogicalArchitecture.sysml"
 PLACEMENT_SOURCE = MODELS / "views/HomelabPlacementViews.sysml"
-CONFIGURATION_SOURCE = MODELS / "architecture/logical/platform/PlatformConfiguration.sysml"
+CONFIGURATION_SOURCE = MODELS / "platform/PlatformConfiguration.sysml"
 OUTPUT = ROOT / "architecture/generated"
 WORK = ROOT / ".tmp/skyview"
 CONFIG = HERE / "Homelab.views.json"
@@ -131,21 +133,43 @@ def validate(binary, toolchain, lock, source_bytes):
 
 
 def bundle_inputs(source_bytes):
-    manifest = {"version": 1, "name": "Homelab architecture foundation",
-                "origin": {"kind": "upload"}}
-    files = {".skyview.project.json": encoded(manifest),
-             "models/architecture/logical/.HomelabLogicalArchitecture.views.json": normalized(CONFIG),
-             "models/views/.HomelabPlacementViews.views.json": normalized(PLACEMENT_CONFIG),
-             "models/architecture/logical/platform/.PlatformConfiguration.views.json": normalized(CONFIGURATION_CONFIG),
-             "third-party/sysmod/source.json": normalized(PROVENANCE),
-             "third-party/sysmod/LICENSE": (ROOT / "third-party/sysmod/LICENSE").read_bytes()}
-    patch = json.loads(PROVENANCE.read_text(encoding="utf-8"))["source"].get("compatibilityPatch")
-    if patch:
-        patch_path = (ROOT / patch).resolve()
-        if not patch_path.is_relative_to(ROOT):
-            raise RuntimeError("Compatibility patch path must stay inside the repository")
-        files[patch] = normalized(patch_path)
-    files.update({"models/" + p.relative_to(MODELS).as_posix(): data for p, data in source_bytes.items()})
+    # Stream baseline blobs through Git and read only changed tracked files on the
+    # working-tree filesystem. Native inputs and rendered outputs have their own gates.
+    def include(relative):
+        path = ROOT / relative
+        return path.suffix.lower() not in {".sysml", ".kerml"} and not (
+            path.parent == OUTPUT and path.name in {*NAMES.values(), "manifest.json"})
+
+    git = os.environ.get("HOMELAB_BUNDLE_GIT", "git")
+    baseline = subprocess.check_output([git, "archive", "--format=zip", "HEAD"], cwd=ROOT, timeout=120)
+    with ZipFile(BytesIO(baseline)) as snapshot:
+        files = {item.filename: snapshot.read(item) for item in snapshot.infolist()
+                 if not item.is_dir() and not stat.S_ISLNK(item.external_attr >> 16)
+                 and include(item.filename)}
+
+    changed = subprocess.check_output(
+        [git, "diff", "--name-only", "--no-renames", "-z", "HEAD", "--"], cwd=ROOT, timeout=120,
+    )
+    for entry in changed.split(b"\0"):
+        if not entry:
+            continue
+        relative = os.fsdecode(entry)
+        if not include(relative):
+            continue
+        path = ROOT / relative
+        if path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(ROOT):
+            files[relative] = path.read_bytes()
+        else:
+            files.pop(relative, None)
+
+    manifest = {"version": 1, "name": "Homelab architecture (system and subsystems)",
+                "origin": {"kind": "upload"},
+                "defaultView": {"file": RENDER_SOURCE.relative_to(ROOT).as_posix(), "id": "system-overall"}}
+    files[".skyview.project.json"] = encoded(manifest)
+    files.update({p.relative_to(ROOT).as_posix(): data for p, data in source_bytes.items()})
+    for source, layout in dict(VIEW_INPUTS.values()).items():
+        sidecar = source.with_name(f".{source.stem}.views.json")
+        files[sidecar.relative_to(ROOT).as_posix()] = normalized(layout)
     return files
 
 
@@ -172,7 +196,6 @@ def publish(args):
         raise RuntimeError("Expected the native HomelabProject.sysml entry point and project sources")
     source_bytes = {p: normalized(p) for p in sources}
     source_snapshot = {p.relative_to(ROOT).as_posix(): sha(data) for p, data in source_bytes.items()}
-    bundle_files = bundle_inputs(source_bytes)
     presentation_paths = (CONFIG, PLACEMENT_CONFIG, CONFIGURATION_CONFIG, LOCK, Path(__file__),
                           HERE / "check_configurations.py", HERE / "selected_configurations.py",
                           HERE / "InspectConfiguration.java")
@@ -192,6 +215,7 @@ def publish(args):
         raise RuntimeError("Selected native configuration assessment failed or was unavailable; inspect .tmp/skyview/selected-configuration.json")
     if source_snapshot != {p.relative_to(ROOT).as_posix(): sha(normalized(p)) for p in native_sources()}:
         raise RuntimeError("Native sources changed during configuration assessment; rerun")
+    bundle_files = bundle_inputs(source_bytes)
     # Each saved view selects declarations in its owning source. The placement context
     # binds typed references to existing occurrences; it is not another operational model.
     views = [*json.loads(CONFIG.read_text(encoding="utf-8"))["views"],
@@ -255,6 +279,8 @@ def publish(args):
         for name, data in outputs.items():
             (OUTPUT / name).write_bytes(data)
         print("Published four real SkyView SVGs and their source/tool manifest")
+    bundle_files.update({(OUTPUT / name).relative_to(ROOT).as_posix(): data
+                         for name, data in outputs.items()})
     bundle = prepare_bundle(bundle_files)
     print(f"Importable project ZIP: {bundle}")
 

@@ -8,9 +8,8 @@ this file owns the project workflow when older notes disagree.
 ## Scope and safety
 
 - One repository: architecture intent, implementation and operational guides remain together.
-- Preserve unrelated and uncommitted changes. Inspect branch, status and diff before editing.
-  The foundation replacement is authorized only on `codex/fresh-mbse-foundation` and descendants.
-  Do not reset, delete or rewrite existing branches or the original checkout.
+- Use the requested Homelab source checkout. Inspect branch, status and diff before editing.
+  Preserve unrelated and uncommitted changes, historical releases and existing branches.
 - Never deploy, destroy resources, alter live firewall rules, handle signing custody or run an
   outage/recovery experiment merely to validate the model. Those require a separately authorized task.
 - Keep secrets, live inventories, credentials and generated build bundles out of source control.
@@ -55,22 +54,33 @@ or in the owning model's native documentation; do not rely on chat history.
   placement, quorum and failure bounds as native constraints. Use explicit variants for structural
   choices. Follow [reusable modeling](docs/engineering/conventions.md#reusable-definitions-and-baseline-configuration).
   The selected [three-host configuration](architecture/models/configurations/ThreeHostBaseline.sysml)
-  refines the reusable [platform contracts](architecture/models/architecture/logical/platform/PlatformConfiguration.sysml);
+  refines the reusable [platform contracts](architecture/models/platform/PlatformConfiguration.sysml);
   a different topology gets its own selection rather than edits to the three-host baseline slots.
 - SYSMOD v5 is a tailored method/library, not an assurance certificate. Use the pinned release;
   preserve its license and attribution. Follow the engineering profile's explicit omissions.
   Claim alignment with lifecycle/architecture/requirements standards only to the documented scope.
-- Use the agreed concern-oriented structure under `architecture/models/`: `concept`,
-  `specification`, `architecture/{functional,logical,product}`, `verification`, `libraries`, `views`.
-  Add `analysis`, tier/platform detail and view subfolders only for an actual engineering question.
-  Recursively co-locate subsystem concerns when detail grows; do not duplicate shared providers.
-- Filenames are PascalCase subject plus artifact suffix, e.g. `SoftwareIntakeRequirements.sysml`.
-  Keep folders descriptive and lower case. Keep only native `.sysml` in model folders.
-  Preserve short semantic IDs across renames. No second authored JSON/Markdown system inventory.
-- Standard SkyView saved-view JSON selects and arranges existing native identities. It must not
-  invent elements or links.
-  Generated SVGs and the publication manifest live in `architecture/generated/`. Never hand-edit them.
-  Tooling, evidence and temporary bundles belong outside the model and generated reader tree.
+- Start at `architecture/models/HomelabProject.sysml` and System Overall. Keep the five
+  system entry files together under `architecture/models/`. They are `HomelabProject.sysml`,
+  `HomelabConcept.sysml`, `HomelabSystemSpecification.sysml`, `HomelabLogicalArchitecture.sysml`,
+  and `HomelabCapabilityArchitecture.sysml`.
+- Group a subsystem's related requirements, behavior, design and verification under its owner.
+  Group cross-system concerns under named folders such as `resilience/` and `change-management/`.
+  Aim for about five source files per owner as a navigation target. Keep a larger set together when
+  it answers one coherent engineering scope. Split when responsibility or review scope warrants it.
+  Keep native viewpoint definitions and placement projections under `views/`.
+- Put shared contracts and providers in their owning model. Connect subsystem contributions to
+  system requirements and verification with typed native relationships and stable identifiers.
+  Keep cross-owner system baselines in `configurations/` and vendored native libraries in `libraries/`.
+- Use PascalCase filenames with a subject and artifact suffix, such as
+  `SoftwareIntakeRequirements.sysml`, and descriptive kebab-case owner folders. Keep only native
+  `.sysml` in the model tree. Preserve package names, semantic IDs and view IDs on path-only moves.
+  Update all references, view inputs, procedures that link to the model and automated checks.
+- Use SkyView's standard saved-view files to select and arrange those native identities. Keep the
+  versioned selections under `scripts/skyview/`. The repo-root review ZIP places editable copies
+  beside their owning models. Preserve existing layouts and use default colours.
+- Publish SVGs and the manifest under `architecture/generated/` and link to them from guides.
+  Organize new subsystem outputs by owner. Keep a single authoritative model and regenerate its
+  outputs. The review ZIP preserves repository paths and limits native inputs to `architecture/models/`.
 - Isolate renderer workarounds in typed native view references bound to the existing occurrences.
   Preserve general model semantics, accepted baseline identities and guarantees; never clone an
   inventory, change relationship kinds or hardcode reusable definitions merely to obtain a drawing.

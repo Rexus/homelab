@@ -7,6 +7,7 @@ import io
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
 from types import ModuleType
@@ -35,6 +36,20 @@ class PublicationTransaction(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory(prefix='homelab-publication-transaction-')
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        for relative, content in (
+            ("docs/guide.md", "Tracked guide"),
+            ("tests/fixtures/example.sysml", "Test fixture outside the model scope"),
+        ):
+            path = self.root / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content)
+            subprocess.run(["git", "add", relative], cwd=self.root, check=True)
+        subprocess.run(["git", "-c", "user.name=Publication fixture",
+                        "-c", "user.email=fixture@example.invalid", "-c", "commit.gpgsign=false",
+                        "commit", "-qm", "Publication fixture"], cwd=self.root, check=True)
+        (self.root / "docs/guide.md").write_text("Working tree guide")
+        (self.root / "private.local").write_text("Untracked fixture")
         self.workflow = load_workflow()
         models = self.root / 'architecture/models'
         here = self.root / 'scripts/skyview'
@@ -42,9 +57,9 @@ class PublicationTransaction(unittest.TestCase):
         for name in ('workflow.py', 'check_configurations.py', 'selected_configurations.py', 'InspectConfiguration.java'):
             shutil.copyfile(SCRIPTS / name, here / name)
 
-        self.render_source = models / 'architecture/logical/HomelabLogicalArchitecture.sysml'
+        self.render_source = models / 'HomelabLogicalArchitecture.sysml'
         placement_source = models / 'views/HomelabPlacementViews.sysml'
-        configuration_source = models / 'architecture/logical/platform/PlatformConfiguration.sysml'
+        configuration_source = models / 'platform/PlatformConfiguration.sysml'
         for source in (models / 'HomelabProject.sysml', self.render_source, placement_source, configuration_source):
             source.parent.mkdir(parents=True, exist_ok=True)
             source.write_text('package PublicationUnitFixture;\n')
@@ -164,7 +179,23 @@ class PublicationTransaction(unittest.TestCase):
         self.assertEqual(manifest['configurationAssessment']['status'], 'passed')
         self.assertNotIn('scripts/skyview/skyview.palette.json', manifest['presentation'])
         with ZipFile(self.bundle) as bundle:
-            self.assertEqual(bundle.read('models/' + self.render_source.relative_to(self.workflow.MODELS).as_posix()), original)
+            self.assertEqual(bundle.read(relative), original)
+            sidecar = self.render_source.with_name(".HomelabLogicalArchitecture.views.json")
+            self.assertEqual(bundle.read(sidecar.relative_to(self.root).as_posix()), self.layout.read_bytes())
+            placement_source = self.workflow.PLACEMENT_SOURCE
+            placement_path = placement_source.relative_to(self.root).as_posix()
+            placement_sidecar = placement_source.with_name(".HomelabPlacementViews.views.json")
+            self.assertEqual(bundle.read(placement_path), placement_source.read_bytes())
+            self.assertEqual(bundle.read(placement_sidecar.relative_to(self.root).as_posix()),
+                             self.workflow.PLACEMENT_CONFIG.read_bytes())
+            self.assertNotIn("architecture/models/HomelabPlacementViews.sysml", bundle.namelist())
+            self.assertNotIn("architecture/models/.HomelabPlacementViews.views.json", bundle.namelist())
+            self.assertEqual(bundle.read("docs/guide.md"), b"Working tree guide")
+            self.assertEqual(bundle.read("architecture/generated/manifest.json"),
+                             (self.root / "architecture/generated/manifest.json").read_bytes())
+            self.assertNotIn("tests/fixtures/example.sysml", bundle.namelist())
+            self.assertNotIn("private.local", bundle.namelist())
+            self.assertNotIn("models/HomelabProject.sysml", bundle.namelist())
             self.assertNotIn('.skyview.palette.json', bundle.namelist())
             self.assertNotIn('skyview.palette.json', bundle.namelist())
 

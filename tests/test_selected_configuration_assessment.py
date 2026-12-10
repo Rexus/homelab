@@ -103,7 +103,7 @@ class SelectedConfigurationAssessment(unittest.TestCase):
 
     def test_03_actual_allocation_mismatch_is_rejected_with_valid_parameter_predicates(self):
         models = self.project("wrong-allocation")
-        self.replace_one(models / "architecture/product/platform/PlatformProductArchitecture.sysml",
+        self.replace_one(models / "platform/PlatformProductArchitecture.sysml",
                          "'Lab KaaS'.memberB to virtualization.hostB;",
                          "'Lab KaaS'.memberB to virtualization.hostA;")
         summary = self.assess(models, "wrong-allocation")
@@ -150,7 +150,7 @@ class SelectedConfigurationAssessment(unittest.TestCase):
 
     def test_06_unordered_native_storage_slots_are_rejected(self):
         models = self.project("unordered-storage")
-        self.replace_one(models / "architecture/product/platform/PlatformProductArchitecture.sysml",
+        self.replace_one(models / "platform/PlatformProductArchitecture.sysml",
                          "part storageHosts : CephHostServices[storageHostCount] ordered;",
                          "part storageHosts : CephHostServices[storageHostCount];")
         summary = self.assess(models, "unordered-storage")
@@ -161,7 +161,7 @@ class SelectedConfigurationAssessment(unittest.TestCase):
 
     def test_07_same_typed_member_in_another_context_cannot_satisfy_selected_allocation(self):
         models = self.project("wrong-context")
-        self.replace_one(models / "architecture/logical/HomelabLogicalArchitecture.sysml",
+        self.replace_one(models / "HomelabLogicalArchitecture.sysml",
                          "part <'HL-SYSTEM'> homelab : ThreeHostBaseline::System;",
                          "part <'HL-SYSTEM'> homelab : ThreeHostBaseline::System;\n        part alternate : ThreeHostBaseline::System;")
         self.replace_one(models / "configurations/ThreeHostBaseline.sysml",
