@@ -20,6 +20,7 @@ class FoundationDocumentation(TierRepositoryTestCase):
                          'architecture/generated/HomelabSystemContext.svg',
                          'architecture/generated/HomelabThreeHostPlacement.svg',
                          'architecture/generated/HomelabConfigurationDesign.svg',
+                         'architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg',
                          'third-party/sysmod/LICENSE', 'third-party/sysmod/source.json',
                          'third-party/sysmod/PercentageReferentialConstraint.patch'):
             self.assertEqual((manual / relative).read_bytes(), (UPSTREAM / relative).read_bytes())

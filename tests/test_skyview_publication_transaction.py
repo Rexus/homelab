@@ -60,15 +60,19 @@ class PublicationTransaction(unittest.TestCase):
         self.render_source = models / 'HomelabLogicalArchitecture.sysml'
         placement_source = models / 'views/HomelabPlacementViews.sysml'
         configuration_source = models / 'platform/PlatformConfiguration.sysml'
-        for source in (models / 'HomelabProject.sysml', self.render_source, placement_source, configuration_source):
+        intake_source = models / 'software-intake/SoftwareIntakeProductArchitecture.sysml'
+        for source in (models / 'HomelabProject.sysml', self.render_source, placement_source,
+                       configuration_source, intake_source):
             source.parent.mkdir(parents=True, exist_ok=True)
             source.write_text('package PublicationUnitFixture;\n')
         self.layout = here / 'Homelab.views.json'
         placement = here / 'HomelabPlacement.views.json'
         configuration = here / 'HomelabConfiguration.views.json'
+        intake = here / 'SoftwareIntakeProxyPair.views.json'
         for path, names in ((self.layout, ('system-context', 'system-overall')),
                             (placement, ('three-host-placement',)),
-                            (configuration, ('configuration-design',))):
+                            (configuration, ('configuration-design',)),
+                            (intake, ('controlled-proxy-pair',))):
             path.write_text(json.dumps({'views': [
                 {'id': name, 'subject': 'UNIT-FIXTURE', 'nodes': [], 'edges': []} for name in names]}))
         lock = here / 'toolchain.lock.json'
@@ -90,8 +94,11 @@ class PublicationTransaction(unittest.TestCase):
         self.bundle = work / 'Homelab.skyview.zip'
         self.bundle.write_bytes(b'prior bundle bytes')
         for name in (*self.workflow.NAMES.values(), 'manifest.json'):
-            (output / name).write_bytes(('prior ' + name).encode())
-        self.published_before = {path: path.read_bytes() for path in (*output.iterdir(), self.bundle)}
+            prior = output / name
+            prior.parent.mkdir(parents=True, exist_ok=True)
+            prior.write_bytes(('prior ' + name).encode())
+        self.published_before = {path: path.read_bytes()
+                                 for path in (*output.rglob('*'), self.bundle) if path.is_file()}
         paths = {
             'ROOT': self.root, 'HERE': here, 'MODELS': models, 'RENDER_SOURCE': self.render_source,
             'PLACEMENT_SOURCE': placement_source, 'CONFIGURATION_SOURCE': configuration_source,
@@ -101,7 +108,8 @@ class PublicationTransaction(unittest.TestCase):
             'VIEW_INPUTS': {'system-context': (self.render_source, self.layout),
                             'system-overall': (self.render_source, self.layout),
                             'three-host-placement': (placement_source, placement),
-                            'configuration-design': (configuration_source, configuration)}}
+                            'configuration-design': (configuration_source, configuration),
+                            'controlled-proxy-pair': (intake_source, intake)}}
         # Stop patches explicitly; their fixture values must not leak into another test.
         self.path_patch = patch.multiple(self.workflow, **paths)
         self.path_patch.start()
@@ -194,6 +202,13 @@ class PublicationTransaction(unittest.TestCase):
             self.assertEqual(bundle.read("architecture/generated/manifest.json"),
                              (self.root / "architecture/generated/manifest.json").read_bytes())
             self.assertNotIn("tests/fixtures/example.sysml", bundle.namelist())
+            proxy = next(view for view in manifest["views"] if view["id"] == "controlled-proxy-pair")
+            proxy_owner = Path(proxy["renderInput"]["path"])
+            proxy_sidecar = proxy_owner.with_name(".SoftwareIntakeProductArchitecture.views.json")
+            self.assertEqual(bundle.read(proxy_sidecar.as_posix()),
+                             (self.root / proxy["selection"]).read_bytes())
+            self.assertEqual(bundle.read("architecture/generated/" + proxy["output"]),
+                             (self.root / "architecture/generated" / proxy["output"]).read_bytes())
             self.assertNotIn("private.local", bundle.namelist())
             self.assertNotIn("models/HomelabProject.sysml", bundle.namelist())
             self.assertNotIn('.skyview.palette.json', bundle.namelist())

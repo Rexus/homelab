@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1650 1010" role="img" aria-labelledby="title" data-view-id="controlled-proxy-pair">
+<title id="title">Software Intake | Controlled proxy pair — reference deployment</title>
+<metadata>renderer=skyview-svg-12; source-sha256=51f848b317f81312a2d3b2d5ebf58e5d3135273b1ee6de3e5f1042f406511d20; view-sha256=42a420023428ae75471ae4fb536731c9fbb2260423172ddef4df3af4ce8fda6e</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1650" height="1010" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="tier-2-cache" data-boundary-kind="group" data-parent=""><title>Layout annotation: Tier 2 · Cache VMs and keepalived VIP · external_edge example</title>
+<rect x="520" y="88" width="1100" height="708" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1070" y="111" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 2 · Cache VMs and keepalived VIP · external_edge example</text></g>
+<g data-model="HL-PRODUCT-CACHE-LISTENER" data-parent="tier-2-cache"><title>SoftwareIntakeProductArchitecture::referenceExample::listener</title>
+<g transform="translate(1260 469)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 134" width="330" height="134"><title>SoftwareIntakeProductArchitecture::referenceExample::listener</title><rect class="diagram-card-paper" x=".75" y=".75" width="328.5" height="132.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H325.5 A3 3 0 0 1 328.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="328.5" height="132.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">listener</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ActiveOwnerListener</text><path d="M1 59 H329" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">inbound :…</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">dispatch :…</text><rect class="diagram-card-port" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="324" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="324" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-PRODUCT-CACHE-1" data-parent="tier-2-cache"><title>SoftwareIntakeProductArchitecture::referenceExample::cache1</title>
+<g transform="translate(575 145)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 254" width="600" height="254"><title>SoftwareIntakeProductArchitecture::referenceExample::cache1</title><rect class="diagram-card-paper" x=".75" y=".75" width="598.5" height="252.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H595.5 A3 3 0 0 1 598.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="598.5" height="252.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">cache1</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VirtualCacheGuest</text></svg></g></g>
+<g data-model="HL-PRODUCT-SQUID-1" data-parent="HL-PRODUCT-CACHE-1"><title>SoftwareIntakeProductArchitecture::referenceExample::cache1::proxy</title>
+<g transform="translate(610 262)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 115" width="230" height="115"><title>SoftwareIntakeProductArchitecture::referenceExample::cache1::proxy</title><rect class="diagram-card-paper" x=".75" y=".75" width="228.5" height="113.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H225.5 A3 3 0 0 1 228.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="228.5" height="113.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">proxy</text><path d="M1 44 H229" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">listener :…</text><text x="12" y="86" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">outbound :…</text><rect class="diagram-card-port" x="1" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="224" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="80.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="224" y="80.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-PRODUCT-CACHE-1-DISK" data-parent="HL-PRODUCT-CACHE-1"><title>SoftwareIntakeProductArchitecture::referenceExample::cache1::storage</title>
+<g transform="translate(861 231)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 275 142" width="275" height="142"><title>SoftwareIntakeProductArchitecture::referenceExample::cache1::storage</title><rect class="diagram-card-paper" x=".75" y=".75" width="273.5" height="140.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H270.5 A3 3 0 0 1 273.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="273.5" height="140.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">storage</text><path d="M1 44 H274" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">storageClass : ScalarValues::String =…</text><text x="12" y="86" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">diskInterface : ScalarValues::String =…</text><text x="12" y="100" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">mountPath : ScalarValues::String =…</text></svg></g></g>
+<g data-model="HL-PRODUCT-CACHE-2" data-parent="tier-2-cache"><title>SoftwareIntakeProductArchitecture::referenceExample::cache2</title>
+<g transform="translate(575 481)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 254" width="600" height="254"><title>SoftwareIntakeProductArchitecture::referenceExample::cache2</title><rect class="diagram-card-paper" x=".75" y=".75" width="598.5" height="252.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H595.5 A3 3 0 0 1 598.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="598.5" height="252.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">cache2</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VirtualCacheGuest</text></svg></g></g>
+<g data-model="HL-PRODUCT-SQUID-2" data-parent="HL-PRODUCT-CACHE-2"><title>SoftwareIntakeProductArchitecture::referenceExample::cache2::proxy</title>
+<g transform="translate(610 598)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 115" width="230" height="115"><title>SoftwareIntakeProductArchitecture::referenceExample::cache2::proxy</title><rect class="diagram-card-paper" x=".75" y=".75" width="228.5" height="113.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H225.5 A3 3 0 0 1 228.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="228.5" height="113.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">proxy</text><path d="M1 44 H229" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">listener :…</text><text x="12" y="86" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">outbound :…</text><rect class="diagram-card-port" x="1" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="224" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="80.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="224" y="80.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-PRODUCT-CACHE-2-DISK" data-parent="HL-PRODUCT-CACHE-2"><title>SoftwareIntakeProductArchitecture::referenceExample::cache2::storage</title>
+<g transform="translate(861 567)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 275 142" width="275" height="142"><title>SoftwareIntakeProductArchitecture::referenceExample::cache2::storage</title><rect class="diagram-card-paper" x=".75" y=".75" width="273.5" height="140.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H270.5 A3 3 0 0 1 273.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="273.5" height="140.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">storage</text><path d="M1 44 H274" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">storageClass : ScalarValues::String =…</text><text x="12" y="86" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">diskInterface : ScalarValues::String =…</text><text x="12" y="100" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">mountPath : ScalarValues::String =…</text></svg></g></g>
+<g data-model="HL-PRODUCT-CACHE-SOURCES" data-parent=""><title>SoftwareIntakeProductArchitecture::referenceExample::Approved upstreams</title>
+<g transform="translate(75 469)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 335 134" width="335" height="134"><title>SoftwareIntakeProductArchitecture::referenceExample::Approved upstreams</title><rect class="diagram-card-paper" x=".75" y=".75" width="333.5" height="132.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 73.25 V3 A3 3 0 0 1 3 0 H330.5 A3 3 0 0 1 333.5 3 V73.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="333.5" height="132.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved upstreams</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">SoftwareIntakeLogicalArchitecture::ApprovedSoftw…</text><path d="M1 74 H334" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="88" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="102" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">access :…</text><rect class="diagram-card-port" x="1" y="96.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="329" y="96.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-PRODUCT-CACHE-CLIENTS" data-parent=""><title>SoftwareIntakeProductArchitecture::referenceExample::Approved update clients</title>
+<g transform="translate(1235 849)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 136" width="380" height="136"><title>SoftwareIntakeProductArchitecture::referenceExample::Approved update clients</title><rect class="diagram-card-paper" x=".75" y=".75" width="378.5" height="134.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H375.5 A3 3 0 0 1 378.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="378.5" height="134.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved update clients</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SoftwareIntakeLogicalArchitecture::UpdateClient</text><path d="M1 59 H379" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">access : HomelabLogicalArchitecture::SoftwareSupplyPort</text><rect class="diagram-card-port" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="374" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PRODUCT-CACHE-REQUEST" data-kind="connection" data-from="HL-PRODUCT-CACHE-CLIENTS" data-to="HL-PRODUCT-CACHE-LISTENER"><title>SoftwareIntakeProductArchitecture::referenceExample::Proxy requests</title><polyline class="relationship-line" points="1615,933 1622,933 1622,553 1590,553 "/>
+<path class="relationship-label-leader" d="M1622 786.5 L1569.5 786.5"/>
+<text x="1515" y="790" class="relationship-label">Proxy requests</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PRODUCT-CACHE-LISTENER-1" data-kind="connection" data-from="HL-PRODUCT-CACHE-LISTENER" data-to="HL-PRODUCT-CACHE-1"><title>SoftwareIntakeProductArchitecture::referenceExample::firstMember</title><polyline class="relationship-line" points="1260,567 1204,567 1204,413 719,413 719,399 "/>
+<text x="1127" y="427" class="relationship-label">firstMember · cache1.proxy.listener</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PRODUCT-CACHE-LISTENER-2" data-kind="connection" data-from="HL-PRODUCT-CACHE-LISTENER" data-to="HL-PRODUCT-CACHE-2"><title>SoftwareIntakeProductArchitecture::referenceExample::secondMember</title><polyline class="relationship-line" points="1260,567 1253,567 1253,608 1175,608 "/>
+<path class="relationship-label-leader" d="M1175 608 L1066.326860841424 754"/>
+<text x="1060" y="766" class="relationship-label">secondMember · cache2.proxy.listener</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PRODUCT-CACHE-UPSTREAM-1" data-kind="connection" data-from="HL-PRODUCT-CACHE-1" data-to="HL-PRODUCT-CACHE-SOURCES"><title>SoftwareIntakeProductArchitecture::referenceExample::Approved retrieval from cache-1</title><polyline class="relationship-line" points="575,305 470,305 470,568 410,568 "/>
+<text x="228" y="306" class="relationship-label">Approved retrieval from cache-1 · cache1.proxy.outbound</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PRODUCT-CACHE-UPSTREAM-2" data-kind="connection" data-from="HL-PRODUCT-CACHE-2" data-to="HL-PRODUCT-CACHE-SOURCES"><title>SoftwareIntakeProductArchitecture::referenceExample::Approved retrieval from cache-2</title><polyline class="relationship-line" points="575,608 417,608 417,568 410,568 "/>
+<path class="relationship-label-leader" d="M417 608 L279.2295081967213 630"/>
+<text x="226" y="642" class="relationship-label">Approved retrieval from cache-2 · cache2.proxy.outbound</text></g>
+</svg>

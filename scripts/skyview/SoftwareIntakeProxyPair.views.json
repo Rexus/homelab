@@ -1,0 +1,236 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "controlled-proxy-pair",
+      "title": "Software Intake | Controlled proxy pair — reference deployment",
+      "owner": ".",
+      "subject": "HL-PRODUCT-CACHE-EXAMPLE",
+      "presentation": true,
+      "width": 1650,
+      "height": 1010,
+      "boundaries": [
+        {
+          "id": "tier-2-cache",
+          "label": "Tier 2 · Cache VMs and keepalived VIP · external_edge example",
+          "x": 520,
+          "y": 88,
+          "width": 1100,
+          "height": 708,
+          "kind": "group"
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-PRODUCT-CACHE-SOURCES",
+          "x": 75,
+          "y": 469,
+          "width": 335,
+          "height": 134
+        },
+        {
+          "element": "HL-PRODUCT-CACHE-CLIENTS",
+          "x": 1235,
+          "y": 849,
+          "width": 380,
+          "height": 136
+        },
+        {
+          "element": "HL-PRODUCT-CACHE-LISTENER",
+          "x": 1260,
+          "y": 469,
+          "width": 330,
+          "height": 134,
+          "parent": "tier-2-cache"
+        },
+        {
+          "element": "HL-PRODUCT-CACHE-1",
+          "x": 575,
+          "y": 145,
+          "width": 600,
+          "height": 254,
+          "parent": "tier-2-cache"
+        },
+        {
+          "element": "HL-PRODUCT-SQUID-1",
+          "x": 610,
+          "y": 262,
+          "width": 230,
+          "height": 115,
+          "parent": "HL-PRODUCT-CACHE-1"
+        },
+        {
+          "element": "HL-PRODUCT-CACHE-1-DISK",
+          "x": 861,
+          "y": 231,
+          "width": 275,
+          "height": 142,
+          "parent": "HL-PRODUCT-CACHE-1"
+        },
+        {
+          "element": "HL-PRODUCT-CACHE-2",
+          "x": 575,
+          "y": 481,
+          "width": 600,
+          "height": 254,
+          "parent": "tier-2-cache"
+        },
+        {
+          "element": "HL-PRODUCT-SQUID-2",
+          "x": 610,
+          "y": 598,
+          "width": 230,
+          "height": 115,
+          "parent": "HL-PRODUCT-CACHE-2"
+        },
+        {
+          "element": "HL-PRODUCT-CACHE-2-DISK",
+          "x": 861,
+          "y": 567,
+          "width": 275,
+          "height": 142,
+          "parent": "HL-PRODUCT-CACHE-2"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-PRODUCT-CACHE-REQUEST",
+          "from": "HL-PRODUCT-CACHE-CLIENTS",
+          "to": "HL-PRODUCT-CACHE-LISTENER",
+          "points": [
+            [
+              1425,
+              849
+            ],
+            [
+              1425,
+              603
+            ]
+          ],
+          "label": [
+            1515,
+            790
+          ]
+        },
+        {
+          "element": "HL-PRODUCT-CACHE-LISTENER-1",
+          "from": "HL-PRODUCT-CACHE-LISTENER",
+          "to": "HL-PRODUCT-CACHE-1",
+          "points": [
+            [
+              1260,
+              501
+            ],
+            [
+              1204,
+              501
+            ],
+            [
+              1204,
+              413
+            ],
+            [
+              719,
+              413
+            ],
+            [
+              719,
+              399
+            ]
+          ],
+          "label": [
+            1127,
+            427
+          ],
+          "caption": "Possible dispatch to cache-1"
+        },
+        {
+          "element": "HL-PRODUCT-CACHE-LISTENER-2",
+          "from": "HL-PRODUCT-CACHE-LISTENER",
+          "to": "HL-PRODUCT-CACHE-2",
+          "points": [
+            [
+              1260,
+              570
+            ],
+            [
+              1208,
+              570
+            ],
+            [
+              1208,
+              750
+            ],
+            [
+              719,
+              750
+            ],
+            [
+              719,
+              735
+            ]
+          ],
+          "label": [
+            1060,
+            766
+          ],
+          "caption": "Possible dispatch to cache-2"
+        },
+        {
+          "element": "HL-PRODUCT-CACHE-UPSTREAM-1",
+          "from": "HL-PRODUCT-CACHE-1",
+          "to": "HL-PRODUCT-CACHE-SOURCES",
+          "points": [
+            [
+              575,
+              305
+            ],
+            [
+              470,
+              305
+            ],
+            [
+              470,
+              492
+            ],
+            [
+              410,
+              492
+            ]
+          ],
+          "label": [
+            228,
+            306
+          ]
+        },
+        {
+          "element": "HL-PRODUCT-CACHE-UPSTREAM-2",
+          "from": "HL-PRODUCT-CACHE-2",
+          "to": "HL-PRODUCT-CACHE-SOURCES",
+          "points": [
+            [
+              575,
+              642
+            ],
+            [
+              469,
+              642
+            ],
+            [
+              469,
+              576
+            ],
+            [
+              410,
+              576
+            ]
+          ],
+          "label": [
+            226,
+            642
+          ]
+        }
+      ]
+    }
+  ]
+}

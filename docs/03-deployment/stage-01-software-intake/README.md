@@ -5,10 +5,14 @@ The main path creates a Tier 2 policy proxy/cache; an existing approved proxy or
 
 <a id="figure-1-controlled-proxy-pair"></a>
 
-![Homelab logical system overall](../../../architecture/generated/HomelabSystemOverall.svg)
+![Reference Tier 2 proxy pair between approved update clients and approved upstreams](../../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg)
 
-**Design view:** the generated system overview shows the controlled software-supply responsibility;
-it does not assert the deployment below. Use its [model and publication contract](../../engineering/publication.md).
+**Design view.** The Stage 1 reference pair uses one keepalived VIP and two cache guests on
+the example `external_edge` attachment. Each guest has its own local `scsi1` disk mounted at
+`/var/spool/squid`. The two VIP paths show which members can receive a request. One member owns
+the VIP at a time. In the model, `cache1` and `cache2` correspond to `cache-1` and `cache-2` in the
+example inputs. Inspect the [typed realization](../../../architecture/models/software-intake/SoftwareIntakeProductArchitecture.sysml)
+and use the [SkyView walkthrough](../../04-development/skyview.md) to review the saved view.
 
 **IaC:** Tier 2 [cache inputs](../../../tier-2/terraform/deployments/cache/terraform.tfvars.example)
 and [cache recipe](../../../tier-2/ansible/playbooks/deployment/outbound-cache.yml).

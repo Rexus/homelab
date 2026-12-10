@@ -13,10 +13,13 @@ artifact or replaces a retained repository mirror.
 
 <a id="figure-software-intake-context"></a>
 
-![Homelab logical system overall](../../../../architecture/generated/HomelabSystemOverall.svg)
+![Software Intake reference cache pair, shared listener, update clients and approved upstreams](../../../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg)
 
-*Figure: Model-derived design view. Software Intake can supply lower tiers through controlled interfaces.
-This logical view does not show the proxy pair, cache disks or deployed network permissions.*
+*Figure: The Stage 1 reference product view shows the two cache guests, their separate volumes,
+the shared active-owner listener and the approved client-to-upstream boundary. Consult the
+[logical contract](../../../../architecture/models/software-intake/SoftwareIntakeLogicalArchitecture.sysml)
+for the reusable service boundary and the [system overview](../../../../architecture/README.md)
+for its place in Homelab.*
 
 **Implementation reference:** requests target the proxy interface, not other Tier 2 services.
 The [Squid policy template](../../../../tier-2/ansible/roles/cache_proxy/templates/squid.conf.j2)

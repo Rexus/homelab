@@ -17,8 +17,9 @@ refresh records are retained for comparison.
 
 Native files under `architecture/models/` own design intent and typed relationships. The versioned
 [overview layout](../../scripts/skyview/Homelab.views.json),
-[placement layout](../../scripts/skyview/HomelabPlacement.views.json) and
-[configuration layout](../../scripts/skyview/HomelabConfiguration.views.json) select those same native identities.
+[placement layout](../../scripts/skyview/HomelabPlacement.views.json),
+[configuration layout](../../scripts/skyview/HomelabConfiguration.views.json) and
+[proxy-pair layout](../../scripts/skyview/SoftwareIntakeProxyPair.views.json) select those same native identities.
 They may position elements and add tier frames; they must not invent relationships or duplicate obligations.
 Native view usages record viewpoints and exposed subjects. SkyView uses its default colours and
 standard saved-view files for concrete selection and geometry. Its renderer does not execute all
@@ -30,6 +31,7 @@ native view filters.
 | `system-overall` | `HL-VIEW-OVERALL` | [HomelabSystemOverall.svg](../../architecture/generated/HomelabSystemOverall.svg) | How do the modeled capabilities and controlled supply relate? |
 | `three-host-placement` | `HL-VIEW-PLACEMENT` | [HomelabThreeHostPlacement.svg](../../architecture/generated/HomelabThreeHostPlacement.svg) | Where are the declared KaaS and selected Control stateful members allocated across the three hosts? |
 | `configuration-design` | `HL-VIEW-CONFIGURATION` | [HomelabConfigurationDesign.svg](../../architecture/generated/HomelabConfigurationDesign.svg) | Which independent counts, placement vectors and resilience predicates define an eligible configuration? |
+| `controlled-proxy-pair` | `HL-VIEW-CONTROLLED-PROXY-PAIR` | [SoftwareIntakeControlledProxyPair.svg](../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg) | How do approved clients and upstreams connect to the Stage 1 reference cache pair? |
 
 Deployment, development and operations guides link these stable files using relative Markdown links.
 For example, from a file directly under `docs/04-development/`:
@@ -123,12 +125,12 @@ subject `HL-CFG-PLATFORM-TYPE`, as its rendering input. It shows reusable contra
 concrete values and named subsets. It is not another host inventory or a picture of runtime state.
 
 The real SkyView renderer resolves the saved
-selectors and relationships, rejects invalid routes/selections and writes the four SVGs. `--check`
+selectors and relationships, rejects invalid routes/selections and writes the registered SVGs. `--check`
 regenerates into scratch and compares the SVGs and manifest without modifying published files.
 It also prepares `.tmp/skyview/Homelab.skyview.zip`, rooted at Homelab with reviewable
 Git-tracked sources, guides, code and IaC. It keeps the original repository paths, includes the
-four freshly rendered outputs and manifest, and places editable saved selections alongside their
-three owning model files in the ZIP. Git metadata and untracked local files are outside the ZIP.
+freshly rendered outputs and manifest, and places editable saved selections alongside their
+owning model files in the ZIP. Git metadata and untracked local files are outside the ZIP.
 The project contains only the validated native files from `architecture/models/`. Native evaluation
 fixtures under `tests/` remain available in the checkout for the tests that own them.
 
@@ -139,9 +141,9 @@ runs locally. Hosted CI is unconfigured.
 ## Use SkyView
 
 Open the local [SkyView workbench](http://127.0.0.1:8081), choose **Add project → Upload ZIP**, and import
-`.tmp/skyview/Homelab.skyview.zip` as **Homelab architecture (system and subsystems)**. The upload creates
+`.tmp/skyview/Homelab.skyview.zip` as **Homelab architecture (historical view review)**. The upload creates
 an independent project and opens System Overall by default. The [project-tree guide](../04-development/skyview.md)
-locates the four saved views at their repository paths. Keep older review snapshots while they are
+locates the saved views at their repository paths. Keep older review snapshots while they are
 still useful for comparison or for recovering a proposal.
 
 Save layout changes through SkyView and export its sidecar. Reconcile only the proposed layout into

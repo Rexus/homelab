@@ -5,13 +5,22 @@ package SoftwareIntakeProductArchitecture {
         local scsi1 cache disks and external_edge; ansible/group_vars/cache.yml.example
         selects dedicated /var/spool/squid volumes and a keepalived active-owner VIP.
         The example permits extra members. Two members are not a system-wide fixed requirement. */
-    part def SquidProxy :> SoftwareIntakeLogicalArchitecture::PolicyProxy;
+    part def SquidProxy specializes SoftwareIntakeLogicalArchitecture::PolicyProxy {
+        port listener : HomelabLogicalArchitecture::SoftwareSupplyPort
+            :>> SoftwareIntakeLogicalArchitecture::PolicyProxy::listener;
+        port outbound : HomelabLogicalArchitecture::SoftwareSupplyPort
+            :>> SoftwareIntakeLogicalArchitecture::PolicyProxy::outbound;
+    }
     part <'HL-PRODUCT-SQUID'> squid : SquidProxy {
         doc /* Preserved generic selected-product role. The independent referenceExample
             below illustrates the IaC example configuration; these contexts are not asserted
             to be a combined deployed inventory or an extra running proxy. */
     }
-    part def ActiveOwnerListener :> SoftwareIntakeLogicalArchitecture::SharedListener {
+    part def ActiveOwnerListener specializes SoftwareIntakeLogicalArchitecture::SharedListener {
+        port inbound : HomelabLogicalArchitecture::SoftwareSupplyPort
+            :>> SoftwareIntakeLogicalArchitecture::SharedListener::inbound;
+        port dispatch : HomelabLogicalArchitecture::SoftwareSupplyPort
+            :>> SoftwareIntakeLogicalArchitecture::SharedListener::dispatch;
         doc /* Keepalived advertises one example VIP. Its configured health script checks
             Squid service-active status; this is not end-to-end source/TLS health or proven HA. */
     }
@@ -25,7 +34,7 @@ package SoftwareIntakeProductArchitecture {
     part <'HL-PRODUCT-CACHE-EXAMPLE'> referenceExample {
         part <'HL-PRODUCT-CACHE-1'> cache1 : VirtualCacheGuest {
             part <'HL-PRODUCT-SQUID-1'> proxy :>> VirtualCacheGuest::proxy;
-            part storage :>> VirtualCacheGuest::storage {
+            part <'HL-PRODUCT-CACHE-1-DISK'> storage :>> VirtualCacheGuest::storage {
                 attribute storageClass : ScalarValues::String = "local";
                 attribute diskInterface : ScalarValues::String = "scsi1";
                 attribute mountPath : ScalarValues::String = "/var/spool/squid";
@@ -33,16 +42,37 @@ package SoftwareIntakeProductArchitecture {
         }
         part <'HL-PRODUCT-CACHE-2'> cache2 : VirtualCacheGuest {
             part <'HL-PRODUCT-SQUID-2'> proxy :>> VirtualCacheGuest::proxy;
-            part storage :>> VirtualCacheGuest::storage {
+            part <'HL-PRODUCT-CACHE-2-DISK'> storage :>> VirtualCacheGuest::storage {
                 attribute storageClass : ScalarValues::String = "local";
                 attribute diskInterface : ScalarValues::String = "scsi1";
                 attribute mountPath : ScalarValues::String = "/var/spool/squid";
             }
         }
+        ref part <'HL-PRODUCT-CACHE-CLIENTS'> 'Approved update clients' : SoftwareIntakeLogicalArchitecture::UpdateClient =
+            HomelabLogicalArchitecture::context.homelab.'Software Intake'.clients {
+            port access : HomelabLogicalArchitecture::SoftwareSupplyPort
+                :>> SoftwareIntakeLogicalArchitecture::UpdateClient::access;
+        }
+        ref part <'HL-PRODUCT-CACHE-SOURCES'> 'Approved upstreams' : SoftwareIntakeLogicalArchitecture::ApprovedSoftwareSource =
+            HomelabLogicalArchitecture::context.homelab.'Software Intake'.sources {
+            port access : HomelabLogicalArchitecture::SoftwareSupplyPort
+                :>> SoftwareIntakeLogicalArchitecture::ApprovedSoftwareSource::access;
+        }
         part <'HL-PRODUCT-CACHE-LISTENER'> listener : ActiveOwnerListener;
-        connection firstMember connect listener.dispatch to cache1.proxy.listener;
-        connection secondMember connect listener.dispatch to cache2.proxy.listener;
-        doc /* Connections expose possible listener/member paths, not concurrent ownership
+        connection <'HL-PRODUCT-CACHE-REQUEST'> 'Proxy requests'
+            connect 'Approved update clients'.access to listener.inbound;
+        connection <'HL-PRODUCT-CACHE-LISTENER-1'> firstMember
+            connect listener.dispatch to cache1.proxy.listener;
+        connection <'HL-PRODUCT-CACHE-LISTENER-2'> secondMember
+            connect listener.dispatch to cache2.proxy.listener;
+        connection <'HL-PRODUCT-CACHE-UPSTREAM-1'> 'Approved retrieval from cache-1'
+            connect cache1.proxy.outbound to 'Approved upstreams'.access;
+        connection <'HL-PRODUCT-CACHE-UPSTREAM-2'> 'Approved retrieval from cache-2'
+            connect cache2.proxy.outbound to 'Approved upstreams'.access;
+        doc /* Clients and upstreams bind to the existing intake boundary. Existing cache network
+            attachment is supplied by the reference external_edge input. Squid and keepalived are
+            installed on each example cache guest. The VIP may be owned by either member.
+            Connections expose possible listener/member paths, not concurrent ownership
             or load balancing. Per-member data is disposable; there is no shared cache-volume
             assumption. Existing mounted cache storage must retain its UUID and data; storage.yml
             inspects/validates before stopping Squid or preparing a device. Defaults alone allow

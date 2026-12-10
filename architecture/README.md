@@ -60,9 +60,12 @@ plus the three Ceph host-service, Proxmox and physical-host roles. It creates no
 The [configuration layout](../scripts/skyview/HomelabConfiguration.views.json) selects the reusable
 parameter contracts; worker and per-host OSD counts remain unknown in the selected baseline.
 
-Open [SkyView](http://127.0.0.1:8081) and choose **Homelab architecture (system and subsystems)**.
+Open [SkyView](http://127.0.0.1:8081) and choose **Homelab architecture (historical view review)**.
 System Overall opens by default. The [project-tree guide](../docs/04-development/skyview.md) locates
-three-host placement, reusable configuration design and the owning files.
+three-host placement, reusable configuration design and the owning files. Review the
+[controlled proxy pair](../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg) before deploying Stage 1.
+Use the [historical figure register](../docs/engineering/legacy-migration.md#november-27-figure-coverage)
+to trace each November 27 figure and find its remaining model or view work.
 Use the prepared project bundle described in the
 [publication guide](../docs/engineering/publication.md). Exported edits are proposals against their
 source revision; reconcile them into Git before regenerating. No automatic bidirectional semantic

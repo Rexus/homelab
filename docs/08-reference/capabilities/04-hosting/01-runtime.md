@@ -75,6 +75,9 @@ connections and restricted administration. These controls protect different part
 
 <a id="figure-boot-integrity"></a>
 
+Read the native [Boot integrity and recovery model](../../../../architecture/models/platform/PlatformBootIntegrity.sysml)
+for signed-boot admission, optional TPM-enrolled volume unlock and the planned restore checks.
+
 ![Boot integrity, authenticated services and protected key custody](../../diagrams/boot-integrity-key-protection.svg)
 
 *Figure: Conceptual security layers. Read the boot checks and service dependencies left to right.

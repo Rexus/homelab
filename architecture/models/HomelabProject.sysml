@@ -36,6 +36,7 @@ package HomelabProject {
     dependency <'HL-PROJECT-CAPABILITIES'> from project to HomelabCapabilityArchitecture;
     dependency <'HL-PROJECT-PLATFORM'> from project to PlatformLogicalArchitecture;
     dependency <'HL-PROJECT-PLATFORM-PRODUCT'> from project to PlatformProductArchitecture;
+    dependency <'HL-PROJECT-BOOT-INTEGRITY'> from project to PlatformBootIntegrity;
     dependency <'HL-PROJECT-CONTROL-PRODUCT'> from project to ControlServicesProductArchitecture;
     dependency <'HL-PROJECT-PLACEMENT-VIEW'> from project to HomelabPlacementViews;
     dependency <'HL-PROJECT-CONFIGURATION'> from project to PlatformConfiguration;

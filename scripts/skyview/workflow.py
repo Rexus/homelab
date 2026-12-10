@@ -25,14 +25,18 @@ WORK = ROOT / ".tmp/skyview"
 CONFIG = HERE / "Homelab.views.json"
 PLACEMENT_CONFIG = HERE / "HomelabPlacement.views.json"
 CONFIGURATION_CONFIG = HERE / "HomelabConfiguration.views.json"
+INTAKE_SOURCE = MODELS / "software-intake/SoftwareIntakeProductArchitecture.sysml"
+INTAKE_CONFIG = HERE / "SoftwareIntakeProxyPair.views.json"
 LOCK = HERE / "toolchain.lock.json"
 PROVENANCE = ROOT / "third-party/sysmod/source.json"
 NAMES = {"system-context": "HomelabSystemContext.svg", "system-overall": "HomelabSystemOverall.svg",
          "three-host-placement": "HomelabThreeHostPlacement.svg",
-         "configuration-design": "HomelabConfigurationDesign.svg"}
+         "configuration-design": "HomelabConfigurationDesign.svg",
+         "controlled-proxy-pair": "software-intake/SoftwareIntakeControlledProxyPair.svg"}
 VIEW_INPUTS = {"system-context": (RENDER_SOURCE, CONFIG), "system-overall": (RENDER_SOURCE, CONFIG),
                "three-host-placement": (PLACEMENT_SOURCE, PLACEMENT_CONFIG),
-               "configuration-design": (CONFIGURATION_SOURCE, CONFIGURATION_CONFIG)}
+               "configuration-design": (CONFIGURATION_SOURCE, CONFIGURATION_CONFIG),
+               "controlled-proxy-pair": (INTAKE_SOURCE, INTAKE_CONFIG)}
 
 
 def sha(data):
@@ -135,10 +139,11 @@ def validate(binary, toolchain, lock, source_bytes):
 def bundle_inputs(source_bytes):
     # Stream baseline blobs through Git and read only changed tracked files on the
     # working-tree filesystem. Native inputs and rendered outputs have their own gates.
+    generated = {(OUTPUT / output).relative_to(ROOT).as_posix()
+                 for output in (*NAMES.values(), "manifest.json")}
+
     def include(relative):
-        path = ROOT / relative
-        return path.suffix.lower() not in {".sysml", ".kerml"} and not (
-            path.parent == OUTPUT and path.name in {*NAMES.values(), "manifest.json"})
+        return Path(relative).suffix.lower() not in {".sysml", ".kerml"} and relative not in generated
 
     git = os.environ.get("HOMELAB_BUNDLE_GIT", "git")
     baseline = subprocess.check_output([git, "archive", "--format=zip", "HEAD"], cwd=ROOT, timeout=120)
@@ -162,7 +167,7 @@ def bundle_inputs(source_bytes):
         else:
             files.pop(relative, None)
 
-    manifest = {"version": 1, "name": "Homelab architecture (system and subsystems)",
+    manifest = {"version": 1, "name": "Homelab architecture (historical view review)",
                 "origin": {"kind": "upload"},
                 "defaultView": {"file": RENDER_SOURCE.relative_to(ROOT).as_posix(), "id": "system-overall"}}
     files[".skyview.project.json"] = encoded(manifest)
@@ -196,7 +201,8 @@ def publish(args):
         raise RuntimeError("Expected the native HomelabProject.sysml entry point and project sources")
     source_bytes = {p: normalized(p) for p in sources}
     source_snapshot = {p.relative_to(ROOT).as_posix(): sha(data) for p, data in source_bytes.items()}
-    presentation_paths = (CONFIG, PLACEMENT_CONFIG, CONFIGURATION_CONFIG, LOCK, Path(__file__),
+    layouts = tuple(dict.fromkeys(layout for _, layout in VIEW_INPUTS.values()))
+    presentation_paths = (*layouts, LOCK, Path(__file__),
                           HERE / "check_configurations.py", HERE / "selected_configurations.py",
                           HERE / "InspectConfiguration.java")
     presentation_snapshot = {p.relative_to(ROOT).as_posix(): sha(normalized(p)) for p in presentation_paths}
@@ -218,15 +224,14 @@ def publish(args):
     bundle_files = bundle_inputs(source_bytes)
     # Each saved view selects declarations in its owning source. The placement context
     # binds typed references to existing occurrences; it is not another operational model.
-    views = [*json.loads(CONFIG.read_text(encoding="utf-8"))["views"],
-             *json.loads(PLACEMENT_CONFIG.read_text(encoding="utf-8"))["views"],
-             *json.loads(CONFIGURATION_CONFIG.read_text(encoding="utf-8"))["views"]]
-    if len(views) != len(NAMES) or {v["id"] for v in views} != set(NAMES):
-        raise RuntimeError("Expected exactly the four context, overall, placement and configuration views")
+    views = [view for layout in layouts for view in json.loads(layout.read_text(encoding="utf-8"))["views"]]
+    if len(views) != len(NAMES) or {v["id"] for v in views} != set(NAMES) or set(NAMES) != set(VIEW_INPUTS):
+        raise RuntimeError("Saved view IDs do not match the publication registry")
     outputs = {}
     for view in views:
         native, config = VIEW_INPUTS[view["id"]]
         destination = WORK / NAMES[view["id"]]
+        destination.parent.mkdir(parents=True, exist_ok=True)
         destination.unlink(missing_ok=True)
         invoke([args.skyview, "render", "-in", str(native), "-views", str(config),
                 "-view", view["id"], "-out", str(destination)])
@@ -275,10 +280,11 @@ def publish(args):
             raise RuntimeError("Generated outputs are missing or stale: " + ", ".join(stale))
         print("PASS: native project validation and all generated views/manifest are current")
     else:
-        OUTPUT.mkdir(parents=True, exist_ok=True)
         for name, data in outputs.items():
-            (OUTPUT / name).write_bytes(data)
-        print("Published four real SkyView SVGs and their source/tool manifest")
+            published = OUTPUT / name
+            published.parent.mkdir(parents=True, exist_ok=True)
+            published.write_bytes(data)
+        print(f"Published {len(views)} SkyView SVGs and their source/tool manifest")
     bundle_files.update({(OUTPUT / name).relative_to(ROOT).as_posix(): data
                          for name, data in outputs.items()})
     bundle = prepare_bundle(bundle_files)

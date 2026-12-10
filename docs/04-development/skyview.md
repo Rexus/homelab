@@ -1,6 +1,6 @@
 # Homelab model in SkyView
 
-Open [SkyView](http://127.0.0.1:8081) and choose **Homelab architecture (system and subsystems)**
+Open [SkyView](http://127.0.0.1:8081) and choose **Homelab architecture (historical view review)**
 in **Default workspace**. The project root contains the Homelab tree, including
 `architecture/`, `docs/`, `AGENTS.md` and the implementation folders.
 
@@ -10,6 +10,10 @@ in **Default workspace**. The project root contains the Homelab tree, including
    use **models → views → HomelabPlacementViews.sysml → Diagrams → Homelab | Three-host placement**.
 3. For [reusable configuration design](../../architecture/generated/HomelabConfigurationDesign.svg),
    use **models → platform → PlatformConfiguration.sysml → Diagrams**.
+4. For the [Stage 1 proxy pair](../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg), use
+   **models → software-intake → SoftwareIntakeProductArchitecture.sysml → Diagrams**.
+   Select **Software Intake | Controlled proxy pair**. For boot trust and recovery, open
+   **models → platform → PlatformBootIntegrity.sysml** in **Code**.
 
 `architecture/models/views/HomelabViews.sysml` contains the native viewpoint and view declarations. Opening
 its automatic **Model diagram** shows those declarations; the saved architecture overview belongs
@@ -18,7 +22,7 @@ existing occurrences, with its own saved sidecar. They remain part of the same p
 
 Use the [current SkyView publication workflow](../engineering/publication.md) to prepare the native
 project ZIP, import a fresh project into the local workbench, edit saved layout, export proposals,
-validate and regenerate the four selected views. Git owns the accepted native model and standard
+validate and regenerate the selected views. Git owns the accepted native model and standard
 saved layouts. The project uses SkyView's default colours.
 
 `architecture/models/configurations/ThreeHostBaseline.sysml` selects the accepted counts and A/B/C slots.
@@ -29,7 +33,7 @@ screens, not deployed configurations or runtime resilience results.
 ## Whole-system review
 
 Start with System Overall, then follow these owning native files in the same project. Use **Code**
-to read the exact contracts and planned assessment criteria; the four curated views select their
+to read the exact contracts and planned assessment criteria; the curated views select their
 own structural questions and do not display every behavior or obligation.
 
 | Review question | Project file under `architecture/models/` |

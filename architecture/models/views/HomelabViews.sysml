@@ -49,6 +49,16 @@ package HomelabViews {
             Review zero acknowledged-write loss and few-minute Control recovery separately
             from model validity. Numeric deadline and runtime qualification remain open. */
     }
+    viewpoint def <'HL-VP-CONTROLLED-PROXY-PAIR'> ControlledProxyPairViewpoint {
+        doc /* Stage 1 operator concern. Which already-owned clients and approved upstreams connect
+            to the example Tier 2 cache pair, and where are the active-owner listener and independent
+            guest cache volumes? Distinguish reference placement, request path and commissioned evidence. */
+    }
+    viewpoint controlledProxyPairViewpoint : ControlledProxyPairViewpoint;
+    view <'HL-VIEW-CONTROLLED-PROXY-PAIR'> controlledProxyPair {
+        satisfy controlledProxyPairViewpoint;
+        expose SoftwareIntakeProductArchitecture::referenceExample;
+    }
     doc /* SkyView's shared-view sidecar selects concrete native identities and stores layout.
         Native viewpoints/views describe intent. Current renderer supports structural selections;
         it does not claim complete native view-filter execution or actor/use-case glyph support. */

@@ -9,7 +9,7 @@
     "architecture/models/HomelabCapabilityArchitecture.sysml": "b320aa7f02a7c314c88bc2769f083ee332691c54b131d58343fa5f7453842178",
     "architecture/models/HomelabConcept.sysml": "634c43eeae4499ae852b889488bf7124f18b8c7a0a74d5e3714c07d272ef35f2",
     "architecture/models/HomelabLogicalArchitecture.sysml": "1fd9f2234097b6be5abfb67091326b3a8744d88b8d57f7bad52dd2ab19467fa1",
-    "architecture/models/HomelabProject.sysml": "ed9790e4872dc830c2813a752a1a8ecbe83270a8f6a4f0dd84795dfcd9f37bc3",
+    "architecture/models/HomelabProject.sysml": "31c3798706e7d47dec64cd8a7c73241681270fd2062a71b6152a644ddbc193fe",
     "architecture/models/HomelabSystemSpecification.sysml": "7a14154ea969d937baed5a51c65838fbb21da1122fea1e0a834ac56cdab7a8de",
     "architecture/models/change-management/HomelabChangeFunctionalArchitecture.sysml": "17fd90ac815fe40a2861691de78ce5c479fbabfeff456a814f4baa56390adf57",
     "architecture/models/change-management/HomelabChangeUseCases.sysml": "b94c43ee662ee058e7ae9f2fe1aa54be2dcf3eb678ebb3f360e5b70a2b041636",
@@ -20,6 +20,7 @@
     "architecture/models/libraries/sysmod/SYSMOD.sysml": "e01cf9c1a9dda8386b231b4293a15a3c4344c324e1b8b7a039efb08b9e04cedd",
     "architecture/models/libraries/sysmod/SYSMOD15288.sysml": "32f9309460a91cc4c9a4ddeca3765e59c32a67d8c3a44a350e86481fdff77329",
     "architecture/models/platform/HomelabNetworkPolicy.sysml": "cd275ee9312940ad32630dcfa53907c57af4c46ef05540b03e13fe4c7ddbbd32",
+    "architecture/models/platform/PlatformBootIntegrity.sysml": "63310697bc3979bb071f9b069a96a9227fc45be1e4e48668654a5c64f8e3969f",
     "architecture/models/platform/PlatformConfiguration.sysml": "2bb7856f6c4f68f6017b29ea370f541af539e40d310ef4adf2023b65ec189dc6",
     "architecture/models/platform/PlatformLogicalArchitecture.sysml": "05aa7c9f5c35cefd605851b7d01fded5fd40dc5de860b62a96ef624fd32be1a2",
     "architecture/models/platform/PlatformProductArchitecture.sysml": "8cffcf00fa6fcac68ad781abc026fa8e3b620985e6009b52d1b3ffbbddd1c5b2",
@@ -32,7 +33,7 @@
     "architecture/models/software-delivery/HomelabDeliveryIntegration.sysml": "2ee3e5e8a7c5847ccfde5c07fdfda554be58c0c7f8ed4b40222c28de8806c7e8",
     "architecture/models/software-intake/SoftwareIntakeFunctionalArchitecture.sysml": "67a105422013ff0fa2f2266fa732a5591e69479a3f53d28f6716103f358facb8",
     "architecture/models/software-intake/SoftwareIntakeLogicalArchitecture.sysml": "2ec7891e05e3390b631c2ab4e80c177b45f6d16167b97cda371276308bfcc708",
-    "architecture/models/software-intake/SoftwareIntakeProductArchitecture.sysml": "56a13a859a197f5bd4467cebf1d9896b5ee431dd1c5726a64e5cea9c7876b99f",
+    "architecture/models/software-intake/SoftwareIntakeProductArchitecture.sysml": "51f848b317f81312a2d3b2d5ebf58e5d3135273b1ee6de3e5f1042f406511d20",
     "architecture/models/software-intake/SoftwareIntakeRequirements.sysml": "9de8a8671f472d36655accdb1b5875282c495520cf46a1e0c25dc2420720a150",
     "architecture/models/software-intake/SoftwareIntakeUseCases.sysml": "73e5458dea620f4a8596ffa5b53406d0a3ca1cee0e89e39ef848f072b32e0579",
     "architecture/models/software-intake/SoftwareIntakeVerificationCases.sysml": "3c01f6e83970ade8fabf8d6eb07ea1a7ec4aa4ae4daac25c5c41cadb9f4c19cd",
@@ -41,7 +42,7 @@
     "architecture/models/trust/HomelabCertificateEnrollment.sysml": "c02bc1716f0e3e65fba088707cdc249542239079d24652460a85d8cb1905ff8b",
     "architecture/models/trust/HomelabSecretAccess.sysml": "3be34ad2c316cd03d813553ccd4dcd519aa26f19480c1ab64368ca47d146f259",
     "architecture/models/views/HomelabPlacementViews.sysml": "b2fb8a344500ef37e32035575762d5a093e959072225cec172f4a4bec405f79c",
-    "architecture/models/views/HomelabViews.sysml": "6f519c89955f51935603f642ec9419a81945be7b893fc6beec9cfe01db5155e2"
+    "architecture/models/views/HomelabViews.sysml": "ce3318a3201c6427874b14fa788dbddd411e79447c9019ff956161179b2a4a83"
   },
   "renderInput": {
     "path": "architecture/models/HomelabLogicalArchitecture.sysml",
@@ -57,8 +58,9 @@
     "scripts/skyview/Homelab.views.json": "1de7f8e8028477517394586a23415697ea48e982b689e7cba538aee3757e34dd",
     "scripts/skyview/HomelabPlacement.views.json": "18228e2b02ca959a73a18bb972febbf88b8ca42ca0bc9faa2d53aac4099c8872",
     "scripts/skyview/HomelabConfiguration.views.json": "21953b14d89174d608af4ed2744cd76794870c5daf6e5fa8c043898e63f17622",
+    "scripts/skyview/SoftwareIntakeProxyPair.views.json": "9c2997cfc85995b164c1647cf46f88f25923b699b5462edbebaeee70a0391a32",
     "scripts/skyview/toolchain.lock.json": "60d38f58a08421b924f20c2f2c3e350b2fa1ae18b3817cfe97034db182d7c163",
-    "scripts/skyview/workflow.py": "2466e0acbb0bb46e505c9cfde4aeee6d569217c6cc1119e3e782f35dbb77bba4",
+    "scripts/skyview/workflow.py": "d0be5b2f0383fdf1e2066d8ada79e89e6b058968ee0af4e3cb36009511bfdac5",
     "scripts/skyview/check_configurations.py": "20d07ea28fe9844ccd131d6f6d05f8a9c678c97e504733a69ce9e6c05616817c",
     "scripts/skyview/selected_configurations.py": "31c95ad979a373ce6739840cbd2cd564ae11bd72a49945f0c420996ba56ff2da",
     "scripts/skyview/InspectConfiguration.java": "1a2fcb6e0560432caddcd081c54c90fe83bbf696d07b7fd6c7ccc8d2ea79722e"
@@ -71,8 +73,8 @@
   },
   "nativeValidation": {
     "status": "passed",
-    "filesChecked": 36,
-    "sourceSHA256": "3151afa8af9074f3a11f90d994ae1e78fdb0df4217133969dea8855905dfe92b",
+    "filesChecked": 37,
+    "sourceSHA256": "d9fba5bab3925b8d4101e12139a5d7f4aff220daac82660ed1704725e7a13422",
     "standardsRelease": "2026-04",
     "lockSHA256": "045e140dae7f5fc36939818a8e581fd7a4f4f7ae32d9c109586fc5f441942564",
     "adapterSHA256": "210c447e2d8583c37129e6aaaa933fe9393336fde9b62ce5960b5bf643991f7c",
@@ -85,13 +87,13 @@
     "scope": "Selected specified native predicates and bounded declared placement consistency",
     "selectedConfiguration": "ThreeHostBaseline::configuration",
     "completeConfigurationQualification": "not established",
-    "modelSourcesSHA256": "0b6e13fd60243c3ba884a9f72a7f016e4fe37aadc32f6c40096932923ac6e666",
-    "modelFiles": 36,
+    "modelSourcesSHA256": "a7a2451121d3e5a84a2ea3d298f169ccccd2e7f4e064ab947a6f062242fd28a3",
+    "modelFiles": 37,
     "sourceHashes": {
       "HomelabCapabilityArchitecture.sysml": "b320aa7f02a7c314c88bc2769f083ee332691c54b131d58343fa5f7453842178",
       "HomelabConcept.sysml": "634c43eeae4499ae852b889488bf7124f18b8c7a0a74d5e3714c07d272ef35f2",
       "HomelabLogicalArchitecture.sysml": "1fd9f2234097b6be5abfb67091326b3a8744d88b8d57f7bad52dd2ab19467fa1",
-      "HomelabProject.sysml": "ed9790e4872dc830c2813a752a1a8ecbe83270a8f6a4f0dd84795dfcd9f37bc3",
+      "HomelabProject.sysml": "31c3798706e7d47dec64cd8a7c73241681270fd2062a71b6152a644ddbc193fe",
       "HomelabSystemSpecification.sysml": "7a14154ea969d937baed5a51c65838fbb21da1122fea1e0a834ac56cdab7a8de",
       "change-management/HomelabChangeFunctionalArchitecture.sysml": "17fd90ac815fe40a2861691de78ce5c479fbabfeff456a814f4baa56390adf57",
       "change-management/HomelabChangeUseCases.sysml": "b94c43ee662ee058e7ae9f2fe1aa54be2dcf3eb678ebb3f360e5b70a2b041636",
@@ -102,6 +104,7 @@
       "libraries/sysmod/SYSMOD.sysml": "e01cf9c1a9dda8386b231b4293a15a3c4344c324e1b8b7a039efb08b9e04cedd",
       "libraries/sysmod/SYSMOD15288.sysml": "32f9309460a91cc4c9a4ddeca3765e59c32a67d8c3a44a350e86481fdff77329",
       "platform/HomelabNetworkPolicy.sysml": "cd275ee9312940ad32630dcfa53907c57af4c46ef05540b03e13fe4c7ddbbd32",
+      "platform/PlatformBootIntegrity.sysml": "63310697bc3979bb071f9b069a96a9227fc45be1e4e48668654a5c64f8e3969f",
       "platform/PlatformConfiguration.sysml": "2bb7856f6c4f68f6017b29ea370f541af539e40d310ef4adf2023b65ec189dc6",
       "platform/PlatformLogicalArchitecture.sysml": "05aa7c9f5c35cefd605851b7d01fded5fd40dc5de860b62a96ef624fd32be1a2",
       "platform/PlatformProductArchitecture.sysml": "8cffcf00fa6fcac68ad781abc026fa8e3b620985e6009b52d1b3ffbbddd1c5b2",
@@ -114,7 +117,7 @@
       "software-delivery/HomelabDeliveryIntegration.sysml": "2ee3e5e8a7c5847ccfde5c07fdfda554be58c0c7f8ed4b40222c28de8806c7e8",
       "software-intake/SoftwareIntakeFunctionalArchitecture.sysml": "67a105422013ff0fa2f2266fa732a5591e69479a3f53d28f6716103f358facb8",
       "software-intake/SoftwareIntakeLogicalArchitecture.sysml": "2ec7891e05e3390b631c2ab4e80c177b45f6d16167b97cda371276308bfcc708",
-      "software-intake/SoftwareIntakeProductArchitecture.sysml": "56a13a859a197f5bd4467cebf1d9896b5ee431dd1c5726a64e5cea9c7876b99f",
+      "software-intake/SoftwareIntakeProductArchitecture.sysml": "51f848b317f81312a2d3b2d5ebf58e5d3135273b1ee6de3e5f1042f406511d20",
       "software-intake/SoftwareIntakeRequirements.sysml": "9de8a8671f472d36655accdb1b5875282c495520cf46a1e0c25dc2420720a150",
       "software-intake/SoftwareIntakeUseCases.sysml": "73e5458dea620f4a8596ffa5b53406d0a3ca1cee0e89e39ef848f072b32e0579",
       "software-intake/SoftwareIntakeVerificationCases.sysml": "3c01f6e83970ade8fabf8d6eb07ea1a7ec4aa4ae4daac25c5c41cadb9f4c19cd",
@@ -123,7 +126,7 @@
       "trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml": "c7e91cb691230a6162dcf0bd515bb7df610648c20e06c6d0e3eed4a37329c53a",
       "trust-and-evidence/HomelabTrustAndEvidenceVerification.sysml": "65fe79e1096b5757e2cb7ce20fbc5884a2294312d36102c3c15c7f06a9f31b96",
       "views/HomelabPlacementViews.sysml": "b2fb8a344500ef37e32035575762d5a093e959072225cec172f4a4bec405f79c",
-      "views/HomelabViews.sysml": "6f519c89955f51935603f642ec9419a81945be7b893fc6beec9cfe01db5155e2"
+      "views/HomelabViews.sysml": "ce3318a3201c6427874b14fa788dbddd411e79447c9019ff956161179b2a4a83"
     },
     "nativeOutcomes": {
       "platformCounts": true,
@@ -362,6 +365,17 @@
       },
       "selection": "scripts/skyview/HomelabConfiguration.views.json",
       "sha256": "ff1559120ff029d2b90b9d37cf6091efbf1685c403c5596c58e9dc2a9c21f731"
+    },
+    {
+      "id": "controlled-proxy-pair",
+      "subject": "HL-PRODUCT-CACHE-EXAMPLE",
+      "output": "software-intake/SoftwareIntakeControlledProxyPair.svg",
+      "renderInput": {
+        "path": "architecture/models/software-intake/SoftwareIntakeProductArchitecture.sysml",
+        "sha256": "51f848b317f81312a2d3b2d5ebf58e5d3135273b1ee6de3e5f1042f406511d20"
+      },
+      "selection": "scripts/skyview/SoftwareIntakeProxyPair.views.json",
+      "sha256": "f5e56d32ce729734333b661c42ba72e3379e754e9987c3bf77d26e82c066f223"
     }
   ]
 }
