@@ -109,7 +109,7 @@ class StageContracts(TierRepositoryTestCase):
             self.assertIn("../stage-03-logging/README.md", issuer)
             migration = docs / "05-operations/03-cryptography/hardware-migration.md"
             self.assertTrue(migration.is_file())
-            self.assertFalse((docs / "01-architecture/cryptography/hardware-migration.md").exists())
+            self.assertFalse((docs / "08-reference/capabilities/cryptography/hardware-migration.md").exists())
             self.assertIn('id="qualify-and-roll-over"', migration.read_text())
             alternative = (docs / "03-deployment/stage-08-observability/step-1b-dedicated-vms.md").read_text()
             self.assertIn("README.md#step-13-extend-infrastructure-collection", alternative)

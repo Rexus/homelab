@@ -1,7 +1,7 @@
 # Development
 
 Start with the repository that owns the change. Follow its inputs, execution code
-and checks; use the [architecture](../01-architecture/README.md) when changing a design boundary.
+and checks; use the [native architecture](../../architecture/README.md) when changing a design boundary.
 
 ## Which repository?
 
@@ -89,10 +89,10 @@ The collection directory is not itself a Git repository.
 | Prepare a checkout for development | [Local setup](local-setup.md) |
 | Work before hosted source control exists | [Private repository workflow](repository-workflow.md) |
 | Change a diagram alongside its code | [Diagram conventions](diagrams.md) |
-| Navigate MBSE sources and views | [Model map](../01-architecture/model-map.md) |
-| Publish and review the model in SysON | [SysON workflow](syson.md) |
-| Reconcile model/code changes and assess requirements | [Model development workflow](model-change-workflow.md) |
-| Trace software-intake design into IaC | [Connected model](../01-architecture/07-software-intake/02-connected-model.md) |
+| Navigate MBSE sources and views | [Architecture foundation](../../architecture/README.md) |
+| Design and publish views with SkyView | [SkyView guide](skyview.md) and [publication workflow](../engineering/publication.md) |
+| Reconcile model/code changes and assess evidence | [Implementation bindings](../engineering/implementation-binding.md) |
+| Understand verification scope and gaps | [Verification strategy](../engineering/verification.md) |
 
 ## Fast change loop
 
@@ -125,6 +125,8 @@ bash scripts/init-tier-repos.sh --dry-run
 | Test dependencies, native tools and evidence | [Testing](testing.md) |
 | Publishing and secret checks | [Secret scanning](secret-scanning.md) |
 | Project-owned records and upstream references | [Project documentation](project-documentation.md) |
-| Preserved architecture alternatives | [Design coverage](design-coverage.md) |
+| Capability choices and supported implementation paths | [Capability references](../08-reference/capabilities/README.md) and [implementation support](../08-reference/implementation-support.md) |
 
-[Requirement results and CI](requirement-reporting.md): actual scoped verdicts, retained attempts and freshness gates.
+[Verification strategy](../engineering/verification.md) distinguishes native-model checks, retained
+implementation tests and unperformed site acceptance. Use the current
+[model-to-implementation workflow](../engineering/implementation-binding.md) when reviewing a change.

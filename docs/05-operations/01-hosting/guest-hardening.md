@@ -12,7 +12,7 @@ explicit maintenance procedure before changing boot hardware or introducing a ne
 
 *Figure: The selected controls protect different parts of an installation. Verify signed startup,
 service access and each enrolled key consumer separately; retain recovery outside their failure domain.
-The [architecture view](../../01-architecture/04-hosting/01-runtime.md#figure-boot-integrity) explains
+The [architecture view](../../08-reference/capabilities/04-hosting/01-runtime.md#figure-boot-integrity) explains
 the relationships. A vTPM remains controlled by the hypervisor; HSM integration and TPM disk unlock
 are selected capabilities, not consequences of enabling Secure Boot.*
 

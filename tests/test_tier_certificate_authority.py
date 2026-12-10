@@ -9,7 +9,7 @@ class CertificateAuthorityContracts(TierRepositoryTestCase):
     def test_design_and_generated_reference_preserve_separate_ca_functions(self):
         self.generate()
         for docs in (UPSTREAM / 'docs', self.root / 'verify-architecture/docs/auto-docs'):
-            design = (docs / '01-architecture/08-cryptography/01-certificate-authority.md').read_text()
+            design = (docs / '08-reference/capabilities/08-cryptography/01-certificate-authority.md').read_text()
             for expected in ('OpenXPKI Community', 'permanent infrastructure issuer',
                              'Enterprise-only', 'acme2certifier', 'DataVault', 'missing signing identity'):
                 self.assertIn(expected, design)
@@ -19,12 +19,12 @@ class CertificateAuthorityContracts(TierRepositoryTestCase):
             self.assertRegex(design, r'(?:block:T0|subgraph T0)\b')
             self.assertIn('Authorized subordinate signing; no network route', design)
             self.assertIn('Vault remains a secret service', design)
-            reference = (docs / '01-architecture/03-reference-platform.md').read_text()
+            reference = (docs / '08-reference/capabilities/03-reference-platform.md').read_text()
             self.assertIn('OpenXPKI Community', reference)
             self.assertIn('08-cryptography/README.md#completed-design', reference)
             self.assertIn('08-cryptography/01-certificate-authority.md#enrollment-and-publication', reference)
             self.assertIn('FreeIPA retains its own identity CA', design)
-            overview = (docs / '01-architecture/08-cryptography/README.md').read_text()
+            overview = (docs / '08-reference/capabilities/08-cryptography/README.md').read_text()
             self.assertIn('Optional application CA', overview)
             self.assertIn('Optional lab CA', overview)
             self.assertIn('do not automatically chain to', overview)

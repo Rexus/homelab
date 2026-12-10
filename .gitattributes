@@ -1,4 +1,13 @@
 # Source-tier commands must also work from Windows checkouts through WSL.
 *.sh text eol=lf
+*.sysml text eol=lf
+# Preserve exact renderer bytes, including embedded stylesheet line endings.
+architecture/generated/*.svg -text
+architecture/generated/**/*.svg -text
+scripts/skyview/*.json text eol=lf
+scripts/skyview/*.py text eol=lf
+scripts/skyview/*.java text eol=lf
+third-party/sysmod/LICENSE text eol=lf
+third-party/sysmod/*.patch text eol=lf
 .deployment-setups text eol=lf
 tier-0/templates/offline-root/clca.cfg.example text eol=lf

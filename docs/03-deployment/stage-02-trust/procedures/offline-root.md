@@ -281,7 +281,7 @@ Keep the public files until Step 12 publishes them. No subordinate CSR exists ye
 
 The publication URL receives signed public objects only. Independently distribute the accepted
 root fingerprint/trust anchor, then verify certificate/CRL retrieval before accepting issuance.
-The [signing exchange](../../../01-architecture/08-cryptography/01-certificate-authority.md#figure-root-signing-exchange)
+The [signing exchange](../../../08-reference/capabilities/08-cryptography/01-certificate-authority.md#figure-root-signing-exchange)
 shows the CSR, signed issuer certificate and public root objects; no private signing key is published.
 Later ceremonies and host/tool updates follow [ORCA operations](../../../05-operations/03-cryptography/offline-root.md).
 

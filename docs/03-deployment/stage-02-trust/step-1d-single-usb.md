@@ -10,7 +10,7 @@ commissioning and independent recovery remain custodial work. No provider-pool V
 **Branch from:** [Step 1](README.md#step-1-prepare-issuer-and-key-custody), before production keys.
 **Change:** protect the issuer's original key in one local USB device.
 **Return:** [action 10b](README.md#step-10-prepare-the-issuing-request) for the hardware-key CSR,
-then action 11 signing. **Design:** [custody choices](../../01-architecture/08-cryptography/03-hsm-selection.md).
+then action 11 signing. **Design:** [custody choices](../../08-reference/capabilities/08-cryptography/03-hsm-selection.md).
 
 **First installation:** complete device commissioning in action 1 now. Initialize and edit the USB
 attachment in action 2 before [Stage 2 action 4](README.md#step-4-provision-the-issuer-and-attached-storage),

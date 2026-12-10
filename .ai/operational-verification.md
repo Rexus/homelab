@@ -129,7 +129,7 @@ review local overrides and the refresh report before accepting existing TLS conf
 snapshots/accounts/audit, independent backup storage and external dead-man alerts
 before these checks. Device-native and Kubernetes collector variants require their
 selected integrations. Do not pass this section with only the local receiver.
-Select [A: NAS-backed or B: retention-locked](../docs/01-architecture/11-operations/02-log-retention.md)
+Select [A: NAS-backed or B: retention-locked](../docs/08-reference/capabilities/11-operations/02-log-retention.md)
 and record trusted administrators. One homelab operator may hold all roles under A
 using separate credentials; this does not claim protection against that administrator.
 **Procedure:** [fault/restore drill](../docs/05-operations/06-resilience/logging-drill.md).

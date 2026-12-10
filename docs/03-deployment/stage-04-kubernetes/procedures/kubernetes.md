@@ -3,7 +3,7 @@
 **Working repository:** the cluster owner's `<prefix>-tier-0`, `<prefix>-tier-1`
 or `<prefix>-tier-2` (source: matching `tier-N/`). Stage 4 uses Tier 0.
 
-**Design:** [cluster runtime variants](../../../01-architecture/04-hosting/README.md).
+**Design:** [cluster runtime variants](../../../08-reference/capabilities/04-hosting/README.md).
 
 The goal is an independently recoverable Kubernetes cluster on Proxmox.
 Tier 0 uses it for control services; Tier 1 can use a separate cluster for
@@ -133,10 +133,10 @@ Shared procedures do not justify copying Tier 0 credentials or privileges into a
 
 ## Continue reading
 
-- [Cluster topology](../../../01-architecture/04-hosting/03-kubernetes.md)
-- [Delivery controller choices](../../../01-architecture/10-delivery/02-controllers.md)
+- [Cluster topology](../../../08-reference/capabilities/04-hosting/03-kubernetes.md)
+- [Delivery controller choices](../../../08-reference/capabilities/10-delivery/02-controllers.md)
 - [Application-platform choices](../../stage-07-delivery/procedures/platform-cluster.md)
-- [Tier ownership and recovery](../../../01-architecture/02-organization/01-tier-ownership.md)
+- [Tier ownership and recovery](../../../08-reference/capabilities/02-organization/01-tier-ownership.md)
 - [Cluster implementation and state](talos-terraform.md#state-and-lifecycle)
 
 ## References

@@ -87,9 +87,9 @@ README/prose differences are omitted; project documents stay protected.
 | --- | --- |
 | Documentation map | [Documentation](docs/README.md) |
 | Names, tags, VMIDs and network allocations | [Conventions](docs/02-conventions/README.md) |
-| Platform design | [System Overall and subsystem folders](architecture/README.md), then [ownership and capability views](docs/01-architecture/README.md) |
-| Navigate models and implementation traces | [Connected architecture](architecture/README.md) and [platform coverage](docs/01-architecture/model-map.md) |
-| Networks and VLANs | [Network map](docs/01-architecture/05-networking/README.md) |
+| Platform design | [SysML v2 architecture and System Overall](architecture/README.md) |
+| Work on models and implementation traces | [Engineering profile](docs/engineering/methodology.md) and [bindings](docs/engineering/implementation-binding.md) |
+| Networks and VLANs | [Network map](docs/08-reference/capabilities/05-networking/README.md) |
 | Choose a deployment | [Reader paths](docs/06-paths/README.md) |
 | Run, plan, or destroy | [Repository scripts](docs/08-reference/repository-scripts.md) |
 | Back up or recover a VM, host or platform | [Operations and recovery](docs/05-operations/README.md) |
@@ -97,10 +97,16 @@ README/prose differences are omitted; project documents stay protected.
 | Handle secrets | [Secret strategy](docs/05-operations/03-cryptography/secret-handling.md) |
 | Deploy private PKI and public HTTPS | [Software-backed PKI](docs/03-deployment/stage-02-trust/procedures/software-pki.md) |
 
+The [architecture model](architecture/README.md) owns Homelab's to-be design. The
+[migration audit](docs/engineering/legacy-migration.md) tracks recovered contracts and preserved
+sources. The [readiness review](docs/engineering/readiness-review.md) records the baseline checks
+and the work still open for commissioning.
+
 ## Repository Structure
 
-- `architecture/models/`: System Overall, nested subsystem overviews and connected model sources
-- `docs/01-architecture/`: foundational capabilities, platform relationships and implementation variants
+- `architecture/`: authoritative SysML v2 models and generated architecture views
+- `docs/engineering/`: method, model conventions, verification and view publication
+- `docs/08-reference/capabilities/`: retained implementation capability references and variants
 - `docs/02-conventions/`: naming and allocation conventions
 - `docs/03-deployment/`, `docs/04-development/`, `docs/05-operations/`: installation, code and operations
 - `docs/06-paths/`, `docs/07-decisions/`, `docs/08-reference/`: checklists, decisions and exact contracts

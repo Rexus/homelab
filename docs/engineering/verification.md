@@ -1,0 +1,220 @@
+# Verification and validation strategy
+
+Model validity, design credibility, implementation verification and fitness for use are separate
+claims. This foundation supplies design intent and a verification plan; it does not certify a site.
+
+## Contents
+
+- [Gates](#gates)
+- [Current requirement coverage](#current-requirement-coverage)
+- [Configuration screening](#configuration-screening)
+- [Scenario coverage](#scenario-coverage)
+- [Evidence and baselines](#evidence-and-baselines)
+- [Next validation increment](#next-validation-increment)
+
+## Gates
+
+1. **Native model:** lint all authored sources and imported SYSMOD with the pinned pilot/parser and
+   official libraries. Report unsupported constructs, unresolved references, typing and native errors.
+   Keep third-party library warnings distinct. Tolerant inspection is not validation.
+2. **Semantic review:** examine definitions/usages, ownership, interface payloads, endpoint direction,
+   allocations, requirement subject and verification objective. A parsed model can still be wrong.
+3. **Publication:** regenerate with the pinned SkyView renderer and compare the selected identities,
+   typed relationships, source/layout hashes and output bytes. Inspect actual rendered placement and
+   reader routes. Test an unresolved selection in an isolated copy; the exporter must reject it.
+4. **Implementation:** for an implementation change, follow applicable native intent into actual IaC,
+   policy, consumers and operating paths. Run checks that exercise the relevant acceptance criteria.
+   A source inspection cannot establish a successful login during loss of a service.
+5. **Site verification:** separately authorize disruptive experiments; record inputs, environment,
+   procedure, newest verdict and observations. No unrecorded or unexecuted case receives a pass.
+6. **Validation:** the owner evaluates whether intended maintenance and recovery scenarios solve
+   the original need. Native concern framing and traceability alone cannot establish fitness for use.
+
+## Current requirement coverage
+
+The native requirement constraints, subjects, `verify` objectives and case setup/action/acceptance
+own the obligations and their planned assessment. The links below locate those owners; this guide
+does not restate requirement text or maintain a separate trace inventory.
+
+| Native scope | Requirement source | Assessment source | Current evidence |
+| --- | --- | --- | --- |
+| Operating independence | [System specification](../../architecture/models/specification/HomelabSystemSpecification.sysml) | [Homelab cases](../../architecture/models/verification/HomelabVerificationCases.sysml), including `HL-VC-TIER0-INDEPENDENCE` | Not executed; site Identity probes and loss window unresolved |
+| Tier recovery | [Recovery requirements](../../architecture/models/specification/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/models/verification/HomelabRecoveryVerificationCases.sysml), `HL-VC-TIER0-RECOVERY` and `HL-VC-TIER1-RECOVERY` | Not executed; commissioned subjects, independent inputs and accepted recovery procedures remain unqualified |
+| Control write durability, `HL-REQ-CONTROL-WRITES` | [Recovery requirements](../../architecture/models/specification/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/models/verification/HomelabRecoveryVerificationCases.sysml), `HL-VC-CONTROL-WRITES` | Not executed; complete dataset/success-boundary coverage, durable flushes and safe promotion/fencing remain unqualified |
+| Independent receipt for audit-required Control writes, `HL-REQ-CONTROL-AUDIT-RECEIPT` | [Recovery requirements](../../architecture/models/specification/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/models/verification/HomelabRecoveryVerificationCases.sysml), `HL-VC-CONTROL-AUDIT-RECEIPT` | Planned; observe the durable state, corresponding independent logging receipt and subsequent client success across host loss, retries and recovery |
+| KaaS host loss, `HL-REQ-KAAS-HOST-LOSS` | [Recovery requirements](../../architecture/models/specification/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/models/verification/HomelabRecoveryVerificationCases.sysml), `HL-VC-KAAS-HOST-LOSS` | Not executed; placement, endpoints, surviving capacity and numeric timing acceptance remain open |
+| Control/Lab independence, `HL-REQ-CONTROL-LAB-INDEPENDENCE` | [Recovery requirements](../../architecture/models/specification/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/models/verification/HomelabRecoveryVerificationCases.sysml), `HL-VC-CONTROL-LAB-LOSS` | Not executed; commissioned Control probes and independent startup/recovery inputs remain unqualified |
+| Recovered intake guardrails | [Intake requirements](../../architecture/models/specification/SoftwareIntakeRequirements.sysml) | [Intake cases](../../architecture/models/verification/SoftwareIntakeVerificationCases.sysml) | No fresh runtime assessment; isolated fixtures are candidate bindings, while deployed egress, custody and successful TLS routes need separate evidence |
+
+All new runtime assessments remain **not executed**. Model capture, source inspection and a native
+verification objective do not establish fulfillment. No migration adds a satisfaction assertion.
+
+Older software-intake assessments belong to the retired model and their original revisions. They
+are historical evidence, not fresh passes for these new identities or for live operation. Preserve
+them with provenance outside the new active model path; do not relabel or aggregate them as current.
+
+## Configuration screening
+
+`HL-VC-CONFIGURATION` in the [recovery cases](../../architecture/models/verification/HomelabRecoveryVerificationCases.sysml)
+assesses the [reusable configuration predicates](../../architecture/models/architecture/logical/platform/PlatformConfiguration.sysml).
+Its native baseline-coverage dependency identifies
+[ThreeHostBaseline](../../architecture/models/configurations/ThreeHostBaseline.sysml). This is an
+analytical configuration assessment with its own subject, not a requirement `verify` claim or a
+runtime host-loss/write-durability result.
+
+Use the actual native predicates with recorded input vectors: the illustrative twenty-host case
+keeps three voters and a selected three-host storage subset, while two-host cases are ineligible
+for the stated one-host-loss guards. These inputs are analytical examples, not additional accepted
+deployments. Selected baseline worker/OSD counts remain unknown; illustrative positive OSD values
+cannot fill those gaps. Canonical ascending storage-host indices and aligned OSD/copy vectors are
+part of the input contract; unsorted input is noncanonical, not proof of unsafe physical topology.
+
+Historically, all 20 maintained predicate examples passed in two fresh-process runs (18 plus two added count
+variations), each with zero native diagnostics. This is not a single 20-case execution. The retained
+`.tmp/skyview/configuration-checks/verified-18-plus-2-union.json` checks every observed input/outcome
+against the current case file and records both runs, input hashes, driver identity and policy source
+SHA256 `8e1fe69db41878e13697e2f33283dcdea424cab59c3492a1aebe6be8764933bb`.
+The additional cases exercise five voters over three hosts and five replicas over twenty storage
+hosts. Preserve evaluator, model and input revisions, expected/observed results and failed attempts.
+Native parsing, binding inspection and predicate evaluation are separate checks; none qualifies
+capacity, real CRUSH placement, media flushes, fencing or service recovery.
+
+The [configuration checker](../../scripts/skyview/check_configurations.py) now has two distinct modes.
+`selected` loads the complete native project and invokes its actual predicates on selected feature
+paths; a read-only official-AST adapter inspects collection membership and allocations. It compares
+the declared KaaS/monitor vectors with their resolved physical-host slots and checks the named
+three-host stateful placements. The physical-host tuple is ordered; a vector alone cannot prove
+actual placement. Publication invokes this selected gate and refuses failed/unavailable assessment
+before writing exports. It records the bounded result in the generated manifest.
+
+Worker/OSD inputs still unselected are reported explicitly. A passing specified-input/placement
+screen is partial qualification, not acceptance of those unknown fields, capacity, real Ceph copies,
+arbitrary configured deployments or runtime resilience. Materially different parameter configurations
+are analytical unless their actual populations and assignments have also been assessed.
+
+Run the maintained checker in Linux. Reuse `SKYVIEW_BIN` and `SKYVIEW_SYSML_HOME` from the
+[publication setup](publication.md#publish-and-check), and select the exact pinned native adapter:
+
+```sh
+export SKYVIEW_NATIVE_ADAPTER=/path/to/pinned/SkyViewValidator.java
+python3 scripts/skyview/check_configurations.py --mode selected
+python3 scripts/skyview/check_configurations.py --mode examples
+```
+
+[configuration-cases.json](../../scripts/skyview/configuration-cases.json) supplies 20 separate argument/expected
+outcome vectors; the owning SysML supplies every formula. The checker verifies the launcher,
+standards and adapter pins, uses a fresh official evaluator process per case, and writes
+`.tmp/skyview/configuration-checks/<run>/report.json` with input/model/tool hashes and actual results.
+It rejects unavailable, non-Boolean or unexpected evaluation; a passing report does not validate
+the complete project or fill the baseline's unknown worker/OSD inputs.
+
+Selected reports are retained under ignored `.tmp/skyview/selected-configuration/`, with the newest
+attempt at `.tmp/skyview/selected-configuration.json`. The owned Java adapter reads the official AST
+and delegates predicate evaluation to the exact pinned native adapter; it contains no copied policy
+formula or alternate SysML parser. Preserve meaningful negative controls: invalid selected values,
+vectors that disagree with actual allocations and refusal by the publication entry point. The
+[readiness review](readiness-review.md) records current results and their scope.
+
+The factored policy's 20 literal examples passed again in one fresh run, each with zero native
+diagnostics and unchanged policy input. Evidence:
+`.tmp/skyview/configuration-checks/20261205T211029.157816Z/report.json`, policy SHA256
+`2bb7856f6c4f68f6017b29ea370f541af539e40d310ef4adf2023b65ec189dc6`.
+This current regression result remains separate from the selected-baseline assessment.
+
+## Scenario coverage
+
+The [published service access case](../../architecture/models/specification/HomelabServiceAccess.sysml)
+covers scoped entry, identity validation and service-local authorization, including refusal. The
+[artifact supply case](../../architecture/models/architecture/functional/HomelabArtifactSupply.sysml)
+covers scoped publication/pull and retrieval of the same approved artifact identity. Both are
+planned assessments. They select neither a commissioned listener nor a live registry result.
+
+The [migration cases](legacy-migration.md#migration-coverage-review) add planned observations for
+network admission, tenant isolation, exact release outcomes, certificate enrollment, scoped secret
+access and loss of the monitor itself. The architecture links each case to its implementation
+owners. Site configuration, credential and fault observations remain open.
+
+The [Control write coverage](../../architecture/models/verification/HomelabControlWriteCoverage.sysml)
+maps reference owners and successful-write observations into `HL-VC-CONTROL-WRITES`. Its directory,
+issuer, infrastructure state and logging entries expose the cases the PostgreSQL/Vault proposal
+cannot cover by itself. Site inventory, storage and failover evidence remain open. The existing
+bounded-loss logging profile is explicit and cannot establish the zero acknowledged-loss target.
+The [logging contract](../../architecture/models/architecture/logical/HomelabTrustAndEvidenceContracts.sysml)
+defines a separate durable receipt for the committed terminal outcome. The planned audit case
+correlates it with the original operation and checks recovery of a committed outcome still waiting
+for a receipt. The current logging pipeline has no qualified end-to-end receipt.
+
+The [change scenarios](../../architecture/models/specification/HomelabChangeUseCases.sysml) connect
+capacity/create/resize, Tier 0 baseline publication, consumer node maintenance and target release
+to the same [native guarded functions](../../architecture/models/architecture/functional/HomelabChangeFunctionalArchitecture.sysml).
+The [change assessments](../../architecture/models/verification/HomelabChangeVerification.sysml)
+target exact-operation authority, state custody, protected baseline and independent change-state
+recovery. They are planned; no delegated interface or privileged enforcement is qualified here.
+
+The [trust/evidence assessments](../../architecture/models/verification/HomelabTrustAndEvidenceVerification.sysml)
+cover public-object freshness/retrieval, protected originals versus approved copies, independently
+readable checkpoints, compatible recovery sets and role-specific runtime separation. Their typed
+subjects and contract dependencies do not manufacture a requirement `verify` target or a passing
+result. The bounded-loss logging profile remains an implementation gap against the broader accepted
+Control durability obligation; no partial service/checkpoint result closes whole-platform coverage.
+
+The system [foundation scenario](../../architecture/models/specification/HomelabSystemSpecification.sysml)
+and [assessment](../../architecture/models/verification/HomelabVerificationCases.sysml),
+`HL-UC-FOUNDATION` and `HL-VC-FOUNDATION`, capture initial/recovery bootstrap and its connected/offline
+variants. This is planned scenario coverage with independent provider/input and handoff choices still
+open. It adds neither a new requirement nor an executed commissioning or recovery result.
+
+The same system specification owns `HL-UC-HOST-LOSS`; its native links identify the host-loss and
+write-durability obligations above. The
+[platform allocations](../../architecture/models/architecture/product/platform/PlatformProductArchitecture.sysml)
+and [Control persistence proposal](../../architecture/models/architecture/product/tier0/ControlServicesProductArchitecture.sysml)
+identify the design under assessment, not its results. The accepted timing direction permits a few
+minutes of interruption, with no agreed numeric deadline; report measured times without inventing
+a timing pass. PostgreSQL/Vault checks alone cannot close coverage of all commissioned Control data.
+
+[Intake scenarios](../../architecture/models/specification/SoftwareIntakeUseCases.sysml) reference
+the bounded HTTP/CONNECT activities in the [functional model](../../architecture/models/architecture/functional/SoftwareIntakeFunctionalArchitecture.sysml).
+They describe intended branches and expected observations, not executed action performances or a simulation result.
+
+The native cases `HL-VC-INTAKE-MISS`, `HL-VC-INTAKE-HIT`, `HL-VC-INTAKE-FAILURE` and
+`HL-VC-INTAKE-CONNECT` deliberately assess scenario behavior without a requirement `verify` target.
+Their native dependency links identify the scenarios covered. Do not add a false guardrail trace to
+make those cases appear to verify a different obligation. Successful reuse or CONNECT relay does
+not establish the separate denial/authenticity cases; denied-CONNECT fixtures do not prove a successful tunnel.
+
+The management-computer clone use case and Homelab owner walkthrough also remain validation intent.
+A dependency recording scenario coverage is not validation evidence. Preserve these distinctions when
+adding executable bindings or reporting coverage.
+
+## Evidence and baselines
+
+Keep reports under ignored `.tmp/` during local work. A reviewed release may retain selected evidence
+under `artifacts/` with model/input hashes, tool revision, check identity, environment, scope and verdict.
+The generated view manifest fingerprints design publication, not runtime verification.
+The earlier refactored 23-file snapshot passed native validation with zero project/library findings;
+its publication and stale-output checks passed. Four existing manual integration/navigation tests and
+243 relative targets/anchors passed against a byte-copied current Linux source tree, with no
+source changes during that run. See ignored `.tmp/skyview/linux-manual-checks.json` for inputs
+and actual output. The Windows-filesystem attempt was canceled after excessive file-access delay;
+it is not counted as a pass. These checks do not execute any operational resilience case.
+
+Statuses are planned, not executed, passed for stated scope, failed, blocked, skipped, stale or
+uncovered. The newest attempt owns the current verdict. An interrupted or skipped check cannot fall
+back to an older pass. A changed material model/configuration/tool input invalidates affected evidence.
+Store sensitive site observations privately; publish only reviewed non-secret summaries.
+
+## Next validation increment
+
+Review candidate fixture coverage against the exact native case subjects and acceptance variants,
+then add an executable binding and retain its fresh result. Existing test names or historical passes
+cannot substitute for that review.
+
+For site work, agree the Identity boundary, probes and loss window for the operating case. Qualify
+commissioned recovery subjects, independent inputs and procedures before exercising recovery cases.
+Bind each selected case to an authorized procedure and record normal, failure and restoration observations.
+For host-loss work, qualify the three-host placement and surviving pair, reconcile the product
+model's implementation gaps, and bind the native fault matrix to an independent acknowledgment
+observer. Agree timing criteria before assigning a timing verdict. Lab-isolation assessment keeps
+shared providers available and requires its own observations.
+Have the owner walk context -> overall -> capability -> implementation and assess whether the connected
+model explains the task. Extend coverage from the resulting evidence.

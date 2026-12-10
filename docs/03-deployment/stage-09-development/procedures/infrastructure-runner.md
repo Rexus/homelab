@@ -13,7 +13,7 @@ retain the independent recovery workstation.
 The [infrastructure handover figure](../README.md#figure-infrastructure-handover) shows this runner's
 separate Tier 0 runtime, scoped secret interface and independent recovery workstation.
 
-Approve the [trusted-CI decision](../../../01-architecture/10-delivery/03-development-platform.md#privileged-ci).
+Approve the [trusted-CI decision](../../../08-reference/capabilities/10-delivery/03-development-platform.md#privileged-ci).
 The infrastructure project, GitLab administrators and administrators able to modify
 GitLab's cluster, data, signing keys or backups are Tier 0 authorities in this option.
 Do not grant those rights to ordinary platform developers. Argo CD/Spinnaker and

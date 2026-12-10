@@ -14,7 +14,7 @@ Enrollment and authentication policy use product procedures; no complete install
 **Change:** Add stronger operator authentication.
 **Return:** [Action 21](README.md#step-21-accept-access-and-independent-recovery) to continue with service access and recovery checks.
 
-**Design:** [identity and authentication](../../01-architecture/09-identity/README.md).
+**Design:** [identity and authentication](../../08-reference/capabilities/09-identity/README.md).
 
 ## Table of contents
 
@@ -168,8 +168,8 @@ passwords from becoming the normal delegated credential between systems.
 ## Read more
 
 - [Identity foundation path](../stage-05-identity/procedures/freeipa.md)
-- [Windows and AD support](../../01-architecture/09-identity/01-windows-integration.md)
-- [Shared services model](../../01-architecture/02-organization/README.md)
+- [Windows and AD support](../../08-reference/capabilities/09-identity/01-windows-integration.md)
+- [Shared services model](../../08-reference/capabilities/02-organization/README.md)
 - [Secret strategy](../../05-operations/03-cryptography/secret-handling.md)
 
 ## References

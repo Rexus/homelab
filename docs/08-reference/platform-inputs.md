@@ -47,7 +47,7 @@ not the previous local choices. Recover actual site values from their independen
 `proxmox_storage_classes` maps VM-disk classes to existing Proxmox datastore IDs;
 it does not describe an object-storage API. A datastore may use Ceph RBD or NAS
 storage without supplying application buckets. Record the chosen
-[storage interfaces](../01-architecture/06-data/README.md#storage-interfaces) separately;
+[storage interfaces](capabilities/06-data/README.md#storage-interfaces) separately;
 object endpoints and scoped credentials belong to the consuming service inputs.
 
 ## Find supported settings
@@ -73,7 +73,7 @@ Set these per guest in **the owning tier's `terraform/deployments/<setup>/terraf
 
 | Field | Behavior |
 | --- | --- |
-| `size`, `cores`, `memory` | Shared VM profile, with optional per-field CPU/RAM overrides; memory is MiB. See [scaling and host capacity](../01-architecture/04-hosting/01-runtime.md#scaling-and-host-capacity) |
+| `size`, `cores`, `memory` | Shared VM profile, with optional per-field CPU/RAM overrides; memory is MiB. See [scaling and host capacity](capabilities/04-hosting/01-runtime.md#scaling-and-host-capacity) |
 | `full_clone` | Creation-only; `true` by default. Changing it does not convert an existing linked clone; use [full-clone cutover](../05-operations/01-hosting/change-vmid.md) |
 | `firmware` | Creation-only BIOS/machine/SCSI/EFI profile from the selected Shared template; optional complete creation override. Existing/imported boot hardware is preserved; see the [catalog contract](template-catalog.md#how-consumers-use-it) |
 | `tpm` | New service starters select `{}`: unique TPM 2.0, inherited VM-image storage; optional `datastore_id` override. Requires the actual source catalog's `tpm_state_present = false`. Null/omitted retains the legacy request; existing TPM state stays preserved. [Creation and maintenance](../05-operations/01-hosting/guest-hardening.md#guest-tpm) |

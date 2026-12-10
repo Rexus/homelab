@@ -1,7 +1,7 @@
 # Operations
 
 Open the deployed capability, find its inputs, then select a maintenance or recovery task.
-The names match [architecture](../01-architecture/README.md); the numbers order this
+The names match [architecture](../08-reference/capabilities/README.md); the numbers order this
 operating manual, independently of the [installation stages](../03-deployment/README.md).
 
 Use the **[deployment command cheat sheet](deployment-commands.md)** to find each setup's owning
@@ -23,12 +23,12 @@ Start with [recovery order](06-resilience/README.md#recovery-order). Restore the
 
 | Chapter | Start here | Tasks and related design |
 | --- | --- | --- |
-| 1 | [Hosting](01-hosting/README.md) | Register hosts; manage templates, VMs, Kubernetes and Lab environments. [Design](../01-architecture/04-hosting/README.md) |
-| 2 | [Software intake](02-software-intake/README.md) | Update cache policy, check consumers and operate verified publication. [Design](../01-architecture/07-software-intake/README.md) |
-| 3 | [Cryptography](03-cryptography/README.md) | Maintain Cryptographic trust, issuers, key custody and Secrets. [Design](../01-architecture/08-cryptography/README.md) |
-| 4 | [Identity](04-identity.md) | Grant, revoke and verify access for people, devices and services. [Design](../01-architecture/09-identity/README.md) |
-| 5 | [Delivery](05-delivery.md) | Maintain artifact supply, controllers and the Development platform. [Design](../01-architecture/10-delivery/README.md) |
-| 6 | [Operations and resilience](06-resilience/README.md) | Check Protected logging and Observability; verify backups and restore services. [Design](../01-architecture/11-operations/README.md) |
+| 1 | [Hosting](01-hosting/README.md) | Register hosts; manage templates, VMs, Kubernetes and Lab environments. [Design](../08-reference/capabilities/04-hosting/README.md) |
+| 2 | [Software intake](02-software-intake/README.md) | Update cache policy, check consumers and operate verified publication. [Design](../08-reference/capabilities/07-software-intake/README.md) |
+| 3 | [Cryptography](03-cryptography/README.md) | Maintain Cryptographic trust, issuers, key custody and Secrets. [Design](../08-reference/capabilities/08-cryptography/README.md) |
+| 4 | [Identity](04-identity.md) | Grant, revoke and verify access for people, devices and services. [Design](../08-reference/capabilities/09-identity/README.md) |
+| 5 | [Delivery](05-delivery.md) | Maintain artifact supply, controllers and the Development platform. [Design](../08-reference/capabilities/10-delivery/README.md) |
+| 6 | [Operations and resilience](06-resilience/README.md) | Check Protected logging and Observability; verify backups and restore services. [Design](../08-reference/capabilities/11-operations/README.md) |
 
 <a id="recovery-and-resource-retirement"></a>
 <a id="backups-and-recovery"></a>

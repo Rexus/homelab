@@ -8,8 +8,8 @@ from tier_repo_test_support import TierRepositoryTestCase, UPSTREAM
 class ArchitectureOrder(TierRepositoryTestCase):
     def test_each_architecture_page_has_a_figure_in_source_and_generated_manual(self):
         self.generate()
-        source = UPSTREAM / "docs/01-architecture"
-        generated = self.root / "verify-architecture/docs/auto-docs/01-architecture"
+        source = UPSTREAM / "docs/08-reference/capabilities"
+        generated = self.root / "verify-architecture/docs/auto-docs/08-reference/capabilities"
         for page in source.rglob("*.md"):
             relative = page.relative_to(source)
             for root in (source, generated):
@@ -18,7 +18,7 @@ class ArchitectureOrder(TierRepositoryTestCase):
                                  str(root / relative))
 
     def test_folders_and_detail_files_expose_a_foundation_first_reading_order(self):
-        root = UPSTREAM / "docs/01-architecture"
+        root = UPSTREAM / "docs/08-reference/capabilities"
         folders = sorted(path.name for path in root.iterdir() if path.is_dir())
         entries = sorted(path.name for path in root.iterdir() if path.name != "README.md")
         self.assertEqual([int(name[:2]) for name in entries], list(range(1, 12)))
@@ -34,15 +34,15 @@ class ArchitectureOrder(TierRepositoryTestCase):
                 self.assertRegex(page.name, r"^\d{2}-", str(page))
 
     def test_proxy_sequence_distinguishes_cached_http_and_https_tunnels(self):
-        page = UPSTREAM / "docs/01-architecture/07-software-intake/README.md"
+        page = UPSTREAM / "docs/08-reference/capabilities/07-software-intake/README.md"
         text = page.read_text(encoding="utf-8")
-        exchanges = re.findall(r"```mermaid\s*\n(sequenceDiagram.*?)\n```", text, re.S)
+        exchanges = re.findall(r"```mermaid\s*\n(?:%%\{init:.*?\}%%\n)?(sequenceDiagram.*?)\n```", text, re.S)
         self.assertEqual(len(exchanges), 2)
         tunnel, cache = exchanges
         self.assertIn("CONNECT source:443", tunnel)
         self.assertIn("No payload caching or scanning", tunnel)
         self.assertNotIn("Return cached response", tunnel)
-        self.assertIn("Fresh cache hit", cache)
+        self.assertIn("Fresh eligible cache hit", cache)
         self.assertIn("Return cached response", cache)
         for exchange in exchanges:
             self.assertIn("Check client, destination and port", exchange)
@@ -50,8 +50,8 @@ class ArchitectureOrder(TierRepositoryTestCase):
 
     def test_figures_have_explanatory_captions_in_source_and_generated_manual(self):
         self.generate()
-        source = UPSTREAM / "docs/01-architecture"
-        generated = self.root / "verify-architecture/docs/auto-docs/01-architecture"
+        source = UPSTREAM / "docs/08-reference/capabilities"
+        generated = self.root / "verify-architecture/docs/auto-docs/08-reference/capabilities"
         for page in source.rglob("*.md"):
             for root in (source, generated):
                 current = root / page.relative_to(source)
@@ -63,7 +63,8 @@ class ArchitectureOrder(TierRepositoryTestCase):
                     caption = text[figure.end():].lstrip().splitlines()[0]
                     self.assertRegex(caption, r"^\*Figure(?: \d+(?: -|:)|:) \S", f"{current}: {caption}")
 
-    def test_overview_shows_capability_map_before_navigation_tables(self):
-        text = (UPSTREAM / "docs/01-architecture/README.md").read_text(encoding="utf-8")
-        self.assertLess(text.index("## Functional structure"), text.index("## Capabilities"))
-        self.assertLess(text.index("```mermaid"), text.index("## Capabilities"))
+    def test_reference_overview_links_current_model_before_capability_navigation(self):
+        text = (UPSTREAM / "docs/08-reference/capabilities/README.md").read_text(encoding="utf-8")
+        self.assertIn("supporting references", text)
+        self.assertLess(text.index("../../../architecture/README.md"), text.index("## Capabilities"))
+        self.assertLess(text.index("HomelabSystemOverall.svg"), text.index("## Capabilities"))

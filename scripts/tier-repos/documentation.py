@@ -34,7 +34,7 @@ def compatibility_paths(path):
     # original area aliases remain available outside the current reading tree.
     for old, current in MOVES.items():
         area = Path(old).parts[0]
-        if area in ("01-architecture", "03-deployment", "05-operations") and current == relative.as_posix():
+        if area in ("01-architecture", "03-deployment", "04-development", "05-operations") and current == relative.as_posix():
             aliases.append(Path(old))
             aliases.extend(Path(legacy, *Path(old).parts[1:]) for legacy in areas[area])
     return list(dict.fromkeys(aliases))
@@ -81,7 +81,7 @@ def tier_readme(writer, tier, prefix, setups):
         "```\n\n"
         f"Follow the [cluster procedure]({docs}/03-deployment/stage-04-kubernetes/procedures/talos-terraform.md)\n"
         "to configure, plan, deploy and verify. Cluster manifests are starters, not installed services.\n"
-        f"Review the [delivery roles]({docs}/01-architecture/10-delivery/02-controllers.md), then record\n"
+        f"Review the [delivery roles]({docs}/08-reference/capabilities/10-delivery/02-controllers.md), then record\n"
         f"the [selected implementation]({docs}/08-reference/tier-1-delivery.md) separately.\n"
         "Each tier retains independent reconciliation and recovery authority.\n"
     )
@@ -163,7 +163,6 @@ def copy_documentation(writer, prefix, upstream):
     documents = sorted((upstream / "docs").rglob("*.md"))
     assets = ("08-reference/diagrams/palette.json", "02-conventions/vmid-convention.svg",
               "08-reference/diagrams/render-vmid.cjs",
-              "08-reference/diagrams/render-intake.cjs",
               "08-reference/diagrams/identity-operations.svg",
               "08-reference/diagrams/protected-logging.svg",
               "08-reference/diagrams/logging-receivers.svg",
@@ -203,8 +202,10 @@ def copy_documentation(writer, prefix, upstream):
               "08-reference/diagrams/kubernetes-platform.svg",
               "08-reference/diagrams/vmid-cutover.svg")
     # Reference model bundles are generated-manual assets, separate from project-owned models.
-    model_assets = sorted(path for area in ("architecture", "artifacts/architecture") for path in (upstream / area).rglob("*")
-                          if path.is_file() and path.suffix in (".sysml", ".json", ".svg", ".mmd", ".md", ".dot", ".xml", ".zip"))
+    model_assets = sorted(path for area in ("architecture", "third-party")
+                          for path in (upstream / area).rglob("*") if path.is_file())
+    # This is an upstream reference snapshot, never a project-owned editable model.
+    model_assets.append(upstream / "AGENTS.md")
     # Model prose follows owners into the collection. Upstream-only tools/tests are inspection snapshots.
     model_text = {}
     reference_assets = set()
@@ -224,14 +225,19 @@ def copy_documentation(writer, prefix, upstream):
             # General document links retain the established relocation below. Tests/scripts
             # are inspection assets; diagram links use the same ownership rules as model prose.
             if in_docs and source.suffix == ".md" and not any(
-                    owner.is_relative_to(upstream.resolve() / area) for area in ("tests", "scripts", ".gitlab", ".gitlab-ci.yml")):
+                    owner.is_relative_to(upstream.resolve() / area)
+                    for area in ("tests", "scripts", "third-party", "AGENTS.md")):
                 return href
             if not owner.is_relative_to(upstream.resolve()) or not owner.exists():
                 raise ValueError(f"Missing or escaping model document link: {source}: {href}")
             relative = owner.relative_to(upstream)
             area = relative.parts[0]
-            if area in ("architecture", "artifacts"):
+            if area in ("architecture", "third-party", "AGENTS.md"):
                 destination = writer.root / AUTO_DOCS / relative
+            elif area == "README.md":
+                destination = writer.root / "README.md"
+            elif area == "LICENSE":
+                destination = writer.root / AUTO_DOCS / "LICENSE"
             elif area == "docs":
                 destination = writer.root / AUTO_DOCS / Path(*relative.parts[1:])
             elif area in ("shared", "tier-0", "tier-1", "tier-2"):
@@ -244,7 +250,10 @@ def copy_documentation(writer, prefix, upstream):
             moved = Path(os.path.relpath(destination, target.parent)).as_posix()
             return moved + (marker + fragment if marker else "")
 
-        content = source.read_text(encoding="utf-8")
+        # Preserve exported SVG bytes (and their manifest hashes) when no link needs relocation.
+        # Universal-newline reading would otherwise change CRLF embedded by the pinned renderer.
+        content = (source.read_bytes().decode("utf-8") if source.suffix == ".svg"
+                   else source.read_text(encoding="utf-8"))
         if source.suffix == ".svg":
             svg = ET.fromstring(content)
             changed = False
@@ -261,13 +270,20 @@ def copy_documentation(writer, prefix, upstream):
                 content = ET.tostring(svg, encoding="unicode") + "\n"
         else:
             content = re.sub(r"\]\(([^)]+)\)", lambda m: "](" + relocate_model_href(m[1]) + ")", content)
+            if source in model_assets:
+                heading, _, body = content.partition("\n")
+                content = (heading + "\n\n> **UPSTREAM REFERENCE — DO NOT EDIT**\n"
+                           "> Generated from the Homelab kit; accepted design changes belong in its owning Git sources.\n\n"
+                           + body.lstrip("\n"))
         model_text[source] = content
     current_paths = {f"{AUTO_DOCS}/{path.relative_to(upstream / 'docs').as_posix()}" for path in documents}
     current_paths.update(f"{AUTO_DOCS}/{path.relative_to(upstream).as_posix()}" for path in model_assets)
     current_paths.update(f"{AUTO_DOCS}/upstream/{path.relative_to(upstream).as_posix()}" for path in reference_assets)
     referenced = referenced_manual_aliases(writer, prefix)
+    model_paths = {path.relative_to(upstream) for path in model_assets}
     aliases = {path: [alias for alias in compatibility_paths(Path("docs") / path.relative_to(upstream / "docs"))
-                       if alias.parts[0] not in ("01-architecture", "03-deployment", "05-operations") or alias in referenced]
+                       if alias not in model_paths and
+                       (alias.parts[0] not in ("01-architecture", "03-deployment", "04-development", "05-operations") or alias in referenced)]
                for path in documents}
     current_paths.update(f"{AUTO_DOCS}/{alias.as_posix()}" for paths in aliases.values() for alias in paths)
     current_paths.update(f"{AUTO_DOCS}/{asset}" for asset in (*assets, "LICENSE"))

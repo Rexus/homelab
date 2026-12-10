@@ -6,9 +6,9 @@ product data recovery keep their existing owners. [D-041](../07-decisions/README
 accepted 2026-11-14, records this choice. Implementation coverage and live qualification are tracked
 separately in the [support map](implementation-support.md#tier-1-flux-evidence).
 
-The [logical controller design](../01-architecture/10-delivery/02-controllers.md) defines the
+The [logical controller design](capabilities/10-delivery/02-controllers.md) defines the
 responsibilities independently of these products. The
-[logical approval boundary](../01-architecture/10-delivery/04-approval-controls.md) defines the required
+[logical approval boundary](capabilities/10-delivery/04-approval-controls.md) defines the required
 authorization behavior; [Spinnaker approval implementation](spinnaker-approval.md) records how the
 selected composition enforces it.
 

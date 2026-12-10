@@ -9,7 +9,7 @@ Run repository scripts from this root; paths below are repository-relative.
 **Change:** Use the supplied VM-based secret-service deployment.
 **Return:** [Action 9](README.md#step-9-install-independent-recovery-copies) for scheduled recovery copies and the common acceptance gates; do not run the Kubernetes installation.
 
-**Design:** [secret-service responsibilities](../../01-architecture/08-cryptography/README.md).
+**Design:** [secret-service responsibilities](../../08-reference/capabilities/08-cryptography/README.md).
 
 <a id="figure-vault-vm"></a>
 
@@ -311,15 +311,15 @@ identity and PKI layer exists.
 For later hardening, higher availability, and future HSM-related paths, continue
 with the security docs instead of extending this deployment guide:
 
-- [Vault HSM hardening options](../../01-architecture/08-cryptography/06-vault-seal.md)
-- [HSM getting started](../../01-architecture/08-cryptography/03-hsm-selection.md)
+- [Vault HSM hardening options](../../08-reference/capabilities/08-cryptography/06-vault-seal.md)
+- [HSM getting started](../../08-reference/capabilities/08-cryptography/03-hsm-selection.md)
 - [USB HSM active-active blueprint](../stage-02-trust/step-1b-usb-hsm.md)
 
 ## Read more
 
 - [Identity foundation path](../stage-05-identity/procedures/freeipa.md)
-- [Shared services model](../../01-architecture/02-organization/README.md)
-- [Windows and AD support](../../01-architecture/09-identity/01-windows-integration.md)
+- [Shared services model](../../08-reference/capabilities/02-organization/README.md)
+- [Windows and AD support](../../08-reference/capabilities/09-identity/01-windows-integration.md)
 - [Deployment readiness](../readiness.md)
 - [Secret strategy](../../05-operations/03-cryptography/secret-handling.md)
 - [Ansible Vault bootstrap fallback](../../05-operations/03-cryptography/ansible-vault.md)

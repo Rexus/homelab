@@ -98,7 +98,7 @@ class Observability(TierRepositoryTestCase):
     def test_kubernetes_first_design_and_native_installer_are_explicit(self):
         self.generate()
         for docs in (UPSTREAM / "docs", self.root / "verify-architecture/docs/auto-docs"):
-            design = (docs / "01-architecture/11-operations/03-observability.md").read_text()
+            design = (docs / "08-reference/capabilities/11-operations/03-observability.md").read_text()
             for expected in ("logs, metrics and distributed traces", "Security Logging and Audit",
                              "do **not** have equal resource needs", "existing Tier 1 Kubernetes cluster",
                              "included initially", "replica shards",
@@ -178,16 +178,16 @@ class Observability(TierRepositoryTestCase):
     def test_design_and_stages_preserve_evidence_and_access_boundaries(self):
         self.generate()
         for docs in (UPSTREAM / "docs", self.root / "verify-architecture/docs/auto-docs"):
-            logging = (docs / "01-architecture/11-operations/01-protected-logging.md").read_text()
+            logging = (docs / "08-reference/capabilities/11-operations/01-protected-logging.md").read_text()
             for expected in ("no loss of accepted records within a declared failure envelope",
                              "not the HA acceptance state", "Dashboards",
                              "Producers cannot read, edit or delete", "Application owner / developer"):
                 self.assertIn(expected, logging)
             self.assertIn("[Search read boundaries](03-observability.md#read-boundaries)", logging)
             self.assertIn("02-log-retention.md#choose-the-protection-boundary", logging)
-            telemetry = " ".join((docs / "01-architecture/11-operations/03-observability.md").read_text().split())
+            telemetry = " ".join((docs / "08-reference/capabilities/11-operations/03-observability.md").read_text().split())
             self.assertIn("## Read boundaries", telemetry)
-            retention = (docs / "01-architecture/11-operations/02-log-retention.md").read_text()
+            retention = (docs / "08-reference/capabilities/11-operations/02-log-retention.md").read_text()
             self.assertIn("## Choose the protection boundary", retention)
             for expected in ("Data Prepper", "vmalert", "Alertmanager", "Tier 2 normally retains collection",
                              "not independent querying or alerts", "separate SigNoZ/ClickHouse"):
@@ -206,11 +206,11 @@ class Observability(TierRepositoryTestCase):
         for docs in (UPSTREAM / "docs", self.root / "verify-architecture/docs/auto-docs"):
             foundation = (docs / "03-deployment/foundation/README.md").read_text()
             self.assertIn("persistent local host logs from first boot", foundation)
-            logging = (docs / "01-architecture/11-operations/01-protected-logging.md").read_text()
+            logging = (docs / "08-reference/capabilities/11-operations/01-protected-logging.md").read_text()
             for expected in ("## Offline-readable evidence", "UTF-8 JSON Lines",
                              "independently held recovery kit"):
                 self.assertIn(expected, logging)
-            read_boundaries = (docs / "01-architecture/11-operations/03-observability.md").read_text()
+            read_boundaries = (docs / "08-reference/capabilities/11-operations/03-observability.md").read_text()
             self.assertIn("no retention or backup authority", read_boundaries)
             procedure = (docs / "03-deployment/stage-03-logging/README.md").read_text()
             self.assertIn("network logging starts after certificate issuance", procedure)
@@ -222,8 +222,8 @@ class Observability(TierRepositoryTestCase):
             self.assertIn("no-journal-replay", operations)
             self.assertIn("never let reindexing modify originals", operations)
             backup = (docs / "05-operations/06-resilience/backups/virtual-machines.md").read_text()
-            self.assertIn("01-architecture/11-operations/04-backup-recovery.md", backup)
-            design = (docs / "01-architecture/11-operations/04-backup-recovery.md").read_text()
+            self.assertIn("08-reference/capabilities/11-operations/04-backup-recovery.md", backup)
+            design = (docs / "08-reference/capabilities/11-operations/04-backup-recovery.md").read_text()
             for expected in ("**3-2-1**", "including the primary", "two media types"):
                 self.assertIn(expected, design)
             for expected in ("DatastoreBackup", "Datastore.Prune", "RPO", "RTO"):
@@ -239,7 +239,7 @@ class Observability(TierRepositoryTestCase):
     def test_archive_choices_preserve_nas_limits_and_stronger_retention_as_an_option(self):
         self.generate()
         for docs in (UPSTREAM / "docs", self.root / "verify-architecture/docs/auto-docs"):
-            design = (docs / "01-architecture/11-operations/02-log-retention.md").read_text()
+            design = (docs / "08-reference/capabilities/11-operations/02-log-retention.md").read_text()
             self.assertIn("A: NAS snapshots and independent backups", design)
             self.assertIn("B: Storage-enforced retention locks", design)
             self.assertIn("One person holding several roles is acceptable", design)

@@ -80,7 +80,7 @@ Retain one values/resource owner when transferring a release to a delivery contr
 | 7/10 | Public edge | Tier 2 HAProxy/keepalived plus opt-in native HTTP-01, staging/production separation, verified origin TLS and controller renewal timer; real domain, SELinux/network behavior, failover/renewal and independent alert acceptance remain operator work |
 | 9 option | Image lifecycle | Tier 0 native digest-pinned bootc-image-builder on a mutable builder, qcow2 verification/fetch and existing publisher catalog handoff; alternative existing bootc-native host switch/finalization. Approved source/product images, registry trust and live boot/rollback qualification remain required; general builds and registry commissioning are separate |
 | 9 | Trusted infrastructure CI | Tier 0 runner installation, native Vault JWT/policy root and manual saved-plan pipeline; explicitly trusts GitLab/hosting administrators. Live denial, state continuity and recovery qualification required |
-| 10 | Bounded workload requests | [Design contract](../01-architecture/04-hosting/02-provisioning.md) and profile examples; no allocator, portal or complete request controller |
+| 10 | Bounded workload requests | [Design contract](capabilities/04-hosting/02-provisioning.md) and profile examples; no allocator, portal or complete request controller |
 | 8 | Observability | Tier 1 native Kubernetes releases include Netdata and OpenSearch initially; Tier 0 owns infrastructure collectors, private credentials and approved metric projections. Native values and policy bootstrap accompany the installer |
 | 8 alternative | Dedicated observability VMs | Seven hosts with stable data disks and native Podman/systemd signal/query services and UIs. Netdata parents run on existing `otel-1/2`; the five metrics/search guests run children. Verified TLS, private child/peer stream keys, administrator-only diagnostics and one allowlisted native metric bridge are installed. Single Grafana SQLite instance; volatile Data Prepper buffers and live streaming/catch-up, backup and failure acceptance remain explicit |
 | 10 | Workload collection | Tier 2 native scoped Collector with queue PVCs and distinct metrics/application client credentials; application-owned SDK instrumentation; security evidence follows the separate Tier 0 path |
@@ -93,7 +93,7 @@ the architecture. Ansible maintenance reuses only supported operations.
 
 [D-041](../07-decisions/README.md#d-041) selects the
 [Tier 1 delivery implementation](tier-1-delivery.md) for the
-[logical delivery roles](../01-architecture/10-delivery/02-controllers.md). It does not establish a
+[logical delivery roles](capabilities/10-delivery/02-controllers.md). It does not establish a
 working site. The [installation/adoption path](../03-deployment/stage-07-delivery/procedures/flux-platform.md)
 and [live acceptance matrix](../03-deployment/stage-07-delivery/procedures/flux-platform.md#promotion-and-acceptance)
 are the required operational handoff.

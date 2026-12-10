@@ -1,6 +1,6 @@
 # Stage 6: Secrets
 
-**Related:** [Architecture](../../01-architecture/08-cryptography/08-secrets.md) · [Operations](../../05-operations/03-cryptography/README.md)
+**Related:** [Architecture](../../08-reference/capabilities/08-cryptography/08-secrets.md) · [Operations](../../05-operations/03-cryptography/README.md)
 
 Establish the Tier 0 secret service, its audit trail and independent recovery custody.
 Then add the inventory and administration tools that support platform operation.
@@ -36,8 +36,8 @@ service storage/backups and independent recovery inputs.
 
 **Automation:** native installation supplies Vault, NetBox and Headlamp. Initialization/unseal and
 recovery acceptance remain operator tasks; see [coverage](../../08-reference/implementation-support.md#stage-coverage).
-**Design:** [identity](../../01-architecture/09-identity/README.md),
-[secrets](../../01-architecture/08-cryptography/README.md) and [operations](../../01-architecture/11-operations/README.md).
+**Design:** [identity](../../08-reference/capabilities/09-identity/README.md),
+[secrets](../../08-reference/capabilities/08-cryptography/README.md) and [operations](../../08-reference/capabilities/11-operations/README.md).
 
 <a id="step-1-deploy-identity-federation"></a>
 

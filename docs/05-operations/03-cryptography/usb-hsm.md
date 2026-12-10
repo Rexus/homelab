@@ -6,7 +6,7 @@
 Operate an already qualified [USB HSM deployment](../../03-deployment/stage-02-trust/step-1b-usb-hsm.md).
 The `hsm` recipe manages native USB attachments, middleware/configuration and provider identity checks.
 Device ceremonies, signing-application replication and routing/readiness retain their selected owners.
-The [service design](../../01-architecture/08-cryptography/04-usb-hsm.md) owns their relationships.
+The [service design](../../08-reference/capabilities/08-cryptography/04-usb-hsm.md) owns their relationships.
 An issuer-local device remains owned by `foundation`, not the pool's `hsm` state. Use the local-issuer
 inspection branch below and [CA operations](certificate-authority.md) for that installation.
 

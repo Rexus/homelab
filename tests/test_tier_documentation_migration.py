@@ -32,7 +32,9 @@ class DocumentationMigration(TierRepositoryTestCase):
             for current in (UPSTREAM / "docs/03-deployment" / stage).rglob("*.md"):
                 suffix = current.relative_to(UPSTREAM / "docs/03-deployment" / stage).as_posix()
                 # New procedures were never published under the retired stage number.
-                if stage == "stage-02-trust" and suffix == "procedures/picohsm.md":
+                if stage == "stage-02-trust" and suffix in (
+                        "step-1a-software-hsm.md", "procedures/ceremony-environment.md",
+                        "procedures/orca-disk-unlock.md", "procedures/picohsm.md"):
                     self.assertNotIn(f"{old}/{suffix}", MOVES)
                     continue
                 # Logging options were renumbered with the combined eight-action workflow.
@@ -45,7 +47,7 @@ class DocumentationMigration(TierRepositoryTestCase):
 
     def test_retired_numbered_chapters_are_kept_only_for_owned_project_links(self):
         self.assert_project_alias(
-            "01-architecture/17-kubernetes/README.md", "01-architecture/04-hosting/03-kubernetes.md",
+            "01-architecture/17-kubernetes/README.md", "08-reference/capabilities/04-hosting/03-kubernetes.md",
             "architecture/17-kubernetes/README.md")
 
     def test_retired_operations_routes_preserve_owned_records_without_cluttering_fresh_trees(self):
@@ -88,7 +90,7 @@ class DocumentationMigration(TierRepositoryTestCase):
     def test_alias_targets_preserved_current_headings_after_refresh(self):
         self.generate()
         manual = self.root / "verify-architecture/docs/auto-docs"
-        current = manual / "01-architecture/04-hosting/README.md"
+        current = manual / "08-reference/capabilities/04-hosting/README.md"
         alias = manual / "architecture/hosting/README.md"
         current.write_text("# Local hosting design\n\n## Site-specific choices\n", encoding="utf-8")
         self.generate("--refresh")
@@ -106,10 +108,10 @@ class DocumentationMigration(TierRepositoryTestCase):
         generated = self.root / "verify-architecture"
         subprocess.run(["git", "init", "--quiet", str(generated)], check=True, capture_output=True)
         for repo, doc, private in (
-            (UPSTREAM, "docs/01-architecture/08-cryptography/08-secrets.md", "docs/01-architecture/19-secrets/private.txt"),
+            (UPSTREAM, "docs/08-reference/capabilities/08-cryptography/08-secrets.md", "docs/08-reference/capabilities/19-secrets/private.txt"),
             (UPSTREAM, "docs/05-operations/03-cryptography/README.md", "docs/05-operations/secrets/private.txt"),
-            (generated, "docs/auto-docs/01-architecture/08-cryptography/08-secrets.md",
-             "docs/auto-docs/01-architecture/19-secrets/private.txt"),
+            (generated, "docs/auto-docs/08-reference/capabilities/08-cryptography/08-secrets.md",
+             "docs/auto-docs/08-reference/capabilities/19-secrets/private.txt"),
             (generated, "docs/auto-docs/05-operations/03-cryptography/README.md",
              "docs/auto-docs/05-operations/secrets/private.txt"),
         ):
@@ -199,7 +201,7 @@ class DocumentationMigration(TierRepositoryTestCase):
         for old, current in (("conventions/vmid-convention.svg", "02-conventions/vmid-convention.svg"),
                              ("reference/diagrams/palette.json", "08-reference/diagrams/palette.json")):
             self.assertEqual((manual / old).read_bytes(), (manual / current).read_bytes())
-        for area, numbered in (("architecture", "01-architecture"), ("conventions", "02-conventions"),
+        for area, numbered in (("architecture", "08-reference/capabilities"), ("conventions", "02-conventions"),
                                ("deployment", "03-deployment"), ("02-deployment", "03-deployment"),
                                ("development", "04-development"), ("03-development", "04-development"),
                                ("administration", "05-operations"), ("04-administration", "05-operations"),
@@ -209,7 +211,7 @@ class DocumentationMigration(TierRepositoryTestCase):
                 if "> **Compatibility copy:**" in canonical.read_text(encoding="utf-8"):
                     continue
                 alias = manual / area / canonical.relative_to(manual / numbered)
-                if alias == edited:
+                if alias == edited or alias == manual / "architecture/README.md":
                     continue
                 self.assertTrue(alias.is_file(), str(alias))
                 self.assertTrue(set(anchors(canonical.read_text(encoding="utf-8"))) <=
@@ -235,15 +237,20 @@ class DocumentationMigration(TierRepositoryTestCase):
         reference = self.root / "verify-architecture/docs/auto-docs"
         for old, new in MOVES.items():
             self.assertFalse((UPSTREAM / "docs" / old).is_file(), old)
+            if old == "architecture/README.md":
+                # The current native model entry owns this route, ahead of legacy aliases.
+                self.assertIn("HomelabProject.sysml", (reference / old).read_text())
+                self.assertTrue((reference / new).is_file(), new)
+                continue
             alias = (Path(old) in compatibility_paths(Path("docs") / new)
-                     and not old.startswith(("01-architecture/", "03-deployment/", "05-operations/")))
+                     and not old.startswith(("01-architecture/", "03-deployment/", "04-development/", "05-operations/")))
             self.assertEqual((reference / old).exists(), alias, old)
             self.assertTrue((reference / new).is_file(), new)
         for domain in ("05-networking", "04-hosting", "06-data", "09-identity", "08-cryptography",
                        "07-software-intake", "10-delivery", "11-operations"):
-            self.assertTrue((reference / "01-architecture" / domain / "README.md").is_file())
-        self.assertTrue((reference / "01-architecture/10-delivery/README.md").is_file())
-        self.assertTrue((reference / "01-architecture/10-delivery/02-controllers.md").is_file())
+            self.assertTrue((reference / "08-reference/capabilities" / domain / "README.md").is_file())
+        self.assertTrue((reference / "08-reference/capabilities/10-delivery/README.md").is_file())
+        self.assertTrue((reference / "08-reference/capabilities/10-delivery/02-controllers.md").is_file())
         self.assertFalse((reference / "administration/compute").exists())
         for relative in ("01-hosting/proxmox-tls.md", "01-hosting/templates/template-lifecycle.md",
                          "06-resilience/backups/virtual-machines.md", "06-resilience/backups/recovery-set.md",

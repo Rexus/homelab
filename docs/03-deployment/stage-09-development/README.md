@@ -7,7 +7,7 @@ and `development_platform_flux_migration: fresh` (or complete
 GitLab/runner charts and encrypted Secrets. Terraform/Ansible still own external data VMs, standalone
 GitLab and Podman alternatives. This stage is not needed for earlier bootstrap, maintenance or recovery.
 
-**Related:** [Architecture](../../01-architecture/10-delivery/03-development-platform.md) · [Operations](../../05-operations/05-delivery.md)
+**Related:** [Architecture](../../08-reference/capabilities/10-delivery/03-development-platform.md) · [Operations](../../05-operations/05-delivery.md)
 
 Deploy source control and CI, then transfer routine infrastructure execution from
 the bootstrap workstation. The reference uses GitLab on Tier 1 Kubernetes,
@@ -103,7 +103,7 @@ Actions 2-8 provision the GitLab data services; they are not a previous stage to
 policy and dedicated data-service installation are supplied. Storage/PKI commissioning,
 live acceptance and automated lab requests remain separate; see
 [coverage](../../08-reference/implementation-support.md#stage-coverage).
-**Design:** [development platform](../../01-architecture/10-delivery/03-development-platform.md).
+**Design:** [development platform](../../08-reference/capabilities/10-delivery/03-development-platform.md).
 
 **Execution context:** `<prefix>-tier-1/`.
 

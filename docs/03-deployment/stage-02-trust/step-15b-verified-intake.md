@@ -225,7 +225,7 @@ not rewritten or re-signed. Missing packages, invalid signatures or stale metada
 **Coverage:** ClamAV checks supported files/archives and holds detections, encrypted/broken content,
 scan-limit failures and engine errors. Opaque VM disk images (`raw`, `qcow2`, ISO and similar) are
 held; this path does not inspect their guest filesystems. OCI signatures, Trivy vulnerability gates
-and automatic patch installation are separate integrations. See the [design](../../01-architecture/07-software-intake/01-verification.md).
+and automatic patch installation are separate integrations. See the [design](../../08-reference/capabilities/07-software-intake/01-verification.md).
 
 For the supplied proxy pair, edit **Tier 2 `ansible/group_vars/cache.yml`**: add the worker's actual
 IP as a narrow entry in `cache_squid_allowed_cidrs` (starter `10.30.31.40/32`) and include selected

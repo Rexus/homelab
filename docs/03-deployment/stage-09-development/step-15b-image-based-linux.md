@@ -10,7 +10,7 @@ and its registry destination are accepted. This adds host-image lifecycle, not a
 **Change:** Use image-based hosts while Tier 0 retains template ownership.
 **Return:** [Step 16](README.md#step-16-accept-protected-ci-authority-and-create-its-project) for secret integration before infrastructure handover.
 
-**Design:** [guest and image lifecycle variants](../../01-architecture/04-hosting/README.md).
+**Design:** [guest and image lifecycle variants](../../08-reference/capabilities/04-hosting/README.md).
 
 <a id="figure-image-publication"></a>
 
@@ -185,7 +185,7 @@ The [publication figure](#figure-image-publication) shows **3a**, the default in
 
 The [image-publication workflow](#figure-image-publication) uses GitLab CI and the accepted registry destination.
 Harbor already belongs to Stage 7; it is not a later prerequisite. Other approved
-sources follow the selected [artifact-supply design](../../01-architecture/10-delivery/01-artifact-supply.md).
+sources follow the selected [artifact-supply design](../../08-reference/capabilities/10-delivery/01-artifact-supply.md).
 Approval and custody transfers do not imply live access. Custody uses
 offline transfer; host updates remain separate. If native Podman builds are needed, select and accept
 the [Podman runner](step-14b-podman-runner.md) at Step 14b; a generic Kubernetes runner alone does not supply
@@ -471,7 +471,7 @@ keeps the previous deployment available.[4]
 - [Podman image runner guide](step-14b-podman-runner.md)
 - [Enterprise Linux template](../foundation/proxmox/templates.md)
 - [Proxmox planning guidelines](../../02-conventions/proxmox-conventions.md)
-- [Security principles](../../01-architecture/01-background/01-principles.md)
+- [Security principles](../../08-reference/capabilities/01-background/01-principles.md)
 
 ## References
 

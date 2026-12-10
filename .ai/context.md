@@ -11,6 +11,11 @@
 
 This file keeps durable context for AI-assisted work across sessions.
 
+The root [AGENTS.md](../AGENTS.md) owns the working contract. Use the
+[native architecture](../architecture/README.md) and [engineering guides](../docs/engineering/methodology.md)
+for model meaning, validation and publication. Diagram notes below apply to retained implementation
+guide figures; they do not prescribe a separate architecture or override current model conventions.
+
 ## Repository intent
 
 - The Trust stage separates connected public staging (`boot-1`), on-demand HSM administration
@@ -111,7 +116,7 @@ This file keeps durable context for AI-assisted work across sessions.
 - Deployment stage folders use zero-padded two-digit numbers (stage-01 through stage-10) so
   lexical/GitHub sorting follows the installation sequence. Update references and migration targets
   together; retain former route keys so project-owned links survive generated-documentation refresh.
-- Availability is explained in docs/01-architecture/04-hosting/05-availability.md. Distinguish
+- Availability is explained in docs/08-reference/capabilities/04-hosting/05-availability.md. Distinguish
   active-active, active-passive and automatic VM restart (Proxmox HA); neither topology nor
   the product's HA label proves uninterrupted service. Tie acceptance to measured outage,
   data guarantees, independent failure domains and the scaling/headroom budget.
@@ -148,7 +153,7 @@ This file keeps durable context for AI-assisted work across sessions.
 - Sequence views order participants from consumer to authority and time downward, distinguish
   requests from responses, and group phases with `rect`. Keep service-local authorization separate
   from authentication and choose exchanges for the actual protocol. Reuse the
-  [identity Service access reference](../docs/01-architecture/09-identity/README.md#service-access).
+  [identity Service access reference](../docs/08-reference/capabilities/09-identity/README.md#service-access).
 - In tiered placement views, keep Tier 2 as the top ownership row. Internet/upstream sources and external
   clients sit to its left. Tenants and users enter their target owner's listener from the left. Keep actual
   lower-tier consumers below their upper-tier provider. The project diagram guide owns this placement rule.
@@ -178,12 +183,6 @@ This file keeps durable context for AI-assisted work across sessions.
   Diagrams show direct endpoint failover. Acceptance includes a real application login during member loss.
 - Native SVG palette selectors target individual semantic classes. Combined outline resets change dash
   patterns only. Review computed browser colours to catch inherited overrides as well as source declarations.
-  The cache block-beta trial obscured titles and crossed its VIP with the upstream arrow, so its SVG remains
-  the compact service-layout reference. Mermaid remains appropriate where its actual render preserves layout.
-- Cache deployment and operations share architecture/generated/software-intake/placement.svg. Lower-tier callers
-  sit below Tier 2 and request its VIP upward; Cache Services request approved sources or an optional
-  parent proxy to the left. Preserve actual request direction when tier placement overrides the normal
-  consumer-to-provider reading order. Replies use established connections, not invented routing hops.
 - Number deployment actions by the edit/run/check the operator performs next, with as many
   sequential steps as the implementation needs. Do not compress a workflow into a few numbered
   phases with another numbered installation hidden behind each link. Keep the normal path on
@@ -332,7 +331,7 @@ This file keeps durable context for AI-assisted work across sessions.
   accepted content. OCI/Trivy gates and opaque guest-filesystem scanning remain separate integrations.
   Keep publisher trust, malware assessment and vulnerability policy distinct;
   Tier 0 selects/verifies updates and retains independently usable supply. See
-  docs/01-architecture/07-software-intake/01-verification.md. Do not reject every OS update for any CVE.
+  docs/08-reference/capabilities/07-software-intake/01-verification.md. Do not reject every OS update for any CVE.
 - Create boot-1 as a full clone, never a linked clone. Retain an offline VM backup with
   both OS/workspace disks and a tested restore path outside the failed platform. A full
   clone alone is not disaster recovery; original state, keys and approved tooling must survive.
@@ -586,7 +585,7 @@ This file keeps durable context for AI-assisted work across sessions.
   administrators, or qualified retention locks when privileged deletion must be prevented.
   One homelab operator may hold all roles with separate credentials; same-person custody
   is explicit, not WORM. Growth/access changes trigger review, not an automatic cloud dependency.
-  docs/01-architecture/11-operations/02-log-retention.md owns this choice; Stage 3 options 7a/7b guide it.
+  docs/08-reference/capabilities/11-operations/02-log-retention.md owns this choice; Stage 3 options 7a/7b guide it.
 - Logging implementation: Shared owns stateless `log_forwarder`; tier inventories,
   source keys/cursors and selectors stay local. Tier 0 owns reviewed-CSR signing,
   receiver, create-only NAS checkpoints, audited application filesystem views and
@@ -639,7 +638,7 @@ This file keeps durable context for AI-assisted work across sessions.
 - Tier 0 operates and recovers without Tier 2; request-source loss pauses new
   requests, not control operations, and must not trigger workload deletion
 - delegated provisioning is a design goal, not an implemented controller or API;
-  its authoritative contract is docs/01-architecture/04-hosting/02-provisioning.md
+  its authoritative contract is docs/08-reference/capabilities/04-hosting/02-provisioning.md
 - docs/03-deployment/foundation/ contains unnumbered host/network/access/template prerequisites;
   docs/03-deployment/README.md indexes ten numbered capabilities: software intake, cryptographic trust,
   protected logging, Kubernetes, Identity, Secrets, Delivery, Observability, Development platform and Lab environments
@@ -727,7 +726,7 @@ This file keeps durable context for AI-assisted work across sessions.
 - administration uses task/FAQ navigation and short operator runbooks: execution host/repository,
   prerequisites, exact inputs, numbered commands, expected result and stop/rollback paths.
   Preserve recovery/custody gates; link design rationale to architecture. Backup theory lives in
-  docs/01-architecture/11-operations/04-backup-recovery.md; provider field details belong in reference docs.
+  docs/08-reference/capabilities/11-operations/04-backup-recovery.md; provider field details belong in reference docs.
 - normal Linux deploy.sh calls Terraform apply once, with its native inline plan/approval;
   --plan-only is optional and --auto-approve uses -input=false for approved CI. Dedicated
   template/Kubernetes saved-plan workflows and manual signing/activation gates remain explicit.
@@ -750,7 +749,7 @@ This file keeps durable context for AI-assisted work across sessions.
   DMZ membership never allows peer access or unsolicited WAN publication
 - authoritative mirrors and general Internet-facing build runners remain Tier 1 / DMZ,
   using the separate delivery_edge subnet; they hold no Tier 0 credentials
-- controlled software intake is documented in docs/01-architecture/07-software-intake/README.md;
+- controlled software intake is documented in docs/08-reference/capabilities/07-software-intake/README.md;
   Squid/VIP supplies the existing explicit proxy/cache, not a mirror or patch controller
 - Stage 1 Steps 14–16 explicitly commission Proxmox host update access using Tier 0's existing
   proxmox-hosts.yml recipe (Datacenter download proxy plus per-host APT), then links controlled
@@ -810,7 +809,7 @@ This file keeps durable context for AI-assisted work across sessions.
   documents and are linked from the row. Keep compatibility anchors in the table entry, consolidate
   overlapping material, and preserve superseded decisions as history. Accepted architecture,
   implementation coverage and measured live qualification remain distinct records.
-- docs/01-architecture/README.md owns the seven foundational capabilities and reference placement map;
+- docs/08-reference/capabilities/README.md owns the seven foundational capabilities and reference placement map;
   use named services, tiers vertically (2, 1, 0), and layers horizontally (Edge, Application, Control)
 - domain diagrams expand the same capabilities into components, runtimes and cross-tier consumers;
   product names belong in reference realizations, not the top-level capability map

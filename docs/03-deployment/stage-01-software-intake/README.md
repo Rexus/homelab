@@ -5,17 +5,20 @@ The main path creates a Tier 2 policy proxy/cache; an existing approved proxy or
 
 <a id="figure-1-controlled-proxy-pair"></a>
 
-![Cache clients below Tier 2 and approved upstream sources to its left](../../../architecture/generated/software-intake/solution/SoftwareIntakeSolutionDesign.svg)
+![Homelab logical system overall](../../../architecture/generated/HomelabSystemOverall.svg)
 
-**IaC:** **Figure 1: Controlled proxy pair.** Tier 2 [cache inputs](../../../tier-2/terraform/deployments/cache/terraform.tfvars.example)
+**Design view:** the generated system overview shows the controlled software-supply responsibility;
+it does not assert the deployment below. Use its [model and publication contract](../../engineering/publication.md).
+
+**IaC:** Tier 2 [cache inputs](../../../tier-2/terraform/deployments/cache/terraform.tfvars.example)
 and [cache recipe](../../../tier-2/ansible/playbooks/deployment/outbound-cache.yml).
 The pair and attached disks are created; clients, upstreams and physical networking already exist.
 The VIP fails over; it does not replicate cache data or balance both VMs concurrently.
-Client requests enter from below; outgoing source requests point left. Replies use the established
-connections. [Model and editable layout](../../01-architecture/07-software-intake/02-connected-model.md); the [proxy request sequence](../../01-architecture/07-software-intake/README.md#cache-request-and-response)
+Replies use the established connections. [Model and editable layout](../../engineering/publication.md);
+the [proxy request sequence](../../08-reference/capabilities/07-software-intake/README.md#cache-request-and-response)
 explains HTTP caching and HTTPS CONNECT.
 
-**Related:** [Architecture](../../01-architecture/07-software-intake/README.md) ·
+**Related:** [Architecture](../../08-reference/capabilities/07-software-intake/README.md) ·
 [Operations](../../05-operations/02-software-intake/README.md)
 
 **Prerequisites:** [foundation](../foundation/README.md), a tested Linux template and independent
@@ -27,7 +30,7 @@ This stage is complete without PKI or a hosted registry. Verified publication is
 [Stage 2, option 15b](../stage-02-trust/README.md#15b-verified-repository-and-artifact-publication-optional),
 after its issuance prerequisites exist. Harbor belongs to Stage 7.
 See [coverage](../../08-reference/implementation-support.md#stage-coverage).
-**Design:** [controlled software intake](../../01-architecture/07-software-intake/README.md).
+**Design:** [controlled software intake](../../08-reference/capabilities/07-software-intake/README.md).
 
 > [!TIP]
 > **Recovery and maintenance:**
@@ -524,7 +527,7 @@ See the [policy and sizing reference](../../08-reference/proxy-cache.md) when ex
 | Extension | When and ownership | Relation to the early path |
 | --- | --- | --- |
 | Retained RPM/APT repositories and selected files | [Stage 2, option 15b](../stage-02-trust/README.md#15b-verified-repository-and-artifact-publication-optional) | Install after issuance, retain local audit records, then accept consumer cutover before leaving Stage 2 |
-| Wider vulnerability policy | [Design extension](../../01-architecture/07-software-intake/01-verification.md); OCI/Trivy integration remains separate | Add target-specific gates; ordinary proxy tunnels remain unscanned |
+| Wider vulnerability policy | [Design extension](../../08-reference/capabilities/07-software-intake/01-verification.md); OCI/Trivy integration remains separate | Add target-specific gates; ordinary proxy tunnels remain unscanned |
 | OCI registry | [Stage 7 artifact supply](../stage-07-delivery/procedures/registry.md); Tier 1, Harbor is an example | Store/promote container images and compatible OCI artifacts; does not replace RPM/APT repositories |
 | Patch rollout | Tier-owned maintenance automation; not supplied end to end | Use approved content with test/reboot/health gates; content availability alone is not patch compliance |
 | Move existing cache/logging DNS to the internal namespace | [Service-domain cutover](../../05-operations/01-hosting/service-domain-cutover.md) | Preserve local inputs and prepare DNS/TLS before changing consumers |

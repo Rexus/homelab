@@ -4,7 +4,7 @@
 `sha256sum` and the release-matched Vault CLI for snapshot inspection.
 **Prepare:** independent repository/password, full known-good snapshot ID and recorded
 Vault/manifest hashes. Preserve incident copies; use encrypted private extraction storage.
-**Design:** [recovery custody](../../../01-architecture/11-operations/04-backup-recovery.md).
+**Design:** [recovery custody](../../../08-reference/capabilities/11-operations/04-backup-recovery.md).
 
 <a id="contents"></a>
 

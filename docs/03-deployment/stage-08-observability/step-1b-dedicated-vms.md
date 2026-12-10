@@ -7,7 +7,7 @@ Skip the main guide's Kubernetes Actions 2-12 when selecting this alternative.
 **Branch from:** [Step 1](README.md#step-1-prepare-the-runtime).
 **Return:** [Action 13](README.md#step-13-extend-infrastructure-collection) after this installation
 and its checks; this branch replaces the Kubernetes installer.
-**Design:** [signals, scaling and availability](../../01-architecture/11-operations/03-observability.md).
+**Design:** [signals, scaling and availability](../../08-reference/capabilities/11-operations/03-observability.md).
 
 Terraform provisions seven VMs and data disks. Ansible installs native Podman/systemd services,
 TLS, authentication, scoped search policy, frontend integration and Tier 1 Netdata diagnostics.

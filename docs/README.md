@@ -1,16 +1,18 @@
 # Documentation
 
-Architecture describes the completed intended platform from overview to detail:
-its foundational capabilities, integrated component placement, runtime relationships
-and local alternatives. Deployment builds that design in stages;
-development changes the implementation and operations maintains the system.
-The same capability names connect these views: for example, Software Intake is
-designed in architecture, built in Stage 1 and maintained in operations.
-The Delivery chapter connects intake, source, builds and release delivery without duplicating their designs.
+The native SysML v2 foundation describes a bounded part of the intended system and publishes its
+current system views. Retained capability chapters explain the broader implementation kit and its
+alternatives. Their existence does not establish complete model coverage or a deployed system.
+
+Deployment supplies staged procedures, development changes the implementation, and operations
+maintains selected running services. Use the same capability names to follow a subject across those
+guides, then review its actual model and evidence coverage before claiming design agreement.
 
 | Intent | Start here | Contains |
 | --- | --- | --- |
-| Understand the design | [Architecture](01-architecture/README.md) | Foundational capabilities, reference placement, interfaces and design variants |
+| Understand the design | [Authoritative architecture](../architecture/README.md) | Native SysML v2 foundation and generated system views |
+| Change a native model | [Modeling conventions](engineering/conventions.md) | Typed semantics, naming, viewpoints and review rules |
+| Look up a capability implementation | [Capability references](08-reference/capabilities/README.md) | Existing implementation choices, interfaces and deployment variants |
 | Choose names, IDs and network allocations | [Conventions](02-conventions/README.md) | Names, tags, VMID ranges and zone/VNet examples |
 | Build the platform | [Deployment](03-deployment/README.md) | Foundation prerequisites and numbered capability stages, including software intake and Kubernetes |
 | Change the code | [Development](04-development/README.md) | Visual repository/code maps, extension examples, debugging and focused checks |
@@ -49,13 +51,14 @@ and reference details at the point they are needed.
 
 For a design review, follow this reading order:
 
-1. Read the [platform overview](01-architecture/README.md) to see the complete system.
-2. Read [responsibilities and service boundaries](01-architecture/02-organization/README.md)
+1. Read the [SysML architecture foundation](../architecture/README.md) for the modeled boundary,
+   current scope and generated system views. Apply the [engineering profile](engineering/methodology.md).
+2. Read [responsibilities and service boundaries](08-reference/capabilities/02-organization/README.md)
    before assigning administrative authority or choosing shared/isolated services.
-3. Open the [capability](01-architecture/README.md#capabilities) needed for the next design choice.
+3. Open the [capability](08-reference/capabilities/README.md#capabilities) needed for the next design choice.
    Its design explains communication, alternatives and failure/recovery consequences;
-   the [integrated reference](01-architecture/03-reference-platform.md) places the selected components.
-   Use [background and principles](01-architecture/01-background/README.md) when comparing platform models.
+   the [integrated reference](08-reference/capabilities/03-reference-platform.md) places the selected components.
+   Use [background and principles](08-reference/capabilities/01-background/README.md) when comparing platform models.
 4. Record selected design in the generated architecture repository's `docs/README.md`;
    complete `platform-standards.md` for local standards and use `deployments.md` for completion checks.
 5. Follow the [deployment stages](03-deployment/README.md), using verified

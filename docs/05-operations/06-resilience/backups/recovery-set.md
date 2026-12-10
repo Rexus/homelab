@@ -6,7 +6,7 @@ An accepted VM backup is one part of this set, not proof that the whole environm
 **Custody:** encrypted independent copies, separately recoverable keys, and a readable index of locations,
 owners, versions, backup IDs/times and integrity records. Record unused capabilities as not applicable.
 **Policy:** [backup objectives and retention](virtual-machines.md#backup-policy).
-**Design:** [recovery boundaries](../../../01-architecture/11-operations/04-backup-recovery.md#recovery-boundaries).
+**Design:** [recovery boundaries](../../../08-reference/capabilities/11-operations/04-backup-recovery.md#recovery-boundaries).
 
 ## Contents
 

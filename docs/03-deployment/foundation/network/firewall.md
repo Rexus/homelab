@@ -3,8 +3,8 @@
 **Working repository:** `<prefix>-tier-0` (source: `tier-0/`) for network policy.
 Guest-specific inputs remain in the consuming tier; gateway changes are operator procedures.
 
-**Design:** [network map](../../../01-architecture/05-networking/README.md) and
-[firewall contracts](../../../01-architecture/05-networking/01-firewall-policy.md).
+**Design:** [network map](../../../08-reference/capabilities/05-networking/README.md) and
+[firewall contracts](../../../08-reference/capabilities/05-networking/01-firewall-policy.md).
 **Prerequisites:** local console recovery and the approved endpoint/port policy.
 
 **Already applied the gateway policy in the UniFi workflow?** Retain that configuration and
@@ -21,7 +21,7 @@ Export the current gateway configuration and test local console/recovery access 
 
 Inventory routing, NAT/VPN rules, gateway services and IPv6. Record every required source,
 destination, protocol and port in the project policy, using the
-[rule contracts](../../../01-architecture/05-networking/01-firewall-policy.md#rule-contracts).
+[rule contracts](../../../08-reference/capabilities/05-networking/01-firewall-policy.md#rule-contracts).
 
 <a id="step-2-apply-a-pilot-policy"></a>
 

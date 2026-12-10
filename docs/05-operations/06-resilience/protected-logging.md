@@ -15,7 +15,7 @@ The dashed arrow is a manual restore. [Health checks](#figure-logging-health) ha
 Tier 0 producers, including the receiver OS, use the same authenticated intake.
 The producer aggregate retains each source's tier ownership; the outer box scopes the retention service.
 
-**Design:** [security logging](../../01-architecture/11-operations/01-protected-logging.md).
+**Design:** [security logging](../../08-reference/capabilities/11-operations/01-protected-logging.md).
 **Prerequisites:** accepted [receiver/archive integration](../../03-deployment/stage-03-logging/README.md)
 and recorded failure, retention, access and recovery contracts.
 
@@ -104,7 +104,7 @@ The [checkpoint writer](../../../tier-0/ansible/roles/logging_archive/files/logg
 | Reader scopes | Review explicit security-reader/system-administrator groups; test that developers can read only their approved application copies |
 | Destructive permissions | Test direct update/delete, delete-by-query, index administration and backup deletion as a query user; all must be denied |
 | Investigation | Audit raw-evidence reads and exports; preserve original records and chain-of-custody metadata |
-| Retention | Verify the [selected archive model](../../01-architecture/11-operations/02-log-retention.md): NAS snapshot/backup coverage and custody, or effective version locks; collector credentials cannot administer either protection |
+| Retention | Verify the [selected archive model](../../08-reference/capabilities/11-operations/02-log-retention.md): NAS snapshot/backup coverage and custody, or effective version locks; collector credentials cannot administer either protection |
 | Keys and certificates | Rotate under a tested continuity plan; preserve trust, archived-data decryption and break-glass access |
 
 **Expected:** current sources, bounded queues, completed independent copies and tested read denials.

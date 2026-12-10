@@ -1,7 +1,7 @@
 """Native Squid policy/cache/privacy acceptance, never a host service installation.
 
-Architecture impact, from the upstream kit checkout:
-python scripts/architecture/software_intake.py impact --file tests/test_tier_cache_policy.py
+Architecture changes follow docs/engineering/implementation-binding.md. These
+implementation checks do not establish site-level Tier 0 independence.
 
 Set HOMELAB_SQUID or SQUID_TEST_BINARY to an installed or unpacked Squid binary.
 An unpacked Debian/Ubuntu package must include its usr/lib and usr/share payloads.

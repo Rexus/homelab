@@ -1,11 +1,12 @@
 # Diagram conventions
 
-For connected model views, use the [engineering-role colour profile](model-colours.md).
+For connected model views, use the current [model conventions](../engineering/conventions.md)
+and [SkyView publication contract](../engineering/publication.md).
 
 Diagrams answer one question: solution arrangement, containment, interaction or deployment
-progress. The [platform map](../01-architecture/README.md#functional-structure) owns
-capability placement; domain designs expand it without changing tier or network
-ownership. Use **Logical design** for responsibilities and contracts, and **Solution design** for
+progress. The [authoritative system views](../../architecture/README.md) own the modeled intent.
+Retained implementation figures describe the broader kit; they do not establish native-model
+coverage or deployed state. Use **Logical design** for responsibilities and contracts, and **Solution design** for
 the chosen elements and how they fit together. Software placement belongs in that solution drawing;
 add a focused deployment or resource view only when its question or readability warrants it.
 These views share the same design owner and preserve the distinction between software, virtual
@@ -44,7 +45,7 @@ the actual direction of each exchange.
 Group phases with lightly shaded `rect` regions and theme-aware text. Show authentication and the
 consuming service's local authorization as separate decisions. Choose participants and exchanges
 for the actual integration's protocol contract. Reuse the
-[identity Service access sequence](../01-architecture/09-identity/README.md#service-access).
+[identity Service access sequence](../08-reference/capabilities/09-identity/README.md#service-access).
 
 ## Compact block composition
 
@@ -259,29 +260,9 @@ A convention figure explaining an allocation format is the reference exception.
 ## Boundaries and colour
 
 The [palette](../08-reference/diagrams/palette.json) defines reusable colours.
-The [shared notation](../../scripts/architecture/config/views/notation.json) defines role shapes, model categories and
-separate boundary styles. Portable SVGs of the connected model generate their keys from the categories
-and enclosures actually displayed. Sequence notation retains lifelines, requests and responses; the same
-participant identities bind back to structure. Native SysON presentations retain their renderer's
-notation and coverage limits described in the [publication guide](syson.md#ownership-and-limitations).
-
-For software intake, [type-to-role bindings](../../scripts/architecture/config/views/software-intake/roles.json) select
-shapes; the shared notation's model categories select colours by native kind and explicit type or element
-mapping. The proxy and rebuildable storage are blue logical components. Structural views show the proxy
-as a rectangle and storage as a cylinder, with a separate mauve content item inside. Functions/actions
-are peach, requirements and use-case intent violet, and verification cases green. These colours identify categories, not deployed
-status, durability or passing results. Ports use the beige interface category; a listener part's hexagon
-does not change its logical category. External participants stay muted neutral, with the appropriate
-human or system actor symbol in use-case views. Physical equipment is warm grey; resource views use
-double-outline equipment symbols and explicit backing or attachment relationships.
-
-The builder checks reusable type-to-role shapes before applying category colours. Keep each element's
-category consistent across views. Part or item kind alone does not establish software, hardware or
-information meaning; use the explicit classification in the shared notation. Tier and zone classifications
-use light dashed frames, networks solid pale grey-rose enclosures, runtime containment solid blue-grey
-enclosures, and explanatory groups dotted neutral outlines. These view-local frames do not create parts,
-allocations or network permissions. A physical storage device remains distinct from the virtual cache it backs.
-
+Architecture view selection, palette, native identities and saved layout now follow the
+[SkyView publication contract](../engineering/publication.md). Preserve the implementation figures'
+accepted palette until a scoped change reconciles them with the authoritative model.
 Other capability diagrams use the palette roles below. Each Mermaid fence carries its own `classDef`
 declarations so it remains portable; the documentation tests compare those declarations with the palette.
 
@@ -308,7 +289,7 @@ declarations so it remains portable; the documentation tests compare those decla
 
 Colour distinguishes roles, not products or a universal tier classification. These are project conventions,
 not standard SysML colours. Keep labels/shapes and a legend; the
-[software-intake model guide](../01-architecture/07-software-intake/02-connected-model.md#read-the-colours)
+[software-intake model guide](../engineering/publication.md)
 explains the standards boundary and its sources.
 For example, Tier 2 includes both DMZ entry points and Services workloads.
 Labels, containment, shapes and line styles carry the same meaning without colour.
@@ -360,25 +341,15 @@ renderers or complete diagrams meet accessibility requirements.
 ### Export a review copy
 
 SVG figures such as the [identity operating view](../08-reference/diagrams/identity-operations.svg)
-are normally their own editable source. The two software-intake views are generated exceptions:
-edit their [model and layout sources](../01-architecture/07-software-intake/02-connected-model.md), then run
-the native build and snapshot checks. Explicit coordinates preserve required placement across renderers;
-open the SVG in a browser or vector editor and inspect it at normal/narrow widths on both backgrounds.
-
-The [bootstrap views and navigation runbook](../08-reference/diagrams/bootstrap-use-case.md)
-connects the focused actor goal to the foundation figure and its shared rendering procedure.
-
+are normally their own editable source. Published architecture views are generated exceptions:
+edit their [model and saved layout](../engineering/publication.md), validate the complete native model,
+then republish and inspect the resulting view. Do not edit the exported SVG.
 The [availability storyboard](../08-reference/diagrams/availability-cases.svg) shows independent
 before/during/after cases in rows. Read each row left to right; do not infer a single deployment
 or additional running replica from an incoming migration target.
 Keep its semantic colours aligned with the palette. Register new diagram assets with the documentation
 generator so the generated manual carries the same image; geometry checks protect critical placement.
 
-The [cache operating view](../05-operations/02-software-intake/README.md#figure-reference-cache-deployment)
-is the reference for compact service grouping and inbound/outbound request placement.
-A Mermaid 11.17.2 `block-beta` trial stretched peer cells, obscured group titles and routed the upstream
-arrow through the VIP. Its separate SVG layout source preserves the required placement. Use Mermaid when its rendered
-layout expresses the same relationships clearly.
 Scope SVG palette rules to single semantic classes. Shared outline resets affect dash patterns only.
 Check computed fills, foregrounds and borders in the browser to catch inherited colour overrides.
 
@@ -389,8 +360,8 @@ Run from **the upstream checkout**:
 ```bash
 mkdir -p .tmp/diagram-review
 mmdc --version
-mmdc -i docs/01-architecture/README.md -o .tmp/diagram-review/architecture-light.md -t default -b white
-mmdc -i docs/01-architecture/README.md -o .tmp/diagram-review/architecture-dark.md -t dark -b '#0d1117'
+mmdc -i docs/08-reference/capabilities/README.md -o .tmp/diagram-review/architecture-light.md -t default -b white
+mmdc -i docs/08-reference/capabilities/README.md -o .tmp/diagram-review/architecture-dark.md -t dark -b '#0d1117'
 ```
 
 View the exports at normal and narrow reading widths, such as 1100 and 760 pixels.

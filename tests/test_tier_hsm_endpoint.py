@@ -13,7 +13,7 @@ from tier_repo_test_support import TierRepositoryTestCase, UPSTREAM
 
 class HSMEndpoint(TierRepositoryTestCase):
     def test_design_separates_native_remoting_api_and_external_endpoint_scaffold(self):
-        design = (UPSTREAM / "docs/01-architecture/08-cryptography/04-usb-hsm.md").read_text()
+        design = (UPSTREAM / "docs/08-reference/capabilities/08-cryptography/04-usb-hsm.md").read_text()
         for phrase in ("E1: Client failover", "E2: Private VIP", "E3: Private VIP and proxies",
                        "p11-kit", "restricted SSH", "YubiHSM 2", "PicoHSM", "public-key fingerprints",
                        "Vault starts with Shamir", "does not make backups interchangeable", "No implicit product migration"):

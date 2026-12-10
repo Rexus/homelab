@@ -23,7 +23,7 @@ Linux/WSL tooling with OpenSSL, curl and `ca-certificates`, and a change window.
 | Diagnose rejected TLS or stale bypass settings? | [Caller checks](#step-3-remove-exceptions-and-verify-callers) |
 | Check expiry or recover a failed cutover? | [Renewal and rollback](#renewal-and-recovery) |
 
-**Why:** [certificate authority design](../../01-architecture/08-cryptography/01-certificate-authority.md).
+**Why:** [certificate authority design](../../08-reference/capabilities/08-cryptography/01-certificate-authority.md).
 Verified bootstrap trust does not require an online platform issuer.
 
 ## Step 1: Trust the bootstrap CA

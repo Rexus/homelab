@@ -30,7 +30,7 @@ class InfrastructureMonitoring(TierRepositoryTestCase):
                 self.assertIn(expected.lower(), guide.lower())
             for step in range(1, 6):
                 self.assertIn(f"## {step}.", guide)
-            design = (docs / "01-architecture/11-operations/03-observability.md").read_text()
+            design = (docs / "08-reference/capabilities/11-operations/03-observability.md").read_text()
             for expected in ("## Infrastructure coverage", "Netdata remains part of Observability",
                              "No Tier 1 access", "raw Tier 0 Netdata views or Functions",
                              "unknown, not evidence of health", "two diagnostic domains",

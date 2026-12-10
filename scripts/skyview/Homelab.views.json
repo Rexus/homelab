@@ -1,0 +1,644 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "system-context",
+      "title": "Homelab | System context — to-be logical foundation",
+      "owner": ".",
+      "subject": "HL-CONTEXT",
+      "presentation": true,
+      "width": 1200,
+      "height": 900,
+      "nodes": [
+        {
+          "element": "HL-SYSTEM",
+          "x": 510,
+          "y": 250,
+          "width": 300,
+          "height": 150
+        },
+        {
+          "element": "HL-CLIENTS",
+          "x": 70,
+          "y": 100,
+          "width": 230,
+          "height": 110
+        },
+        {
+          "element": "HL-ADMIN",
+          "x": 70,
+          "y": 350,
+          "width": 230,
+          "height": 110
+        },
+        {
+          "element": "HL-PUBLISHER",
+          "x": 70,
+          "y": 560,
+          "width": 230,
+          "height": 110
+        },
+        {
+          "element": "HL-MANAGEMENT",
+          "x": 70,
+          "y": 740,
+          "width": 300,
+          "height": 110
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-CLIENT-USE",
+          "from": "HL-CLIENTS",
+          "to": "HL-SYSTEM",
+          "points": [
+            [
+              300,
+              155
+            ],
+            [
+              390,
+              155
+            ],
+            [
+              390,
+              285
+            ],
+            [
+              510,
+              285
+            ]
+          ],
+          "label": [
+            420,
+            130
+          ]
+        },
+        {
+          "element": "HL-ADMIN-USE",
+          "from": "HL-ADMIN",
+          "to": "HL-SYSTEM",
+          "points": [
+            [
+              300,
+              405
+            ],
+            [
+              390,
+              405
+            ],
+            [
+              390,
+              365
+            ],
+            [
+              510,
+              365
+            ]
+          ],
+          "label": [
+            410,
+            440
+          ]
+        },
+        {
+          "element": "HL-SOURCE-USE",
+          "from": "HL-SYSTEM",
+          "to": "HL-PUBLISHER",
+          "points": [
+            [
+              510,
+              390
+            ],
+            [
+              450,
+              390
+            ],
+            [
+              450,
+              615
+            ],
+            [
+              300,
+              615
+            ]
+          ],
+          "label": [
+            430,
+            530
+          ]
+        },
+        {
+          "element": "HL-BOOTSTRAP-USE",
+          "from": "HL-MANAGEMENT",
+          "to": "HL-SYSTEM",
+          "points": [
+            [
+              370,
+              795
+            ],
+            [
+              660,
+              795
+            ],
+            [
+              660,
+              400
+            ]
+          ],
+          "label": [
+            810,
+            690
+          ]
+        }
+      ]
+    },
+    {
+      "id": "system-overall",
+      "title": "Homelab | System overall — to-be logical foundation",
+      "owner": ".",
+      "subject": "HL-SYSTEM-TYPE",
+      "presentation": true,
+      "width": 1800,
+      "height": 1120,
+      "boundaries": [
+        {
+          "id": "tier-2",
+          "label": "Tier 2",
+          "kind": "tier",
+          "x": 240,
+          "y": 60,
+          "width": 1220,
+          "height": 220
+        },
+        {
+          "id": "tier-1",
+          "label": "Tier 1",
+          "kind": "tier",
+          "x": 240,
+          "y": 320,
+          "width": 1220,
+          "height": 220
+        },
+        {
+          "id": "tier-0",
+          "label": "Tier 0",
+          "kind": "tier",
+          "x": 240,
+          "y": 580,
+          "width": 1220,
+          "height": 220
+        },
+        {
+          "id": "platform",
+          "label": "Hardware platform",
+          "kind": "group",
+          "x": 240,
+          "y": 850,
+          "width": 1220,
+          "height": 220
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-INTAKE",
+          "parent": "tier-2",
+          "x": 280,
+          "y": 120,
+          "width": 240,
+          "height": 100
+        },
+        {
+          "element": "HL-EDGE",
+          "parent": "tier-2",
+          "x": 580,
+          "y": 120,
+          "width": 240,
+          "height": 100
+        },
+        {
+          "element": "HL-APPLICATIONS",
+          "parent": "tier-2",
+          "x": 880,
+          "y": 120,
+          "width": 240,
+          "height": 100
+        },
+        {
+          "element": "HL-KAAS-LAB",
+          "parent": "tier-2",
+          "x": 1180,
+          "y": 120,
+          "width": 240,
+          "height": 100
+        },
+        {
+          "element": "HL-DELIVERY",
+          "parent": "tier-1",
+          "x": 280,
+          "y": 380,
+          "width": 240,
+          "height": 100
+        },
+        {
+          "element": "HL-KAAS-SERVICES",
+          "parent": "tier-1",
+          "x": 1180,
+          "y": 380,
+          "width": 240,
+          "height": 100
+        },
+        {
+          "element": "HL-IDENTITY",
+          "parent": "tier-0",
+          "x": 280,
+          "y": 640,
+          "width": 240,
+          "height": 100
+        },
+        {
+          "element": "HL-TRUST",
+          "parent": "tier-0",
+          "x": 580,
+          "y": 640,
+          "width": 240,
+          "height": 100
+        },
+        {
+          "element": "HL-KAAS-CONTROL",
+          "parent": "tier-0",
+          "x": 880,
+          "y": 640,
+          "width": 240,
+          "height": 100
+        },
+        {
+          "element": "HL-PLATFORM",
+          "parent": "tier-0",
+          "x": 1180,
+          "y": 640,
+          "width": 240,
+          "height": 100
+        },
+        {
+          "element": "HL-HARDWARE",
+          "parent": "platform",
+          "x": 280,
+          "y": 910,
+          "width": 600,
+          "height": 80
+        },
+        {
+          "element": "HL-OPERATIONS",
+          "x": 1500,
+          "y": 380,
+          "width": 260,
+          "height": 80
+        },
+        {
+          "element": "HL-CUSTODY",
+          "x": 1500,
+          "y": 660,
+          "width": 260,
+          "height": 120
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-SUPPLY-TIER0",
+          "from": "HL-INTAKE",
+          "to": "HL-IDENTITY",
+          "points": [
+            [
+              280,
+              180
+            ],
+            [
+              250,
+              180
+            ],
+            [
+              250,
+              610
+            ],
+            [
+              400,
+              610
+            ],
+            [
+              400,
+              640
+            ]
+          ],
+          "label": [
+            120,
+            550
+          ]
+        },
+        {
+          "element": "HL-SUPPLY-TIER1",
+          "from": "HL-INTAKE",
+          "to": "HL-DELIVERY",
+          "points": [
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              380
+            ]
+          ],
+          "label": [
+            540,
+            300
+          ]
+        },
+        {
+          "element": "HL-TRUST-USE",
+          "from": "HL-IDENTITY",
+          "to": "HL-TRUST",
+          "points": [
+            [
+              520,
+              700
+            ],
+            [
+              580,
+              700
+            ]
+          ],
+          "label": [
+            550,
+            790
+          ]
+        },
+        {
+          "element": "HL-EDGE-PUBLISH",
+          "from": "HL-EDGE",
+          "to": "HL-APPLICATIONS",
+          "points": [
+            [
+              820,
+              175
+            ],
+            [
+              880,
+              175
+            ]
+          ],
+          "label": [
+            850,
+            100
+          ]
+        },
+        {
+          "element": "HL-APPLICATION-RUNTIME",
+          "from": "HL-APPLICATIONS",
+          "to": "HL-KAAS-LAB",
+          "points": [
+            [
+              1120,
+              200
+            ],
+            [
+              1180,
+              200
+            ]
+          ],
+          "label": [
+            1150,
+            270
+          ]
+        },
+        {
+          "element": "HL-OPERATIONS-RESOURCES",
+          "from": "HL-OPERATIONS",
+          "to": "HL-PLATFORM",
+          "points": [
+            [
+              1500,
+              455
+            ],
+            [
+              1480,
+              455
+            ],
+            [
+              1480,
+              700
+            ],
+            [
+              1420,
+              700
+            ]
+          ],
+          "label": [
+            1640,
+            585
+          ]
+        },
+        {
+          "element": "HL-PLATFORM-BACKING",
+          "from": "HL-PLATFORM",
+          "to": "HL-HARDWARE",
+          "points": [
+            [
+              1300,
+              740
+            ],
+            [
+              1300,
+              965
+            ],
+            [
+              880,
+              965
+            ]
+          ],
+          "label": [
+            1120,
+            1040
+          ]
+        },
+        {
+          "element": "HL-INTAKE-RESOURCES",
+          "from": "HL-INTAKE",
+          "to": "HL-PLATFORM",
+          "points": [
+            [
+              520,
+              175
+            ],
+            [
+              550,
+              175
+            ],
+            [
+              550,
+              570
+            ],
+            [
+              1240,
+              570
+            ],
+            [
+              1240,
+              640
+            ]
+          ],
+          "label": [
+            800,
+            560
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-IDENTITY",
+          "from": "HL-DELIVERY",
+          "to": "HL-IDENTITY",
+          "points": [
+            [
+              520,
+              430
+            ],
+            [
+              535,
+              430
+            ],
+            [
+              535,
+              670
+            ],
+            [
+              520,
+              670
+            ]
+          ],
+          "label": [
+            650,
+            520
+          ]
+        },
+        {
+          "element": "HL-KAAS-LAB-RESOURCES",
+          "from": "HL-KAAS-LAB",
+          "to": "HL-PLATFORM",
+          "points": [
+            [
+              1420,
+              170
+            ],
+            [
+              1440,
+              170
+            ],
+            [
+              1440,
+              600
+            ],
+            [
+              1390,
+              600
+            ],
+            [
+              1390,
+              640
+            ]
+          ],
+          "label": [
+            1570,
+            300
+          ]
+        },
+        {
+          "element": "HL-KAAS-SERVICES-RESOURCES",
+          "from": "HL-KAAS-SERVICES",
+          "to": "HL-PLATFORM",
+          "points": [
+            [
+              1300,
+              480
+            ],
+            [
+              1300,
+              640
+            ]
+          ],
+          "label": [
+            1310,
+            550
+          ]
+        },
+        {
+          "element": "HL-KAAS-CONTROL-RESOURCES",
+          "from": "HL-KAAS-CONTROL",
+          "to": "HL-PLATFORM",
+          "points": [
+            [
+              1120,
+              700
+            ],
+            [
+              1180,
+              700
+            ]
+          ],
+          "label": [
+            1150,
+            790
+          ]
+        },
+        {
+          "element": "HL-TRUST-CUSTODY",
+          "from": "HL-TRUST",
+          "to": "HL-CUSTODY",
+          "points": [
+            [
+              700,
+              740
+            ],
+            [
+              700,
+              825
+            ],
+            [
+              1450,
+              825
+            ],
+            [
+              1450,
+              750
+            ],
+            [
+              1500,
+              750
+            ]
+          ],
+          "label": [
+            990,
+            815
+          ]
+        },
+        {
+          "element": "HL-RECOVERY-CUSTODY",
+          "from": "HL-OPERATIONS",
+          "to": "HL-CUSTODY",
+          "points": [
+            [
+              1700,
+              460
+            ],
+            [
+              1700,
+              660
+            ]
+          ],
+          "label": [
+            1640,
+            520
+          ]
+        }
+      ]
+    }
+  ]
+}

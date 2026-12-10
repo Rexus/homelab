@@ -10,10 +10,10 @@ alternatives; deployment records establish which results have been verified.
 ${scope}
 
 Start with the [platform selections](../../../${repo_prefix}-architecture/docs/README.md#selected-design)
-and [reference domains](${docs}/01-architecture/README.md#foundational-capabilities),
+and [reference domains](${docs}/08-reference/capabilities/README.md#foundational-capabilities),
 then use this record to inspect the owned components. Project-wide conventions
 and topology belong in that architecture repository. The
-[upstream platform reference](${docs}/01-architecture/README.md) explains reusable
+[upstream platform reference](${docs}/08-reference/capabilities/README.md) explains reusable
 patterns rather than the site's selected composition.
 
 ## Resulting owned design
@@ -40,7 +40,7 @@ ${selections}
 Expand complex selections in focused design records under `architecture/`.
 Each record identifies its parent domain, the resulting topology, selected
 variant, alternatives, and required guarantees. Follow the
-[selection guidance](${docs}/01-architecture/02-organization/README.md#selected-design); a changed consumer interface
+[selection guidance](${docs}/08-reference/capabilities/02-organization/README.md#selected-design); a changed consumer interface
 or trust boundary also requires an update to the affected parent views.
 
 ## Boundaries

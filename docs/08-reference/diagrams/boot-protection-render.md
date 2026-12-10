@@ -2,7 +2,7 @@
 
 The [editable SVG](boot-integrity-key-protection.svg) answers which security control protects each
 part of an installation. It is a logical control view, not a network or physical placement map.
-The [architecture explanation](../../01-architecture/04-hosting/01-runtime.md#figure-boot-integrity)
+The [architecture explanation](../capabilities/04-hosting/01-runtime.md#figure-boot-integrity)
 owns the concept; [guest commissioning](../../05-operations/01-hosting/guest-hardening.md) owns the
 selected implementation, checks and recovery procedure.
 

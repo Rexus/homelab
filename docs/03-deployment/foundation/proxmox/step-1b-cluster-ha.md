@@ -12,7 +12,7 @@ The service's accepted interruption and data-loss targets determine whether that
 ownership before a fresh boot. Application-level failover uses a running replica.* Only source
 and survivor hosts are drawn. The surrounding cluster supplies quorum, usable disks and recovery
 capacity. Qualify the selected recovery path before enrolling important guests.
-[Availability and scaling design](../../../01-architecture/04-hosting/05-availability.md)
+[Availability and scaling design](../../../08-reference/capabilities/04-hosting/05-availability.md)
 
 **Working repository:** `<prefix>-tier-0/` on the approved execution host.
 Host cluster membership, live storage and fencing are foundation prerequisites. The supplied

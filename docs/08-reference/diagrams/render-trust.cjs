@@ -48,9 +48,9 @@ const { chromium } = require(process.env.DIAGRAM_PLAYWRIGHT || 'playwright');
     }
     if (process.env.DIAGRAM_MERMAID) {
       for (const [name, file, anchor] of [
-        ['hierarchy', '../../01-architecture/08-cryptography/01-certificate-authority.md'],
-        ['maintenance', '../../01-architecture/08-cryptography/04-usb-hsm.md'],
-        ['root-signing', '../../01-architecture/08-cryptography/01-certificate-authority.md', 'figure-root-signing-exchange'],
+        ['hierarchy', '../capabilities/08-cryptography/01-certificate-authority.md'],
+        ['maintenance', '../capabilities/08-cryptography/04-usb-hsm.md'],
+        ['root-signing', '../capabilities/08-cryptography/01-certificate-authority.md', 'figure-root-signing-exchange'],
       ]) {
         const document = fs.readFileSync(path.resolve(__dirname, file), 'utf8');
         const start = anchor ? document.indexOf(`<a id="${anchor}"></a>`) : 0;

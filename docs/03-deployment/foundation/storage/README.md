@@ -12,7 +12,7 @@ object interfaces are commissioned in their consuming stages; this prerequisite 
 **Working repositories:** `<prefix>-tier-0` for control databases and protected
 archives; `<prefix>-tier-1` for shared applications. Shared provides reusable
 execution, not storage resources, inventory or credentials.
-**Design:** [storage interfaces](../../../01-architecture/06-data/README.md#storage-interfaces).
+**Design:** [storage interfaces](../../../08-reference/capabilities/06-data/README.md#storage-interfaces).
 **Prerequisites:** commissioned storage, scoped access, verified transport and an
 independent recovery copy. Storage administration remains a Tier 0 authority.
 
@@ -122,7 +122,7 @@ The storage owner supplies an existing private HTTPS endpoint, trusted CA, bucke
 names and distinct consumer keys. A supported NAS endpoint or Ceph RGW can meet
 this contract; Proxmox RBD, CephFS or an NFS/SMB share alone cannot. This repository
 does not install RGW or another gateway as a side effect. See the
-[Ceph and UNAS interface distinction](../../../01-architecture/06-data/README.md#storage-interfaces).
+[Ceph and UNAS interface distinction](../../../08-reference/capabilities/06-data/README.md#storage-interfaces).
 
 | Check | Required evidence |
 | --- | --- |

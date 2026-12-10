@@ -1,4 +1,7 @@
-"""Compare modeled HTTP retrieval outcomes with real Squid and APT, on loopback only."""
+"""Exercise synthetic HTTP retrieval scenarios with real Squid/APT on loopback.
+
+Retained implementation acceptance; this does not verify the new architecture model.
+"""
 
 from contextlib import ExitStack
 from datetime import datetime, timezone
@@ -7,7 +10,6 @@ import json
 import os
 from pathlib import Path
 import shutil
-import sys
 import tempfile
 import time
 import unittest
@@ -16,8 +18,7 @@ from apt_repository_fixture import AptRepository, command
 from test_tier_cache_policy import SQUID, squid_fixture, request
 from tier_repo_test_support import UPSTREAM
 
-sys.path.insert(0, str(UPSTREAM / 'scripts/architecture'))
-from intake_product import compare, product_sources
+from intake_retrieval_expectations import compare, product_sources, retrieval_runs
 
 
 def log_records(path):
@@ -28,13 +29,8 @@ def log_records(path):
                     and all(shutil.which(x) for x in ('apt-get', 'gpg', 'gpgconf', 'dpkg-deb')),
                     'Requires Linux/WSL, Squid, APT, GnuPG and dpkg-deb')
 class NativeIntakeScenarios(unittest.TestCase):
-    def test_signed_package_retrieval_matches_model(self):
-        snapshot = json.loads((UPSTREAM / 'artifacts/architecture/generated/software-intake/model-index.json').read_text())
-        model = snapshot['model']
-        runs = model['execution']['runs']
-        for path, digest in product_sources(UPSTREAM).items():
-            if path.endswith('.sysml'):
-                self.assertEqual(snapshot['sources'][path], digest, 'Rebuild the model before testing: ' + path)
+    def test_signed_package_retrieval_scenarios(self):
+        runs = retrieval_runs()
         report = {'scope': 'Isolated Squid/APT implementation comparison; no deployed network or package installation',
             'executed_at': datetime.now(timezone.utc).isoformat(), 'sources': product_sources(UPSTREAM),
             'tools': {name: command([binary, flag]).stdout.splitlines()[0] for name, binary, flag in
@@ -109,7 +105,7 @@ class NativeIntakeScenarios(unittest.TestCase):
                         'stdout': result.stdout.replace(temporary, '<fixture>'),
                         'stderr': result.stderr.replace(temporary, '<fixture>')}
                     print(key + ': ' + outcome + ' / ' + ', '.join(report['runs'][key]['proxy_results']), flush=True)
-        report['differences'] = compare(model, report)
+        report['differences'] = compare(runs, report)
         target = os.environ.get('INTAKE_IMPLEMENTATION_REPORT')
         if target:
             path = Path(target)

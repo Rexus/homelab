@@ -5,7 +5,7 @@ Use its VM backup before recovering dependent services; GitLab, SSO and Vault ar
 
 **Run on:** an independent privileged workstation, the replacement Proxmox host, then the restored bootstrap.
 **Required backup set:** [bootstrap and provisioning records](../backups/recovery-set.md).
-**Design:** [independent execution](../../../01-architecture/04-hosting/02-provisioning.md#execution-contexts).
+**Design:** [independent execution](../../../08-reference/capabilities/04-hosting/02-provisioning.md#execution-contexts).
 
 ## Steps
 

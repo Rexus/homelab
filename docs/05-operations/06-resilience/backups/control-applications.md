@@ -5,7 +5,7 @@ on an independent recovery host. Database backups retain their [separate schedul
 
 **Working repository:** generated Tier 0.
 **Run installation on:** the deployment host; run operational checks on the `control_recovery` host.
-**Design:** [backup/recovery boundaries](../../../01-architecture/11-operations/04-backup-recovery.md).
+**Design:** [backup/recovery boundaries](../../../08-reference/capabilities/11-operations/04-backup-recovery.md).
 **Prerequisites:** independent Linux/systemd host, Python 3.9+, verified matching Vault CLI,
 commissioned read-only input exports, initialized independent restic repository and retained password/ID,
 verified private Vault TLS and an independent HTTPS dead-man monitor.

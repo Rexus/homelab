@@ -4,7 +4,7 @@
 [cluster repository map](kubernetes.md#repository-locations). Stage 4 uses `<prefix>-tier-0`.
 Run commands from the selected tier's root; Shared is not the cluster's working directory.
 
-**Design:** [cluster runtime variants](../../../01-architecture/04-hosting/README.md).
+**Design:** [cluster runtime variants](../../../08-reference/capabilities/04-hosting/README.md).
 
 For the continuous Tier 0 installation, follow [Stage 4, actions 1-20](../README.md).
 This reusable cross-tier procedure owns the native node lifecycle; it is not another installer to run afterward.
@@ -167,7 +167,7 @@ are not a health-gated parallel upgrade procedure.
 | 1 | `app` VNet | `10.20.20.110-112` | `clusters/tier1/` |
 | 2 | `vmbr0`, VLAN 420 | `10.42.20.10-12` | `clusters/tier2/` |
 
-These are reviewed example allocations from the [network map](../../../01-architecture/05-networking/README.md#example-network-plan).
+These are reviewed example allocations from the [network map](../../../08-reference/capabilities/05-networking/README.md#example-network-plan).
 Create the selected attachment on every eligible Proxmox node before planning.
 
 ### 3. Load this tier's API credentials

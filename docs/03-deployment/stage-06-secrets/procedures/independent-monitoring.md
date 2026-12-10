@@ -70,7 +70,7 @@ This shows runtime independence. Physical failure domains require their own plac
 **Working repository:** `<prefix>-tier-0` (source: `tier-0/`).
 **Prerequisites:** accepted [protected logging](../../stage-03-logging/README.md), approved
 runtime/storage and independent recovery inputs. Tier 1 Observability is not required.
-**Design:** [telemetry composition](../../../01-architecture/11-operations/03-observability.md).
+**Design:** [telemetry composition](../../../08-reference/capabilities/11-operations/03-observability.md).
 
 ## Main path
 

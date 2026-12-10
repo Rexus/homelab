@@ -51,7 +51,7 @@ share identities and independent retention remain existing prerequisites. Client
 **Run configuration on:** the deployment host. **Run checks on:** each existing data VM.
 **Prerequisites:** commissioned NAS shares/identities or SFTP service, independent encryption passwords,
 approved restic 0.17+ and [accepted data services](../../../03-deployment/stage-09-development/procedures/data-services.md#render-and-apply).
-**Design:** [backup and recovery](../../../01-architecture/11-operations/04-backup-recovery.md).
+**Design:** [backup and recovery](../../../08-reference/capabilities/11-operations/04-backup-recovery.md).
 
 <a id="contents"></a>
 

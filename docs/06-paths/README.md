@@ -1,7 +1,7 @@
 # Repository paths
 
 These short checklists answer what to do from each repository. The manual's
-design, installation, code and operations guides live in `01-architecture/`,
+capability references, installation, code and operations guides live in `08-reference/capabilities/`,
 `03-deployment/`, `04-development/` and `05-operations/` respectively.
 
 <a id="choose-your-repository"></a>
@@ -23,8 +23,8 @@ these owners into generated checkout names and upstream source paths.
 
 ## Follow the model
 
-[Platform architecture](../01-architecture/README.md) ->
-[domain choice](../01-architecture/README.md#foundational-capabilities) ->
+[Platform architecture](../08-reference/capabilities/README.md) ->
+[domain choice](../08-reference/capabilities/README.md#foundational-capabilities) ->
 [deployment stage](../03-deployment/README.md) ->
 [implementation](../03-deployment/README.md) ->
 [operations](../05-operations/README.md).

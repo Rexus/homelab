@@ -72,7 +72,7 @@ adopting the new worksheet. Existing project-owned READMEs remain unchanged.
 
 | Step | Local action | Maintained guide |
 | --- | --- | --- |
-| 1. Set standards | Complete naming conventions and record selected infrastructure/variants | [Architecture](../01-architecture/README.md) |
+| 1. Set standards | Complete naming conventions and record selected infrastructure/variants | [Architecture](../08-reference/capabilities/README.md) |
 | 2. Deploy | Follow the chosen main path and adjacent options; execute from the named owning repo | [Foundation and ten capabilities](../03-deployment/README.md) |
 | 3. Verify | Link acceptance evidence and mark deployed/verified independently | [Readiness](../03-deployment/readiness.md) |
 | Operate | Record custodians, maintenance decisions and restore tests only where local detail is needed | [Administration](../05-operations/README.md) |
@@ -81,7 +81,7 @@ adopting the new worksheet. Existing project-owned READMEs remain unchanged.
 Architecture remains the stable design; stage diagrams show the selected IaC
 realization. A project exception that changes trust boundaries or interfaces needs
 a focused local design record, not silent divergence. Reuse the upstream
-[variant contracts](../01-architecture/02-organization/README.md#selected-design) and [diagram language](diagrams.md).
+[variant contracts](../08-reference/capabilities/02-organization/README.md#selected-design) and [diagram language](diagrams.md).
 Do not copy complete guide bodies into project records.
 
 <a id="ownership-and-refresh"></a>

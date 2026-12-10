@@ -1,0 +1,22 @@
+diff --git a/architecture/models/libraries/sysmod/SYSMOD.sysml b/architecture/models/libraries/sysmod/SYSMOD.sysml
+index 74e1a14..6d99c22 100644
+--- a/architecture/models/libraries/sysmod/SYSMOD.sysml
++++ b/architecture/models/libraries/sysmod/SYSMOD.sysml
+@@ -4,6 +4,8 @@ library package SYSMOD {
+      * Definition of SYSMOD v5 for SysML v2
+      *
+      * Version v5.1.7
++     * Homelab modification 2026-12-05: the Percentage bounds assertion is referential
++     * (ref assert constraint), as required for attribute features by SysML 2.0.
+      *
+      * Licensed under the Apache License, Version 2.0 (the "License");
+      * you may not use this file except in compliance with the License.
+@@ -851,7 +853,7 @@ library package SYSMOD {
+         //    
+         enum def StepStatusKind { open; inProgress; done; skipped; }
+         attribute def Percentage :> ScalarValues::Real {
+-            assert constraint { that >= 0.0 and that <= 1.0 }
++            ref assert constraint { that >= 0.0 and that <= 1.0 }
+         }
+         metadata def StepStatus {
+             attribute status : StepStatusKind default StepStatusKind::open;

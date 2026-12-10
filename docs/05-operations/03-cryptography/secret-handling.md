@@ -5,7 +5,7 @@
 
 Keep bootstrap/recovery credentials independent of the services they unlock.
 Use the accepted secret service for normal credential delivery after commissioning.
-The [cryptography design](../../01-architecture/08-cryptography/README.md) explains the boundaries;
+The [cryptography design](../../08-reference/capabilities/08-cryptography/README.md) explains the boundaries;
 this page identifies the operating task and its supported procedure.
 
 **Run from:** the credential-owning tier repository on its authorized execution host.
@@ -92,7 +92,7 @@ Select one operation; the commands and gates differ:
 | Proxmox provisioning token | Follow the [API access procedure](../../03-deployment/foundation/proxmox/api-access.md); retain scoped grants and verify consumers before revoking the old token |
 | Service database/API password | Use that product's native account change and update every consumer; storing another value does not perform the change |
 | OpenXPKI database/session/DataVault secrets | Routine playbooks reject binding changes; a tested product-specific migration is required |
-| Vault seal/unseal material | Separate native operator ceremony under the selected [seal design](../../01-architecture/08-cryptography/06-vault-seal.md); never rerun initialization |
+| Vault seal/unseal material | Separate native operator ceremony under the selected [seal design](../../08-reference/capabilities/08-cryptography/06-vault-seal.md); never rerun initialization |
 
 For supported product rotations:
 

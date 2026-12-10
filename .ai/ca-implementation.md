@@ -6,7 +6,7 @@ Operational tests are in the separate [manual verification list](operational-ver
 This file tracks code coverage and optional integrations, not deployed-system acceptance.
 
 Parent: [operator walkthrough](operator-walkthrough.md).
-Design: [certificate authority](../docs/01-architecture/08-cryptography/01-certificate-authority.md).
+Design: [certificate authority](../docs/08-reference/capabilities/08-cryptography/01-certificate-authority.md).
 Deployment: [software-first PKI](../docs/03-deployment/stage-02-trust/procedures/software-pki.md).
 
 ## Selected boundaries

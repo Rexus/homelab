@@ -15,7 +15,7 @@ devices. The image contains no signing state or private credentials.*
 **IaC:** Tier 0 [builder inputs](../../../../tier-0/terraform/deployments/ceremony-build/terraform.tfvars.example),
 [image inputs](../../../../tier-0/ansible/group_vars/ceremony_build.yml.example) and optional
 [NIC-less VM inputs](../../../../tier-0/terraform/deployments/ceremony/terraform.tfvars.example).
-**Design:** [host responsibilities and local maintenance](../../../01-architecture/08-cryptography/04-usb-hsm.md#ceremony-and-deployment-hosts).
+**Design:** [host responsibilities and local maintenance](../../../08-reference/capabilities/08-cryptography/04-usb-hsm.md#ceremony-and-deployment-hosts).
 
 > [!TIP]
 > **Maintenance and recovery:** [Reopen the original root, renew its CRL or restore its state](../../../05-operations/03-cryptography/offline-root.md).
@@ -54,7 +54,7 @@ the original public kit and known-good image, and test a new image against a dis
 before opening production state. The retained clca revision and root policy remain pinned.
 
 For what crosses the offline boundary, see the
-[root signing/publication sequence](../../../01-architecture/08-cryptography/01-certificate-authority.md#figure-root-signing-exchange).
+[root signing/publication sequence](../../../08-reference/capabilities/08-cryptography/01-certificate-authority.md#figure-root-signing-exchange).
 The root private key stays in custody; public certificates and signed CRLs are returned for publication.
 
 ### Which credentials unlock what?

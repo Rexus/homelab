@@ -22,7 +22,7 @@ An accepted existing issuer can replace Stage 2 through the [authority choices](
 installation and retained-event checks. CA approval, external DNS and selected NAS/backup custody remain
 explicit interfaces; [coverage and live acceptance](../../08-reference/implementation-support.md#stage-coverage).
 
-[Design](../../01-architecture/11-operations/01-protected-logging.md) |
+[Design](../../08-reference/capabilities/11-operations/01-protected-logging.md) |
 [Operations](../../05-operations/06-resilience/protected-logging.md).
 
 

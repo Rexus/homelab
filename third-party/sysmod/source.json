@@ -1,0 +1,35 @@
+{
+  "repository": "https://github.com/MBSE4U/sysmod-sysmlv2",
+  "release": "5.1.8",
+  "tag": "5.1.8",
+  "commit": "8f31218785be3cab5097e74742d1aaf849f1e2aa",
+  "publishedAt": "2026-10-31T20:30:02Z",
+  "checkedOn": "2026-12-05",
+  "license": "Apache-2.0",
+  "upstreamNotice": null,
+  "source": {
+    "upstreamPath": "SYSMOD.sysml",
+    "localPath": "architecture/models/libraries/sysmod/SYSMOD.sysml",
+    "upstreamGitBlob": "74e1a143686fcbe4343831422a2b77246a28b522",
+    "upstreamSHA256": "1c6160d24424be63d4bd1624da1d2f37bd91e74c99c4639a89fbcc7bac5ca907",
+    "gitBlob": "6d99c22fa4778b9bc97504e6a686231199378798",
+    "sha256": "e01cf9c1a9dda8386b231b4293a15a3c4344c324e1b8b7a039efb08b9e04cedd",
+    "headerVersion": "5.1.7",
+    "modified": true,
+    "compatibilityPatch": "third-party/sysmod/PercentageReferentialConstraint.patch"
+  },
+  "licenseFile": {
+    "upstreamPath": "LICENSE",
+    "localPath": "third-party/sysmod/LICENSE",
+    "gitBlob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "requiredProcessLibrary": {
+    "upstreamPath": "SYSMOD15288.sysml",
+    "localPath": "architecture/models/libraries/sysmod/SYSMOD15288.sysml",
+    "gitBlob": "c12970252dc65437302c814713f095c858980f62",
+    "sha256": "32f9309460a91cc4c9a4ddeca3765e59c32a67d8c3a44a350e86481fdff77329",
+    "headerVersion": "5.1.7",
+    "modified": false
+  }
+}

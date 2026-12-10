@@ -5,8 +5,8 @@
 
 Verify the selected private PKI and public-edge controls, preserve evidence and
 record who responds. The certificate roles do not install a SIEM, IDS, WAF or
-external alerting service. Use the [trust design](../../01-architecture/08-cryptography/README.md)
-and [network policy](../../01-architecture/05-networking/01-firewall-policy.md) for the rationale.
+external alerting service. Use the [trust design](../../08-reference/capabilities/08-cryptography/README.md)
+and [network policy](../../08-reference/capabilities/05-networking/01-firewall-policy.md) for the rationale.
 
 **Run from:** an authorized client for TLS tests, the issuer for local test events,
 and the owning Tier 0/Tier 2 repository for its existing inputs.
@@ -54,7 +54,7 @@ public HTTPS only when selected, and named incident responders.
 
 Keep the accepted TLS policy and client compatibility; do not enable obsolete/static
 RSA exchange or weaken checks to repair an integration. Protocol/PQC changes require
-[algorithm qualification](../../01-architecture/08-cryptography/02-algorithm-selection.md). [1]
+[algorithm qualification](../../08-reference/capabilities/08-cryptography/02-algorithm-selection.md). [1]
 
 ## How are evidence delivery and alerts checked?
 

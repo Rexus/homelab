@@ -7,8 +7,8 @@ can therefore still be required by running VMs. [1]
 
 **Execution:** Proxmox VE GUI; optional read-only checks on the storage-owning host.
 **IaC ownership:** inventory, VM definitions and state remain in the VM's Tier 0, 1 or 2 repository.
-**Why:** [provisioning ownership](../../../01-architecture/04-hosting/02-provisioning.md) and
-[image promotion](../../../01-architecture/10-delivery/01-artifact-supply.md) separate new image selection from existing guests.
+**Why:** [provisioning ownership](../../../08-reference/capabilities/04-hosting/02-provisioning.md) and
+[image promotion](../../../08-reference/capabilities/10-delivery/01-artifact-supply.md) separate new image selection from existing guests.
 
 <a id="contents"></a>
 

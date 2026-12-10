@@ -1805,7 +1805,7 @@ inspected. Every selected path still needs its own live acceptance evidence.
   Add tier-owned maintenance recipes, test rings, reboot/health gates and patch-status evidence;
   Tier 1 content services must not acquire Tier 0 execution credentials. Product selection and
   implementation for those additions remain open; transparent/TLS-intercepting proxy modes are not supplied.
-  The [staged verification/quarantine contract](../docs/01-architecture/07-software-intake/01-verification.md)
+  The [staged verification/quarantine contract](../docs/08-reference/capabilities/07-software-intake/01-verification.md)
   defines policy, ownership and failure behavior; distinguish its implemented Linux reference from
   unimplemented target types and from site acceptance.
 - [ ] **P3: Reading density.** Split historic generated-repository upgrade detail away from

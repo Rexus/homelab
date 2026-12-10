@@ -15,7 +15,7 @@ Consuming tiers own their guest-network inputs.
 after activation; finish the selected host options and storage/firewall checks before the first template.
 API authorization and local inputs follow during [Foundation Step 3](../README.md#step-3-prepare-the-bootstrap-execution-host),
 before template IaC and Foundation completion.
-**Design:** [network placement](../../../01-architecture/05-networking/README.md).
+**Design:** [network placement](../../../08-reference/capabilities/05-networking/README.md).
 
 ## Contents
 

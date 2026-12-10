@@ -89,10 +89,10 @@ Replace `homelab` in paths if another prefix was selected.
 | Need | Guide |
 | --- | --- |
 | Dependencies, readiness checks, recovery | [Deployment stages](../../03-deployment/README.md) |
-| Target placement and certificate trust | [Control platform design](../../01-architecture/03-reference-platform.md) |
-| Network/VLAN choices and policy | [Network map](../../01-architecture/05-networking/README.md) |
+| Target placement and certificate trust | [Control platform design](../../08-reference/capabilities/03-reference-platform.md) |
+| Network/VLAN choices and policy | [Network map](../../08-reference/capabilities/05-networking/README.md) |
 | File locations and commands | [Code map](../../04-development/code-layout.md), [scripts](../../08-reference/repository-scripts.md) |
-| Ownership and future workload requests | [Infrastructure control](../../01-architecture/04-hosting/02-provisioning.md) |
+| Ownership and future workload requests | [Infrastructure control](../../08-reference/capabilities/04-hosting/02-provisioning.md) |
 
 ## Repository structure
 

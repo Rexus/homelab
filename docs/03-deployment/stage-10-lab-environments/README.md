@@ -1,6 +1,6 @@
 # Stage 10: Lab environments
 
-**Related:** [Architecture](../../01-architecture/04-hosting/04-lab-environments.md) · [Operations](../../05-operations/01-hosting/kubernetes-and-labs.md)
+**Related:** [Architecture](../../08-reference/capabilities/04-hosting/04-lab-environments.md) · [Operations](../../05-operations/01-hosting/kubernetes-and-labs.md)
 
 Create isolated Tier 2 VMs and Kubernetes environments for development, testing
 and experiments. Begin with reviewed operator deployments; future self-service
@@ -161,7 +161,7 @@ and portal integration need separate implementation; example size profiles are n
    permitted templates, sizes, networks and quotas in
    the [Tier 2 repository](../../06-paths/tier-2/README.md).
 2. Validate the requested scope under the
-   [provisioning contract](../../01-architecture/04-hosting/02-provisioning.md).
+   [provisioning contract](../../08-reference/capabilities/04-hosting/02-provisioning.md).
    Step 2 creates the runtime's plan after its inputs are configured.
 3. Have an authorized Tier 0 operator accept that scope before provisioning.
    Test automated accepted/rejected request handling only if the separate dispatcher has actually
@@ -377,7 +377,7 @@ Select **2c: bounded automation** only after that operator deployment works; com
 [dispatcher integration contract](procedures/isolated-clusters.md#step-3-introduce-bounded-automation)
 and its acceptance tests before handing requests to users. Otherwise continue directly to Step 3.
 
-**Result:** the [compute runtime](../../01-architecture/04-hosting/README.md) is ready within
+**Result:** the [compute runtime](../../08-reference/capabilities/04-hosting/README.md) is ready within
 the workload's allocated scope, without changing Tier 0 ownership.
 
 <a id="step-3-deploy-and-verify-applications"></a>

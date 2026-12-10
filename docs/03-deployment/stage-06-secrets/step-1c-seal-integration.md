@@ -9,7 +9,7 @@ initialize that provider. Choose the seal before the first Vault initialization.
 **Branch from:** [Step 1](README.md#step-1-select-vault-placement-and-seal), before first initialization.
 **Change:** Select Shamir, an independent Transit provider or a qualified Enterprise PKCS#11 seal.
 **Return:** [Step 1](README.md#step-1-select-vault-placement-and-seal), selected 1a Kubernetes or 1b VM installation, then recovery checks.
-**Design:** [seal patterns and dependency boundaries](../../01-architecture/08-cryptography/06-vault-seal.md).
+**Design:** [seal patterns and dependency boundaries](../../08-reference/capabilities/08-cryptography/06-vault-seal.md).
 
 > [!TIP]
 > **Recovery and maintenance:**

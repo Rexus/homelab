@@ -20,7 +20,7 @@ and [disk replacement role](../../../../tier-0/ansible/roles/proxmox_template_di
 | Remove an old unused disk after acceptance? | [Dependency checks and permanent deletion](#retire-the-old-disk) |
 | Run unattended or finish an older base conversion? | [Explicit options](#other-options) |
 
-**Why:** [image approval and promotion](../../../01-architecture/10-delivery/01-artifact-supply.md);
+**Why:** [image approval and promotion](../../../08-reference/capabilities/10-delivery/01-artifact-supply.md);
 changing a template does not update existing guests.
 
 ## Prerequisites

@@ -7,7 +7,7 @@ This procedure does not deploy guests.
 **Working repository:** `<prefix>-tier-0` for bootstrap inputs (source: `tier-0/`).
 **Run Steps 1–10 on:** a Proxmox host as an authorized administrator.
 **Continue at Step 11 on:** the bootstrap host, in the owning generated tier.
-**Design:** [protected provisioning](../../../01-architecture/04-hosting/02-provisioning.md).
+**Design:** [protected provisioning](../../../08-reference/capabilities/04-hosting/02-provisioning.md).
 
 > [!TIP]
 > **Recovery and maintenance:**

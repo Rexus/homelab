@@ -1,7 +1,7 @@
 # Certificate authority operations
 
 Maintain the infrastructure issuer, offline root and FreeIPA CA separately.
-The [CA design](../../01-architecture/08-cryptography/01-certificate-authority.md) explains
+The [CA design](../../08-reference/capabilities/08-cryptography/01-certificate-authority.md) explains
 trust and custody; these tasks operate an already accepted issuer.
 
 <a id="figure-ca-operating-scope"></a>
@@ -75,7 +75,7 @@ A reachable portal or TCP listener alone is not signing readiness.
 
 The baseline serves both signed lists from **`ca-1`**, through read-only HTTP `/download/`.
 Fresh deployments use the stable `pki` name; the authenticated administrative portal uses `ca`.
-The [sequence and availability choices](../../01-architecture/08-cryptography/01-certificate-authority.md#revocation-and-publication-availability)
+The [sequence and availability choices](../../08-reference/capabilities/08-cryptography/01-certificate-authority.md#revocation-and-publication-availability)
 separate the signer from its public file server.
 
 | File | Who updates it? | Operator action |

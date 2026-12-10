@@ -1,7 +1,7 @@
 # ${prefix} Architecture
 
 Project standards, selected deployment paths and verification records for ${prefix}.
-The complete design and operating guides are maintained under `docs/auto-docs/`;
+The native architecture reference and implementation/operating guides are maintained under `docs/auto-docs/`;
 local records contain only project choices and exceptions.
 
 ## Getting started
@@ -15,7 +15,8 @@ local records contain only project choices and exceptions.
 - [Deployment checklist](deployments.md)
 - [Project choices and operating records](docs/README.md)
 - [Conventions: names, tags, VMIDs and networks](docs/auto-docs/02-conventions/README.md)
-- [Reference design](docs/auto-docs/01-architecture/README.md)
+- [Native architecture reference](docs/auto-docs/architecture/README.md)
+- [Capability implementation references](docs/auto-docs/08-reference/capabilities/README.md)
 - [Installation guides](docs/auto-docs/03-deployment/README.md)
 - [Administration and recovery](docs/auto-docs/05-operations/README.md)
 - [Development and updates](docs/auto-docs/04-development/README.md)

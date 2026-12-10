@@ -60,8 +60,8 @@ For an existing environment lost to failure, use [backup recovery](../../05-oper
 **Start on:** an independent privileged workstation with physical/console recovery access.
 **Working repository:** `<prefix>-tier-0` after generation (source: `tier-0/`).
 **Continue on:** `boot-1`, then the generated `<prefix>-tier-0` repository.
-**Design:** [hosting](../../01-architecture/04-hosting/README.md) and
-[network boundaries](../../01-architecture/05-networking/README.md).
+**Design:** [hosting](../../08-reference/capabilities/04-hosting/README.md) and
+[network boundaries](../../08-reference/capabilities/05-networking/README.md).
 
 > [!TIP]
 > **Recovery and maintenance:**
@@ -351,7 +351,7 @@ The [worked failure example](proxmox/failover.md) explains the expected behavior
 deploying the later directory service now.
 
 Use the [HA operations fast track](../../05-operations/01-hosting/proxmox-ha.md) to initialize
-and apply selected guest enrollment and placement rules. The [availability cases](../../01-architecture/04-hosting/05-availability.md)
+and apply selected guest enrollment and placement rules. The [availability cases](../../08-reference/capabilities/04-hosting/05-availability.md)
 explain the difference between migration, restart and service failover before choosing a policy.
 
 ### 10a: Native scheduler — main path
@@ -396,7 +396,7 @@ Retain persistent local host records and independent recovery custody until prot
 These capabilities do not wait for FreeIPA or Kubernetes.
 
 This completes the compute portion of the
-[reference platform](../../01-architecture/03-reference-platform.md#service-placement).
+[reference platform](../../08-reference/capabilities/03-reference-platform.md#service-placement).
 
 <a id="4d-refresh-a-linux-image-before-publishing--optional"></a>
 

@@ -2,7 +2,7 @@
 
 Operate the optional Tier 1 `intake-1` service. The proxy/cache remains a separate transport service.
 First installation belongs to the [deployment guide](../../03-deployment/stage-02-trust/step-15b-verified-intake.md);
-the [design](../../01-architecture/07-software-intake/01-verification.md) explains authority and trust.
+the [design](../../08-reference/capabilities/07-software-intake/01-verification.md) explains authority and trust.
 
 <a id="figure-reference-verified-publication"></a>
 
@@ -160,7 +160,7 @@ protect required records through Tier 0 forwarding before local rotation removes
 Automatic cleanup requires a recognized quarantine receipt and never deletes approved versions.
 Set a smaller repository selection or expand storage when retention exhausts capacity. A hold is
 an operator convention, not WORM protection against the administrator. Consult the
-[protected evidence design](../../01-architecture/11-operations/01-protected-logging.md) for that boundary.
+[protected evidence design](../../08-reference/capabilities/11-operations/01-protected-logging.md) for that boundary.
 
 ## How is a consumer rolled back?
 

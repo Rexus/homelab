@@ -14,7 +14,7 @@ configure those transfers and qualify their independent custody.
 [locked-retention alternative](step-7b-retention-lock.md). Select that alternative when trusted NAS administration is insufficient.
 **Change:** Protect archive checkpoints with NAS-owned snapshots and independent backups, without claiming WORM.
 **Return:** [Step 8](README.md#step-8-record-recovery-and-completion) to accept the demonstrated protection boundary.
-**Design:** [choice A: NAS custody](../../01-architecture/11-operations/02-log-retention.md).
+**Design:** [choice A: NAS custody](../../08-reference/capabilities/11-operations/02-log-retention.md).
 **Prerequisites:** working collection, dedicated NAS storage, independent admin
 credentials and a recovery destination outside that NAS's failure domain.
 **Automation boundary:** Tier 0 supplies separate archive and independent-backup

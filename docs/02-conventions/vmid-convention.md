@@ -148,7 +148,7 @@ Implementation: [Tier 0 guests](../../tier-0/terraform/deployments),
 [Tier 1 guests](../../tier-1/terraform/deployments),
 [Tier 2 guests](../../tier-2/terraform/deployments), and the
 [Tier 0 publication catalog](../../tier-0/templates/proxmox.yml.example).
-The [ownership model](../01-architecture/02-organization/01-tier-ownership.md) determines authority;
+The [ownership model](../08-reference/capabilities/02-organization/01-tier-ownership.md) determines authority;
 the [network plan](network-plan.md) determines attachments and segmentation.
 
 ## References

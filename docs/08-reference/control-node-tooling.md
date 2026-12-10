@@ -43,7 +43,7 @@ Have these ready before running automation:
 For Proxmox token setup, read
 [Proxmox API setup](../03-deployment/foundation/proxmox/api-access.md).
 For the shared zone names and IaC mapping, read
-[Network architecture](../01-architecture/05-networking/README.md).
+[Network architecture](capabilities/05-networking/README.md).
 
 ## Deployment machine
 
@@ -474,7 +474,7 @@ encrypted off-host recovery separately.
 - [Repository scripts](repository-scripts.md)
 - [Secret strategy](../05-operations/03-cryptography/secret-handling.md)
 - [Identity foundation path](../03-deployment/stage-05-identity/procedures/freeipa.md)
-- [Windows and AD support](../01-architecture/09-identity/01-windows-integration.md)
+- [Windows and AD support](capabilities/09-identity/01-windows-integration.md)
 - [Deployment readiness](../03-deployment/readiness.md)
 - [Proxmox reference platform](../03-deployment/foundation/proxmox/README.md)
 

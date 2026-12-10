@@ -10,7 +10,7 @@ from test_tier_deployment_navigation import links
 
 
 def area(root, name):
-    primary = {"architecture": "01-architecture", "deployment": "03-deployment",
+    primary = {"architecture": "08-reference/capabilities", "deployment": "03-deployment",
                "operations": "05-operations"}
     if (root / primary[name]).is_dir():
         return root / primary[name]
@@ -38,10 +38,12 @@ class CapabilityNavigation(TierRepositoryTestCase):
                 self.assertIn(entry.resolve(), destinations)
 
     def test_main_documentation_folders_follow_reading_order(self):
-        expected = ["01-architecture", "02-conventions", "03-deployment", "04-development",
-                    "05-operations", "06-paths", "07-decisions", "08-reference"]
+        expected = ["02-conventions", "03-deployment", "04-development",
+                    "05-operations", "06-paths", "07-decisions", "08-reference", "engineering"]
         self.assertEqual(sorted(path.name for path in (UPSTREAM / "docs").iterdir() if path.is_dir()),
                          expected)
+        self.assertTrue((UPSTREAM / "docs/08-reference/capabilities/README.md").is_file())
+        self.assertFalse((UPSTREAM / "docs/01-architecture").exists())
 
     def test_capability_journeys_in_source_and_generated_manual(self):
         self.generate()
@@ -58,7 +60,7 @@ class CapabilityNavigation(TierRepositoryTestCase):
             stages = area(root, "deployment")
             for stage in stages.glob("stage-*/README.md"):
                 text = stage.read_text(encoding="utf-8")
-                self.assertRegex(text, r"\]\([^)]*architecture/[^)]*\)", str(stage))
+                self.assertRegex(text, r"\]\([^)]*08-reference/capabilities/[^)]*\)", str(stage))
                 self.assertRegex(text, r"\]\([^)]*operations/[^)]*\)", str(stage))
 
             design = (area(root, "architecture") / "README.md").read_text(encoding="utf-8")

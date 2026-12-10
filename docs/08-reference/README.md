@@ -1,6 +1,6 @@
 # Reference
 
-Exact inputs and command contracts. Use the [design](../01-architecture/README.md),
+Exact inputs and command contracts. Use the [architecture](../../architecture/README.md),
 [deployment](../03-deployment/README.md), [development](../04-development/README.md), or
 [administration](../05-operations/README.md) guides for an end-to-end task.
 
@@ -8,6 +8,7 @@ Naming and allocation guides are grouped under [Conventions](../02-conventions/R
 
 | Contract | Reference |
 | --- | --- |
+| Capability implementation choices, interfaces and recovery context | [Capability references](capabilities/README.md) |
 | Supplied workflows, external commissioning and live acceptance boundaries | [Implementation support](implementation-support.md) |
 | CLI flags, defaults and manual equivalents | [Repository scripts](repository-scripts.md) |
 | Deployment-host tools, Ansible runtimes and prechecks | [Control-node tooling](control-node-tooling.md) |

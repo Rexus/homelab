@@ -22,8 +22,8 @@ own the selected realization; the [recovery set](06-resilience/backups/recovery-
 
 Use existing client networks, identity groups and application permissions. Tier ownership is
 not a user role, a Wi-Fi network or an automatic authorization grant. The
-[network design](../01-architecture/05-networking/README.md),
-[identity design](../01-architecture/09-identity/README.md) and
+[network design](../08-reference/capabilities/05-networking/README.md),
+[identity design](../08-reference/capabilities/09-identity/README.md) and
 [service SSO gate](../03-deployment/stage-05-identity/procedures/service-sso.md) own those contracts.
 
 **Install:** [Stage 5: Identity](../03-deployment/stage-05-identity/README.md).

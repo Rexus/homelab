@@ -225,7 +225,7 @@ or a required acceptance gate. Maintenance that changes a system through another
 tool can also require a separate Terraform state-reconciliation phase; those steps
 remain distinct from the initial installation plan.
 
-The [reference platform](../01-architecture/03-reference-platform.md) owns the complete
+The [reference platform](../08-reference/capabilities/03-reference-platform.md) owns the complete
 design. Stages realize parts of it; [readiness](readiness.md) records what is verified.
 
 ## Implementation scope

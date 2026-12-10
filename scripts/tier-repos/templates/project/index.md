@@ -13,25 +13,25 @@ Exact hosts, addresses and resources remain in the owning tier's inputs.
 
 ## Selected design
 
-The [reference architecture](auto-docs/01-architecture/README.md) is the baseline:
-Tier 2, Tier 1, Tier 0 from top to bottom; Edge, Application, Control left to right.
-Record only selected alternatives or local differences, not another copy of that design.
-The [foundational capability map](auto-docs/01-architecture/README.md#foundational-capabilities)
-connects these implementation choices to the overall system design.
+The [native architecture reference](auto-docs/architecture/README.md) supplies the upstream modeled
+intent. The [capability implementation references](auto-docs/08-reference/capabilities/README.md)
+explain the broader kit and its alternatives; examples do not establish this site's configuration.
+Record selected paths and local differences here. Reconcile design changes with their owning model
+instead of maintaining a second semantic inventory in these operating records.
 
 | Area | Selected path / local exception | Reference |
 | --- | --- | --- |
 | Standards | Record local names, domains, tags and the zone/VNet network plan | [Platform standards](../platform-standards.md) |
 | VMID allocation | Follow the convention; keep individual assignments in tier-local Terraform | [VMID quick reference](auto-docs/02-conventions/vmid-convention.md) |
 | Hosting | Reference: Proxmox VE 9.2+, three hosts, native HA and dynamic rebalancing | [HA and failover](auto-docs/03-deployment/foundation/proxmox/step-1b-cluster-ha.md) |
-| Networks | Reference: VLAN-aware bridges; record SDN selection if used | [Network design](auto-docs/01-architecture/05-networking/README.md) |
-| Storage | Reference: Proxmox/Ceph live volumes, separate NAS backups | [Storage interfaces](auto-docs/01-architecture/06-data/README.md#storage-interfaces) |
-| Trust | Reference: software custody; record USB/network HSM selection if used | [Cryptography variants](auto-docs/01-architecture/08-cryptography/README.md) |
-| Kubernetes | Reference: Talos; retain exact image/schematic in Tier 0 inputs | [Cluster design](auto-docs/01-architecture/04-hosting/03-kubernetes.md) |
-| Delivery | Continuous reconciliation and dependency readiness, separate release workflows and independent recovery; record the selected products | [Logical roles](auto-docs/01-architecture/10-delivery/02-controllers.md), [selected Flux/Spinnaker implementation](auto-docs/08-reference/tier-1-delivery.md) |
+| Networks | Reference: VLAN-aware bridges; record SDN selection if used | [Network design](auto-docs/08-reference/capabilities/05-networking/README.md) |
+| Storage | Reference: Proxmox/Ceph live volumes, separate NAS backups | [Storage interfaces](auto-docs/08-reference/capabilities/06-data/README.md#storage-interfaces) |
+| Trust | Reference: software custody; record USB/network HSM selection if used | [Cryptography variants](auto-docs/08-reference/capabilities/08-cryptography/README.md) |
+| Kubernetes | Reference: Talos; retain exact image/schematic in Tier 0 inputs | [Cluster design](auto-docs/08-reference/capabilities/04-hosting/03-kubernetes.md) |
+| Delivery | Continuous reconciliation and dependency readiness, separate release workflows and independent recovery; record the selected products | [Logical roles](auto-docs/08-reference/capabilities/10-delivery/02-controllers.md), [selected Flux/Spinnaker implementation](auto-docs/08-reference/tier-1-delivery.md) |
 
-Record consequential choices with the [selection guidance](auto-docs/01-architecture/02-organization/README.md#selected-design).
-The [interaction index](auto-docs/01-architecture/README.md#how-the-platform-works-together)
+Record consequential choices with the [selection guidance](auto-docs/08-reference/capabilities/02-organization/README.md#selected-design).
+The [interaction index](auto-docs/08-reference/capabilities/README.md#how-the-platform-works-together)
 opens the communication examples beside their owning capability.
 
 ## Deployment checklist

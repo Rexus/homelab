@@ -2,8 +2,8 @@
 
 **Working repository:** `<prefix>-tier-0` for policy/inputs; host actions run in the
 Proxmox GUI or an authorized host shell. Keep independent console access available.
-**Why:** [security principles](../../01-architecture/01-background/01-principles.md) and
-[network enforcement](../../01-architecture/05-networking/01-firewall-policy.md).
+**Why:** [security principles](../../08-reference/capabilities/01-background/01-principles.md) and
+[network enforcement](../../08-reference/capabilities/05-networking/01-firewall-policy.md).
 
 **First use from bootstrap:** complete [host-management setup](README.md) to initialize the local files,
 register existing hosts and test SSH/Ansible before running host recipes.

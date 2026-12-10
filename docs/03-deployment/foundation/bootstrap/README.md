@@ -55,7 +55,8 @@ flowchart LR
   class Network network
 ```
 
-[Open this figure as a connected SVG](../../../../architecture/generated/platform/hosting/Boot1FoundationReference.svg).
+[Open the current architecture overview](../../../../architecture/generated/HomelabSystemOverall.svg).
+The overview is a logical design view; the manual bootstrap reference figure above remains an implementation guide.
 
 **Manual:** **Figure 1: Bootstrap execution host.** One `boot-1` VM holds tools, repositories and local state.
 It is manually created, not an IaC resource. The view shows the **separate-filesystem reference layout**;
@@ -73,7 +74,7 @@ prepare and use the bootstrap VM before any hosted runner exists.
 **Prerequisites:** approved software access and independent console/recovery access.
 The reference VM path also needs prepared hosts/network/storage and one tested
 [manual Linux template](../proxmox/templates.md).
-**Design:** [protected execution](../../../01-architecture/04-hosting/02-provisioning.md#execution-contexts).
+**Design:** [protected execution](../../../08-reference/capabilities/04-hosting/02-provisioning.md#execution-contexts).
 
 > [!TIP]
 > **Recovery and maintenance:**

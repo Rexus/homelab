@@ -1,6 +1,6 @@
 # Stage 5: Identity
 
-**Related:** [Architecture](../../01-architecture/09-identity/README.md) · [Operations](../../05-operations/04-identity.md)
+**Related:** [Architecture](../../08-reference/capabilities/09-identity/README.md) · [Operations](../../05-operations/04-identity.md)
 
 Establish directory authority and federated service authentication. Ansible configures
 FreeIPA on dedicated VMs; the accepted Tier 0 Kubernetes platform hosts the identity provider.
@@ -55,8 +55,8 @@ approved compute/templates, certificate trust, software supply and independent c
 service acceptance are separate operations.
 See [stage coverage](../../08-reference/implementation-support.md#stage-coverage) for
 prerequisites, optional variants and live acceptance.
-**Design:** [identity authority](../../01-architecture/09-identity/README.md) and
-[cluster runtime](../../01-architecture/04-hosting/README.md).
+**Design:** [identity authority](../../08-reference/capabilities/09-identity/README.md) and
+[cluster runtime](../../08-reference/capabilities/04-hosting/README.md).
 
 The supplied API SSO rollout uses the **Terraform-owned Talos 1.13.x** reference from Stage 4.
 An existing externally managed cluster needs its own qualified native SSO/recovery integration; the plan-based recipe

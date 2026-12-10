@@ -51,7 +51,7 @@ define the namespace Service, per-replica storage and the two authenticated expo
 **Prerequisites:** accepted [Observability](../stage-08-observability/README.md),
 an existing application namespace, CSI storage and enforced network policies.
 Application SDK instrumentation and its receiver configuration are application-owned.
-**Design:** [telemetry boundaries](../../01-architecture/11-operations/03-observability.md).
+**Design:** [telemetry boundaries](../../08-reference/capabilities/11-operations/03-observability.md).
 
 ## Main path
 

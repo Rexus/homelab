@@ -8,7 +8,7 @@
 **Change:** prepare independently managed USB provider hosts for a selected signing application.
 **Return:** [action 10b](README.md#step-10-prepare-the-issuing-request) for the issuer runtime
 and original hardware-key CSR, then action 11 signing.
-**Design:** [USB services and endpoint variants](../../01-architecture/08-cryptography/04-usb-hsm.md).
+**Design:** [USB services and endpoint variants](../../08-reference/capabilities/08-cryptography/04-usb-hsm.md).
 
 <a id="figure-1-usb-provider-hosts-and-custody"></a>
 

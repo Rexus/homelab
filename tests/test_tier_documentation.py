@@ -25,13 +25,13 @@ class RepositoryDocumentation(TierRepositoryTestCase):
         self.generate()
         manual = self.root / 'verify-architecture/docs/auto-docs'
         for name in ('README.md', '02-controllers.md', '04-approval-controls.md'):
-            document = manual / '01-architecture/10-delivery' / name
+            document = manual / '08-reference/capabilities/10-delivery' / name
             content = document.read_text(encoding='utf-8')
             logical = content.split('## Realization', 1)[0].split('## Selected implementation', 1)[0]
             for product in ('Spinnaker', 'Flux', 'Argo CD'):
                 self.assertNotIn(product, logical, name)
             self.assertIn('```mermaid', logical)
-        roles = (manual / '01-architecture/10-delivery/02-controllers.md').read_text(encoding='utf-8')
+        roles = (manual / '08-reference/capabilities/10-delivery/02-controllers.md').read_text(encoding='utf-8')
         for capability in ('Release orchestration', 'Desired-state reconciliation', 'Dependency ordering',
                            'Change authorization', 'Infrastructure lifecycle and bootstrap'):
             self.assertIn(capability, roles)
@@ -58,13 +58,13 @@ class RepositoryDocumentation(TierRepositoryTestCase):
     def test_generated_storage_design_distinguishes_capability_api_and_hosting(self):
         self.generate()
         docs = self.root / "verify-architecture/docs/auto-docs"
-        design = (docs / "01-architecture/06-data/README.md").read_text(encoding="utf-8")
+        design = (docs / "08-reference/capabilities/06-data/README.md").read_text(encoding="utf-8")
         for term in ("**Object storage**", "**S3-compatible API**", "CephFS",
                      "Object Gateway (RGW)", "backups **to**", "independent recovery"):
             self.assertIn(term, design)
         self.assertIn("does not establish that RGW exists", design)
         self.assertIn("Proxmox/Ceph-backed block storage. NAS file areas receive backup copies", design)
-        hosting = (docs / "01-architecture/04-hosting/01-runtime.md").read_text(encoding="utf-8")
+        hosting = (docs / "08-reference/capabilities/04-hosting/01-runtime.md").read_text(encoding="utf-8")
         self.assertIn("../06-data/README.md", hosting)
         self.assertNotIn("## Reference realization", hosting)
         foundation = (docs / "03-deployment/foundation/README.md").read_text(encoding="utf-8")
@@ -159,7 +159,7 @@ class RepositoryDocumentation(TierRepositoryTestCase):
         for tier in range(3):
             self.assertIn(f"../verify-tier-{tier}/README.md", checklist)
         self.assertIn("generation proves no operational result", record)
-        self.assertIn("auto-docs/01-architecture/README.md", record)
+        self.assertIn("auto-docs/08-reference/capabilities/README.md", record)
         for name in REPOSITORIES:
             self.assertTrue((self.root / f"verify-{name}/README.md").exists())
 
@@ -489,7 +489,7 @@ class RepositoryDocumentation(TierRepositoryTestCase):
         self.assertEqual(hardware.count("```mermaid"), 1)
         self.assertIn("step-1b-usb-hsm.md", project)
         self.assertIn("Direct-CI trust, Vault and original-state handover", project)
-        design = (docs / "01-architecture/03-reference-platform.md").read_text()
+        design = (docs / "08-reference/capabilities/03-reference-platform.md").read_text()
         self.assertIn("not a claim that every service is automated", design)
         self.assertIn("no network route", design)
         self.assertIn("independent recovery/unseal material", design)
@@ -642,7 +642,7 @@ class RepositoryDocumentation(TierRepositoryTestCase):
                    for name in REPOSITORIES if name != "architecture"
                    for relative in ("docs/architecture/README.md", "docs/README.md")]
         edited += [architecture / relative for relative in PROJECT_DOCS]
-        edited += [architecture / "docs/auto-docs/01-architecture/README.md"]
+        edited += [architecture / "docs/auto-docs/08-reference/capabilities/README.md"]
         deleted = [edited.pop(0), edited.pop(0), architecture / "platform-standards.md",
                    self.root / "verify-tier-2/docs/architecture/README.md",
                    architecture / "docs/auto-docs/05-operations/03-cryptography/secret-handling.md"]

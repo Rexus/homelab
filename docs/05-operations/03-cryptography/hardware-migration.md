@@ -4,7 +4,7 @@
 
 
 Use a controlled issuer rollover when moving from software custody to hardware.
-The [custody design](../../01-architecture/08-cryptography/03-hsm-selection.md) explains the
+The [custody design](../../08-reference/capabilities/08-cryptography/03-hsm-selection.md) explains the
 options. The normal runtime installer preserves its existing immutable binding; it does **not**
 migrate a live issuer to another provider or signing identity.
 

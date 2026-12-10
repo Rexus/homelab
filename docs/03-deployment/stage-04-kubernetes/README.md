@@ -49,7 +49,7 @@ Each VM receives a network-only NoCloud drive at `ide2`, plus its live boot/EFI 
 the Talos API applies machine configuration. DHCP bootstrap remains an explicit legacy option.
 No workers are active in this starter; application and add-on manifests are separate inputs.
 
-**Related:** [Architecture](../../01-architecture/04-hosting/03-kubernetes.md) Ã‚Â· [Operations](../../05-operations/01-hosting/kubernetes-and-labs.md)
+**Related:** [Architecture](../../08-reference/capabilities/04-hosting/03-kubernetes.md) Ã‚Â· [Operations](../../05-operations/01-hosting/kubernetes-and-labs.md)
 
 **Prerequisites:** accepted software intake, protected logging and cryptographic
 trust; approved node images, independent DNS/time, reserved static node IPs and a private
@@ -61,7 +61,7 @@ Prepare the [private endpoint](procedures/api-endpoint.md) before cluster bootst
 a qualified existing endpoint is also valid. Tier-local Ansible inputs select reusable
 platform and protected cluster-source collection roles in Shared.
 See [coverage](../../08-reference/implementation-support.md#stage-coverage).
-**Design:** [Kubernetes runtime](../../01-architecture/04-hosting/03-kubernetes.md).
+**Design:** [Kubernetes runtime](../../08-reference/capabilities/04-hosting/03-kubernetes.md).
 
 **Version decision before provisioning:** retain the approved **Talos 1.13.x** image, installer
 schematic/release and matching CLI selected in

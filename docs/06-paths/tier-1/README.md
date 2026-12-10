@@ -62,9 +62,9 @@ workload-user access to Tier 0 credentials. For VM mobility, confirm the
 | Shared prerequisites | [Shared services](../../08-reference/implementation-support.md) |
 | Create the platform cluster | [Tier 1 Kubernetes](../../03-deployment/stage-07-delivery/procedures/platform-cluster.md) |
 | Cluster choices and readiness | [Common cluster foundation](../../03-deployment/stage-04-kubernetes/procedures/kubernetes.md) |
-| Reconciliation, dependency readiness and release workflow responsibilities | [Logical delivery roles](../../01-architecture/10-delivery/02-controllers.md) |
+| Reconciliation, dependency readiness and release workflow responsibilities | [Logical delivery roles](../../08-reference/capabilities/10-delivery/02-controllers.md) |
 | Selected Flux sources, promotion authority and alternatives | [Tier 1 implementation](../../08-reference/tier-1-delivery.md) |
 | Platform maintenance without Spinnaker | [External maintenance and custody](../../05-operations/05-delivery.md) |
 | Whole Tier 1 loss | [Independent rebuild and product recovery](../../05-operations/06-resilience/recovery/tier-1-products.md#rebuild-tier-1-without-its-services) |
-| Ownership and privileged execution | [Infrastructure control](../../01-architecture/04-hosting/02-provisioning.md) |
+| Ownership and privileged execution | [Infrastructure control](../../08-reference/capabilities/04-hosting/02-provisioning.md) |
 | Refresh and project records | [Project documentation](../../04-development/project-documentation.md) |

@@ -24,7 +24,7 @@ not another runtime installation. Hardware custody uses its own original-key pro
 ## Policy and recovery kit
 
 
-Approve names, trust scope and [algorithms](../../../01-architecture/08-cryptography/02-algorithm-selection.md)
+Approve names, trust scope and [algorithms](../../../08-reference/capabilities/08-cryptography/02-algorithm-selection.md)
 before generating keys. The supplied policy has a TLS-server leaf profile plus scoped logging client/server profiles,
 client-held keys, explicit DNS suffixes, a 30-day default lifetime and a separate
 requester/approver. It has no internal ACME, OCSP or code-signing endpoint. Scoped logging client/server profiles use the same separate-approver workflow.

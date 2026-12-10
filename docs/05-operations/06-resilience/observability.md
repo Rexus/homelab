@@ -25,7 +25,7 @@ The [VM selection](#figure-observability-vm-operations) replaces these Kubernete
 [optional protected-log projections](../../03-deployment/stage-08-observability/step-14b-protected-log-search.md) and
 [database backups](backups/postgresql.md) retain separate inputs and acceptance.
 
-**Design:** [Observability](../../01-architecture/11-operations/03-observability.md).
+**Design:** [Observability](../../08-reference/capabilities/11-operations/03-observability.md).
 **Install and acceptance:** [Stage 8](../../03-deployment/stage-08-observability/README.md).
 
 ## Table of contents

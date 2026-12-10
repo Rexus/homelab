@@ -67,8 +67,8 @@ const { chromium } = require(process.env.DIAGRAM_PLAYWRIGHT || 'playwright');
     }
     if (process.env.DIAGRAM_MERMAID) {
       const inlineViews = [
-        ['controllers', '01-architecture/10-delivery/02-controllers.md'],
-        ['approval-controls', '01-architecture/10-delivery/approval-controls.md'],
+        ['controllers', '08-reference/capabilities/10-delivery/02-controllers.md'],
+        ['approval-controls', '08-reference/capabilities/10-delivery/04-approval-controls.md'],
         ['delivery-operations', '05-operations/05-delivery.md'],
       ];
       for (const [name, document] of inlineViews) {

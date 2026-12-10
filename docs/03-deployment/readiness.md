@@ -1,8 +1,8 @@
 # Deployment readiness
 
 Deployment adds and verifies capabilities in stages against a selected
-[platform architecture](../01-architecture/README.md) and its
-[domain designs](../01-architecture/README.md#foundational-capabilities).
+[platform architecture](../08-reference/capabilities/README.md) and its
+[domain designs](../08-reference/capabilities/README.md#foundational-capabilities).
 Readiness describes what has been implemented and demonstrated, not a new architecture.
 
 ## Table of contents

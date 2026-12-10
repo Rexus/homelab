@@ -1,0 +1,279 @@
+"""Validate the native project, publish real SkyView SVGs, and prepare a reviewable ZIP."""
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+from check_configurations import assess_selected
+
+ROOT = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+MODELS = ROOT / "architecture/models"
+RENDER_SOURCE = MODELS / "architecture/logical/HomelabLogicalArchitecture.sysml"
+PLACEMENT_SOURCE = MODELS / "views/HomelabPlacementViews.sysml"
+CONFIGURATION_SOURCE = MODELS / "architecture/logical/platform/PlatformConfiguration.sysml"
+OUTPUT = ROOT / "architecture/generated"
+WORK = ROOT / ".tmp/skyview"
+CONFIG = HERE / "Homelab.views.json"
+PLACEMENT_CONFIG = HERE / "HomelabPlacement.views.json"
+CONFIGURATION_CONFIG = HERE / "HomelabConfiguration.views.json"
+LOCK = HERE / "toolchain.lock.json"
+PROVENANCE = ROOT / "third-party/sysmod/source.json"
+NAMES = {"system-context": "HomelabSystemContext.svg", "system-overall": "HomelabSystemOverall.svg",
+         "three-host-placement": "HomelabThreeHostPlacement.svg",
+         "configuration-design": "HomelabConfigurationDesign.svg"}
+VIEW_INPUTS = {"system-context": (RENDER_SOURCE, CONFIG), "system-overall": (RENDER_SOURCE, CONFIG),
+               "three-host-placement": (PLACEMENT_SOURCE, PLACEMENT_CONFIG),
+               "configuration-design": (CONFIGURATION_SOURCE, CONFIGURATION_CONFIG)}
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def normalized(path):
+    # Git CRLF conversion must not change semantic-source or export fingerprints.
+    return path.read_text(encoding="utf-8-sig").replace("\r\n", "\n").encode("utf-8")
+
+
+def encoded(value):
+    return (json.dumps(value, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+
+
+def native_sources():
+    return sorted([*MODELS.rglob("*.sysml"), *MODELS.rglob("*.kerml")],
+                  key=lambda p: p.relative_to(MODELS).as_posix())
+
+
+def verify_membership(svg, view):
+    tree = ET.fromstring(svg)
+    for attribute, selected in (
+        ("data-model", {n["element"] for n in view["nodes"]}),
+        ("data-relation", {e["element"] for e in view["edges"]}),
+        ("data-boundary", {b["id"] for b in view.get("boundaries", [])}),
+    ):
+        actual = {element.attrib[attribute] for element in tree.iter() if attribute in element.attrib}
+        if actual != selected:
+            raise RuntimeError(f"SVG {attribute} membership differs from selection for {view['id']}")
+    if tree.attrib.get("data-view-id") != view["id"]:
+        raise RuntimeError("SVG view identity differs from selection")
+
+
+def verify_dependency_sources():
+    record = json.loads(PROVENANCE.read_text(encoding="utf-8"))
+    hashes = {PROVENANCE.relative_to(ROOT).as_posix(): sha(normalized(PROVENANCE))}
+
+    def visit(value):
+        if isinstance(value, dict):
+            if "localPath" in value and "sha256" in value:
+                path = (ROOT / value["localPath"]).resolve()
+                if not path.is_relative_to(ROOT) or sha(path.read_bytes()) != value["sha256"]:
+                    raise RuntimeError(f"Vendored dependency differs from provenance: {value['localPath']}")
+                hashes[value["localPath"]] = value["sha256"]
+            for child in value.values():
+                visit(child)
+        elif isinstance(value, list):
+            for child in value:
+                visit(child)
+
+    visit(record)
+    if len(hashes) < 3:
+        raise RuntimeError("SYSMOD provenance must pin at least its native source and license")
+    return hashes
+
+
+def invoke(command):
+    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=360)
+    if result.returncode:
+        raise RuntimeError(result.stdout + result.stderr)
+    return result.stdout
+
+
+def validate(binary, toolchain, lock, source_bytes):
+    identity = json.loads(invoke([binary, "version", "-json"]))
+    for key in ("revision", "sourceState", "executableSHA256"):
+        if identity.get(key) != lock["skyview"][key]:
+            raise RuntimeError(f"SkyView {key} differs from toolchain.lock.json")
+    options = ["-toolchain", toolchain] if toolchain else []
+    standards = json.loads(invoke([binary, "standards-info", *options]))
+    if standards.get("state") != "verified":
+        raise RuntimeError("Native standards installation is not verified")
+    if standards.get("lockSHA256") != lock["standardsLockSHA256"]:
+        raise RuntimeError("Native standards lock differs from toolchain.lock.json")
+    report = WORK / "native-validation.json"
+    # Never reuse an earlier passing report; the checker writes failed attempts too.
+    report.unlink(missing_ok=True)
+    # Keep temporary validator I/O on Linux storage; source authority stays in this checkout.
+    # A WSL-mounted Windows working directory can exhaust the native check's time budget.
+    with tempfile.TemporaryDirectory(prefix="homelab-native-validation-") as temporary:
+        native_root = Path(temporary)
+        for source, data in source_bytes.items():
+            target = native_root / source.relative_to(MODELS)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+        result = subprocess.run(
+            [binary, "lint", "-project-dir", str(native_root), *options, "-timeout", "10m",
+             "-report", str(report)], cwd=native_root, capture_output=True, text=True, timeout=660,
+        )
+    (WORK / "native-validation.log").write_text(result.stdout + result.stderr, encoding="utf-8")
+    if result.returncode or not report.exists():
+        raise RuntimeError(f"Native validation failed or unavailable; inspect {report}")
+    checked = json.loads(report.read_text(encoding="utf-8"))
+    if checked.get("status") != "passed":
+        raise RuntimeError(f"Native validation status is {checked.get('status')}; inspect {report}")
+    return identity, standards, checked
+
+
+def bundle_inputs(source_bytes):
+    manifest = {"version": 1, "name": "Homelab architecture foundation",
+                "origin": {"kind": "upload"}}
+    files = {".skyview.project.json": encoded(manifest),
+             "models/architecture/logical/.HomelabLogicalArchitecture.views.json": normalized(CONFIG),
+             "models/views/.HomelabPlacementViews.views.json": normalized(PLACEMENT_CONFIG),
+             "models/architecture/logical/platform/.PlatformConfiguration.views.json": normalized(CONFIGURATION_CONFIG),
+             "third-party/sysmod/source.json": normalized(PROVENANCE),
+             "third-party/sysmod/LICENSE": (ROOT / "third-party/sysmod/LICENSE").read_bytes()}
+    patch = json.loads(PROVENANCE.read_text(encoding="utf-8"))["source"].get("compatibilityPatch")
+    if patch:
+        patch_path = (ROOT / patch).resolve()
+        if not patch_path.is_relative_to(ROOT):
+            raise RuntimeError("Compatibility patch path must stay inside the repository")
+        files[patch] = normalized(patch_path)
+    files.update({"models/" + p.relative_to(MODELS).as_posix(): data for p, data in source_bytes.items()})
+    return files
+
+
+def prepare_bundle(files):
+    bundle_path = WORK / "Homelab.skyview.zip"
+    with ZipFile(bundle_path, "w") as bundle:
+        for name, data in sorted(files.items()):
+            entry = ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            entry.compress_type = ZIP_DEFLATED
+            bundle.writestr(entry, data)
+    return bundle_path
+
+
+def publish(args):
+    if sys.platform != "linux":
+        raise RuntimeError("Run this workflow in Linux (the existing AlmaLinux WSL environment)")
+    if not args.skyview:
+        raise RuntimeError("Set SKYVIEW_BIN or pass --skyview with the pinned Linux executable")
+    WORK.mkdir(parents=True, exist_ok=True)
+    lock = json.loads(LOCK.read_text(encoding="utf-8"))
+    dependency_hashes = verify_dependency_sources()
+    sources = native_sources()
+    if not sources or not (MODELS / "HomelabProject.sysml").is_file():
+        raise RuntimeError("Expected the native HomelabProject.sysml entry point and project sources")
+    source_bytes = {p: normalized(p) for p in sources}
+    source_snapshot = {p.relative_to(ROOT).as_posix(): sha(data) for p, data in source_bytes.items()}
+    bundle_files = bundle_inputs(source_bytes)
+    presentation_paths = (CONFIG, PLACEMENT_CONFIG, CONFIGURATION_CONFIG, LOCK, Path(__file__),
+                          HERE / "check_configurations.py", HERE / "selected_configurations.py",
+                          HERE / "InspectConfiguration.java")
+    presentation_snapshot = {p.relative_to(ROOT).as_posix(): sha(normalized(p)) for p in presentation_paths}
+    identity, standards, checked = validate(args.skyview, args.toolchain, lock, source_bytes)
+    current_sources = native_sources()
+    if source_snapshot != {p.relative_to(ROOT).as_posix(): sha(normalized(p)) for p in current_sources}:
+        raise RuntimeError("Native sources changed during validation; rerun against the new baseline")
+    if dependency_hashes != verify_dependency_sources():
+        raise RuntimeError("Dependency provenance changed during validation; rerun")
+    if checked.get("filesChecked") != len(sources):
+        raise RuntimeError("Native validator source scope differs from the publication source scope")
+    # Static validity does not execute selected-value constraints or establish placement.
+    # Read the selected native model with the pinned evaluator, independently of literal examples.
+    configuration_assessment = assess_selected(args)
+    if configuration_assessment.get("status") != "passed":
+        raise RuntimeError("Selected native configuration assessment failed or was unavailable; inspect .tmp/skyview/selected-configuration.json")
+    if source_snapshot != {p.relative_to(ROOT).as_posix(): sha(normalized(p)) for p in native_sources()}:
+        raise RuntimeError("Native sources changed during configuration assessment; rerun")
+    # Each saved view selects declarations in its owning source. The placement context
+    # binds typed references to existing occurrences; it is not another operational model.
+    views = [*json.loads(CONFIG.read_text(encoding="utf-8"))["views"],
+             *json.loads(PLACEMENT_CONFIG.read_text(encoding="utf-8"))["views"],
+             *json.loads(CONFIGURATION_CONFIG.read_text(encoding="utf-8"))["views"]]
+    if len(views) != len(NAMES) or {v["id"] for v in views} != set(NAMES):
+        raise RuntimeError("Expected exactly the four context, overall, placement and configuration views")
+    outputs = {}
+    for view in views:
+        native, config = VIEW_INPUTS[view["id"]]
+        destination = WORK / NAMES[view["id"]]
+        destination.unlink(missing_ok=True)
+        invoke([args.skyview, "render", "-in", str(native), "-views", str(config),
+                "-view", view["id"], "-out", str(destination)])
+        outputs[NAMES[view["id"]]] = destination.read_bytes()
+        verify_membership(outputs[NAMES[view["id"]]], view)
+    if source_bytes != {p: normalized(p) for p in native_sources()}:
+        raise RuntimeError("Native sources changed during rendering; no publication written")
+    if presentation_snapshot != {p.relative_to(ROOT).as_posix(): sha(normalized(p)) for p in presentation_paths}:
+        raise RuntimeError("Presentation or tooling changed during publication; no publication written")
+    if dependency_hashes != verify_dependency_sources() or bundle_files != bundle_inputs(source_bytes):
+        raise RuntimeError("Dependency or bundle input changed during publication; no publication written")
+    if json.loads(invoke([args.skyview, "version", "-json"])) != identity:
+        raise RuntimeError("Renderer executable changed during publication; no publication written")
+    manifest = {
+        "version": 1,
+        "scope": "Model-derived design-intent views; no implementation or operational verdict",
+        "baseline": lock["deploymentBaseline"],
+        "sources": source_snapshot,
+        "renderInput": {"path": RENDER_SOURCE.relative_to(ROOT).as_posix(),
+                        "sha256": source_snapshot[RENDER_SOURCE.relative_to(ROOT).as_posix()]},
+        "dependencyProvenance": dependency_hashes,
+        "presentation": presentation_snapshot,
+        "skyview": {k: identity[k] for k in ("version", "revision", "sourceState", "executableSHA256")},
+        "nativeValidation": {
+            "status": checked["status"], "filesChecked": checked.get("filesChecked"),
+            "sourceSHA256": checked.get("sourceSHA256"),
+            "standardsRelease": standards["release"]["release"],
+            "lockSHA256": standards["lockSHA256"],
+            "adapterSHA256": standards.get("adapterSHA256"),
+            "libraryFindings": len(checked.get("libraryDiagnostics", [])),
+            "projectFindings": len(checked.get("diagnostics", [])),
+            "meaning": "Native static project validation; not standards conformance certification",
+        },
+        "configurationAssessment": configuration_assessment,
+        "views": [{"id": v["id"], "subject": v["subject"], "output": NAMES[v["id"]],
+                   "renderInput": {"path": VIEW_INPUTS[v["id"]][0].relative_to(ROOT).as_posix(),
+                                   "sha256": source_snapshot[VIEW_INPUTS[v["id"]][0].relative_to(ROOT).as_posix()]},
+                   "selection": VIEW_INPUTS[v["id"]][1].relative_to(ROOT).as_posix(),
+                   "sha256": sha(outputs[NAMES[v["id"]]])} for v in views],
+    }
+    outputs["manifest.json"] = encoded(manifest)
+    if args.check:
+        stale = [name for name, data in outputs.items()
+                 if not (OUTPUT / name).is_file() or (OUTPUT / name).read_bytes() != data]
+        if stale:
+            raise RuntimeError("Generated outputs are missing or stale: " + ", ".join(stale))
+        print("PASS: native project validation and all generated views/manifest are current")
+    else:
+        OUTPUT.mkdir(parents=True, exist_ok=True)
+        for name, data in outputs.items():
+            (OUTPUT / name).write_bytes(data)
+        print("Published four real SkyView SVGs and their source/tool manifest")
+    bundle = prepare_bundle(bundle_files)
+    print(f"Importable project ZIP: {bundle}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", nargs="?", choices=["publish"], default="publish")
+    parser.add_argument("--skyview", default=os.environ.get("SKYVIEW_BIN"))
+    parser.add_argument("--toolchain", default=os.environ.get("SKYVIEW_SYSML_HOME"))
+    parser.add_argument("--adapter", default=os.environ.get("SKYVIEW_NATIVE_ADAPTER"),
+                        help="Exact pinned native evaluator adapter source")
+    parser.add_argument("--check", action="store_true", help="validate and reject stale published output")
+    args = parser.parse_args()
+    try:
+        publish(args)
+    except (RuntimeError, subprocess.TimeoutExpired, OSError, ValueError, KeyError) as error:
+        print(f"FAIL: {error}", file=sys.stderr)
+        raise SystemExit(1) from error
+
+
+if __name__ == "__main__":
+    main()

@@ -2,7 +2,7 @@
 
 Tier 0 owns the issuer host, configuration, database and signing authority.
 The [deployment guide](../03-deployment/stage-02-trust/procedures/issuer.md) owns execution;
-the [CA design](../01-architecture/08-cryptography/01-certificate-authority.md) owns trust boundaries.
+the [CA design](capabilities/08-cryptography/01-certificate-authority.md) owns trust boundaries.
 
 ## Contents
 

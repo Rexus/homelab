@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 import yaml
 
 from test_tier_diagrams import (BACKUP_SVG, INTAKE_SVG, K8S_PLATFORM_SVG, LAB_SVG, PKCS11_SVG, PLATFORM_SVG, RUNNER_SVG,
-                                RUNTIME_SVG, SECRETS_SVG, SIGNAL_SVG, SUPPLY_SVG, TELEMETRY_SVG, TRUST_SVG, USB_SVG,
+                                RUNTIME_SVG, SECRETS_SVG, SIGNAL_SVG, TELEMETRY_SVG, TRUST_SVG, USB_SVG,
                                 diagrams, figure_sources)
 from tier_repo_test_support import UPSTREAM
 
@@ -64,7 +64,7 @@ class DiagramDependencies(unittest.TestCase):
         )
         for path, expected in cases:
             with self.subTest(document=path):
-                code = diagrams(DOCS / '01-architecture' / path)[0]
+                code = diagrams(DOCS / '08-reference/capabilities' / path)[0]
                 edges = set(re.findall(r'^\s*(\w+)\s*-{2,}>\|[^|\n]*\|\s*(\w+)\s*$', code, re.M))
                 self.assertEqual(edges, expected)
 
@@ -86,7 +86,7 @@ class DiagramDependencies(unittest.TestCase):
         edges = {(edge.get('data-from'), edge.get('data-to')) for edge in svg.findall('.//svg:path[@data-from]', namespace)}
         self.assertEqual(edges, {('Source', 'Backup'), ('Backup', 'Offsite'), ('Backup', 'Target'),
                                  ('Offsite', 'Target'), ('Operator', 'Target'), ('Custody', 'Target')})
-        self.assertEqual(figure_sources(DOCS / '01-architecture/11-operations/04-backup-recovery.md')[0],
+        self.assertEqual(figure_sources(DOCS / '08-reference/capabilities/11-operations/04-backup-recovery.md')[0],
                          BACKUP_SVG.read_text())
 
     def test_external_entry_is_left_of_the_top_tier_and_reaches_real_interfaces(self):
@@ -95,8 +95,6 @@ class DiagramDependencies(unittest.TestCase):
              (('Tenant', 'API'), ('Operator', 'Execution'), ('Execution', 'Nodes'))),
             (INTAKE_SVG, '07-software-intake/01-verification.md', 'T2',
              (('Proxy', 'Sources'), ('Worker', 'Proxy'), ('Consumer', 'Supply'))),
-            (SUPPLY_SVG, '07-software-intake/README.md', 'T2',
-             (('Proxy', 'Sources'), ('Consumers', 'Proxy'), ('Proxy', 'Cache'))),
             (SECRETS_SVG, '08-cryptography/08-secrets.md', 'T0',
              (('Consumers', 'Service'), ('Service', 'State'), ('Service', 'Logs'), ('Recovery', 'Runtime'))),
         )
@@ -118,12 +116,11 @@ class DiagramDependencies(unittest.TestCase):
                 for source, destination in edges:
                     edge = svg.find(f".//svg:path[@data-from='{source}'][@data-to='{destination}']", namespace)
                     self.assertIsNotNone(edge, (source, destination))
-                self.assertEqual(figure_sources(DOCS / '01-architecture' / document)[0], asset.read_text())
+                self.assertEqual(figure_sources(DOCS / '08-reference/capabilities' / document)[0], asset.read_text())
 
-    def test_proxy_clients_request_upward_and_secret_recovery_stays_below_connected_runtime(self):
+    def test_secret_recovery_stays_below_connected_runtime(self):
         namespace = {'svg': 'http://www.w3.org/2000/svg'}
-        for asset, lower, upper in ((SUPPLY_SVG, 'Consumers', 'T2'),
-                                    (SECRETS_SVG, 'Recovery', 'Connected')):
+        for asset, lower, upper in ((SECRETS_SVG, 'Recovery', 'Connected'),):
             with self.subTest(asset=asset.name):
                 svg = ET.parse(asset).getroot()
                 nodes = {node.get('id'): node for node in svg.iter() if node.get('id')}
@@ -138,8 +135,8 @@ class DiagramDependencies(unittest.TestCase):
 
     def test_host_capacity_blocks_track_the_shared_memory_profiles(self):
         profiles = json.loads((UPSTREAM / "shared/config/guest-sizes.json").read_text())["vm"]
-        page = (DOCS / "01-architecture/04-hosting/01-runtime.md").read_text()
-        code = next(block for block in diagrams(DOCS / "01-architecture/04-hosting/01-runtime.md")
+        page = (DOCS / "08-reference/capabilities/04-hosting/01-runtime.md").read_text()
+        code = next(block for block in diagrams(DOCS / "08-reference/capabilities/04-hosting/01-runtime.md")
                     if 'HostA["Physical host A' in block)
         unit = profiles["small"]["memory"]
         allocations = re.findall(r'\["(small|medium|large)"\]:(\d+)', code)
@@ -158,13 +155,13 @@ class DiagramDependencies(unittest.TestCase):
         cluster = nodes['ControlNodes'].find('svg:rect', namespace)
         dedicated = nodes['Dedicated'].find('svg:rect', namespace)
         self.assertLess(float(cluster.get('x')) + float(cluster.get('width')), float(dedicated.get('x')))
-        delivery = diagrams(DOCS / "01-architecture/10-delivery/README.md")[0]
+        delivery = diagrams(DOCS / "08-reference/capabilities/10-delivery/README.md")[0]
         for peers in (("Build", "Deploy", "Source"), ("ControlDelivery", "Hosting")):
             positions = [delivery.index(f'{name}["') for name in peers]
             self.assertEqual(positions, sorted(positions))
 
     def test_controller_inputs_and_scoped_changes_keep_their_real_direction(self):
-        code = diagrams(DOCS / "01-architecture/10-delivery/02-controllers.md")[0]
+        code = diagrams(DOCS / "08-reference/capabilities/10-delivery/02-controllers.md")[0]
         for tier in (1, 0):
             self.assertRegex(code, rf'subgraph T{tier}\["[^\n]+\n    direction LR')
         normalized = code.replace("<br/>", " ")

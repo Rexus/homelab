@@ -62,8 +62,8 @@ owns the add-on inventory. An accepted external API endpoint is a separate selec
 [Tier 2 VM/LXC and Kubernetes lab views](../../03-deployment/stage-10-lab-environments/README.md#figure-workload-runtimes)
 retain their own inputs and state.
 
-**Design:** [Kubernetes](../../01-architecture/04-hosting/03-kubernetes.md) and
-[Lab environments](../../01-architecture/04-hosting/04-lab-environments.md).
+**Design:** [Kubernetes](../../08-reference/capabilities/04-hosting/03-kubernetes.md) and
+[Lab environments](../../08-reference/capabilities/04-hosting/04-lab-environments.md).
 **Install:** [Stage 4: Kubernetes](../../03-deployment/stage-04-kubernetes/README.md) and
 [Stage 10: Lab environments](../../03-deployment/stage-10-lab-environments/README.md).
 
@@ -79,7 +79,7 @@ retain their own inputs and state.
 Application-specific lab runbooks and any bounded self-service dispatcher remain project-owned.
 
 Use explicit node definitions for capacity and Kubernetes scheduling controls for
-placement. [Topology design](../../01-architecture/04-hosting/03-kubernetes.md) defines the
+placement. [Topology design](../../08-reference/capabilities/04-hosting/03-kubernetes.md) defines the
 boundaries; [cluster provisioning](../../03-deployment/stage-04-kubernetes/procedures/talos-terraform.md)
 owns hardware, inventory and state. No autoscaler or rolling node-upgrade controller is supplied.
 

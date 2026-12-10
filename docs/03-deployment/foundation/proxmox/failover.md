@@ -10,7 +10,7 @@ service behaves while a guest is unavailable and after the same guest starts aga
 **Workflow:** *Figure 1. The three strips compare planned migration, automatic VM restart
 (Proxmox HA) and application-level failover.* Only source and survivor hosts are shown.
 The complete deployment supplies cluster quorum, fencing, accessible disks and recovery capacity.
-[Availability design](../../../01-architecture/04-hosting/05-availability.md)
+[Availability design](../../../08-reference/capabilities/04-hosting/05-availability.md)
 
 **Working repository:** `<prefix>-tier-0/` for HA policy, with each guest's original
 tier retaining its provisioning inputs and state.
@@ -145,7 +145,7 @@ scheduler separately. [Resource-affinity procedure](../../../05-operations/01-ho
 Vertical scaling increases the space each recovered guest needs on one survivor. Horizontal
 scaling adds members and their placement/data requirements. Recalculate usable N+1 capacity
 after either change, including host, storage-service and migration overhead.
-[Capacity and failure-budget design](../../../01-architecture/04-hosting/05-availability.md#how-scaling-changes-the-failure-budget)
+[Capacity and failure-budget design](../../../08-reference/capabilities/04-hosting/05-availability.md#how-scaling-changes-the-failure-budget)
 
 <a id="verify-the-result"></a>
 

@@ -1,0 +1,173 @@
+"""Publication transaction unit tests; native validation and rendering are explicitly mocked."""
+
+import argparse
+import hashlib
+import importlib.util
+import io
+import json
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+from types import ModuleType
+import unittest
+from unittest.mock import patch
+from zipfile import ZipFile
+
+
+SCRIPTS = Path(__file__).resolve().parents[1] / 'scripts/skyview'
+
+
+def load_workflow():
+    # Import the real publication transaction without loading any native/evaluator adapter.
+    dependency = ModuleType('check_configurations')
+    dependency.assess_selected = None
+    spec = importlib.util.spec_from_file_location('publication_transaction_under_test', SCRIPTS / 'workflow.py')
+    module = importlib.util.module_from_spec(spec)
+    with patch.dict(sys.modules, {'check_configurations': dependency}):
+        spec.loader.exec_module(module)
+    return module
+
+
+@unittest.skipUnless(sys.platform == 'linux', 'Publication runs in the supported Linux environment')
+class PublicationTransaction(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix='homelab-publication-transaction-')
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.workflow = load_workflow()
+        models = self.root / 'architecture/models'
+        here = self.root / 'scripts/skyview'
+        here.mkdir(parents=True)
+        for name in ('workflow.py', 'check_configurations.py', 'selected_configurations.py', 'InspectConfiguration.java'):
+            shutil.copyfile(SCRIPTS / name, here / name)
+
+        self.render_source = models / 'architecture/logical/HomelabLogicalArchitecture.sysml'
+        placement_source = models / 'views/HomelabPlacementViews.sysml'
+        configuration_source = models / 'architecture/logical/platform/PlatformConfiguration.sysml'
+        for source in (models / 'HomelabProject.sysml', self.render_source, placement_source, configuration_source):
+            source.parent.mkdir(parents=True, exist_ok=True)
+            source.write_text('package PublicationUnitFixture;\n')
+        self.layout = here / 'Homelab.views.json'
+        placement = here / 'HomelabPlacement.views.json'
+        configuration = here / 'HomelabConfiguration.views.json'
+        for path, names in ((self.layout, ('system-context', 'system-overall')),
+                            (placement, ('three-host-placement',)),
+                            (configuration, ('configuration-design',))):
+            path.write_text(json.dumps({'views': [
+                {'id': name, 'subject': 'UNIT-FIXTURE', 'nodes': [], 'edges': []} for name in names]}))
+        lock = here / 'toolchain.lock.json'
+        lock.write_text(json.dumps({'deploymentBaseline': {'commit': 'unit-fixture'}}))
+        provenance = self.root / 'third-party/sysmod/source.json'
+        provenance.parent.mkdir(parents=True)
+        license_path = provenance.with_name('LICENSE')
+        license_path.write_text('Unit fixture notice\n')
+        project = models / 'HomelabProject.sysml'
+        provenance.write_text(json.dumps({
+            'source': {'localPath': project.relative_to(self.root).as_posix(),
+                       'sha256': hashlib.sha256(project.read_bytes()).hexdigest()},
+            'license': {'localPath': license_path.relative_to(self.root).as_posix(),
+                        'sha256': hashlib.sha256(license_path.read_bytes()).hexdigest()}}))
+        work = self.root / '.tmp/skyview'
+        output = self.root / 'architecture/generated'
+        work.mkdir(parents=True)
+        output.mkdir(parents=True)
+        self.bundle = work / 'Homelab.skyview.zip'
+        self.bundle.write_bytes(b'prior bundle bytes')
+        for name in (*self.workflow.NAMES.values(), 'manifest.json'):
+            (output / name).write_bytes(('prior ' + name).encode())
+        self.published_before = {path: path.read_bytes() for path in (*output.iterdir(), self.bundle)}
+        paths = {
+            'ROOT': self.root, 'HERE': here, 'MODELS': models, 'RENDER_SOURCE': self.render_source,
+            'PLACEMENT_SOURCE': placement_source, 'CONFIGURATION_SOURCE': configuration_source,
+            'WORK': work, 'OUTPUT': output, 'CONFIG': self.layout, 'PLACEMENT_CONFIG': placement,
+            'CONFIGURATION_CONFIG': configuration, 'LOCK': lock,
+            'PROVENANCE': provenance, '__file__': str(here / 'workflow.py'),
+            'VIEW_INPUTS': {'system-context': (self.render_source, self.layout),
+                            'system-overall': (self.render_source, self.layout),
+                            'three-host-placement': (placement_source, placement),
+                            'configuration-design': (configuration_source, configuration)}}
+        # Stop patches explicitly; their fixture values must not leak into another test.
+        self.path_patch = patch.multiple(self.workflow, **paths)
+        self.path_patch.start()
+        self.addCleanup(self.path_patch.stop)
+        self.args = argparse.Namespace(skyview='mock-renderer', toolchain='mock-standards',
+                                       adapter='mock-adapter', check=False)
+
+    def publish(self, mutation=None, assessment='passed'):
+        identity = {'version': 'unit', 'revision': 'unit', 'sourceState': 'unit', 'executableSHA256': 'unit'}
+
+        def validate(_binary, _toolchain, _lock, source_bytes):
+            return (identity,
+                    {'release': {'release': 'unit'}, 'lockSHA256': 'unit', 'adapterSHA256': 'unit'},
+                    {'status': 'passed', 'filesChecked': len(source_bytes), 'sourceSHA256': 'unit',
+                     'diagnostics': [], 'libraryDiagnostics': []})
+
+        rendered = []
+        self.last_rendered = rendered
+
+        def render(command):
+            if command[1] == 'version':
+                return json.dumps(identity)
+            view_id = command[command.index('-view') + 1]
+            destination = Path(command[command.index('-out') + 1])
+            destination.write_text('<svg data-view-id="' + view_id + '"/>')
+            rendered.append(view_id)
+            if mutation and len(rendered) == 1:
+                mutation()
+            return ''
+
+        with patch.object(self.workflow, 'validate', side_effect=validate), \
+             patch.object(self.workflow, 'assess_selected', return_value={'status': assessment}), \
+             patch.object(self.workflow, 'invoke', side_effect=render) as invocation, \
+             patch('sys.stdout', new=io.StringIO()):
+            self.workflow.publish(self.args)
+        return invocation
+
+    def assert_prior_publication_unchanged(self):
+        self.assertEqual({path: path.read_bytes() for path in self.published_before}, self.published_before)
+
+    def test_persistent_source_change_during_render_refuses_all_publication_writes(self):
+        changed = b'package ChangedDuringRendering;\n'
+        with self.assertRaisesRegex(RuntimeError, 'Native sources changed during rendering'):
+            self.publish(lambda: self.render_source.write_bytes(changed))
+        self.assertEqual(self.render_source.read_bytes(), changed)
+        self.assert_prior_publication_unchanged()
+
+    def test_persistent_layout_change_during_render_refuses_all_publication_writes(self):
+        changed = self.layout.read_bytes() + b'\n'
+        with self.assertRaisesRegex(RuntimeError, 'Presentation or tooling changed during publication'):
+            self.publish(lambda: self.layout.write_bytes(changed))
+        self.assertEqual(self.layout.read_bytes(), changed)
+        self.assert_prior_publication_unchanged()
+
+    def test_failed_or_unavailable_assessment_refuses_before_rendering(self):
+        for status in ('failed', 'unavailable'):
+            with self.subTest(status=status):
+                with self.assertRaisesRegex(RuntimeError, 'Selected native configuration assessment failed or was unavailable'):
+                    self.publish(assessment=status)
+                self.assertEqual(self.last_rendered, [])
+                self.assert_prior_publication_unchanged()
+
+    def test_unchanged_inputs_publish_matching_manifest_and_captured_bundle(self):
+        original = self.render_source.read_bytes()
+        invocation = self.publish()
+        self.assertEqual(set(self.last_rendered), set(self.workflow.NAMES))
+        self.assertEqual(len(self.last_rendered), len(self.workflow.NAMES))
+        for call in invocation.call_args_list:
+            command = call.args[0]
+            if command[1] == 'render':
+                self.assertNotIn('-palette', command)
+        manifest = json.loads((self.root / 'architecture/generated/manifest.json').read_text())
+        relative = self.render_source.relative_to(self.root).as_posix()
+        self.assertEqual(manifest['sources'][relative], hashlib.sha256(original).hexdigest())
+        self.assertEqual(manifest['configurationAssessment']['status'], 'passed')
+        self.assertNotIn('scripts/skyview/skyview.palette.json', manifest['presentation'])
+        with ZipFile(self.bundle) as bundle:
+            self.assertEqual(bundle.read('models/' + self.render_source.relative_to(self.workflow.MODELS).as_posix()), original)
+            self.assertNotIn('.skyview.palette.json', bundle.namelist())
+            self.assertNotIn('skyview.palette.json', bundle.namelist())
+
+
+if __name__ == '__main__':
+    unittest.main()

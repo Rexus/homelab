@@ -1,0 +1,165 @@
+# Modeling conventions and architecture description
+
+Homelab's architecture description consists of the native model, selected views and supporting
+engineering records. The native model owns system meaning. This guide owns conventions, not a second
+inventory. It tailors architecture-description practice without claiming ISO 42010 conformance.
+
+## Contents
+
+- [Scope and status](#scope-and-status)
+- [Structure and names](#structure-and-names)
+- [Reusable definitions and baseline configuration](#reusable-definitions-and-baseline-configuration)
+- [Semantics and traceability](#semantics-and-traceability)
+- [Views and layout](#views-and-layout)
+- [Decisions and open questions](#decisions-and-open-questions)
+
+## Scope and status
+
+The subject is Homelab, a private-cloud deployment kit and intended operated system. Clients,
+administrators, publishers and a separately controlled management computer are external roles relative
+to its logical system boundary. Offline custody is a reference to an independently controlled role,
+not an implicitly connected runtime. Stakeholders currently cover only the owner's combined roles.
+The initial problem/need/objective concern describes the architecture engineering project. Operational
+Homelab objectives beyond the explicit tier-independence direction still need stakeholder elicitation;
+this baseline does not imply a complete system concept or requirements specification.
+
+Keep status near the native element: accepted to-be intent, as-is repository observation, assumption,
+unknown or observed evidence. The brownfield is reconstructed from versioned files; no live discovery
+was performed. Product files may record the existing selection while logical files describe intended
+responsibilities. Do not read an allocation across those scopes as evidence of implemented parity.
+
+## Structure and names
+
+`architecture/models/HomelabProject.sysml` is the project entry. Use `concept`, `specification`,
+`architecture/{functional,logical,product}`, `verification`, `libraries` and `views` only as needed.
+`analysis`, tier2/tier1/tier0/platform detail and cross-cutting viewpoints are optional extensions.
+The agreed concern-based foundation takes precedence over a generic owner-based template; keep
+subsystem ownership and recursive refinement explicit when the model grows.
+
+PascalCase filenames combine subject and artifact: `HomelabSystemSpecification.sysml`,
+`SoftwareIntakeFunctionalArchitecture.sysml`, `IdentityRequirements.sysml`. A small file may combine
+closely related concepts rather than spawning one file per element. Do not create empty packages
+or folders for methodological completeness. Only `.sysml` belongs in the native source tree.
+
+Use stable short names such as `HL-INTAKE` and `HL-REQ-TIER0-INDEPENDENCE`; preserve them across file
+renames. Qualified names and owning contexts still matter: short names alone do not turn usages of
+one definition into the same deployed instance. External tool UUIDs are not architecture identities.
+
+## Reusable definitions and baseline configuration
+
+Generic definitions describe responsibilities, interfaces and admissible structure. Keep the selected
+host/member/disk counts, A/B/C design slots and concrete placements in a separate native baseline
+configuration. Baseline identifiers remain stable references to that accepted selection; they are
+not a reason to embed its topology in a reusable type.
+The current owners are [PlatformConfiguration](../../architecture/models/architecture/logical/platform/PlatformConfiguration.sysml)
+for the reusable contract and [ThreeHostBaseline](../../architecture/models/configurations/ThreeHostBaseline.sysml)
+for accepted values, named subsets and contextual specialization. Generic logical/product types
+consume those parameters through native collection multiplicities and bindings.
+
+Expose variable counts as parameters and use them in native collection multiplicities. Add native
+constraints for bounds, replica/quorum relationships, allocation and independent failure domains;
+a count attribute that leaves the collection fixed does not make the model configurable. Separate
+OSD/device population from host failure-domain count: additional devices on one host do not create
+additional host failure domains. Express alternatives that change structure through explicit native
+variants or specializations, rather than a count parameter or layout conditional alone.
+Use strictly ascending `storageHostIndices`; align `osdCountsByHost` and `replicaCopiesByHost` to
+that order. Normalize a selected host subset and its vectors together. Rejecting unsorted input
+enforces this canonical representation; it does not declare the underlying subset unsafe.
+Voter distribution spans all physical-host slots, while storage and OSD populations use their
+selected host subset. Workers do not vote. Baseline worker/OSD values remain unselected.
+The physical-host collection is ordered: its selected tuple defines the slot identities used by
+the vectors. Assess actual resolved member/monitor-to-runtime-to-physical-host allocations against
+those slots; a plausible vector alone does not establish a matching placement.
+The current predicate family assesses one failed physical host; it is not an approximation for
+several simultaneous host failures. Change that contract explicitly before claiming broader coverage.
+
+For each affected reusable change, check the accepted baseline and at least one materially different
+configuration, plus an invalid boundary. A two-versus-twenty count comparison is useful when it
+exercises the actual variation; do not treat every possible configuration as eligible for the same
+guarantees. Verify the resulting collection sizes and placement/failure constraints, with expected
+acceptance or rejection recorded against the model/tool revision. Preserve accepted guarantees,
+baseline identities, bindings and selected views. An ineligible configuration must fail its stated
+constraints rather than silently relaxing an obligation.
+
+Use the actual supported native validator and evaluator for the claimed check. Distinguish parsing,
+constraint evaluation, semantic review and runtime evidence. If a necessary variation cannot be
+evaluated, record that exact open gate and do not claim configurability is complete. Keep observation
+and provenance with the owning model/evidence record; do not introduce a parallel JSON inventory or
+an implementation-derived expectation merely to make the check pass.
+
+## Semantics and traceability
+
+| Native construct | Meaning in this baseline |
+| --- | --- |
+| Concern and `frame` | Problem/need/objective context, not a contractual test verdict |
+| Use case subject and actor | Goal relative to Homelab and external maintainer role |
+| Action definition | Bounded responsibility, not automatically a running service |
+| Allocation | Function-to-logical and logical-to-product design mapping |
+| Connection and typed ports | Selected communication boundary, not a firewall permission or protocol specification |
+| Dependency | Its stated association/use meaning; no inferred data flow or execution ordering |
+| Requirement with required constraint | Sourced obligation, including explicitly informal criteria; acceptance/evidence status stays explicit |
+| Verification objective `verify` | Intended requirement assessment, not an observed pass |
+| View and viewpoint | Selected subject and stakeholder question, separate from graphical layout |
+
+Write enum literal usages with the explicit standard keyword, for example `enum tier0;`.
+It preserves their native meaning and makes their names visible to the pinned SkyView reader.
+
+Informal required constraints are deliberate: runtime acceptance needs real procedures and inputs,
+not a tautological Boolean expression. Do not add a satisfaction assertion before the design claim
+is justified. Adding one later still does not establish verification. Product allocation and external
+implementation bindings remain distinct from native composition or physical hosting.
+
+## Views and layout
+
+| Stable view ID | Native view | Primary question |
+| --- | --- | --- |
+| `system-context` | `HL-VIEW-CONTEXT` | What is inside the system and which roles interact with it? |
+| `system-overall` | `HL-VIEW-OVERALL` | How are the main logical roles and controlled supply related? |
+| `three-host-placement` | `HL-VIEW-PLACEMENT` | Where are the declared KaaS and selected Control stateful members allocated across the three hosts? |
+| `configuration-design` | `HL-VIEW-CONFIGURATION` | Which independent parameters and resilience predicates define eligible configurations? |
+
+Saved SkyView selections reference the same native identities. Tier and zone frames are presentation
+annotations, not invented components; native tier attributes own capability tier membership. Tier 2
+is top, Tier 1 middle, Tier 0 bottom; hardware below.
+DMZ, Services and Control run left to right when shown. Keep clients/publishers left, administrators
+below clients, management lower left and independent offline custody right. Prefer consumer/provider
+left-to-right except where the vertical tier/supply relationship takes precedence. Lab, Services and
+Control name the three KaaS roles.
+
+Use the default SkyView palette, orthogonal connectors and readable captions. A structural view is
+not a complete function/use-case/verification diagram. Current SkyView rendering coverage is documented
+in [publication](publication.md); do not fabricate graphical support. Native model detail remains
+accessible even when a renderer cannot show that construct. New views need a distinct engineering
+question, not a mandatory diagram checklist.
+Use element kinds, labels and placement to keep software, virtual resources, tangible equipment
+and information distinguishable. The cross-tier operations aggregate
+does not acquire one tier merely from its position; its child roles carry native tier attributes.
+
+Keep renderer-specific exposure in typed native view-reference contexts bound to existing occurrences;
+do not move tool limitations into generic system definitions or create duplicate operational members.
+Preserve the accepted baseline's IDs and view selections while checking the references against their
+native owners. Record each verified SkyView limitation once in the owning engineering record and
+prepare a copyable handover: pinned tool/build, minimal reproducer, expected/actual behavior, affected
+identities, evidence, workaround and remaining verification. Reuse an existing matching handover and
+update its evidence; label unverified suspicions separately. A tool finding does not authorize edits
+to the SkyView application.
+
+## Decisions and open questions
+
+- Adopt one repository and SysML v2 authority. Review if a genuine independently released model
+  library or multi-repository consumer requires another boundary.
+- Adopt SYSMOD v5 as a tailored toolbox and preserve native typed links. Review on library upgrades;
+  inherited project contexts are scaffolding until explicitly populated, not complete artifacts.
+- The initial Identity/intake slice is now joined by recovered intake and tier-recovery obligations,
+  behavior and provider roles. Agree concrete probes, retained inputs and failure windows per site;
+  model capture does not establish system-wide fulfillment.
+- Use retained capability guides, old Git sources and current IaC before asking how the system fits
+  together. Reconcile sourced intent, observed implementation and newer accepted decisions; ask only
+  about actual conflicts or missing choices. Preserve that provenance in the owning native model.
+- Do not infer scanning, promoted artifact storage, service replication, HA, physical equipment
+  inventory or firewall enforcement from legacy drawings. Qualify each claim against its source
+  and scope; commissioned acceptance needs its own evidence.
+- Preserve implementation-owned diagrams while their procedures still use them; migrate one scope
+  at a time to the generated-view publication contract. No mass rewrite of operational manuals.
+
+See [sources](sources.md) for standard editions and [methodology](methodology.md) for tailoring limits.

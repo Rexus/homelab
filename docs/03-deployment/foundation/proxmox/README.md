@@ -11,7 +11,7 @@ in the caller. Cluster/HA and SDN remain separately selected options below.
 **Working repository:** `<prefix>-tier-0` after generation (source: `tier-0/`).
 **Run on:** an independent workstation and each host's console/GUI.
 **Target:** Proxmox VE 9+; the native dynamic-rebalancing branch requires 9.2+.
-**Design:** [compute foundation](../../../01-architecture/04-hosting/README.md).
+**Design:** [compute foundation](../../../08-reference/capabilities/04-hosting/README.md).
 
 ## Contents
 
@@ -108,7 +108,7 @@ verify physical Secure Boot/TPM state from bootstrap before accepting Foundation
 
 <a id="related-references"></a>
 
-For broader context, see the [private-cloud model](../../../01-architecture/01-background/README.md)
+For broader context, see the [private-cloud model](../../../08-reference/capabilities/01-background/README.md)
 and [Tier 0 checklist](../../../06-paths/tier-0/README.md).
 
 ## References

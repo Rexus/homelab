@@ -16,7 +16,7 @@ deployment, physical failover, protected retention or disaster recovery.
 Prepare the [developer environment](local-setup.md#step-1-prepare-the-developer-environment).
 That step installs `tests/requirements.txt`; keep the same virtual environment active.
 Connected intake model/view checks also need Graphviz `dot` (tested 14.0.5), on PATH or selected
-with `GRAPHVIZ_DOT`; see [model tooling](../01-architecture/07-software-intake/02-connected-model.md#build-and-check).
+with `GRAPHVIZ_DOT`; see [model tooling](../engineering/publication.md).
 Native SysML change tests require the three documented `SYSML_*` tool variables.
 
 Run from **upstream kit root**.
@@ -95,4 +95,6 @@ Live checks belong in the project's deployment/administration records. Accept
 each stage's source identities, denied access, storage/queue failures and
 clean-target restoration before relying on the resulting capability.
 
-[Requirement results and CI](requirement-reporting.md) connect the native model to actual isolated implementation checks and report missing site evidence.
+The [verification strategy](../engineering/verification.md) defines current model and implementation
+gates, evidence freshness and missing site acceptance. The [publication contract](../engineering/publication.md)
+defines the supported view check and the remaining hosted-CI work.

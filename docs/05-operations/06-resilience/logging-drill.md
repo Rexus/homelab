@@ -36,7 +36,7 @@ Do not run fault commands on the only collector, archive, backup or surviving ev
 
 | Record before testing | Required choice/evidence |
 | --- | --- |
-| Archive model | [A: NAS-backed or B: retention-locked](../../01-architecture/11-operations/02-log-retention.md); named custodians and access denials |
+| Archive model | [A: NAS-backed or B: retention-locked](../../08-reference/capabilities/11-operations/02-log-retention.md); named custodians and access denials |
 | A: NAS | Independently protected checkpoint, snapshot/backup lag and tested restore; no WORM or zero-RPO claim |
 | B: locked storage | Actual version-lock enforcement, including denied shortening/deletion |
 | Failure envelope | Versions/configuration, source identities, physical domains, rate, queue budget, outage limit and fault/undo commands |

@@ -7,7 +7,7 @@ Apply [guest hardening and commissioning](guest-hardening.md) during deployment 
 again after changes; a new template selection does not update an existing installed guest.
 Use [template lifecycle](templates/template-lifecycle.md),
 [Ansible recipes](ansible-recipes.md) and the selected product's release documentation for exact commands.
-For ownership and storage boundaries, see [runtime design](../../01-architecture/04-hosting/01-runtime.md).
+For ownership and storage boundaries, see [runtime design](../../08-reference/capabilities/04-hosting/01-runtime.md).
 
 <a id="contents"></a>
 

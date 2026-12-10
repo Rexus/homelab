@@ -8,7 +8,7 @@ or supply the primary archive; it does not require moving Tier 0 intake into a c
 **Branch from:** [Step 7](README.md#step-7-protect-retained-records), when protected versions must survive privileged deletion attempts.
 **Change:** Qualify storage-enforced version retention and its custody/recovery boundary.
 **Return:** [Step 8](README.md#step-8-record-recovery-and-completion) to accept actual lock and replica evidence.
-**Design:** [choice B: locked retention](../../01-architecture/11-operations/02-log-retention.md).
+**Design:** [choice B: locked retention](../../08-reference/capabilities/11-operations/02-log-retention.md).
 **Prerequisites:** working collection, independently administered WORM storage,
 approved retention/cost policy and separately protected recovery keys.
 **Automation boundary:** storage provisioning/policies, archive publication,

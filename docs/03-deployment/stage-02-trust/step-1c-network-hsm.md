@@ -13,7 +13,7 @@ separately; this option adds no `hsm-1/2` VMs or appliance installer.
 **Change:** use an accepted network appliance and an explicitly selected native client on the issuer.
 **Return:** [action 10b](README.md#step-10-prepare-the-issuing-request) for runtime and original-key
 CSR preparation, then action 11 signing.
-**Design:** [network HSM boundaries](../../01-architecture/08-cryptography/05-network-hsm.md).
+**Design:** [network HSM boundaries](../../08-reference/capabilities/08-cryptography/05-network-hsm.md).
 
 **First installation:** commission the selected appliance and prepare its client inputs in actions 1–2
 before [Stage 2 policy creation](README.md#step-6-prepare-policy-and-secrets). Continue through

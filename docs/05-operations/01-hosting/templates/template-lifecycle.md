@@ -7,7 +7,7 @@ new guests. Tier 0 owns publication; Shared holds consumer references.
 **Before starting:** retained original state, verified API trust/token, approved local images,
 unused [template VMIDs](../../../02-conventions/vmid-convention.md), independent backups
 and no concurrent publisher or clone-maintenance operation.
-**Why:** [artifact approval and promotion](../../../01-architecture/10-delivery/01-artifact-supply.md).
+**Why:** [artifact approval and promotion](../../../08-reference/capabilities/10-delivery/01-artifact-supply.md).
 
 <a id="table-of-contents"></a>
 
@@ -268,7 +268,7 @@ the removed revision.
 
 Only the reviewed plan and provider locks belong in this example's restricted artifacts;
 never upload state, private inputs or keys. Code/approval/control-plane authority follows
-the [protected provisioning design](../../../01-architecture/04-hosting/02-provisioning.md); a runner
+the [protected provisioning design](../../../08-reference/capabilities/04-hosting/02-provisioning.md); a runner
 tag or branch name alone does not establish that boundary.
 
 **Expected:** CI runs the same saved-plan workflow. A stale plan needs replanning.

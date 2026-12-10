@@ -77,7 +77,7 @@ per-host contract; no manual guest mount is required for the normal route.
 Restrict each identity to its own backup area. Set
 `development_data_backup_custody_accepted=true` only after independent copies and
 retention are configured: a data host's writable repository alone is not protected
-retention. The [storage-interface choice](../../../01-architecture/06-data/README.md#storage-interfaces)
+retention. The [storage-interface choice](../../../08-reference/capabilities/06-data/README.md#storage-interfaces)
 adds no storage service. An existing object endpoint is a prerequisite for the chart;
 file-backed application variants do not change the chart's requirements.
 

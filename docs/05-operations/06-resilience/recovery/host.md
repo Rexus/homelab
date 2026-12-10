@@ -6,8 +6,8 @@ this is a manual outage recovery: VM backups supply the data, not automatic rest
 **Run on:** an independent Proxmox console/workstation, then the recovered bootstrap.
 **Prerequisites:** the failed host is powered off/fenced, backups and keys are independently readable,
 and the accepted [backup policy](../backups/virtual-machines.md#backup-policy) defines the possible data loss.
-**Design:** [hosting boundaries](../../../01-architecture/04-hosting/01-runtime.md) and
-[backup independence](../../../01-architecture/11-operations/04-backup-recovery.md).
+**Design:** [hosting boundaries](../../../08-reference/capabilities/04-hosting/01-runtime.md) and
+[backup independence](../../../08-reference/capabilities/11-operations/04-backup-recovery.md).
 
 ## Steps
 

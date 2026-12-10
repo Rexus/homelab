@@ -13,7 +13,7 @@ failover/data protocol. Accept the measured interruption and recovery point for 
 Host failure requires safe fencing and a fresh boot. Application failover uses an already
 running replica.* The strips show source and survivor hosts, with cluster quorum, accessible
 storage and spare capacity supplied by the wider deployment. They omit the complete voting topology.
-[Availability design](../../01-architecture/04-hosting/05-availability.md) ·
+[Availability design](../../08-reference/capabilities/04-hosting/05-availability.md) ·
 [Foundation installation](../../03-deployment/foundation/proxmox/step-1b-cluster-ha.md) ·
 [Exact GUI and API fields](../../08-reference/proxmox-ha.md)
 
@@ -315,7 +315,7 @@ Kubernetes pod anti-affinity/topology spread controls placement across Kubernete
 Their distinct node names alone establish no physical-host separation. Proxmox resource
 anti-affinity preserves physical separation of their node VMs. Maintain both levels for
 the selected application's requirements. Recheck N+1 headroom when adding replicas or
-increasing VM sizes. [Scaling and availability design](../../01-architecture/04-hosting/05-availability.md)
+increasing VM sizes. [Scaling and availability design](../../08-reference/capabilities/04-hosting/05-availability.md)
 
 <a id="scheduling"></a>
 

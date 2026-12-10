@@ -20,7 +20,7 @@ Both guest interfaces use `management`; distinct host placement must be selected
 **Branch from:** [Step 6](README.md#step-6-select-receiver-topology), when the required failure contract exceeds a single collector.
 **Change:** Add independently placed receivers and verify durable handoff, not merely endpoint failover.
 **Return:** [Step 7](README.md#step-7-protect-retained-records) to protect the selected receiver topology.
-**Design:** [durability and availability](../../01-architecture/11-operations/01-protected-logging.md#durability-and-availability).
+**Design:** [durability and availability](../../08-reference/capabilities/11-operations/01-protected-logging.md#durability-and-availability).
 **Prerequisites:** functioning intake, independent backup/key custody and supported receiver/storage integration.
 
 ## 1. Add capacity and failure domains

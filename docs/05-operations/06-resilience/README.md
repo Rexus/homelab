@@ -2,9 +2,9 @@
 
 Recover Tier 0 independently, preserve evidence before rebuilding, then restore
 platform services and workloads. Offline investigation does not require a running platform.
-The [service-boundary design](../../01-architecture/02-organization/README.md) explains this recovery independence.
+The [service-boundary design](../../08-reference/capabilities/02-organization/README.md) explains this recovery independence.
 
-**Design:** [Operations and resilience](../../01-architecture/11-operations/README.md).
+**Design:** [Operations and resilience](../../08-reference/capabilities/11-operations/README.md).
 
 <a id="figure-resilience-operating-scope"></a>
 

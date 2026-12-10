@@ -1,18 +1,20 @@
 # Software intake operations
 
 Operate the Tier 2 Squid/keepalived outbound proxy after [software intake deployment](../../03-deployment/stage-01-software-intake/README.md).
-The [software intake architecture](../../01-architecture/07-software-intake/README.md) describes its trust and recovery boundaries;
+The [software intake architecture](../../08-reference/capabilities/07-software-intake/README.md) describes its trust and recovery boundaries;
 the [proxy/cache reference](../../08-reference/proxy-cache.md) owns the complete settings and behavior.
 For verified publication, use [verified software intake operations](verified-publication.md).
 
 <a id="figure-reference-cache-deployment"></a>
 
-![Cache clients below Tier 2 and approved upstream sources to its left](../../../architecture/generated/software-intake/solution/SoftwareIntakeSolutionDesign.svg)
+![Homelab logical system overall](../../../architecture/generated/HomelabSystemOverall.svg)
 
-*Figure: Approved update clients below Tier 2 request the Cache VIP; Cache Services request approved
-Internet sources or a configured upstream proxy to the left. Replies use the established connections.
-Each instance has its own cache disk; the VIP has one active owner and does not replicate cache data.*
-[Model and editable layout](../../01-architecture/07-software-intake/02-connected-model.md). Physical host placement is outside this service view.
+*Figure: Model-derived design view of controlled software supply across tiers. It does not show or prove the
+running proxy deployment.* [Model and editable layout](../../engineering/publication.md).
+
+In the supplied implementation, approved clients request the Cache VIP, and the proxy requests
+approved sources. Each instance has its own cache disk; one member owns the VIP. Failover does not
+replicate cache data. Confirm the selected running inputs before operating it.
 
 **Owner:** `<prefix>-tier-2`; [VM inputs](../../../tier-2/terraform/deployments/cache/terraform.tfvars.example),
 [policy inputs](../../../tier-2/ansible/group_vars/cache.yml.example) and

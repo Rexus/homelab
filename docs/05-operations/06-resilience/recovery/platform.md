@@ -51,7 +51,7 @@ Tier-local original state and the [product procedures](README.md) control subseq
 **Run on:** an independent privileged workstation and replacement Proxmox capacity.
 **Prerequisites:** accessible [recovery set](../backups/recovery-set.md), approved installation
 media, independently held keys/credentials and a recorded network/storage plan.
-**Design:** [recovery boundaries](../../../01-architecture/11-operations/04-backup-recovery.md#recovery-boundaries).
+**Design:** [recovery boundaries](../../../08-reference/capabilities/11-operations/04-backup-recovery.md#recovery-boundaries).
 
 ## Steps
 

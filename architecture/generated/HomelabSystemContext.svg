@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1200 900" role="img" aria-labelledby="title" data-view-id="system-context">
+<title id="title">Homelab | System context — to-be logical foundation</title>
+<metadata>renderer=skyview-svg-12; source-sha256=1fd9f2234097b6be5abfb67091326b3a8744d88b8d57f7bad52dd2ab19467fa1; view-sha256=6ab1d506afb3b7fdd60a375fb5c48e7ddfcb414a9b7931912530ca0dca7715c7</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1200" height="900" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-model="HL-SYSTEM" data-parent=""><title>HomelabLogicalArchitecture::context::homelab</title>
+<g transform="translate(510 250)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" width="300" height="150"><title>HomelabLogicalArchitecture::context::homelab</title><rect class="diagram-card-outline" x=".75" y=".75" width="298.5" height="148.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">homelab</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ThreeHostBaseline::System</text></svg></g></g>
+<g data-model="HL-CLIENTS" data-parent=""><title>HomelabLogicalArchitecture::context::Clients</title>
+<g transform="translate(70 100)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 110" width="230" height="110"><title>HomelabLogicalArchitecture::context::Clients</title><rect class="diagram-card-outline" x=".75" y=".75" width="228.5" height="108.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Clients</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ExternalClients</text></svg></g></g>
+<g data-model="HL-ADMIN" data-parent=""><title>HomelabLogicalArchitecture::context::Administrators</title>
+<g transform="translate(70 350)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 110" width="230" height="110"><title>HomelabLogicalArchitecture::context::Administrators</title><rect class="diagram-card-outline" x=".75" y=".75" width="228.5" height="108.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Administrators</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: Administrator</text></svg></g></g>
+<g data-model="HL-PUBLISHER" data-parent=""><title>HomelabLogicalArchitecture::context::Software publishers</title>
+<g transform="translate(70 560)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 110" width="230" height="110"><title>HomelabLogicalArchitecture::context::Software publishers</title><rect class="diagram-card-outline" x=".75" y=".75" width="228.5" height="108.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Software publishers</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SoftwarePublisher</text></svg></g></g>
+<g data-model="HL-MANAGEMENT" data-parent=""><title>HomelabLogicalArchitecture::context::Management computer</title>
+<g transform="translate(70 740)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 110" width="300" height="110"><title>HomelabLogicalArchitecture::context::Management computer</title><rect class="diagram-card-outline" x=".75" y=".75" width="298.5" height="108.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Management computer</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ManagementComputer</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CLIENT-USE" data-kind="dependency" data-from="HL-CLIENTS" data-to="HL-SYSTEM"><title>HomelabLogicalArchitecture::context::Consumes services</title><polyline class="relationship-line" points="300,155 390,155 390,285 510,285 "/>
+<text x="420" y="130" class="relationship-label">Consumes services</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-ADMIN-USE" data-kind="dependency" data-from="HL-ADMIN" data-to="HL-SYSTEM"><title>HomelabLogicalArchitecture::context::Administers</title><polyline class="relationship-line" points="300,405 390,405 390,365 510,365 "/>
+<text x="410" y="440" class="relationship-label">Administers</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-SOURCE-USE" data-kind="dependency" data-from="HL-SYSTEM" data-to="HL-PUBLISHER"><title>HomelabLogicalArchitecture::context::Acquires software from</title><polyline class="relationship-line" points="510,390 450,390 450,615 300,615 "/>
+<text x="430" y="530" class="relationship-label">Acquires software from</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-BOOTSTRAP-USE" data-kind="dependency" data-from="HL-MANAGEMENT" data-to="HL-SYSTEM"><title>HomelabLogicalArchitecture::context::Commissioning and recovery</title><polyline class="relationship-line" points="370,795 660,795 660,400 "/>
+<text x="810" y="690" class="relationship-label">Commissioning and recovery</text></g>
+</svg>

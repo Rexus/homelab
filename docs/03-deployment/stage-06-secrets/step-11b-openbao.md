@@ -76,7 +76,7 @@ accepted prerequisites. Raft replicates service state; it does not copy HSM priv
 learning choice has one voter and **no HA**. A two-node deployment is rejected by signing acceptance.
 This logical placement view follows the Vault root's `cryptography` attachment;
 host placement remains in the selected signing inputs. Each member uses its local Raft disk and qualified PKCS#11 client;
-the [signing sequence](../../01-architecture/08-cryptography/04-usb-hsm.md#request-and-response)
+the [signing sequence](../../08-reference/capabilities/08-cryptography/04-usb-hsm.md#request-and-response)
 shows authenticated request/result flow. Offline custody has no normal network route.
 
 ## Table of contents

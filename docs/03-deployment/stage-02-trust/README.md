@@ -19,7 +19,7 @@ Tier 0 [foundation inputs](../../../tier-0/terraform/deployments/foundation/terr
 The fresh starter selects `ca-1` only. Directory VMs are a later Stage 5 selection under the same
 provisioning root; their FreeIPA CA becomes a sibling issuer under ORCA.
 
-**Related:** [Architecture](../../01-architecture/08-cryptography/01-certificate-authority.md) · [Operations](../../05-operations/03-cryptography/README.md)
+**Related:** [Architecture](../../08-reference/capabilities/08-cryptography/01-certificate-authority.md) · [Operations](../../05-operations/03-cryptography/README.md)
 
 **Prerequisites:** verified [foundation](../foundation/README.md), accepted
 [software intake](../stage-01-software-intake/README.md), persistent local journal/audit records,
@@ -33,7 +33,7 @@ key creation and signing run explicitly on the offline machine.
 are supplied. Approving a CSR, unlocking custody and accepting recovery remain operator actions.
 ACME adapter qualification remains separate. See
 [coverage](../../08-reference/implementation-support.md#stage-coverage).
-**Design:** [certificate authority](../../01-architecture/08-cryptography/01-certificate-authority.md).
+**Design:** [certificate authority](../../08-reference/capabilities/08-cryptography/01-certificate-authority.md).
 
 > [!TIP]
 > **Recovery and maintenance:** [Restore the original issuer](../../05-operations/03-cryptography/issuer-recovery.md),
@@ -159,7 +159,7 @@ For a **fresh installation**, keep the publication name/path consistent in these
 
 Use the actual domain, with no angle brackets. **Existing installations keep their original
 embedded URLs reachable**; adding this alias does not rewrite certificates or pinned root policy.
-The [publication design](../../01-architecture/08-cryptography/01-certificate-authority.md#revocation-and-publication-availability)
+The [publication design](../../08-reference/capabilities/08-cryptography/01-certificate-authority.md#revocation-and-publication-availability)
 explains a later move to independent readers. That replica/health-checked endpoint is not installed
 by this baseline; do not assume the DNS alias provides HA.
 
@@ -471,14 +471,14 @@ Copy these public files to the controller's existing private ceremony directory 
 no root key, database or root passphrase returns to bootstrap.
 
 Retain the root recovery kit for the **separate** sibling FreeIPA CA ceremony in Stage 5.
-Root isolation follows the [custody boundary](../../01-architecture/03-reference-platform.md#service-placement),
+Root isolation follows the [custody boundary](../../08-reference/capabilities/03-reference-platform.md#service-placement),
 not a ceremony VLAN alone.
 
 ## Step 12: Install public certificates and start the prepared backend
 
 This step publishes ORCA's **public** `root.crl` and root certificate on `ca-1`'s HTTP `/download/`
 endpoint. ORCA itself stays offline. Step 13's native issuer workflow separately publishes
-`issuer.crl` for service certificates. See the [signing/publication sequence](../../01-architecture/08-cryptography/01-certificate-authority.md#figure-root-signing-exchange).
+`issuer.crl` for service certificates. See the [signing/publication sequence](../../08-reference/capabilities/08-cryptography/01-certificate-authority.md#figure-root-signing-exchange).
 
 In **Tier 0 `ansible/group_vars/issuer.yml`**, set `openxpki_issuer_certificate_src`,
 `openxpki_root_certificate_src`, `openxpki_issuer_fingerprint` and `openxpki_root_fingerprint`

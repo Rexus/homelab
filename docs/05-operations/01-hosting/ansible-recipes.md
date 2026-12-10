@@ -129,7 +129,7 @@ Reconcile the same release with the same values owner; do not run direct apply a
 a GitOps controller against the same objects simultaneously. Stateful upgrades,
 schema migrations and restores require the product's separate acceptance runbook.
 
-The [domain catalog](../../01-architecture/README.md#foundational-capabilities) maps these variants to
+The [domain catalog](../../08-reference/capabilities/README.md#foundational-capabilities) maps these variants to
 the platform architecture and deployment stages. A stage can combine Terraform, Ansible, GitOps,
 and manual procedures; it is not an Ansible playbook that deploys everything.
 

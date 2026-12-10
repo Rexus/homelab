@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 import yaml
 
 from tier_repo_test_support import UPSTREAM
-from test_tier_diagrams import CACHE_SVG, FIGURES, IDENTITY_SVG, LOGGING_SVG, figure_sources
+from test_tier_diagrams import FIGURES, IDENTITY_SVG, LOGGING_SVG, figure_sources
 
 
 DOCS = UPSTREAM / "docs"
@@ -79,47 +79,9 @@ class DeploymentViews(unittest.TestCase):
                             'Backup->>Watchdog: Backup success ping'):
             self.assertIn(interaction, health)
 
-    def test_cache_requests_enter_from_below_and_leave_to_the_upstream_on_the_left(self):
-        svg = ET.parse(CACHE_SVG).getroot()
-        namespace = {'svg': 'http://www.w3.org/2000/svg'}
-        nodes = {element.get('id'): element for element in svg.iter() if element.get('id')}
-        parents = {child: parent for parent in svg.iter() for child in parent}
-
-        def ancestors(node):
-            result = []
-            while node in parents:
-                node = parents[node]
-                if node.get('id'):
-                    result.append(node.get('id'))
-            return result
-
-        def rect(name):
-            shape = nodes[name].find('svg:rect', namespace)
-            return {key: float(shape.get(key)) for key in ('x', 'y', 'width', 'height')}
-
-        owner, clients, upstream = map(rect, ('T2', 'Consumers', 'Upstream'))
-        self.assertEqual(ancestors(nodes['Consumers']), [])
-        self.assertEqual(ancestors(nodes['Upstream']), [])
-        self.assertGreater(clients['y'], owner['y'] + owner['height'])
-        self.assertLess(upstream['x'] + upstream['width'], owner['x'])
-        for name in ('VIP', 'Pair'):
-            self.assertIn('T2', ancestors(nodes[name]))
-            self.assertIn('Edge', ancestors(nodes[name]))
-        paths = {(path.get('data-from'), path.get('data-to')): path
-                 for path in svg.findall('.//svg:path[@data-from]', namespace)}
-        self.assertIn(('VIP', 'Pair'), paths)
-        for edge, axis in ((('Consumers', 'VIP'), 1), (('Pair', 'Upstream'), 0)):
-            path = paths[edge]
-            self.assertIn('connection', path.get('class').split())
-            values = [float(value) for value in re.findall(r'-?\d+(?:\.\d+)?', path.get('d'))]
-            self.assertLess(values[-2 + axis], values[axis], f'{edge}: preserve request direction')
-        for relative in ('03-deployment/stage-01-software-intake/README.md',
-                         '05-operations/02-software-intake/README.md'):
-            self.assertEqual(figure_sources(DOCS / relative)[0], CACHE_SVG.read_text())
-
     def test_identity_networks_namespace_and_incoming_rule_have_distinct_scopes(self):
         cases = (
-            ("01-architecture/09-identity/README.md", 0),
+            ("08-reference/capabilities/09-identity/README.md", 0),
         )
         for relative, index in cases:
             code = FENCES.findall((DOCS / relative).read_text())[index]
@@ -218,7 +180,6 @@ class DeploymentViews(unittest.TestCase):
     def test_operating_reference_aggregates_keep_the_owned_guest_names(self):
         cases = (
             ("01-hosting/kubernetes-and-labs.md", 0, "tier-0", ("talos_control_plane", "cluster_endpoint")),
-            ("02-software-intake/README.md", 0, "tier-2", ("cache",)),
             ("02-software-intake/verified-publication.md", 0, "tier-1", ("software_intake",)),
             ("03-cryptography/README.md", 0, "tier-0", ("issuing_ca", "identity_primary", "identity_replicas")),
             ("05-delivery.md", 0, "tier-1", ("development_data",)),
@@ -273,7 +234,7 @@ class DeploymentViews(unittest.TestCase):
 
     def test_architecture_diagrams_use_roles_not_site_guest_keys(self):
         names = set().union(*(guest_names(inventory_groups(f"tier-{tier}")) for tier in range(3)))
-        documents = list((DOCS / "01-architecture").rglob("*.md"))
+        documents = list((DOCS / "08-reference/capabilities").rglob("*.md"))
         self.assertTrue(documents, "Architecture correspondence check discovered no documents")
         for document in documents:
             for code in FENCES.findall(document.read_text()):
@@ -286,7 +247,7 @@ class DeploymentViews(unittest.TestCase):
             content = document.read_text()
             for fence in FIGURES.finditer(content):
                 caption = content[fence.end():].lstrip().split("\n\n", 1)[0]
-                self.assertRegex(caption, r"^\*\*(?:IaC|Manual|Integration|Workflow):\*\*", str(document))
+                self.assertRegex(caption, r"^\*\*(?:IaC(?: / (?:Ceremony|Integration|Approval))?|Manual|Integration|Workflow|Design view):\*\*", str(document))
                 paths = LINKS.findall(caption)
                 self.assertTrue(paths, str(document))
                 for path in paths:
@@ -321,7 +282,6 @@ class DeploymentViews(unittest.TestCase):
             ("stage-10-lab-environments/README.md", 0, "tier-2", "kubernetes", ["talos_control_plane"]),
             ("stage-10-lab-environments/README.md", 0, "tier-2", "lab", ["lab"]),
             ("stage-10-lab-environments/README.md", 0, "tier-0", "infrastructure-runner", ["infrastructure_runner"]),
-            ("stage-01-software-intake/README.md", 0, "tier-2", "cache", ["cache"]),
         ]
         selections = {}
         for relative, index, tier, setup, selected in cases:

@@ -1,6 +1,6 @@
 # Stage 7: Delivery
 
-**Related:** [Architecture](../../01-architecture/10-delivery/README.md) · [Operations](../../05-operations/05-delivery.md)
+**Related:** [Architecture](../../08-reference/capabilities/10-delivery/README.md) · [Operations](../../05-operations/05-delivery.md)
 
 Establish independent Tier 1 Flux ownership and Spinnaker application promotion. Terraform/Ansible
 retain cluster lifecycle; Ansible bootstraps minimum networking and Flux, then Flux owns selected
@@ -28,7 +28,7 @@ shows the separate sources and actual tier boundaries. Stage 8/9 services are ex
 charts/images, private DNS/TLS, decryption custody and qualified storage. Stage 7 precedes Stage 9
 GitLab and cannot require the new GitLab, Harbor, Spinnaker or ordinary runners to restore themselves.
 **Working repository:** `<prefix>-tier-1/`; optional private edge remains Tier 2.
-**Design:** [Logical delivery roles](../../01-architecture/10-delivery/02-controllers.md).
+**Design:** [Logical delivery roles](../../08-reference/capabilities/10-delivery/02-controllers.md).
 **Selection:** [D-041](../../07-decisions/README.md#d-041) and
 [Tier 1 implementation](../../08-reference/tier-1-delivery.md).
 **Automation:** selected installers and external integration boundaries follow

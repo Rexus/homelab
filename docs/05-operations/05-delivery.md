@@ -1,10 +1,10 @@
 # Delivery and development operations
 
-**Related:** [Architecture](../01-architecture/10-delivery/README.md) ·
+**Related:** [Architecture](../08-reference/capabilities/10-delivery/README.md) ·
 [Delivery deployment](../03-deployment/stage-07-delivery/README.md) ·
 [Development deployment](../03-deployment/stage-09-development/README.md)
 
-[Development platform design](../01-architecture/10-delivery/03-development-platform.md) covers source
+[Development platform design](../08-reference/capabilities/10-delivery/03-development-platform.md) covers source
 control, data services and runner responsibilities shared by this operating guide.
 
 Tier 1 Flux owns selected Kubernetes platform services and application reconciliation. Spinnaker

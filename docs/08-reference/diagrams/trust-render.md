@@ -12,7 +12,7 @@ choose the actual realization.
 
 The [ceremony placement](ceremony-environment.svg) is a second editable SVG, used by the
 [deployment procedure](../../03-deployment/stage-02-trust/procedures/ceremony-environment.md) and
-[USB-key architecture](../../01-architecture/08-cryptography/04-usb-hsm.md#ceremony-and-deployment-hosts).
+[USB-key architecture](../capabilities/08-cryptography/04-usb-hsm.md#ceremony-and-deployment-hosts).
 It separates connected public builds, on-demand device administration and bottom offline root custody.
 The root has independent working, transfer and backup media. Its transfer lines are controlled
 copies, not network access or root authority granted to the stager. The actual optional VM path
@@ -65,7 +65,7 @@ The [FIDO2 unlock procedure](../../03-deployment/stage-02-trust/procedures/orca-
 native image tools and local custodian approval, with retained passphrase recovery. Selected-device
 enrollment/unlock still requires hardware qualification; it is distinct from YubiHSM 2 key operations.
 
-**Workflow:** the native [root-signing exchange](../../01-architecture/08-cryptography/01-certificate-authority.md#figure-root-signing-exchange)
+**Workflow:** the native [root-signing exchange](../capabilities/08-cryptography/01-certificate-authority.md#figure-root-signing-exchange)
 shows the public CSR, signed issuer certificate, root certificate/CRL, independent trust distribution
 and the separate publication role. The baseline places publication on `ca-1`; the logical separation
 does not claim provisioned publication replicas or issuer HA.

@@ -77,7 +77,7 @@ class ReaderRoles(TierRepositoryTestCase):
             self.assertGreater(checked, 30)
 
     def test_architecture_routes_decisions_to_the_owning_capability(self):
-        root = UPSTREAM / "docs/01-architecture"
+        root = UPSTREAM / "docs/08-reference/capabilities"
         overview = (root / "README.md").read_text()
         for target in ("03-reference-platform.md", "01-background/README.md", "02-organization/README.md",
                        "04-hosting/README.md", "06-data/README.md", "10-delivery/README.md"):
@@ -110,7 +110,7 @@ class ReaderRoles(TierRepositoryTestCase):
         self.assertIn("kubernetes.md", (root / "04-hosting/01-runtime.md").read_text())
 
     def test_capability_placement_and_identity_detail_use_the_same_roles(self):
-        root = UPSTREAM / "docs/01-architecture"
+        root = UPSTREAM / "docs/08-reference/capabilities"
         overview = (root / "README.md").read_text()
         capability_map = overview.split("## Functional structure\n", 1)[1].split(
             "## Capabilities\n", 1)[0]
@@ -136,7 +136,7 @@ class ReaderRoles(TierRepositoryTestCase):
         self.assertNotIn("identity broker", sequence.lower())
 
     def test_architecture_has_no_installation_sequences_or_shell_examples(self):
-        root = UPSTREAM / "docs/01-architecture"
+        root = UPSTREAM / "docs/08-reference/capabilities"
         for document in root.rglob("*.md"):
             content = document.read_text(encoding="utf-8")
             self.assertNotRegex(content, r"(?m)^```(?:bash|sh|shell|powershell|hcl|yaml)", str(document))
@@ -148,7 +148,7 @@ class ReaderRoles(TierRepositoryTestCase):
             self.assertNotRegex(prose, r"(?im)^\d+\. (?:deploy|install|configure|run|start|move)\b", str(document))
 
     def test_domains_define_function_choices_and_constraints(self):
-        root = UPSTREAM / "docs/01-architecture"
+        root = UPSTREAM / "docs/08-reference/capabilities"
         for document in ("04-hosting/README.md", "09-identity/README.md", "08-cryptography/README.md",
                          "10-delivery/README.md", "11-operations/README.md"):
             content = (root / document).read_text()
@@ -256,19 +256,19 @@ class ReaderRoles(TierRepositoryTestCase):
         for old in ("system", "subsystems", "system-design", "subsystem-design"):
             self.assertFalse((architecture / old).exists())
             self.assertFalse((reference.parent / "architecture" / old).exists())
-        self.assertTrue((reference.parent / "01-architecture/03-reference-platform.md").is_file())
+        self.assertTrue((reference.parent / "08-reference/capabilities/03-reference-platform.md").is_file())
         for document in ("README.md", "02-organization/README.md", "04-hosting/01-runtime.md",
                          "04-hosting/03-kubernetes.md", "10-delivery/02-controllers.md"):
             self.assertTrue((reference.parent / "architecture" / document).is_file(), document)
         for retired in ("06-reference-platform.md", "07-runtime-flows.md", "08-variants.md",
                         "17-kubernetes/README.md", "13-software-intake/01-design.md"):
-            self.assertFalse((reference.parent / "01-architecture" / retired).exists(), retired)
+            self.assertFalse((reference.parent / "08-reference/capabilities" / retired).exists(), retired)
             alias = reference.parent / "architecture" / retired
             self.assertTrue(alias.is_file(), retired)
             self.assertIn("Compatibility copy", alias.read_text())
         platform = (architecture.parent / "README.md").read_text()
-        self.assertIn("auto-docs/01-architecture/README.md", platform)
-        self.assertIn("auto-docs/01-architecture/02-organization/README.md", platform)
+        self.assertIn("auto-docs/08-reference/capabilities/README.md", platform)
+        self.assertIn("auto-docs/08-reference/capabilities/02-organization/README.md", platform)
         self.assertIn("Tier 2, Tier 1, Tier 0", platform)
         self.assertIn("Edge, Application, Control", platform)
         self.assertIn("[deployments.md](../deployments.md)", platform)

@@ -126,7 +126,7 @@ a grant of infrastructure privileges to repository users. Commands are operator-
 or executed through the explicitly trusted Stage 9 infrastructure project. Its
 GitLab/control-plane administrators are then Tier 0 authorities, not ordinary tenants.
 Future bounded self-service accepts data-only workload requests, not arbitrary code; see
-[Infrastructure control](../01-architecture/04-hosting/02-provisioning.md).
+[Infrastructure control](../08-reference/capabilities/04-hosting/02-provisioning.md).
 
 The upstream source already has this split: `tier-0/`, `tier-1/`, `tier-2/`,
 and `shared/` map directly to their prefixed repository names. The generator
@@ -305,8 +305,8 @@ root keys and custody separately; being online does not make a system Tier 1.
 The generator preserves reference network values. Review bridge, subnet,
 gateway, template, and VMID values against the actual environment.
 
-Use the [network plan](../01-architecture/05-networking/README.md#example-network-plan) and
-[firewall policy](../01-architecture/05-networking/01-firewall-policy.md) to prepare those attachments.
+Use the [network plan](../08-reference/capabilities/05-networking/README.md#example-network-plan) and
+[firewall policy](../08-reference/capabilities/05-networking/01-firewall-policy.md) to prepare those attachments.
 Tier numbers do not determine zones or subnets. Matching logical network keys
 also do not imply a shared network; generation does not configure isolation.
 
@@ -501,7 +501,8 @@ Deployment folders use `stage-01` through `stage-10`. Refresh publishes the padd
 redirect pages where project documents still reference an older stage path. Project-authored links
 remain untouched; follow the current deployment index or update those links during local documentation review.
 These pages retain section anchors and link to current guides; former asset paths also remain available.
-The current `01-architecture/`, `03-deployment/` and `05-operations/` trees contain active guides.
+Current capability references live in `08-reference/capabilities/`; `03-deployment/` and
+`05-operations/` contain installation and operating guides.
 Retired numbered paths are kept only while project Markdown records link to them;
 legacy routes remain in the separate `architecture/`, `administration/` and
 `04-administration/`, `deployment/` and `02-deployment/` compatibility areas. Refresh preserves those project records and

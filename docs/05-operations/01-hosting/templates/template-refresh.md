@@ -84,7 +84,7 @@ Optional preview uses `--plan-only`; approved provisioning jobs can use `--auto-
 **Expected:** a stopped, qualified staged template. A failed clone test means keeping
 the previous approved selection and investigating or rebuilding the candidate.
 Image approval and retained recovery artifacts follow the
-[artifact-supply design](../../../01-architecture/10-delivery/01-artifact-supply.md).
+[artifact-supply design](../../../08-reference/capabilities/10-delivery/01-artifact-supply.md).
 
 ## Can an existing template ID be replaced?
 

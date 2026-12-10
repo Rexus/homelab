@@ -15,4 +15,4 @@ architecture repository's README; individual guests remain in tier-local IaC inp
 | Record local choices and exceptions | [Project standards and records](../04-development/project-documentation.md) |
 
 For implementation, continue with [deployment](../03-deployment/README.md).
-For the system model, use [architecture](../01-architecture/README.md).
+For the system model, use [architecture](../08-reference/capabilities/README.md).

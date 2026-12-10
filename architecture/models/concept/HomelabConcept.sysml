@@ -1,0 +1,94 @@
+package HomelabConcept {
+    doc /* Source: explicit owner direction and repository operating/design guides, 2026-12-05.
+        Engineering-project concerns and the operated system's purpose are distinct. Neither
+        introduces invented performance thresholds or evidence of live operation. */
+    part <'HL-OWNER'> owner : SYSMOD::ExtendedStakeholder {
+        attribute :>> name = "Homelab owner";
+        doc /* Homelab owner, acting as maintainer, architect, operator and learning user.
+            Additional independent stakeholders have not yet been elicited. */
+    }
+    concern <'HL-PROBLEM'> problemStatement : SYSMOD::ExtendedConcern {
+        subject existingSystem : BrownfieldSystem = brownfield;
+        stakeholder maintainer = owner;
+        doc /* Existing deployment automation lacks one navigable, connected description of
+            the overall intent and its relationship to implementation and evidence. */
+    }
+    concern <'HL-NEED'> stakeholderNeeds : SYSMOD::ExtendedConcern {
+        subject existingSystem : BrownfieldSystem = brownfield;
+        stakeholder maintainer = owner;
+        frame problemStatement;
+        doc /* Understand the overall system and its tiered capabilities; refine a capability,
+            verify implementation against accepted intent, and publish the same design into guides. */
+    }
+    concern <'HL-OBJECTIVE'> systemObjectives : SYSMOD::ExtendedConcern {
+        subject system : HomelabLogicalArchitecture::Homelab =
+            HomelabLogicalArchitecture::context.homelab;
+        stakeholder maintainer = owner;
+        frame stakeholderNeeds;
+        doc /* Initial engineering acceptance: validate the complete native model and imports,
+            publish repeatable context/overall views, and trace the tier-isolation guardrail
+            to a verification case and implementation owners. Runtime acceptance remains open. */
+    }
+    concern <'HL-OPERATIONAL-PURPOSE'> operationalPurpose : SYSMOD::ExtendedConcern {
+        subject system : HomelabLogicalArchitecture::Homelab =
+            HomelabLogicalArchitecture::context.homelab;
+        stakeholder operatingOwner = owner;
+        doc /* Operate a privately controlled cloud offering reusable runtime and service
+            interfaces for selected applications, development and lab work. Keep infrastructure,
+            trust, delivery and consuming workloads under explicit authority and state ownership.
+            Selected external services may participate through explicit operating/recovery
+            contracts; privately operated does not mean every provider must be installed here. */
+        doc SourceStatus /* Source-backed intended purpose: README.md and docs/08-reference/
+            capabilities/01-background/README.md, 01-background/01-principles.md and
+            03-reference-platform.md, inherited from f69366a and reviewed 2026-12-05.
+            The owner's operator/developer/learning roles are already declared above;
+            additional independent stakeholders and site-specific service scope remain open. */
+    }
+    concern <'HL-OPERATIONAL-NEED'> operationalNeeds : SYSMOD::ExtendedConcern {
+        subject system : HomelabLogicalArchitecture::Homelab =
+            HomelabLogicalArchitecture::context.homelab;
+        stakeholder operatingOwner = owner;
+        frame operationalPurpose;
+        doc /* Consume and maintain selected services without acquiring infrastructure or trust
+            administration. Authorize protected changes at their real credential boundary;
+            preserve authoritative state and protected evidence. Recover a service with compatible
+            independently retained inputs when its normal runtime, identity or source service is
+            unavailable. Shared physical resources do not merge tier/cluster authorities. */
+        doc SourceStatus /* Intended operating concerns from the tier-ownership, identity,
+            provisioning, release-authorization and operations guides. This concern frames the
+            existing native contracts; it does not assert their implementation or verification. */
+    }
+    concern <'HL-OPERATIONAL-OBJECTIVE'> operationalObjectives : SYSMOD::ExtendedConcern {
+        subject system : HomelabLogicalArchitecture::Homelab =
+            HomelabLogicalArchitecture::context.homelab;
+        stakeholder operatingOwner = owner;
+        frame operationalNeeds;
+        doc /* Meet the accepted operating, authority, recovery and host-loss contracts for
+            the selected baseline. Preserve identities and durable state through authorized
+            changes; keep capacity choices separate from provider administration. The existing
+            requirement/case owners define the actual obligations and assessment criteria.
+            No commissioning, resilience, release-authorization or recovery verdict is claimed. */
+    }
+    dependency <'HL-OPERATIONAL-TIER0'> 'Operating independence objective'
+        from operationalObjectives to HomelabSystemSpecification::tier0Independence;
+    dependency <'HL-OPERATIONAL-RECOVERY'> 'Independent recovery objective'
+        from operationalObjectives to HomelabRecoveryRequirements::tier0Recovery;
+    dependency <'HL-OPERATIONAL-WRITES'> 'Control durability objective'
+        from operationalObjectives to HomelabRecoveryRequirements::controlWriteDurability;
+    dependency <'HL-OPERATIONAL-HOST-LOSS'> 'Configured host-loss objective'
+        from operationalObjectives to HomelabRecoveryRequirements::kaasHostLoss;
+    dependency <'HL-OPERATIONAL-LAB-INDEPENDENCE'> 'Control authority independence objective'
+        from operationalObjectives to HomelabRecoveryRequirements::controlLabIndependence;
+    part def BrownfieldSystem {
+        doc /* Repository-observed private-cloud kit. This type deliberately does not inherit
+            to-be logical capabilities; their implementation parity is not established. */
+    }
+    part <'HL-BROWNFIELD'> brownfield : BrownfieldSystem {
+        doc /* As-is repository observation at f69366a plus preserved local changes, not discovery
+            of a live site. Packer/Terraform/Ansible, tier-local ownership, Proxmox and Talos
+            workflows exist. Actual inventory, firewall enforcement, availability and recovery
+            performance are unverified. See docs/engineering/legacy-migration.md. */
+    }
+    dependency <'HL-IDEA'> 'System idea addresses operating purpose'
+        from HomelabLogicalArchitecture::context::homelab to operationalPurpose;
+}

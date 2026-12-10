@@ -3,7 +3,7 @@
 **Working repository:** `<prefix>-tier-0` (source: `tier-0/`).
 This reference owns catalog fields and pinned-provider behavior. For operator tasks,
 use [template lifecycle](../05-operations/01-hosting/templates/template-lifecycle.md).
-Image approval and promotion follow the [software-supply design](../01-architecture/10-delivery/01-artifact-supply.md).
+Image approval and promotion follow the [software-supply design](capabilities/10-delivery/01-artifact-supply.md).
 
 ## Contents
 

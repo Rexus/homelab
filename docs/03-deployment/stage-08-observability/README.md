@@ -8,7 +8,7 @@ Set `observability_owner: flux`, the absolute `observability_flux_root` and age 
 Legacy role defaults remain Ansible; direct apply blocks below are only that retained alternative.
 This stage is never a prerequisite for Stage 7 bootstrap or Spinnaker recovery.
 
-**Related:** [Architecture](../../01-architecture/11-operations/03-observability.md) Â· [Operations](../../05-operations/06-resilience/observability.md)
+**Related:** [Architecture](../../08-reference/capabilities/11-operations/03-observability.md) Â· [Operations](../../05-operations/06-resilience/observability.md)
 
 Deploy operational visibility for **logs, metrics and distributed traces** in the
 existing Tier 1 Kubernetes cluster. OpenSearch is included initially, alongside
@@ -79,7 +79,7 @@ Tier 0 retains those credentials and original evidence.
 [secrets and recovery access](../stage-06-secrets/README.md),
 backend worker capacity, persistent storage/backups and source identities.
 Equivalent verified existing services can satisfy these contracts.
-**Design:** [signals, placement, independent scaling and availability](../../01-architecture/11-operations/03-observability.md).
+**Design:** [signals, placement, independent scaling and availability](../../08-reference/capabilities/11-operations/03-observability.md).
 **Automation:** the dedicated [Ansible deployment](../../../tier-1/ansible/playbooks/deployment/observability-platform.yml)
 renders or applies the [native chart values](../../../tier-1/ansible/roles/observability_platform).
 Rendering exports the selected component into `platform/observability`; the authored platform root

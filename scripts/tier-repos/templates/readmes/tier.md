@@ -114,8 +114,8 @@ ${deployments}
 - [Conventions: names, tags, VMIDs and networks](${docs}/02-conventions/README.md)
 - [Deployment order](${docs}/06-paths/${tier}/README.md)
 - [Recovery guides](${docs}/05-operations/06-resilience/README.md)
-- [Architecture and tier boundaries](${docs}/01-architecture/02-organization/01-tier-ownership.md)
-- [Infrastructure control and delegated requests](${docs}/01-architecture/04-hosting/02-provisioning.md)
+- [Architecture and tier boundaries](${docs}/08-reference/capabilities/02-organization/01-tier-ownership.md)
+- [Infrastructure control and delegated requests](${docs}/08-reference/capabilities/04-hosting/02-provisioning.md)
 - [Deployment commands](${docs}/08-reference/repository-scripts.md)
 - [Tier 0 template lifecycle](${docs}/05-operations/01-hosting/templates/template-lifecycle.md)
 

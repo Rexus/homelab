@@ -9,7 +9,7 @@ Hosts pull approved content; the cache does not push updates or receive host cre
 **Host commands:** run as root in an approved shell on the named Proxmox host.
 **Before starting:** accepted cache endpoint, permitted host subnet/repository domains,
 independent console and a known rollback configuration.
-**Why:** [controlled software intake](../../01-architecture/07-software-intake/README.md).
+**Why:** [controlled software intake](../../08-reference/capabilities/07-software-intake/README.md).
 
 ## Find the task
 
@@ -247,7 +247,7 @@ A successful download alone is not release approval.
 
 **Related:** [template operations](../01-hosting/templates/template-lifecycle.md),
 [guest package intake](../../03-deployment/stage-01-software-intake/README.md#step-3-connect-and-verify-consumers),
-and [network policy](../../01-architecture/05-networking/01-firewall-policy.md).
+and [network policy](../../08-reference/capabilities/05-networking/01-firewall-policy.md).
 
 ## References
 

@@ -9,7 +9,7 @@ Run repository scripts from this root; paths below are repository-relative.
 **Change:** Use the VM service deployment without changing runner authority.
 **Return:** [Step 14 runner selection](README.md#step-2-add-on-demand-build-execution) after this VM's acceptance checks.
 
-**Design:** [delivery service variants](../../01-architecture/10-delivery/README.md).
+**Design:** [delivery service variants](../../08-reference/capabilities/10-delivery/README.md).
 
 <a id="figure-source-control-vm"></a>
 
@@ -348,7 +348,7 @@ deployment model, plus the deliberate migration above.
 - [Podman image runner guide](step-14b-podman-runner.md)
 - [Container registry path](../stage-07-delivery/procedures/registry.md)
 - [Kubernetes platform path](../stage-07-delivery/procedures/platform-cluster.md)
-- [Shared services model](../../01-architecture/02-organization/README.md)
+- [Shared services model](../../08-reference/capabilities/02-organization/README.md)
 - [Infrastructure automation layout](../../04-development/code-layout.md)
 - [Repository scripts](../../08-reference/repository-scripts.md)
 

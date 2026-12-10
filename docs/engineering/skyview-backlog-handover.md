@@ -1,0 +1,764 @@
+# SkyView modeling and native evaluation findings
+
+Placement findings 1–6 were verified against SkyView **v0.10.1**, clean revision
+`824d4ba6e0c64e299f6165d974920c3d0d355e5b` (Linux executable SHA256
+`6f2a2de0bd7e7046f277ae66fadaa3488481fae9ad421b884bca3d3214bcd2f8`).
+Offline comparison uses the unchanged v0.9.0/`4e362c6` publication pin. No SkyView
+application change is requested or included in the Homelab work.
+
+Configuration findings 7–10 distinguish the partial SkyView projection parser from
+the official 2026-04 Pilot evaluator used by the pinned adapter. Before that work,
+the app had changed externally to a modified build of the same revision, executable
+`ce964d95461384fbdfdb14fcaa5d2e2091d7654059ae01a6c9037a053c52bacb`.
+Its project export still matched the accepted baseline. This task did not update the app.
+
+The affected Homelab source passes its complete native SysML gate. These are
+projection/presentation limits, not permission to weaken native types, duplicate
+instances, replace allocations with dependencies, or flatten contextual paths.
+
+## Contents
+
+- [Contextual inherited members](#1-saved-views-cannot-select-contextual-inherited-members)
+- [Sibling-file declarations](#2-saved-views-cannot-select-sibling-file-declarations)
+- [Allocation endpoints and edges](#3-native-allocation-syntax-loses-endpoints-and-cannot-render-allocation-edges)
+- [Ineffective presentation fields](#4-accepted-presentation-fields-are-silently-ineffective)
+- [Offline complete-project input](#5-offline-rendering-has-no-complete-project-input)
+- [Intersecting swimlane guides](#6-enhancement-independent-intersecting-swimlane-guides)
+- [Native standard sum execution](#7-native-standard-sum-can-produce-no-value)
+- [Native replica distinctness execution](#8-native-replica-distinctness-can-return-an-unsafe-true)
+- [Sequence arguments and CLI evaluation](#9-enhancement-native-sequence-arguments-and-cli-evaluation)
+- [Configuration syntax projection](#10-valid-configuration-syntax-produces-projection-warnings)
+- [Quoted binding projection](#11-quoted-outer-bindings-create-false-elements-and-break-edges)
+- [Documentation ownership projection](#12-documentation-can-leak-to-the-next-sibling)
+- [Structural-binding evaluation qualification](#13-qualify-calculations-that-depend-on-structural-bindings)
+- [Concerns, framing and library namespaces](#14-concerns-framing-and-library-namespaces-are-not-faithfully-projected)
+- [Existing working controls](#what-already-works)
+
+## 1. Saved views cannot select contextual inherited members
+
+**Finding in the original model before explicit contextual refinements:** Three KaaS usages of one
+`KubernetesService` definition each have
+`memberA/B/C`. The native model has nine contextual members, while SkyView exposes
+only the three member declarations on the definition. `Model.Select` matches
+literal short names/QNames in `Elements`; it does not resolve an inherited usage path.
+
+**Reproduce:** In a saved view, select the existing contextual path
+`HomelabLogicalArchitecture::context::homelab::'Lab KaaS'::memberA`. The selector is
+not found. Selecting `HL-KAAS-MEMBER-A` selects the shared definition declaration;
+trying to use that declaration for Lab/Services/Control three times is rejected as
+a duplicate native selection.
+
+**Acceptance:** Resolve contextual usage paths through typing, specialization and
+redefinition; preserve distinct Lab/Services/Control identities and source navigation.
+Do not collapse nine contextual occurrences into three declarations or turn an
+invalid dependency dot spelling into valid syntax. Preserve ambiguity/shadowing
+checks. Keep this selector feature distinct from the existing inherited qualified
+relationship-reference resolver backlog.
+
+**Current workaround:** A dedicated view context contains explicitly typed, bound
+`ref part` usages denoting the existing occurrences. This avoids extra instances.
+
+## 2. Saved views cannot select sibling-file declarations
+
+**Finding:** Project parsing resolves external types/references, but view selectors
+search only the active file's `Elements`, not the project `External` declarations.
+
+**Reproduce:** Anchor a non-saving view preview in
+`models/architecture/product/platform/PlatformProductArchitecture.sysml`, selecting
+`HL-PROXMOX-HOST-A` and `HL-PRODUCT-IDP-DB`. Actual API result: **422**,
+`model identity "HL-PRODUCT-IDP-DB" not found`. The latter exists in
+`ControlServicesProductArchitecture.sysml` in the same project.
+
+**Acceptance:** A saved view can select unambiguous declarations from sibling files,
+including qualified names and unique short names. Preserve each element's owning
+source file, native identity and navigation; foreign-file editing must still respect
+ownership/revision checks. Match offline project rendering.
+
+**Current workaround:** Bound references declared together in the owning view file.
+
+## 3. Native allocation syntax loses endpoints and cannot render allocation edges
+
+**Finding:** Valid native declarations such as
+`allocation <'HL-PLACE-LAB-A'> allocate ...'Lab KaaS'.memberA to virtualization.hostA;`
+are projected as allocation elements named `allocate`, with null source/target IDs,
+skipped-token/duplicate-name warnings. Saved-view validation then explicitly rejects
+allocation edge kinds; only dependency, connection and flow are supported.
+
+**Reproduce:** Read PlatformProductArchitecture's parsed allocation
+`HL-PLACE-LAB-A`, then try selecting it as a saved-view edge between its modeled
+member and runtime. Its endpoints are unresolved and its kind is unsupported.
+
+**Acceptance:** Parse native anonymous/named allocation usages, qualified feature-path
+endpoints and source spans; resolve contextual members without losing their usage
+context. Render an allocation-specific relation preserving direction and semantics.
+Do not label it as composition or replace it with an invented dependency.
+
+**Current workaround:** Retain authoritative allocations undrawn. Source-backed host
+annotation frames express the selected placement in the focused view.
+
+## 4. Accepted presentation fields are silently ineffective
+
+**Finding:** `nodes[].labels`, `nodes[].shape`, `nodes[].detail`, and
+`edges[].caption` are accepted by the portable schema. The native saved-card renderer
+does not apply them: `savedNativeNode` uses dimensions/child clearance and calls
+`nativeNode`; connector labels come from native names. There is no separate working
+node `caption`/`title` override in this schema.
+
+**Reproduce:** Add a presentation label to a selected node, select `shape: "cylinder"`,
+or change `detail`; inspect `internal/views/node_glyph.go:savedNativeNode` and the
+resulting card. The fields change serialized metadata but are not consumed by drawing.
+Likewise, an edge caption does not replace/supplement the native label.
+
+**Acceptance:** Either implement and document these fields or explicitly reject/report
+unsupported settings; never silently accept an ineffective edit. Preserve native
+identity/tooltips and port geometry. Make label/caption presentation distinct from
+renaming a native element.
+
+**Deduplication:** Attach the `detail`/compartment portion to the existing native
+compartment-visibility/properties backlog item. Do not create another generic
+"show compartments" issue. Labels/shape/caption are the additional scope here.
+
+**Current workaround:** Use meaningful native reference names and labeled annotation
+frames; size native cards to the supported content. No fabricated SVG captions.
+
+## 5. Offline rendering has no complete-project input
+
+**Finding:** `render -h` exposes `-in` for one source. There is no `-project-dir`.
+The `-url/-project/-name` flags belong to import/export operations; they do not make
+`render` load the server's project. `export` downloads source/sidecar, not an SVG.
+
+**Reproduce:** Inspect the render flags or render a source whose selected declarations
+live in sibling files. A generated scratch concatenation of all 20 sources rendered
+cross-file declarations successfully, but changed the embedded source hash and did
+not solve live selector/contextual-instance limits.
+
+**Acceptance:** Add an explicit project-directory/manifest rendering mode that uses the
+same project model as the API, preserves per-file provenance and produces reproducible
+SVGs without authoring duplicated aggregate models. Clearly scope server export flags.
+
+**Current workaround verified:** A single bound-reference view context, with compact
+cards and explicit nested volume refinements, rendered from that file alone with the
+old CLI. Its SVG exactly matched the current project-aware API preview.
+Evidence: `.tmp/skyview/bound-reference-probe/report.json`, `api.svg`, `cli.svg`;
+SHA256 `9dbbcedb6259241b010f86dddbe50a837db59c857baebfe82e324df2a5ced74e`.
+
+**Full-view reproduction:** The 36-node placement later exposed the same project-loading
+gap on its three `ServerEquipment` references. The API resolved the inherited
+`attachment : PhysicalAttachment` port and drew two 5×5 port markers per physical-host
+card; the single-file CLI omitted all six rectangles. Every node identity, text, frame,
+coordinate and embedded source/view hash matched. This was an actual drawing difference,
+not a metadata-only hash mismatch. API SHA256 `89b8dfdd178a838921b35e7a6be6142712b70a281afecb9f4c01c55388e07ae6`;
+CLI SHA256 `2b6a119a797c3417dcbcf4e40fc2ff9b0e4c2d7ceb3ab905cfcfed3b61aad468`.
+
+**Typed workaround verified in scratch:** Explicitly refine the same inherited port
+inside each bound physical-host reference:
+
+```sysml
+port attachment : PlatformLogicalArchitecture::PhysicalAttachment
+    :>> PlatformLogicalArchitecture::ServerEquipment::attachment;
+```
+
+This preserves the existing port contract, reference typing and host count. With all
+three refinements, the complete 36-node API and old-CLI exports were byte-identical:
+SHA256 `3e5832a840814cb71f8611634ed5defa8ca49596d9c09108717fd58bb28ad454`.
+Evidence: `.tmp/skyview/placement-port-probe/report.json`, `api.svg`, `cli.svg` and the
+scratch context source. The owning 21-file model subsequently passed the full native
+gate with zero findings, and all three saved live SVGs matched the pinned CLI outputs.
+The final evidence is `.tmp/skyview/placement-finalization-20261205T162954.579066Z/report.json`.
+Add this reproduction to issue 5, not a duplicate port-visibility issue.
+
+**Additional Trust-interface reproduction:** The 28-file increment exposed the same inherited-port
+gap in `system-overall`. `TrustService` specialized the sibling-file `TrustServices` contract, whose
+`offlinePublicObjects` port is typed by `HomelabTrustAndEvidenceContracts::PublicTrustObjectInput`.
+The project-aware API drew two 5×5 `diagram-card-port` rectangles on the `HL-TRUST` card; the
+single-file CLI omitted both. Their local positions were `(1,47.5)` and `(234,47.5)`. Those two
+rectangles were the only non-stylesheet XML difference; selected nodes, relationships, endpoints,
+text and other geometry agreed. The 394-byte output difference comprised these 218 glyph bytes
+plus the independently characterized 176 bytes of unused cross-version CSS.
+
+Before refinement, API SHA256 was `0f29e0a66c998ff7214325ac178e4cc8a0827819326ff114ad7c764996aa4f73`,
+versus CLI `ef7c9c4867acdc8a54ba1c1e11099a6b1eed6f8946f7b26ac154da483c9ecc04`.
+The live app was v0.11.0, clean revision `b428c0b42d3bdb13456ca17a06d13fa8e055f966`, executable
+`8b71b715a3df576a7a56fa1887170098c9de92616ada096589d5913b32d73a65`; the CLI retained the
+unchanged v0.9.0/`4e362c6` pin. The imported 28 sources were byte-exact and all eight non-model
+files were unchanged. Retain the failed comparison at
+`.tmp/skyview/whole-system-refresh-20261205T204601.241999Z/first-refresh-render-parity-failed.json`.
+
+The bounded workaround explicitly refines that same inherited port in its existing specialization:
+
+```sysml
+part def TrustService specializes HomelabCapabilityArchitecture::TrustServices {
+    port offlinePublicObjects : HomelabTrustAndEvidenceContracts::PublicTrustObjectInput
+        :>> HomelabCapabilityArchitecture::TrustServices::offlinePublicObjects;
+}
+```
+
+This adds no second interface or authority and changes no layout. Complete native validation,
+selected-configuration assessment, publication and stale-output checks passed on the final 28-file
+source SHA256 `9a29a4353af696561f2703b4633c56604b7bd52f60de4691291d542c71dbcdb6`.
+Following the conditional one-file project refresh, all four API/CLI exports agree in non-stylesheet
+XML; strict byte equality remains failed solely for the known unused 176-byte CSS difference.
+The app and every presentation/metadata file remained unchanged. Follow-up evidence is under
+`.tmp/skyview/whole-system-port-refinement/`. This is another issue 5 reproduction, not a new
+port-visibility feature request or a claim that complete-project rendering has been implemented.
+
+**2026-12-06 configuration renderer follow-up:** Before the audit-receipt refresh, the local
+v0.12.0 build at revision `b95ce7c` rendered the Ceph configuration card with these labels:
+
+```text
+storageHostIndices : Integer[storageHostCount] ordered
+osdCountsByHost : Integer[storageHostCount] ordered nonunique
+```
+
+The pinned v0.9.0 export emits only the attribute names and `Integer` types. Compare the
+`HL-CFG-CEPH-TYPE` card of the same `configuration-design` selection in these two builds.
+The [source declaration](../../architecture/models/architecture/logical/platform/PlatformConfiguration.sysml)
+contains both qualifiers. The two expanded text nodes add 62 bytes beyond the pre-existing CSS
+difference. Other content and geometry agree. The receipt refresh preflight retained the raw
+parity failure, qualified only that exact existing artifact pair, and separately checked the
+live SVGs against their sealed pre-refresh bytes. Evidence:
+`.tmp/skyview/receipt-refresh-20261206T130623.824734Z/snapshot-report.json`.
+
+## 6. Enhancement: independent intersecting swimlane guides
+
+**Finding:** Saved presentation validation rejects overlapping sibling annotations.
+This prevents a host-column × global-tier-row matrix: an actual attempted layout
+failed with `overlapping siblings host-c-vault-row and host-c-placement`.
+The rule correctly protects ownership layouts; intersecting presentation guides are
+a separate, useful capability.
+
+**Acceptance:** Support explicit non-owning row/column guides (or another documented
+matrix layout) without giving one native node several parents, duplicating nodes,
+or implying composition/hosting solely from frame overlap. Retain ordinary overlap
+checks for owned containers and interactive node placement.
+
+**Current workaround:** Separate nested tier/service annotation rows within each host
+column; no crossing annotation siblings. Treat this as a matrix-view enhancement,
+not evidence that allocation means ownership.
+
+## 7. Native standard sum can produce no value
+
+**Attribution:** Official 2026-04 Pilot execution through the unchanged SkyView adapter
+SHA256 `2a7be77fa065e8eadcd495f2d1e0ef1fecbb75a446632de4952242ec42a247ee` and kernel
+SHA256 `7d6f1f2d555ddde2538a2b4f726709ba261567aa6c7eb172ad7db762d01efbaf`.
+This is not a defect in the architecture's arithmetic or the partial drawing parser.
+
+**Reproduce:** Evaluate these native calculations independently through that adapter:
+
+```sysml
+package EvaluationProbe {
+    calc def Sum {
+        return : ScalarValues::Integer = IntegerFunctions::sum((1, 1, 1));
+    }
+    calc def Guard {
+        return : ScalarValues::Boolean = IntegerFunctions::sum((1, 1, 1)) == 3;
+    }
+}
+```
+
+**Expected / actual:** `Sum` should return 3; it produces `evaluationError` because no
+single finite value is returned. `Guard` should return true; it returns false instead
+of propagating the failed subexpression. Distinct `(1,2,3)` inputs and
+`NumericalFunctions::sum0` reproduce the missing scalar. Negative-only checks can
+therefore appear successful while the actual predicate is not evaluated correctly.
+
+**Acceptance:** Correct/upstream the standard-function execution or explicitly return
+not-evaluable/error through enclosing expressions. Preserve legitimate false verdicts.
+Cover repeated/distinct values, positive/negative predicates and error propagation.
+
+**Verified workaround:** Canonical `NumericalFunctions::sum` returns 3 and 6 for the
+same Integer sequences. Only the function qualification changed; count types,
+distribution inputs and invariant formulas remain. No Python arithmetic duplicates
+the policy. Local evidence is under `.tmp/skyview/native-primitive-probe/`; original
+failed actual-model reports remain in `native-configuration-cases-before-sum-fix-*`.
+
+## 8. Native replica distinctness can return an unsafe true
+
+**Attribution:** Official Pilot execution, confirmed with a fresh JVM and the
+unmodified pinned adapter. It is not a cross-case batching artifact. The exact
+internal binding/indexing cause remains unconfirmed; do not describe it as a proven
+general closure-capture failure.
+
+**Reproduce:** In the original order-independent predicate after correcting sum,
+evaluate `PlatformConfiguration::EvaluateReplicaPlacement(3,3,(1,1,3),3,2,(1,1,1))`.
+Its explicit pairwise uniqueness guard is
+`i == j or storageHostIndices#(i) != storageHostIndices#(j)` inside nested `forAll`.
+**Expected:** false, because two entries designate host 1. **Actual:** true, with zero
+native diagnostics. Native AST inspection confirms the intended operator structure.
+A named `OccursOnce` helper also failed to repair the complete predicate, despite
+returning correct Booleans in isolation.
+
+**Acceptance:** The original order-independent predicate must accept distinct and
+permuted host indices, reject duplicates/domain/length/copy violations, and preserve
+independent bindings across repeated and nested calls. Unsupported execution must
+report unknown/error rather than an unsafe true. Use fresh-process regression cases.
+
+**Approved workaround:** The model now requires ascending canonical storage-host
+indices, with OSD/copy vectors in that same order. One indexed `forAll` checks domain,
+strictly increasing indices and per-host copy limits together. Both size checks, sum
+and durability guards remain. This is a documented representation rule; an unsorted
+physical host set is not described as unsafe. The actual-model checks use
+[the native harness](../../scripts/skyview/check_configurations.py) and
+[literal regression inputs](../../scripts/skyview/configuration-cases.json), without
+another parser or copied policy. They do not prove commissioned placement or runtime HA.
+
+Evidence: `.tmp/skyview/native-primitive-probe/fresh-duplicate-control/report.json`,
+`named-freeze/report.json` and `single-forall-canonical/report.json`; the latter's
+seven positive/negative cases all use fresh native processes. The owning task's
+maintained suite separately checks the final authoritative source.
+
+## 9. Enhancement: native sequence arguments and CLI evaluation
+
+**Verified boundary:** The current API accepts a simple qualified calculation name
+and finite numeric/Boolean arguments. Structured JSON sequence arguments are rejected;
+the source request validator documents at most 32 scalar arguments. The adapter selects
+calculation definitions rather than constraint definitions directly. The CLI has no
+calculation command. This is an interface enhancement, not an absence of native evaluation:
+thin native calculation wrappers already invoke the authoritative constraint predicates.
+
+**Reproduce:** Submit a non-saving `/api/projects/{project}/files/{model}/calculate`
+request with `{"name":"Example::Check","arguments":[[1,2]]}`. The current request
+validator rejects the array argument. `skyview calculate` is an unknown command.
+The API implementation is `internal/standards/calculation.go` and
+`internal/server/calculation.go` in SkyView.
+
+**Acceptance:** Add a versioned offline/project evaluation command and/or typed API
+support for literal sequences and predicates. Use the official semantic model, preserve
+source/tool provenance, reject code injection, and distinguish true/false/not-evaluable.
+Keep the supported thin-wrapper route available.
+
+**Current workaround:** Generated test resources contain only literal invocations of
+the wrappers in [PlatformConfiguration.sysml](../../architecture/models/architecture/logical/platform/PlatformConfiguration.sysml).
+The existing pinned adapter executes them. JSON is test data, not another model or
+an implementation of quorum/storage policy. These examples select no worker/OSD
+inventory, accepted site variant or runtime result. See [publication](publication.md)
+for the separate complete-project gate.
+
+## 10. Valid configuration syntax produces projection warnings
+
+**Attribution:** SkyView's partial projection parser, separate from the official
+Pilot's execution issues above. The owning native source validates with zero findings.
+
+**Reproduce:** Run `skyview inspect -in
+architecture/models/architecture/logical/platform/PlatformConfiguration.sysml`.
+Both the pinned `4e362c6` CLI and the then-local v0.10.1 CLI report **35 projection
+diagnostics (3 errors and 32 warnings) and 22 unsupported ranges**, projecting 57 elements from source SHA256
+`8e1fe69db41878e13697e2f33283dcdea424cab59c3492a1aebe6be8764933bb`.
+Examples include skipping valid `ordered` modifiers, skipping `<` before an asserted
+constraint's short name, and fictitious duplicate names `constraint` for separate
+anonymous assertions. The source also uses native nonunique count sequences and
+parameter-dependent multiplicities.
+
+**Acceptance:** Preserve these native semantics, modifiers, stable identifiers and
+source spans. Recognize asserted-constraint usages without inventing a shared element
+named `constraint`. Unsupported expression bodies may be clearly marked as projection
+limits; they must not invent name/type defects in a natively valid model. Keep the
+official native gate authoritative.
+
+**Current workaround:** Keep the native constraints and symbolic multiplicities intact;
+use supported part-definition cards as a compact entry and read/evaluate the native
+source for the formal predicates. Do not remove IDs or nonunique flags to silence
+warnings. This is distinct from the existing compartment-visibility backlog.
+Evidence: `.tmp/skyview/configuration-projection/pinned-inspect.json` and
+`current-inspect.json`.
+
+**Additional declared-order instances:** In the retained first 28-file refresh, the configuration
+file added four projection warnings and the logical platform added one for native ordered host
+slots. These remain this grammar/qualifier category. Keep the constraints, ordering and typed
+multiplicity bindings; an incidental tuple evaluation order is not a substitute for native
+`ordered` semantics. The complete native gate remained zero findings. The imported snapshot's
+diagnostics are retained in `first-refresh-render-parity-failed.json` under the issue 5 refresh
+evidence directory; those historical counts do not claim a warning-free current projection.
+
+## 11. Quoted outer bindings create false elements and break edges
+
+**Attribution:** The pinned `4e362c6` SkyView projection parser, not the native
+constraint evaluator. A valid binding statement is interpreted as another named
+element; this changes dependency resolution even though the saved view is unchanged.
+
+**Reproduce:** Inside the existing `Homelab` definition, with its typed configuration
+and KaaS parts declared, use the standard outer binding:
+
+```sysml
+bind 'Lab KaaS'.configuration = configuration.lab;
+```
+
+**Expected / actual:** This binds the existing role's configuration; it must not
+declare another `Lab KaaS`. The parser creates a bogus `kind: bind` element with the
+real part's QName and ID suffix `Lab KaaS#2`. Services, Control and Hardware bindings
+reproduce the collision. `HL-APPLICATION-RUNTIME` retains its Applications source ID
+but loses the Lab target ID, and the unchanged overview export fails endpoint checks.
+
+**Acceptance:** Parse binding relationships and their qualified/quoted feature paths
+without introducing a name into the owning namespace. Preserve real role identities,
+dependency endpoints and source spans. Add regressions covering the four bindings and
+the overview edge; do not fix this by deleting the native binding or inventing a
+replacement dependency.
+
+**Verified workaround:** Put the equivalent typed configuration redefinition/value
+binding inside each existing role. For example, retain that part's ID and other members:
+
+```sysml
+part <'HL-KAAS-LAB'> 'Lab KaaS' : KubernetesService {
+    ref part :>> configuration = Homelab::configuration.lab;
+}
+```
+
+Services/Control bind their corresponding configuration entries; Hardware binds
+`Homelab::configuration`. The false duplicates disappear and the existing runtime
+edge target again equals the real `HL-KAAS-LAB` element. Both pinned system-view
+exports pass with the original saved selections, geometry and palette.
+
+Evidence: `.tmp/overall-bind-probe/pinned-parser-proof.json` compares the unmodified
+pinned parser before/after. Its before-source was reconstructed by the exact inverse
+of the scratch patch; it is not claimed to be an archived original live import.
+The scratch complete 23-file native gate passed with zero project/library findings.
+The authoritative publication also passed all 23 files with zero findings, source
+hash `9ae6d911bb6ee8fb0d6968a54a29ca2d7e6aa9c95f6b71be5c7ef5633b2febd0`.
+See `.tmp/overall-bind-probe/native-validation.json` and the generated publication
+manifest for the exact checked sources. No SkyView app/source changes were made.
+
+**Additional unquoted workflow instance:** The first 28-file project refresh also reported
+duplicate `artifact`/`outcome` names and unexpected `.` suffixes around standard bindings in
+`HomelabChangeFunctionalArchitecture.sysml`, including `bind outcome.proposal = proposal;` and
+bindings into `outcome.resultingState`. These extend the existing binding-projection category
+beyond quoted names; they do not justify renaming valid features or deleting their bindings.
+
+**2026-12-06 workflow follow-up:** The release/recovery update adds instances of the same dotted
+binding and expression projection limitations. The functional file's live projection warnings
+rose from 32 to 46, with no new diagnostic family or error. Examples include false duplicate
+`restoredState` names at native `bind restoredState.scopeIdentity = retainedState.scopeIdentity`
+and skipped `then` tokens around the guarded action. The 28-file native gate passed with
+zero findings, and all four selected live views remained byte-identical across refresh. Retain the
+valid bindings and guards. Before/after diagnostics are in the refresh evidence under
+`.tmp/skyview/change-decision-refresh-20261206T113352.157315Z/report.json`.
+The 28-file native gate passed with zero findings. The overview's local-binding workaround does
+not establish that every workflow binding can be projected or graphically edited correctly.
+
+**Remaining local-binding warnings:** The current System Overall workbench's active logical source
+still reports three unresolved expression references: `Homelab::configuration.lab`,
+`Homelab::configuration.services` and `Homelab::configuration.control`. Its typed local value
+bindings preserve the native model and restore the selected endpoints, but do not make the partial
+projection warning-free. Keep the native gate and source authoritative; do not flatten these paths
+or remove configuration bindings merely to silence the overlay. These three active-file warnings
+are distinct from the aggregate diagnostics of every imported file.
+
+### 2026-12-06 Service access and artifact follow-up
+
+The 31-file project passed native validation with zero project or library diagnostics. Against
+the unchanged SkyView v0.11.0/b428c0b project, the new service-access source reports 72 projection
+warnings and one informational notice. The new artifact source reports eight warnings. The
+project entry adds three warnings about ambiguous dependency sources. The existing logical capability
+and recovery requirements files retained their diagnostic counts, and all four live views
+remained byte-identical across refresh. The source-scoped inventory is in
+`.tmp/skyview/four-gaps-refresh-20261206T121254.627071Z/report.json`.
+
+These are follow-up examples for the existing categories:
+
+- **Allocation endpoints (3) and sibling scopes (2, 14).** Four allocations from the named
+  service workflow to existing capability usages are marked ambiguous, including
+  `allocate serviceAccess.route to HomelabLogicalArchitecture::context.homelab.'Shared platform'.'Network enforcement'`.
+  The new scenario also reports the known unresolved SYSMOD use-case and requirement types.
+- **Workflow projection (10, 11).** Dotted action parameters and outcome bindings report
+  fictitious duplicate names or unresolved references. Guarded successions also lose
+  intermediate endpoints, for example `first validate; then decide;` with a guarded
+  `then authorize` and an `else rejected` branch to `merge rejected;`.
+  The registry's `if permitted ? retainedArtifact else null` result is reported as an
+  unsupported expression. Preserve the native guards, structured scopes and refusal merge.
+- **Informational notice.** The source intentionally states the requirement's obligation in
+  documentation and provides typed behavior separately in the action and planned case.
+  The notice about the lack of an explicit Boolean expression describes that choice.
+
+### 2026-12-06 Audit receipt projection follow-up
+
+The local v0.12.0 build at revision `b95ce7c` reports 15 projection warnings in the
+receipt contract and four additional diagnostics in the requirements source. The complete
+31-file native gate and the nine-case synthetic receipt assessment passed with zero findings.
+All four live SVGs were byte-identical across refresh. The scoped inventory is in
+`.tmp/skyview/receipt-refresh-20261206T130623.824734Z/report.json`.
+
+The warning at the comma in each qualified receipt subtype is an additional parser case.
+Try this standalone source in SkyView:
+
+```sysml
+package ReceiptProjectionExample {
+    item def RawSubmission;
+    item def EventIdentity {
+        attribute eventIdentity : ScalarValues::String;
+    }
+    item def ReceiptSubmission specializes RawSubmission, EventIdentity;
+}
+```
+
+In the full model, SkyView skips the comma in both equivalent declarations. Expect both
+specialization links and the inherited event identity. Keep both supertype relations in the
+native source. The other new findings fit existing constraint/expression, workflow/binding
+and library namespace reports (10, 11 and 14). Examples include unresolved
+`bind operationIdentity = record.operationIdentity;`, skipped `then` at a guarded succession
+and an unresolved `SYSMOD::ExtendedRequirement` reference. The note about the documentation-only
+obligation describes its textual form; the separate typed constraint supplies the success predicate.
+
+### 2026-12-06 Reference index timeout in Code view
+
+Opening Code on the refreshed 31-file project in SkyView v0.12.0/`b95ce7c` initially showed
+`Reference index unavailable` and `native validation cancelled or timed out: context deadline
+exceeded` at 0 of 31 files. The file opened and displayed the updated requirement. The separate
+pinned native gate validated all 31 source files with zero findings. Selecting **Retry** restarted
+reference indexing. A smaller portable project reproducing the timeout remains unverified.
+
+Check Code indexing with a representative multi-file native project that passes the pinned
+validator. Capture the reference index duration and UI deadline independently of projection
+diagnostics. The expected outcome is a completed project index with usable navigation or a
+specific index failure that preserves the readable source and native validation result.
+
+## 12. Documentation can leak to the next sibling
+
+**Attribution / deduplication:** This is documentation ownership in SkyView's partial
+parser, distinct from issue 4's ineffective presentation fields and the existing
+compartment-visibility controls. The native source and its documentation owners are
+correct; the generated card can display another element's documentation.
+
+**Minimal reproduction:** Parse this with the actual pinned `4e362c6` parser, then
+compare its element documentation with the official native source index:
+
+```sysml
+package DocOwnershipProbe {
+    part def First {
+        attribute count : ScalarValues::Integer;
+        doc /* FIRST owner only */
+    }
+    part def Second {
+        attribute count : ScalarValues::Integer;
+        doc /* SECOND owner only */
+    }
+    part def Third;
+}
+```
+
+**Expected / actual:** Native ownership is First → FIRST, Second → SECOND, Third →
+no documentation. SkyView projects First → empty, Second → FIRST, Third → SECOND.
+`parseDoc` stores text in shared `pendingDoc` after an existing member; the next
+declaration consumes it, including across a closing owner scope.
+
+The actual configuration view reproduced the consequence: Platform's card showed
+Ceph's storage-host documentation, KaaS showed package-level EvaluationCompatibility,
+and Ceph showed KaaS's voter-sequence documentation. Native indexing instead gives
+each definition its own intended text. The 23-file native gate remains unchanged,
+passed with zero findings; this is not a request to move or weaken the model's docs.
+
+**Acceptance:** Associate implicit and explicit documentation with its native owning/
+documented element, regardless of preceding members. Preserve multiple/named annotations,
+source spans and nested scopes; do not leak text to a later sibling. Cross-check native
+owners in regressions for the minimal case and all three actual configuration types.
+Card text and properties must agree with the authoritative owner, not a pending-prefix
+heuristic.
+
+**Bounded workaround:** Only the newly added configuration entry view is compacted
+to omit the incorrectly associated Doc compartments. Native model text stays intact;
+Code contains complete vectors/guards. Compact attributes use the renderer's explicit
+`+n more` indicator, so this is not a complete parameter listing. Existing three view
+definitions and palette remain byte-preserved. This avoids publishing false ownership;
+it does not claim that annotation projection has been fixed.
+
+Evidence: `.tmp/skyview/documentation-owner-probe/pinned-parser-docs.json`,
+`native-index.json`, `minimal-native-index.json`, and
+`project/DocOwnershipProbe.sysml`. The parser fixture ran in an isolated pinned server,
+which was terminated; no app source or live model file was changed for the probe.
+
+## 13. Qualify calculations that depend on structural bindings
+
+**Attribution / scope:** This is a verified official-pilot expression-evaluation boundary in the
+specific example below. It is not evidence of a SkyView parser defect or a general failure of
+every binding form. Static model validation and expression evaluation do not establish structural
+instance execution. This finding is separate from issue 11's false binding declarations in the
+SkyView projection parser.
+
+**Verified pins:** SkyView v0.9.0, revision `4e362c6193861f718708cecd30b8d4bfd583b672`, executable
+SHA256 `b77fdea0ee2c0e8004b8aff37e95608ede655e9c4bbf6d13002c29ca5e5d0ea7`;
+unmodified adapter SHA256 `2a7be77fa065e8eadcd495f2d1e0ef1fecbb75a446632de4952242ec42a247ee`.
+The adapter delegates to the official 2026-04 pilot, commit
+`20897e3122f2c2f8b29389745f0caaaeb7c6e21a`, kernel.jar SHA256
+`7d6f1f2d555ddde2538a2b4f726709ba261567aa6c7eb172ad7db762d01efbaf`.
+The standards-lock SHA256 is `045e140dae7f5fc36939818a8e581fd7a4f4f7ae32d9c109586fc5f441942564`.
+
+**Minimal reproduction:** Save this as `StructuralBindingProbe.sysml`. It is formatted equivalently
+to the retained single-line input; it declares no running system or measured state.
+
+```sysml
+package StructuralBindingProbe {
+    private import ScalarValues::*;
+    part def Child { attribute count : Integer; }
+    part def Parent {
+        attribute count : Integer;
+        part child : Child;
+        bind child.count = count;
+    }
+    part selected : Parent { attribute :>> count = 3; }
+    calc def Assess {
+        return : Integer =
+            (if selected.count == 3 ? 1 else 0) +
+            (if selected.child.count == selected.count ? 2 else 0);
+    }
+}
+```
+
+Use the exact adapter and verified standards bundle above, exposed through
+`SKYVIEW_NATIVE_ADAPTER` and `SKYVIEW_SYSML_HOME`. Generate the request and invoke the adapter:
+
+```sh
+python3 - <<'PY' > request.json
+import json
+from pathlib import Path
+print(json.dumps({
+    "files": {"StructuralBindingProbe.sysml": Path("StructuralBindingProbe.sysml").read_text()},
+    "calculation": {
+        "file": "StructuralBindingProbe.sysml",
+        "name": "StructuralBindingProbe::Assess",
+        "arguments": []
+    }
+}))
+PY
+java -Xmx1g -Dfile.encoding=UTF-8 '-Djdk.serialFilter=!*' \
+  -cp "$SKYVIEW_SYSML_HOME/kernel.jar" "$SKYVIEW_NATIVE_ADAPTER" \
+  "$SKYVIEW_SYSML_HOME/sysml.library" < request.json
+```
+
+**Expected qualification / actual:** Actual response is
+`{"diagnostics":[],"filesChecked":1,"value":1}`. The direct selected feature-value equality is
+true, while the declared structural-binding equality is false. If this invocation executed the
+structural equation, both bits would be true and the result would be `3`. This probe does not
+establish that structural instance execution is part of the pilot expression evaluator's contract.
+The product should expose that boundary so the result cannot be read as proof that the declared
+binding was executed or violated. Full binding propagation is a separate capability decision
+requiring upstream qualification; do not relabel the observed false result as a pass.
+
+**Acceptance:** Retain the source and direct-value control. Identify unsupported structural
+dependencies or document the bounded evaluation semantics. Do not suppress a false result,
+weaken the model's binding, or infer structural execution from static validity. Qualify additional
+binding forms separately before generalizing the capability.
+
+**Current bounded workaround:** Homelab's selected predicates read actual selected native parameter
+values. The official AST separately verifies the declared host-count `BindingConnector` ends and
+rejects conflicting explicit selected overrides. The report calls this declaration inspection,
+not structural instance execution. Unknown worker/OSD inputs remain pending. No SkyView app/source
+update was made for this probe or workaround.
+
+Evidence: `.tmp/selected-configuration/native-binding-reproducer/` contains
+`StructuralBindingProbe.sysml`, `request.json`, `native-result.json`, `report.json` and `stderr.log`.
+Exact retained native source SHA256:
+`325005beed36ed30e2e74f5df84b72687de11eef941625cd66a42bda7ddd0124`.
+
+## 14. Concerns, framing and library namespaces are not faithfully projected
+
+**Attribution / deduplication:** These are two independently reproduced native-syntax/namespace
+limits in SkyView's partial parser. They are separate from issue 2's view selectors over sibling
+files: the minimal failures below occur within individual files. They are not native validation
+failures, a general use-case-language failure, or the official evaluator boundary in issue 13.
+
+**Verified pins:** The unchanged v0.9.0 CLI is revision
+`4e362c6193861f718708cecd30b8d4bfd583b672`, executable SHA256
+`b77fdea0ee2c0e8004b8aff37e95608ede655e9c4bbf6d13002c29ca5e5d0ea7`.
+Native checking uses the official 2026-04 bundle, standards-lock SHA256
+`045e140dae7f5fc36939818a8e581fd7a4f4f7ae32d9c109586fc5f441942564`, adapter SHA256
+`2a7be77fa065e8eadcd495f2d1e0ef1fecbb75a446632de4952242ec42a247ee`, and kernel.jar SHA256
+`7d6f1f2d555ddde2538a2b4f726709ba261567aa6c7eb172ad7db762d01efbaf`.
+
+Save these three native files together in a scratch directory named `probe`.
+
+`LibraryPackageProbe.sysml`:
+
+```sysml
+library package ProbeLibrary {
+    part def Contract;
+}
+package LibraryConsumer {
+    part service : ProbeLibrary::Contract;
+}
+```
+
+`PlainPackageControl.sysml`:
+
+```sysml
+package PlainLibrary {
+    part def Contract;
+}
+package PlainConsumer {
+    part service : PlainLibrary::Contract;
+    use case def Task;
+    use case exerciseCase : Task;
+}
+```
+
+`ConcernFrameProbe.sysml`:
+
+```sysml
+package ConcernFrameProbe {
+    part def Service;
+    part service : Service;
+    concern def Objective;
+    concern <'CF-CONCERN'> purpose : Objective {
+        subject system : Service = service;
+    }
+    requirement <'CF-REQ'> guardrail {
+        subject system : Service = service;
+        frame ConcernFrameProbe::purpose;
+        require constraint { true }
+    }
+    dependency <'CF-COVERAGE'> from purpose to guardrail;
+}
+```
+
+Run the actual native and projection tools with the verified installation:
+
+```sh
+"$SKYVIEW_BIN" lint -project-dir probe -toolchain "$SKYVIEW_SYSML_HOME" -report native.json
+"$SKYVIEW_BIN" inspect -in probe/LibraryPackageProbe.sysml
+"$SKYVIEW_BIN" inspect -in probe/PlainPackageControl.sysml
+"$SKYVIEW_BIN" inspect -in probe/ConcernFrameProbe.sysml
+```
+
+**Native result:** All three files passed together with zero project/library diagnostics; native
+source SHA256 `fd25a5fa0bdb8743213804f8323f1e3440822cea97b4c405d8733c07f3e5d3dd`.
+An earlier scratch attempt used the reserved control name `perform`; that failed fixture is retained
+separately and is not counted as a pass. The corrected control is the `exerciseCase` source above.
+
+**Projection result A — library namespace:** Inspection exits zero but reports
+`Skipping unexpected "ProbeLibrary" in declaration`, element ID `package`, followed by
+`Unresolved type 'ProbeLibrary::Contract'`. The ordinary-package control, including its typed
+use case, has zero projection diagnostics. The `library package` prefix therefore has a confirmed
+namespace-projection gap; this reproduction does not involve a missing sibling source.
+
+**Projection result B — concern/framing:** Inspection explicitly marks both `concern` declarations
+as not projected. It reports `Skipping unexpected "::" in declaration` at the framing clause
+(element ID `ConcernFrameProbe::guardrail::ConcernFrameProbe`) and
+`Unresolved dependency source 'purpose'`. The native concern and framing relationship must remain
+intact; replacing the concern with a part or the framing with an ordinary dependency would change
+the engineering semantics.
+
+**Actual Homelab consequence:** `HomelabConcept` acquires five unresolved dependency-source warnings
+for its native `operationalObjectives`; qualified `frame HomelabConcept::operationalNeeds` clauses
+also produce skipped-`::` warnings. The vendored SYSMOD files begin with `library package SYSMOD`
+and `library package ISO15288Processes`; the partial project reports skipped namespace names and
+unresolved `SYSMOD::Project`, `SYSMOD::ExtendedRequirement` and `SYSMOD::SystemUseCase` types.
+The tiny namespace control proves one mechanism, not that fixing that prefix alone qualifies every
+SYSMOD construct. Unquoted workflow bindings belong to issue 11; ordered/assertion warnings belong
+to issue 10. Do not file each dependent unresolved library type as a separate use-case defect.
+
+**Acceptance:** Preserve library-package namespace identity and resolve its same-file and project
+types. Represent native concern definitions/usages, subjects/stakeholders and qualified framing
+references without fabricated declarations; retain the concern's identity as a relationship endpoint.
+Add the plain-package/use-case control and both minimal failures as regressions. Until supported,
+report projection coverage explicitly and keep native validation authoritative. Do not delete valid
+concerns, fields, library modifiers or frames to reduce warning counts.
+
+Evidence: `.tmp/selected-configuration/language-projection-probe/` contains the exact three sources,
+`native-validation.json`, native log, each CLI projection JSON/stderr and the combined `report.json`.
+The invalid first fixture remains in `attempt-1-invalid-control-name/`. No application, production
+model, saved view or palette was changed for these probes.
+
+## What already works
+
+Native node dragging, connector segment and attachment movement, label dragging and
+keyboard adjustments, saved layout, and boundary labels are already supported. Do not
+file them as absent. The existing node-resizing and compartment-visibility reports
+remain separate; this handover does not duplicate them. No backlog message was sent.

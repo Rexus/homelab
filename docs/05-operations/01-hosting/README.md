@@ -50,7 +50,7 @@ not physical hosting; the SSH arrow reaches the hosts, while console recovery re
 permitted management-network SSH access and independent host-console access.
 Existing hosts are registered here; they are not created or imported into Terraform.
 
-**Design:** [Hosting and orchestration](../../01-architecture/04-hosting/README.md).
+**Design:** [Hosting and orchestration](../../08-reference/capabilities/04-hosting/README.md).
 **Install:** [Foundation](../../03-deployment/foundation/README.md).
 
 ## Already managing the hosts?

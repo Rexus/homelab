@@ -15,7 +15,7 @@ Existing installations retain their network values until an explicit migration.
 **Return:** [Step 15](README.md#step-15-select-the-linux-image-lifecycle) after bounded-job acceptance;
 the optional Step 15 image-lifecycle choice, then Steps 16-17 protected CI/Vault authority.
 
-**Design:** [build and execution boundaries](../../01-architecture/10-delivery/README.md).
+**Design:** [build and execution boundaries](../../08-reference/capabilities/10-delivery/README.md).
 
 <a id="figure-podman-runner"></a>
 

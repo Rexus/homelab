@@ -25,9 +25,9 @@ This is the main-path reference selection; use the project's completion records 
 [VM Vault](../../03-deployment/stage-06-secrets/step-1b-vault-vm.md) and
 [optional OpenBao signing](../../03-deployment/stage-06-secrets/step-11b-openbao.md) have separate selections.
 
-**Design:** [Cryptography](../../01-architecture/08-cryptography/README.md),
-[certificate authorities](../../01-architecture/08-cryptography/01-certificate-authority.md)
-and [Secrets](../../01-architecture/08-cryptography/08-secrets.md).
+**Design:** [Cryptography](../../08-reference/capabilities/08-cryptography/README.md),
+[certificate authorities](../../08-reference/capabilities/08-cryptography/01-certificate-authority.md)
+and [Secrets](../../08-reference/capabilities/08-cryptography/08-secrets.md).
 **Install:** [Stage 2: Cryptographic trust](../../03-deployment/stage-02-trust/README.md)
 and [Stage 6: Secrets](../../03-deployment/stage-06-secrets/README.md).
 

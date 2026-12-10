@@ -8,7 +8,7 @@ and copied files are not substitutes for an accepted restore.
 
 **Run on:** Proxmox VE GUI or an authorized Proxmox host shell; PBS administration uses its own UI.
 **Prerequisites:** independent console access, commissioned backup storage and recoverable credentials.
-**Design:** [backup and recovery](../../../01-architecture/11-operations/04-backup-recovery.md).
+**Design:** [backup and recovery](../../../08-reference/capabilities/11-operations/04-backup-recovery.md).
 
 <a id="table-of-contents"></a>
 
@@ -38,7 +38,7 @@ This guide configures existing products manually; no supplied role installs PBS 
 ## How is a backup policy recorded?
 
 Record these selections in project operating records before enabling scheduled deletion.
-The [design](../../../01-architecture/11-operations/04-backup-recovery.md) owns 3-2-1, failure domains and custody. [1]
+The [design](../../../08-reference/capabilities/11-operations/04-backup-recovery.md) owns 3-2-1, failure domains and custody. [1]
 
 | Record | Required operational check |
 | --- | --- |

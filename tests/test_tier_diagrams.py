@@ -13,13 +13,11 @@ from tier_repo_test_support import TierRepositoryTestCase, UPSTREAM
 
 PALETTE = "08-reference/diagrams/palette.json"
 IDENTITY_SVG = UPSTREAM / "docs/08-reference/diagrams/identity-operations.svg"
-CACHE_SVG = UPSTREAM / "architecture/generated/software-intake/solution/SoftwareIntakeSolutionDesign.svg"
 LOGGING_SVG = UPSTREAM / "docs/08-reference/diagrams/protected-logging.svg"
 LOGGING_ROUTING_SVGS = tuple(UPSTREAM / f"docs/08-reference/diagrams/{name}.svg"
                            for name in ("logging-receivers", "logging-sender-routing", "logging-shared-endpoint"))
 LAB_SVG = UPSTREAM / "docs/08-reference/diagrams/lab-ownership.svg"
 INTAKE_SVG = UPSTREAM / "docs/08-reference/diagrams/verified-intake-placement.svg"
-SUPPLY_SVG = UPSTREAM / "architecture/generated/software-intake/SoftwareIntakeLogicalDesign.svg"
 SECRETS_SVG = UPSTREAM / "docs/08-reference/diagrams/secrets-context.svg"
 BACKUP_SVG = UPSTREAM / "docs/08-reference/diagrams/backup-recovery-context.svg"
 CRYPTO_SVG = UPSTREAM / "docs/08-reference/diagrams/cryptography-operations.svg"
@@ -40,7 +38,7 @@ FLUX_OWNERSHIP_SVG = UPSTREAM / "docs/08-reference/diagrams/tier1-flux-ownership
 PKCS11_SVG = UPSTREAM / "docs/08-reference/diagrams/pkcs11-provider-placement.svg"
 SIGNAL_SVG = UPSTREAM / "docs/08-reference/diagrams/signal-pipelines.svg"
 K8S_PLATFORM_SVG = UPSTREAM / "docs/08-reference/diagrams/kubernetes-platform.svg"
-PLACEMENT_SVGS = (IDENTITY_SVG, CACHE_SVG, LOGGING_SVG, LAB_SVG, INTAKE_SVG, SUPPLY_SVG, SECRETS_SVG,
+PLACEMENT_SVGS = (IDENTITY_SVG, LOGGING_SVG, LAB_SVG, INTAKE_SVG, SECRETS_SVG,
                   BACKUP_SVG, CRYPTO_SVG, TRUST_SVG, USB_SVG, CA_SVG, RUNNER_SVG, TELEMETRY_SVG, REFERENCE_SVG,
                   RUNTIME_SVG, BOOT_SVG, OBSERVABILITY_SVG, CONTROL_SVG, OBSERVABILITY_OPERATIONS_SVG, AVAILABILITY_SVG,
                   PLATFORM_SVG, FLUX_OWNERSHIP_SVG, PKCS11_SVG, SIGNAL_SVG, K8S_PLATFORM_SVG,
@@ -72,7 +70,7 @@ def contrast(first, second):
 class DiagramConventions(TierRepositoryTestCase):
     def test_capability_overviews_show_their_result_before_task_navigation(self):
         for folder in ('10-delivery', '11-operations'):
-            for page in (UPSTREAM / 'docs/01-architecture' / folder).glob('*.md'):
+            for page in (UPSTREAM / 'docs/08-reference/capabilities' / folder).glob('*.md'):
                 source = page.read_text()
                 figure = FIGURES.search(source)
                 contents = re.search(r'^## (?:Table of contents|Contents)', source, re.M)
@@ -252,7 +250,7 @@ class DiagramConventions(TierRepositoryTestCase):
         self.assertEqual(target.read_bytes(), original)
 
     def test_placement_grids_keep_tiers_ordered_without_traffic_arrows(self):
-        root = UPSTREAM / "docs/01-architecture"
+        root = UPSTREAM / "docs/08-reference/capabilities"
         overview = diagrams(root / "README.md")
         layers = diagrams(root / "05-networking/README.md")[0]
         for code in (overview[0], diagrams(root / "02-organization/01-tier-ownership.md")[0],
@@ -279,7 +277,7 @@ class DiagramConventions(TierRepositoryTestCase):
         self.assertIn("IdPNamespace -->|LDAPS| Directory", identity)
 
     def test_domain_views_group_authority_and_separate_offline_custody(self):
-        root = UPSTREAM / "docs/01-architecture"
+        root = UPSTREAM / "docs/08-reference/capabilities"
         for name in ("08-cryptography/README.md", "10-delivery/README.md"):
             code = diagrams(root / name)[0]
             boundary = "block:T" if "block-beta" in code else "subgraph T"
@@ -321,7 +319,7 @@ class DiagramConventions(TierRepositoryTestCase):
         self.assertIn("Storage -->|Backup| Recovery", retention)
 
     def test_charts_and_sequence_keep_theme_aware_text(self):
-        root = UPSTREAM / "docs/01-architecture"
+        root = UPSTREAM / "docs/08-reference/capabilities"
         charts = [code for code in diagrams(root / "01-background/README.md") if "xychart-beta" in code]
         self.assertEqual(len(charts), 2)
         palette = json.loads((UPSTREAM / "docs" / PALETTE).read_text())
@@ -386,7 +384,7 @@ class DiagramConventions(TierRepositoryTestCase):
 
     def test_directory_peers_stack_and_issuers_remain_foundational(self):
         root = UPSTREAM / "docs"
-        identity = diagrams(root / "01-architecture/09-identity/README.md")[0]
+        identity = diagrams(root / "08-reference/capabilities/09-identity/README.md")[0]
         self.assertIn('subgraph Directory["Identity Network / identity"]', identity)
         self.assertIn('Primary["Directory primary"]', identity)
         self.assertIn('Replica["Directory replica"]', identity)

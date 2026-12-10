@@ -12,7 +12,7 @@ it later signs this issuer's CSR.
 **Ceremony host:** a dedicated trusted Linux workstation or the
 [on-demand `cadm-1` environment](ceremony-environment.md). The existing manual bootstrap VM
 `boot-1` is an explicit learning/constrained-site choice, not an automatic ceremony host.
-See [host responsibilities](../../../01-architecture/08-cryptography/04-usb-hsm.md#ceremony-and-deployment-hosts).
+See [host responsibilities](../../../08-reference/capabilities/08-cryptography/04-usb-hsm.md#ceremony-and-deployment-hosts).
 The board runs PicoHSM firmware; it does not run Debian, Rocky or AlmaLinux. Those are host OS choices.
 Firmware, initialization and key creation are explicit physical custody operations. Ansible prepares
 middleware; Terraform owns the later issuer/provider VM attachment.
@@ -49,7 +49,7 @@ and the exact board, **Pico / RP2040** or **Pico 2 / RP2350**. Keep the exact re
 firmware file and checksum in the private build record. Prefer an approved release over a nightly build. [1]
 
 Do not enable irreversible OTP/secure-boot fuses as part of this walkthrough. The board-specific
-[security model](../../../01-architecture/08-cryptography/03-hsm-selection.md) and recovery must be
+[security model](../../../08-reference/capabilities/08-cryptography/03-hsm-selection.md) and recovery must be
 qualified first. A Pico is not a certified tamper-resistant enterprise HSM.
 
 ## 2. Connect the ceremony host
@@ -270,7 +270,7 @@ pkcs11-tool --module "$PICO_MODULE" --slot "$PICO_SLOT" --login --list-objects
 ```
 
 For a new key, this example selects **ECDSA P-384**, PKCS#11 ID `01`, label `issuer`.
-Confirm the [approved algorithm](../../../01-architecture/08-cryptography/02-algorithm-selection.md).
+Confirm the [approved algorithm](../../../08-reference/capabilities/08-cryptography/02-algorithm-selection.md).
 Run once; the tool asks for the new user PIN:
 
 ```bash

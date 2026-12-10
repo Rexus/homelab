@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "deploymentBaseline": {
+    "branch": "feat/private-cloud-instance-model",
+    "commit": "f69366a60e9c97d07e34c0b159f9cf1ca28b3915"
+  },
+  "skyview": {
+    "repository": "https://github.com/Rexus/SkyView",
+    "version": "v0.9.0",
+    "revision": "4e362c6193861f718708cecd30b8d4bfd583b672",
+    "sourceState": "clean",
+    "executableSHA256": "0e5f2929609f4b486ca27ad952c08f0fea0c3184ba01f1b745d2fea2061d17e6"
+  },
+  "standardsLockSHA256": "045e140dae7f5fc36939818a8e581fd7a4f4f7ae32d9c109586fc5f441942564"
+}

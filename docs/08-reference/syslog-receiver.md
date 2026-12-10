@@ -4,7 +4,7 @@ Tier 0 owns `ansible/roles/syslog_ng/`, the `foundation_logging` inventory and
 receiver inputs. Shared supplies reusable baseline/data-volume/execution code,
 with no inventory or resource ownership. Deployment is in
 [Stage 3 installation](../03-deployment/stage-03-logging/README.md); the
-[evidence design](../01-architecture/11-operations/01-protected-logging.md) owns retention and trust boundaries.
+[evidence design](capabilities/11-operations/01-protected-logging.md) owns retention and trust boundaries.
 
 ## Contents
 
