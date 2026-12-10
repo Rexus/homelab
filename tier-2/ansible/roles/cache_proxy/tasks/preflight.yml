@@ -51,10 +51,21 @@
     that:
       - >-
         cache_squid_refresh_patterns | join(' ') is not search(
-          '(?i)(override-expire|override-lastmod|ignore-no-cache|ignore-no-store|ignore-private|ignore-reload|reload-into-ims)')
+          '(?i)(override-expire|override-lastmod|ignore-no-cache|ignore-no-store|ignore-private|ignore-reload|reload-into-ims|max-stale=)')
     fail_msg: >-
       Remove forced-cache refresh options. Preserve source expiry/privacy and client revalidation;
+      remove max-stale overrides so failed revalidation cannot serve expired content;
       review preserved local cache.yml inputs after refresh.
+
+- name: Keep freshness rules in the managed Squid configuration
+  ansible.builtin.assert:
+    that:
+      - >-
+        cache_squid_extra_options | join('\n') is not search(
+          '(?im)^[ \t]*(include|refresh_pattern|max_stale|offline_mode)([ \t]|$)')
+    fail_msg: >-
+      Keep include, refresh_pattern, max_stale and offline_mode out of cache_squid_extra_options.
+      Configure source-respecting refresh rules through cache_squid_refresh_patterns.
 
 - name: Install cache proxy packages
   ansible.builtin.include_role:

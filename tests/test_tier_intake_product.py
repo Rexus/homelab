@@ -5,17 +5,19 @@ Retained implementation acceptance; this does not verify the new architecture mo
 
 from contextlib import ExitStack
 from datetime import datetime, timezone
+import errno
 import hashlib
 import json
 import os
 from pathlib import Path
 import shutil
+import socket
 import tempfile
 import time
 import unittest
 
 from apt_repository_fixture import AptRepository, command
-from test_tier_cache_policy import SQUID, squid_fixture, request
+from test_tier_cache_policy import SQUID, request, squid_environment, squid_fixture
 from tier_repo_test_support import UPSTREAM
 
 from intake_retrieval_expectations import compare, product_sources, retrieval_runs
@@ -31,11 +33,18 @@ def log_records(path):
 class NativeIntakeScenarios(unittest.TestCase):
     def test_signed_package_retrieval_scenarios(self):
         runs = retrieval_runs()
+        tools = {}
+        for name, binary, flag in (('squid', SQUID, '-v'), ('apt', 'apt-get', '--version'),
+                                   ('gpg', 'gpg', '--version')):
+            environment = squid_environment(binary) if name == 'squid' else None
+            version = command([binary, flag], env=environment)
+            self.assertEqual(version.returncode, 0, version.stderr)
+            version_lines = version.stdout.splitlines()
+            self.assertTrue(version_lines, name + ' version probe returned no output')
+            tools[name] = version_lines[0]
         report = {'scope': 'Isolated Squid/APT implementation comparison; no deployed network or package installation',
             'executed_at': datetime.now(timezone.utc).isoformat(), 'sources': product_sources(UPSTREAM),
-            'tools': {name: command([binary, flag]).stdout.splitlines()[0] for name, binary, flag in
-                      (('squid', SQUID, '-v'), ('apt', 'apt-get', '--version'), ('gpg', 'gpg', '--version'))},
-            'runs': {}}
+            'tools': tools, 'runs': {}}
         with ExitStack() as cleanup:
             temporary = cleanup.enter_context(tempfile.TemporaryDirectory(prefix='intake-product-'))
             repo = AptRepository(Path(temporary), UPSTREAM, runs)
@@ -112,6 +121,78 @@ class NativeIntakeScenarios(unittest.TestCase):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps(report, indent=2) + '\n')
         self.assertEqual(report['differences'], [], json.dumps(report['differences'], indent=2))
+
+    def test_connection_refusal_stops_retrieval_without_stale_fallback(self):
+        expected = dict(retrieval_runs()['RUN-source-failure']['expected'], sourceRequests=0)
+        self.assertEqual(expected['outcome'], 'source-unavailable')
+        observations = {'scope': 'Loopback Squid/APT; a bound non-listening upstream refuses TCP',
+                        'scenario': 'RUN-source-failure', 'executed_at': datetime.now(timezone.utc).isoformat(),
+                        'sources': product_sources(UPSTREAM), 'variants': {}}
+        try:
+            for variant in ('uncached', 'expired'):
+                with self.subTest(cache=variant), ExitStack() as cleanup:
+                    temporary = cleanup.enter_context(tempfile.TemporaryDirectory(prefix='intake-refusal-'))
+                    repo = AptRepository(Path(temporary), UPSTREAM, {'RUN-source-failure': {}})
+                    repo.package_max_age = 3
+                    cleanup.callback(repo.close)
+                    control = {}
+                    source_handler = repo.handler()
+                    source_handler.protocol_version = 'HTTP/1.0'  # No live keep-alive socket survives source shutdown.
+                    port, _, log = cleanup.enter_context(squid_fixture(
+                        UPSTREAM / 'tier-2/ansible/roles/cache_proxy', origin_handler=source_handler, control=control))
+                    client = repo.client(port)
+                    metadata = repo.apt(client, 'update')
+                    self.assertEqual(metadata.returncode, 0, metadata.stdout + metadata.stderr)
+                    name, path = repo.packages['RUN-source-failure']
+                    target = 'http://repo.example.test' + path
+                    if variant == 'expired':
+                        first = request(port, target)
+                        self.assertEqual(first[0], 200)
+                        before = len(repo.calls)
+                        self.assertEqual(request(port, target), first)
+                        self.assertEqual(len(repo.calls), before, 'Cache preparation did not produce a hit')
+                        time.sleep(repo.package_max_age + 1.1)
+                    # Stop the actual source and reserve its original port without listening.
+                    # Squid keeps its configured route; no HTTP-error stub or policy change is involved.
+                    control['stop_source']()
+                    refused = cleanup.enter_context(socket.socket())
+                    refused.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+                    refused.bind(('127.0.0.1', control['upstream_port']))
+                    with socket.socket() as probe:
+                        self.assertEqual(probe.connect_ex(refused.getsockname()), errno.ECONNREFUSED)
+                    before, log_start = len(repo.calls), len(log_records(log))
+                    result = repo.apt(client, 'download', name, folder=variant)
+                    deadline = time.monotonic() + 5
+                    while time.monotonic() < deadline and len(log_records(log)) == log_start:
+                        time.sleep(0.05)
+                    records = log_records(log)[log_start:]
+                    output = result.stdout + result.stderr
+                    files = list((client[0] / 'downloads' / variant).glob('*.deb'))
+                    observed = {'accepted': result.returncode == 0,
+                                'outcome': 'accepted' if result.returncode == 0 else 'source-unavailable',
+                                'sourceRequests': len(repo.calls) - before,
+                                'verificationChecks': int(result.returncode == 0 or 'Hash Sum mismatch' in output)}
+                    observations['variants'][variant] = {'observed': observed, 'expected': expected,
+                        'apt_exit': result.returncode,
+                        'proxy_records': records, 'downloaded_packages': len(files),
+                        'tcp_probe': 'ECONNREFUSED',
+                        'stdout': result.stdout.replace(temporary, '<fixture>'),
+                        'stderr': result.stderr.replace(temporary, '<fixture>')}
+                    self.assertTrue(records, output)
+                    self.assertTrue(all(500 <= r['http.response.status_code'] < 600 for r in records), records)
+                    self.assertTrue(all(r['error.code'] in ('ERR_CONNECT_FAIL', 'ERR_CANNOT_FORWARD') for r in records), records)
+                    if variant == 'expired':
+                        self.assertTrue(any(r['proxy.result'].startswith('TCP_REFRESH_FAIL_ERR') for r in records),
+                                        records)
+                    self.assertFalse(files, 'A usable package escaped the failed retrieval')
+                    for field, value in observed.items():
+                        self.assertEqual(value, expected[field], (variant, field, output))
+                    print('Connection refusal / ' + variant + ': retrieval stopped; no package verification or fallback', flush=True)
+        finally:
+            destination = os.environ.get('INTAKE_IMPLEMENTATION_REPORT')
+            if destination:
+                Path(destination).with_name('connection-refusal-observations.json').write_text(
+                    json.dumps(observations, indent=2) + '\n', encoding='utf-8')
 
     def wait_policy(self, port, allowed):
         deadline = time.monotonic() + 5

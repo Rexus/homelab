@@ -70,8 +70,8 @@ Edit **`<prefix>-tier-2/ansible/group_vars/cache.yml`**. Compare with its refres
 | --- | --- |
 | `cache_squid_allowed_cidrs` | Keep existing approved clients; include bootstrap and Proxmox consumers, plus selected Windows clients for option 7b |
 | `cache_squid_allowed_domains` | Retain required repository/tool sources and redirect destinations; include the selected Windows sources for option 7b |
-| `cache_squid_refresh_patterns` | Adopt the current example's source-respecting rules; remove old expiry/privacy/reload overrides |
-| `cache_squid_extra_options` | Review retained custom directives for policy/cache changes |
+| `cache_squid_refresh_patterns` | Adopt the current example's source-respecting rules; remove old expiry/privacy/reload and `max-stale` overrides; failed revalidation must stop retrieval |
+| `cache_squid_extra_options` | Review retained directives. Move `refresh_pattern` rules to `cache_squid_refresh_patterns` and remove `include`, `max_stale` and `offline_mode` |
 | `cache_proxy_fqdn` | Stable service name under `platform_internal_domain`; retain the accepted endpoint until its DNS cutover is ready |
 
 If adopting separate host/service domains, complete the

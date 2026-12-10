@@ -17,6 +17,7 @@ class AptRepository:
     def __init__(self, root, upstream, runs):
         self.root, self.upstream = root, upstream
         self.available, self.corrupt = True, False
+        self.package_max_age = 600
         self.calls, self.files, self.packages = [], {}, {}
         self.home = root / 'signing'
         self.home.mkdir(mode=0o700)
@@ -81,7 +82,7 @@ class AptRepository:
                     'cache_control': self.headers.get('Cache-Control', '')})
                 self.send_response(status)
                 self.send_header('Content-Length', str(len(data)))
-                self.send_header('Cache-Control', 'public, max-age=600' if path.endswith('.deb') and status == 200 else 'no-store')
+                self.send_header('Cache-Control', 'public, max-age=' + str(repository.package_max_age) if path.endswith('.deb') and status == 200 else 'no-store')
                 self.end_headers()
                 self.wfile.write(data)
         return Origin

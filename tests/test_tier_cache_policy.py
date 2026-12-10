@@ -35,6 +35,13 @@ ANSIBLE = os.environ.get('ANSIBLE_PLAYBOOK') or shutil.which('ansible-playbook')
 MAX_AGE = 4
 
 
+def squid_environment(binary):
+    package = Path(binary).resolve().parents[2]
+    libraries = str(package / 'usr/lib/x86_64-linux-gnu')
+    paths = (libraries, os.environ.get('LD_LIBRARY_PATH'))
+    return dict(os.environ, LD_LIBRARY_PATH=os.pathsep.join(filter(None, paths)))
+
+
 @contextmanager
 def squid_fixture(role, *, origin_handler=None, control=None):
     """Run the actual rendered policy with a recording, HTTP-only parent proxy."""
@@ -100,9 +107,7 @@ def squid_fixture(role, *, origin_handler=None, control=None):
                 errors = work / 'errors'
                 errors.mkdir()
                 (errors / 'ERR_ACCESS_DENIED').write_text('<html><body>Fixture denial</body></html>')
-            environment = dict(os.environ)
-            libraries = str(package / 'usr/lib/x86_64-linux-gnu')
-            environment['LD_LIBRARY_PATH'] = libraries + os.pathsep + environment.get('LD_LIBRARY_PATH', '')
+            environment = squid_environment(binary)
             with socket.socket() as reservation:
                 reservation.bind(('127.0.0.1', 0))
                 port = reservation.getsockname()[1]
@@ -172,7 +177,13 @@ def squid_fixture(role, *, origin_handler=None, control=None):
                                 env=environment, cwd=work, capture_output=True, text=True, timeout=15)
                             if changed.returncode:
                                 raise AssertionError(changed.stdout + changed.stderr)
+                        def stop_source():
+                            parent.shutdown()
+                            parent.server_close()
+                            thread.join(timeout=5)
                         control['set_domains'] = set_domains
+                        control['stop_source'] = stop_source
+                        control['upstream_port'] = parent.server_port
                     yield port, calls, work / 'access.log'
                 finally:
                     if process.poll() is None:
@@ -334,8 +345,19 @@ class NativeCachePreflight(PrivateCollection):
              'Use a source hostname or .domain suffix'),
             ('unrestricted-cidr', {'cache_squid_allowed_cidrs': ['0.0.0.0/0']},
              'Select explicit permitted client CIDRs'),
+            ('stale-override', {'cache_squid_refresh_patterns': ['. 0 20% 4320 max-stale=600']},
+             'remove max-stale overrides'),
             ('private-override', {'cache_squid_refresh_patterns': ['. 0 20% 4320 ignore-private']},
              'Remove forced-cache refresh options'),
+            ('extra-refresh-pattern', {'cache_squid_extra_options': [
+                '# Legacy settings\n  refresh_pattern . 0 20% 4320 max-stale=600']},
+             'Keep include, refresh_pattern, max_stale and offline_mode out'),
+            ('extra-max-stale', {'cache_squid_extra_options': ['max_stale 1 hour']},
+             'Keep include, refresh_pattern, max_stale and offline_mode out'),
+            ('extra-offline', {'cache_squid_extra_options': ['offline_mode on']},
+             'Keep include, refresh_pattern, max_stale and offline_mode out'),
+            ('extra-include', {'cache_squid_extra_options': ['include /etc/squid/legacy.conf']},
+             'Keep include, refresh_pattern, max_stale and offline_mode out'),
         ]
         for label, tier in (('source', UPSTREAM / 'tier-2'), ('generated', self.root / 'verify-tier-2')):
             role = tier / 'ansible/roles/cache_proxy'

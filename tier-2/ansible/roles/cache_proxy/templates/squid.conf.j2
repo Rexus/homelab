@@ -65,6 +65,9 @@ cache_peer {{ cache_squid_upstream_proxy }} parent {{ cache_squid_upstream_port 
 never_direct allow all
 {% endif %}
 
+# Failed revalidation must report retrieval failure, never serve expired intake content.
+max_stale 0 seconds
+
 {% for pattern in cache_squid_refresh_patterns %}
 refresh_pattern {{ pattern }}
 {% endfor %}
