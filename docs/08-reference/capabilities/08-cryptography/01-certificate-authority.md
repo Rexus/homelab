@@ -48,6 +48,18 @@ External signing uses FreeIPA's two-phase CA installation interface. [1]
 The infrastructure portal manages infrastructure-issuer records; sharing a root
 does not combine FreeIPA's certificate inventory or administration with that portal.
 
+<a id="offline-ceremony-design-view"></a>
+
+[![OpenXPKI and FreeIPA subordinate requests, manual ORCA custody, and public-object publication](../../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg)](../../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg)
+
+*Figure: The protected controller and ceremony custodian transfer each approved public CSR
+to ORCA and return the matching signed chain. The labelled paths are manual material handoffs near the
+offline boundary. The root and each issuer retain their own private key and history.*
+The [native ceremony model](../../../../architecture/models/trust/HomelabOfflineCertificateAuthority.sysml)
+binds the reference authorities and the approval, signing and recipient checks. See the
+[signing exchange sequence](#figure-root-signing-exchange) for order, separate issuer publication and
+independent relying-party trust verification.
+
 ## Contents
 
 - [Trust hierarchy](#trust-hierarchy)

@@ -59,6 +59,52 @@ package HomelabViews {
         satisfy controlledProxyPairViewpoint;
         expose SoftwareIntakeProductArchitecture::referenceExample;
     }
+    viewpoint def <'HL-VP-SOFTWARE-INTAKE-LOGICAL'> SoftwareIntakeLogicalViewpoint {
+        doc /* Architect and operator concern. How do separately owned update consumers and
+            approved upstreams connect through the reusable listener, policy proxy and
+            disposable cache? Show typed structural access and the Tier 2 service boundary. */
+    }
+    viewpoint softwareIntakeLogicalViewpoint : SoftwareIntakeLogicalViewpoint;
+    view <'HL-VIEW-SOFTWARE-INTAKE-LOGICAL'> softwareIntakeLogical {
+        satisfy softwareIntakeLogicalViewpoint;
+        expose SoftwareIntakeLogicalArchitecture::IntakeService;
+    }
+    viewpoint def <'HL-VP-HSM-CLIENT-PATH'> HsmClientPathViewpoint {
+        doc /* Trust operator concern: how does an existing authorized application reach
+            optional native PKCS#11 providers through pinned SSH and host-local USB? */
+    }
+    viewpoint hsmClientPathViewpoint : HsmClientPathViewpoint;
+    view <'HL-VIEW-HSM-CLIENT-PATH'> hsmClientPath {
+        satisfy hsmClientPathViewpoint;
+        expose HomelabHsmAccess::remoteAccessExample;
+    }
+    viewpoint def <'HL-VP-USB-HSM-INTERNALS'> UsbHsmInternalsViewpoint {
+        doc /* Application and custody concern: where do authorization, session ownership,
+            the hardware attachment and protected key operations sit in each supported path? */
+    }
+    viewpoint usbHsmInternalsViewpoint : UsbHsmInternalsViewpoint;
+    view <'HL-VIEW-USB-HSM-INTERNALS'> usbHsmInternals {
+        satisfy usbHsmInternalsViewpoint;
+        expose HomelabUsbHsm::'USB key service integration';
+    }
+    viewpoint def <'HL-VP-OFFLINE-CA-CEREMONY'> OfflineCaCeremonyViewpoint {
+        doc /* Issuer and custodian concern: which public inputs and signed outputs
+            cross the manual handoff and where does each signing key stay? */
+    }
+    viewpoint offlineCaCeremonyViewpoint : OfflineCaCeremonyViewpoint;
+    view <'HL-VIEW-OFFLINE-CA-CEREMONY'> offlineCaCeremony {
+        satisfy offlineCaCeremonyViewpoint;
+        expose HomelabOfflineCertificateAuthority::ceremony;
+    }
+    viewpoint def <'HL-VP-RUNTIME-SERVICE-TRUST'> RuntimeServiceTrustViewpoint {
+        doc /* Client and operator concern: how does the issued leaf reach the serving endpoint,
+            what does the client verify, and which actions use issuer key and offline root custody? */
+    }
+    viewpoint runtimeServiceTrustViewpoint : RuntimeServiceTrustViewpoint;
+    view <'HL-VIEW-RUNTIME-SERVICE-TRUST'> runtimeServiceTrust {
+        satisfy runtimeServiceTrustViewpoint;
+        expose HomelabRuntimeTrust::runtimeTrust;
+    }
     doc /* SkyView's shared-view sidecar selects concrete native identities and stores layout.
         Native viewpoints/views describe intent. Current renderer supports structural selections;
         it does not claim complete native view-filter execution or actor/use-case glyph support. */

@@ -82,9 +82,12 @@ or in the owning model's native documentation; do not rely on chat history.
   Organize new subsystem outputs by owner. Keep a single authoritative model and regenerate its
   outputs. The review ZIP preserves repository paths and limits native inputs to `architecture/models/`.
 - Reconcile replaced architecture figures against the [historical figure register](docs/engineering/legacy-migration.md#november-27-figure-coverage).
-  Record the owning SysML identities, saved view and verified scope. Keep the existing figure
-  available until its replacement is reviewed. Link reference analyses and operating procedures
-  from their owning model or case and leave measurement evidence with its source.
+  Compare the rendered replacement with the original reader's question, named parts, key paths,
+  reading order and links. Keep reusable roles in logical views and name source-backed selected products
+  and resource choices in deployment views. Record the owning SysML identities, saved view and
+  verified scope. Keep the original accessible when the replacement leaves a reader need open.
+  Link reference analyses and operating procedures from their owning model or case and leave
+  measurement evidence with its source.
 - Isolate renderer workarounds in typed native view references bound to the existing occurrences.
   Preserve general model semantics, accepted baseline identities and guarantees; never clone an
   inventory, change relationship kinds or hardcode reusable definitions merely to obtain a drawing.

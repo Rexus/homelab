@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1450 680" role="img" aria-labelledby="title" data-view-id="software-intake-logical">
+<title id="title">Software Intake | Logical service boundary</title>
+<metadata>renderer=skyview-svg-12; source-sha256=2ec7891e05e3390b631c2ab4e80c177b45f6d16167b97cda371276308bfcc708; view-sha256=e7728f81844c95d65e9e89a3c49517e4549b5398c54c7ce0cb56fe44cb526542</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1450" height="680" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="tier-2-software-intake" data-boundary-kind="tier" data-parent=""><title>Layout annotation: Tier 2 · Software Intake</title>
+<rect x="430" y="85" width="970" height="415" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="915" y="108" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 2 · Software Intake</text></g>
+<g data-model="HL-INTAKE-PROXY" data-parent="tier-2-software-intake"><title>SoftwareIntakeLogicalArchitecture::IntakeService::proxy</title>
+<g transform="translate(520 160)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 135" width="320" height="135"><title>SoftwareIntakeLogicalArchitecture::IntakeService::proxy</title><rect class="diagram-card-paper" x=".75" y=".75" width="318.5" height="133.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H315.5 A3 3 0 0 1 318.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="318.5" height="133.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">proxy</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: PolicyProxy</text><path d="M1 59 H319" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">listener :…</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">outbound :…</text><text x="12" y="115" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">cacheAccess : CacheAccessPort</text><rect class="diagram-card-port" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="314" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="314" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="109.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="314" y="109.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-INTAKE-LISTENER" data-parent="tier-2-software-intake"><title>SoftwareIntakeLogicalArchitecture::IntakeService::listener</title>
+<g transform="translate(1050 160)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 295 135" width="295" height="135"><title>SoftwareIntakeLogicalArchitecture::IntakeService::listener</title><rect class="diagram-card-paper" x=".75" y=".75" width="293.5" height="133.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H290.5 A3 3 0 0 1 293.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="293.5" height="133.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">listener</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SharedListener</text><path d="M1 59 H294" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">inbound :…</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">dispatch :…</text><rect class="diagram-card-port" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="289" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="289" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-INTAKE-CACHE" data-parent="tier-2-software-intake"><title>SoftwareIntakeLogicalArchitecture::IntakeService::cache</title>
+<g transform="translate(520 365)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 105" width="320" height="105"><title>SoftwareIntakeLogicalArchitecture::IntakeService::cache</title><rect class="diagram-card-paper" x=".75" y=".75" width="318.5" height="103.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H315.5 A3 3 0 0 1 318.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="318.5" height="103.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">cache</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: DisposableCache</text><path d="M1 59 H319" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">access : CacheAccessPort</text><rect class="diagram-card-port" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="314" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-INTAKE-SOURCES" data-parent=""><title>SoftwareIntakeLogicalArchitecture::IntakeService::sources</title>
+<g transform="translate(45 160)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 285 135" width="285" height="135"><title>SoftwareIntakeLogicalArchitecture::IntakeService::sources</title><rect class="diagram-card-paper" x=".75" y=".75" width="283.5" height="133.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H280.5 A3 3 0 0 1 283.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="283.5" height="133.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">sources</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ApprovedSoftwareSource</text><path d="M1 59 H284" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">access :…</text><rect class="diagram-card-port" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="279" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-INTAKE-CLIENTS" data-parent=""><title>SoftwareIntakeLogicalArchitecture::IntakeService::clients</title>
+<g transform="translate(1050 523)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 295 129" width="295" height="129"><title>SoftwareIntakeLogicalArchitecture::IntakeService::clients</title><rect class="diagram-card-paper" x=".75" y=".75" width="293.5" height="127.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H290.5 A3 3 0 0 1 293.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="293.5" height="127.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">clients</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: UpdateClient</text><path d="M1 59 H294" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">access :…</text><rect class="diagram-card-port" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="289" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-INTAKE-REQUEST" data-kind="connection" data-from="HL-INTAKE-CLIENTS" data-to="HL-INTAKE-LISTENER"><title>SoftwareIntakeLogicalArchitecture::IntakeService::Client retrieval</title><polyline class="relationship-line" points="1345,607 1352,607 1352,244 1345,244 "/>
+<path class="relationship-label-leader" d="M1352 478.5 L1350.5 478.5"/>
+<text x="1295" y="482" class="relationship-label">Client retrieval</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-INTAKE-DISPATCH" data-kind="connection" data-from="HL-INTAKE-LISTENER" data-to="HL-INTAKE-PROXY"><title>SoftwareIntakeLogicalArchitecture::IntakeService::Accepted listener</title><polyline class="relationship-line" points="1050,258 1042,258 1042,244 840,244 "/>
+<text x="945" y="203" class="relationship-label">Accepted listener</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-INTAKE-UPSTREAM" data-kind="connection" data-from="HL-INTAKE-PROXY" data-to="HL-INTAKE-SOURCES"><title>SoftwareIntakeLogicalArchitecture::IntakeService::Source retrieval</title><polyline class="relationship-line" points="520,258 512,258 512,244 330,244 "/>
+<text x="373" y="203" class="relationship-label">Source retrieval</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-INTAKE-CACHE-ACCESS" data-kind="connection" data-from="HL-INTAKE-PROXY" data-to="HL-INTAKE-CACHE"><title>SoftwareIntakeLogicalArchitecture::IntakeService::Disposable response storage</title><polyline class="relationship-line" points="840,272 847,272 847,449 840,449 "/>
+<path class="relationship-label-leader" d="M847 330.5 L890.5 330.5"/>
+<text x="986" y="334" class="relationship-label">Disposable response storage</text></g>
+</svg>

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1720 875" role="img" aria-labelledby="title" data-view-id="offline-ca-ceremony">
+<title id="title">Trust | Offline CA ceremony</title>
+<metadata>renderer=skyview-svg-12; source-sha256=71ecb5e3dd639759e9576408f9cba8b285d6b8a689cf9582761d7e52f0be8496; view-sha256=051b307054cde89dc8a186468c222c37189974f52d4a380423be1f20953a0ca9</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1720" height="875" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="tier-0-ceremony" data-boundary-kind="tier" data-parent=""><title>Layout annotation: Tier 0 · Issuing authorities and public exchange</title>
+<rect x="40" y="65" width="1160" height="775" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="620" y="88" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 0 · Issuing authorities and public exchange</text></g>
+<g data-model="HL-CA-CEREMONY-INFRASTRUCTURE" data-parent="tier-0-ceremony"><title>HomelabOfflineCertificateAuthority::ceremony::OpenXPKI infrastructure issuer</title>
+<g transform="translate(110 135)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 125" width="320" height="125"><title>HomelabOfflineCertificateAuthority::ceremony::OpenXPKI infrastructure issuer</title><rect class="diagram-card-paper" x=".75" y=".75" width="318.5" height="123.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H315.5 A3 3 0 0 1 318.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="318.5" height="123.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">OpenXPKI infrastructure issuer</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: CertificateIssuance</text><path d="M1 59 H319" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">request : RequestOutput</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">signedChain : ReturnInput</text><text x="12" y="115" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">publicObjects : PublicTrustObjectOutput</text><rect class="diagram-card-port" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="314" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="314" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="109.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="314" y="109.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-CA-CEREMONY-IDENTITY" data-parent="tier-0-ceremony"><title>HomelabOfflineCertificateAuthority::ceremony::FreeIPA directory authority</title>
+<g transform="translate(110 480)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 115" width="320" height="115"><title>HomelabOfflineCertificateAuthority::ceremony::FreeIPA directory authority</title><rect class="diagram-card-paper" x=".75" y=".75" width="318.5" height="113.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H315.5 A3 3 0 0 1 318.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="318.5" height="113.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">FreeIPA directory authority</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: DirectoryAuthority</text><path d="M1 59 H319" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">request : RequestOutput</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">signedChain : ReturnInput</text><rect class="diagram-card-port" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="314" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="314" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-CA-CEREMONY-CUSTODIAN" data-parent="tier-0-ceremony"><title>HomelabOfflineCertificateAuthority::ceremony::Ceremony custodian</title>
+<g transform="translate(695 252)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 165" width="390" height="165"><title>HomelabOfflineCertificateAuthority::ceremony::Ceremony custodian</title><rect class="diagram-card-paper" x=".75" y=".75" width="388.5" height="163.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H385.5 A3 3 0 0 1 388.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="388.5" height="163.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Ceremony custodian</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: CeremonyCustodian</text><path d="M1 59 H389" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">infrastructureRequest : RequestInput</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">identityRequest : RequestInput</text><text x="12" y="115" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">offlineRequest : RequestOutput</text><text x="12" y="129" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">offlineReturn : ReturnInput</text><text x="12" y="143" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">infrastructureResult : ReturnOutput</text><text x="12" y="157" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">identityResult : ReturnOutput</text><rect class="diagram-card-port" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="384" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="384" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="109.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="384" y="109.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="123.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="384" y="123.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="137.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="384" y="137.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="151.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="384" y="151.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="138.125" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="384" y="138.125" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-CA-CEREMONY-PUBLICATION" data-parent="tier-0-ceremony"><title>HomelabOfflineCertificateAuthority::ceremony::Public-object endpoint</title>
+<g transform="translate(700 677)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 385 100" width="385" height="100"><title>HomelabOfflineCertificateAuthority::ceremony::Public-object endpoint</title><rect class="diagram-card-paper" x=".75" y=".75" width="383.5" height="98.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H380.5 A3 3 0 0 1 383.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="383.5" height="98.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Public-object endpoint</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: PublicTrustObjectPublication</text><path d="M1 59 H384" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">submission : PublicTrustObjectInput</text><rect class="diagram-card-port" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="379" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-boundary="offline-ca-custody" data-boundary-kind="group" data-parent=""><title>Layout annotation: Independent offline custody</title>
+<rect x="1225" y="127" width="465" height="525" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1457.5" y="150" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Independent offline custody</text></g>
+<g data-model="HL-CA-CEREMONY-ROOT" data-parent="offline-ca-custody"><title>HomelabOfflineCertificateAuthority::ceremony::Offline root CA (ORCA)</title>
+<g transform="translate(1280 284)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 112" width="350" height="112"><title>HomelabOfflineCertificateAuthority::ceremony::Offline root CA (ORCA)</title><rect class="diagram-card-paper" x=".75" y=".75" width="348.5" height="110.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H345.5 A3 3 0 0 1 348.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="348.5" height="110.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Offline root CA (ORCA)</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: RecoveryCustody</text><path d="M1 59 H349" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">receivedRequest : RequestInput</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">returnedObjects : ReturnOutput</text><rect class="diagram-card-port" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="344" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="344" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CA-CEREMONY-INFRASTRUCTURE-CSR" data-kind="flow" data-from="HL-CA-CEREMONY-INFRASTRUCTURE" data-to="HL-CA-CEREMONY-CUSTODIAN"><title>HomelabOfflineCertificateAuthority::ceremony::Infrastructure CSR</title><polyline class="relationship-line" points="430,175 585,175 585,288 695,288 "/>
+<text x="520" y="151" class="relationship-label">Infrastructure CSR</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CA-CEREMONY-INFRASTRUCTURE-RETURN" data-kind="flow" data-from="HL-CA-CEREMONY-CUSTODIAN" data-to="HL-CA-CEREMONY-INFRASTRUCTURE"><title>HomelabOfflineCertificateAuthority::ceremony::Approved infrastructure chain</title><polyline class="relationship-line" points="695,335 612,335 612,243 430,243 "/>
+<text x="528" y="266" class="relationship-label">Approved infrastructure chain</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CA-CEREMONY-IDENTITY-CSR" data-kind="flow" data-from="HL-CA-CEREMONY-IDENTITY" data-to="HL-CA-CEREMONY-CUSTODIAN"><title>HomelabOfflineCertificateAuthority::ceremony::Identity CA CSR</title><polyline class="relationship-line" points="430,515 579,515 579,369 695,369 "/>
+<text x="510" y="492" class="relationship-label">Identity CA CSR</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CA-CEREMONY-IDENTITY-RETURN" data-kind="flow" data-from="HL-CA-CEREMONY-CUSTODIAN" data-to="HL-CA-CEREMONY-IDENTITY"><title>HomelabOfflineCertificateAuthority::ceremony::Approved identity CA chain</title><polyline class="relationship-line" points="695,406 625,406 625,577 430,577 "/>
+<text x="532" y="620" class="relationship-label">Approved identity CA chain</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CA-CEREMONY-OFFLINE-CSR" data-kind="flow" data-from="HL-CA-CEREMONY-CUSTODIAN" data-to="HL-CA-CEREMONY-ROOT"><title>HomelabOfflineCertificateAuthority::ceremony::Manual transfer of public CSR</title><polyline class="relationship-line" points="1085,289 1160,289 1160,321 1280,321 "/>
+<path class="relationship-label-leader" d="M1160 289 L1170.5365853658536 277"/>
+<text x="1178" y="272" class="relationship-label">Manual transfer of public CSR</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CA-CEREMONY-OFFLINE-RETURN" data-kind="flow" data-from="HL-CA-CEREMONY-ROOT" data-to="HL-CA-CEREMONY-CUSTODIAN"><title>HomelabOfflineCertificateAuthority::ceremony::Manual signed-object return</title><polyline class="relationship-line" points="1280,380 1180,380 1180,410 1085,410 "/>
+<path class="relationship-label-leader" d="M1180 410 L1183.0232558139535 423"/>
+<text x="1185" y="435" class="relationship-label">Manual signed-object return</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CA-CEREMONY-ROOT-PUBLICATION" data-kind="flow" data-from="HL-CA-CEREMONY-CUSTODIAN" data-to="HL-CA-CEREMONY-PUBLICATION"><title>HomelabOfflineCertificateAuthority::ceremony::Public root certificate and CRL</title><polyline class="relationship-line" points="890,417 890,677 "/>
+<text x="895" y="652" class="relationship-label">Public root certificate and CRL</text></g>
+</svg>

@@ -10,11 +10,16 @@ contracts, even when they use the same hardware.
 
 ## Shared interfaces
 
-![USB key services and consumer authorization](../../diagrams/usb-key-service-context.svg)
+[![USB HSM provider placement and access options](../../../../architecture/generated/trust/HomelabUsbHsm.svg)](../../../../architecture/generated/trust/HomelabUsbHsm.svg)
 
-*Figure: The consumer link selects the signing API or direct PKCS#11 access to a pinned device host.
-The API selects a pool member for qualified application failover. Each device retains its own keys.
-Device backups remain separate from signing-API state.*
+*Figure: Each pinned provider member has a provider host and its own physical USB HSM.
+A consumer selects either direct PKCS#11 or an optional signing API. Additional members require
+qualified application reconnect or failover. Device keys and API state have separate recovery paths.
+Independent offline custody is outside the Tier 0 service boundary.*
+
+The [native model](../../../../architecture/models/trust/HomelabUsbHsm.sysml) owns the reference
+and its access selection. The [earlier context figure](../../diagrams/usb-key-service-context.svg)
+and the [request sequence](#request-and-response) retain the consumer policy and runtime behavior detail.
 
 Read the figure as two consumer contracts. A trusted application can own the
 PKCS#11 sessions and policy itself, or use a signing API that checks identity,

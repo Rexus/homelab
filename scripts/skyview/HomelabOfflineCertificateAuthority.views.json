@@ -1,0 +1,261 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "offline-ca-ceremony",
+      "title": "Trust | Offline CA ceremony",
+      "owner": ".",
+      "subject": "HL-OFFLINE-CA-CEREMONY",
+      "presentation": true,
+      "width": 1720,
+      "height": 875,
+      "boundaries": [
+        {
+          "id": "tier-0-ceremony",
+          "label": "Tier 0 · Issuing authorities and public exchange",
+          "x": 40,
+          "y": 65,
+          "width": 1160,
+          "height": 775,
+          "kind": "tier"
+        },
+        {
+          "id": "offline-ca-custody",
+          "label": "Independent offline custody",
+          "x": 1225,
+          "y": 127,
+          "width": 465,
+          "height": 525,
+          "kind": "group"
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-CA-CEREMONY-INFRASTRUCTURE",
+          "x": 110,
+          "y": 135,
+          "width": 320,
+          "height": 125,
+          "parent": "tier-0-ceremony"
+        },
+        {
+          "element": "HL-CA-CEREMONY-IDENTITY",
+          "x": 110,
+          "y": 480,
+          "width": 320,
+          "height": 115,
+          "parent": "tier-0-ceremony"
+        },
+        {
+          "element": "HL-CA-CEREMONY-CUSTODIAN",
+          "x": 695,
+          "y": 252,
+          "width": 390,
+          "height": 165,
+          "parent": "tier-0-ceremony"
+        },
+        {
+          "element": "HL-CA-CEREMONY-ROOT",
+          "x": 1280,
+          "y": 284,
+          "width": 350,
+          "height": 112,
+          "parent": "offline-ca-custody"
+        },
+        {
+          "element": "HL-CA-CEREMONY-PUBLICATION",
+          "x": 700,
+          "y": 677,
+          "width": 385,
+          "height": 100,
+          "parent": "tier-0-ceremony"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-CA-CEREMONY-INFRASTRUCTURE-CSR",
+          "from": "HL-CA-CEREMONY-INFRASTRUCTURE",
+          "to": "HL-CA-CEREMONY-CUSTODIAN",
+          "points": [
+            [
+              430,
+              175
+            ],
+            [
+              585,
+              175
+            ],
+            [
+              585,
+              288
+            ],
+            [
+              695,
+              288
+            ]
+          ],
+          "label": [
+            520,
+            151
+          ]
+        },
+        {
+          "element": "HL-CA-CEREMONY-INFRASTRUCTURE-RETURN",
+          "from": "HL-CA-CEREMONY-CUSTODIAN",
+          "to": "HL-CA-CEREMONY-INFRASTRUCTURE",
+          "points": [
+            [
+              695,
+              335
+            ],
+            [
+              612,
+              335
+            ],
+            [
+              612,
+              243
+            ],
+            [
+              430,
+              243
+            ]
+          ],
+          "label": [
+            528,
+            266
+          ]
+        },
+        {
+          "element": "HL-CA-CEREMONY-IDENTITY-CSR",
+          "from": "HL-CA-CEREMONY-IDENTITY",
+          "to": "HL-CA-CEREMONY-CUSTODIAN",
+          "points": [
+            [
+              430,
+              515
+            ],
+            [
+              579,
+              515
+            ],
+            [
+              579,
+              369
+            ],
+            [
+              695,
+              369
+            ]
+          ],
+          "label": [
+            510,
+            492
+          ]
+        },
+        {
+          "element": "HL-CA-CEREMONY-IDENTITY-RETURN",
+          "from": "HL-CA-CEREMONY-CUSTODIAN",
+          "to": "HL-CA-CEREMONY-IDENTITY",
+          "points": [
+            [
+              695,
+              406
+            ],
+            [
+              625,
+              406
+            ],
+            [
+              625,
+              577
+            ],
+            [
+              430,
+              577
+            ]
+          ],
+          "label": [
+            532,
+            620
+          ]
+        },
+        {
+          "element": "HL-CA-CEREMONY-OFFLINE-CSR",
+          "from": "HL-CA-CEREMONY-CUSTODIAN",
+          "to": "HL-CA-CEREMONY-ROOT",
+          "points": [
+            [
+              1085,
+              289
+            ],
+            [
+              1160,
+              289
+            ],
+            [
+              1160,
+              321
+            ],
+            [
+              1280,
+              321
+            ]
+          ],
+          "label": [
+            1178,
+            272
+          ],
+          "labelMoved": true
+        },
+        {
+          "element": "HL-CA-CEREMONY-OFFLINE-RETURN",
+          "from": "HL-CA-CEREMONY-ROOT",
+          "to": "HL-CA-CEREMONY-CUSTODIAN",
+          "points": [
+            [
+              1280,
+              380
+            ],
+            [
+              1180,
+              380
+            ],
+            [
+              1180,
+              410
+            ],
+            [
+              1085,
+              410
+            ]
+          ],
+          "label": [
+            1185,
+            435
+          ],
+          "labelMoved": true
+        },
+        {
+          "element": "HL-CA-CEREMONY-ROOT-PUBLICATION",
+          "from": "HL-CA-CEREMONY-CUSTODIAN",
+          "to": "HL-CA-CEREMONY-PUBLICATION",
+          "points": [
+            [
+              890,
+              417
+            ],
+            [
+              890,
+              677
+            ]
+          ],
+          "label": [
+            895,
+            652
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 # Software intake
 
-> **Implementation reference.** The [SysML v2 foundation](../../../../architecture/README.md)
-> owns current modeled design intent. The examples below describe the existing proxy implementation;
-> their detailed behavior is not yet incorporated into that new model baseline.
+> The [SysML v2 architecture](../../../../architecture/README.md) owns the reusable service boundary
+> and selected deployment example. The implementation and verification references below record
+> current behavior and remaining qualification.
 
 Software intake gives connected hosts in every tier a controlled route to package
 repositories, images and update sources. A policy proxy restricts destinations;
@@ -13,13 +13,15 @@ artifact or replaces a retained repository mirror.
 
 <a id="figure-software-intake-context"></a>
 
-![Software Intake reference cache pair, shared listener, update clients and approved upstreams](../../../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg)
+![Logical Software Intake boundary with update clients, shared listener, policy proxy, disposable cache and approved sources](../../../../architecture/generated/software-intake/SoftwareIntakeLogicalView.svg)
 
-*Figure: The Stage 1 reference product view shows the two cache guests, their separate volumes,
-the shared active-owner listener and the approved client-to-upstream boundary. Consult the
-[logical contract](../../../../architecture/models/software-intake/SoftwareIntakeLogicalArchitecture.sysml)
-for the reusable service boundary and the [system overview](../../../../architecture/README.md)
-for its place in Homelab.*
+*Figure: Separately owned update clients connect to the Tier 2 listener. The listener connects
+to the policy proxy, which accesses approved sources and disposable response storage. The
+connections show the access points in the [logical contract](../../../../architecture/models/software-intake/SoftwareIntakeLogicalArchitecture.sysml).
+Clients retain responsibility for artifact verification and approval.*
+
+Use the [Stage 1 reference pair](../../../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg)
+to review the two cache guests, per-guest volumes and shared active-owner listener.
 
 **Implementation reference:** requests target the proxy interface, not other Tier 2 services.
 The [Squid policy template](../../../../tier-2/ansible/roles/cache_proxy/templates/squid.conf.j2)

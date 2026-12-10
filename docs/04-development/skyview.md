@@ -1,8 +1,8 @@
 # Homelab model in SkyView
 
-Open [SkyView](http://127.0.0.1:8081) and choose **Homelab architecture (historical view review)**
-in **Default workspace**. The project root contains the Homelab tree, including
-`architecture/`, `docs/`, `AGENTS.md` and the implementation folders.
+Open [SkyView](http://127.0.0.1:8081) in **Default workspace** and choose the current
+**Homelab architecture** import. A review snapshot may have a descriptive suffix in its name.
+The project root contains `architecture/`, `docs/`, `AGENTS.md` and the implementation folders.
 
 1. For **System Overall**, expand **architecture → models**, then **HomelabLogicalArchitecture.sysml → Diagrams**.
    Choose **Homelab | System overall**. Use **Fit diagram to window** to see all tiers and offline custody.
@@ -12,8 +12,15 @@ in **Default workspace**. The project root contains the Homelab tree, including
    use **models → platform → PlatformConfiguration.sysml → Diagrams**.
 4. For the [Stage 1 proxy pair](../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg), use
    **models → software-intake → SoftwareIntakeProductArchitecture.sysml → Diagrams**.
-   Select **Software Intake | Controlled proxy pair**. For boot trust and recovery, open
-   **models → platform → PlatformBootIntegrity.sysml** in **Code**.
+   Select **Stage 1 | Software Intake reference deployment**.
+5. For [reusable Software Intake roles](../../architecture/generated/software-intake/SoftwareIntakeLogicalView.svg),
+   use **models → software-intake → SoftwareIntakeLogicalArchitecture.sysml → Diagrams**.
+   For boot trust and recovery, open **models → platform → PlatformBootIntegrity.sysml** in **Code**.
+6. Under **models → trust**, open the **Diagrams** branch of `HomelabHsmAccess.sysml`,
+   `HomelabUsbHsm.sysml`, or `HomelabOfflineCertificateAuthority.sysml` for the
+   [focused trust views](../08-reference/capabilities/08-cryptography/README.md#focused-trust-views).
+7. Under **models → service-access → HomelabRuntimeTrust.sysml → Diagrams**, open
+   **Trust | Service certificates and client peer verification** for the separate runtime path.
 
 `architecture/models/views/HomelabViews.sysml` contains the native viewpoint and view declarations. Opening
 its automatic **Model diagram** shows those declarations; the saved architecture overview belongs

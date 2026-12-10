@@ -60,10 +60,11 @@ plus the three Ceph host-service, Proxmox and physical-host roles. It creates no
 The [configuration layout](../scripts/skyview/HomelabConfiguration.views.json) selects the reusable
 parameter contracts; worker and per-host OSD counts remain unknown in the selected baseline.
 
-Open [SkyView](http://127.0.0.1:8081) and choose **Homelab architecture (historical view review)**.
+Open [SkyView](http://127.0.0.1:8081) and choose the current **Homelab architecture** import.
 System Overall opens by default. The [project-tree guide](../docs/04-development/skyview.md) locates
-three-host placement, reusable configuration design and the owning files. Review the
-[controlled proxy pair](../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg) before deploying Stage 1.
+the owning files and saved views. Review the [controlled proxy pair](generated/software-intake/SoftwareIntakeControlledProxyPair.svg)
+before deploying Stage 1. Follow [Trust and cryptography](../docs/08-reference/capabilities/08-cryptography/README.md#focused-trust-views)
+for the HSM client, USB provider and offline CA views.
 Use the [historical figure register](../docs/engineering/legacy-migration.md#november-27-figure-coverage)
 to trace each November 27 figure and find its remaining model or view work.
 Use the prepared project bundle described in the
@@ -81,7 +82,8 @@ native validation, configuration screening, publication and the live snapshot se
 | --- | --- |
 | Operating purpose and platform boundary | [Concept](models/HomelabConcept.sysml), [System Overall source](models/HomelabLogicalArchitecture.sysml) |
 | Shared hosting, network boundaries and Lab ownership | [Platform roles](models/platform/PlatformLogicalArchitecture.sysml), [network admission](models/platform/HomelabNetworkPolicy.sysml), [Lab environments](models/lab-environments/HomelabLabEnvironmentSpecification.sysml) |
-| Service use and trusted access | [Published service access](models/service-access/HomelabServiceAccess.sysml), [certificate enrollment](models/trust/HomelabCertificateEnrollment.sysml), [secret access](models/trust/HomelabSecretAccess.sysml) |
+| Service use and trusted access | [Published service access](models/service-access/HomelabServiceAccess.sysml), [certificate enrollment](models/trust/HomelabCertificateEnrollment.sysml), [service TLS identity](models/service-access/HomelabRuntimeTrust.sysml), [secret access](models/trust/HomelabSecretAccess.sysml) |
+| Key providers and offline root custody | [HSM client access](models/trust/HomelabHsmAccess.sysml), [USB HSM](models/trust/HomelabUsbHsm.sysml), [offline CA ceremony](models/trust/HomelabOfflineCertificateAuthority.sysml) |
 | Approved supply, change and actual release outcome | [Software intake](models/software-intake/SoftwareIntakeUseCases.sysml), [guarded change](models/change-management/HomelabChangeFunctionalArchitecture.sysml), [artifact supply](models/software-delivery/HomelabArtifactSupply.sysml), [release feedback](models/software-delivery/HomelabDeliveryIntegration.sysml) |
 | Independent operations and Control recovery | [Capability roles](models/HomelabCapabilityArchitecture.sysml), [trust and evidence](models/trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml), [Control write coverage](models/resilience/HomelabControlWriteCoverage.sysml), [recovery requirements](models/resilience/HomelabRecoveryRequirements.sysml) |
 

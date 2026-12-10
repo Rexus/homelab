@@ -1,5 +1,6 @@
 """Architecture abstractions and deployment pictures retain their source contracts."""
 
+import json
 import re
 import unittest
 import xml.etree.ElementTree as ET
@@ -25,7 +26,125 @@ def guest_names(groups):
     return {name for group in groups.values() for name in (group.get("hosts") or {})}
 
 
+def after_figure(text, figure):
+    """Skip the outer link when an image also opens its full-size asset."""
+    remainder = text[figure.end():]
+    if figure[2] and text[figure.start() - 1:figure.start()] == "[":
+        remainder = re.sub(r"^\]\([^)]+\)", "", remainder, count=1)
+    return remainder.lstrip()
+
+
 class DeploymentViews(unittest.TestCase):
+    def test_stage_one_and_operations_share_the_focused_proxy_pair_view(self):
+        relative_svg = "../../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg"
+        for relative in (
+            "03-deployment/stage-01-software-intake/README.md",
+            "05-operations/02-software-intake/README.md",
+        ):
+            with self.subTest(page=relative):
+                page = (DOCS / relative).read_text(encoding="utf-8")
+                figure = FIGURES.search(page)
+                self.assertIsNotNone(figure)
+                self.assertEqual(figure[2], relative_svg)
+                self.assertEqual(page[figure.start() - 1:figure.start()], "[")
+                self.assertTrue(page[figure.end():].startswith(f"]({relative_svg})"))
+
+    def test_proxy_pair_view_keeps_visible_guest_parts_and_request_layout(self):
+        selection_file = UPSTREAM / "scripts/skyview/SoftwareIntakeProxyPair.views.json"
+        selection = json.loads(selection_file.read_text(encoding="utf-8"))
+        view = next(view for view in selection["views"] if view["id"] == "controlled-proxy-pair")
+        layout = {node["element"]: node for node in view["nodes"]}
+        svg_file = UPSTREAM / "architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg"
+        svg = ET.parse(svg_file).getroot()
+        self.assertEqual(svg.get("data-view-id"), view["id"])
+        rendered = {node.get("data-model"): node for node in svg.iter() if node.get("data-model")}
+        relationships = {(edge.get("data-from"), edge.get("data-to")): edge
+                         for edge in svg.iter() if edge.get("data-relation")}
+
+        def visible_label(element):
+            return " ".join(text.text or "" for text in element.iter("{http://www.w3.org/2000/svg}text"))
+
+        def center_x(node):
+            return node["x"] + node["width"] / 2
+
+        vip_id = "HL-PRODUCT-CACHE-LISTENER"
+        vip = layout[vip_id]
+        clients = layout["HL-PRODUCT-CACHE-CLIENTS"]
+        first, second = (layout[f"HL-PRODUCT-CACHE-{slot}"] for slot in (1, 2))
+        self.assertIn("Cache VIP", visible_label(rendered[vip_id]))
+        self.assertEqual(center_x(vip), center_x(clients))
+        self.assertLessEqual(vip["y"] + vip["height"], clients["y"])
+        self.assertEqual(center_x(first), center_x(second))
+        self.assertLessEqual(first["y"] + first["height"], second["y"])
+
+        for slot in (1, 2):
+            with self.subTest(guest=f"cache-{slot}"):
+                guest_id = f"HL-PRODUCT-CACHE-{slot}"
+                squid_id = f"HL-PRODUCT-SQUID-{slot}"
+                volume_id = f"HL-PRODUCT-CACHE-{slot}-DISK"
+                self.assertLessEqual(vip["x"] + vip["width"], layout[guest_id]["x"])
+                self.assertIn(f"cache-{slot}", visible_label(rendered[guest_id]))
+                self.assertIn("Squid", visible_label(rendered[squid_id]))
+                self.assertIn("scsi1", visible_label(rendered[volume_id]))
+                self.assertIn("/var/spool/squid", visible_label(rendered[volume_id]))
+                for child in (squid_id, volume_id):
+                    self.assertEqual(layout[child]["parent"], guest_id)
+                    self.assertEqual(rendered[child].get("data-parent"), guest_id)
+
+                for label, parent_id in (("keepalived", guest_id), ("Cached content", volume_id)):
+                    matching = [identity for identity, node in rendered.items()
+                                if node.get("data-parent") == parent_id
+                                and label.casefold() in visible_label(node).casefold()]
+                    self.assertEqual(len(matching), 1, f"{label} visible under {parent_id}")
+                    self.assertEqual(layout[matching[0]]["parent"], parent_id)
+
+                cache_io = relationships[squid_id, volume_id]
+                self.assertEqual(cache_io.get("data-kind"), "connection")
+                self.assertIn("Cache I/O", visible_label(cache_io))
+
+    def test_trust_guides_show_focused_views_and_keep_historical_details(self):
+        cryptography = "08-reference/capabilities/08-cryptography"
+        cases = (
+            ("03-deployment/stage-02-trust/procedures/pkcs11-remoting.md",
+             "HomelabHsmAccess.svg", "hsm-client-path", "pkcs11-provider-placement.svg"),
+            (f"{cryptography}/04-usb-hsm.md",
+             "HomelabUsbHsm.svg", "usb-hsm-internals", "usb-key-service-context.svg"),
+            (f"{cryptography}/01-certificate-authority.md",
+             "HomelabOfflineCertificateAuthority.svg", "offline-ca-ceremony", 'id="figure-root-signing-exchange"'),
+            ("08-reference/capabilities/04-hosting/01-runtime.md",
+             "HomelabRuntimeTrust.svg", "runtime-service-trust", "boot-integrity-key-protection.svg"),
+        )
+        for guide, svg_name, view_id, companion in cases:
+            with self.subTest(guide=guide):
+                document = DOCS / guide
+                text = document.read_text(encoding="utf-8")
+                targets = re.findall(r"\[!\[[^\]\n]+\]\(([^)]+)\)\]\(\1\)", text)
+                owner = "service-access" if view_id == "runtime-service-trust" else "trust"
+                expected = UPSTREAM / "architecture/generated" / owner / svg_name
+                self.assertIn(expected.resolve(), [(document.parent / target).resolve() for target in targets])
+                self.assertEqual(ET.parse(expected).getroot().get("data-view-id"), view_id)
+                self.assertIn(companion, text)
+
+    def test_usb_hsm_offline_custody_is_outside_the_tier_boundary(self):
+        sidecar = UPSTREAM / "scripts/skyview/HomelabUsbHsm.views.json"
+        view = next(item for item in json.loads(sidecar.read_text(encoding="utf-8"))["views"]
+                    if item["id"] == "usb-hsm-internals")
+        boundaries = {item["id"]: item for item in view["boundaries"]}
+        tier = boundaries["tier-0"]
+        custody = boundaries["independent-custody"]
+        self.assertFalse(custody.get("parent"))
+        self.assertTrue(custody["x"] >= tier["x"] + tier["width"] or
+                        custody["y"] >= tier["y"] + tier["height"])
+
+        published = UPSTREAM / "architecture/generated/trust/HomelabUsbHsm.svg"
+        elements = list(ET.parse(published).getroot().iter())
+        node = next(element for element in elements if element.get("data-model") == "HL-USB-HSM-RECOVERY")
+        self.assertEqual(node.get("data-parent"), custody["id"])
+        for relation in ("HL-USB-HSM-INDEPENDENT-RECOVERY", "HL-USB-HSM-API-RECOVERY"):
+            edge = next(element for element in elements if element.get("data-relation") == relation)
+            self.assertEqual(edge.get("data-kind"), "dependency")
+            self.assertEqual(edge.get("data-to"), node.get("data-model"))
+
     def test_logging_layout_separates_intake_nas_backup_and_offline_custody(self):
         svg = ET.parse(LOGGING_SVG).getroot()
         namespace = {'svg': 'http://www.w3.org/2000/svg'}
@@ -229,7 +348,7 @@ class DeploymentViews(unittest.TestCase):
                 first_table = re.search(r"(?m)^\|", page)
                 if first_table:
                     self.assertLess(figure.start(), first_table.start())
-                caption = page[figure.end():].lstrip().splitlines()[0]
+                caption = after_figure(page, figure).splitlines()[0]
                 self.assertRegex(caption, r"^(?:\*\*[^*]+:\*\* )?\*Figure(?: \d+ -|:) ")
 
     def test_architecture_diagrams_use_roles_not_site_guest_keys(self):
@@ -246,7 +365,7 @@ class DeploymentViews(unittest.TestCase):
         for document in (DOCS / "03-deployment").rglob("*.md"):
             content = document.read_text()
             for fence in FIGURES.finditer(content):
-                caption = content[fence.end():].lstrip().split("\n\n", 1)[0]
+                caption = after_figure(content, fence).split("\n\n", 1)[0]
                 self.assertRegex(caption, r"^\*\*(?:IaC(?: / (?:Ceremony|Integration|Approval))?|Manual|Integration|Workflow|Design view):\*\*", str(document))
                 paths = LINKS.findall(caption)
                 self.assertTrue(paths, str(document))

@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1380 914" role="img" aria-labelledby="title" data-view-id="usb-hsm-internals">
+<title id="title">USB HSM | Provider placement and access options</title>
+<metadata>renderer=skyview-svg-12; source-sha256=21e6ad3a2cbfc299f25063e776a3ea0259394087ce4f40462642ec78884f2544; view-sha256=eb4f55732562104e80fb57df8244d8549855d81d6287353ec04d55e1b0458168</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1380" height="914" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="tier-0" data-boundary-kind="tier" data-parent=""><title>Layout annotation: Tier 0</title>
+<rect x="322" y="35" width="1030" height="685" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="837" y="58" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 0</text></g>
+<g data-boundary="online-services" data-boundary-kind="group" data-parent="tier-0"><title>Layout annotation: Connected key services</title>
+<rect x="333" y="76" width="1005" height="635" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="835.5" y="99" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Connected key services</text></g>
+<g data-boundary="access-options" data-boundary-kind="group" data-parent="online-services"><title>Layout annotation: Consumer integration options</title>
+<rect x="343" y="111" width="425" height="591" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="555.5" y="134" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Consumer integration options</text></g>
+<g data-model="HL-USB-HSM-ACCESS-PROFILE" data-parent="access-options"><title>HomelabUsbHsm::UsbKeyAccessProfile</title>
+<g transform="translate(368 151)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 374 64" width="374" height="64"><title>HomelabUsbHsm::UsbKeyAccessProfile</title><rect class="diagram-card-outline" x=".75" y=".75" width="372.5" height="62.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part def»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">UsbKeyAccessProfile</text></svg></g></g>
+<g data-model="HL-USB-HSM-DIRECT" data-parent="access-options"><title>HomelabUsbHsm::Direct PKCS#11</title>
+<g transform="translate(368 257)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 374 64" width="374" height="64"><title>HomelabUsbHsm::Direct PKCS#11</title><rect class="diagram-card-outline" x=".75" y=".75" width="372.5" height="62.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part def»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Direct PKCS#11</text></svg></g></g>
+<g data-model="HL-USB-HSM-API" data-parent="access-options"><title>HomelabUsbHsm::Optional signing API</title>
+<g transform="translate(368 399)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 374 284" width="374" height="284"><title>HomelabUsbHsm::Optional signing API</title><rect class="diagram-card-paper" x=".75" y=".75" width="372.5" height="282.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H369.5 A3 3 0 0 1 372.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="372.5" height="282.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part def»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Optional signing API</text></svg></g></g>
+<g data-model="HL-USB-HSM-API-STATE" data-parent="HL-USB-HSM-API"><title>HomelabUsbHsm::Optional signing API::Signing API state</title>
+<g transform="translate(395 604)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 318 63" width="318" height="63"><title>HomelabUsbHsm::Optional signing API::Signing API state</title><rect class="diagram-card-outline" x=".75" y=".75" width="316.5" height="61.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Signing API state</text></svg></g></g>
+<g data-model="HL-USB-HSM-API-POLICY" data-parent="HL-USB-HSM-API"><title>HomelabUsbHsm::Optional signing API::Signing API policy</title>
+<g transform="translate(395 462)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 318 63" width="318" height="63"><title>HomelabUsbHsm::Optional signing API::Signing API policy</title><rect class="diagram-card-outline" x=".75" y=".75" width="316.5" height="61.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Signing API policy</text></svg></g></g>
+<g data-model="HL-USB-HSM-API-AUDIT" data-parent="HL-USB-HSM-API"><title>HomelabUsbHsm::Optional signing API::Protected audit logging</title>
+<g transform="translate(395 532)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 318 65" width="318" height="65"><title>HomelabUsbHsm::Optional signing API::Protected audit logging</title><rect class="diagram-card-outline" x=".75" y=".75" width="316.5" height="63.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Protected audit logging</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProtectedLogging</text></svg></g></g>
+<g data-model="HL-USB-HSM-MEMBER" data-parent="online-services"><title>HomelabUsbHsm::Pinned provider member</title>
+<g transform="translate(859 139)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 398" width="464" height="398"><title>HomelabUsbHsm::Pinned provider member</title><rect class="diagram-card-paper" x=".75" y=".75" width="462.5" height="396.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H459.5 A3 3 0 0 1 462.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="462.5" height="396.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part def»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Pinned provider member</text><path d="M1 44 H463" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Middleware executes on the qualified host. A dedicated VM requires the actual</text></svg></g></g>
+<g data-model="HL-USB-HSM-HOST" data-parent="HL-USB-HSM-MEMBER"><title>HomelabUsbHsm::Pinned provider member::Provider host</title>
+<g transform="translate(885 218)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 100" width="412" height="100"><title>HomelabUsbHsm::Pinned provider member::Provider host</title><rect class="diagram-card-paper" x=".75" y=".75" width="410.5" height="98.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H407.5 A3 3 0 0 1 410.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="410.5" height="98.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Provider host</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: UsbProviderHost</text><path d="M1 59 H411" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">usb : UsbAttachment</text><rect class="diagram-card-port" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="406" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-USB-HSM-TOKEN" data-parent="HL-USB-HSM-MEMBER"><title>HomelabUsbHsm::Pinned provider member::Local USB HSM</title>
+<g transform="translate(885 382)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 138" width="412" height="138"><title>HomelabUsbHsm::Pinned provider member::Local USB HSM</title><rect class="diagram-card-paper" x=".75" y=".75" width="410.5" height="136.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H407.5 A3 3 0 0 1 410.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="410.5" height="136.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Local USB HSM</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: UsbHsm</text><rect class="diagram-card-port" x="1" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="406" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-USB-HSM-TOKEN-PERMISSIONS" data-parent="HL-USB-HSM-TOKEN"><title>HomelabUsbHsm::Pinned provider member::Local USB HSM::Token permissions</title>
+<g transform="translate(912 459)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 355 53" width="355" height="53"><title>HomelabUsbHsm::Pinned provider member::Local USB HSM::Token permissions</title><rect class="diagram-card-outline" x=".75" y=".75" width="353.5" height="51.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Token permissions</text></svg></g></g>
+<g data-model="HL-USB-HSM-ALTERNATES" data-parent="online-services"><title>HomelabUsbHsm::USB key service integration::Other pinned members</title>
+<g transform="translate(859 565)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 76" width="464" height="76"><title>HomelabUsbHsm::USB key service integration::Other pinned members</title><rect class="diagram-card-outline" x=".75" y=".75" width="462.5" height="74.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Other pinned members</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: Pinned provider member</text></svg></g></g>
+<g data-boundary="independent-custody" data-boundary-kind="group" data-parent=""><title>Layout annotation: Independent recovery</title>
+<rect x="846" y="743" width="478" height="118" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1085" y="766" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Independent recovery</text></g>
+<g data-model="HL-USB-HSM-RECOVERY" data-parent="independent-custody"><title>HomelabUsbHsm::USB key service integration::Offline custody</title>
+<g transform="translate(859 779)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 69" width="450" height="69"><title>HomelabUsbHsm::USB key service integration::Offline custody</title><rect class="diagram-card-outline" x=".75" y=".75" width="448.5" height="67.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Offline custody</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: HomelabLogicalArchitecture::RecoveryCustody</text></svg></g></g>
+<g data-model="HL-USB-HSM-CONSUMER" data-parent=""><title>HomelabUsbHsm::USB key service integration::Authorized consumer</title>
+<g transform="translate(20 158)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 126" width="236" height="126"><title>HomelabUsbHsm::USB key service integration::Authorized consumer</title><rect class="diagram-card-outline" x=".75" y=".75" width="234.5" height="124.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Authorized consumer</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: AuthorizedKeyConsumer</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-USB-HSM-CONSUMER-PROFILE" data-kind="dependency" data-from="HL-USB-HSM-CONSUMER" data-to="HL-USB-HSM-ACCESS-PROFILE"><title>HomelabUsbHsm::Select one profile</title><polyline class="relationship-line" points="256,180 368,180 "/>
+<text x="312" y="163" class="relationship-label">Select one profile</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-USB-HSM-DIRECT-PROVIDER" data-kind="dependency" data-from="HL-USB-HSM-DIRECT" data-to="HL-USB-HSM-MEMBER"><title>HomelabUsbHsm::Pinned PKCS#11</title><polyline class="relationship-line" points="742,307 859,307 "/>
+<text x="801" y="286" class="relationship-label">Pinned PKCS#11</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-USB-HSM-API-PROVIDER" data-kind="dependency" data-from="HL-USB-HSM-API" data-to="HL-USB-HSM-MEMBER"><title>HomelabUsbHsm::Qualified key provider</title><polyline class="relationship-line" points="742,462 859,462 "/>
+<text x="802" y="442" class="relationship-label">Qualified key provider</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-USB-HSM-ATTACHMENT" data-kind="connection" data-from="HL-USB-HSM-HOST" data-to="HL-USB-HSM-TOKEN"><title>HomelabUsbHsm::Pinned provider member::USB attachment</title><polyline class="relationship-line" points="1297,302 1304,302 1304,451 1297,451 "/>
+<path class="relationship-label-leader" d="M1304 354.5 L1282.5 354.5"/>
+<text x="1224" y="358" class="relationship-label">USB attachment</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-USB-HSM-INDEPENDENT-RECOVERY" data-kind="dependency" data-from="HL-USB-HSM-MEMBER" data-to="HL-USB-HSM-RECOVERY"><title>HomelabUsbHsm::Independent key recovery</title><polyline class="relationship-line" points="1323,499 1342,499 1342,815 1309,815 "/>
+<text x="1229" y="736" class="relationship-label">Independent key recovery</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-USB-HSM-API-RECOVERY" data-kind="dependency" data-from="HL-USB-HSM-API" data-to="HL-USB-HSM-RECOVERY"><title>HomelabUsbHsm::Separate API recovery</title><polyline class="relationship-line" points="534,683 534,815 859,815 "/>
+<text x="695" y="797" class="relationship-label">Separate API recovery</text></g>
+</svg>

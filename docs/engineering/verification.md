@@ -9,6 +9,7 @@ claims. This foundation supplies design intent and a verification plan; it does 
 - [Current requirement coverage](#current-requirement-coverage)
 - [Configuration screening](#configuration-screening)
 - [Scenario coverage](#scenario-coverage)
+  - [Trust authorization and custody](#trust-authorization-and-custody)
 - [Evidence and baselines](#evidence-and-baselines)
 - [Next validation increment](#next-validation-increment)
 
@@ -185,6 +186,21 @@ not establish the separate denial/authenticity cases; denied-CONNECT fixtures do
 The management-computer clone use case and Homelab owner walkthrough also remain validation intent.
 A dependency recording scenario coverage is not validation evidence. Preserve these distinctions when
 adding executable bindings or reporting coverage.
+
+### Trust authorization and custody
+
+The native cases own the assessment intent. Record the selected endpoint or issuer, trust identity,
+procedure and exact outcome when exercising these cases. Fixture results cover only their declared inputs.
+
+| Scope | Native case | Planned acceptance evidence |
+| --- | --- | --- |
+| Restricted PKCS#11 access | [`HL-VC-HSM-REMOTE-ACCESS`](../../architecture/models/trust/HomelabHsmAccess.sysml) | Qualify the declared endpoint, host pin, token and original key. Observe rejection of a wrong identity or key, and the client's response to an uncertain operation after disconnect. |
+| Optional signing API | [`HL-VC-USB-SIGNING-API`](../../architecture/models/trust/HomelabUsbHsm.sysml) | For the selected API, observe authorized signing, denial without signature, and audit correlation to the exact caller, key and operation. Qualify state recovery separately from device key custody. |
+| Offline subordinate ceremony | [`HL-VC-OFFLINE-CA-CEREMONY`](../../architecture/models/trust/HomelabOfflineCertificateAuthority.sysml) | Exercise the selected issuer's CSR and approved root, swap issuer/request or returned chain, and observe refusal before installation. Verify the public handoff and independent trust and custody. |
+| Service TLS identity | [`HL-VC-TLS-SERVICE-PEER`](../../architecture/models/service-access/HomelabRuntimeTrust.sysml) | Correlate the issued leaf, active endpoint and peer finding with the same access request and session. Observe refusal for stale or mismatched evidence and for untrusted peers. Verify that pending/refused enrollment supplies no candidate active leaf. |
+
+The [implementation bindings](implementation-binding.md#initial-bindings) locate configuration,
+operating checks and candidate fixtures. Site acceptance for these cases is planned.
 
 ## Evidence and baselines
 

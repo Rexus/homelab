@@ -18,7 +18,8 @@ refresh records are retained for comparison.
 Native files under `architecture/models/` own design intent and typed relationships. The versioned
 [overview layout](../../scripts/skyview/Homelab.views.json),
 [placement layout](../../scripts/skyview/HomelabPlacement.views.json),
-[configuration layout](../../scripts/skyview/HomelabConfiguration.views.json) and
+[configuration layout](../../scripts/skyview/HomelabConfiguration.views.json),
+[logical intake layout](../../scripts/skyview/SoftwareIntakeLogicalView.views.json) and
 [proxy-pair layout](../../scripts/skyview/SoftwareIntakeProxyPair.views.json) select those same native identities.
 They may position elements and add tier frames; they must not invent relationships or duplicate obligations.
 Native view usages record viewpoints and exposed subjects. SkyView uses its default colours and
@@ -31,7 +32,12 @@ native view filters.
 | `system-overall` | `HL-VIEW-OVERALL` | [HomelabSystemOverall.svg](../../architecture/generated/HomelabSystemOverall.svg) | How do the modeled capabilities and controlled supply relate? |
 | `three-host-placement` | `HL-VIEW-PLACEMENT` | [HomelabThreeHostPlacement.svg](../../architecture/generated/HomelabThreeHostPlacement.svg) | Where are the declared KaaS and selected Control stateful members allocated across the three hosts? |
 | `configuration-design` | `HL-VIEW-CONFIGURATION` | [HomelabConfigurationDesign.svg](../../architecture/generated/HomelabConfigurationDesign.svg) | Which independent counts, placement vectors and resilience predicates define an eligible configuration? |
-| `controlled-proxy-pair` | `HL-VIEW-CONTROLLED-PROXY-PAIR` | [SoftwareIntakeControlledProxyPair.svg](../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg) | How do approved clients and upstreams connect to the Stage 1 reference cache pair? |
+| `software-intake-logical` | `HL-VIEW-SOFTWARE-INTAKE-LOGICAL` | [SoftwareIntakeLogicalView.svg](../../architecture/generated/software-intake/SoftwareIntakeLogicalView.svg) | Which reusable roles and interfaces provide controlled retrieval? |
+| `controlled-proxy-pair` | `HL-VIEW-CONTROLLED-PROXY-PAIR` | [SoftwareIntakeControlledProxyPair.svg](../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg) | How do clients reach the Cache VIP, and where do Squid, keepalived and the local cache volumes run in the Stage 1 example? |
+| `hsm-client-path` | `HL-VIEW-HSM-CLIENT-PATH` | [HomelabHsmAccess.svg](../../architecture/generated/trust/HomelabHsmAccess.svg) | How does an authorized client reach a host-bound PKCS#11 provider? |
+| `usb-hsm-internals` | `HL-VIEW-USB-HSM-INTERNALS` | [HomelabUsbHsm.svg](../../architecture/generated/trust/HomelabUsbHsm.svg) | Where do the signing API, hardware provider and protected key operations sit in the USB HSM design? |
+| `offline-ca-ceremony` | `HL-VIEW-OFFLINE-CA-CEREMONY` | [HomelabOfflineCertificateAuthority.svg](../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg) | What crosses the offline root boundary during subordinate enrollment? |
+| `runtime-service-trust` | `HL-VIEW-RUNTIME-SERVICE-TRUST` | [HomelabRuntimeTrust.svg](../../architecture/generated/service-access/HomelabRuntimeTrust.svg) | How does the client verify the identity presented by the serving endpoint after enrollment? |
 
 Deployment, development and operations guides link these stable files using relative Markdown links.
 For example, from a file directly under `docs/04-development/`:
@@ -141,10 +147,15 @@ runs locally. Hosted CI is unconfigured.
 ## Use SkyView
 
 Open the local [SkyView workbench](http://127.0.0.1:8081), choose **Add project → Upload ZIP**, and import
-`.tmp/skyview/Homelab.skyview.zip` as **Homelab architecture (historical view review)**. The upload creates
-an independent project and opens System Overall by default. The [project-tree guide](../04-development/skyview.md)
-locates the saved views at their repository paths. Keep older review snapshots while they are
-still useful for comparison or for recovering a proposal.
+`.tmp/skyview/Homelab.skyview.zip`. The upload defaults to **Homelab architecture** and opens System
+Overall. Give a review import a descriptive name so it is easy to distinguish from earlier snapshots.
+The [project-tree guide](../04-development/skyview.md) locates the saved views at their repository
+paths. Keep earlier snapshots while they are useful for comparison or recovering a proposal.
+
+Use the logical intake view in capability references and the realization view in deployment and
+operations. When replacing an earlier figure, compare its reading order, named elements, connections
+and navigation. Link the historical figure from the owning guide when the current SkyView export
+cannot carry forward its annotations or drill-down links.
 
 Save layout changes through SkyView and export its sidecar. Reconcile only the proposed layout into
 the owning selection file, review model identity/relationship fidelity, then republish. Exported source

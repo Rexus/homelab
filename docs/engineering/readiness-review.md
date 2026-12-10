@@ -63,6 +63,20 @@ acceptance. Runtime enforcement requires the planned assessments.
 
 ## Current verification gates
 
+On 2026-12-10, the pinned v0.9.0 publication gate validated all 41 native
+sources with zero project or library findings. Selected three-host screening passed and the gate
+generated all 10 SVGs. The model fingerprint is `65dd194041da4006046184dc28f900018290439ecbb521f4cbdb21282652bbb2`.
+The [publication manifest](../../architecture/generated/manifest.json) records the source, layout,
+tool and output identities. The [reproduction gate](publication.md#publish-and-check) uses the
+same pinned inputs. The local `.tmp/skyview/` reports retain the native and selected-configuration
+attempts. Four isolated OpenBao/HSM source and policy tests passed on AlmaLinux.
+
+The [trust cases](verification.md#trust-authorization-and-custody) identify the planned site checks for
+TLS access, the offline CA handoff, PKCS#11 remoting and optional signing. Hosted publication CI remains
+open. Site enforcement, commissioning and recovery still require their own evidence.
+
+### Earlier publication and review snapshots
+
 On 2026-12-06, the full `publish --check` gate passed with the pinned SkyView v0.9.0 executable.
 It validated all 36 SysML files with zero project or library findings, passed all nine selected
 three-host predicates and the declared placement checks, and reproduced the four default-colour

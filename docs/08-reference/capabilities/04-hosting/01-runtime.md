@@ -73,10 +73,20 @@ The VM boundary in the hosting figure is also a boot and recovery boundary. Perm
 combine a signed boot chain, a unique machine key-protection identity, authenticated service
 connections and restricted administration. These controls protect different parts of the system.
 
-<a id="figure-boot-integrity"></a>
+<a id="figure-runtime-service-trust"></a>
 
-Read the native [Boot integrity and recovery model](../../../../architecture/models/platform/PlatformBootIntegrity.sysml)
-for signed-boot admission, optional TPM-enrolled volume unlock and the planned restore checks.
+[![The PKI issuer supplies the leaf and chain that the service presents to the client](../../../../architecture/generated/service-access/HomelabRuntimeTrust.svg)](../../../../architecture/generated/service-access/HomelabRuntimeTrust.svg)
+
+*Figure: The service installs the issued leaf and chain at its TLS endpoint. The client
+checks the presented identity against the requested service name and accepted trust. The HSM
+option protects the issuer key used during enrollment, and the offline root authorizes the issuer
+through a separate ceremony.* [Native runtime trust model](../../../../architecture/models/service-access/HomelabRuntimeTrust.sysml).
+
+The original layered figure below keeps the boot, storage and recovery controls in context.
+The [boot integrity and recovery model](../../../../architecture/models/platform/PlatformBootIntegrity.sysml)
+owns signed-boot admission, optional TPM-enrolled volume unlock and the planned restore checks.
+
+<a id="figure-boot-integrity"></a>
 
 ![Boot integrity, authenticated services and protected key custody](../../diagrams/boot-integrity-key-protection.svg)
 

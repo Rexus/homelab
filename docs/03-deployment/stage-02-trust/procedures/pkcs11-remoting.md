@@ -10,7 +10,7 @@ remote binding below. An existing issuer needs a qualified migration. Complete t
 
 <a id="figure-1-restricted-provider-remoting"></a>
 
-![Pinned SSH provider endpoints and host-bound USB tokens](../../../08-reference/diagrams/pkcs11-provider-placement.svg)
+[![Restricted PKCS#11 paths from an existing client to its selected provider and assigned token](../../../../architecture/generated/trust/HomelabHsmAccess.svg)](../../../../architecture/generated/trust/HomelabHsmAccess.svg)
 
 **IaC:** **Figure 1: Restricted provider remoting.** The existing [HSM VM inputs](../../../../tier-0/terraform/deployments/hsm/terraform.tfvars.example)
 own `hsm-1/2` and native USB attachment. The [server play](../../../../tier-0/ansible/playbooks/deployment/hsm-remote.yml),
@@ -18,8 +18,14 @@ own `hsm-1/2` and native USB attachment. The [server play](../../../../tier-0/an
 [role](../../../../tier-0/ansible/roles/hsm_remote) configure native transport on these accepted hosts/accounts.
 This two-backend view creates no client VM, key copies or shared session state. Larger selected pools
 retain one approved physical token and endpoint per host.
-The client stays in its existing permitted network; the provider interfaces use `cryptography`.
-Physical hosts remain visible because each USB mapping binds its token to that host.
+The client stays in its existing permitted network. Its selected p11-kit module uses one pinned
+SSH endpoint for that session. The provider interfaces use `cryptography`, and each VM accesses
+only its assigned USB token on the corresponding physical host. These paths do not grant network
+permission, send requests to both endpoints, or automatically replay an interrupted operation.
+Offline custody retains the original-key backup and approved public-key record separately.
+
+[Native PKCS#11 access model](../../../../architecture/models/trust/HomelabHsmAccess.sysml) ·
+[November 27 provider placement figure](../../../08-reference/diagrams/pkcs11-provider-placement.svg)
 
 ## Contents
 

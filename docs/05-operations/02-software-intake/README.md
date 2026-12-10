@@ -7,10 +7,10 @@ For verified publication, use [verified software intake operations](verified-pub
 
 <a id="figure-reference-cache-deployment"></a>
 
-![Homelab logical system overall](../../../architecture/generated/HomelabSystemOverall.svg)
+[![Stage 1 reference deployment showing the Cache VIP, both Squid and keepalived guests, and their local disks](../../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg)](../../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg)
 
-*Figure: Model-derived design view of controlled software supply across tiers. It does not show or prove the
-running proxy deployment.* [Model and editable layout](../../engineering/publication.md).
+*Figure: The Stage 1 reference deployment. Select the figure to open the full-size SVG.*
+[Model and editable layout](../../engineering/publication.md#ownership-and-stable-links).
 
 In the supplied implementation, approved clients request the Cache VIP, and the proxy requests
 approved sources. Each instance has its own cache disk; one member owns the VIP. Failover does not

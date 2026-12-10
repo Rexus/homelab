@@ -1,4 +1,11 @@
 package SoftwareIntakeProductArchitecture {
+    private import ScalarValues::String;
+    private import SoftwareIntakeLogicalArchitecture::ApprovedSoftwareSource;
+    private import SoftwareIntakeLogicalArchitecture::CacheAccessPort;
+    private import SoftwareIntakeLogicalArchitecture::CachedResponse;
+    private import SoftwareIntakeLogicalArchitecture::UpdateClient;
+    private import HomelabLogicalArchitecture::SoftwareSupplyPort;
+
     doc /* Repository-observed realization and an explicitly selected reference-example context;
         no deployed inventory, measured failover or physical failure-domain independence.
         tier-2/terraform/deployments/cache/terraform.tfvars.example selects cache-1/cache-2,
@@ -6,10 +13,12 @@ package SoftwareIntakeProductArchitecture {
         selects dedicated /var/spool/squid volumes and a keepalived active-owner VIP.
         The example permits extra members. Two members are not a system-wide fixed requirement. */
     part def SquidProxy specializes SoftwareIntakeLogicalArchitecture::PolicyProxy {
-        port listener : HomelabLogicalArchitecture::SoftwareSupplyPort
+        port listener : SoftwareSupplyPort
             :>> SoftwareIntakeLogicalArchitecture::PolicyProxy::listener;
-        port outbound : HomelabLogicalArchitecture::SoftwareSupplyPort
+        port outbound : SoftwareSupplyPort
             :>> SoftwareIntakeLogicalArchitecture::PolicyProxy::outbound;
+        port cacheAccess : CacheAccessPort
+            :>> SoftwareIntakeLogicalArchitecture::PolicyProxy::cacheAccess;
     }
     part <'HL-PRODUCT-SQUID'> squid : SquidProxy {
         doc /* Preserved generic selected-product role. The independent referenceExample
@@ -17,58 +26,83 @@ package SoftwareIntakeProductArchitecture {
             to be a combined deployed inventory or an extra running proxy. */
     }
     part def ActiveOwnerListener specializes SoftwareIntakeLogicalArchitecture::SharedListener {
-        port inbound : HomelabLogicalArchitecture::SoftwareSupplyPort
+        port inbound : SoftwareSupplyPort
             :>> SoftwareIntakeLogicalArchitecture::SharedListener::inbound;
-        port dispatch : HomelabLogicalArchitecture::SoftwareSupplyPort
+        port dispatch : SoftwareSupplyPort
             :>> SoftwareIntakeLogicalArchitecture::SharedListener::dispatch;
         doc /* Keepalived advertises one example VIP. Its configured health script checks
             Squid service-active status; this is not end-to-end source/TLS health or proven HA. */
     }
+    part def KeepalivedProcess {
+        doc /* The selected service participates in unicast VRRP and tracks its local
+            Squid service-active check before advertising the shared VIP. The check does
+            not establish upstream reachability or end-to-end availability. */
+    }
+    part def LocalCacheVolume specializes SoftwareIntakeLogicalArchitecture::DisposableCache {
+        port access : CacheAccessPort
+            :>> SoftwareIntakeLogicalArchitecture::DisposableCache::access;
+        attribute storageClass : String;
+        attribute diskInterface : String;
+        attribute mountPath : String;
+    }
     part def VirtualCacheGuest {
-        part proxy : SquidProxy;
-        part storage : SoftwareIntakeLogicalArchitecture::DisposableCache;
-        connection cacheIO connect proxy.cacheAccess to storage.access;
-        doc /* Virtual execution/storage role. A guest disk does not identify a physical
+        part Squid : SquidProxy;
+        part keepalived : KeepalivedProcess;
+        part cacheVolume : LocalCacheVolume;
+        doc /* Virtual execution and storage roles. The selected guests explicitly connect
+            Squid to their own cache volumes. A guest disk does not identify a physical
             drive, host placement or independent hardware failure domain. */
     }
     part <'HL-PRODUCT-CACHE-EXAMPLE'> referenceExample {
-        part <'HL-PRODUCT-CACHE-1'> cache1 : VirtualCacheGuest {
-            part <'HL-PRODUCT-SQUID-1'> proxy :>> VirtualCacheGuest::proxy;
-            part <'HL-PRODUCT-CACHE-1-DISK'> storage :>> VirtualCacheGuest::storage {
-                attribute storageClass : ScalarValues::String = "local";
-                attribute diskInterface : ScalarValues::String = "scsi1";
-                attribute mountPath : ScalarValues::String = "/var/spool/squid";
+        part <'HL-PRODUCT-CACHE-1'> 'cache-1' : VirtualCacheGuest {
+            part <'HL-PRODUCT-SQUID-1'> Squid : SquidProxy :>> VirtualCacheGuest::Squid;
+            part <'HL-PRODUCT-KEEPALIVED-1'> keepalived : KeepalivedProcess
+                :>> VirtualCacheGuest::keepalived;
+            part <'HL-PRODUCT-CACHE-1-DISK'> scsi1 : LocalCacheVolume :>> VirtualCacheGuest::cacheVolume {
+                attribute storageClass :>> LocalCacheVolume::storageClass = "local";
+                attribute diskInterface :>> LocalCacheVolume::diskInterface = "scsi1";
+                attribute mountPath :>> LocalCacheVolume::mountPath = "/var/spool/squid";
+                item <'HL-PRODUCT-CACHED-CONTENT-1'> 'Cached content'[0..*] : CachedResponse
+                    :>> SoftwareIntakeLogicalArchitecture::DisposableCache::contents;
             }
+            connection <'HL-PRODUCT-CACHE-IO-1'> 'Cache I/O'
+                connect Squid.cacheAccess to scsi1.access;
         }
-        part <'HL-PRODUCT-CACHE-2'> cache2 : VirtualCacheGuest {
-            part <'HL-PRODUCT-SQUID-2'> proxy :>> VirtualCacheGuest::proxy;
-            part <'HL-PRODUCT-CACHE-2-DISK'> storage :>> VirtualCacheGuest::storage {
-                attribute storageClass : ScalarValues::String = "local";
-                attribute diskInterface : ScalarValues::String = "scsi1";
-                attribute mountPath : ScalarValues::String = "/var/spool/squid";
+        part <'HL-PRODUCT-CACHE-2'> 'cache-2' : VirtualCacheGuest {
+            part <'HL-PRODUCT-SQUID-2'> Squid : SquidProxy :>> VirtualCacheGuest::Squid;
+            part <'HL-PRODUCT-KEEPALIVED-2'> keepalived : KeepalivedProcess
+                :>> VirtualCacheGuest::keepalived;
+            part <'HL-PRODUCT-CACHE-2-DISK'> scsi1 : LocalCacheVolume :>> VirtualCacheGuest::cacheVolume {
+                attribute storageClass :>> LocalCacheVolume::storageClass = "local";
+                attribute diskInterface :>> LocalCacheVolume::diskInterface = "scsi1";
+                attribute mountPath :>> LocalCacheVolume::mountPath = "/var/spool/squid";
+                item <'HL-PRODUCT-CACHED-CONTENT-2'> 'Cached content'[0..*] : CachedResponse
+                    :>> SoftwareIntakeLogicalArchitecture::DisposableCache::contents;
             }
+            connection <'HL-PRODUCT-CACHE-IO-2'> 'Cache I/O'
+                connect Squid.cacheAccess to scsi1.access;
         }
-        ref part <'HL-PRODUCT-CACHE-CLIENTS'> 'Approved update clients' : SoftwareIntakeLogicalArchitecture::UpdateClient =
+        ref part <'HL-PRODUCT-CACHE-CLIENTS'> 'Approved update clients' : UpdateClient =
             HomelabLogicalArchitecture::context.homelab.'Software Intake'.clients {
-            port access : HomelabLogicalArchitecture::SoftwareSupplyPort
+            port access : SoftwareSupplyPort
                 :>> SoftwareIntakeLogicalArchitecture::UpdateClient::access;
         }
-        ref part <'HL-PRODUCT-CACHE-SOURCES'> 'Approved upstreams' : SoftwareIntakeLogicalArchitecture::ApprovedSoftwareSource =
+        ref part <'HL-PRODUCT-CACHE-SOURCES'> 'Approved Internet / upstream proxy' : ApprovedSoftwareSource =
             HomelabLogicalArchitecture::context.homelab.'Software Intake'.sources {
-            port access : HomelabLogicalArchitecture::SoftwareSupplyPort
+            port access : SoftwareSupplyPort
                 :>> SoftwareIntakeLogicalArchitecture::ApprovedSoftwareSource::access;
         }
-        part <'HL-PRODUCT-CACHE-LISTENER'> listener : ActiveOwnerListener;
-        connection <'HL-PRODUCT-CACHE-REQUEST'> 'Proxy requests'
-            connect 'Approved update clients'.access to listener.inbound;
-        connection <'HL-PRODUCT-CACHE-LISTENER-1'> firstMember
-            connect listener.dispatch to cache1.proxy.listener;
-        connection <'HL-PRODUCT-CACHE-LISTENER-2'> secondMember
-            connect listener.dispatch to cache2.proxy.listener;
-        connection <'HL-PRODUCT-CACHE-UPSTREAM-1'> 'Approved retrieval from cache-1'
-            connect cache1.proxy.outbound to 'Approved upstreams'.access;
-        connection <'HL-PRODUCT-CACHE-UPSTREAM-2'> 'Approved retrieval from cache-2'
-            connect cache2.proxy.outbound to 'Approved upstreams'.access;
+        part <'HL-PRODUCT-CACHE-LISTENER'> 'Cache VIP' : ActiveOwnerListener;
+        connection <'HL-PRODUCT-CACHE-REQUEST'> 'HTTP / HTTPS CONNECT'
+            connect 'Approved update clients'.access to 'Cache VIP'.inbound;
+        connection <'HL-PRODUCT-CACHE-LISTENER-1'> 'VIP when cache-1 owns it'
+            connect 'Cache VIP'.dispatch to 'cache-1'.Squid.listener;
+        connection <'HL-PRODUCT-CACHE-LISTENER-2'> 'VIP when cache-2 owns it'
+            connect 'Cache VIP'.dispatch to 'cache-2'.Squid.listener;
+        connection <'HL-PRODUCT-CACHE-UPSTREAM-1'> 'Source retrieval from cache-1'
+            connect 'cache-1'.Squid.outbound to 'Approved Internet / upstream proxy'.access;
+        connection <'HL-PRODUCT-CACHE-UPSTREAM-2'> 'Source retrieval from cache-2'
+            connect 'cache-2'.Squid.outbound to 'Approved Internet / upstream proxy'.access;
         doc /* Clients and upstreams bind to the existing intake boundary. Existing cache network
             attachment is supplied by the reference external_edge input. Squid and keepalived are
             installed on each example cache guest. The VIP may be owned by either member.
@@ -83,34 +117,34 @@ package SoftwareIntakeProductArchitecture {
         to squid;
     allocation <'HL-ALLOC-INTAKE-FIRST-PROXY'> allocate
         HomelabLogicalArchitecture::context.homelab.'Software Intake'.proxy
-        to referenceExample.cache1.proxy;
+        to referenceExample.'cache-1'.Squid;
     allocation <'HL-ALLOC-INTAKE-SECOND-PROXY'> allocate
         HomelabLogicalArchitecture::context.homelab.'Software Intake'.proxy
-        to referenceExample.cache2.proxy;
+        to referenceExample.'cache-2'.Squid;
     allocation <'HL-ALLOC-INTAKE-LISTENER'> allocate
         HomelabLogicalArchitecture::context.homelab.'Software Intake'.listener
-        to referenceExample.listener;
+        to referenceExample.'Cache VIP';
     allocation <'HL-ALLOC-INTAKE-CACHE-1'> allocate
         HomelabLogicalArchitecture::context.homelab.'Software Intake'.cache
-        to referenceExample.cache1.storage;
+        to referenceExample.'cache-1'.scsi1;
     allocation <'HL-ALLOC-INTAKE-CACHE-2'> allocate
         HomelabLogicalArchitecture::context.homelab.'Software Intake'.cache
-        to referenceExample.cache2.storage;
+        to referenceExample.'cache-2'.scsi1;
     dependency <'HL-CACHE-1-HOSTING'> 'Uses virtual execution: cache-1'
-        from referenceExample::cache1 to PlatformProductArchitecture::virtualization;
+        from referenceExample::'cache-1' to PlatformProductArchitecture::virtualization;
     dependency <'HL-CACHE-2-HOSTING'> 'Uses virtual execution: cache-2'
-        from referenceExample::cache2 to PlatformProductArchitecture::virtualization;
+        from referenceExample::'cache-2' to PlatformProductArchitecture::virtualization;
     dependency <'HL-CACHE-1-NETWORK'> 'Uses guest attachment: cache-1'
-        from referenceExample::cache1
+        from referenceExample::'cache-1'
         to PlatformProductArchitecture::virtualization::'Guest attachment';
     dependency <'HL-CACHE-2-NETWORK'> 'Uses guest attachment: cache-2'
-        from referenceExample::cache2
+        from referenceExample::'cache-2'
         to PlatformProductArchitecture::virtualization::'Guest attachment';
     dependency <'HL-CACHE-1-STORAGE'> 'Uses local guest disks: cache-1'
-        from referenceExample::cache1::storage
+        from referenceExample::'cache-1'::scsi1
         to PlatformProductArchitecture::virtualization::'Local guest disks';
     dependency <'HL-CACHE-2-STORAGE'> 'Uses local guest disks: cache-2'
-        from referenceExample::cache2::storage
+        from referenceExample::'cache-2'::scsi1
         to PlatformProductArchitecture::virtualization::'Local guest disks';
     doc BackingProvenance /* Recovered per-member provider paths from the previous intake
         solution, checked against tier-2/terraform/deployments/cache/terraform.tfvars.example

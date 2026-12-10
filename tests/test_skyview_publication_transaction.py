@@ -61,18 +61,31 @@ class PublicationTransaction(unittest.TestCase):
         placement_source = models / 'views/HomelabPlacementViews.sysml'
         configuration_source = models / 'platform/PlatformConfiguration.sysml'
         intake_source = models / 'software-intake/SoftwareIntakeProductArchitecture.sysml'
+        intake_logical_source = models / 'software-intake/SoftwareIntakeLogicalArchitecture.sysml'
+        trust_views = {
+            'hsm-client-path': 'trust/HomelabHsmAccess',
+            'usb-hsm-internals': 'trust/HomelabUsbHsm',
+            'offline-ca-ceremony': 'trust/HomelabOfflineCertificateAuthority',
+            'runtime-service-trust': 'service-access/HomelabRuntimeTrust',
+        }
+        trust_inputs = {view: (models / f'{name}.sysml', here / f'{Path(name).name}.views.json')
+                        for view, name in trust_views.items()}
+        trust_sources = tuple(source for source, _ in trust_inputs.values())
         for source in (models / 'HomelabProject.sysml', self.render_source, placement_source,
-                       configuration_source, intake_source):
+                       configuration_source, intake_source, intake_logical_source, *trust_sources):
             source.parent.mkdir(parents=True, exist_ok=True)
             source.write_text('package PublicationUnitFixture;\n')
         self.layout = here / 'Homelab.views.json'
         placement = here / 'HomelabPlacement.views.json'
         configuration = here / 'HomelabConfiguration.views.json'
         intake = here / 'SoftwareIntakeProxyPair.views.json'
+        intake_logical = here / 'SoftwareIntakeLogicalView.views.json'
+        trust_layouts = tuple((layout, (view,)) for view, (_, layout) in trust_inputs.items())
         for path, names in ((self.layout, ('system-context', 'system-overall')),
                             (placement, ('three-host-placement',)),
                             (configuration, ('configuration-design',)),
-                            (intake, ('controlled-proxy-pair',))):
+                            (intake, ('controlled-proxy-pair',)),
+                            (intake_logical, ('software-intake-logical',)), *trust_layouts):
             path.write_text(json.dumps({'views': [
                 {'id': name, 'subject': 'UNIT-FIXTURE', 'nodes': [], 'edges': []} for name in names]}))
         lock = here / 'toolchain.lock.json'
@@ -109,7 +122,9 @@ class PublicationTransaction(unittest.TestCase):
                             'system-overall': (self.render_source, self.layout),
                             'three-host-placement': (placement_source, placement),
                             'configuration-design': (configuration_source, configuration),
-                            'controlled-proxy-pair': (intake_source, intake)}}
+                            'controlled-proxy-pair': (intake_source, intake),
+                            'software-intake-logical': (intake_logical_source, intake_logical),
+                            **trust_inputs}}
         # Stop patches explicitly; their fixture values must not leak into another test.
         self.path_patch = patch.multiple(self.workflow, **paths)
         self.path_patch.start()
@@ -202,13 +217,14 @@ class PublicationTransaction(unittest.TestCase):
             self.assertEqual(bundle.read("architecture/generated/manifest.json"),
                              (self.root / "architecture/generated/manifest.json").read_bytes())
             self.assertNotIn("tests/fixtures/example.sysml", bundle.namelist())
-            proxy = next(view for view in manifest["views"] if view["id"] == "controlled-proxy-pair")
-            proxy_owner = Path(proxy["renderInput"]["path"])
-            proxy_sidecar = proxy_owner.with_name(".SoftwareIntakeProductArchitecture.views.json")
-            self.assertEqual(bundle.read(proxy_sidecar.as_posix()),
-                             (self.root / proxy["selection"]).read_bytes())
-            self.assertEqual(bundle.read("architecture/generated/" + proxy["output"]),
-                             (self.root / "architecture/generated" / proxy["output"]).read_bytes())
+            for view in manifest["views"]:
+                source = Path(view["renderInput"]["path"])
+                sidecar = source.with_name(f".{source.stem}.views.json")
+                output = Path("architecture/generated") / view["output"]
+                layout = (self.root / view["selection"]).read_bytes()
+                self.assertEqual(bundle.read(view["selection"]), layout)
+                self.assertEqual(bundle.read(sidecar.as_posix()), layout)
+                self.assertEqual(bundle.read(output.as_posix()), (self.root / output).read_bytes())
             self.assertNotIn("private.local", bundle.namelist())
             self.assertNotIn("models/HomelabProject.sysml", bundle.namelist())
             self.assertNotIn('.skyview.palette.json', bundle.namelist())

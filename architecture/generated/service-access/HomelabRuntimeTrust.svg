@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1430 510" role="img" aria-labelledby="title" data-view-id="runtime-service-trust">
+<title id="title">Trust | Service certificates and client peer verification</title>
+<metadata>renderer=skyview-svg-12; source-sha256=44bde11009036eeb61d29f7dacd67f4cfa7dfc0a4d0d13847be1ee1fc56ab8bd; view-sha256=06c22c6c8214f1fca096fe088cb8fad10e4f3e40b1e9de8bd998ee504413d953</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1430" height="510" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="issuer-trust" data-boundary-kind="tier" data-parent=""><title>Layout annotation: Tier 0 · Certificate issuance</title>
+<rect x="720" y="47" width="689" height="264" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1064.5" y="70" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 0 · Certificate issuance</text></g>
+<g data-model="HL-RUNTIME-TRUST-ISSUER" data-parent="issuer-trust"><title>HomelabRuntimeTrust::runtimeTrust::PKI issuer</title>
+<g transform="translate(750 114)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 234 139" width="234" height="139"><title>HomelabRuntimeTrust::runtimeTrust::PKI issuer</title><rect class="diagram-card-paper" x=".75" y=".75" width="232.5" height="137.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H229.5 A3 3 0 0 1 232.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="232.5" height="137.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">PKI issuer</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: CertificateIssuance</text><path d="M1 59 H233" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">enrollmentResult : LeafDelivery</text><path d="M1 92 H233" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="106" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="120" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">This reference tests installation of</text><text x="12" y="134" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">the delivered enrollment result. A…</text><rect class="diagram-card-port" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="228" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-RUNTIME-TRUST-PROVIDER" data-parent="issuer-trust"><title>HomelabRuntimeTrust::runtimeTrust::Key provider / HSM option</title>
+<g transform="translate(1138 114)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 242 137" width="242" height="137"><title>HomelabRuntimeTrust::runtimeTrust::Key provider / HSM option</title><rect class="diagram-card-outline" x=".75" y=".75" width="240.5" height="135.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Key provider / HSM option</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: KeyProtection</text></svg></g></g>
+<g data-boundary="offline-root" data-boundary-kind="group" data-parent=""><title>Layout annotation: Independent offline authority</title>
+<rect x="1054" y="340" width="355" height="150" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1231.5" y="363" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Independent offline authority</text></g>
+<g data-model="HL-RUNTIME-TRUST-CUSTODY" data-parent="offline-root"><title>HomelabRuntimeTrust::runtimeTrust::Offline root custody</title>
+<g transform="translate(1080 376)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 302 93" width="302" height="93"><title>HomelabRuntimeTrust::runtimeTrust::Offline root custody</title><rect class="diagram-card-outline" x=".75" y=".75" width="300.5" height="91.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Offline root custody</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: RecoveryCustody</text></svg></g></g>
+<g data-model="HL-RUNTIME-TRUST-CLIENT" data-parent=""><title>HomelabRuntimeTrust::runtimeTrust::Client</title>
+<g transform="translate(24 114)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 228 130" width="228" height="130"><title>HomelabRuntimeTrust::runtimeTrust::Client</title><rect class="diagram-card-paper" x=".75" y=".75" width="226.5" height="128.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H223.5 A3 3 0 0 1 226.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="226.5" height="128.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Client</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ExternalClients</text><path d="M1 59 H227" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">peerIdentity : ClientTlsIdentity</text><rect class="diagram-card-port" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="222" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-RUNTIME-TRUST-SERVICE" data-parent=""><title>HomelabRuntimeTrust::runtimeTrust::Service TLS endpoint</title>
+<g transform="translate(375 114)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 143" width="245" height="143"><title>HomelabRuntimeTrust::runtimeTrust::Service TLS endpoint</title><rect class="diagram-card-paper" x=".75" y=".75" width="243.5" height="141.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H240.5 A3 3 0 0 1 243.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="243.5" height="141.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Service TLS endpoint</text><path d="M1 44 H244" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">enrollment : LeafInstallation</text><text x="12" y="86" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">peerIdentity : ServiceTlsIdentity</text><rect class="diagram-card-port" x="1" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="239" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="80.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="239" y="80.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-RUNTIME-TRUST-TLS" data-kind="flow" data-from="HL-RUNTIME-TRUST-SERVICE" data-to="HL-RUNTIME-TRUST-CLIENT"><title>HomelabRuntimeTrust::runtimeTrust::TLS peer identity</title><polyline class="relationship-line" points="375,212 252,212 "/>
+<path class="relationship-label-leader" d="M312 212 L312 177"/>
+<text x="312" y="172" class="relationship-label">TLS peer identity</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-RUNTIME-TRUST-LEAF" data-kind="flow" data-from="HL-RUNTIME-TRUST-ISSUER" data-to="HL-RUNTIME-TRUST-SERVICE"><title>HomelabRuntimeTrust::runtimeTrust::Enrollment delivers leaf and chain</title><polyline class="relationship-line" points="750,191 620,191 "/>
+<path class="relationship-label-leader" d="M684 191 L684 269"/>
+<text x="684" y="281" class="relationship-label">Enrollment delivers leaf and chain</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-RUNTIME-TRUST-SIGNING" data-kind="dependency" data-from="HL-RUNTIME-TRUST-ISSUER" data-to="HL-RUNTIME-TRUST-PROVIDER"><title>HomelabRuntimeTrust::runtimeTrust::Use retained issuer key</title><polyline class="relationship-line" points="984,176 1138,176 "/>
+<path class="relationship-label-leader" d="M1061 176 L1061 155"/>
+<text x="1061" y="150" class="relationship-label">Use retained issuer key</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-RUNTIME-TRUST-ROOT" data-kind="dependency" data-from="HL-RUNTIME-TRUST-ISSUER" data-to="HL-RUNTIME-TRUST-CUSTODY"><title>HomelabRuntimeTrust::runtimeTrust::Manual subordinate authorization</title><polyline class="relationship-line" points="867,253 867,420 1080,420 "/>
+<path class="relationship-label-leader" d="M980 420 L980 398"/>
+<text x="980" y="393" class="relationship-label">Manual subordinate authorization</text></g>
+</svg>

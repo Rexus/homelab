@@ -27,16 +27,30 @@ PLACEMENT_CONFIG = HERE / "HomelabPlacement.views.json"
 CONFIGURATION_CONFIG = HERE / "HomelabConfiguration.views.json"
 INTAKE_SOURCE = MODELS / "software-intake/SoftwareIntakeProductArchitecture.sysml"
 INTAKE_CONFIG = HERE / "SoftwareIntakeProxyPair.views.json"
+INTAKE_LOGICAL_SOURCE = MODELS / "software-intake/SoftwareIntakeLogicalArchitecture.sysml"
+INTAKE_LOGICAL_CONFIG = HERE / "SoftwareIntakeLogicalView.views.json"
 LOCK = HERE / "toolchain.lock.json"
 PROVENANCE = ROOT / "third-party/sysmod/source.json"
 NAMES = {"system-context": "HomelabSystemContext.svg", "system-overall": "HomelabSystemOverall.svg",
          "three-host-placement": "HomelabThreeHostPlacement.svg",
          "configuration-design": "HomelabConfigurationDesign.svg",
-         "controlled-proxy-pair": "software-intake/SoftwareIntakeControlledProxyPair.svg"}
+         "controlled-proxy-pair": "software-intake/SoftwareIntakeControlledProxyPair.svg",
+         "software-intake-logical": "software-intake/SoftwareIntakeLogicalView.svg",
+         "hsm-client-path": "trust/HomelabHsmAccess.svg",
+         "usb-hsm-internals": "trust/HomelabUsbHsm.svg",
+         "offline-ca-ceremony": "trust/HomelabOfflineCertificateAuthority.svg",
+         "runtime-service-trust": "service-access/HomelabRuntimeTrust.svg"}
 VIEW_INPUTS = {"system-context": (RENDER_SOURCE, CONFIG), "system-overall": (RENDER_SOURCE, CONFIG),
                "three-host-placement": (PLACEMENT_SOURCE, PLACEMENT_CONFIG),
                "configuration-design": (CONFIGURATION_SOURCE, CONFIGURATION_CONFIG),
-               "controlled-proxy-pair": (INTAKE_SOURCE, INTAKE_CONFIG)}
+               "controlled-proxy-pair": (INTAKE_SOURCE, INTAKE_CONFIG),
+               "software-intake-logical": (INTAKE_LOGICAL_SOURCE, INTAKE_LOGICAL_CONFIG),
+               "hsm-client-path": (MODELS / "trust/HomelabHsmAccess.sysml", HERE / "HomelabHsmAccess.views.json"),
+               "usb-hsm-internals": (MODELS / "trust/HomelabUsbHsm.sysml", HERE / "HomelabUsbHsm.views.json"),
+               "offline-ca-ceremony": (MODELS / "trust/HomelabOfflineCertificateAuthority.sysml",
+                                       HERE / "HomelabOfflineCertificateAuthority.views.json"),
+               "runtime-service-trust": (MODELS / "service-access/HomelabRuntimeTrust.sysml",
+                                         HERE / "HomelabRuntimeTrust.views.json")}
 
 
 def sha(data):
@@ -167,14 +181,16 @@ def bundle_inputs(source_bytes):
         else:
             files.pop(relative, None)
 
-    manifest = {"version": 1, "name": "Homelab architecture (historical view review)",
+    manifest = {"version": 1, "name": "Homelab architecture",
                 "origin": {"kind": "upload"},
                 "defaultView": {"file": RENDER_SOURCE.relative_to(ROOT).as_posix(), "id": "system-overall"}}
     files[".skyview.project.json"] = encoded(manifest)
     files.update({p.relative_to(ROOT).as_posix(): data for p, data in source_bytes.items()})
     for source, layout in dict(VIEW_INPUTS.values()).items():
         sidecar = source.with_name(f".{source.stem}.views.json")
-        files[sidecar.relative_to(ROOT).as_posix()] = normalized(layout)
+        selection = normalized(layout)
+        files[layout.relative_to(ROOT).as_posix()] = selection
+        files[sidecar.relative_to(ROOT).as_posix()] = selection
     return files
 
 

@@ -58,5 +58,9 @@ package HomelabProject {
     dependency <'HL-PROJECT-NETWORK-POLICY'> from project to HomelabNetworkPolicy;
     dependency <'HL-PROJECT-DELIVERY-INTEGRATION'> from project to HomelabDeliveryIntegration;
     dependency <'HL-PROJECT-CERTIFICATE-ENROLLMENT'> from project to HomelabCertificateEnrollment;
+    dependency <'HL-PROJECT-HSM-ACCESS'> from project to HomelabHsmAccess;
+    dependency <'HL-PROJECT-USB-HSM'> from project to HomelabUsbHsm;
+    dependency <'HL-PROJECT-OFFLINE-CA'> from project to HomelabOfflineCertificateAuthority;
+    dependency <'HL-PROJECT-RUNTIME-TRUST'> from project to HomelabRuntimeTrust;
     dependency <'HL-PROJECT-SECRET-ACCESS'> from project to HomelabSecretAccess;
 }

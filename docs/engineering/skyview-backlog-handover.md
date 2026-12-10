@@ -32,6 +32,7 @@ instances, replace allocations with dependencies, or flatten contextual paths.
 - [Documentation ownership projection](#12-documentation-can-leak-to-the-next-sibling)
 - [Structural-binding evaluation qualification](#13-qualify-calculations-that-depend-on-structural-bindings)
 - [Concerns, framing and library namespaces](#14-concerns-framing-and-library-namespaces-are-not-faithfully-projected)
+- [Explicit flow payload types](#15-explicit-flow-payload-types-are-not-projected)
 - [Existing working controls](#what-already-works)
 
 ## 1. Saved views cannot select contextual inherited members
@@ -370,6 +371,27 @@ multiplicity bindings; an incidental tuple evaluation order is not a substitute 
 diagnostics are retained in `first-refresh-render-parity-failed.json` under the issue 5 refresh
 evidence directory; those historical counts do not claim a warning-free current projection.
 
+### Conditional as an operand of `and`
+
+Pinned CLI v0.9.0 (`4e362c6`) repeats the subset projection warning for the scoped TLS access guard.
+Save `ConditionalOperandProbe.sysml` and run `skyview inspect -in ConditionalOperandProbe.sysml`.
+
+```sysml
+package ConditionalOperandProbe {
+    part probe {
+        attribute routeOk : ScalarValues::Boolean = true;
+        attribute scoped : ScalarValues::Boolean = true;
+        attribute peerOk : ScalarValues::Boolean = true;
+        attribute accepted : ScalarValues::Boolean = routeOk and (if scoped ? peerOk else true);
+    }
+}
+```
+
+Expected projection accepts the Boolean expression. The pinned inspect command reports
+`Expected ')' in expression`. The official native pilot accepts the affected Homelab expression.
+The saved Runtime Trust view renders its selected nodes and flow separately. Keep the existing
+native guard and treat this as another example of the same projection issue.
+
 ## 11. Quoted outer bindings create false elements and break edges
 
 **Attribution:** The pinned `4e362c6` SkyView projection parser, not the native
@@ -510,6 +532,50 @@ Check Code indexing with a representative multi-file native project that passes 
 validator. Capture the reference index duration and UI deadline independently of projection
 diagnostics. The expected outcome is a completed project index with usable navigation or a
 specific index failure that preserves the readable source and native validation result.
+
+### Directed material flow regression
+
+SkyView CLI v0.9.0, revision `4e362c6193861f718708cecd30b8d4bfd583b672`, fails to render a saved flow after a valid outer binding whose first feature is a quoted part. This is the existing false-element/endpoint-resolution issue, now confirmed for a directed material flow. The pinned 2026-04 native validator accepted the affected 41-file Homelab model with zero project or library findings. This reproduction does not require the Homelab repo or live project. Live SkyView was not checked for this probe.
+
+Save as `QuotedFlowBindingProbe.sysml`.
+
+```sysml
+package QuotedFlowBindingProbe {
+    item def Payload;
+    port def SendingPort { out item data : Payload; }
+    port def ReceivingPort { in item data : Payload; }
+    part <'PROBE'> exchange {
+        part <'PRODUCER'> producer { port emitter : SendingPort; }
+        part <'CONSUMER'> 'Selected issuer' { port recipient : ReceivingPort; }
+        flow <'BINARY-FLOW'> binaryFlow from producer.emitter.data to 'Selected issuer'.recipient.data;
+        bind 'Selected issuer'.recipient.data = producer.emitter.data;
+    }
+}
+```
+
+Save as `QuotedFlowBindingProbe.views.json`.
+
+```json
+{"version":2,"views":[{"id":"projection-probe","title":"Flow projection probe","owner":".","subject":"PROBE","width":690,"height":240,"presentation":true,"nodes":[{"element":"PRODUCER","x":30,"y":70,"width":250,"height":115},{"element":"CONSUMER","x":390,"y":70,"width":250,"height":115}],"edges":[{"element":"BINARY-FLOW","from":"PRODUCER","to":"CONSUMER","points":[[280,129],[390,129]],"label":[335,100]}]}]}
+```
+
+```sh
+skyview render -in QuotedFlowBindingProbe.sysml -views QuotedFlowBindingProbe.views.json -view projection-probe -out probe.svg
+```
+
+**Expected.** the existing typed flow renders from `PRODUCER` to `CONSUMER` with its existing saved route. **Actual.** exit 1, `edge BINARY-FLOW endpoints differ from native model`.
+
+**Control.** delete the outer `bind` and replace the consumer declaration with the equivalent typed port feature value. Re-run the exact same saved view. This control exits 0 and renders the directed native flow.
+
+```sysml
+part <'CONSUMER'> 'Selected issuer' {
+    port recipient : ReceivingPort {
+        in item data : Payload :>> ReceivingPort::data = exchange::producer.emitter.data;
+    }
+}
+```
+
+The affected Homelab selection is `offline-ca-ceremony`, starting at `HL-CA-CEREMONY-INFRASTRUCTURE-CSR`. This is a regression case for the existing issue, not a second issue. A fix should preserve the bound feature and the original directed edge, IDs and saved route when the outer binding remains in the source.
 
 ## 12. Documentation can leak to the next sibling
 
@@ -755,6 +821,40 @@ Evidence: `.tmp/selected-configuration/language-projection-probe/` contains the 
 `native-validation.json`, native log, each CLI projection JSON/stderr and the combined `report.json`.
 The invalid first fixture remains in `attempt-1-invalid-control-name/`. No application, production
 model, saved view or palette was changed for these probes.
+
+## 15. Explicit flow payload types are not projected
+
+Pinned SkyView v0.9.0, revision `4e362c6193861f718708cecd30b8d4bfd583b672`, drops a flow with `of Payload` while retaining the same direct binary flow when the payload type is declared on both endpoints. The installed v0.13.0 source at `8384bfc` has the same `parseFlow` restriction. Live v0.13 was not exercised in this reproduction.
+
+Save `TypedFlowProbe.sysml`:
+
+```sysml
+package TypedFlowProbe {
+    item def Payload;
+    port def SendingPort { out item data : Payload; }
+    port def ReceivingPort { in item data : Payload; }
+    part <'PROBE'> exchange {
+        part <'PRODUCER'> producer { port emitter : SendingPort; }
+        part <'CONSUMER'> consumer { port recipient : ReceivingPort; }
+        flow <'TYPED-FLOW'> typedFlow of Payload from producer.emitter.data to consumer.recipient.data;
+        flow <'BINARY-FLOW'> binaryFlow from producer.emitter.data to consumer.recipient.data;
+    }
+}
+```
+
+Save `TypedFlowProbe.views.json`:
+
+```json
+{"version":2,"views":[{"id":"projection-probe","title":"Typed flow projection probe","owner":".","subject":"PROBE","width":690,"height":240,"presentation":true,"nodes":[{"element":"PRODUCER","x":30,"y":70,"width":250,"height":115},{"element":"CONSUMER","x":390,"y":70,"width":250,"height":115}],"edges":[{"element":"TYPED-FLOW","from":"PRODUCER","to":"CONSUMER","points":[[280,129],[390,129]],"label":[335,100]}]}]}
+```
+
+Run `skyview inspect -in TypedFlowProbe.sysml` and `skyview render -in TypedFlowProbe.sysml -views TypedFlowProbe.views.json -view projection-probe -out typed-flow.svg`. `inspect` reports line 8 as unsupported with `only binary from/to flows are projected`. Rendering fails with `model identity "TYPED-FLOW" not found`. Change just the selection key `TYPED-FLOW` to `BINARY-FLOW` and render to `binary-flow.svg`. The control renders the directed native relationship between the same two typed endpoints.
+
+The official 2026-04 native runner reported no diagnostic on this probe.
+
+**Expected**. Both native directed relationships are selectable. The explicitly typed relationship retains its exact payload type, endpoints, direction and stable ID in the view and export. Keep the untyped control as a regression.
+
+**Dedup check**. The Homelab handover already has separate inherited-port and complete-project export findings under item 5 as well as action/expression and allocation findings. This single-file minimal unsupported production isolates explicit flow payload projection, which was absent from those entries. The offline ceremony uses the native binary form with the identical typed port-item endpoints while this is open.
 
 ## What already works
 

@@ -57,7 +57,7 @@ class ArchitectureOrder(TierRepositoryTestCase):
                 current = root / page.relative_to(source)
                 text = current.read_text(encoding="utf-8")
                 figures = list(re.finditer(
-                    r"```mermaid\s*\n.*?\n```|!\[[^]]*\]\([^)]+\.(?:svg|png)\)", text, re.S))
+                    r"```mermaid\s*\n.*?\n```|\[?!\[[^]]*\]\([^)]+\.(?:svg|png)\)(?:\]\([^)]+\))?", text, re.S))
                 self.assertTrue(figures, str(current))
                 for figure in figures:
                     caption = text[figure.end():].lstrip().splitlines()[0]

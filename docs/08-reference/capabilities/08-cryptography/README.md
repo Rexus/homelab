@@ -78,11 +78,24 @@ Tier 1 enrollment clients do not hold infrastructure CA signing keys.
 ## Table of contents
 
 - [Completed design](#completed-design)
+- [Focused trust views](#focused-trust-views)
 - [Components and interfaces](#components-and-interfaces)
 - [Independent choices](#independent-choices)
 - [Design constraints](#design-constraints)
 - [Detailed views](#detailed-views)
 - [Realization](#realization)
+
+## Focused trust views
+
+| Review question | Model-derived view | Owning guide |
+| --- | --- | --- |
+| How does an authorized client reach a host-bound PKCS#11 provider? | [HSM-to-client path](../../../../architecture/generated/trust/HomelabHsmAccess.svg) | [PKCS#11 remoting](../../../03-deployment/stage-02-trust/procedures/pkcs11-remoting.md) |
+| Where do the hardware, key operations and consumer interfaces sit? | [USB HSM internals](../../../../architecture/generated/trust/HomelabUsbHsm.svg) | [USB HSM and key services](04-usb-hsm.md) |
+| Which public items cross into and out of the offline root ceremony? | [Offline CA ceremony](../../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg) | [Certificate authority](01-certificate-authority.md) |
+| How does the issued leaf reach the serving endpoint and how does the client verify it? | [Service certificates and client peer verification](../../../../architecture/generated/service-access/HomelabRuntimeTrust.svg) | [Hosting runtime](../04-hosting/01-runtime.md#boot-integrity-and-key-protection) |
+
+Each guide preserves its more detailed procedure, sequence or reference figure. The
+[SkyView project map](../../../04-development/skyview.md) locates the editable views.
 
 ## Components and interfaces
 

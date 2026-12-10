@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1150 690" role="img" aria-labelledby="title" data-view-id="hsm-client-path">
+<title id="title">Trust | Restricted PKCS#11 provider endpoints</title>
+<metadata>renderer=skyview-svg-12; source-sha256=ae97a70fc9e594111d07ab0dbb99dd339eb2e71279c9896553de26ececd87340; view-sha256=1338b5cd9291a1843195b9e3b8bc1cb942627b52394975a72cf57aac8c964cb3</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1150" height="690" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="tier-0-hsm" data-boundary-kind="tier" data-parent=""><title>Layout annotation: Tier 0 · trust infrastructure</title>
+<rect x="394" y="36" width="736" height="506" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="762" y="59" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 0 · trust infrastructure</text></g>
+<g data-boundary="hsm-cryptography" data-boundary-kind="network" data-parent="tier-0-hsm"><title>Layout annotation: Cryptography guest network</title>
+<rect x="413" y="75" width="224" height="441" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="525" y="98" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Cryptography guest network</text></g>
+<g data-model="HL-HSM-REMOTE-PROVIDER-1" data-parent="hsm-cryptography"><title>HomelabHsmAccess::remoteAccessExample::hsm-1</title>
+<g transform="translate(430 126)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 193 113" width="193" height="113"><title>HomelabHsmAccess::remoteAccessExample::hsm-1</title><rect class="diagram-card-paper" x=".75" y=".75" width="191.5" height="111.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H188.5 A3 3 0 0 1 191.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="191.5" height="111.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">hsm-1</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: P11KitProviderVm</text><path d="M1 59 H192" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ssh : PinnedPkcs11Session</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">usb : UsbAttachment</text><rect class="diagram-card-port" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="187" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="187" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-HSM-REMOTE-PROVIDER-2" data-parent="hsm-cryptography"><title>HomelabHsmAccess::remoteAccessExample::hsm-2</title>
+<g transform="translate(430 324)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 193 113" width="193" height="113"><title>HomelabHsmAccess::remoteAccessExample::hsm-2</title><rect class="diagram-card-paper" x=".75" y=".75" width="191.5" height="111.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H188.5 A3 3 0 0 1 191.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="191.5" height="111.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">hsm-2</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: P11KitProviderVm</text><path d="M1 59 H192" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ssh : PinnedPkcs11Session</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">usb : UsbAttachment</text><rect class="diagram-card-port" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="187" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="187" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-boundary="hsm-provider-hosts" data-boundary-kind="group" data-parent="tier-0-hsm"><title>Layout annotation: Physical Proxmox hosts</title>
+<rect x="835" y="75" width="274" height="441" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="972" y="98" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Physical Proxmox hosts</text></g>
+<g data-model="HL-HSM-REMOTE-HOST-1" data-parent="hsm-provider-hosts"><title>HomelabHsmAccess::remoteAccessExample::pve01</title>
+<g transform="translate(849 128)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 238 63" width="238" height="63"><title>HomelabHsmAccess::remoteAccessExample::pve01</title><rect class="diagram-card-outline" x=".75" y=".75" width="236.5" height="61.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">pve01</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ServerEquipment</text></svg></g></g>
+<g data-model="HL-HSM-REMOTE-TOKEN-1" data-parent="hsm-provider-hosts"><title>HomelabHsmAccess::remoteAccessExample::hsm-1-token</title>
+<g transform="translate(857 201)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" width="224" height="104"><title>HomelabHsmAccess::remoteAccessExample::hsm-1-token</title><rect class="diagram-card-paper" x=".75" y=".75" width="222.5" height="102.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H219.5 A3 3 0 0 1 222.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="222.5" height="102.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">hsm-1-token</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: UsbHsm</text><path d="M1 59 H223" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">usb : UsbAttachment</text><rect class="diagram-card-port" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="218" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-HSM-REMOTE-HOST-2" data-parent="hsm-provider-hosts"><title>HomelabHsmAccess::remoteAccessExample::pve02</title>
+<g transform="translate(849 326)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 238 63" width="238" height="63"><title>HomelabHsmAccess::remoteAccessExample::pve02</title><rect class="diagram-card-outline" x=".75" y=".75" width="236.5" height="61.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">pve02</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ServerEquipment</text></svg></g></g>
+<g data-model="HL-HSM-REMOTE-TOKEN-2" data-parent="hsm-provider-hosts"><title>HomelabHsmAccess::remoteAccessExample::hsm-2-token</title>
+<g transform="translate(857 399)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" width="224" height="104"><title>HomelabHsmAccess::remoteAccessExample::hsm-2-token</title><rect class="diagram-card-paper" x=".75" y=".75" width="222.5" height="102.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H219.5 A3 3 0 0 1 222.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="222.5" height="102.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">hsm-2-token</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: UsbHsm</text><path d="M1 59 H223" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">usb : UsbAttachment</text><rect class="diagram-card-port" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="218" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-boundary="hsm-client-network" data-boundary-kind="network" data-parent=""><title>Layout annotation: Permitted client network</title>
+<rect x="10" y="180" width="246" height="178" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="133" y="203" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Permitted client network</text></g>
+<g data-model="HL-HSM-REMOTE-CLIENT" data-parent="hsm-client-network"><title>HomelabHsmAccess::remoteAccessExample::Existing application</title>
+<g transform="translate(24 221)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 218 104" width="218" height="104"><title>HomelabHsmAccess::remoteAccessExample::Existing application</title><rect class="diagram-card-paper" x=".75" y=".75" width="216.5" height="102.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H213.5 A3 3 0 0 1 216.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="216.5" height="102.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Existing application</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: P11KitApplication</text><path d="M1 59 H217" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">session : PinnedPkcs11Session</text><rect class="diagram-card-port" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="212" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-HSM-REMOTE-CUSTODY" data-parent=""><title>HomelabHsmAccess::remoteAccessExample::Offline custody</title>
+<g transform="translate(525 568)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 345 98" width="345" height="98"><title>HomelabHsmAccess::remoteAccessExample::Offline custody</title><rect class="diagram-card-outline" x=".75" y=".75" width="343.5" height="96.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Offline custody</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: RecoveryCustody</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-HSM-REMOTE-SSH-1" data-kind="connection" data-from="HL-HSM-REMOTE-CLIENT" data-to="HL-HSM-REMOTE-PROVIDER-1"><title>HomelabHsmAccess::remoteAccessExample::Pinned SSH to hsm-1</title><polyline class="relationship-line" points="242,305 322,305 322,210 430,210 "/>
+<text x="331" y="193" class="relationship-label">Pinned SSH to hsm-1</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-HSM-REMOTE-SSH-2" data-kind="connection" data-from="HL-HSM-REMOTE-CLIENT" data-to="HL-HSM-REMOTE-PROVIDER-2"><title>HomelabHsmAccess::remoteAccessExample::Pinned SSH to hsm-2</title><polyline class="relationship-line" points="242,305 249,305 249,408 430,408 "/>
+<path class="relationship-label-leader" d="M331 408 L331 396"/>
+<text x="331" y="391" class="relationship-label">Pinned SSH to hsm-2</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-HSM-REMOTE-USB-1" data-kind="connection" data-from="HL-HSM-REMOTE-PROVIDER-1" data-to="HL-HSM-REMOTE-TOKEN-1"><title>HomelabHsmAccess::remoteAccessExample::USB passthrough to pve01 token</title><polyline class="relationship-line" points="623,224 734,224 734,285 857,285 "/>
+<text x="741" y="268" class="relationship-label">USB passthrough to pve01 token</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-HSM-REMOTE-USB-2" data-kind="connection" data-from="HL-HSM-REMOTE-PROVIDER-2" data-to="HL-HSM-REMOTE-TOKEN-2"><title>HomelabHsmAccess::remoteAccessExample::USB passthrough to pve02 token</title><polyline class="relationship-line" points="623,422 734,422 734,483 857,483 "/>
+<text x="741" y="466" class="relationship-label">USB passthrough to pve02 token</text></g>
+</svg>

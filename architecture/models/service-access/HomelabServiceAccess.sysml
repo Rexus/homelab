@@ -136,10 +136,40 @@ package HomelabServiceAccess {
         doc /* Return a correlated refusal/challenge/error without the protected operation result.
             No particular HTTP status or unavailable-service fallback is invented. */
     }
+    constraint def <'HL-GATE-SCOPED-TLS-PEER'> ScopedTlsPeerAccepted {
+        in item request : ServiceRequest;
+        in item expected[0..1] : HomelabRuntimeTrust::TlsEndpointSession;
+        in item finding[0..1] : HomelabRuntimeTrust::TlsPeerFinding;
+
+        if SequenceFunctions::size(expected) == 1 and SequenceFunctions::size(finding) == 1 ?
+            (finding.accepted and request.requestIdentity != "" and
+                request.serviceIdentity != "" and request.operationIdentity != "" and
+                expected.endpointIdentity != "" and expected.sessionIdentity != "" and
+                expected.request.requestIdentity == request.requestIdentity and
+                expected.request.serviceIdentity == request.serviceIdentity and
+                expected.request.operationIdentity == request.operationIdentity and
+                finding.presentation.session.request.requestIdentity == request.requestIdentity and
+                finding.presentation.session.request.serviceIdentity == request.serviceIdentity and
+                finding.presentation.session.request.operationIdentity == request.operationIdentity and
+                finding.presentation.session.endpointIdentity == expected.endpointIdentity and
+                finding.presentation.session.sessionIdentity == expected.sessionIdentity)
+            else false
+    }
+
     action def PublishedServiceAccess {
         in item request : ServiceRequest;
+        in attribute requireScopedTlsPeer : ScalarValues::Boolean default false {
+            doc /* Selected by the owning scenario and trusted route policy; a caller does not
+                enable or disable this gate. Other access paths retain their existing trust checks. */
+        }
+        in item expectedTlsSession[0..1] : HomelabRuntimeTrust::TlsEndpointSession;
+        in item tlsPeerFinding[0..1] : HomelabRuntimeTrust::TlsPeerFinding;
+        attribute accessPathAccepted : ScalarValues::Boolean =
+            route.assessment.admitted and
+                (if requireScopedTlsPeer ?
+                    ScopedTlsPeerAccepted(request, expectedTlsSession, tlsPeerFinding) else true);
         out item outcome : AccessOutcome =
-            if not route.assessment.admitted ? refuse.outcome else
+            if not accessPathAccepted ? refuse.outcome else
             (if not authenticate.identity.authenticated ? refuse.outcome else
             (if not validate.identity.accepted ? refuse.outcome else
             (if authorize.permission.permitted ? serve.outcome else refuse.outcome)));
@@ -170,7 +200,7 @@ package HomelabServiceAccess {
         first start;
         then route;
         then decide;
-        if route.assessment.admitted then forward;
+        if accessPathAccepted then forward;
         else rejected;
         first forward;
         then login;
@@ -194,7 +224,11 @@ package HomelabServiceAccess {
             These are specified typed handoffs/control paths, not an executed login simulation. */
     }
 
-    action <'HL-FN-SERVICE-ACCESS'> serviceAccess : PublishedServiceAccess;
+    action <'HL-FN-SERVICE-ACCESS'> serviceAccess : PublishedServiceAccess {
+        doc /* Existing generic access scenario, with its own accepted transport/trust
+            observations in route assessment. The explicitly scoped TLS scenario supplies
+            its independent peer qualification in HomelabRuntimeTrust. */
+    }
     allocation <'HL-ACCESS-NETWORK'> allocate serviceAccess.route
         to HomelabLogicalArchitecture::context.homelab.'Shared platform'.'Network enforcement';
     allocation <'HL-ACCESS-EDGE'> allocate serviceAccess.forward
@@ -222,11 +256,13 @@ package HomelabServiceAccess {
         ref action workflow : PublishedServiceAccess = serviceAccess;
         doc Goal /* Use a named protected application operation through its published route. */
         doc Scenario /* Start without an accepted application session. Check the named route,
-            forward to the application, complete the selected client/IdP/directory login, validate
-            the identity at the service and apply its local operation permissions before returning
-            protected content. Publishing the application never publishes its administration. */
-        doc Alternatives /* A disallowed route, failed fresh authentication, invalid service-bound
-            identity or authenticated subject lacking the requested permission yields refusal,
+            include the correlated peer check when the scoped TLS profile applies, forward to the
+            application, complete the selected client/IdP/directory login, validate the identity
+            at the service and apply its local permissions before returning protected content.
+            Publishing the application never publishes its administration. */
+        doc Alternatives /* A disallowed route, missing or rejected required peer evidence,
+            failed fresh authentication, invalid service-bound identity or an authenticated
+            subject lacking the requested permission yields refusal,
             not the protected result. A denial grants no alternate direct backend/admin route.
             Exact site listeners, federation/client configuration, role mappings and observations
             remain to be qualified; no authentication availability or HA result is asserted. */
@@ -238,6 +274,8 @@ package HomelabServiceAccess {
             doc /* For a protected published application operation, Homelab shall return its
                 protected result only through an admitted named route after the service accepts
                 the applicable identity evidence and its own authorization permits that operation.
+                The scoped TLS profile also requires an accepted peer finding for the same
+                protected request, service operation, admitted endpoint and actual session.
                 Publication, network admission and authentication alone shall grant no
                 administrative access or otherwise unauthorized application permission. */
         }
@@ -271,4 +309,6 @@ package HomelabServiceAccess {
     }
     dependency <'HL-ACCESS-SCENARIO-GUARD'> from accessPublishedService to serviceAccessBoundary;
     dependency <'HL-ACCESS-CASE-SCENARIO'> from assessPublishedServiceAccess to accessPublishedService;
+    dependency <'HL-ACCESS-SCOPED-TLS-CASE'> 'Scoped TLS assessment complements existing access checks'
+        from assessPublishedServiceAccess to HomelabRuntimeTrust::assessRuntimePeerIdentity;
 }

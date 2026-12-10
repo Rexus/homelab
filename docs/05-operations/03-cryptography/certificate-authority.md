@@ -3,6 +3,8 @@
 Maintain the infrastructure issuer, offline root and FreeIPA CA separately.
 The [CA design](../../08-reference/capabilities/08-cryptography/01-certificate-authority.md) explains
 trust and custody; these tasks operate an already accepted issuer.
+Use the [offline ceremony design view](../../08-reference/capabilities/08-cryptography/01-certificate-authority.md#offline-ceremony-design-view)
+for the sibling CA boundaries and public-only signing handoffs.
 
 <a id="figure-ca-operating-scope"></a>
 

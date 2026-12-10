@@ -1,0 +1,143 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "software-intake-logical",
+      "title": "Software Intake | Logical service boundary",
+      "owner": ".",
+      "subject": "HL-INTAKE-SERVICE-TYPE",
+      "presentation": true,
+      "width": 1450,
+      "height": 680,
+      "boundaries": [
+        {
+          "id": "tier-2-software-intake",
+          "label": "Tier 2 · Software Intake",
+          "x": 430,
+          "y": 85,
+          "width": 970,
+          "height": 415,
+          "kind": "tier"
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-INTAKE-SOURCES",
+          "x": 45,
+          "y": 160,
+          "width": 285,
+          "height": 135
+        },
+        {
+          "element": "HL-INTAKE-PROXY",
+          "x": 520,
+          "y": 160,
+          "width": 320,
+          "height": 135,
+          "parent": "tier-2-software-intake"
+        },
+        {
+          "element": "HL-INTAKE-LISTENER",
+          "x": 1050,
+          "y": 160,
+          "width": 295,
+          "height": 135,
+          "parent": "tier-2-software-intake"
+        },
+        {
+          "element": "HL-INTAKE-CACHE",
+          "x": 520,
+          "y": 365,
+          "width": 320,
+          "height": 105,
+          "parent": "tier-2-software-intake"
+        },
+        {
+          "element": "HL-INTAKE-CLIENTS",
+          "x": 1050,
+          "y": 523,
+          "width": 295,
+          "height": 129
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-INTAKE-REQUEST",
+          "from": "HL-INTAKE-CLIENTS",
+          "to": "HL-INTAKE-LISTENER",
+          "points": [
+            [
+              1198,
+              523
+            ],
+            [
+              1198,
+              295
+            ]
+          ],
+          "label": [
+            1295,
+            482
+          ]
+        },
+        {
+          "element": "HL-INTAKE-DISPATCH",
+          "from": "HL-INTAKE-LISTENER",
+          "to": "HL-INTAKE-PROXY",
+          "points": [
+            [
+              1050,
+              227
+            ],
+            [
+              840,
+              227
+            ]
+          ],
+          "label": [
+            945,
+            203
+          ]
+        },
+        {
+          "element": "HL-INTAKE-UPSTREAM",
+          "from": "HL-INTAKE-PROXY",
+          "to": "HL-INTAKE-SOURCES",
+          "points": [
+            [
+              520,
+              227
+            ],
+            [
+              330,
+              227
+            ]
+          ],
+          "label": [
+            373,
+            203
+          ]
+        },
+        {
+          "element": "HL-INTAKE-CACHE-ACCESS",
+          "from": "HL-INTAKE-PROXY",
+          "to": "HL-INTAKE-CACHE",
+          "points": [
+            [
+              680,
+              295
+            ],
+            [
+              680,
+              365
+            ]
+          ],
+          "label": [
+            986,
+            334
+          ]
+        }
+      ]
+    }
+  ]
+}

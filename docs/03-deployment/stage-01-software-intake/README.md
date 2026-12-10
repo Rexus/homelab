@@ -5,14 +5,14 @@ The main path creates a Tier 2 policy proxy/cache; an existing approved proxy or
 
 <a id="figure-1-controlled-proxy-pair"></a>
 
-![Reference Tier 2 proxy pair between approved update clients and approved upstreams](../../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg)
+[![Stage 1 reference deployment with a Cache VIP, two Squid and keepalived guests, and independent cache disks](../../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg)](../../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg)
 
-**Design view.** The Stage 1 reference pair uses one keepalived VIP and two cache guests on
-the example `external_edge` attachment. Each guest has its own local `scsi1` disk mounted at
-`/var/spool/squid`. The two VIP paths show which members can receive a request. One member owns
-the VIP at a time. In the model, `cache1` and `cache2` correspond to `cache-1` and `cache-2` in the
-example inputs. Inspect the [typed realization](../../../architecture/models/software-intake/SoftwareIntakeProductArchitecture.sysml)
-and use the [SkyView walkthrough](../../04-development/skyview.md) to review the saved view.
+**Design view:** In the Stage 1 reference deployment, approved clients send HTTP or HTTPS CONNECT requests to **Cache VIP**.
+On the `external_edge` network, `cache-1` and `cache-2` each run **Squid** and **keepalived**.
+Keepalived advertises the VIP from one member at a time and tracks its local Squid service.
+Each Squid instance uses its own `scsi1` volume at `/var/spool/squid` and retrieves from approved upstreams.
+Select the figure to open the full-size SVG. Review the [typed realization](../../../architecture/models/software-intake/SoftwareIntakeProductArchitecture.sysml),
+the [editable SkyView layout](../../04-development/skyview.md) and the [November 27 realization figure](https://github.com/Rexus/homelab/blob/f69366a60e9c97d07e34c0b159f9cf1ca28b3915/architecture/generated/software-intake/solution/SoftwareIntakeSolutionDesign.svg).
 
 **IaC:** Tier 2 [cache inputs](../../../tier-2/terraform/deployments/cache/terraform.tfvars.example)
 and [cache recipe](../../../tier-2/ansible/playbooks/deployment/outbound-cache.yml).

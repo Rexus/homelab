@@ -55,9 +55,6 @@ flowchart LR
   class Network network
 ```
 
-[Open the current architecture overview](../../../../architecture/generated/HomelabSystemOverall.svg).
-The overview is a logical design view; the manual bootstrap reference figure above remains an implementation guide.
-
 **Manual:** **Figure 1: Bootstrap execution host.** One `boot-1` VM holds tools, repositories and local state.
 It is manually created, not an IaC resource. The view shows the **separate-filesystem reference layout**;
 the LVM alternative can instead expand the existing OS disk. The initial template and host already exist.
