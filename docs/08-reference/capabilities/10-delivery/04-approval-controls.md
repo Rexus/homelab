@@ -4,36 +4,26 @@ An approved release identifies one artifact, configuration revision and destinat
 holding publication or deployment credentials must enforce that decision, including requests made
 outside the normal user interface.
 
-```mermaid
-%%{init: {"fontFamily":"Arial, sans-serif","themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px"}}}%%
-sequenceDiagram
-  participant Requester as Requester
-  participant Workflow as Release workflow
-  participant Authority as Authorization
-  participant State as Accepted state
-  rect rgba(230,160,100,0.16)
-    Requester->>Workflow: Request candidate<br/>and destination
-    Workflow->>Authority: Prepare the exact<br/>proposed change
-    Authority-->>Workflow: Artifact / configuration / target<br/>Diff / current base
-    Workflow-->>Requester: Present proposal<br/>and required evidence
-    Requester->>Workflow: Authorized decision<br/>for that proposal
-  end
-  rect rgba(100,145,190,0.14)
-    Workflow->>Authority: Execute the same<br/>approved proposal
-    Authority->>Authority: Verify actor / policy<br/>Proposal / current base
-    alt Authorized / unchanged
-      Authority->>State: Publish the exact<br/>accepted change
-      State-->>Authority: Accepted revision
-      Authority-->>Workflow: Publication identity<br/>for outcome verification
-    else Unapproved / changed
-      Authority-->>Workflow: Deny / require a new decision
-    end
-  end
-```
+<a id="reference-release-authorization"></a>
 
-*Figure: Authorization is enforced where the write credential is held. The requester may also be an
+1. **Requester → Release workflow** — Request candidate<br>and destination
+1. **Release workflow → Authorization** — Prepare the exact<br>proposed change
+1. **Authorization ⇢ Release workflow** — Artifact / configuration / target<br>Diff / current base
+1. **Release workflow ⇢ Requester** — Present proposal<br>and required evidence
+1. **Requester → Release workflow** — Authorized decision<br>for that proposal
+1. **Release workflow → Authorization** — Execute the same<br>approved proposal
+1. **Authorization → Authorization** — Verify actor / policy<br>Proposal / current base
+1. **Alternative paths**
+   - **Authorized / unchanged**
+     1. **Authorization → Accepted state** — Publish the exact<br>accepted change
+     1. **Accepted state ⇢ Authorization** — Accepted revision
+     1. **Authorization ⇢ Release workflow** — Publication identity<br>for outcome verification
+   - **Unapproved / changed**
+     1. **Authorization ⇢ Release workflow** — Deny / require a new decision
+
+Authorization is enforced where the write credential is held. The requester may also be an
 approver if policy permits role overlap; this view does not claim two-person approval. Reconciliation
-and service checks establish the release outcome after publication.*
+and service checks establish the release outcome after publication.
 
 ## Contents
 

@@ -240,14 +240,13 @@ run "explicit_overrides" {
 
     def check_starter_diagram(self, vm):
         guide = UPSTREAM / "docs/03-deployment/stage-02-trust/step-15b-verified-intake.md"
-        diagrams = re.findall(r"```mermaid\n(.*?)\n```", guide.read_text(), re.DOTALL)
-        identity = f'VM["{vm["name"]}<br/>'
-        drawings = [diagram for diagram in diagrams if identity in diagram and "scsi0" in diagram]
-        self.assertEqual(len(drawings), 1, "A provisioning view must map the resolved starter VM and disks")
-        for disk in vm["disk"]:
-            self.assertIn(f"{disk['interface']} /", drawings[0])
-        self.assertIn("/srv/intake", drawings[0])
-        self.assertNotRegex(drawings[0], r"\b\d+\s*(?:GB|GiB)\b")
+        reference = guide.read_text(encoding='utf-8').split('<a id="reference-3-deploy-the-vm-and-service"></a>', 1)[1]
+        placement = next(line for line in reference.splitlines()
+                         if line.startswith('| Tier 1 › Delivery Edge Network') and vm['name'] in line)
+        for disk in vm['disk']:
+            self.assertIn(f"{disk['interface']} /", placement)
+        self.assertIn('/srv/intake', placement)
+        self.assertNotRegex(placement, r'\b\d+\s*(?:GB|GiB)\b')
 
 
 if __name__ == "__main__":

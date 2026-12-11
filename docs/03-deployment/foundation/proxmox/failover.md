@@ -5,12 +5,18 @@ service behaves while a guest is unavailable and after the same guest starts aga
 
 <a id="figure-availability-cases"></a>
 
-![Planned migration, automatic VM restart and application failover](../../../08-reference/diagrams/availability-cases.svg)
+[Planned migration, automatic VM restart and application failover](../../../08-reference/diagrams/availability-cases.svg)
 
 **Workflow:** *Figure 1. The three strips compare planned migration, automatic VM restart
 (Proxmox HA) and application-level failover.* Only source and survivor hosts are shown.
 The complete deployment supplies cluster quorum, fencing, accessible disks and recovery capacity.
 [Availability design](../../../08-reference/capabilities/04-hosting/05-availability.md)
+
+[![Proposed placement of Lab, Services and Control KaaS on three Proxmox hosts](../../../../architecture/generated/HomelabThreeHostPlacement.svg)](../../../../architecture/generated/HomelabThreeHostPlacement.svg)
+
+**Design view:** *Figure: The selected host placement shows the failure domains on which the separate migration, VM restart and application failover mechanisms act.* [Selected placement model](../../../../architecture/models/configurations/ThreeHostBaseline.sysml).
+In SkyView, open [HomelabPlacementViews.sysml](../../../../architecture/models/views/HomelabPlacementViews.sysml)
+and select **Homelab | Three-host placement — proposed solution**.
 
 **Working repository:** `<prefix>-tier-0/` for HA policy, with each guest's original
 tier retaining its provisioning inputs and state.
@@ -58,27 +64,13 @@ The [Identity Reference Deployment view](../../../../architecture/generated/cont
 and connection fallback. The [Three-Host Placement view](../../../../architecture/generated/HomelabThreeHostPlacement.svg) covers physical
 failure domains; the two figures here illustrate example placement before and after a loss.
 
-```mermaid
-%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","flowchart":{"nodeSpacing":12,"rankSpacing":18,"padding":8,"subGraphTitleMargin":{"top":4,"bottom":16}},"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px","lineColor":"#627581","edgeLabelBackground":"#f8fafc"}}}%%
-flowchart LR
-  subgraph P1["pve01"]
-    A["idm-1<br/>Running"]
-  end
-  subgraph P2["pve02"]
-    B["idm-2<br/>Running"]
-  end
-  subgraph P3["pve03"]
-    Spare["Recovery capacity"]
-  end
-  P1 ~~~ P2 ~~~ P3
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
-  class P1,P2,P3 runtime
-  class A,B control
-  class Spare actor
-```
+<a id="reference-read-the-directory-example"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| pve01 | idm-1 · Running |
+| pve02 | idm-2 · Running |
+| pve03 | Recovery capacity |
 
 **IaC:** *Figure 2. The directory pair occupies separate physical hosts.* This selected
 placement uses the existing [foundation guest inputs](../../../../tier-0/terraform/deployments/foundation/terraform.tfvars.example)
@@ -92,27 +84,13 @@ shared-storage health and directory client endpoint failover are prerequisites o
 
 <a id="figure-2-placement-after-safe-ha-recovery"></a>
 
-```mermaid
-%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","flowchart":{"nodeSpacing":12,"rankSpacing":18,"padding":8,"subGraphTitleMargin":{"top":4,"bottom":16}},"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px","lineColor":"#627581","edgeLabelBackground":"#f8fafc"}}}%%
-flowchart LR
-  subgraph P1["pve01"]
-    Failed["Failed / fenced"]
-  end
-  subgraph P2["pve02"]
-    B["idm-2<br/>Running"]
-  end
-  subgraph P3["pve03"]
-    A["idm-1<br/>Restarted"]
-  end
-  P1 ~~~ P2 ~~~ P3
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef fault fill:#fce8e6,stroke:#a3453d,color:#652c28
-  class P1,P2,P3 runtime
-  class A,B control
-  class Failed fault
-```
+<a id="reference-follow-host-loss-recovery"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| pve01 | Failed / fenced |
+| pve02 | idm-2 · Running |
+| pve03 | idm-1 · Restarted |
 
 **Workflow:** *Figure 3. Safe ownership and the separation rule select pve03 for the original
 idm-1 guest.* The host-failure sequence acts on the same resources in

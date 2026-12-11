@@ -15,17 +15,19 @@ The equipment row shows the reference server-to-network attachment. See the [pro
 and equipment-backing dependencies, and [Three-host placement](../../../../architecture/generated/HomelabThreeHostPlacement.svg)
 for the proposed Proxmox, Ceph and KaaS placement. The reference realization below describes the
 additional VM-to-Kubernetes nesting and workload ownership.
+In SkyView, open [PlatformLogicalArchitecture.sysml](../../../../architecture/models/platform/PlatformLogicalArchitecture.sysml)
+and select **Shared Platform | Guest providers and physical equipment**.
 
 **Reference realization:** Proxmox supplies connected VM execution across the tiers. A service can run in a
 dedicated VM or in a Kubernetes cluster whose nodes are VMs. The hosting layer
 does not change the service's authority classification or transfer its resource
 definitions and state to another tier.
 
-![Guest ownership on a common hosting foundation](../../diagrams/hosting-runtime-placement.svg)
+[Guest ownership on a common hosting foundation](../../diagrams/hosting-runtime-placement.svg)
 
-*Figure: Dedicated VMs and cluster-node VMs occupy the same hosting foundation. Kubernetes workloads
+Dedicated VMs and cluster-node VMs occupy the same hosting foundation. Kubernetes workloads
 remain inside their node-VM runtime. Tier rows identify workload ownership; the hosts
-to their right supply shared physical capacity under Tier 0 operation, not one pool per row.*
+to their right supply shared physical capacity under Tier 0 operation, not one pool per row.
 
 The VM boundary is the first hosting layer; the cluster inside node VMs is the
 second. The [cluster roots](../../../../tier-0/terraform/deployments/kubernetes/main.tf)
@@ -90,19 +92,21 @@ connections and restricted administration. These controls protect different part
 checks the presented identity against the requested service name and accepted trust. The HSM
 option protects the issuer key used during enrollment, and the offline root authorizes the issuer
 through a separate ceremony.* [Native runtime trust model](../../../../architecture/models/service-access/HomelabRuntimeTrust.sysml).
+In SkyView, open [HomelabRuntimeTrust.sysml](../../../../architecture/models/service-access/HomelabRuntimeTrust.sysml)
+and select **Trust | Service certificates and client peer verification**.
 
-The original layered figure below keeps the boot, storage and recovery controls in context.
+The layered figure below shows how boot, storage and recovery controls complement service trust.
 The [boot integrity and recovery model](../../../../architecture/models/platform/PlatformBootIntegrity.sysml)
 owns signed-boot admission, optional TPM-enrolled volume unlock and the planned restore checks.
 
 <a id="figure-boot-integrity"></a>
 
-![Boot integrity, authenticated services and protected key custody](../../diagrams/boot-integrity-key-protection.svg)
+[Boot integrity, authenticated services and protected key custody](../../diagrams/boot-integrity-key-protection.svg)
 
-*Figure: Conceptual security layers. Read the boot checks and service dependencies left to right.
+Conceptual security layers. Read the boot checks and service dependencies left to right.
 Each host and guest has its own boot chain. Service identity and authorization protect runtime use;
 an enrolled TPM policy protects storage keys, while a selected HSM protects the issuer's signing key.
-Offline root trust enters through a ceremony; the dashed link is not a network connection.*
+Offline root trust enters through a ceremony; the dashed link is not a network connection.
 
 Enrollment is a certificate-lifecycle operation, not a lookup on every client request.
 [Editable figure and render record](../../diagrams/boot-protection-render.md).
@@ -144,27 +148,18 @@ This illustrative allocation uses the repository's shared VM profiles. Each host
 16 GiB guest-memory budget**, after separately budgeting host OS, hypervisor and storage overhead.
 Read each row from allocated VMs on the left to unallocated capacity on the right.
 
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-block-beta
-  columns 8
-  HostA["Physical host A / guest-memory budget"]:8
-  L["large"]:4 RA["Unallocated reserve<br/>Recovery / growth"]:4
-  HostB["Physical host B / guest-memory budget"]:8
-  M1["medium"]:2 M2["medium"]:2 RB["Unallocated reserve<br/>Recovery / growth"]:4
-  HostC["Physical host C / guest-memory budget"]:8
-  M3["medium"]:2 S1["small"]:1 S2["small"]:1 RC["Unallocated reserve<br/>Recovery / growth"]:4
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  class HostA,HostB,HostC boundary
-  class L,M1,M2,M3,S1,S2 services
-```
+<a id="reference-how-vm-sizes-fill-a-host"></a>
 
-*Figure: VM rectangle widths represent configured RAM: one large, two medium, or one medium plus
+| Physical host | Example guest sizes | Unallocated reserve |
+| --- | --- | --- |
+| A | 1 large (4 of 8 units) | 4 of 8 units |
+| B | 2 medium (2 of 8 units each) | 4 of 8 units |
+| C | 1 medium and 2 small (2, 1 and 1 of 8 units) | 4 of 8 units |
+
+VM rectangle widths represent configured RAM: one large, two medium, or one medium plus
 two small VMs occupy the same memory. Each host retains half its guest budget. These are illustrative packing
 patterns in an example pool, not deployed inventory or measured utilization; the picture shows no
-network routes, application replication or automatic capacity reservation.*
+network routes, application replication or automatic capacity reservation.
 
 | VM profile in the figure | vCPUs | Configured RAM |
 | --- | --- | --- |

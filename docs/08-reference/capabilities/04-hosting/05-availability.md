@@ -6,13 +6,13 @@ alone establishes high availability (HA).
 
 <a id="figure-availability-cases"></a>
 
-![Planned migration, VM restart and application failover shown before, during and after a change](../../diagrams/availability-cases.svg)
+[Planned migration, VM restart and application failover shown before, during and after a change](../../diagrams/availability-cases.svg)
 
-*Figure 1: Read each independent example left to right. Live migration transfers execution from a
+Read each independent example left to right. Live migration transfers execution from a
 healthy source. VM HA waits for safe fencing, then boots the same guest from accessible disks.
 Application failover directs requests to a member that was already running. Only the source and
 destination hosts are shown, not a complete cluster or quorum topology. The application remains
-degraded until its failed member is repaired and any required data synchronization completes.* [1][2]
+degraded until its failed member is repaired and any required data synchronization completes. [1][2]
 
 ## Contents
 
@@ -71,25 +71,19 @@ The [native recovery requirements](../../../../architecture/models/resilience/Ho
 The second row requires a decision about safe ownership before a restart. Starting the same
 disk on two uncontrolled writers risks corruption; an unreachable host is not proof it stopped. [2]
 
-```mermaid
-%%{init: {"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif","sequence":{"actorFontSize":14,"messageFontSize":14,"noteFontSize":14}}}%%
-sequenceDiagram
-  participant Client as Client
-  participant Source as Source host
-  participant HA as HA controller
-  participant Target as Eligible survivor
-  Client->>Source: Service request
-  Note over Source: Host becomes unavailable
-  HA->>HA: Retain quorum and establish fencing
-  HA->>HA: Check rules, capacity and disks
-  HA->>Target: Start the existing guest
-  Target->>Target: Boot and recover application
-  Client->>Target: Retry through accepted endpoint
-```
+<a id="reference-unexpected-host-loss"></a>
 
-*Figure 2: Recovery has a detection/fencing interval and a boot/application interval.
+1. **Client → Source host** — Service request
+1. **Note for Source host** — Host becomes unavailable
+1. **HA controller → HA controller** — Retain quorum and establish fencing
+1. **HA controller → HA controller** — Check rules, capacity and disks
+1. **HA controller → Eligible survivor** — Start the existing guest
+1. **Eligible survivor → Eligible survivor** — Boot and recover application
+1. **Client → Eligible survivor** — Retry through accepted endpoint
+
+Recovery has a detection/fencing interval and a boot/application interval.
 The controller waits when safe ownership or placement cannot be established. The timeline
-illustrates responsibilities, not fixed timings or an application-health check by the hypervisor.* [2]
+illustrates responsibilities, not fixed timings or an application-health check by the hypervisor. [2]
 
 ### Application member loss
 

@@ -8,74 +8,33 @@ The [service-boundary design](../../08-reference/capabilities/02-organization/RE
 
 <a id="figure-resilience-operating-scope"></a>
 
-The model-derived [authorized restore inputs](../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg) show the independent copy and custody inputs for the affected tier’s writer. The operating map below gives the broader maintenance and recovery context.
+[![Independent backups, offline custody and authorized isolated restoration](../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg)](../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg)
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":12,"rankSpacing":4,"padding":8,"subGraphTitleMargin":{"top":2,"bottom":8}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart TB
-  subgraph T2["Tier 2"]
-    Workloads["Installed workloads / edge services<br/>Owning tier's inputs and application data"]
-  end
-  subgraph T1["Tier 1"]
-    direction LR
-    Delivery["Flux / Spinnaker / Harbor / GitLab / build runners<br/>Dedicated GitLab data services"]
-    Observability["Signal / query / diagnostic services<br/>Scoped copies of evidence"]
-    Delivery ~~~ Observability
-  end
-  subgraph T0["Tier 0"]
-    direction TB
-    subgraph Connected["Service Runtimes"]
-      direction LR
-      subgraph Cluster["Tier 0 Kubernetes"]
-        direction TB
-        Apps["Keycloak / Vault / NetBox / Headlamp"]
-        Data[("Original etcd / native service data<br/>Persistent volumes / media")]
-        Apps ~~~ Data
-      end
-      subgraph VMs["Control VMs"]
-        direction TB
-        ControlSets["Control VM recovery sets<br/>Execution / CA / directory<br/>Protected logging / independent monitor"]
-      end
-      Cluster ~~~ VMs
-    end
-    Foundation["Proxmox / networks / live storage<br/>Independent console / configuration"]
-    subgraph Recovery["Recovery Custody"]
-      direction LR
-      Copies[("Independent backup sets<br/>Guest / product-native copies<br/>Protected-log recovery repository")]
-      Host["Isolated recovery host<br/>Restore original identities"]
-      Keys["Separate keys / shares<br/>Software / offline reader kit"]
-      Copies -->|Selected isolated restore| Host
-      Host ~~~ Keys
-    end
-    Connected ~~~ Foundation ~~~ Recovery
-  end
-  T2 ~~~ T1 ~~~ T0
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
-  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
-  classDef custody fill:#fff2d1,stroke:#926820,color:#584013
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  class Workloads,Delivery,Observability services
-  class Apps,ControlSets control
-  class Foundation boundary
-  class Recovery,Host,Keys custody
-  class Data,Copies data
-  classDef kubernetes fill:#e8eef6,stroke:#6b83a3,color:#263d59
-  class Cluster kubernetes
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  class T0 tier0
-  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
-  class T1 tier1
-  classDef tier2 fill:#f2f2f2,stroke:#a6a6a6,color:#404040
-  class T2 tier2
-  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  class Connected,VMs group
-```
+**IaC / Manual:** *Figure: The affected tier's approved writer receives a compatible recovery set and custodied inputs
+before restoring the isolated target.*
+In SkyView, open [RecoveryAccessArchitecture.sysml](../../../architecture/models/resilience/RecoveryAccessArchitecture.sysml)
+and select **Recovery | Authorized restore inputs**.
 
-**IaC / Manual:** *Figure: Recovery coverage of the completed main paths, grouped by owning tier and runtime.
-The only traffic arrow is an isolated restore; placement and shared custody imply no administrative access.*
+<details>
+<summary>Operating reference by tier, guest and backup choice</summary>
+
+<a id="reference-operations-and-resilience"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Tier 2 | Installed workloads / edge services · Owning tier's inputs and application data |
+| Tier 1 | Flux / Spinnaker / Harbor / GitLab / build runners · Dedicated GitLab data services<br>Signal / query / diagnostic services · Scoped copies of evidence |
+| Tier 0 › Service Runtimes › Tier 0 Kubernetes | Keycloak / Vault / NetBox / Headlamp<br>Original etcd / native service data · Persistent volumes / media |
+| Tier 0 › Service Runtimes › Control VMs | Control VM recovery sets · Execution / CA / directory · Protected logging / independent monitor |
+| Tier 0 | Proxmox / networks / live storage · Independent console / configuration |
+| Tier 0 › Recovery Custody | Independent backup sets · Guest / product-native copies · Protected-log recovery repository<br>Isolated recovery host · Restore original identities<br>Separate keys / shares · Software / offline reader kit |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Independent backup sets · Guest / product-native copies · Protected-log recovery repository | Selected isolated restore → | Isolated recovery host · Restore original identities |
+
+**IaC / Manual:** Recovery coverage of the completed main paths, grouped by owning tier and runtime.
+The only traffic arrow is an isolated restore; placement and shared custody imply no administrative access.
 The selected reference uses NAS file backups and the separate protected-log recovery path.
 The owning [Tier 0 foundation inputs](../../../tier-0/terraform/deployments/foundation/terraform.tfvars.example),
 [control-service inputs](../../../tier-0/ansible/group_vars/control_applications.yml.example),
@@ -88,6 +47,8 @@ The [guest backup contract](backups/virtual-machines.md#nas-file-target),
 Guest backup/storage commissioning and native product captures retain their documented owners;
 the [recovery-set record](backups/recovery-set.md) identifies actual coverage, independent locations and acceptance.
 [PBS](backups/virtual-machines.md#pbs-reference) is an alternative guest-backup target.
+
+</details>
 
 ## Keep the system healthy
 

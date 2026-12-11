@@ -5,12 +5,21 @@ tier. Keep bootstrap and recovery credentials available independently of these s
 
 <a id="figure-cryptography-operations"></a>
 
-![Software-backed trust and secret services](../../08-reference/diagrams/cryptography-operations.svg)
+[![Offline root signing, infrastructure and directory issuers, and public-object handoffs](../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg)](../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg)
 
-**IaC / Manual:** *Figure: The software issuer, FreeIPA CA VM pair and Kubernetes Vault occupy separate
+*Figure: ORCA, the connected issuers and public-object handoffs have separate ownership and custody. The software-backed operating selection adds exact network and Vault placement.*
+In SkyView, open [HomelabOfflineCertificateAuthority.sysml](../../../architecture/models/trust/HomelabOfflineCertificateAuthority.sysml)
+and select **Trust | Offline CA ceremony**.
+
+<details>
+<summary>Software-backed realization with OpenXPKI, FreeIPA and Vault network placement</summary>
+
+[Software-backed trust and secret services](../../08-reference/diagrams/cryptography-operations.svg)
+
+**IaC / Manual:** The software issuer, FreeIPA CA VM pair and Kubernetes Vault occupy separate
 `cryptography`, `identity` and `control_cluster` networks after their respective acceptance.
 Offline root and recovery custody sit below the connected runtimes;
-subordinate certificate transfers are manual ceremonies, not online network routes.*
+subordinate certificate transfers are manual ceremonies, not online network routes.
 Tier 0 owns the [foundation VM inputs](../../../tier-0/terraform/deployments/foundation/terraform.tfvars.example),
 [issuer inputs](../../../tier-0/ansible/group_vars/issuer.yml.example) and
 [issuer installer](../../../tier-0/ansible/playbooks/deployment/openxpki.yml);
@@ -25,7 +34,11 @@ This is the main-path reference selection; use the project's completion records 
 [VM Vault](../../03-deployment/stage-06-secrets/step-1b-vault-vm.md) and
 [optional OpenBao signing](../../03-deployment/stage-06-secrets/step-11b-openbao.md) have separate selections.
 
-Review the model-derived [offline CA ceremony](../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg), [runtime trust path](../../../architecture/generated/service-access/HomelabRuntimeTrust.svg) and [Control application reference placement](../../../architecture/generated/control-services/ControlApplicationReference.svg) for their separate trust, publication and Vault roles.
+</details>
+
+The [runtime trust path](../../../architecture/generated/service-access/HomelabRuntimeTrust.svg) shows
+leaf publication and client verification. The [Control application placement](../../../architecture/generated/control-services/ControlApplicationReference.svg)
+locates the reference Vault runtime.
 
 **Design:** [Cryptography](../../08-reference/capabilities/08-cryptography/README.md),
 [certificate authorities](../../08-reference/capabilities/08-cryptography/01-certificate-authority.md)

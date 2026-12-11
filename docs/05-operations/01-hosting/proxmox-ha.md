@@ -7,7 +7,7 @@ failover/data protocol. Accept the measured interruption and recovery point for 
 
 <a id="figure-availability-cases"></a>
 
-![Planned live migration, HA restart and application failover](../../08-reference/diagrams/availability-cases.svg)
+[Planned live migration, HA restart and application failover](../../08-reference/diagrams/availability-cases.svg)
 
 **Workflow** — *Figure 1. Planned migration transfers a running VM while both hosts work.
 Host failure requires safe fencing and a fresh boot. Application failover uses an already
@@ -161,18 +161,13 @@ The [platform realization model](../../../architecture/models/platform/PlatformP
 resource set before another host can restart the guest. The figure below shows what to check
 before and after that transfer.
 
-```mermaid
-%%{init: {"fontFamily":"Arial, sans-serif","flowchart":{"nodeSpacing":12,"rankSpacing":18,"padding":8,"subGraphTitleMargin":{"top":4,"bottom":16}},"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px"},"sequence":{"actorFontSize":14,"messageFontSize":14,"noteFontSize":14}}}%%
-sequenceDiagram
-  participant Source as Source host
-  participant HA as Quorate HA controller
-  participant Target as Eligible survivor
-  Source--xHA: Host becomes unreachable
-  HA->>HA: Establish safe fencing
-  HA->>Target: Assign original guest and disks
-  Target->>Target: Boot and recover application
-  Target-->>HA: Report running state
-```
+<a id="reference-what-should-quorum-and-fencing-show"></a>
+
+1. **Source host ↛ Quorate HA controller** — Host becomes unreachable
+1. **Quorate HA controller → Quorate HA controller** — Establish safe fencing
+1. **Quorate HA controller → Eligible survivor** — Assign original guest and disks
+1. **Eligible survivor → Eligible survivor** — Boot and recover application
+1. **Eligible survivor ⇢ Quorate HA controller** — Report running state
 
 **Workflow** — *Figure 2. Fencing prevents concurrent ownership before recovery starts.*
 An unreachable host can still have storage access. Let HA establish safe ownership before
@@ -188,18 +183,17 @@ In the GUI, the equivalent controls are **Resources > Add/Edit**. Begin qualific
 with `Max. Restart = 1`, `Max. Relocate = 1` and `Request State = started`.
 Use **Comment** for the service owner and recovery-runbook location. [3]
 
-```mermaid
-%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","flowchart":{"nodeSpacing":12,"rankSpacing":18,"padding":8,"subGraphTitleMargin":{"top":4,"bottom":16}},"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px","lineColor":"#627581","edgeLabelBackground":"#f8fafc"}}}%%
-flowchart LR
-  Start["Start fails"] --> Local["Local retry<br/>Max. Restart"]
-  Local -->|Still failing| Other["Try eligible host<br/>Max. Relocate"]
-  Other -->|Attempts exhausted| Error["HA error<br/>Repair required"]
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef action fill:#fcebdc,stroke:#a16c43,color:#5b3921
-  classDef fault fill:#fce8e6,stroke:#a3453d,color:#652c28
-  class Start,Error fault
-  class Local,Other action
-```
+<a id="reference-how-do-retries-and-requested-state-affect-recovery"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Ungrouped | Start fails<br>Local retry · Max. Restart<br>Try eligible host · Max. Relocate<br>HA error · Repair required |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Start fails | → | Local retry · Max. Restart |
+| Local retry · Max. Restart | Still failing → | Try eligible host · Max. Relocate |
+| Try eligible host · Max. Relocate | Attempts exhausted → | HA error · Repair required |
 
 **Workflow** — *Figure 3. Retry limits apply to failed starts.* Raising them can extend
 the time spent on a persistent failure. [Resource schema and exact state meanings](../../08-reference/proxmox-ha.md#resources)
@@ -222,22 +216,19 @@ Keep the IaC input aligned with any temporary GUI/CLI override before the next r
 4. Apply and inspect the rule's enabled/state result. Equal priorities preserve a
    common eligible set. Negative node rules have no priorities. [4]
 
-```mermaid
-%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","flowchart":{"nodeSpacing":12,"rankSpacing":18,"padding":8,"subGraphTitleMargin":{"top":4,"bottom":16}},"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px","lineColor":"#627581","edgeLabelBackground":"#f8fafc"}}}%%
-flowchart LR
-  VM["HA resource"] --> Rule["Node affinity"]
-  Rule -->|Positive| Prefer["Selected hosts<br/>Prefer / require"]
-  Rule -->|Negative| Avoid["Selected hosts<br/>Avoid / exclude"]
-  Prefer -. Strict off .-> Fallback["Fallback permitted"]
-  Avoid -. Strict off .-> Fallback
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef policy fill:#f4dce9,stroke:#955076,color:#57253f,stroke-dasharray:3 3
-  classDef action fill:#fcebdc,stroke:#a16c43,color:#5b3921
-  class VM control
-  class Rule,Prefer,Avoid policy
-  class Fallback action
-```
+<a id="reference-how-do-i-select-preferred-or-permitted-hosts"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Ungrouped | HA resource<br>Node affinity<br>Selected hosts · Prefer / require<br>Selected hosts · Avoid / exclude<br>Fallback permitted |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| HA resource | → | Node affinity |
+| Node affinity | Positive → | Selected hosts · Prefer / require |
+| Node affinity | Negative → | Selected hosts · Avoid / exclude |
+| Selected hosts · Prefer / require | Strict off ⇢ | Fallback permitted |
+| Selected hosts · Avoid / exclude | Strict off ⇢ | Fallback permitted |
 
 **Workflow** — *Figure 4. Strictness changes a preference into a placement limit.*
 Use a strict rule to keep a device-bound VM on compatible hosts. If every allowed host
@@ -273,37 +264,13 @@ For another service's replica set:
    available hosts and the intended failure budget. Check actual physical placement.
 4. Retain the application's own replication, endpoint failover and quorum checks. [5]
 
-```mermaid
-%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","flowchart":{"nodeSpacing":12,"rankSpacing":18,"padding":8,"subGraphTitleMargin":{"top":4,"bottom":16}},"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px","lineColor":"#627581","edgeLabelBackground":"#f8fafc"}}}%%
-flowchart LR
-  subgraph Together["Keep Together"]
-    direction TB
-    subgraph HostA["Host A"]
-      direction TB
-      A["Member A"]
-      B["Member B"]
-      A ~~~ B
-    end
-  end
-  subgraph Separate["Keep Separate"]
-    direction LR
-    subgraph HostB["Host B"]
-      C["Member A"]
-    end
-    subgraph HostC["Host C"]
-      D["Member B"]
-    end
-    HostB ~~~ HostC
-  end
-  Together ~~~ Separate
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
-  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  class A,B,C,D control
-  class HostA,HostB,HostC runtime
-  class Together,Separate group
-```
+<a id="reference-how-do-i-keep-kubernetes-vms-or-service-replicas-separate"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Keep Together › Host A | Member A<br>Member B |
+| Keep Separate › Host B | Member A |
+| Keep Separate › Host C | Member B |
 
 **Workflow** — *Figure 5. Together shares a host failure domain. Separate preserves distinct hosts.*
 Each inner solid frame represents a physical host. The illustrated members represent an operator-selected
@@ -336,19 +303,18 @@ the Proxmox GUI. Record these cluster choices with the operating configuration.
 3. Keep a repaired host in maintenance until its health checks pass. Review both
    priority-driven failback and load-driven moves after rejoining. [3][6]
 
-```mermaid
-%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","flowchart":{"nodeSpacing":12,"rankSpacing":18,"padding":8,"subGraphTitleMargin":{"top":4,"bottom":16}},"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px","lineColor":"#627581","edgeLabelBackground":"#f8fafc"}}}%%
-flowchart LR
-  Return["Host healthy again"] --> Priority["Failback<br/>Preferred host"]
-  Load["Sustained imbalance"] --> CRS["CRS + resource<br/>Auto-Rebalance"]
-  Priority --> Move["Eligible migration"]
-  CRS --> Move
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef action fill:#fcebdc,stroke:#a16c43,color:#5b3921
-  classDef policy fill:#f4dce9,stroke:#955076,color:#57253f,stroke-dasharray:3 3
-  class Return,Load,Move action
-  class Priority,CRS policy
-```
+<a id="reference-should-guests-return-or-rebalance-when-a-host-comes-back"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Ungrouped | Host healthy again<br>Failback · Preferred host<br>Sustained imbalance<br>CRS + resource · Auto-Rebalance<br>Eligible migration |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Host healthy again | → | Failback · Preferred host |
+| Sustained imbalance | → | CRS + resource · Auto-Rebalance |
+| Failback · Preferred host | → | Eligible migration |
+| CRS + resource · Auto-Rebalance | → | Eligible migration |
 
 **Workflow** — *Figure 6. Priority and measured load can independently cause placement changes.*
 Each move must satisfy affinity and mobility requirements.
@@ -409,18 +375,17 @@ Use **Disarm HA** for planned cluster-wide work on Corosync or shared networks w
 temporary partitions are expected. This suspends automatic fencing and recovery throughout
 the cluster. Maintain independent console access for that interval. [1][2]
 
-```mermaid
-%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","flowchart":{"nodeSpacing":12,"rankSpacing":18,"padding":8},"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px","lineColor":"#627581","edgeLabelBackground":"#f8fafc"}}}%%
-flowchart LR
-  Armed["Armed"] -->|Disarm request| Wait["Disarming<br/>Finish active work"]
-  Wait --> Released["Disarmed<br/>Watchdogs released"]
-  Released -->|Health checks + Arm| Restored["Armed<br/>Protection resumes"]
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef action fill:#fcebdc,stroke:#a16c43,color:#5b3921
-  class Armed,Restored control
-  class Wait,Released action
-```
+<a id="reference-when-should-i-disarm-the-whole-cluster"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Ungrouped | Armed<br>Disarming · Finish active work<br>Disarmed · Watchdogs released<br>Armed · Protection resumes |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Armed | Disarm request → | Disarming · Finish active work |
+| Disarming · Finish active work | → | Disarmed · Watchdogs released |
+| Disarmed · Watchdogs released | Health checks + Arm → | Armed · Protection resumes |
 
 **Workflow** — *Figure 7. Cluster-wide maintenance suspends protection until re-arming completes.*
 The observed state determines when the disarm window starts and ends.

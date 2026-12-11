@@ -9,40 +9,35 @@ A service consumes execution, network attachments and persistent datasets. Its o
 controls the service within that allocation; a separate infrastructure authority
 controls the hosts and privileged lifecycle operations.
 
-The [Shared Platform Providers view](../../../../architecture/generated/platform/SharedPlatformProviders.svg) shows how hosting, guest networking and
-storage supply the roles in this overview. The [Three-Host Placement view](../../../../architecture/generated/HomelabThreeHostPlacement.svg)
-locates the selected Proxmox and Kubernetes members. The diagram below adds orchestration context.
+The [three-host placement](03-kubernetes.md#cluster-boundaries) locates the selected Proxmox and Kubernetes members.
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":20,"padding":10,"subGraphTitleMargin":{"top":4,"bottom":12}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  Services["Hosted<br/>services"]
-  Runtime["VM / container<br/>runtime"]
-  subgraph Contracts["Consumed contracts"]
-    direction TB
-    Hosts["Execution<br/>capacity"]
-    Network["Network<br/>attachments"]
-    Storage[("Persistent<br/>datasets")]
-    Hosts ~~~ Network ~~~ Storage
-  end
-  Services -->|Execution| Runtime
-  Runtime -. Contracts .-> Contracts
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  class Contracts group
-  class Services,Runtime services
-  class Hosts,Network control
-  class Storage data
-```
+[![Shared platform execution, storage and network providers](../../../../architecture/generated/platform/SharedPlatformProviders.svg)](../../../../architecture/generated/platform/SharedPlatformProviders.svg)
 
-*Figure: Hosted services consume VM or container execution. The runtime supplies isolation,
+*Figure: The platform provides hosting, storage and networking across tier ownership.*
+In SkyView, open [PlatformLogicalArchitecture.sysml](../../../../architecture/models/platform/PlatformLogicalArchitecture.sysml)
+and select **Shared Platform | Guest providers and physical equipment**.
+
+<details>
+<summary>Hosting and orchestration roles and their consumed interfaces</summary>
+
+<a id="reference-hosting-and-orchestration"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Ungrouped | Hosted · services<br>VM / container · runtime |
+| Consumed contracts | Execution · capacity<br>Network · attachments<br>Persistent · datasets |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Hosted · services | Execution → | VM / container · runtime |
+| VM / container · runtime | Contracts ⇢ | Consumed contracts |
+
+Hosted services consume VM or container execution. The runtime supplies isolation,
 placement and lifecycle; its dashed boundary link groups hosting from execution capacity,
 reachability from network attachments and persistence from datasets. The dependency group
-implies neither common ownership nor a network route.*
+implies neither common ownership nor a network route.
+
+</details>
 
 Read the figure from service to dependencies: replacing a runtime must preserve its
 authorized reachability and data access. Consuming a runtime grants neither host

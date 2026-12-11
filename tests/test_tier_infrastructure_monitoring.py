@@ -56,16 +56,14 @@ class InfrastructureMonitoring(TierRepositoryTestCase):
             self.assertEqual(monitor["infrastructure_monitoring_export_endpoint"], "")
             self.assertFalse((collection / f"{prefix}shared/ansible/inventory").exists())
             overview = (docs / "03-deployment/stage-08-observability/README.md").read_text()
-            code = re.findall(r"```mermaid\n(.*?)```", overview, re.DOTALL)[2]
-            for expected in ('subgraph T1[', 'subgraph T0[', "Existing platform Kubernetes",
-                             "native releases", "Existing / manually inventoried",
-                             "Native streaming", "Approved OTLP metrics"):
-                self.assertIn(expected, code)
+            metrics = overview.split('<a id="figure-infrastructure-metrics"></a>', 1)[1]
+            self.assertIn("ObservabilityApprovedSidePaths.svg", metrics)
+            for expected in ("Tier 0", "Tier 1", "Native streaming", "Approved OTLP metrics"):
+                self.assertIn(expected, metrics)
             self.assertIn("roles/infrastructure_monitoring", overview)
             self.assertIn("roles/observability_platform", overview)
             for tier, role in (("tier-0", "infrastructure_monitoring"),
                                ("tier-1", "observability_platform")):
                 self.assertTrue((collection / f"{prefix}{tier}/ansible/roles/{role}/tasks/main.yml").is_file())
-            self.assertIn("flowchart BT", code)
-            self.assertIn("T0 ---->|Approved OTLP metrics| T1", code)
-            self.assertIn("Inputs -->|Health metrics| Local", code)
+            self.assertIn('| Allowlisted metric bridge | Approved OTLP metrics → | otel-gateway', metrics)
+            self.assertRegex(metrics, r'(?m)^\| Proxmox hosts / storage \| Host / storage health metrics → \| Existing independent Netdata')

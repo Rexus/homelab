@@ -17,49 +17,27 @@ on-demand Kubernetes job pods and a separate Tier 0 infrastructure runner.
 
 ## Expected outcome: source control and its data
 
-The [GitLab placement view](../../../architecture/generated/software-delivery/GitLabReferencePlacement.svg) shows where the service runs and how it connects to its identity, repository and data providers.
+[![GitLab CE, dedicated data VMs, scoped object buckets and Keycloak OIDC](../../../architecture/generated/software-delivery/GitLabReferencePlacement.svg)](../../../architecture/generated/software-delivery/GitLabReferencePlacement.svg)
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":18,"rankSpacing":12,"padding":10,"subGraphTitleMargin":{"top":6,"bottom":16}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart TB
-  subgraph T1["Tier 1"]
-    subgraph ApplicationNetwork["Application Network / application"]
-      direction LR
-      subgraph Cluster["Tier 1 Kubernetes"]
-        Git["gitlab / Helm release<br/>Webservice x2 / Sidekiq x1"]
-      end
-      Data["GitLab Data VMs<br/>db-1 / PostgreSQL<br/>kv-1 / Redis<br/>repo-1 / Gitaly"]
-      Cluster ~~~ Data
-    end
-  end
-  subgraph T0["Tier 0"]
-    direction LR
-    subgraph ControlCluster["Tier 0 Kubernetes / keycloak"]
-      IdP["Existing Keycloak / OIDC"]
-    end
-    Objects[("Existing object storage<br/>Scoped GitLab buckets / S3 API")]
-    ControlCluster ~~~ Objects
-  end
-  T1 ~~~ T0
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  classDef kubernetes fill:#e8eef6,stroke:#6b83a3,color:#263d59
-  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
-  class Git,Data services
-  class IdP control
-  class Objects data
-  class Cluster,ControlCluster kubernetes
-  class ApplicationNetwork network
-  class T1 tier1
-  class T0 tier0
-```
+**Design view:** *Figure: GitLab in Services KaaS uses dedicated Gitaly, PostgreSQL and Redis VMs with existing scoped object
+storage and Keycloak OIDC. The dedicated GitLab VM is a separate placement option.*
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+and select **Development | GitLab and external data services**.
 
-**IaC:** *Figure: GitLab uses dedicated Tier 1 data VMs and existing scoped object storage, with human login through
-the existing Tier 0 identity provider.*
+<details>
+<summary>Deployment detail · the clustered chart profile and its data services</summary>
+
+<a id="reference-expected-outcome-source-control-and-its-data"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Tier 1 › Application Network / application › Tier 1 Kubernetes | gitlab / Helm release · Webservice x2 / Sidekiq x1 |
+| Tier 1 › Application Network / application | GitLab Data VMs · db-1 / PostgreSQL · kv-1 / Redis · repo-1 / Gitaly |
+| Tier 0 › Tier 0 Kubernetes / keycloak | Existing Keycloak / OIDC |
+| Tier 0 | Existing object storage · Scoped GitLab buckets / S3 API |
+
+**IaC:** GitLab uses dedicated Tier 1 data VMs and existing scoped object storage, with human login through
+the existing Tier 0 identity provider.
 Tier 1 [inputs](../../../tier-1/ansible/group_vars/development_platform.yml.example),
 [recipe](../../../tier-1/ansible/playbooks/deployment/development-platform.yml)
 and [values template](../../../tier-1/ansible/roles/development_platform/templates/gitlab-values.yml.j2).
@@ -75,24 +53,18 @@ A NAS file mount cannot replace the chart's object API requirement.
 Accept SSO, scoped membership, clone/push and
 backup/restore before ordinary use.
 
+</details>
+
 <a id="figure-gitlab-interfaces"></a>
 
 ### GitLab interfaces
 
-```mermaid
-%%{init: {"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif","sequence":{"actorFontSize":14,"messageFontSize":14,"noteFontSize":14}}}%%
-sequenceDiagram
-  participant Git as GitLab
-  participant Data as Data VMs
-  participant IdP as Existing Keycloak
-  participant Objects as Object storage
-  Git->>IdP: OIDC / HTTPS
-  Git->>Data: PostgreSQL / Redis / Gitaly over TLS
-  Git->>Objects: Scoped S3 API / TLS
-```
+<a id="reference-gitlab-interfaces"></a>
 
-**IaC:** *Figure: GitLab calls each dependency through its scoped interface. The data-VM participant aggregates
-the three separate guests in the placement view; it represents no additional service or gateway.*
+See [Development | GitLab and external data services](../../../architecture/generated/software-delivery/GitLabReferencePlacement.svg) for this design.
+
+**IaC:** GitLab calls each dependency through its scoped interface. The data-VM participant aggregates
+the three separate guests in the placement view; it represents no additional service or gateway.
 The [GitLab values](../../../tier-1/ansible/roles/development_platform/templates/gitlab-values.yml.j2)
 select the external data, object-storage and OIDC interfaces.
 
@@ -480,49 +452,38 @@ maintenance/recovery accordingly. Keep original backups outside GitLab and norma
 
 ## Step 14: Select and install general build execution
 
-The [build execution view](../../../architecture/generated/software-delivery/BuildExecutionBoundaries.svg) shows both general runner profiles and the separate Tier 0 trusted runner.
-
 <a id="figure-kubernetes-runners"></a>
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":18,"rankSpacing":18,"padding":12,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart TB
-  subgraph T1["Tier 1"]
-    direction LR
-    subgraph ApplicationNetwork["Application Network / application"]
-      subgraph Cluster["Tier 1 Kubernetes"]
-        direction LR
-        subgraph CI["Namespace / ci-jobs"]
-          direction TB
-          Manager["gitlab-runner<br/>Manager x1"]
-          Jobs["Job pods / 0..concurrent<br/>Non-root / no API token"]
-          Manager -->|Job lifecycle| Jobs
-        end
-        Git["Existing gitlab<br/>Helm release"]
-        Manager -->|HTTPS polling| Git
-      end
-    end
-  end
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  classDef kubernetes fill:#e8eef6,stroke:#6b83a3,color:#263d59
-  class Git,Manager,Jobs services
-  class CI group
-  class Cluster kubernetes
-  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
-  class T1 tier1
-  classDef zoneServices fill:#e1eaf6,stroke:#4d719b,color:#203a5b
-  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
-  class ApplicationNetwork network
-```
+[![Kubernetes and Podman general build options and the separate trusted Tier 0 runner](../../../architecture/generated/software-delivery/BuildExecutionBoundaries.svg)](../../../architecture/generated/software-delivery/BuildExecutionBoundaries.svg)
 
-**IaC:** *Figure: One runner manager polls the existing GitLab service and creates bounded ephemeral job pods. General
-builds receive no Tier 0 credentials.*
+**Design view:** *Figure: Choose the Kubernetes job-pod profile or the Podman VM for general builds. The optional trusted
+Tier 0 runner uses a separate approved project and scoped credentials.*
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+and select **Development | General CI and optional trusted infrastructure execution**.
+
+<details>
+<summary>Deployment detail · Kubernetes runner isolation and policy inputs</summary>
+
+<a id="reference-step-14-select-and-install-general-build-execution"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Tier 1 › Application Network / application › Tier 1 Kubernetes › Namespace / ci-jobs | gitlab-runner · Manager x1<br>Job pods / 0..concurrent · Non-root / no API token |
+| Tier 1 › Application Network / application › Tier 1 Kubernetes | Existing gitlab · Helm release |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| gitlab-runner · Manager x1 | Job lifecycle → | Job pods / 0..concurrent · Non-root / no API token |
+| gitlab-runner · Manager x1 | HTTPS polling → | Existing gitlab · Helm release |
+
+**IaC:** One runner manager polls the existing GitLab service and creates bounded ephemeral job pods. General
+builds receive no Tier 0 credentials.
 Tier 1 [runner values](../../../tier-1/ansible/roles/development_platform/templates/runner-values.yml.j2)
 and [identity/network policy](../../../tier-1/ansible/roles/development_platform/templates/runner-support.yml.j2).
 Jobs have no Tier 0 credentials. Test actual policy enforcement, denied API access
 and cleanup after failure. Untrusted builds may require dedicated nodes or clusters.
+
+</details>
 
 
 Choose **14a: [Kubernetes job runners](step-14a-kubernetes-runners.md)** or
@@ -595,17 +556,16 @@ or secret values. Preserve this root's original state. Real job-token tests wait
 
 ## Step 18: Install the dedicated infrastructure runner
 
-The [build execution view](../../../architecture/generated/software-delivery/BuildExecutionBoundaries.svg) shows the optional Tier 0 trusted runner, its retained source and credential boundaries, and independent recovery.
+The [build execution figure](#figure-kubernetes-runners) locates the protected Tier 0 runner, its
+approved source and credentials, and its independent recovery workstation.
 
 The [native trusted-job behavior](../../../architecture/models/software-delivery/HomelabDeliveryReferenceBehavior.sysml) models protected job and credential decisions before execution.
 
 <a id="figure-infrastructure-handover"></a>
 
-![Protected infrastructure execution and independent recovery](../../08-reference/diagrams/infrastructure-runner-placement.svg)
-
-**IaC:** *Figure: The dedicated runner and its original state remain inside Tier 0, below GitLab's Tier 1
-hosting. Scoped Vault access and independent workstation recovery retain their Tier 0 boundaries.
-The request sequence below shows job polling and execution.*
+The [infrastructure-runner placement reference](../../08-reference/diagrams/infrastructure-runner-placement.svg)
+locates original state, scoped Vault access and independent workstation recovery inside Tier 0.
+The sequence below shows job polling and execution.
 GitLab is shown under Tier 1 hosting; the accepted
 [CI trust decision](procedures/infrastructure-runner.md#step-1-accept-direct-ci-trust) grants its project and administrators Tier 0 authority.
 Tier 0 [runner root](../../../tier-0/terraform/deployments/infrastructure-runner),
@@ -617,25 +577,19 @@ Follow [runner preparation](procedures/infrastructure-runner.md), then
 [original-state handover](procedures/handover.md). The workstation is outside the
 hosted runtime, not outside Tier 0 trust; it is online while operating.
 
-```mermaid
-%%{init: {"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif","sequence":{"actorFontSize":14,"messageFontSize":14,"noteFontSize":14}}}%%
-sequenceDiagram
-  participant Runner as iac-1 / trusted runner
-  participant Git as Trusted GitLab project
-  participant State as Original inputs and state
-  participant Vault as Vault / exact CI policy
-  Runner->>Git: HTTPS job polling
-  Git-->>Runner: Accepted protected job
-  Runner->>State: Read original inputs and resource bindings
-  Runner->>Vault: Scoped HTTPS credential request
-  Vault-->>Runner: Authorized job credentials
-  Runner->>Runner: Execute accepted Terraform / Ansible job
-  Runner->>State: Retain updated bindings
-  Runner->>Git: HTTPS job results
-```
+<a id="reference-step-18-install-the-dedicated-infrastructure-runner"></a>
 
-**IaC:** *Figure: The Tier 0 runner initiates polling and selected credential requests.
-The accepted protected project supplies executable jobs, which is why its administrators are trusted.*
+1. **iac-1 / trusted runner → Trusted GitLab project** — HTTPS job polling
+1. **Trusted GitLab project ⇢ iac-1 / trusted runner** — Accepted protected job
+1. **iac-1 / trusted runner → Original inputs and state** — Read original inputs and resource bindings
+1. **iac-1 / trusted runner → Vault / exact CI policy** — Scoped HTTPS credential request
+1. **Vault / exact CI policy ⇢ iac-1 / trusted runner** — Authorized job credentials
+1. **iac-1 / trusted runner → iac-1 / trusted runner** — Execute accepted Terraform / Ansible job
+1. **iac-1 / trusted runner → Original inputs and state** — Retain updated bindings
+1. **iac-1 / trusted runner → Trusted GitLab project** — HTTPS job results
+
+**IaC:** The Tier 0 runner initiates polling and selected credential requests.
+The accepted protected project supplies executable jobs, which is why its administrators are trusted.
 The [runner configuration](../../../tier-0/ansible/roles/infrastructure_runner/templates/config.toml.j2)
 and [CI definition](../../../tier-0/ci/gitlab-iac.yml.example) own these interactions.
 

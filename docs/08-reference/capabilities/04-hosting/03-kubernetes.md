@@ -11,52 +11,28 @@ offline custody and outage visibility independent of the clusters they recover.
 
 ## Cluster boundaries
 
-The [Three-Host Placement view](../../../../architecture/generated/HomelabThreeHostPlacement.svg) shows how the three independently
-operated Kubernetes clusters share selected Proxmox hosts. The diagram below adds the
-cluster-level control-plane, worker and add-on roles used to interpret that placement.
+[![Proposed placement of Lab, Services and Control KaaS on three Proxmox hosts](../../../../architecture/generated/HomelabThreeHostPlacement.svg)](../../../../architecture/generated/HomelabThreeHostPlacement.svg)
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":16,"padding":10,"wrappingWidth":350,"subGraphTitleMargin":{"top":2,"bottom":10}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart TB
-  subgraph T2["Tier 2"]
-    C2["Workload cluster<br/>Independent API / etcd / credentials<br/>Development, testing and labs"]
-  end
-  subgraph T1["Tier 1"]
-    C1["Platform cluster<br/>Independent API / etcd / credentials<br/>Source, registry and delivery services"]
-  end
-  subgraph T0["Tier 0"]
-    direction TB
-    subgraph Connected["Connected runtimes"]
-      direction LR
-      C0["Control cluster<br/>Independent API / etcd / credentials<br/>IdP, secrets and control services"]
-      Directory["Outside Kubernetes<br/>Dedicated directory VM pair<br/>Protected execution host"]
-      C0 ~~~ Directory
-    end
-    Custody["Offline root and recovery custody<br/>Outside connected hosts and clusters"]
-    Connected ~~~ Custody
-  end
-  T2 ~~~ T1 ~~~ T0
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef custody fill:#fff2d1,stroke:#926820,color:#584013
-  class Directory control
-  classDef kubernetes fill:#e8eef6,stroke:#6b83a3,color:#263d59
-  class C0,C1,C2 kubernetes
-  class Custody custody
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  class T0 tier0
-  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
-  class T1 tier1
-  classDef tier2 fill:#f2f2f2,stroke:#a6a6a6,color:#404040
-  class T2 tier2
-  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  class Connected group
-```
+*Figure: Independent Lab, Services and Control KaaS members consume shared Proxmox capacity. The cluster reference describes control-plane, worker and add-on roles.*
+In SkyView, open [HomelabPlacementViews.sysml](../../../../architecture/models/views/HomelabPlacementViews.sysml)
+and select **Homelab | Three-host placement — proposed solution**.
 
-*Figure: Each tier retains its own cluster authority. Tier 0 also owns dedicated directory and execution
-hosts; its offline custody sits outside every connected runtime.*
+<details>
+<summary>Cluster authority, control plane, worker policy and add-on roles</summary>
+
+<a id="reference-cluster-boundaries"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Tier 2 | Workload cluster · Independent API / etcd / credentials · Development, testing and labs |
+| Tier 1 | Platform cluster · Independent API / etcd / credentials · Source, registry and delivery services |
+| Tier 0 › Connected runtimes | Control cluster · Independent API / etcd / credentials · IdP, secrets and control services<br>Outside Kubernetes · Dedicated directory VM pair · Protected execution host |
+| Tier 0 | Offline root and recovery custody · Outside connected hosts and clusters |
+
+Each tier retains its own cluster authority. Tier 0 also owns dedicated directory and execution
+hosts; its offline custody sits outside every connected runtime.
+
+</details>
 
 Read each cluster as a complete administrative boundary, not a worker pool in one
 larger cluster. The node VMs sit inside Proxmox as shown in the

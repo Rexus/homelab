@@ -14,11 +14,15 @@ selected composition enforces it.
 
 <a id="figure-tier1-flux-ownership"></a>
 
-![Tier 1 bootstrap, platform maintenance, promotion, reconciliation and independent recovery](diagrams/tier1-flux-ownership.svg)
+[![Separate bootstrap, platform and application authority for Tier 1 delivery](../../architecture/generated/software-delivery/TierOneDeliveryAuthority.svg)](../../architecture/generated/software-delivery/TierOneDeliveryAuthority.svg)
 
-*Figure: Selected ownership and control flow. Solid arrows name operations; dashed arrows show
-independent recovery inputs or the unselected Tier 2 integration. Tier 0 keeps separate Flux,
-credentials and recovery. Stage 8/9 services are later, explicit selections.*
+*Figure: Tier 1 Flux reads the bootstrap, platform and accepted application revisions. Spinnaker requests
+promotion and the scoped writer advances application Git. Tier 0 retains separate Flux.*
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+and select **Tier 1 Delivery | Flux and Spinnaker authority**.
+
+The [lifecycle reference figure](diagrams/tier1-flux-ownership.svg) shows independent recovery inputs
+and the optional Tier 2 integration. Stage 8 and 9 services are later, explicit selections.
 [Editable SVG and render record](diagrams/tier1-flux-ownership-render.md).
 [Cluster bootstrap](../../shared/ansible/roles/cluster_platform),
 [native delivery renderer](../../tier-1/ansible/roles/delivery_platform), and
@@ -77,7 +81,8 @@ remains `flux2`, with target/storage namespace `flux-system`. The child health K
 
 ## Three source contracts
 
-The [Tier 1 delivery authority view](../../architecture/generated/software-delivery/TierOneDeliveryAuthority.svg) shows the three sources, their readers, and who can advance the application revision.
+Refer to the [ownership figure above](#figure-tier1-flux-ownership) for the three source readers and
+the authority that can advance the application revision.
 
 | Flux source | Revision and contents | Who can advance it |
 | --- | --- | --- |

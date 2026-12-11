@@ -5,10 +5,10 @@ cut over with the original stopped. Keep the old VM until validation and ownersh
 
 <a id="figure-vmid-cutover"></a>
 
-![Full clone with stopped original and retained NIC settings](../../08-reference/diagrams/vmid-cutover.svg)
+[Full clone with stopped original and retained NIC settings](../../08-reference/diagrams/vmid-cutover.svg)
 
-*Figure: Manual full-clone cutover. Current disks become independent copies; the original NIC settings
-are restored before first boot. Only the replacement runs with that network identity.*
+Manual full-clone cutover. Current disks become independent copies; the original NIC settings
+are restored before first boot. Only the replacement runs with that network identity.
 
 **Run on:** the source Proxmox host's root Bash shell, opened from an independent workstation or console.
 Do not run the host session through the old VM: stopping it would disconnect that session.

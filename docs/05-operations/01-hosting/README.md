@@ -5,41 +5,19 @@ Complete this once before running host-management tasks from `boot-1` or another
 
 <a id="figure-host-management"></a>
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":12,"rankSpacing":4,"padding":8,"subGraphTitleMargin":{"top":2,"bottom":8}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  subgraph T0["Tier 0"]
-    direction LR
-    subgraph Execute["Execution Host"]
-      direction TB
-      Tools["boot-1 or accepted Linux host<br/>Ansible / SSH"]
-      Inputs[("Tier 0 inventory<br/>Local configuration / SSH identity")]
-      Tools ~~~ Inputs
-    end
-    subgraph Hosts["Installed Proxmox hosts"]
-      direction TB
-      Nodes["hypervisors<br/>Selected existing nodes"]
-      Console["Independent host console<br/>Existing recovery access"]
-      Nodes ~~~ Console
-    end
-    Execute -->|SSH / remote Python| Hosts
-  end
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
-  class Tools,Nodes control
-  class Inputs data
-  class Console actor
-  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  class Execute,Hosts group
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  class T0 tier0
-```
+<a id="reference-hosting-operations"></a>
 
-*Figure: Manual registration of the existing host-management path. Boxes group management interfaces,
-not physical hosting; the SSH arrow reaches the hosts, while console recovery remains independent.*
+| Scope | Named elements |
+| --- | --- |
+| Tier 0 › Execution Host | boot-1 or accepted Linux host · Ansible / SSH<br>Tier 0 inventory · Local configuration / SSH identity |
+| Tier 0 › Installed Proxmox hosts | hypervisors · Selected existing nodes<br>Independent host console · Existing recovery access |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Execution Host | SSH / remote Python → | Installed Proxmox hosts |
+
+Manual registration of the existing host-management path. Boxes group management interfaces,
+not physical hosting; the SSH arrow reaches the hosts, while console recovery remains independent.
 
 **Owner:** `<prefix>-tier-0`; [inventory](../../../tier-0/ansible/inventory/hosts.yml.example),
 [host playbook](../../../tier-0/ansible/playbooks/proxmox-hosts.yml) and

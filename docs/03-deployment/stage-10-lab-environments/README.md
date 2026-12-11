@@ -7,65 +7,25 @@ and experiments. Begin with reviewed operator deployments; future self-service
 requests use bounded profiles and explicit authorization. Application delivery
 remains separate from hypervisor and cluster lifecycle authority.
 
-For the ownership boundary, see [Delegated VM lifecycle authority](../../../architecture/generated/platform/DelegatedProvisioning.svg)
-and the [native Lab contract](../../../architecture/models/lab-environments/HomelabLabEnvironmentSpecification.sysml).
-The placement and procedure figures below describe the concrete lab VM, LXC and cluster choices.
+The [native Lab contract](../../../architecture/models/lab-environments/HomelabLabEnvironmentSpecification.sysml)
+defines the concrete VM, LXC and cluster choices.
 
 <a id="figure-workload-runtimes"></a>
 
 ## Expected outcome: selected workload runtimes
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":12,"rankSpacing":4,"padding":8,"subGraphTitleMargin":{"top":4,"bottom":12}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart TB
-  subgraph T2["Tier 2"]
-    subgraph Layout[" "]
-      direction LR
-    subgraph WorkloadNetwork["Workload Cluster Network"]
-      subgraph Cluster["Tier 2 Kubernetes / kubernetes"]
-        direction TB
-        CP1["wctl-1<br/>Talos control plane"]
-        CP2["wctl-2<br/>Talos control plane"]
-        CP3["wctl-3<br/>Talos control plane"]
-        CP1 ~~~ CP2 ~~~ CP3
-      end
-    end
-    subgraph ApplicationNetwork["Application Network / application"]
-      direction TB
-      VM["lab-1 / Linux VM"]
-      CT["util-1 / LXC container"]
-      VM ~~~ CT
-    end
-    WorkloadNetwork ~~~ ApplicationNetwork
-    end
-    State[("Protected Tier 2 inputs / state<br/>Retained with the owning root")]
-    Layout ~~~ State
-  end
-  subgraph T0["Tier 0"]
-    Runner["Privileged workstation<br/>or iac-1 protected runner"]
-  end
-  T2 ~~~ T0
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  classDef kubernetes fill:#e8eef6,stroke:#6b83a3,color:#263d59
-  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  classDef tier2 fill:#f2f2f2,stroke:#a6a6a6,color:#404040
-  class CP1,CP2,CP3,VM,CT services
-  class State data
-  class Runner control
-  class Cluster kubernetes
-  class WorkloadNetwork,ApplicationNetwork network
-  class T2 tier2
-  class T0 tier0
-  style Layout fill:none,stroke:none
-```
+<a id="reference-expected-outcome-selected-workload-runtimes"></a>
 
-**IaC:** *Figure: Tier 2 owns the selected VM/LXC or Kubernetes resources and their state. An authorized Tier 0
+| Scope | Named elements |
+| --- | --- |
+| Tier 2 › Workload Cluster Network › Tier 2 Kubernetes / kubernetes | wctl-1 · Talos control plane<br>wctl-2 · Talos control plane<br>wctl-3 · Talos control plane |
+| Tier 2 › Application Network / application | lab-1 / Linux VM<br>util-1 / LXC container |
+| Tier 2 | Protected Tier 2 inputs / state · Retained with the owning root |
+| Tier 0 | Privileged workstation · or iac-1 protected runner |
+
+**IaC:** Tier 2 owns the selected VM/LXC or Kubernetes resources and their state. An authorized Tier 0
 operator provisions them; the two roots are independent selections. This placement view omits traffic arrows;
-the request and approval flow appears below.*
+the request and approval flow appears below.
 Tier 2 [Kubernetes inputs](../../../tier-2/terraform/deployments/kubernetes/terraform.tfvars.example)
 and [cluster entry point](../../../tier-2/scripts/kubernetes-cluster.sh), or
 [VM/LXC inputs](../../../tier-2/terraform/deployments/lab/terraform.tfvars.example)
@@ -127,29 +87,21 @@ Follow Steps 1-8. Select only the runtimes and application options needed for th
 
 <a id="figure-request-approval"></a>
 
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-block-beta
-  columns 5
-  User["Administrator<br/>Developer"]:2
-  space
-  Request["1. Tier 2 request<br/>Owner / resource<br/>limits"]:2
-  space:5
-  Gate["3. Tier 0 approval<br/>Infrastructure<br/>policy"]:2
-  space
-  CI["2. Validate<br/>Plan and test"]:2
-  User --> Request
-  Request --> CI
-  CI --> Gate
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
-  classDef action fill:#fcebdc,stroke:#a16c43,color:#5b3921
-  class User actor
-  class Request,CI,Gate action
-```
+[![Delegated VM lifecycle and workload capacity](../../../architecture/generated/platform/DelegatedProvisioning.svg)](../../../architecture/generated/platform/DelegatedProvisioning.svg)
 
-**Workflow:** *Figure: The request proceeds from owner and limits through validation to Tier 0 approval. This is the
-reviewed authorization workflow; an automated request controller remains project integration.*
+**Design view:** *Figure: The requesting tier chooses capacity within approved limits. Tier 0 owns
+the guest baseline, lifecycle execution and the admission decision.*
+In SkyView, open [PlatformLogicalArchitecture.sysml](../../../architecture/models/platform/PlatformLogicalArchitecture.sysml)
+and select **Shared Platform | Delegated VM lifecycle authority**.
+
+<a id="reference-step-1-define-the-approved-request"></a>
+
+1. The administrator or developer records the owner and resource limits in the Tier 2 request.
+2. Validate the plan and run the applicable checks.
+3. Tier 0 approves the request against the infrastructure policy.
+
+**Workflow:** The request proceeds from owner and limits through validation to Tier 0 approval. This is the
+reviewed authorization workflow; an automated request controller remains project integration.
 Tier 2 [workload inputs](../../../tier-2/terraform/deployments/lab/terraform.tfvars.example)
 feed a [Shared plan executor](../../../shared/scripts/deploy.sh); automated Tier 0 authorization remains project integration.
 

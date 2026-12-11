@@ -4,26 +4,22 @@ Read this comparison when deciding who controls trust material and which externa
 dependencies are acceptable. For the repository's signing implementations and failure
 domains, use [key-protection choices](../08-cryptography/03-hsm-selection.md).
 
-```mermaid
-sequenceDiagram
-  participant Consumer as Service consumer
-  participant API as Accepted key-service interface
-  participant Custody as Selected key custodian
-  Consumer->>API: Request an authorized key operation
-  API->>Custody: Use the selected key and policy
-  alt Local operator custody
-    Note over Custody: Local authority owns key access<br/>and lifecycle
-  else Provider-operated custody
-    Note over Custody: Provider contract governs<br/>operation and recovery
-  end
-  Custody-->>API: Operation result
-  API-->>Consumer: Result within the service contract
-  Note over API,Custody: Recovery and external dependencies<br/>are separate design choices
-```
+<a id="reference-local-and-provider-key-custody"></a>
 
-*Figure: Consumers retain a service contract while local or provider-operated key custody
+1. **Service consumer → Accepted key-service interface** — Request an authorized key operation
+1. **Accepted key-service interface → Selected key custodian** — Use the selected key and policy
+1. **Alternative paths**
+   - **Local operator custody**
+     1. **Note for Selected key custodian** — Local authority owns key access<br>and lifecycle
+   - **Provider-operated custody**
+     1. **Note for Selected key custodian** — Provider contract governs<br>operation and recovery
+1. **Selected key custodian ⇢ Accepted key-service interface** — Operation result
+1. **Accepted key-service interface ⇢ Service consumer** — Result within the service contract
+1. **Note for Accepted key-service interface and Selected key custodian** — Recovery and external dependencies<br>are separate design choices
+
+Consumers retain a service contract while local or provider-operated key custody
 changes operation and recovery obligations. The branches compare custody choices;
-they do not imply a supplied adapter or a network route to an offline root.*
+they do not imply a supplied adapter or a network route to an offline root.
 
 For Homelab's selected boundaries, follow [USB provider and recovery authority](../../../../architecture/generated/trust/HomelabUsbHsm.svg)
 and the [offline CA handoff](../../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg).

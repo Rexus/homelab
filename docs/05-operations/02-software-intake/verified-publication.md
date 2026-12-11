@@ -11,6 +11,8 @@ the [design](../../08-reference/capabilities/07-software-intake/01-verification.
 *Figure: IaC reference for the optional publication service on `delivery_edge`. One VM owns acquisition,
 gating, HTTPS and its attached local disks. The optional timer schedules the same worker.
 Nginx serves only the public tree.*
+In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/models/software-intake/SoftwareIntakeProductArchitecture.sysml)
+and select **Stage 2 | Verified software publication**.
 
 See the [typed publication arrangement](../../../architecture/models/software-intake/SoftwareIntakeProductArchitecture.sysml)
 for acquisition, storage and reader boundaries.

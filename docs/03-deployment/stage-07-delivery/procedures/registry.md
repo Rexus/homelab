@@ -18,55 +18,36 @@ entry to the approved platform root; preserve Spinnaker's separate `platform/del
 
 ## Expected outcome: independent Harbor registry (8a)
 
-The [Harbor registry reference view](../../../../architecture/generated/software-delivery/HarborRegistryReference.svg) shows the components behind the private HTTPS endpoint and the separate persisted state.
+[![Harbor's private HTTPS ingress, application services, registry and backing stores](../../../../architecture/generated/software-delivery/HarborRegistryReference.svg)](../../../../architecture/generated/software-delivery/HarborRegistryReference.svg)
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":18,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  Clients["Approved clients<br/>Runners / consumers"]
-  subgraph T1["Tier 1"]
-    subgraph ApplicationNetwork["Application Network / application"]
-      subgraph Cluster["Tier 1 Kubernetes"]
-        Ingress{{"harbor / private HTTPS Ingress"}}
-        subgraph Release["Registry Services / harbor"]
-          direction TB
-          Services["Registry / core / portal<br/>Jobservice / Trivy"]
-          Database["Bundled PostgreSQL / Redis"]
-          Volumes[("Retained PVCs<br/>registry / database / redis<br/>jobservice / trivy")]
-          Services ~~~ Database
-          Database ~~~ Volumes
-        end
-      end
-    end
-  end
-  Clients -->|Scoped HTTPS| Ingress
-  Ingress -->|Registry / core routes| Release
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
-  classDef replicas fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  class Clients actor
-  class Services services
-  class Release replicas
-  class Database,Volumes data
-  classDef kubernetes fill:#e8eef6,stroke:#6b83a3,color:#263d59
-  class Cluster kubernetes
-  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
-  class T1 tier1
-  classDef zoneServices fill:#e1eaf6,stroke:#4d719b,color:#203a5b
-  classDef traffic fill:#d8cbb9,stroke:#83715a,color:#352a1e
-  class Ingress traffic
-  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
-  class ApplicationNetwork network
-```
+**Design view:** *Figure: Approved OCI clients reach Harbor over private HTTPS. The chart retains PostgreSQL and Redis state
+and serves registry routes separately from its core and portal routes.*
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+and select **Tier 1 Delivery | Independent Harbor registry**.
 
-**IaC:** *Figure: The independent registry keeps artifacts and bundled database/cache state in retained volumes.
-Clients receive scoped push/pull access; single-instance placement does not establish HA or recovery.*
+<details>
+<summary>Deployment detail · Harbor namespace and five persistent claims</summary>
+
+<a id="reference-expected-outcome-independent-harbor-registry-8a"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Ungrouped | Approved clients · Runners / consumers |
+| Tier 1 › Application Network / application › Tier 1 Kubernetes | harbor / private HTTPS Ingress |
+| Tier 1 › Application Network / application › Tier 1 Kubernetes › Registry Services / harbor | Registry / core / portal · Jobservice / Trivy<br>Bundled PostgreSQL / Redis<br>Retained PVCs · registry / database / redis · jobservice / trivy |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Approved clients · Runners / consumers | Scoped HTTPS → | harbor / private HTTPS Ingress |
+| harbor / private HTTPS Ingress | Registry / core routes → | Registry Services / harbor |
+
+**IaC:** The independent registry keeps artifacts and bundled database/cache state in retained volumes.
+Clients receive scoped push/pull access; single-instance placement does not establish HA or recovery.
 Tier 1's [Harbor task](../../../../tier-1/ansible/roles/delivery_platform/tasks/harbor.yml),
 [native values](../../../../tier-1/ansible/roles/delivery_platform/templates/harbor-values.yml.j2) and
 [delivery inputs](../../../../tier-1/ansible/group_vars/delivery_platform.yml.example).
+
+</details>
 Scope: the independent chart release and its five persistent claims on the existing cluster.
 Identity, ingress, issued TLS, Secret ownership and independent backup custody are prerequisites.
 The chart supplies no Dragonfly deployment or independent backup service.

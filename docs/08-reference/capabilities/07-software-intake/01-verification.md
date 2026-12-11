@@ -12,16 +12,16 @@ HTTPS tunnels or create snapshots.
 
 <a id="figure-verified-intake-placement"></a>
 
-![Accepted external sources left of Tier 2 with publication and consumers below](../../diagrams/verified-intake-placement.svg)
+[![Verified publication worker, public Nginx endpoint and selected reader](../../../../architecture/generated/software-intake/VerifiedSoftwarePublication.svg)](../../../../architecture/generated/software-intake/VerifiedSoftwarePublication.svg)
 
-*Figure: Tier 2 requests approved external sources to its left. The Tier 1 worker acquires through
-the proxy, then publishes accepted content. Tier 0 pulls selected versions and retains independent
-recovery supply below its connected consumer.*
-[Editable figure](../../diagrams/verified-intake-placement.svg).
+*Figure: The optional Stage 2 publisher has a gated worker, private staging and an HTTPS publication
+surface for the selected reader.*
+In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../../architecture/models/software-intake/SoftwareIntakeProductArchitecture.sysml)
+and select **Stage 2 | Verified software publication**.
 
-**Architecture:** the [selected publication view](../../../../architecture/generated/software-intake/VerifiedSoftwarePublication.svg)
-shows the scoped Stage 2 solution on `intake-1`. The placement figure above also shows
-independent recovery supply. The optional worker and publication interface have a separate
+The [cross-tier placement reference](../../diagrams/verified-intake-placement.svg) shows Tier 2 egress,
+Tier 1 qualification and Tier 0's independent recovery supply. The optional worker and publication interface
+have a separate
 [deployment path](../../../03-deployment/stage-02-trust/step-15b-verified-intake.md).
 Publication is a scoped write; recovery custody is independent of this connected
 supplier path. No online route to offline material is implied. Other tiers can also
@@ -52,30 +52,25 @@ No online route reaches offline custody, and no lower tier initiates a privilege
 
 ## Acceptance policy
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":16,"padding":8},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  Candidate["Candidate<br/>bytes"] --> Verify["Verify publisher<br/>and integrity"]
-  Verify --> Scan["Assess supported<br/>content<br/>Malware scan"]
-  Verify -->|Invalid /<br/>incomplete| Hold["Reject or hold<br/>for review"]
-  Scan --> Policy{"Accept?"}
-  Scan -->|Detection / error| Hold
-  Policy -->|Yes| Publish["Publish identified<br/>accepted version"]
-  Policy -->|No / incomplete| Hold
-  Extension["Vulnerability<br/>assessment<br/>separate extension"] -.-> Policy
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef custody fill:#fff2d1,stroke:#926820,color:#584013
-  class Candidate,Extension actor
-  class Scan,Publish,Policy,Hold action
-  classDef action fill:#fcebdc,stroke:#a16c43,color:#5b3921
-  class Verify action
-```
+<a id="reference-acceptance-policy"></a>
 
-*Figure: Verified intake publishes only candidates that pass the selected checks; failed or incomplete checks
-cannot replace the last accepted version.*
+| Scope | Named elements |
+| --- | --- |
+| Ungrouped | Candidate · bytes<br>Verify publisher · and integrity<br>Assess supported · content · Malware scan<br>Reject or hold · for review<br>Accept?<br>Publish identified · accepted version<br>Vulnerability · assessment · separate extension |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Candidate · bytes | → | Verify publisher · and integrity |
+| Verify publisher · and integrity | → | Assess supported · content · Malware scan |
+| Verify publisher · and integrity | Invalid / incomplete → | Reject or hold · for review |
+| Assess supported · content · Malware scan | → | Accept? |
+| Assess supported · content · Malware scan | Detection / error → | Reject or hold · for review |
+| Accept? | Yes → | Publish identified · accepted version |
+| Accept? | No / incomplete → | Reject or hold · for review |
+| Vulnerability · assessment · separate extension | ⇢ | Accept? |
+
+Verified intake publishes only candidates that pass the selected checks; failed or incomplete checks
+cannot replace the last accepted version.
 
 Read this gate from candidate to publication. The
 [native worker contract](../../../../architecture/models/software-intake/SoftwareIntakeProductArchitecture.sysml)

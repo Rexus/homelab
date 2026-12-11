@@ -6,7 +6,7 @@ The service's accepted interruption and data-loss targets determine whether that
 
 <a id="figure-cluster-ha"></a>
 
-![Planned migration, HA restart and application failover](../../../08-reference/diagrams/availability-cases.svg)
+[Planned migration, HA restart and application failover](../../../08-reference/diagrams/availability-cases.svg)
 
 **Workflow:** *Figure 1. Live migration needs a healthy source. Host-loss HA establishes safe
 ownership before a fresh boot. Application-level failover uses a running replica.* Only source

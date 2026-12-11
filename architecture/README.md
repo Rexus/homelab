@@ -11,8 +11,12 @@ and a live site inventory.
 
 [![Homelab system overall](generated/HomelabSystemOverall.svg)](generated/HomelabSystemOverall.svg)
 
-The overall view shows type-level roles, Tier 2 above Tier 1 above Tier 0, with hardware below and independent
-custody on the right. Software Intake supplies lower tiers through controlled interfaces. Supply
+*Figure: Tier 2, Tier 1 and Tier 0 owners sit above the physical hosts. Software Intake supplies
+lower tiers through controlled interfaces. Offline custody sits outside the connected runtimes.*
+In SkyView, open [HomelabLogicalArchitecture.sysml](models/HomelabLogicalArchitecture.sysml)
+and select **Homelab | System overall — to-be logical foundation**.
+
+Software supply
 does not establish an operational Tier 0 dependency or grant connectivity. KaaS roles are Lab,
 Services and Control; their presence here does not assert three deployed clusters.
 Focused native files refine the existing overall identities. Context and Overall select the
@@ -66,7 +70,7 @@ the owning files and saved views. Review the [controlled proxy pair](generated/s
 before deploying Stage 1. Follow [Trust and cryptography](../docs/08-reference/capabilities/08-cryptography/README.md#focused-trust-views)
 for the HSM client, USB provider and offline CA views.
 Use the [historical figure register](../docs/engineering/legacy-migration.md#november-27-figure-coverage)
-to trace each November 27 figure and find its remaining model or view work.
+to trace supporting references to their current native views and procedure guides.
 Use the prepared project bundle described in the
 [publication guide](../docs/engineering/publication.md). Exported edits are proposals against their
 source revision; reconcile them into Git before regenerating. No automatic bidirectional semantic
@@ -100,7 +104,7 @@ The [historical figure register](../docs/engineering/legacy-migration.md#novembe
 | Independent operations and Control recovery | [Capability roles](models/HomelabCapabilityArchitecture.sysml), [trust and evidence](models/trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml), [Control write coverage](models/resilience/HomelabControlWriteCoverage.sysml), [recovery requirements](models/resilience/HomelabRecoveryRequirements.sysml) |
 
 The [saved-view list](../docs/04-development/skyview.md) locates the focused identity, access, delivery, observability and recovery views in the same project.
-The [November 27 figure register](../docs/engineering/legacy-migration.md#november-27-figure-coverage) maps each historical figure to its current view, native contract or guide.
+The [figure register](../docs/engineering/legacy-migration.md#november-27-figure-coverage) maps each historical figure to its current view, native contract or guide.
 
 ## Baseline scope
 

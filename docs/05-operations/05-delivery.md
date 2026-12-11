@@ -17,60 +17,32 @@ preserves the last accepted revision on denial and resumes through the approved 
 
 <a id="figure-delivery-operating-scope"></a>
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":12,"rankSpacing":12,"padding":8,"subGraphTitleMargin":{"top":4,"bottom":12}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart TB
-  subgraph T1["Tier 1"]
-    direction LR
-    subgraph Runtime["Tier 1 Kubernetes"]
-      direction LR
-      subgraph Delivery["Delivery services"]
-        direction TB
-        Flux["Flux / platform and app reconciliation"]
-        Spin["spinnaker / 8 services<br/>MySQL / Redis / backup Jobs"]
-        Harbor["harbor / native registry services"]
-        Flux ~~~ Spin ~~~ Harbor
-      end
-      subgraph Later["Stage 9 / when selected"]
-        direction TB
-        Git["gitlab<br/>Webservice x2 / Sidekiq x1"]
-        Runner["gitlab-runner<br/>Manager / isolated job pods"]
-        Git ~~~ Runner
-      end
-      Delivery ~~~ Later
-    end
-    subgraph Data["GitLab Data VMs / Stage 9"]
-      direction TB
-      subgraph Guests["Data services"]
-        direction TB
-        Repo["repo-1 / Gitaly repositories"]
-        Cache["kv-1 / Redis"]
-        DB["db-1 / PostgreSQL"]
-        Repo ~~~ Cache ~~~ DB
-      end
-      Disks[("Separate live VM disks<br/>Proxmox / Ceph-backed storage")]
-      Guests -->|Persist / each guest| Disks
-    end
-    Runtime ~~~ Data
-  end
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
-  classDef kubernetes fill:#e8eef6,stroke:#6b83a3,color:#263d59
-  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  class T1 tier1
-  class Runtime kubernetes
-  class Delivery,Later,Data,Guests group
-  class Spin,Harbor,Git,Runner,Repo,Cache,DB services
-  class Flux control
-  class Disks data
-```
+[![Tier 1 approved delivery sources and ownership](../../architecture/generated/software-delivery/TierOneDeliveryAuthority.svg)](../../architecture/generated/software-delivery/TierOneDeliveryAuthority.svg)
 
-*Figure: Selected Tier 1 delivery realization with optional later GitLab/build services and their
+*Figure: Tier 1 Flux reads the selected sources, and the scoped promotion authority changes application Git.
+Tier 0 retains independent reconciliation.*
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+and select **Tier 1 Delivery | Flux and Spinnaker authority**.
+
+<details>
+<summary>Reference detail · operating runtime, later development VMs and independent guest disks</summary>
+
+<a id="reference-delivery-and-development-operations"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Tier 1 › Tier 1 Kubernetes › Delivery services | Flux / platform and app reconciliation<br>spinnaker / 8 services · MySQL / Redis / backup Jobs<br>harbor / native registry services |
+| Tier 1 › Tier 1 Kubernetes › Stage 9 / when selected | gitlab · Webservice x2 / Sidekiq x1<br>gitlab-runner · Manager / isolated job pods |
+| Tier 1 › GitLab Data VMs / Stage 9 › Data services | repo-1 / Gitaly repositories<br>kv-1 / Redis<br>db-1 / PostgreSQL |
+| Tier 1 › GitLab Data VMs / Stage 9 | Separate live VM disks · Proxmox / Ceph-backed storage |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Data services | Persist / each guest → | Separate live VM disks · Proxmox / Ceph-backed storage |
+
+Selected Tier 1 delivery realization with optional later GitLab/build services and their
 three external data VMs. Each data guest retains its own disk; the disk aggregate does not imply
-replication or a joint recovery point. Observability retains its separate Stage 8 operating view.*
+replication or a joint recovery point. Observability retains its separate Stage 8 operating view.
 [Selected implementation and source mapping](../08-reference/tier-1-delivery.md),
 [render record](../08-reference/diagrams/tier1-flux-ownership-render.md),
 [delivery inputs](../../tier-1/ansible/group_vars/delivery_platform.yml.example),
@@ -78,6 +50,8 @@ replication or a joint recovery point. Observability retains its separate Stage 
 [data-VM inputs](../../tier-1/terraform/deployments/development-data/terraform.tfvars.example),
 [bootstrap role](../../shared/ansible/roles/cluster_platform),
 [external maintenance role](../../shared/ansible/roles/flux_maintenance).
+
+</details>
 The [ownership flow](../08-reference/tier-1-delivery.md#figure-tier1-flux-ownership)
 shows bootstrap, separate source permissions and independent recovery. Tier 0 retains its own Flux
 and infrastructure authority; Argo CD/direct Spinnaker and standalone GitLab remain explicit alternatives.
@@ -96,7 +70,11 @@ and infrastructure authority; Argo CD/direct Spinnaker and standalone GitLab rem
 
 ## Find the owner
 
-Use the [Tier 1 delivery authority view](../../architecture/generated/software-delivery/TierOneDeliveryAuthority.svg) for source and runtime ownership, the [GitLab placement view](../../architecture/generated/software-delivery/GitLabReferencePlacement.svg) for development data, and the [Spinnaker recovery view](../../architecture/generated/software-delivery/SpinnakerRuntimeAndRecovery.svg) for application state and file backups.
+[![GitLab's Tier 1 data VMs and independent service boundaries](../../architecture/generated/software-delivery/GitLabReferencePlacement.svg)](../../architecture/generated/software-delivery/GitLabReferencePlacement.svg)
+
+*Figure: Gitaly, PostgreSQL and Redis retain separate roles. The GitLab VM option has its own lifecycle.*
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+and select **Development | GitLab and external data services**.
 
 | Scope | Inputs / owner |
 | --- | --- |
@@ -249,6 +227,13 @@ Do not advance another revision to hide a failed migration. A Git revert cannot 
 schema changes; follow [the upgrade gate](01-hosting/maintenance.md#upgrade-gate).
 
 ## Upgrade Spinnaker
+
+[![Spinnaker services, retained stores and the separate NAS backup repository](../../architecture/generated/software-delivery/SpinnakerRuntimeAndRecovery.svg)](../../architecture/generated/software-delivery/SpinnakerRuntimeAndRecovery.svg)
+
+*Figure: Application state resides in MySQL and Redis. Backup exports must reach the independently recoverable
+NAS repository.*
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+and select **Tier 1 Delivery | Spinnaker runtime and file recovery**.
 
 Run on **the independent Tier 1 execution host**, from **`<prefix>-tier-1/`**. This path supports
 nondecreasing MySQL 8.4 LTS and Redis 8.2 patch versions. Other database series need a separately

@@ -24,47 +24,27 @@ or administer Tier 0.
 
 ## Expected outcome: signal and query services
 
-Review the model-derived [approved signal paths](../../../architecture/generated/trust-and-evidence/ObservabilitySignalPaths.svg) and [authorized readers](../../../architecture/generated/trust-and-evidence/ObservabilityReaderPaths.svg) for the selected Services KaaS profile.
+[![Scoped telemetry from approved producers to independent metrics stores and OpenSearch](../../../architecture/generated/trust-and-evidence/ObservabilitySignalPaths.svg)](../../../architecture/generated/trust-and-evidence/ObservabilitySignalPaths.svg)
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":20,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart TB
-  subgraph T1["Tier 1"]
-    subgraph ApplicationNetwork["Application Network / application"]
-      subgraph Cluster["Tier 1 Kubernetes"]
-        subgraph Project["Observability Services"]
-          direction TB
-          Gateways["otel-gateway x2 / data-prepper x2<br/>Separate CPU / memory / queues"]
-          Metrics["metrics-1 / metrics-2<br/>Separate persistent volumes"]
-          Search["opensearch x3<br/>Heap and persistent volumes"]
-          Diagnostics["netdata-1 / netdata-2<br/>netdata-metrics / selected bridge"]
-          Database["grafana-db / PostgreSQL x3<br/>Live Proxmox/Ceph-backed PVCs"]
-          UIs["grafana / dashboards / metrics-query<br/>Two stateless replicas each"]
-          Gateways ~~~ Metrics
-          Search ~~~ Diagnostics
-          Database ~~~ UIs
-        end
-      end
-    end
-  end
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
-  classDef replicas fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  class Project replicas
-  classDef kubernetes fill:#e8eef6,stroke:#6b83a3,color:#263d59
-  class Cluster kubernetes
-  classDef traffic fill:#d8cbb9,stroke:#83715a,color:#352a1e
-  class Gateways traffic
-  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
-  class T1 tier1
-  classDef zoneServices fill:#e1eaf6,stroke:#4d719b,color:#203a5b
-  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
-  class ApplicationNetwork network
-```
+**Design view:** *Figure: Scoped OTLP reaches the Tier 1 gateways. Metrics write to both independent stores; logs and
+traces enter OpenSearch through Data Prepper.*
+[Release specification](../../../tier-1/ansible/roles/observability_platform/templates/releases.yml.j2).
+In SkyView, open [ObservabilityProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/ObservabilityProductArchitecture.sysml)
+and select **Observability | Approved signal paths**.
 
-**IaC:** *Figure: The existing Tier 1 cluster hosts separately budgeted signal, diagnostic and query workloads. Live
-database volumes and independent backups have different owners and uses.*
+The [reader view](#figure-query-access) shows the separate query and diagnostics paths.
+
+<details>
+<summary>Deployment reference with release counts and storage</summary>
+
+<a id="reference-expected-outcome-signal-and-query-services"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Tier 1 › Application Network / application › Tier 1 Kubernetes › Observability Services | otel-gateway x2 / data-prepper x2 · Separate CPU / memory / queues<br>metrics-1 / metrics-2 · Separate persistent volumes<br>opensearch x3 · Heap and persistent volumes<br>netdata-1 / netdata-2 · netdata-metrics / selected bridge<br>grafana-db / PostgreSQL x3 · Live Proxmox/Ceph-backed PVCs<br>grafana / dashboards / metrics-query · Two stateless replicas each |
+
+**IaC:** The existing Tier 1 cluster hosts separately budgeted signal, diagnostic and query workloads. Live
+database volumes and independent backups have different owners and uses.
 Tier 1's [playbook](../../../tier-1/ansible/playbooks/deployment/observability-platform.yml),
 [role](../../../tier-1/ansible/roles/observability_platform) and
 [inputs](../../../tier-1/ansible/group_vars/observability_platform.yml.example) own these workloads.
@@ -73,6 +53,8 @@ supply the existing runtime. Scope: service runtimes; backup jobs/destinations h
 their own selected configuration. This topology is not evidence of live deployment.
 The [database backup realization](../../05-operations/06-resilience/backups/postgresql.md) separates
 Grafana's live block volumes from its scheduled NAS copies.
+
+</details>
 
 **Working repositories:** `<prefix>-tier-1` for the signal/query stack;
 `<prefix>-tier-0` for infrastructure collection and any approved evidence export.
@@ -326,7 +308,7 @@ the application installer prepares or qualifies only the selected cluster-side b
 
 <a id="figure-signal-pipelines"></a>
 
-![Scoped telemetry ingestion and backend pipelines](../../../architecture/generated/trust-and-evidence/ObservabilitySignalPaths.svg)
+Use the [embedded signal view](#figure-observability-runtime) to review ingress and backend routing.
 
 **IaC:** *Figure: Scoped OTLP reaches the gateways. Metrics write to both independent stores; logs and traces pass
 through Data Prepper into OpenSearch.*
@@ -341,25 +323,18 @@ these analytical pipelines do not replace protected logging.
 
 [Reference figure](../../08-reference/diagrams/signal-pipelines.svg) with the source-network labels.
 
-```mermaid
-%%{init: {"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif","sequence":{"actorFontSize":14,"messageFontSize":14,"noteFontSize":14}}}%%
-sequenceDiagram
-  participant Producers as Approved producers
-  participant Gateway as OTel gateways
-  participant Metrics as Metric stores
-  participant Prepper as Data Prepper
-  participant Search as OpenSearch
-  Producers->>Gateway: Scoped mTLS / OTLP signals
-  par Metrics
-    Gateway->>Metrics: Write metric stream to both copies
-  and Logs and traces
-    Gateway->>Prepper: Verified TLS / logs and traces
-    Prepper->>Search: Index through verified TLS
-  end
-```
+<a id="reference-step-10-render-the-full-signal-and-query-stack"></a>
 
-**IaC:** *Figure: The signal type selects the actual destination; metric copies are separate,
-while logs and traces pass through processing before indexing.*
+1. **Approved producers → OTel gateways** — Scoped mTLS / OTLP signals
+1. **In parallel**
+   - **Metrics**
+     1. **OTel gateways → Metric stores** — Write metric stream to both copies
+   - **Logs and traces**
+     1. **OTel gateways → Data Prepper** — Verified TLS / logs and traces
+     1. **Data Prepper → OpenSearch** — Index through verified TLS
+
+**IaC:** The signal type selects the actual destination; metric copies are separate,
+while logs and traces pass through processing before indexing.
 The [Collector configuration](../../../tier-1/ansible/roles/observability_platform/templates/collector-config.yml.j2)
 and [Data Prepper pipelines](../../../tier-1/ansible/roles/observability_platform/templates/prepper-pipelines.yml.j2)
 define these distinct routes.
@@ -440,68 +415,34 @@ Require readiness again. Never re-enable the flag for restart, scaling or recove
 
 <a id="figure-infrastructure-metrics"></a>
 
-The model-derived [approved Tier 0 exports](../../../architecture/generated/trust-and-evidence/ObservabilityApprovedSidePaths.svg) shows the separate allowlisted metric bridge and protected projection paths.
+[![Separate Tier 0 metric bridge and protected projection paths into Tier 1](../../../architecture/generated/trust-and-evidence/ObservabilityApprovedSidePaths.svg)](../../../architecture/generated/trust-and-evidence/ObservabilityApprovedSidePaths.svg)
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":8,"padding":10,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart BT
-  subgraph T1["Tier 1"]
-    subgraph ApplicationNetwork["Application Network / application"]
-      subgraph Cluster["Tier 1 Kubernetes"]
-        direction LR
-        subgraph Pipeline["Installed metric pipeline"]
-          direction TB
-          Gateways["otel-gateway / 2 replicas"]
-          Metrics["metrics-1 / metrics-2<br/>VictoriaMetrics / both copies"]
-          Gateways --> Metrics
-        end
-      end
-    end
-  end
-  subgraph T0["Tier 0"]
-    direction RL
-    subgraph ManagementNetwork["Management Network / management"]
-      subgraph Local["Monitoring Host"]
-        direction BT
-        Parent["Existing independent Netdata<br/>Native streaming / API and BMC pollers"]
-        Export["Allowlisted metric bridge"]
-        Parent -->|Prometheus metrics| Export
-      end
-    end
-    subgraph Inputs["Monitored Systems"]
-      direction TB
-      Hosts["Proxmox hosts / storage"]
-      BMC["BMC hardware sensors"]
-      Hosts ~~~ BMC
-    end
-    Hosts -->|Host / storage health metrics| Parent
-    BMC -->|Hardware health metrics| Parent
-  end
-  Export ---->|Approved OTLP metrics| Gateways
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef replicas fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  class Pipeline,Local group
-  classDef kubernetes fill:#e8eef6,stroke:#6b83a3,color:#263d59
-  class Cluster kubernetes
-  classDef traffic fill:#d8cbb9,stroke:#83715a,color:#352a1e
-  class Gateways traffic
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  class T0 tier0
-  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
-  class T1 tier1
-  classDef zoneServices fill:#e1eaf6,stroke:#4d719b,color:#203a5b
-  classDef zoneControl fill:#c9e0d5,stroke:#397366,color:#173f36
-  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
-  class ApplicationNetwork,ManagementNetwork network
-  class Inputs group
-```
+**Design view:** *Figure: Only allowlisted metrics cross the monitoring boundary. The optional protected-log
+projection uses its own authenticated listener and fixed search index.*
+In SkyView, open [ObservabilityProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/ObservabilityProductArchitecture.sysml)
+and select **Observability | Tier 0 approved exports**.
 
-**IaC:** *Figure: The independent Tier 0 monitor retains infrastructure credentials and sends only approved metrics to
-Tier 1. Its diagnostic streaming and OTLP bridge are distinct interfaces.*
+<details>
+<summary>Deployment reference with monitored sources and diagnostic streaming</summary>
+
+<a id="reference-step-13-extend-infrastructure-collection"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Tier 1 › Application Network / application › Tier 1 Kubernetes › Installed metric pipeline | otel-gateway / 2 replicas<br>metrics-1 / metrics-2 · VictoriaMetrics / both copies |
+| Tier 0 › Management Network / management › Monitoring Host | Existing independent Netdata · Native streaming / API and BMC pollers<br>Allowlisted metric bridge |
+| Tier 0 › Monitored Systems | Proxmox hosts / storage<br>BMC hardware sensors |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| otel-gateway / 2 replicas | → | metrics-1 / metrics-2 · VictoriaMetrics / both copies |
+| Existing independent Netdata · Native streaming / API and BMC pollers | Prometheus metrics → | Allowlisted metric bridge |
+| Proxmox hosts / storage | Host / storage health metrics → | Existing independent Netdata · Native streaming / API and BMC pollers |
+| BMC hardware sensors | Hardware health metrics → | Existing independent Netdata · Native streaming / API and BMC pollers |
+| Allowlisted metric bridge | Approved OTLP metrics → | otel-gateway / 2 replicas |
+
+**IaC:** The independent Tier 0 monitor retains infrastructure credentials and sends only approved metrics to
+Tier 1. Its diagnostic streaming and OTLP bridge are distinct interfaces.
 Tier 1's [role](../../../tier-1/ansible/roles/observability_platform) installs cluster diagnostics.
 Tier 0's [monitoring role](../../../tier-0/ansible/roles/infrastructure_monitoring) installs
 the independent parent, Redfish/API pollers, critical alerts and optional metric export.
@@ -514,6 +455,8 @@ The picture follows Netdata host/BMC collection; API-only sources can feed the l
 metric bridge directly as described in the guide. Native streaming is not OTLP.
 Physical infrastructure is on the right; metric delivery to collectors points left.
 
+
+</details>
 
 Complete [the existing-monitor extension](step-13-infrastructure-monitoring.md). It edits Tier 0's
 monitoring inputs, renders and reapplies that accepted service with the approved metric bridge.
@@ -551,29 +494,28 @@ sources here. Mark unconnected scopes unverified instead of claiming their cover
 
 <a id="figure-query-access"></a>
 
-The model-derived [authorized readers](../../../architecture/generated/trust-and-evidence/ObservabilityReaderPaths.svg) relates each query surface to its own scope and backend. Keep the diagnostics authorization and continuity checks with this procedure.
+[![Scoped Grafana, OpenSearch Dashboards and native Netdata reader paths](../../../architecture/generated/trust-and-evidence/ObservabilityReaderPaths.svg)](../../../architecture/generated/trust-and-evidence/ObservabilityReaderPaths.svg)
 
-```mermaid
-%%{init: {"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif","sequence":{"actorFontSize":14,"messageFontSize":14,"noteFontSize":14}}}%%
-sequenceDiagram
-  participant Reader as Authorized reader
-  participant Search as dashboards
-  participant Metrics as grafana
-  participant Diagnostics as Netdata parents
-  alt Log / trace search
-    Reader->>Search: Scoped log / trace query
-    Search-->>Reader: Authorized results
-  else Metrics
-    Reader->>Metrics: Read-only metric query
-    Metrics-->>Reader: Authorized results
-  else Diagnostics
-    Reader->>Diagnostics: Operational diagnostics
-    Diagnostics-->>Reader: Authorized diagnostics
-  end
-```
+**Design view:** *Figure: Each reader reaches a separately authorized surface. Grafana uses a scoped metrics route and
+its own database; Dashboards reaches the selected search indexes.*
+In SkyView, open [ObservabilityProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/ObservabilityProductArchitecture.sysml)
+and select **Observability | Authorized readers**.
 
-**IaC:** *Figure: Each query type reaches its own Tier 1 interface with product-specific reader authorization.
-The sequence shows alternative requests; original Tier 0 evidence stays outside every query path.*
+<a id="reference-step-15-verify-readers-continuity-and-recovery"></a>
+
+1. **Alternative paths**
+   - **Log / trace search**
+     1. **Authorized reader → dashboards** — Scoped log / trace query
+     1. **dashboards ⇢ Authorized reader** — Authorized results
+   - **Metrics**
+     1. **Authorized reader → grafana** — Read-only metric query
+     1. **grafana ⇢ Authorized reader** — Authorized results
+   - **Diagnostics**
+     1. **Authorized reader → Netdata parents** — Operational diagnostics
+     1. **Netdata parents ⇢ Authorized reader** — Authorized diagnostics
+
+**IaC:** Each query type reaches its own Tier 1 interface with product-specific reader authorization.
+The sequence shows alternative requests; original Tier 0 evidence stays outside every query path.
 Tier 1 [query values and search policy](../../../tier-1/ansible/roles/observability_platform/templates).
 This view shows query interfaces; backend placement and replica counts remain as
 defined in the runtime view. Readers query Tier 1 only. Tier 0 originals are outside

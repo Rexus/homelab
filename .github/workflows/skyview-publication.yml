@@ -1,0 +1,55 @@
+name: SkyView publication
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify SkyView publication
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out the proposed merge
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Check guide figures
+        run: python3 scripts/skyview/check_guide_figures.py
+
+      - name: Set up Java 21
+        uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install pinned SkyView and SysML standards
+        shell: bash
+        run: |
+          tools="$RUNNER_TEMP/skyview"
+          mkdir -p "$tools"
+          archive="$tools/skyview.tar.gz"
+          adapter="$tools/SkyViewValidator.java"
+          curl --fail --silent --show-error --location --retry 3 --proto '=https' \
+            --output "$archive" \
+            https://github.com/Rexus/SkyView/releases/download/v0.9.0/skyview-v0.9.0-linux-amd64.tar.gz
+          curl --fail --silent --show-error --location --retry 3 --proto '=https' \
+            --output "$adapter" \
+            https://raw.githubusercontent.com/Rexus/SkyView/4e362c6193861f718708cecd30b8d4bfd583b672/internal/standards/SkyViewValidator.java
+          printf '%s  %s\n' \
+            dadfbfd6a965b83e8ad3c30cb1bf78dadf5022a20cf4bb8db12895abb05eb9fc "$archive" \
+            210c447e2d8583c37129e6aaaa933fe9393336fde9b62ce5960b5bf643991f7c "$adapter" \
+            | sha256sum --check
+          tar --extract --gzip --file "$archive" --directory "$tools" \
+            skyview-v0.9.0-linux-amd64/skyview
+          skyview="$tools/skyview-v0.9.0-linux-amd64/skyview"
+          standards="$tools/sysml-2026-04"
+          "$skyview" standards-setup -toolchain "$standards"
+          printf 'SKYVIEW_BIN=%s\nSKYVIEW_SYSML_HOME=%s\nSKYVIEW_NATIVE_ADAPTER=%s\n' \
+            "$skyview" "$standards" "$adapter" >> "$GITHUB_ENV"
+
+      - name: Check native model and generated views
+        run: python3 scripts/skyview/workflow.py publish --check

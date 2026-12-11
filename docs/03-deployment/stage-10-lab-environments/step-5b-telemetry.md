@@ -14,7 +14,7 @@ this recipe creates neither another syslog server nor an authoritative archive.
 
 ## Expected outcome: scoped application collection
 
-![Namespace-local collection and tier-owned telemetry](../../../architecture/generated/trust-and-evidence/ObservabilityWorkloadExport.svg)
+[![Namespace-local collection and tier-owned telemetry](../../../architecture/generated/trust-and-evidence/ObservabilityWorkloadExport.svg)](../../../architecture/generated/trust-and-evidence/ObservabilityWorkloadExport.svg)
 
 **IaC:** *Figure: Two namespace-local Collectors buffer instrumented application signals and send them to private Tier
 1 intake with distinct client identities. The shared export trunk represents both replicas' selected routes;
@@ -24,6 +24,8 @@ Tier 2 [Collector recipe](../../../tier-2/ansible/playbooks/deployment/workload-
 [native chart values](../../../tier-2/ansible/roles/workload_telemetry/templates/values.yml.j2).
 Scope: two application-namespace Collector replicas, their queue PVCs and network policies.
 The application SDK, cluster, CSI class and Tier 1 gateway already exist.
+In SkyView, open [ObservabilityProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/ObservabilityProductArchitecture.sysml)
+and select **Lab | Scoped workload telemetry**.
 
 [Reference figure](../../08-reference/diagrams/workload-telemetry-placement.svg) with the original deployment placement and identities.
 
@@ -31,21 +33,16 @@ The namespace Service selects a Collector replica; the application does not dupl
 to both replicas. Each replica retains its own queue. Separate metrics and application identities
 protect the selected Tier 1 export paths:
 
-```mermaid
-%%{init: {"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif","sequence":{"actorFontSize":14,"messageFontSize":14,"noteFontSize":14}}}%%
-sequenceDiagram
-  participant App as Instrumented application
-  participant Collector as Selected otel-agent replica
-  participant Gateway as Tier 1 otel-gateway
-  App->>Collector: OTLP gRPC through namespace Service
-  Collector->>Collector: Buffer in this replica's queue PVC
-  Collector->>Gateway: mTLS export to the selected signal endpoint
-  Gateway-->>Collector: Acknowledge accepted export
-  Note over Collector,Gateway: Metrics and application exports use separate client identities
-```
+<a id="reference-expected-outcome-scoped-application-collection"></a>
 
-**IaC:** *Figure: The selected replica buffers before export; acknowledgement does not
-replicate its local queue or establish durable retention at the destination.*
+1. **Instrumented application → Selected otel-agent replica** — OTLP gRPC through namespace Service
+1. **Selected otel-agent replica → Selected otel-agent replica** — Buffer in this replica's queue PVC
+1. **Selected otel-agent replica → Tier 1 otel-gateway** — mTLS export to the selected signal endpoint
+1. **Tier 1 otel-gateway ⇢ Selected otel-agent replica** — Acknowledge accepted export
+1. **Note for Selected otel-agent replica and Tier 1 otel-gateway** — Metrics and application exports use separate client identities
+
+**IaC:** The selected replica buffers before export; acknowledgement does not
+replicate its local queue or establish durable retention at the destination.
 The [Collector values](../../../tier-2/ansible/roles/workload_telemetry/templates/values.yml.j2)
 define the namespace Service, per-replica storage and the two authenticated export pipelines.
 

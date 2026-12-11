@@ -21,53 +21,38 @@ the optional Step 15 image-lifecycle choice, then Steps 16-17 protected CI/Vault
 
 ## Expected outcome: general Podman runner
 
-The [build execution view](../../../architecture/generated/software-delivery/BuildExecutionBoundaries.svg) locates the Podman VM alongside the alternative Kubernetes profile and the separate protected Tier 0 runner.
+[![Podman runner placement and its boundary from Kubernetes jobs and the trusted Tier 0 runner](../../../architecture/generated/software-delivery/BuildExecutionBoundaries.svg)](../../../architecture/generated/software-delivery/BuildExecutionBoundaries.svg)
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":20,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  subgraph T1["Tier 1"]
-    direction LR
-    subgraph Network["Delivery Edge Network / delivery_edge"]
-      subgraph VM["runner-1 / VM"]
-        direction TB
-        Podman["Podman<br/>Bounded build containers"]
-        Runner["GitLab Runner<br/>Scoped job identity"]
-        Runner -->|Starts jobs| Podman
-      end
-    end
-    subgraph Existing["Application Network / application"]
-      direction TB
-      Git["GitLab<br/>Scoped job source"]
-      Registry["OCI registry<br/>Approved artifact destination"]
-      Git ~~~ Registry
-    end
-    Runner -->|HTTPS job polling| Git
-    Podman -->|HTTPS artifact publication| Registry
-  end
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
-  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  classDef edge fill:#fce8ec,stroke:#9b4d67,color:#502638
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef zoneEdge fill:#fff0f3,stroke:#9b4d67,color:#502638
-  classDef zoneServices fill:#e1eaf6,stroke:#4d719b,color:#203a5b
-  class Runner,Podman edge
-  class VM group
-  class Git,Registry services
-  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
-  class T1 tier1
-  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
-  class Network,Existing network
-```
+**Design view:** *Figure: The selected Tier 1 Podman VM publishes candidates to the artifact registry. Kubernetes jobs are
+a separate general-build option. Tier 0 protected execution owns its own Vault credentials.*
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+and select **Development | General CI and optional trusted infrastructure execution**.
 
-**IaC:** *Figure: The delivery-edge runner consumes scoped jobs and publishes artifacts to existing services. It holds
-no Tier 0 infrastructure credentials.*
+<details>
+<summary>Deployment detail · the Podman VM network and scoped endpoints</summary>
+
+<a id="reference-expected-outcome-general-podman-runner"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Tier 1 › Delivery Edge Network / delivery_edge › runner-1 / VM | Podman · Bounded build containers<br>GitLab Runner · Scoped job identity |
+| Tier 1 › Application Network / application | GitLab · Scoped job source<br>OCI registry · Approved artifact destination |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| GitLab Runner · Scoped job identity | Starts jobs → | Podman · Bounded build containers |
+| GitLab Runner · Scoped job identity | HTTPS job polling → | GitLab · Scoped job source |
+| Podman · Bounded build containers | HTTPS artifact publication → | OCI registry · Approved artifact destination |
+
+**IaC:** The delivery-edge runner consumes scoped jobs and publishes artifacts to existing services. It holds
+no Tier 0 infrastructure credentials.
 Tier 1 [runner inputs](../../../tier-1/terraform/deployments/podman-runner/terraform.tfvars.example)
 and [runner recipe](../../../tier-1/ansible/playbooks/deployment/podman-runner.yml).
 Registration requires explicit local credentials; this runner has no Tier 0 authority.
 The [Tier 1 networks](../../../tier-1/terraform/common.tfvars.example) keep `delivery_edge`
 separate from the [shared application network](../../../shared/config/platform.tfvars).
+
+</details>
 
 ## Table of contents
 

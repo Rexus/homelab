@@ -8,28 +8,27 @@ VLANs remain purpose-based; they do not need tier prefixes.
 
 ## Owners and impact
 
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"lineColor":"#627581","fontFamily":"Arial, sans-serif","fontSize":"14px","edgeLabelBackground":"#f8fafc"},"fontFamily":"Arial, sans-serif"}}%%
-block-beta
-  columns 1
-  T2["Tier 2 / edge and workloads<br/>Owns workload resources and state"]
-  T1["Tier 1 / shared platform<br/>Owns platform resources and state"]
-  T0["Tier 0 / infrastructure and trust<br/>Owns protected resources and state"]
-  Shared["Shared execution code<br/>No tier inventory or state ownership"]
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
-  classDef tier2 fill:#f2f2f2,stroke:#a6a6a6,color:#404040
-  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  class T2 tier2
-  class T1 tier1
-  class T0 tier0
-  class Shared actor
-```
+[![Homelab tier ownership and shared dependencies](../../../../architecture/generated/HomelabSystemOverall.svg)](../../../../architecture/generated/HomelabSystemOverall.svg)
 
-*Figure 1 - Tiers own their resources and state; shared automation supports each tier without taking ownership.*
+*Figure: The native overview locates the Lab, Services and Control responsibilities and the shared services each consumes.*
+In SkyView, open [HomelabLogicalArchitecture.sysml](../../../../architecture/models/HomelabLogicalArchitecture.sysml)
+and select **Homelab | System overall — to-be logical foundation**.
+
+<details>
+<summary>Repository ownership, shared tooling and impact boundaries</summary>
+
+<a id="reference-owners-and-impact"></a>
+
+| Scope | Responsibility |
+| --- | --- |
+| Tier 2 / edge and workloads | Owns workload resources and state |
+| Tier 1 / shared platform | Owns platform resources and state |
+| Tier 0 / infrastructure and trust | Owns protected resources and state |
+| Shared execution code | No tier inventory or state ownership |
+
+Tiers own their resources and state; shared automation supports each tier without taking ownership.
+
+</details>
 
 Review tier responsibilities in [System Overall](../../../../architecture/generated/HomelabSystemOverall.svg)
 and VM request authority in [Delegated provisioning](../../../../architecture/generated/platform/DelegatedProvisioning.svg).

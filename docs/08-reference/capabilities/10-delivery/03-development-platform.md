@@ -6,49 +6,41 @@ These are distinct functions even when one product exposes several interfaces.
 
 ## Service arrangement
 
-The [GitLab placement view](../../../../architecture/generated/software-delivery/GitLabReferencePlacement.svg) shows the source and data services. The [build execution view](../../../../architecture/generated/software-delivery/BuildExecutionBoundaries.svg) shows general runner placement and the optional Tier 0 trusted runner.
+[![GitLab and its separate source, data and identity services](../../../../architecture/generated/software-delivery/GitLabReferencePlacement.svg)](../../../../architecture/generated/software-delivery/GitLabReferencePlacement.svg)
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":20,"rankSpacing":24,"padding":12},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart BT
-  subgraph T1["Tier 1"]
-    direction LR
-    subgraph Consumers["Separate execution scopes"]
-      direction TB
-      CI["General CI / job compute"]
-      Delivery["Application delivery"]
-      CI ~~~ Delivery
-    end
-    Source["Source control<br/>Reviewed code / release intent"]
-    Consumers -->|Read authorized definitions| Source
-  end
-  subgraph T0["Tier 0"]
-    direction LR
-    Executor["Infrastructure execution<br/>Optional trusted CI"]
-    State[("Tier-owned inventory / state")]
-    Executor -->|Read / update original state| State
-  end
-  T0 ~~~ T1
-  T0 -->|Executor reads approved privileged code| T1
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  class CI,Delivery services
-  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  class Consumers group
-  class Executor control
-  class Source,State data
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  class T0 tier0
-  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
-  class T1 tier1
-```
+*Figure: GitLab consumes existing identity and object storage and dedicated development data services.*
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+and select **Development | GitLab and external data services**.
 
-*Figure: General CI and delivery read source control to their right without acquiring infrastructure state.
+[![General build execution and optional trusted infrastructure CI](../../../../architecture/generated/software-delivery/BuildExecutionBoundaries.svg)](../../../../architecture/generated/software-delivery/BuildExecutionBoundaries.svg)
+
+*Figure: Tier 1 general CI uses bounded job pods or a Podman runner. The Tier 0 trusted runner owns a
+separate protected execution path.*
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+and select **Development | General CI and optional trusted infrastructure execution**.
+
+<details>
+<summary>Design detail · conceptual development and infrastructure authority</summary>
+
+<a id="reference-service-arrangement"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Tier 1 › Separate execution scopes | General CI / job compute<br>Application delivery |
+| Tier 1 | Source control · Reviewed code / release intent |
+| Tier 0 | Infrastructure execution · Optional trusted CI<br>Tier-owned inventory / state |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Separate execution scopes | Read authorized definitions → | Source control · Reviewed code / release intent |
+| Infrastructure execution · Optional trusted CI | Read / update original state → | Tier-owned inventory / state |
+| Tier 0 | Executor reads approved privileged code → | Tier 1 |
+
+General CI and delivery read source control to their right without acquiring infrastructure state.
 The upward boundary link is the Tier 0 executor's approved-code read from that source service; its original
-inventory and state remain within Tier 0.*
+inventory and state remain within Tier 0.
+
+</details>
 
 The reference source service is GitLab in Tier 1 Kubernetes. It consumes dedicated
 Tier 1 database, cache and repository VMs plus scoped object storage. Tier 1 owns
@@ -83,31 +75,26 @@ not merely this runner installation. A source-control deployment is not a provis
 
 ## Build-job communication
 
-The [build execution view](../../../../architecture/generated/software-delivery/BuildExecutionBoundaries.svg) identifies the manager and job pods used by this sequence.
+The [service arrangement](#service-arrangement) locates the manager and job pods used by this sequence.
 
 The [native job lifecycle](../../../../architecture/models/software-delivery/HomelabDeliveryReferenceBehavior.sysml) models the authorized path, result reporting and cleanup.
 
 The runner manager controls job-pod lifecycle. The job receives only its selected
 source and artifact access; the manager's Kubernetes permissions are not job credentials.
 
-```mermaid
-sequenceDiagram
-  participant Manager as Runner manager
-  participant Cluster as Tier 1 Kubernetes
-  participant Job as Ephemeral build job
-  participant Git as Source / CI service
-  Manager->>Git: Poll for an authorized job
-  Git-->>Manager: Selected job definition
-  Manager->>Cluster: Create bounded job pod
-  Cluster->>Job: Start approved job image
-  Job->>Git: Retrieve selected source revision
-  Job->>Job: Build / test with scoped access
-  Manager->>Git: Report job result
-  Manager->>Cluster: Remove job resources
-```
+<a id="reference-build-job-communication"></a>
 
-*Figure: A manager polls for work and creates a bounded job pod, then reports the result
-and cleans up. Each job is a pod within the accepted cluster, not a new isolated cluster.*
+1. **Runner manager → Source / CI service** — Poll for an authorized job
+1. **Source / CI service ⇢ Runner manager** — Selected job definition
+1. **Runner manager → Tier 1 Kubernetes** — Create bounded job pod
+1. **Tier 1 Kubernetes → Ephemeral build job** — Start approved job image
+1. **Ephemeral build job → Source / CI service** — Retrieve selected source revision
+1. **Ephemeral build job → Ephemeral build job** — Build / test with scoped access
+1. **Runner manager → Source / CI service** — Report job result
+1. **Runner manager → Tier 1 Kubernetes** — Remove job resources
+
+A manager polls for work and creates a bounded job pod, then reports the result
+and cleans up. Each job is a pod within the accepted cluster, not a new isolated cluster.
 
 The supplied [runner values](../../../../tier-1/ansible/roles/development_platform/templates/runner-values.yml.j2)
 and [access policy](../../../../tier-1/ansible/roles/development_platform/templates/runner-support.yml.j2)

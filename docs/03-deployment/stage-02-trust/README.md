@@ -6,14 +6,23 @@ certificate requests use `ca-1`; reopen the retained ORCA only for root ceremoni
 
 <a id="figure-1-offline-root-and-online-issuer"></a>
 
-![Offline root and online infrastructure issuer](../../08-reference/diagrams/stage2-trust.svg)
+[![Offline root signing, infrastructure and directory issuers, and public-object handoffs](../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg)](../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg)
 
-**IaC / Ceremony:** *Figure 1: ORCA and the online issuer. `ca-1` uses its selected key provider and
+**Design view:** *Figure: This stage uses the infrastructure issuer and ORCA handoff. The separately owned FreeIPA issuer is added in Stage 5.* [Offline CA model](../../../architecture/models/trust/HomelabOfflineCertificateAuthority.sysml).
+In SkyView, open [HomelabOfflineCertificateAuthority.sysml](../../../architecture/models/trust/HomelabOfflineCertificateAuthority.sysml)
+and select **Trust | Offline CA ceremony**.
+
+<details>
+<summary>Stage 2 realization with ca-1, attached state and the selected provider interface</summary>
+
+[Offline root and online infrastructure issuer](../../08-reference/diagrams/stage2-trust.svg)
+
+**IaC / Ceremony:** ORCA and the online issuer. `ca-1` uses its selected key provider and
 persistent CA state on the cryptography network. The separate ORCA signs its certificate; the dashed
 upward link carries public signed objects. The provider interface represents the selected software
-token or hardware device, not an additional VM. [Editable figure and rendering](../../08-reference/diagrams/trust-render.md).*
+token or hardware device, not an additional VM. [Editable figure and rendering](../../08-reference/diagrams/trust-render.md).
 
-The model-derived [offline CA ceremony](../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg) shows the authorized public-object handoff and independent offline custody boundary.
+</details>
 
 Tier 0 [foundation inputs](../../../tier-0/terraform/deployments/foundation/terraform.tfvars.example),
 [network inputs](../../../tier-0/terraform/common.tfvars.example) and

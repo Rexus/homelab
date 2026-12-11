@@ -3,12 +3,15 @@
 The [SysML v2 architecture foundation](../../../architecture/README.md) owns current modeled design intent.
 These retained chapters describe the existing deployment kit, implementation choices and alternatives.
 They are supporting references, not a second authoritative architecture or a live-site inventory.
-Their capability figures are implementation-owned illustrations unless listed in the generated-view manifest.
+The embedded SkyView figures link to their native sources and name the saved views. Supporting
+deployment references describe the exact commands, product choices and options.
 
-![Current Homelab system overall](../../../architecture/generated/HomelabSystemOverall.svg)
+[![Current Homelab system overall](../../../architecture/generated/HomelabSystemOverall.svg)](../../../architecture/generated/HomelabSystemOverall.svg)
 
-*Figure: Model-derived logical design view. The baseline is deliberately bounded; this chapter's existing
-implementation detail is not evidence that every capability has been modeled or deployed.*
+*Figure: Tier-owned runtimes consume common execution, storage and network services. Controlled software
+supply and independent offline custody cross separate boundaries.*
+In SkyView, open [HomelabLogicalArchitecture.sysml](../../../architecture/models/HomelabLogicalArchitecture.sysml)
+and select **Homelab | System overall — to-be logical foundation**.
 
 [Follow a responsibility](../../../architecture/README.md#follow-a-responsibility) from this
 system view into the owning design, behavior and reference deployment.

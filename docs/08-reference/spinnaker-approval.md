@@ -10,45 +10,33 @@ required behavior independently of products. This reference describes its select
 within the [Tier 1 delivery implementation](tier-1-delivery.md), including version-specific bypasses,
 license evidence and qualification requirements.
 
-```mermaid
-%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","sequence":{"actorFontFamily":"Arial, sans-serif","messageFontFamily":"Arial, sans-serif","noteFontFamily":"Arial, sans-serif"},"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px","actorBkg":"#e7f0fc","actorBorder":"#4d719b","actorTextColor":"#203a5b","actorLineColor":"#89939e","signalColor":"#627581","signalTextColor":"#1f2937","noteBkgColor":"#fff2d1","noteBorderColor":"#926820","noteTextColor":"#584013"}}}%%
-sequenceDiagram
-  participant User as Requester / approver
-  participant Spin as Spinnaker
-  participant Job as Secretless Job
-  participant Auth as Promotion authority
-  participant Git as Application Git
-  participant Flux as Tier 1 Flux
-  Note over User,Spin: Gate ingress strips<br/>caller identity headers
-  rect rgb(252,235,220)
-    User->>Spin: Request digest / config commit
-    Spin->>Job: Preview with execution ID
-    Job->>Auth: HTTPS / projected client token
-    Auth->>Git: Read delivery head / build candidate
-    Auth-->>Job: Exact diff / expiring HMAC ticket
-    Job-->>Spin: Judgment instructions / ticket
-    User->>Spin: Approve the displayed operation
-  end
-  rect rgb(232,238,246)
-    Spin->>Job: Execute with the same ticket
-    Job->>Auth: HTTPS / execution ID + ticket
-    Auth->>Spin: Read execution / actual actor<br/>and live Fiat approval role
-    Spin-->>Auth: Judgment / permissions
-    Auth->>Auth: Verify ticket / policy / judgment<br/>Rebuild the exact candidate
-    Auth->>Git: Signed compare-and-swap update
-    Flux->>Git: Fetch delivery revision
-    Auth->>Flux: Observe exact revision / target health
-    Flux-->>Auth: Reconciliation result
-    Auth-->>Job: Release result or denial
-    Job-->>Spin: Stage result
-  end
-  Note over User,Spin: One judgment<br/>Role overlap permits self-approval
-  Note over Job,Auth: Client admission denies<br/>Secret mounts and<br/>Secret environment imports
-```
+<a id="reference-selected-spinnaker-approval-implementation"></a>
 
-*Figure — The authority checks the authenticated judgment and exact preview before writing the
+1. **Note for Requester / approver and Spinnaker** — Gate ingress strips<br>caller identity headers
+1. **Requester / approver → Spinnaker** — Request digest / config commit
+1. **Spinnaker → Secretless Job** — Preview with execution ID
+1. **Secretless Job → Promotion authority** — HTTPS / projected client token
+1. **Promotion authority → Application Git** — Read delivery head / build candidate
+1. **Promotion authority ⇢ Secretless Job** — Exact diff / expiring HMAC ticket
+1. **Secretless Job ⇢ Spinnaker** — Judgment instructions / ticket
+1. **Requester / approver → Spinnaker** — Approve the displayed operation
+1. **Spinnaker → Secretless Job** — Execute with the same ticket
+1. **Secretless Job → Promotion authority** — HTTPS / execution ID + ticket
+1. **Promotion authority → Spinnaker** — Read execution / actual actor<br>and live Fiat approval role
+1. **Spinnaker ⇢ Promotion authority** — Judgment / permissions
+1. **Promotion authority → Promotion authority** — Verify ticket / policy / judgment<br>Rebuild the exact candidate
+1. **Promotion authority → Application Git** — Signed compare-and-swap update
+1. **Tier 1 Flux → Application Git** — Fetch delivery revision
+1. **Promotion authority → Tier 1 Flux** — Observe exact revision / target health
+1. **Tier 1 Flux ⇢ Promotion authority** — Reconciliation result
+1. **Promotion authority ⇢ Secretless Job** — Release result or denial
+1. **Secretless Job ⇢ Spinnaker** — Stage result
+1. **Note for Requester / approver and Spinnaker** — One judgment<br>Role overlap permits self-approval
+1. **Note for Secretless Job and Promotion authority** — Client admission denies<br>Secret mounts and<br>Secret environment imports
+
+The authority checks the authenticated judgment and exact preview before writing the
 application branch, then observes its reconciliation. Git and signing credentials reside in the
-authority namespace.*
+authority namespace.
 [Pipeline](../../tier-1/pipelines/flux-promotion.yml.j2),
 [authority](../../tier-1/scripts/promotion_authority.py),
 [client and admission resources](../../tier-1/ansible/roles/delivery_promotion/templates/resources.yml.j2).

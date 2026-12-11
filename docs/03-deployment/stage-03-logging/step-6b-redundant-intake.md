@@ -7,9 +7,9 @@ handoff for the selected failure contract.
 
 The [retained logging reference path](../../../architecture/generated/trust-and-evidence/ProtectedLoggingReferencePath.svg) covers the single receiver. This procedure compares the separate integration and acceptance choices for log-2, sender routing and a shared endpoint.
 
-![Independent receiver hosts and separate disks; alternate routing needs integration](../../08-reference/diagrams/logging-receivers.svg)
+[Independent receiver hosts and separate disks; alternate routing needs integration](../../08-reference/diagrams/logging-receivers.svg)
 
-**IaC:** **Figure 1: Independent receivers.** Tier 0 [optional VM definition](../../../tier-0/terraform/deployments/syslog/terraform.tfvars.example),
+**IaC:** **Reference 1. Independent receivers.** Tier 0 [optional VM definition](../../../tier-0/terraform/deployments/syslog/terraform.tfvars.example),
 [inventory](../../../tier-0/ansible/inventory/hosts.yml.example) and
 [IP map](../../../tier-0/ansible/group_vars/syslog.yml.example).
 Both receivers use the same [receiver recipe](../../../tier-0/ansible/playbooks/deployment/foundation-logging.yml);
@@ -82,9 +82,9 @@ Keep the current single-target configuration until the selected routing IaC is i
 
 <a id="figure-2-sender-routing"></a>
 
-![Future sender failover or dual submission to separate receiver endpoints](../../08-reference/diagrams/logging-sender-routing.svg)
+[Future sender failover or dual submission to separate receiver endpoints](../../08-reference/diagrams/logging-sender-routing.svg)
 
-**Integration:** **Figure 2: Sender routing.** Dashed paths require project-owned sender automation;
+**Integration:** **Reference 2. Sender routing.** Dashed paths require project-owned sender automation;
 the [current sender](../../../shared/ansible/roles/log_forwarder/templates/sender.conf.j2) installs one destination.
 The [receiver inputs](../../../tier-0/ansible/group_vars/syslog.yml.example) retain separate machine identities.
 
@@ -98,9 +98,9 @@ No DNS record alone distributes or retries events. Continue at Step 4 after qual
 
 <a id="figure-3-shared-endpoint"></a>
 
-![Future shared VIP keeps the logs service name while selecting a receiver](../../08-reference/diagrams/logging-shared-endpoint.svg)
+[Future shared VIP keeps the logs service name while selecting a receiver](../../08-reference/diagrams/logging-shared-endpoint.svg)
 
-**Integration:** **Figure 3: Shared service endpoint.** The VIP and dashed routing paths are not
+**Integration:** **Reference 3. Shared service endpoint.** The VIP and dashed routing paths are not
 installed by the [receiver recipe](../../../tier-0/ansible/playbooks/deployment/foundation-logging.yml).
 Producers retain the service name in the [single-target sender](../../../shared/ansible/roles/log_forwarder/templates/sender.conf.j2).
 

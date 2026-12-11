@@ -44,14 +44,11 @@ class BootstrapGuide(TierRepositoryTestCase):
                      'Corosync or Ceph', 'not an IaC', 'outside', 'not a CI runner',
                      'one writer per root', 'independent recovery', 'not another name'):
             self.assertIn(term, guide)
-        diagram = re.search(r'```mermaid\n(.*?)```', guide, re.DOTALL)[1]
-        self.assertEqual(diagram.count('subgraph T0['), 1)
-        self.assertLess(diagram.index('subgraph T0['), diagram.index('subgraph Network['))
-        self.assertLess(diagram.index('subgraph Network['), diagram.index('subgraph VM['))
-        self.assertIn('boot-1 / Linux VM', diagram)
-        self.assertIn('Admin -->|SSH to boot-1| Tools', diagram)
-        self.assertIn('Tools -->|API / TLS| API', diagram)
-        self.assertIn('scsi1 / data disk', diagram)
+        scope = 'Tier 0 › Management Network / management › boot-1 / Linux VM'
+        self.assertEqual(guide.count(scope), 1)
+        self.assertRegex(guide, r'(?m)^\| .*workstation.*\| SSH to boot-1 → \| Git / Terraform')
+        self.assertRegex(guide, r'(?m)^\| Git / Terraform.*\| API / TLS → \| Proxmox API')
+        self.assertIn('scsi1 / data disk', guide)
         for tier in range(3):
             root = UPSTREAM / f'tier-{tier}'
             paths = list((root / 'terraform').rglob('*.tfvars.example'))

@@ -4,40 +4,32 @@ This platform combines a place to run services with control over their identity,
 software supply, data and recovery. Local ownership and selected public services
 can coexist; the operating and recovery responsibilities must remain explicit.
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":20,"padding":10,"subGraphTitleMargin":{"top":4,"bottom":12}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  Team["Service owners /<br/>users"] -->|Scoped<br/>interfaces| Local
-  subgraph Local["Privately operated platform"]
-    direction TB
-    Interface["Service /<br/>provisioning interfaces"]
-    Runtime["VM / application<br/>runtimes"]
-    Foundation["Identity / trust<br/>Data / operations<br/>Recovery"]
-    Interface ~~~ Runtime ~~~ Foundation
-  end
-  External["Optional external<br/>provider<br/>Accepted contract"]
-  Local -. Selected<br/>integration .-> External
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
-  classDef ownership fill:#f3f1ed,stroke:#8b857c,color:#3f3a34
-  class Local ownership
-  class Runtime,Interface services
-  class Foundation control
-  class Team,External actor
-```
+[![Homelab system boundary and external roles](../../../../architecture/generated/HomelabSystemContext.svg)](../../../../architecture/generated/HomelabSystemContext.svg)
 
-*Figure 1 - A private cloud offers reusable service interfaces backed by an
+*Figure: The context identifies the clients, operators and external supply roles that use
+the private platform's interfaces. System Overall expands the roles inside the platform.*
+In SkyView, open [HomelabLogicalArchitecture.sysml](../../../../architecture/models/HomelabLogicalArchitecture.sysml)
+and select **Homelab | System context — to-be logical foundation**.
+
+<a id="reference-private-cloud-model"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Ungrouped | Service owners / users<br>Optional external · provider · Accepted contract |
+| Privately operated platform | Service / provisioning interfaces<br>VM / application · runtimes<br>Identity / trust · Data / operations · Recovery |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Service owners / users | Scoped · interfaces → | Privately operated platform |
+| Privately operated platform | Selected · integration ⇢ | Optional external · provider · Accepted contract |
+
+A private cloud offers reusable service interfaces backed by an
 operated foundation. The stack groups its functions; the boundary links show scoped
 use and an optional external integration, not internal call order, a supplied
-public-cloud installer or network permission.*
+public-cloud installer or network permission.
 
-[System Context](../../../../architecture/generated/HomelabSystemContext.svg) identifies the
-adopted external roles. [System Overall](../../../../architecture/generated/HomelabSystemOverall.svg)
-shows their operating foundation. The [operating purpose](../../../../architecture/models/HomelabConcept.sysml)
-allows a qualified external service contract where one is selected.
+The [operating purpose](../../../../architecture/models/HomelabConcept.sysml) allows a qualified
+external service contract where one is selected.
 
 ## Table of contents
 
@@ -164,35 +156,39 @@ Example assumptions:
 | public only | `€900/month` for always-on equivalent capacity |
 | hybrid | private baseline plus public peak/offsite use averaging `€160/month` |
 
-```mermaid
-%%{init: {"themeVariables":{"xyChart":{"plotColorPalette":"#218d7b,#6e87be,#9b852c"},"fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-xychart-beta
-  title "Illustrative 24-month cumulative cost"
-  x-axis "Months" [0, 6, 12, 18, 24]
-  y-axis "Cost in EUR" 0 --> 22000
-  line "private baseline" [3500, 4040, 4580, 5120, 5660]
-  line "public only" [0, 5400, 10800, 16200, 21600]
-  line "hybrid" [3500, 5000, 6500, 8000, 9500]
-```
+<a id="reference-cost-shape"></a>
 
-*Figure: Illustrative costs compare private baseline, public-only and hybrid capacity over 24 months.*
+**Illustrative 24-month cumulative cost**
+
+| Months | Private baseline (Cost in EUR) | Public only (Cost in EUR) | Hybrid (Cost in EUR) |
+| --- | --- | --- | --- |
+| 0 | 3500 | 0 | 3500 |
+| 6 | 4040 | 5400 | 5000 |
+| 12 | 4580 | 10800 | 6500 |
+| 18 | 5120 | 16200 | 8000 |
+| 24 | 5660 | 21600 | 9500 |
+
+Illustrative costs compare private baseline, public-only and hybrid capacity over 24 months.
 
 Another common hybrid pattern is working-hours burst capacity. The private
 cloud carries the steady service baseline and normal business workload. Public
 cloud is used only for the horizontal scale-out window.
 
-```mermaid
-%%{init: {"themeVariables":{"xyChart":{"plotColorPalette":"#218d7b,#6e87be,#9b852c"},"fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-xychart-beta
-  title "Hybrid capacity for working-hours peaks"
-  x-axis "Hour" [0, 4, 8, 12, 16, 20, 24]
-  y-axis "Compute units" 0 --> 140
-  line "private baseline" [45, 45, 45, 45, 45, 45, 45]
-  line "business demand" [30, 25, 70, 120, 110, 55, 35]
-  line "public cloud burst" [0, 0, 25, 75, 65, 10, 0]
-```
+<a id="reference-cost-shape-2"></a>
 
-*Figure: Public cloud supplies temporary capacity above the private baseline during peak demand.*
+**Hybrid capacity for working-hours peaks**
+
+| Hour | Private baseline (Compute units) | Business demand (Compute units) | Public cloud burst (Compute units) |
+| --- | --- | --- | --- |
+| 0 | 45 | 30 | 0 |
+| 4 | 45 | 25 | 0 |
+| 8 | 45 | 70 | 25 |
+| 12 | 45 | 120 | 75 |
+| 16 | 45 | 110 | 65 |
+| 20 | 45 | 55 | 10 |
+| 24 | 45 | 35 | 0 |
+
+Public cloud supplies temporary capacity above the private baseline during peak demand.
 
 ## Where this repository fits
 

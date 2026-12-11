@@ -16,53 +16,29 @@ and its registry destination are accepted. This adds host-image lifecycle, not a
 
 ## Expected outcome: initial image publication (3a)
 
-The [boot image publication view](../../../architecture/generated/software-delivery/BootImagePublication.svg) follows the accepted bootc digest through the builder, reviewed bundle and separate Proxmox template.
+[![Accepted bootc digest, mutable builder, review bundle and separate Proxmox template](../../../architecture/generated/software-delivery/BootImagePublication.svg)](../../../architecture/generated/software-delivery/BootImagePublication.svg)
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":16,"padding":8,"subGraphTitleMargin":{"top":8,"bottom":16}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart TB
-  subgraph T1["Tier 1"]
-    CI["Existing CI and OCI registry<br/>Approved bootc OS image / recovery copy"]
-  end
-  subgraph T0["Tier 0"]
-    direction TB
-    subgraph Build[" "]
-      direction LR
-      Builder["1. rhel-10-immu-tmpl<br/>Proxmox builder stays mutable<br/>Pinned bootc-image-builder"]
-      Artifact[("2. Controller artifacts<br/>qcow2 + SHA256<br/>publication.yml")]
-      Builder -->|Create / fetch qcow2| Artifact
-    end
-    subgraph Publish[" "]
-      direction RL
-      Publisher["3. Existing template publisher<br/>Independent controller"]
-      Template["4. New Proxmox template<br/>Separate published image"]
-      Publisher -->|Publish disk| Template
-    end
-    Build -->|Review / merge generated catalog| Publish
-  end
-  CI -->|Approved image digest| T0
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef controlHeading fill:#e2f3ed,stroke:#e2f3ed,color:#173f36
-  class Artifact data
-  class CI services
-  class Builder,Template control
-  class Build,Publish controlHeading
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  class T0 tier0
-  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
-  class T1 tier1
-```
+**Design view:** *Figure: The mutable builder produces the qcow2, checksum and publication manifest. An independent Tier 0
+publisher registers the approved disk as a separate template.*
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+and select **Development | Optional bootable image publication**.
 
-**IaC:** *Figure: The mutable builder produces a verified qcow2 for a separate template publisher. Route 3b instead
-switches and finalizes its own existing bootc-native candidate.*
+<details>
+<summary>Deployment detail · initial image route and native inputs</summary>
+
+<a id="reference-expected-outcome-initial-image-publication-3a"></a>
+
+See [Development | Optional bootable image publication](../../../architecture/generated/software-delivery/BootImagePublication.svg) for this design.
+
+**IaC:** The mutable builder produces a verified qcow2 for a separate template publisher. Route 3b instead
+switches and finalizes its own existing bootc-native candidate.
 Tier 0 [builder inputs](../../../tier-0/terraform/deployments/immutable-template/terraform.tfvars.example)
 and [image-build recipe](../../../tier-0/ansible/playbooks/deployment/bootc-image.yml), followed by the
 [existing template publisher](../../../tier-0/terraform/deployments/templates/main.tf).
 The builder stays mutable; reviewed controller artifacts create a separate template. Workload clones are not created here.
 CI/image publication is an existing prerequisite or project integration, not installed by the builder recipe.
+
+</details>
 
 **Coverage:** route **3a** builds an initial qcow2 from an approved bootable OCI image with the native
 `bootc-image-builder` container, fetches it to the controller and supplies the existing Terraform

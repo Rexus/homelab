@@ -9,53 +9,22 @@ The upstream kit supplies reusable code and examples. A generated collection hol
 the private implementation and project decisions. Paths inside each tier remain
 the same: upstream `tier-2/ansible/` becomes `<prefix>-tier-2/ansible/`.
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":20,"padding":10,"subGraphTitleMargin":{"top":4,"bottom":10}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart TB
-  Kit["Upstream kit<br/>Tier / Shared payloads, docs and templates"]
-  Generator["Repository generator<br/>scripts/init-tier-repos.sh"]
-  subgraph Collection["&lt;prefix&gt;-iac / collection directory"]
-    direction LR
-    subgraph Tiers["Resource-owning repositories"]
-      direction TB
-      T2["&lt;prefix&gt;-tier-2<br/>Edge and lab resources"]
-      T1["&lt;prefix&gt;-tier-1<br/>Shared platform services"]
-      T0["&lt;prefix&gt;-tier-0<br/>Hosting and trust control"]
-      T2 ~~~ T1 ~~~ T0
-    end
-    subgraph Support["Reusable code and documentation"]
-      direction TB
-      Shared["&lt;prefix&gt;-shared<br/>Scripts, roles and stateless references"]
-      Architecture["&lt;prefix&gt;-architecture<br/>Project record and standards<br/>docs/auto-docs/ manual"]
-      Shared ~~~ Architecture
-    end
-    Tiers -->|Uses code / references docs| Support
-  end
-  Kit --> Generator
-  Generator -->|Generate / refresh| Collection
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  class Collection boundary
-  class Architecture data
-  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  class Tiers,Support group
-  classDef ownership fill:#f3f1ed,stroke:#8b857c,color:#3f3a34
-  class Kit,Shared ownership
-  classDef action fill:#fcebdc,stroke:#a16c43,color:#5b3921
-  class Generator action
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
-  classDef tier2 fill:#f2f2f2,stroke:#a6a6a6,color:#404040
-  class T0 tier0
-  class T1 tier1
-  class T2 tier2
-```
+<a id="reference-which-repository"></a>
 
-*Figure: Generation creates three resource-owning tier repositories and two supporting repositories.
-Each tier consumes shared code while retaining its own inventory and state.*
+| Scope | Named elements |
+| --- | --- |
+| Ungrouped | Upstream kit · Tier / Shared payloads, docs and templates<br>Repository generator · scripts/init-tier-repos.sh |
+| &lt;prefix&gt;-iac / collection directory › Resource-owning repositories | &lt;prefix&gt;-tier-2 · Edge and lab resources<br>&lt;prefix&gt;-tier-1 · Shared platform services<br>&lt;prefix&gt;-tier-0 · Hosting and trust control |
+| &lt;prefix&gt;-iac / collection directory › Reusable code and documentation | &lt;prefix&gt;-shared · Scripts, roles and stateless references<br>&lt;prefix&gt;-architecture · Project record and standards · docs/auto-docs/ manual |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Resource-owning repositories | Uses code / references docs → | Reusable code and documentation |
+| Upstream kit · Tier / Shared payloads, docs and templates | → | Repository generator · scripts/init-tier-repos.sh |
+| Repository generator · scripts/init-tier-repos.sh | Generate / refresh → | &lt;prefix&gt;-iac / collection directory |
+
+Generation creates three resource-owning tier repositories and two supporting repositories.
+Each tier consumes shared code while retaining its own inventory and state.
 
 **Code:** the upstream kit's `scripts/tier-repos/generate.py` and `payload.py`
 implement the [generation contract](generated-repositories.md).

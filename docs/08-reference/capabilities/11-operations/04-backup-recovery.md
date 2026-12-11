@@ -9,9 +9,11 @@ failover; this page owns independent recovery after the live service or its data
 
 <a id="figure-recovery-boundaries"></a>
 
-![Independent copies and authorized restore inputs](../../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg)
+[![Independent copies and authorized restore inputs](../../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg)](../../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg)
 
 [Reference figure](../../diagrams/backup-recovery-context.svg) with the separate source and recovery fault domains and credentials.
+In SkyView, open [RecoveryAccessArchitecture.sysml](../../../../architecture/models/resilience/RecoveryAccessArchitecture.sysml)
+and select **Recovery | Authorized restore inputs**.
 
 *Figure: An isolated target is restored from the selected independent or offsite copy.
 Recovery also requires operator authority and separately held keys, credentials and tools.*

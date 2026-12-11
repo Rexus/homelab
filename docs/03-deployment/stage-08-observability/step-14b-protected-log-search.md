@@ -10,57 +10,32 @@ Application-only search skips this exporter.
 
 ## Expected outcome: approved search copy
 
-The model-derived [approved Tier 0 exports](../../../architecture/generated/trust-and-evidence/ObservabilityApprovedSidePaths.svg) follows the restricted operations projection from log-1 to the fixed search index. The sequence below retains enrollment and exporter ordering.
+[![Tier 0 protected log export to the fixed search index and separate allowlisted metric export](../../../architecture/generated/trust-and-evidence/ObservabilityApprovedSidePaths.svg)](../../../architecture/generated/trust-and-evidence/ObservabilityApprovedSidePaths.svg)
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":18,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":8,"bottom":20}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart TB
-  subgraph T1["Tier 1"]
-    subgraph ApplicationNetwork["Application Network / application"]
-      subgraph K1["Tier 1 Kubernetes"]
-        direction LR
-        Gateway{{"otel-gateway x2<br/>Projection listener"}}
-        Prepper["data-prepper x2<br/>Fixed index"]
-        Search["opensearch x3<br/>Scoped reads"]
-        Gateway -->|Logs / TLS| Prepper
-        Prepper -->|Indexing / TLS| Search
-      end
-    end
-  end
-  subgraph T0["Tier 0"]
-    subgraph ManagementNetwork["Management Network / management"]
-      subgraph Host["Log Receiver / log-1"]
-        direction RL
-        Export["security-log-projection-<br/>operations<br/>Collector / local queue"]
-        Copy[("operations<br/>Approved fields / IDs")]
-        Original[("Original records<br/>Checkpoint custody")]
-        Original -->|Approved projection| Copy
-        Copy -->|Read-only mount| Export
-      end
-    end
-  end
-  T1 ~~~ T0
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
-  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
-  classDef kubernetes fill:#e8eef6,stroke:#6b83a3,color:#263d59
-  classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
-  classDef traffic fill:#d8cbb9,stroke:#83715a,color:#352a1e
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  class T0 tier0
-  class T1 tier1
-  class ManagementNetwork,ApplicationNetwork network
-  class K1 kubernetes
-  class Host runtime
-  class Gateway traffic
-  class Prepper,Search,Export services
-  class Copy,Original data
-```
+**Design view:** *Figure: The operations projection carries a read-only copy from log-1 to the fixed search index. The
+metric bridge has a separate allowlisted path.*
+In SkyView, open [ObservabilityProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/ObservabilityProductArchitecture.sysml)
+and select **Observability | Tier 0 approved exports**.
 
-**IaC:** *Figure: Tier 0 filters a selected checkpoint into a read-only copy, then pushes it to the authenticated Tier
-1 search pipeline. Query users receive no path to mutate original evidence.*
+<details>
+<summary>Deployment reference for the protected projection</summary>
+
+<a id="reference-expected-outcome-approved-search-copy"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Tier 1 › Application Network / application › Tier 1 Kubernetes | otel-gateway x2 · Projection listener<br>data-prepper x2 · Fixed index<br>opensearch x3 · Scoped reads |
+| Tier 0 › Management Network / management › Log Receiver / log-1 | security-log-projection- · operations · Collector / local queue<br>operations · Approved fields / IDs<br>Original records · Checkpoint custody |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| otel-gateway x2 · Projection listener | Logs / TLS → | data-prepper x2 · Fixed index |
+| data-prepper x2 · Fixed index | Indexing / TLS → | opensearch x3 · Scoped reads |
+| Original records · Checkpoint custody | Approved projection → | operations · Approved fields / IDs |
+| operations · Approved fields / IDs | Read-only mount → | security-log-projection- · operations · Collector / local queue |
+
+**IaC:** Tier 0 filters a selected checkpoint into a read-only copy, then pushes it to the authenticated Tier
+1 search pipeline. Query users receive no path to mutate original evidence.
 Tier 0's [checkpoint publisher](../../../tier-0/ansible/roles/logging_archive)
 creates the approved files; its [export recipe](../../../tier-0/ansible/playbooks/deployment/logging-export.yml)
 installs one container per selected scope using the [local inputs](../../../tier-0/ansible/group_vars/logging_export.yml.example).
@@ -70,21 +45,19 @@ This figure covers one new `operations` export on `log-1`, not the entire loggin
 The placement view separates Tier 0 custody from Tier 1 indexing. Its local arrows show filtering,
 the read-only copy mount and indexing; the sequence below shows the cross-tier push. Query access remains in [Stage 8's reader view](README.md#step-4-publish-and-verify-read-only-views).
 
+</details>
+
 <a id="figure-protected-projection-push"></a>
 
-```mermaid
-sequenceDiagram
-  participant Export as operations exporter
-  participant Files as Approved operations files
-  participant Intake as Tier 1 otel-gateway
-  Export->>Files: Read-only JSONL mount / persistent cursor
-  Files-->>Export: Approved records
-  Export->>Intake: Push-only scoped mTLS
-  Intake->>Intake: Data Prepper to fixed OpenSearch index
-```
+<a id="reference-expected-outcome-approved-search-copy-2"></a>
 
-**Workflow:** *Figure: The exporter reads only approved files, then pushes records to the authenticated
-projection listener. Tier 1 receives no route to the original evidence.*
+1. **operations exporter → Approved operations files** — Read-only JSONL mount / persistent cursor
+1. **Approved operations files ⇢ operations exporter** — Approved records
+1. **operations exporter → Tier 1 otel-gateway** — Push-only scoped mTLS
+1. **Tier 1 otel-gateway → Tier 1 otel-gateway** — Data Prepper to fixed OpenSearch index
+
+**Workflow:** The exporter reads only approved files, then pushes records to the authenticated
+projection listener. Tier 1 receives no route to the original evidence.
 The [exporter configuration](../../../tier-0/ansible/roles/logging_export/templates/collector.yml.j2)
 owns file reads and push-only OTLP. The existing [Tier 1 pipeline](../../../tier-1/ansible/roles/observability_platform/templates/collector-config.yml.j2)
 maps that listener to its fixed scope.

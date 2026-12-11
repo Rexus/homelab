@@ -8,13 +8,13 @@ For new Rocky/Alma and Debian VMs, start with the tested vendor Secure Boot prof
 through the owning VM inputs. Talos uses its signed ISO/installer path. Existing VMs use the
 explicit maintenance procedure before changing boot hardware or introducing a new key dependency.
 
-![Boot integrity, service identity and key protection](../../08-reference/diagrams/boot-integrity-key-protection.svg)
+[Boot integrity, service identity and key protection](../../08-reference/diagrams/boot-integrity-key-protection.svg)
 
-*Figure: The selected controls protect different parts of an installation. Verify signed startup,
+The selected controls protect different parts of an installation. Verify signed startup,
 service access and each enrolled key consumer separately; retain recovery outside their failure domain.
 The [architecture view](../../08-reference/capabilities/04-hosting/01-runtime.md#figure-boot-integrity) explains
 the relationships. A vTPM remains controlled by the hypervisor; HSM integration and TPM disk unlock
-are selected capabilities, not consequences of enabling Secure Boot.*
+are selected capabilities, not consequences of enabling Secure Boot.
 
 **Work from:** the owning tier's original inputs/state and the selected host or guest console.
 **Before a change:** independent console access, approved artifacts, a maintenance window and a

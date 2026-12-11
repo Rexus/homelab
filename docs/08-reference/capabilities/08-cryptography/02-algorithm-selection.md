@@ -6,20 +6,14 @@ the largest available key is rarely the best default.
 
 This is the project's engineering baseline, not a certification of a deployment.
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":20,"rankSpacing":24,"padding":12},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-block-beta
-  columns 2
-  TLS["Protect traffic<br/>TLS and symmetric encryption"]
-  Sign["Prove identity / authorship<br/>Certificate and signature"]
-  Hash["Compare artifact content<br/>Hash and trusted manifest"]
-  Password["Verify a password<br/>Salted, costed KDF"]
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  class TLS,Sign,Hash control
-  classDef action fill:#fcebdc,stroke:#a16c43,color:#5b3921
-  class Password control
-```
+<a id="reference-choose-cryptographic-algorithms"></a>
+
+| Purpose | Method |
+| --- | --- |
+| Protect traffic | TLS and symmetric encryption |
+| Prove identity / authorship | Certificate and signature |
+| Compare artifact content | Hash and trusted manifest |
+| Verify a password | Salted, costed KDF |
 *Figure: Four security purposes require different primitives. These are complementary operations,
 not interchangeable choices or stages in a request.*
 

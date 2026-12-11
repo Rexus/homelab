@@ -8,12 +8,21 @@ for the sibling CA boundaries and public-only signing handoffs.
 
 <a id="figure-ca-operating-scope"></a>
 
-![Issuer interfaces and independent certificate custody](../../08-reference/diagrams/certificate-authority-operations.svg)
+[![Offline root signing, infrastructure and directory issuers, and public-object handoffs](../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg)](../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg)
 
-**IaC / Manual:** *Figure: Operating view of the software-backed infrastructure issuer and the separately administered
+*Figure: The separately administered infrastructure and directory issuers exchange only public signing material with ORCA. The operating reference gives the portal and CA-state placement.*
+In SkyView, open [HomelabOfflineCertificateAuthority.sysml](../../../architecture/models/trust/HomelabOfflineCertificateAuthority.sysml)
+and select **Trust | Offline CA ceremony**.
+
+<details>
+<summary>Issuer operating reference with portal, attached state and network names</summary>
+
+[Issuer interfaces and independent certificate custody](../../08-reference/diagrams/certificate-authority-operations.svg)
+
+**IaC / Manual:** Operating view of the software-backed infrastructure issuer and the separately administered
 FreeIPA CA on their `cryptography` and `identity` networks. The issuer portal, public downloads and
 attached state remain inside `ca-1`; root signing and certificate transfer remain offline ceremonies
-below the connected runtimes.*
+below the connected runtimes.
 Tier 0's [foundation inputs](../../../tier-0/terraform/deployments/foundation/terraform.tfvars.example),
 [issuer inputs](../../../tier-0/ansible/group_vars/issuer.yml.example) and
 [runtime role](../../../tier-0/ansible/roles/openxpki/tasks/main.yml) own the issuer and its attached state;
@@ -24,6 +33,8 @@ The [offline ceremony](../../03-deployment/stage-02-trust/procedures/offline-sof
 The figure selects software custody; [hardware options](../../03-deployment/stage-02-trust/README.md#step-1-prepare-issuer-and-key-custody)
 replace that key/provider contract. Retain the [original recovery set](issuer-recovery.md#capture-a-recovery-set)
 and [protected audit path](../06-resilience/protected-logging.md) for the accepted installation.
+
+</details>
 
 **Run from:** generated Tier 0 on the independent execution host unless a step
 names the issuer or offline system. Keep credentials and private CA state outside Git.

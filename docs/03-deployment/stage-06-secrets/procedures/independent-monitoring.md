@@ -14,52 +14,30 @@ prerequisite for the earlier collector.
 
 ## Expected outcome: independent monitoring runtime
 
-The model-derived [independent health runtime](../../../../architecture/generated/trust-and-evidence/IndependentHealthRuntime.svg) shows the monitored inputs, native target alerts and separate missing-heartbeat observer. The procedure supplies the managed VM and existing-host alternatives.
+[![Independent management monitor, native target alerts and external missing-heartbeat observer](../../../../architecture/generated/trust-and-evidence/IndependentHealthRuntime.svg)](../../../../architecture/generated/trust-and-evidence/IndependentHealthRuntime.svg)
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":20,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart TB
-  subgraph T0["Tier 0"]
-    subgraph Placement["Control Runtimes"]
-      direction LR
-      subgraph ControlNetwork["Control Cluster Network / control_cluster"]
-        Cluster["Existing Tier 0<br/>Kubernetes"]
-      end
-      subgraph ManagementNetwork["Management Network / management"]
-        direction LR
-        Existing["log-1<br/>Protected intake"]
-        subgraph Project["mon-1 / managed monitoring VM"]
-          direction TB
-          Host["Native Netdata parent<br/>History / alerts"]
-          Disk[("OS disk<br/>Monitoring history")]
-          Host --- Disk
-        end
-        Existing ~~~ Project
-      end
-      ControlNetwork ~~~ ManagementNetwork
-    end
-  end
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef kubernetes fill:#e8eef6,stroke:#6b83a3,color:#263d59
-  class Cluster kubernetes
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
-  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  class Disk data
-  class Existing,Host control
-  class Placement group
-  classDef zoneControl fill:#c9e0d5,stroke:#397366,color:#173f36
-  class Project group
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  class T0 tier0
-  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
-  class ControlNetwork,ManagementNetwork network
-```
+**Design view:** *Figure: The Tier 0 management monitor keeps bounded health history, sends native target alerts and
+emits a heartbeat. An external observer detects a missing heartbeat.*
+In SkyView, open [IndependentOperationsProductArchitecture.sysml](../../../../architecture/models/trust-and-evidence/IndependentOperationsProductArchitecture.sysml)
+and select **Independent health | Detection and notification**.
 
-**IaC:** *Figure: The managed monitor is a separate VM from Kubernetes and protected intake. Step 1 prepares its host;
-Steps 2-3 configure and install the monitoring service.*
+<details>
+<summary>Managed and existing-host placement reference</summary>
+
+<a id="reference-expected-outcome-independent-monitoring-runtime"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Tier 0 › Control Runtimes › Control Cluster Network / control_cluster | Existing Tier 0 · Kubernetes |
+| Tier 0 › Control Runtimes › Management Network / management | log-1 · Protected intake |
+| Tier 0 › Control Runtimes › Management Network / management › mon-1 / managed monitoring VM | Native Netdata parent · History / alerts<br>OS disk · Monitoring history |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Native Netdata parent · History / alerts | — | OS disk · Monitoring history |
+
+**IaC:** The managed monitor is a separate VM from Kubernetes and protected intake. Step 1 prepares its host;
+Steps 2-3 configure and install the monitoring service.
 Tier 0's [foundation inputs](../../../../tier-0/terraform/deployments/foundation/terraform.tfvars.example)
 optionally provision `mon-1` and its disk in the existing foundation state. Tier 0's
 [role](../../../../tier-0/ansible/roles/infrastructure_monitoring),
@@ -68,6 +46,8 @@ inputs own the subsequent service installation on that selected host. The log-ho
 starters provide context only. An accepted existing host is an alternative to the managed VM.
 The managed monitor and receiver use separate VMs on `management`; Kubernetes uses `control_cluster`.
 This shows runtime independence. Physical failure domains require their own placement acceptance.
+
+</details>
 
 **Working repository:** `<prefix>-tier-0` (source: `tier-0/`).
 **Prerequisites:** accepted [protected logging](../../stage-03-logging/README.md), approved
@@ -205,42 +185,21 @@ ansible-vault encrypt ansible/group_vars/infrastructure_monitoring_secrets.yml
 
 <a id="figure-monitoring-history"></a>
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":18,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":8,"bottom":20}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  subgraph T0["Tier 0"]
-    subgraph Existing["Monitored Systems"]
-      Sources["Hosts, storage and control APIs<br/>Existing agents / log-1 queues"]
-    end
-    subgraph ManagementNetwork["Management Network / management"]
-      subgraph Project["Monitoring Services"]
-        direction TB
-        Parent["netdata.service / parent<br/>API exporter / Redfish jobs"]
-        Metrics[("dbengine / persistent history")]
-        Rules["Native Netdata health rules"]
-        Parent -->|Retain metrics| Metrics
-        Parent -->|Evaluate health| Rules
-      end
-    end
-    Sources -->|Selected signal exporters| Parent
-  end
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
-  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  class T0 tier0
-  class Existing,Project group
-  class ManagementNetwork network
-  class Sources actor
-  class Parent,Rules control
-  class Metrics data
-```
+<a id="reference-step-2-add-critical-health-and-history"></a>
 
-**IaC:** *Figure: Selected infrastructure signals feed one native Netdata service, which keeps local history and
-evaluates health rules independently of Kubernetes.*
+| Scope | Named elements |
+| --- | --- |
+| Tier 0 › Monitored Systems | Hosts, storage and control APIs · Existing agents / log-1 queues |
+| Tier 0 › Management Network / management › Monitoring Services | netdata.service / parent · API exporter / Redfish jobs<br>dbengine / persistent history<br>Native Netdata health rules |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| netdata.service / parent · API exporter / Redfish jobs | Retain metrics → | dbengine / persistent history |
+| netdata.service / parent · API exporter / Redfish jobs | Evaluate health → | Native Netdata health rules |
+| Hosts, storage and control APIs · Existing agents / log-1 queues | Selected signal exporters → | netdata.service / parent · API exporter / Redfish jobs |
+
+**IaC:** Selected infrastructure signals feed one native Netdata service, which keeps local history and
+evaluates health rules independently of Kubernetes.
 the [native configuration templates](../../../../tier-0/ansible/roles/infrastructure_monitoring/templates)
 configure the parent, dbengine history, source jobs and metric bridge. The three monitoring
 functions share one Netdata service; they are not three extra VMs or backends.
@@ -288,45 +247,25 @@ private output and complete notification inputs in Step 3 before apply.
 
 <a id="figure-independent-alerts"></a>
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":20,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart RL
-  subgraph T0["Tier 0"]
-    subgraph ManagementNetwork["Management Network / management"]
-      subgraph Project["Alert Services"]
-        direction TB
-        Rules["Netdata health engine"] --> Routing["Netdata native notification client"]
-        Heartbeat["infrastructure-heartbeat.timer<br/>Requires local netdatacli ping"]
-      end
-      Log["log-1<br/>Existing archive watchdog"]
-    end
-  end
-  subgraph External["Notification Service"]
-    Watch["Heartbeat / dead-man checks"]
-  end
-  Admin["Authorized administrators"]
-  Watch -->|Missing heartbeat alert| Admin
-  Routing -->|Minimal alert payloads| Admin
-  Log -->|Configured heartbeat| Watch
-  Heartbeat -->|Detector heartbeat| Watch
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef replicas fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  class Rules,Routing,Heartbeat,Log control
-  class External,Watch services
-  class Admin actor
-  class Project replicas
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  class T0 tier0
-  classDef zoneControl fill:#c9e0d5,stroke:#397366,color:#173f36
-  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
-  class ManagementNetwork network
-```
+<a id="reference-step-3-enable-and-verify-independent-alerts"></a>
 
-**IaC:** *Figure: Health alerts and watchdog heartbeats leave Tier 0 for their authorized recipients. The external
-dead-man service detects missing monitor or archive heartbeats; it hosts no administrator.*
+| Scope | Named elements |
+| --- | --- |
+| Tier 0 › Management Network / management › Alert Services | Netdata health engine<br>Netdata native notification client<br>infrastructure-heartbeat.timer · Requires local netdatacli ping |
+| Tier 0 › Management Network / management | log-1 · Existing archive watchdog |
+| Notification Service | Heartbeat / dead-man checks |
+| Ungrouped | Authorized administrators |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Netdata health engine | → | Netdata native notification client |
+| Heartbeat / dead-man checks | Missing heartbeat alert → | Authorized administrators |
+| Netdata native notification client | Minimal alert payloads → | Authorized administrators |
+| log-1 · Existing archive watchdog | Configured heartbeat → | Heartbeat / dead-man checks |
+| infrastructure-heartbeat.timer · Requires local netdatacli ping | Detector heartbeat → | Heartbeat / dead-man checks |
+
+**IaC:** Health alerts and watchdog heartbeats leave Tier 0 for their authorized recipients. The external
+dead-man service detects missing monitor or archive heartbeats; it hosts no administrator.
 the [native heartbeat recipe](../../../../tier-0/ansible/roles/infrastructure_monitoring/tasks/heartbeat.yml)
 installs the timer; the role also configures health rules and private `health_alarm_notify.conf`.
 The independent heartbeat runs only while `netdatacli ping`

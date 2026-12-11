@@ -11,21 +11,37 @@ authority and resource ownership; VM and cluster boundaries identify runtime
 placement. Physical host, storage and network failure domains are selected
 separately. Offline custody remains Tier 0-owned but outside the connected platform.
 
-![Integrated reference platform placement](../diagrams/reference-platform-placement.svg)
+[![Selected three-host placement](../../../architecture/generated/HomelabThreeHostPlacement.svg)](../../../architecture/generated/HomelabThreeHostPlacement.svg)
 
-*Figure 1 - Edge and application runtimes sit above shared platform services.
-Tier 0 separates the control cluster, operations VMs, directory and issuer by their actual network
-attachments, with directory and issuer authority on the right. Offline custody remains below connected
-services. Vertical placement identifies ownership, while foundational authorities sit to the right.*
+*Figure: The accepted three-host design places a member of each KaaS role on each Proxmox host.
+It shows the selected Control stateful members and volumes, and the proposed Ceph services.*
+In SkyView, open [HomelabPlacementViews.sysml](../../../architecture/models/views/HomelabPlacementViews.sysml)
+and select **Homelab | Three-host placement — proposed solution**.
+
+[Integrated network and service placement](../diagrams/reference-platform-placement.svg) expands
+the Proxmox and network reference beyond the selected three-host slice.
+
+In the integrated reference, edge and application runtimes use shared services. Tier 0 separates
+the control cluster, operations VMs, directory and issuer by their network attachments. Offline
+custody stays outside the connected platform.
 
 Use [System Overall](../../../architecture/generated/HomelabSystemOverall.svg) for the shared
-responsibilities and [Three-host placement](../../../architecture/generated/HomelabThreeHostPlacement.svg)
-for the selected hosts, cluster members and proposed Control storage. The [linked subsystem views](../../../architecture/README.md#follow-a-responsibility)
-expand the individual native roles. This reference figure keeps the wider Proxmox and network placement.
+responsibilities. The [linked subsystem views](../../../architecture/README.md#follow-a-responsibility)
+expand the individual native roles.
+
+## Reusable configuration
+
+[![Reusable host, KaaS and Ceph configuration](../../../architecture/generated/HomelabConfigurationDesign.svg)](../../../architecture/generated/HomelabConfigurationDesign.svg)
+
+*Figure: Platform, KaaS, and Ceph configuration parameters separate selected counts and per-host
+placement from the reusable eligibility predicates. Use this view when evaluating a different host count.*
+In SkyView, open [PlatformConfiguration.sysml](../../../architecture/models/platform/PlatformConfiguration.sysml)
+and select **Homelab | Reusable configuration design**.
 
 ## Table of contents
 
 - [Service placement](#service-placement)
+- [Reusable configuration](#reusable-configuration)
 - [Connected functions](#connected-functions)
 - [Access and automation](#access-and-automation)
 - [Certificate trust](#certificate-trust)

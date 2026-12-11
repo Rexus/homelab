@@ -14,6 +14,18 @@ copies do not replace retained originals.
 
 [![Tier 0 protected originals, Tier 1 approved query copies and recovery](../../../../architecture/generated/trust-and-evidence/HomelabLoggingAndTelemetry.svg)](../../../../architecture/generated/trust-and-evidence/HomelabLoggingAndTelemetry.svg)
 
+*Figure: Tier 0 owns protected originals. Tier 1 readers receive only approved query copies.
+Restore operators use separately retained copies.*
+In SkyView, open [HomelabCapabilityArchitecture.sysml](../../../../architecture/models/HomelabCapabilityArchitecture.sysml)
+and select **Operations | Evidence, telemetry and recovery**.
+
+[![Terminal operation event and durable receipt from independent protected logging](../../../../architecture/generated/trust-and-evidence/HomelabProtectedEvidenceReceipt.svg)](../../../../architecture/generated/trust-and-evidence/HomelabProtectedEvidenceReceipt.svg)
+
+*Figure: An audit-required Control write waits for a matching terminal-event receipt from independent
+protected logging.*
+In SkyView, open [HomelabTrustAndEvidenceContracts.sysml](../../../../architecture/models/trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml)
+and select **Control | Independent audit receipt**.
+
 Follow [Control write coverage](../../../../architecture/generated/resilience/HomelabControlWriteCoverage.svg)
 and the [independent audit receipt](../../../../architecture/generated/trust-and-evidence/HomelabProtectedEvidenceReceipt.svg)
 for a persistent Control write classified as audit-required. Its success depends on a durable terminal
@@ -25,61 +37,17 @@ own the exact correlation and host-loss cases. The authority map below still sho
 reader and retention-custodian scopes. In the model view, the dependencies point from the consumer
 of an approved copy or checkpoint to its evidence provider. The retained figures explain delivery direction.
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":20,"padding":10,"subGraphTitleMargin":{"top":4,"bottom":12}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart TB
-  subgraph T2["Tier 2"]
-    direction LR
-    Sources["Local producers<br/>Queued submissions"]
-    Developer["Application owner<br/>Approved app view only"]
-    Sources ~~~ Developer
-  end
-  subgraph T1["Tier 1"]
-    direction LR
-    Search["Scoped searchable<br/>copies"]
-    Query["Authorized queries<br/>No raw-evidence authority"]
-    Query ~~~ Search
-  end
-  subgraph T0["Tier 0"]
-    direction LR
-    subgraph Access["Evidence access"]
-      direction LR
-      Readers["Audited readers<br/>Producers submit only"]
-      Logging["Protected intake<br/>Original evidence"]
-      Readers ~~~ Logging
-    end
-    subgraph Preservation["Retention"]
-      direction TB
-      Retention["Independent<br/>retained copies"]
-      Custodians["Separate retention<br/>custody"]
-      Retention ~~~ Custodians
-    end
-    Access ~~~ Preservation
-  end
-  T2 ~~~ T1 ~~~ T0
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef custody fill:#fff2d1,stroke:#926820,color:#584013
-  class Sources,Developer,Query,Readers actor
-  class Logging control
-  class Retention data
-  class Custodians custody
-  class Search services
-  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  class Access,Preservation group
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  class T0 tier0
-  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
-  class T1 tier1
-  classDef tier2 fill:#f2f2f2,stroke:#a6a6a6,color:#404040
-  class T2 tier2
-```
+<a id="reference-authority-and-flow"></a>
 
-*Figure: Producers submit, application owners read approved copies, and security readers
-investigate originals. Independent retention custody remains inside Tier 0 ownership.*
+| Scope | Named elements |
+| --- | --- |
+| Tier 2 | Local producers · Queued submissions<br>Application owner · Approved app view only |
+| Tier 1 | Scoped searchable · copies<br>Authorized queries · No raw-evidence authority |
+| Tier 0 › Evidence access | Audited readers · Producers submit only<br>Protected intake · Original evidence |
+| Tier 0 › Retention | Independent · retained copies<br>Separate retention · custody |
+
+Producers submit, application owners read approved copies, and security readers
+investigate originals. Independent retention custody remains inside Tier 0 ownership.
 
 Every tier submits approved security records to Tier 0. Tier 1 receives only
 approved projections; application owners read their own scope there. This is an
@@ -172,30 +140,25 @@ objective below; select that stronger contract when its residual risk is unaccep
 The sequence follows one published checkpoint. Snapshot and independent-backup schedules
 are separate operations; transport submission does not wait for either of them.
 
-```mermaid
-sequenceDiagram
-  participant Producer as Producer / local queue
-  participant Receiver as Protected receiver
-  participant Recovery as Independent backup host
-  participant NAS as Independent NAS archive
-  Producer->>Receiver: Submit authenticated records
-  Note over Producer,Receiver: Native queue releases<br/>on transport submission
-  Receiver->>Receiver: Write portable local records / fsync
-  Receiver->>NAS: Publish complete chunks and checkpoint
-  NAS-->>Receiver: Filesystem write / flush returns
-  Note over Receiver,NAS: Qualify actual NAS persistence separately
-  par Commissioned storage schedule
-    NAS->>NAS: Complete storage-owned snapshot
-  and Independent backup schedule
-    Recovery->>NAS: Read and verify checkpoint files
-    NAS-->>Recovery: Records, manifests and catalogue
-    Recovery->>Recovery: Encrypted restic<br/>backup and check
-  end
-  Note over NAS,Recovery: Protected acceptance covers only<br/>the required snapshot / copy
-```
+<a id="reference-durability-and-availability"></a>
 
-*Figure: Sender release, local persistence, NAS publication and protected acceptance are
-different boundaries. Independently scheduled snapshots and backups expose a measurable tail.*
+1. **Producer / local queue → Protected receiver** — Submit authenticated records
+1. **Note for Producer / local queue and Protected receiver** — Native queue releases<br>on transport submission
+1. **Protected receiver → Protected receiver** — Write portable local records / fsync
+1. **Protected receiver → Independent NAS archive** — Publish complete chunks and checkpoint
+1. **Independent NAS archive ⇢ Protected receiver** — Filesystem write / flush returns
+1. **Note for Protected receiver and Independent NAS archive** — Qualify actual NAS persistence separately
+1. **In parallel**
+   - **Commissioned storage schedule**
+     1. **Independent NAS archive → Independent NAS archive** — Complete storage-owned snapshot
+   - **Independent backup schedule**
+     1. **Independent backup host → Independent NAS archive** — Read and verify checkpoint files
+     1. **Independent NAS archive ⇢ Independent backup host** — Records, manifests and catalogue
+     1. **Independent backup host → Independent backup host** — Encrypted restic<br>backup and check
+1. **Note for Independent NAS archive and Independent backup host** — Protected acceptance covers only<br>the required snapshot / copy
+
+Sender release, local persistence, NAS publication and protected acceptance are
+different boundaries. Independently scheduled snapshots and backups expose a measurable tail.
 
 The [checkpoint writer](../../../../tier-0/ansible/roles/logging_archive/files/logging_checkpoint.py)
 publishes complete prefixes; the [backup job](../../../../tier-0/ansible/roles/logging_backup/templates/backup.sh.j2)

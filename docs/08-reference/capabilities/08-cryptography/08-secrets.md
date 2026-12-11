@@ -7,9 +7,21 @@ service or its login path is unavailable.
 
 <a id="figure-secrets-context"></a>
 
-![Secret access and independent recovery](../../diagrams/secrets-context.svg)
+[![Approved recovery writer, isolated restore target and separately held recovery inputs](../../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg)](../../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg)
 
-The [SysML secret access contract](../../../../architecture/models/trust/HomelabSecretAccess.sysml) covers request authorization and denial. The model-derived [authorized restore inputs](../../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg) show independent input custody and the approved recovery writer.
+*Figure: Authorized recovery requires a qualified independent copy, an isolated destination, the approved writer and separately held inputs.*
+In SkyView, open [RecoveryAccessArchitecture.sysml](../../../../architecture/models/resilience/RecoveryAccessArchitecture.sysml)
+and select **Recovery | Authorized restore inputs**.
+
+<details>
+<summary>Secret access, independent audit and startup or recovery custody</summary>
+
+[Secret access and independent recovery](../../diagrams/secrets-context.svg)
+
+The [secret access contract](../../../../architecture/models/trust/HomelabSecretAccess.sysml) covers
+request authorization and denial.
+
+</details>
 
 *Figure: Consumers enter from the left of the policy-controlled secret runtime. Audit events flow to independent
 protected logging on the right; offline custody below the connected services supports authorized recovery.*

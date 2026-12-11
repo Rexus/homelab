@@ -12,46 +12,29 @@ and original hardware-key CSR, then action 11 signing.
 
 <a id="figure-1-usb-provider-hosts-and-custody"></a>
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":20,"padding":10},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart TB
-  subgraph T0["Tier 0"]
-    direction TB
-    subgraph Network["Provider Host Placement"]
-      direction LR
-      subgraph A["pve01 / physical device affinity"]
-        direction TB
-        VM1["hsm-1<br/>cryptography guest NIC<br/>Native middleware and provider"]
-        Token1["Existing local USB HSM"]
-        VM1 -->|Native passthrough| Token1
-      end
-      subgraph B["pve02 / physical device affinity"]
-        direction TB
-        VM2["hsm-2<br/>cryptography guest NIC<br/>Native middleware and provider"]
-        Token2["Existing local USB HSM"]
-        VM2 -->|Native passthrough| Token2
-      end
-      A ~~~ B
-    end
-  end
-  Custody["Offline recovery custody<br/>Original keys and device-specific backups"]
-  T0 ~~~ Custody
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
-  classDef custody fill:#fff2d1,stroke:#926820,color:#584013
-  class VM1,VM2 control
-  class A,B boundary
-  class Token1,Token2,Custody custody
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  class T0 tier0
-  classDef zoneControl fill:#c9e0d5,stroke:#397366,color:#173f36
-  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
-  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  class Network group
-```
+[![Host-bound USB HSM protection, key interfaces and separate recovery custody](../../../architecture/generated/trust/HomelabUsbHsm.svg)](../../../architecture/generated/trust/HomelabUsbHsm.svg)
 
-**IaC:** **Figure 1: USB provider hosts and custody.** [HSM VM inputs](../../../tier-0/terraform/deployments/hsm/terraform.tfvars.example) and
+**Design view:** *Figure: The device, provider hosts and independent custody illustrate the supported attachment options. Use the reference placement to identify the two provider guests for this branch.* [USB HSM model](../../../architecture/models/trust/HomelabUsbHsm.sysml).
+In SkyView, open [HomelabUsbHsm.sysml](../../../architecture/models/trust/HomelabUsbHsm.sysml)
+and select **USB HSM | Provider placement and access options**.
+
+<details>
+<summary>Deployment reference with hsm-1, hsm-2 and their physical device affinity</summary>
+
+<a id="reference-step-1b-usb-hsm-provider-pool"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Tier 0 › Provider Host Placement › pve01 / physical device affinity | hsm-1 · cryptography guest NIC · Native middleware and provider<br>Existing local USB HSM |
+| Tier 0 › Provider Host Placement › pve02 / physical device affinity | hsm-2 · cryptography guest NIC · Native middleware and provider<br>Existing local USB HSM |
+| Ungrouped | Offline recovery custody · Original keys and device-specific backups |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| hsm-1 · cryptography guest NIC · Native middleware and provider | Native passthrough → | Existing local USB HSM (Tier 0 › Provider Host Placement › pve01 / physical device affinity) |
+| hsm-2 · cryptography guest NIC · Native middleware and provider | Native passthrough → | Existing local USB HSM (Tier 0 › Provider Host Placement › pve02 / physical device affinity) |
+
+**IaC:** **Reference 1. USB provider hosts and custody.** [HSM VM inputs](../../../tier-0/terraform/deployments/hsm/terraform.tfvars.example) and
 [deployment recipe](../../../tier-0/ansible/playbooks/deployment/hsm-gateways.yml) own the two-host
 starter, USB attachment and provider installation. Hardware and key custody already exist.
 The host boundaries show `proxmox_node_name` and host-local USB mappings: device affinity is the
@@ -60,6 +43,8 @@ Only the guest NICs attach to `cryptography`; the physical hosts and USB devices
 This view adds no signing application, key replication or VIP; shared transport is selected at action 2.
 Compare the [USB HSM architecture view](../../../architecture/generated/trust/HomelabUsbHsm.svg)
 for provider access choices and the two independent recovery responsibilities.
+
+</details>
 
 **First installation:** select custody at Stage 2 action 1; prepare the issuer through
 [actions 2-9](README.md#step-2-initialize-the-issuer-inputs), then execute this option

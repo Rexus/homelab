@@ -13,12 +13,14 @@ artifact or replaces a retained repository mirror.
 
 <a id="figure-software-intake-context"></a>
 
-![Logical Software Intake boundary with update clients, shared listener, policy proxy, disposable cache and approved sources](../../../../architecture/generated/software-intake/SoftwareIntakeLogicalView.svg)
+[![Logical Software Intake boundary with update clients, shared listener, policy proxy, disposable cache and approved sources](../../../../architecture/generated/software-intake/SoftwareIntakeLogicalView.svg)](../../../../architecture/generated/software-intake/SoftwareIntakeLogicalView.svg)
 
 *Figure: Separately owned update clients connect to the Tier 2 listener. The listener connects
 to the policy proxy, which accesses approved sources and disposable response storage. The
 connections show the access points in the [logical contract](../../../../architecture/models/software-intake/SoftwareIntakeLogicalArchitecture.sysml).
 Clients retain responsibility for artifact verification and approval.*
+In SkyView, open [SoftwareIntakeLogicalArchitecture.sysml](../../../../architecture/models/software-intake/SoftwareIntakeLogicalArchitecture.sysml)
+and select **Software Intake | Logical service boundary**.
 
 Use the [Stage 1 reference pair](../../../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg)
 to review the two cache guests, per-guest volumes and shared active-owner listener.
@@ -57,95 +59,83 @@ one tier or run a specific package manager. The transport determines what can be
 HTTPS CONNECT tunnels forward encrypted bytes and do not provide object caching or scanning.
 The [native retrieval behavior](../../../../architecture/models/software-intake/SoftwareIntakeFunctionalArchitecture.sysml)
 defines `HL-BEHAVIOR-CONNECT` and `HL-BEHAVIOR-HTTP`, including refusal and client verification.
-The sequence figures preserve the ordering and branches. The
+The ordered exchanges below preserve the request paths and their branches. The
 [Stage 1 realization](../../../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg)
 identifies the Cache VIP and the installed-service roles in the selected reference.
 
 ### HTTPS tunnel
 
-```mermaid
-%%{init: {"fontFamily":"Arial, sans-serif","sequence":{"wrap":true,"width":180,"actorMargin":70,"messageMargin":32,"noteMargin":12}}}%%
-sequenceDiagram
-  autonumber
-  participant P0 as Update client
-  participant P1 as Policy proxy
-  participant P2 as Approved source
-  P0->>P1: CONNECT source:443
-  P1->>P1: Check client, destination and port
-  alt Allowed
-    P1->>P2: Open permitted TCP connection
-    alt Connection established
-      P2-->>P1: Connection established
-      P1-->>P0: 200 Connection Established
-      P0->>P2: Authenticate source TLS through the tunnel
-      alt Source TLS accepted
-        Note over P0,P2: No payload caching, interception or scanning.
-        P0->>P2: Fetch through client-to-source TLS
-        P2-->>P0: Encrypted response through the tunnel
-        P0->>P0: Verify trusted metadata / signatures
-        alt Publisher verification passed
-          P0->>P0: Accept verified content for use
-        else Publisher verification failed
-          P0->>P0: Reject content#59; stop before use
-        end
-      else Source TLS rejected
-        P0->>P0: Stop before fetching software
-      end
-    else Connection failed
-      P1-->>P0: Return tunnel failure
-      P0->>P0: Stop retrieval
-    end
-  else Denied by policy
-    P1-->>P0: Deny without a source connection
-  end
-```
+<a id="reference-https-tunnel"></a>
 
-*Figure: The proxy permits the connection; the client authenticates the source and verifies the software.
-The client-to-source arrows describe the TLS exchange inside the established tunnel.*
+1. **Update client → Policy proxy** — CONNECT source:443
+1. **Policy proxy → Policy proxy** — Check client, destination and port
+1. **Alternative paths**
+   - **Allowed**
+     1. **Policy proxy → Approved source** — Open permitted TCP connection
+     1. **Alternative paths**
+        - **Connection established**
+          1. **Approved source ⇢ Policy proxy** — Connection established
+          1. **Policy proxy ⇢ Update client** — 200 Connection Established
+          1. **Update client → Approved source** — Authenticate source TLS through the tunnel
+          1. **Alternative paths**
+             - **Source TLS accepted**
+               1. **Note for Update client and Approved source** — No payload caching, interception or scanning.
+               1. **Update client → Approved source** — Fetch through client-to-source TLS
+               1. **Approved source ⇢ Update client** — Encrypted response through the tunnel
+               1. **Update client → Update client** — Verify trusted metadata / signatures
+               1. **Alternative paths**
+                  - **Publisher verification passed**
+                    1. **Update client → Update client** — Accept verified content for use
+                  - **Publisher verification failed**
+                    1. **Update client → Update client** — Reject content; stop before use
+             - **Source TLS rejected**
+               1. **Update client → Update client** — Stop before fetching software
+        - **Connection failed**
+          1. **Policy proxy ⇢ Update client** — Return tunnel failure
+          1. **Update client → Update client** — Stop retrieval
+   - **Denied by policy**
+     1. **Policy proxy ⇢ Update client** — Deny without a source connection
+
+The proxy permits the connection; the client authenticates the source and verifies the software.
+The client exchanges TLS with the source through the established tunnel.
 
 ### Cacheable HTTP
 
-```mermaid
-%%{init: {"fontFamily":"Arial, sans-serif","sequence":{"wrap":true,"width":180,"actorMargin":70,"messageMargin":32,"noteMargin":12}}}%%
-sequenceDiagram
-  autonumber
-  participant P0 as Update client
-  participant P1 as Policy proxy
-  participant P2 as Approved source
-  P0->>P1: HTTP repository request
-  P1->>P1: Check client, destination and port
-  alt Allowed
-    P1->>P1: Look up eligible fresh content
-    alt Fresh eligible cache hit
-      P1-->>P0: Return cached response
-    else Absent or requires revalidation
-      P1->>P2: Fetch or conditionally revalidate
-      alt Source available
-        P2-->>P1: Content or freshness response
-        P1->>P1: Apply cache and privacy rules
-        P1-->>P0: Return response
-      else Source unavailable
-        P1->>P1: Observe source failure
-        P1-->>P0: Return retrieval error without content
-      end
-    end
-    alt Content received
-      P0->>P0: Verify trusted metadata / signatures
-      alt Verification passed
-        P0->>P0: Accept verified content for use
-      else Verification failed
-        P0->>P0: Reject content#59; stop before use
-      end
-    else No content received
-      P0->>P0: Stop retrieval without verifying content
-    end
-  else Denied by policy
-    P1-->>P0: Deny without a cache lookup or source fetch
-  end
-```
+<a id="reference-cacheable-http"></a>
 
-*Figure: An allowed HTTP request can use a fresh object or revalidate it with the source.
-Publisher verification remains the client's responsibility, including on a cache hit.*
+1. **Update client → Policy proxy** — HTTP repository request
+1. **Policy proxy → Policy proxy** — Check client, destination and port
+1. **Alternative paths**
+   - **Allowed**
+     1. **Policy proxy → Policy proxy** — Look up eligible fresh content
+     1. **Alternative paths**
+        - **Fresh eligible cache hit**
+          1. **Policy proxy ⇢ Update client** — Return cached response
+        - **Absent or requires revalidation**
+          1. **Policy proxy → Approved source** — Fetch or conditionally revalidate
+          1. **Alternative paths**
+             - **Source available**
+               1. **Approved source ⇢ Policy proxy** — Content or freshness response
+               1. **Policy proxy → Policy proxy** — Apply cache and privacy rules
+               1. **Policy proxy ⇢ Update client** — Return response
+             - **Source unavailable**
+               1. **Policy proxy → Policy proxy** — Observe source failure
+               1. **Policy proxy ⇢ Update client** — Return retrieval error without content
+     1. **Alternative paths**
+        - **Content received**
+          1. **Update client → Update client** — Verify trusted metadata / signatures
+          1. **Alternative paths**
+             - **Verification passed**
+               1. **Update client → Update client** — Accept verified content for use
+             - **Verification failed**
+               1. **Update client → Update client** — Reject content; stop before use
+        - **No content received**
+          1. **Update client → Update client** — Stop retrieval without verifying content
+   - **Denied by policy**
+     1. **Policy proxy ⇢ Update client** — Deny without a cache lookup or source fetch
+
+An allowed HTTP request can use a fresh object or revalidate it with the source.
+Publisher verification remains the client's responsibility, including on a cache hit.
 
 A policy denial never becomes a cache lookup or source fetch. A cache hit saves a
 transfer; it does not establish that the response is an approved release. [1][2]

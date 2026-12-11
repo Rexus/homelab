@@ -212,29 +212,21 @@ There are three independent inventories, one per tier. Within each tier,
 Terraform and Ansible consume the **same** inventory and group vars. Terraform
 does not generate a second inventory after provisioning.
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":20,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":4,"bottom":12}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  Inputs["Owning tier: inventory and group vars"] --> TF["Terraform guest resolution"]
-  Inputs --> Ansible["Ansible configuration"]
-  Hardware["Owning tier: hardware and network tfvars"] --> TF
-  Shared["Shared: sizes, image/platform references, baseline helpers"] --> TF
-  Shared --> Ansible
-  Services["Owning tier: service playbooks and roles"] --> Ansible
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
-  class Inputs,Hardware data
-  classDef action fill:#fcebdc,stroke:#a16c43,color:#5b3921
-  classDef ownership fill:#f3f1ed,stroke:#8b857c,color:#3f3a34
-  class TF,Ansible action
-  class Services services
-  class Shared ownership
-```
+<a id="reference-inventory-contract"></a>
 
-*Figure: The owning tier supplies one inventory to provisioning and configuration. Shared contributes
-reusable references and behavior; the tier keeps guest definitions and state.*
+| Scope | Named elements |
+| --- | --- |
+| Ungrouped | Owning tier: inventory and group vars<br>Terraform guest resolution<br>Ansible configuration<br>Owning tier: hardware and network tfvars<br>Shared: sizes, image/platform references, baseline helpers<br>Owning tier: service playbooks and roles |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Owning tier: inventory and group vars | → | Terraform guest resolution<br>Ansible configuration |
+| Owning tier: hardware and network tfvars | → | Terraform guest resolution |
+| Shared: sizes, image/platform references, baseline helpers | → | Terraform guest resolution<br>Ansible configuration |
+| Owning tier: service playbooks and roles | → | Ansible configuration |
+
+The owning tier supplies one inventory to provisioning and configuration. Shared contributes
+reusable references and behavior; the tier keeps guest definitions and state.
 
 | File in the owning tier | Responsibility |
 | --- | --- |

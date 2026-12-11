@@ -30,7 +30,7 @@ class RepositoryDocumentation(TierRepositoryTestCase):
             logical = content.split('## Realization', 1)[0].split('## Selected implementation', 1)[0]
             for product in ('Spinnaker', 'Flux', 'Argo CD'):
                 self.assertNotIn(product, logical, name)
-            self.assertIn('```mermaid', logical)
+            self.assertRegex(logical, r'(?m)^(?:\| Scope \| Named elements \||\d+\. \*\*)')
         roles = (manual / '08-reference/capabilities/10-delivery/02-controllers.md').read_text(encoding='utf-8')
         for capability in ('Release orchestration', 'Desired-state reconciliation', 'Dependency ordering',
                            'Change authorization', 'Infrastructure lifecycle and bootstrap'):
@@ -417,7 +417,7 @@ class RepositoryDocumentation(TierRepositoryTestCase):
             steps = re.findall(r"(?m)^## Step (\d+): ", content)
             self.assertGreaterEqual(len(steps), 2)
             self.assertEqual(steps, [str(n) for n in range(1, len(steps) + 1)])
-            self.assertRegex(content, r'```mermaid|!\[[^\]]+\]\([^\)]+\.svg\)', str(stage))
+            self.assertRegex(content, r'In SkyView, open|<a id="reference-', str(stage))
             for expected in ("architecture/",):
                 self.assertIn(expected, content, stage)
             self.assertRegex(content, r'\*\*(?:Prerequisites|Before starting):\*\*', str(stage))
@@ -486,7 +486,8 @@ class RepositoryDocumentation(TierRepositoryTestCase):
         self.assertIn("native p11-kit/SSH", hardware)
         self.assertIn("Existing independent tokens are not a replicated key domain",
                       " ".join(hardware.split()))
-        self.assertEqual(hardware.count("```mermaid"), 1)
+        self.assertIn('HomelabUsbHsm.svg', hardware)
+        self.assertIn('Provider Host Placement', hardware)
         self.assertIn("step-1b-usb-hsm.md", project)
         self.assertIn("Direct-CI trust, Vault and original-state handover", project)
         design = (docs / "08-reference/capabilities/03-reference-platform.md").read_text()

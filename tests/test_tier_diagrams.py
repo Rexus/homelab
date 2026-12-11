@@ -1,7 +1,8 @@
-"""Portable Mermaid styling, placement conventions and generated diagram assets."""
+"""SkyView guide routing, native relationships, and retained reference diagrams."""
 
 import hashlib
 import json
+from pathlib import Path
 import re
 import unittest
 import xml.etree.ElementTree as ET
@@ -67,6 +68,36 @@ def contrast(first, second):
     return (light + 0.05) / (dark + 0.05)
 
 
+SVG_NS = "{http://www.w3.org/2000/svg}"
+PUBLISHED = UPSTREAM / "architecture/generated"
+
+
+def published_view(path):
+    return ET.parse(PUBLISHED / path).getroot()
+
+
+def visible_labels(svg):
+    return " ".join("".join(node.itertext()) for node in svg.iter(SVG_NS + "text"))
+
+
+def relationship(svg, identity):
+    relations = [item for item in svg.iter() if item.get("data-relation") == identity]
+    if len(relations) != 1:
+        raise AssertionError(f"{identity}: expected one rendered relationship, found {len(relations)}")
+    item = relations[0]
+    return item.get("data-kind"), item.get("data-from"), item.get("data-to")
+
+
+def view_paths(document, published_root):
+    paths = []
+    for figure in FIGURES.finditer(document.read_text(encoding="utf-8")):
+        if figure[2]:
+            target = (document.parent / figure[2]).resolve()
+            if target.is_relative_to(published_root.resolve()):
+                paths.append(target.relative_to(published_root.resolve()))
+    return paths
+
+
 class DiagramConventions(TierRepositoryTestCase):
     def test_capability_overviews_show_their_result_before_task_navigation(self):
         for folder in ('10-delivery', '11-operations'):
@@ -77,14 +108,146 @@ class DiagramConventions(TierRepositoryTestCase):
                 if figure and contents:
                     self.assertLess(figure.start(), contents.start(), str(page))
 
-    def test_figures_do_not_silently_override_component_labels(self):
-        for document in (UPSTREAM / 'docs').rglob('*.md'):
-            for code in diagrams(document):
-                labels = {}
-                for name, label in re.findall(r'\b([A-Za-z_]\w*)\s*(?:\[\(|\{\{|\[|\{)\s*"([^"\n]+)"', code):
-                    if name in labels:
-                        self.assertEqual(labels[name], label, f'{document}: conflicting label for {name}')
-                    labels[name] = label
+    def test_published_views_keep_stable_identities_and_descriptions(self):
+        manifest = json.loads((PUBLISHED / "manifest.json").read_text(encoding="utf-8"))
+        self.assertTrue(manifest["views"])
+        for entry in manifest["views"]:
+            with self.subTest(view=entry["id"]):
+                svg = published_view(entry["output"])
+                self.assertEqual(svg.get("data-view-id"), entry["id"])
+                title = svg.find(SVG_NS + "title")
+                self.assertIsNotNone(title)
+                self.assertTrue(title.text.strip())
+                model_nodes = [item for item in svg.iter() if item.get("data-model")]
+                identities = [item.get("data-model") for item in model_nodes]
+                self.assertTrue(identities)
+                self.assertEqual(len(identities), len(set(identities)))
+                for item in model_nodes:
+                    label = item.find(SVG_NS + "title")
+                    self.assertIsNotNone(label, str(item.attrib))
+                    self.assertTrue(label.text.strip())
+
+    def test_generated_guides_copy_the_registered_skyview_embeds(self):
+        self.generate("--repo", "architecture")
+        source = UPSTREAM / "docs"
+        generated = self.root / "verify-architecture/docs/auto-docs"
+        target = generated / "architecture/generated"
+        manifest = json.loads((PUBLISHED / "manifest.json").read_text(encoding="utf-8"))
+        expected = {Path(view["output"]) for view in manifest["views"]}
+        documented = set()
+        for guide in source.rglob("*.md"):
+            relative = guide.relative_to(source)
+            source_paths = view_paths(guide, PUBLISHED)
+            copied_paths = view_paths(generated / relative, target)
+            self.assertEqual(copied_paths, source_paths, str(relative))
+            documented.update(source_paths)
+        self.assertEqual(documented, expected)
+        for relative in expected:
+            self.assertEqual((target / relative).read_bytes(), (PUBLISHED / relative).read_bytes(),
+                             str(relative))
+
+    def test_native_overview_keeps_tier_order_and_independent_custody(self):
+        svg = published_view("HomelabSystemOverall.svg")
+        tiers = [next(node for node in svg.iter() if node.get("data-boundary") == f"tier-{tier}")
+                 for tier in (2, 1, 0)]
+        self.assertTrue(all(node.get("data-boundary-kind") == "tier" for node in tiers))
+        rectangles = [node.find(SVG_NS + "rect") for node in tiers]
+        for upper, lower in zip(rectangles, rectangles[1:]):
+            self.assertLess(float(upper.get("y")), float(lower.get("y")))
+        custody = next(node for node in svg.iter() if node.get("data-model") == "HL-CUSTODY")
+        self.assertFalse(custody.get("data-parent"))
+        for tier, identity in zip((2, 1, 0), ("HL-KAAS-LAB", "HL-KAAS-SERVICES", "HL-KAAS-CONTROL")):
+            member = next(node for node in svg.iter() if node.get("data-model") == identity)
+            self.assertEqual(member.get("data-parent"), f"tier-{tier}")
+
+    def test_offline_authority_and_independent_health_keep_their_own_boundaries(self):
+        offline = published_view("trust/HomelabOfflineCertificateAuthority.svg")
+        roots = {item.get("data-model"): item.get("data-parent") for item in offline.iter()
+                 if item.get("data-model")}
+        self.assertEqual(roots["HL-CA-CEREMONY-ROOT"], "offline-ca-custody")
+        self.assertEqual(roots["HL-CA-CEREMONY-INFRASTRUCTURE"], "tier-0-ceremony")
+        self.assertEqual(roots["HL-CA-CEREMONY-IDENTITY"], "tier-0-ceremony")
+        self.assertEqual(relationship(offline, "HL-CA-CEREMONY-OFFLINE-CSR"),
+                         ("flow", "HL-CA-CEREMONY-CUSTODIAN", "HL-CA-CEREMONY-ROOT"))
+        self.assertEqual(relationship(offline, "HL-CA-CEREMONY-OFFLINE-RETURN"),
+                         ("flow", "HL-CA-CEREMONY-ROOT", "HL-CA-CEREMONY-CUSTODIAN"))
+        telemetry = ET.parse(OBSERVABILITY_SVG).getroot()
+        nodes = {node.get("id"): node for node in telemetry.iter() if node.get("id")}
+        parents = {child: parent for parent in telemetry.iter() for child in parent}
+        self.assertIs(parents[nodes["Evidence"]], nodes["T0"])
+        self.assertIs(parents[nodes["Critical"]], nodes["T0"])
+        self.assertIs(parents[nodes["Cluster"]], nodes["T1"])
+
+    def test_queries_enter_from_readers_and_alerts_retain_real_flow(self):
+        reader = published_view("trust-and-evidence/ObservabilityReaderPaths.svg")
+        for identity, source, target in (
+            ("R1", "METRICREADER", "GRAFANA"),
+            ("R2", "SEARCHREADER", "DASH"),
+            ("R7", "DIAG", "NETDATA1"),
+            ("R8", "DIAG", "NETDATA2"),
+        ):
+            self.assertEqual(relationship(reader, "HL-OBS-READ-" + identity),
+                             ("dependency", "HL-OBS-READ-" + source, "HL-OBS-READ-" + target))
+        health = published_view("trust-and-evidence/IndependentHealthRuntime.svg")
+        self.assertEqual(relationship(health, "HL-OPS-HEALTH-R4"),
+                         ("flow", "HL-OPS-HEALTH-HEART", "HL-OPS-HEALTH-OBSERVER"))
+        self.assertEqual(relationship(health, "HL-OPS-HEALTH-R6"),
+                         ("flow", "HL-OPS-HEALTH-OBSERVER", "HL-OPS-HEALTH-OPERATOR"))
+        observer = next(item for item in health.iter() if item.get("data-model") == "HL-OPS-HEALTH-OBSERVER")
+        self.assertFalse(observer.get("data-parent"))
+
+    def test_directory_peers_are_outside_control_kaas_and_keep_replication(self):
+        identity = published_view("control-services/IdentityReferenceDeployment.svg")
+        parents = {item.get("data-model"): item.get("data-parent") for item in identity.iter()
+                   if item.get("data-model")}
+        self.assertEqual(parents["HL-IDENTITY-REFERENCE-PRIMARY"], "directory")
+        self.assertEqual(parents["HL-IDENTITY-REFERENCE-REPLICA"], "directory")
+        self.assertEqual(parents["HL-IDENTITY-REFERENCE-IDP"], "control")
+        self.assertEqual(parents["HL-IDENTITY-REFERENCE-DB"], "control")
+        self.assertEqual(relationship(identity, "HL-IDENTITY-REFERENCE-REPLICATION"),
+                         ("connection", "HL-IDENTITY-REFERENCE-PRIMARY", "HL-IDENTITY-REFERENCE-REPLICA"))
+        control = ET.parse(CONTROL_SVG).getroot()
+        nodes = {node.get("id"): node for node in control.iter() if node.get("id")}
+        heights = [float(nodes[name].find(SVG_NS + "rect").get("y"))
+                   for name in ("IdentityNetwork", "ManagementNetwork", "CryptoNetwork")]
+        self.assertEqual(heights, sorted(heights))
+        self.assertIn("idm-1 / idm-2", "".join(nodes["Identity"].itertext()))
+        federation = ET.parse(IDENTITY_SVG).getroot()
+        replication = federation.find(f".//{SVG_NS}path[@data-from='Primary'][@data-to='Replica']")
+        self.assertIn("bidirectional", replication.get("class").split())
+
+    def test_logging_steps_keep_deployment_boundaries_and_inventory_names(self):
+        tier = UPSTREAM / "tier-0"
+        inventory = yaml.safe_load((tier / "ansible/inventory/hosts.yml.example").read_text(encoding="utf-8"))
+        hosts = inventory["all"]["children"]["foundation_logging"]["hosts"]
+        self.assertEqual(len(hosts), 1)
+        guest = next(iter(hosts))
+        hardware = (tier / "terraform/deployments/syslog/terraform.tfvars.example").read_text(encoding="utf-8")
+        self.assertIn(f'  "{guest}" = {{', hardware)
+        self.assertIn('interface     = "scsi1"', hardware)
+        deployment = published_view("trust-and-evidence/ProtectedLoggingReferencePath.svg")
+        labels = visible_labels(deployment)
+        self.assertIn(guest, labels)
+        self.assertNotIn("log-2", labels)
+        self.assertEqual(relationship(deployment, "HL-OPS-LOG-R1"),
+                         ("flow", "HL-OPS-LOG-PRODUCERS", "HL-OPS-LOG-HOST"))
+        self.assertEqual(relationship(deployment, "HL-OPS-LOG-R2"),
+                         ("flow", "HL-OPS-LOG-HOST", "HL-OPS-LOG-DISK"))
+        self.assertEqual(relationship(deployment, "HL-OPS-LOG-R3"),
+                         ("flow", "HL-OPS-LOG-DISK", "HL-OPS-LOG-NAS"))
+        redundant = ET.parse(LOGGING_ROUTING_SVGS[0]).getroot()
+        nodes = {node.get("id"): node for node in redundant.iter() if node.get("id")}
+        self.assertIn("Proxmox host A", "".join(nodes["PVE1"].itertext()))
+        self.assertIn("Proxmox host B", "".join(nodes["PVE2"].itertext()))
+        self.assertEqual(nodes["Placement"].get("class"), "deploymentGroup")
+        for receiver in ("VM1", "VM2"):
+            self.assertIn("management", "".join(nodes[receiver].itertext()))
+        self.assertIn(guest, "".join(nodes["VM1"].itertext()))
+        self.assertIn("log-2 / optional", "".join(nodes["VM2"].itertext()))
+        self.assertIn('# "log-2"', hardware)
+        self.assertIn("Project integration", "".join(nodes["Commit"].itertext()))
+        alternate = redundant.find(f".//{SVG_NS}path[@data-from='Sources'][@data-to='VM2']")
+        self.assertIn("manual", alternate.get("class").split())
 
     def test_colour_roles_separate_ownership_runtime_traffic_and_custody(self):
         roles = json.loads((UPSTREAM / "docs" / PALETTE).read_text())["roles"]
@@ -124,43 +287,6 @@ class DiagramConventions(TierRepositoryTestCase):
                 if role in roles:
                     actual = dict(item.strip().split(':', 1) for item in declarations.split(';') if item.strip())
                     self.assertEqual({key: value.strip() for key, value in actual.items()}, roles[role])
-        for document in (UPSTREAM / "docs").rglob("*.md"):
-            for code in diagrams(document):
-                boundaries = dict(re.findall(r'(?:subgraph\s+|block:)(\w+)\["([^"\n]+)"\]', code))
-                for node, label in boundaries.items():
-                    if re.search(r'\bnetwork(?:\s*/|$)|\bsubnet\b', label, re.I) and 'Kubernetes' not in label:
-                        self.assertRegex(code, rf'(?m)^  class [\w,]*\b{node}\b[\w,]* network$',
-                                         f'{document}: use the shared network palette')
-                for names, tier in re.findall(r'(?m)^  class ([\w,]+) tier([012])$', code):
-                    for node in names.split(','):
-                        if node in boundaries:
-                            label = boundaries[node].strip()
-                            if not label:
-                                heading = re.search(rf'\b{node}Title\["([^"\n]+)"\]', code)
-                                self.assertIsNotNone(heading, f"{document}: name the tier boundary")
-                                label = heading[1]
-                            self.assertEqual(label, f'Tier {tier}',
-                                             f"{document}: keep tier boundary titles to the tier name")
-                for node, tier in re.findall(r'\b(T([012]))\["Tier [012]\b', code):
-                    self.assertRegex(code, rf"(?m)^  class [\w,]*\b{node}\b[\w,]* tier{tier}$",
-                                     f"{document}: tier colour also applies to compact block labels")
-
-    def test_source_and_generated_figures_omit_deployment_allocations(self):
-        self.generate("--repo", "architecture")
-        roots = (UPSTREAM / "docs", self.root / "verify-architecture/docs/auto-docs",
-                 UPSTREAM / "scripts/tier-repos/templates")
-        for root in roots:
-            for document in root.rglob("*.md"):
-                # The allocation reference deliberately illustrates the VMID format.
-                if document.name == "vmid-convention.md":
-                    continue
-                for code in figure_sources(document):
-                    self.assertNotRegex(code, r"(?i)\b(?:vm[ _-]?id|guest[ _-]?id)\b", str(document))
-                    self.assertNotRegex(code, r"(?i)\bvm:\d+\b", str(document))
-                    self.assertNotRegex(code, r"\b\d+(?:\.\d+){3}(?:/\d+)?\b", str(document))
-                    self.assertNotRegex(code, r"\b(?:[0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}\b", str(document))
-                    if re.search(r"(?m)^(?:flowchart|block-beta)\b", code):
-                        self.assertNotRegex(code, r"\b\d+\s*(?:GiB|GB|MiB|MB|vCPUs?)\b", str(document))
 
     def test_palette_pairs_are_legible_on_light_and_dark_pages(self):
         palette = json.loads((UPSTREAM / "docs" / PALETTE).read_text())
@@ -174,7 +300,7 @@ class DiagramConventions(TierRepositoryTestCase):
         self.assertGreaterEqual(contrast(palette["roles"]["default"]["color"],
                                          palette["links"]["labelBackground"]), 4.5)
 
-    def test_source_and_generated_diagrams_use_the_same_portable_roles(self):
+    def test_generated_reference_diagrams_keep_their_palette_and_geometry(self):
         self.generate("--repo", "architecture")
         source = UPSTREAM / "docs"
         generated = self.root / "verify-architecture/docs/auto-docs"
@@ -192,37 +318,6 @@ class DiagramConventions(TierRepositoryTestCase):
                         if key in anchor.attrib:
                             anchor.set(key, "relocated-owner")
             self.assertEqual(ET.tostring(original), ET.tostring(copied))
-        checked = 0
-        for document in source.rglob("*.md"):
-            blocks = diagrams(document)
-            self.assertEqual(blocks, diagrams(generated / document.relative_to(source)), str(document))
-            for code in blocks:
-                if not re.search(r"(?m)^(?:flowchart|block-beta)\b", code):
-                    continue
-                definitions = dict(re.findall(r"(?m)^  classDef (\w+) (.+)$", code))
-                self.assertIn("default", definitions, str(document))
-                layout_styles = re.findall(r'(?m)^\s*(?:style|linkStyle)\s[^\n]*', code)
-                for style in layout_styles:
-                    self.assertEqual(style.strip(), 'style Layout fill:none,stroke:none', str(document))
-                    self.assertIn('subgraph Layout[" "]', code, str(document))
-                for role, declarations in definitions.items():
-                    self.assertIn(role, palette["roles"], str(document))
-                    actual = dict(item.split(":", 1) for item in declarations.split(","))
-                    self.assertEqual(actual, palette["roles"][role], f"{document}: {role}")
-                for role in re.findall(r"(?m)^  class [\w,]+ (\w+)$", code):
-                    self.assertIn(role, definitions, str(document))
-                initializer = re.search(r"%%\{init: (.+)\}%%", code)
-                self.assertIsNotNone(initializer, str(document))
-                config = json.loads(initializer[1])
-                self.assertEqual(config["theme"], "base")
-                self.assertEqual(config['fontFamily'], 'Arial, sans-serif')
-                self.assertEqual(config['themeVariables']['fontFamily'], config['fontFamily'])
-                self.assertEqual(config['themeVariables']['fontSize'], '14px')
-                self.assertEqual(config["themeVariables"]["lineColor"], palette["links"]["stroke"])
-                self.assertEqual(config["themeVariables"]["edgeLabelBackground"],
-                                 palette["links"]["labelBackground"])
-                checked += 1
-        self.assertGreater(checked, 50)
 
     def test_palette_refresh_preserves_edits_and_restores_missing_assets(self):
         self.generate("--repo", "architecture")
@@ -249,181 +344,23 @@ class DiagramConventions(TierRepositoryTestCase):
         self.generate("--repo", "architecture", "--refresh")
         self.assertEqual(target.read_bytes(), original)
 
-    def test_placement_grids_keep_tiers_ordered_without_traffic_arrows(self):
-        root = UPSTREAM / "docs/08-reference/capabilities"
-        overview = diagrams(root / "README.md")
-        layers = diagrams(root / "05-networking/README.md")[0]
-        for code in (overview[0], diagrams(root / "02-organization/01-tier-ownership.md")[0],
-                     diagrams(root / "04-hosting/03-kubernetes.md")[0]):
-            self.assertRegex(code, r"(?m)^(?:block-beta|flowchart TB)$")
-            order = [re.search(rf'\bT{tier}(?:\[|\n)', code).start() for tier in (2, 1, 0)]
-            self.assertEqual(order, sorted(order))
-            self.assertNotIn("-->", code)
-            self.assertNotIn("---", code)
-        namespace = {'svg': 'http://www.w3.org/2000/svg'}
-        runtime = ET.parse(RUNTIME_SVG).getroot()
-        nodes = {node.get('id'): node for node in runtime.iter() if node.get('id')}
-        rows = [nodes[f'T{tier}'].find('svg:rect', namespace) for tier in (2, 1, 0)]
-        for upper, lower in zip(rows, rows[1:]):
-            self.assertLess(float(upper.get('y')) + float(upper.get('height')), float(lower.get('y')))
-        self.assertFalse(runtime.findall('.//svg:path[@data-from]', namespace))
-        self.assertLess(layers.index('Edge["'), layers.index('Application["'))
-        self.assertLess(layers.index('Application["'), layers.index('Control["'))
-        identity = diagrams(root / "09-identity/README.md")[0]
-        self.assertIn('subgraph T0["Tier 0"]', identity)
-        self.assertIn("Consumers -->|OIDC sign-in| Ingress", identity)
-        self.assertIn("class Cluster kubernetes", identity)
-        self.assertLess(identity.index('subgraph Cluster['), identity.index('subgraph Directory['))
-        self.assertIn("IdPNamespace -->|LDAPS| Directory", identity)
+    def test_source_and_generated_figures_omit_deployment_allocations(self):
+        self.generate("--repo", "architecture")
+        roots = (UPSTREAM / "docs", self.root / "verify-architecture/docs/auto-docs",
+                 UPSTREAM / "scripts/tier-repos/templates")
+        for root in roots:
+            for document in root.rglob("*.md"):
+                # The allocation reference deliberately illustrates the VMID format.
+                if document.name == "vmid-convention.md":
+                    continue
+                for picture in figure_sources(document):
+                    code = visible_labels(ET.fromstring(picture))
+                    self.assertNotRegex(code, r"(?i)\b(?:vm[ _-]?id|guest[ _-]?id)\b", str(document))
+                    self.assertNotRegex(code, r"(?i)\bvm:\d+\b", str(document))
+                    self.assertNotRegex(code, r"\b\d+(?:\.\d+){3}(?:/\d+)?\b", str(document))
+                    self.assertNotRegex(code, r"\b(?:[0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}\b", str(document))
 
-    def test_domain_views_group_authority_and_separate_offline_custody(self):
-        root = UPSTREAM / "docs/08-reference/capabilities"
-        for name in ("08-cryptography/README.md", "10-delivery/README.md"):
-            code = diagrams(root / name)[0]
-            boundary = "block:T" if "block-beta" in code else "subgraph T"
-            order = [code.index(f"{boundary}{tier}") for tier in (2, 1, 0)]
-            self.assertEqual(order, sorted(order), name)
-            self.assertEqual(code.count(f"{boundary}0"), 1, name)
-        crypto = diagrams(root / "08-cryptography/README.md")[0]
-        self.assertLess(crypto.index('subgraph T0['), crypto.index('Root["'))
-        self.assertGreater(crypto.index('Root["'), crypto.index('Identity["'))
-        self.assertIn("Root -. Signed intermediate certificates .-> Online", crypto)
-        self.assertIn('subgraph Issuers["Issuing authorities"]', crypto)
-        self.assertIn('class Root custody', crypto)
-        controllers = diagrams(root / "10-delivery/02-controllers.md")[0]
-        self.assertIn("flowchart BT", controllers)
-        self.assertIn("T0 ~~~ T1", controllers)
-        self.assertIn('T1 -. "Optional approved integration" .-> T2', controllers)
-        self.assertEqual(controllers.count('subgraph T0["'), 1)
-        for name in ("08-cryptography/03-hsm-selection.md", "08-cryptography/05-network-hsm.md",
-                     "08-cryptography/06-vault-seal.md"):
-            for code in diagrams(root / name):
-                if "sequenceDiagram" in code:
-                    continue  # Request timelines do not repeat the complete custody placement map.
-                self.assertIn('subgraph T0[', code, name)
-                self.assertRegex(code, r'(?i)offline (?:recovery|backup) custody', name)
-        namespace = {'svg': 'http://www.w3.org/2000/svg'}
-        telemetry = ET.parse(OBSERVABILITY_SVG).getroot()
-        nodes = {node.get('id'): node for node in telemetry.iter() if node.get('id')}
-        parents = {child: parent for parent in telemetry.iter() for child in parent}
-        self.assertIs(parents[nodes['Evidence']], nodes['T0'])
-        self.assertIs(parents[nodes['Critical']], nodes['T0'])
-        self.assertIs(parents[nodes['Cluster']], nodes['T1'])
-        sequence = next(code for code in diagrams(root / '11-operations/03-observability.md')
-                        if 'participant Evidence as Protected evidence intake' in code)
-        self.assertIn('Producers->>Evidence: Authenticated security records', sequence)
-        self.assertIn('Producers->>Gateway: Authenticated OTLP signals', sequence)
-        retention = diagrams(root / "11-operations/02-log-retention.md")[0]
-        self.assertIn('subgraph T0["', retention)
-        self.assertIn("Intake -->|Verified checkpoints| Protection", retention)
-        self.assertIn("Storage -->|Backup| Recovery", retention)
-
-    def test_charts_and_sequence_keep_theme_aware_text(self):
-        root = UPSTREAM / "docs/08-reference/capabilities"
-        charts = [code for code in diagrams(root / "01-background/README.md") if "xychart-beta" in code]
-        self.assertEqual(len(charts), 2)
-        palette = json.loads((UPSTREAM / "docs" / PALETTE).read_text())
-        for chart in charts:
-            initializer = re.search(r"%%\{init: (.+)\}%%", chart)
-            config = json.loads(initializer[1])
-            self.assertNotIn("theme", config)
-            colours = config["themeVariables"]["xyChart"]["plotColorPalette"].split(",")
-            self.assertEqual(colours, palette["charts"]["series"])
-        sequence = next(code for code in diagrams(root / "09-identity/README.md") if "sequenceDiagram" in code)
-        self.assertIn("sequenceDiagram", sequence)
-        self.assertNotIn("theme", sequence)
-        self.assertIn("rect rgba(", sequence)
-
-    def test_logging_steps_keep_deployment_boundaries_and_inventory_names(self):
-        root = UPSTREAM / "docs/03-deployment/stage-03-logging"
-        tier = UPSTREAM / "tier-0"
-        inventory = yaml.safe_load((tier / "ansible/inventory/hosts.yml.example").read_text())
-        hosts = inventory["all"]["children"]["foundation_logging"]["hosts"]
-        self.assertEqual(len(hosts), 1)
-        guest = next(iter(hosts))
-        hardware = (tier / "terraform/deployments/syslog/terraform.tfvars.example").read_text()
-        self.assertIn(f'  "{guest}" = {{', hardware)
-        defaults = yaml.safe_load((tier / "ansible/roles/syslog_ng/defaults/main.yml").read_text())
-        steps = figure_sources(root / "README.md")
-        self.assertEqual(len(steps), 4)
-        archive, provisioning, collection, enrollment = steps
-        self.assertIn('sequenceDiagram', enrollment)
-        self.assertIn('approve', enrollment.lower())
-        self.assertEqual(archive, LOGGING_SVG.read_text())
-        for code in (provisioning, collection):
-            self.assertIn("flowchart", code)
-            self.assertIn('subgraph T0["', code)
-            self.assertIn('Tier 0', code)
-            self.assertIn(guest, code)
-            self.assertNotRegex(code, r'(?m)^\s*space(?::\d+)?(?:\s|$)')
-        self.assertIn("Guarded filesystem<br/>UUID mount", provisioning)
-        self.assertIn('interface     = "scsi1"', hardware)
-        self.assertIn('scsi1 / local data disk', provisioning)
-        self.assertIn('subgraph PVE["Proxmox Host"]', provisioning)
-        for code in (collection,):
-            self.assertIn('subgraph Network["Management Network / management"]', code)
-            self.assertNotIn('subgraph PVE[', code)
-        self.assertIn(f'TLS {defaults["syslog_ng_tls_port"]}', collection)
-        self.assertNotIn("log-2", provisioning)
-        redundant = ET.fromstring(figure_sources(root / "step-6b-redundant-intake.md")[0])
-        nodes = {node.get('id'): node for node in redundant.iter() if node.get('id')}
-        self.assertIn('Proxmox host A', ''.join(nodes['PVE1'].itertext()))
-        self.assertIn('Proxmox host B', ''.join(nodes['PVE2'].itertext()))
-        self.assertEqual(nodes['Placement'].get('class'), 'deploymentGroup')
-        for receiver in ('VM1', 'VM2'):
-            self.assertIn('management', ''.join(nodes[receiver].itertext()))
-        self.assertIn(guest, ''.join(nodes['VM1'].itertext()))
-        self.assertIn('log-2 / optional', ''.join(nodes['VM2'].itertext()))
-        self.assertIn('# "log-2"', hardware)
-        self.assertIn('Project integration', ''.join(nodes['Commit'].itertext()))
-        alternate = redundant.find(".//{http://www.w3.org/2000/svg}path[@data-from='Sources'][@data-to='VM2']")
-        self.assertIn('manual', alternate.get('class').split())
-        inventory = (UPSTREAM / "tier-0/ansible/inventory/hosts.yml.example").read_text()
-        for name in (guest, "log-2"):
-            self.assertIn(name, inventory)
-
-    def test_directory_peers_stack_and_issuers_remain_foundational(self):
-        root = UPSTREAM / "docs"
-        identity = diagrams(root / "08-reference/capabilities/09-identity/README.md")[0]
-        self.assertIn('subgraph Directory["Identity Network / identity"]', identity)
-        self.assertIn('Primary["Directory primary"]', identity)
-        self.assertIn('Replica["Directory replica"]', identity)
-        self.assertIn('Primary <-->|Replication| Replica', identity)
-        self.assertIn('class Pair replicas', identity)
-        self.assertIn('Ingress{{"HTTPS sign-in', identity)
-        directory = diagrams(root / "03-deployment/stage-05-identity/README.md")[0]
-        self.assertIn('subgraph Identity["Identity Network / identity"]', directory)
-        self.assertIn('subgraph Crypto["Cryptography Network / cryptography"]', directory)
-        self.assertIn('Identity ~~~ Crypto', directory)
-        namespace = {'svg': 'http://www.w3.org/2000/svg'}
-        control = ET.parse(CONTROL_SVG).getroot()
-        nodes = {node.get('id'): node for node in control.iter() if node.get('id')}
-        heights = [float(nodes[name].find('svg:rect', namespace).get('y'))
-                   for name in ('IdentityNetwork', 'ManagementNetwork', 'CryptoNetwork')]
-        self.assertEqual(heights, sorted(heights))
-        self.assertIn('idm-1 / idm-2', ''.join(nodes['Identity'].itertext()))
-        federation = ET.fromstring(figure_sources(root / "03-deployment/stage-05-identity/README.md")[1])
-        replication = federation.find(".//{http://www.w3.org/2000/svg}path[@data-from='Primary'][@data-to='Replica']")
-        self.assertIn('bidirectional', replication.get('class').split())
-
-    def test_queries_enter_from_readers_and_alerts_retain_real_flow(self):
-        root = UPSTREAM / "docs"
-        access = next(code for code in diagrams(root / "03-deployment/stage-08-observability/README.md")
-                      if 'participant Reader as Authorized reader' in code)
-        self.assertIn('sequenceDiagram', access)
-        for edge in ('Reader->>Search: Scoped log / trace query',
-                     'Reader->>Metrics: Read-only metric query',
-                     'Reader->>Diagnostics: Operational diagnostics'):
-            self.assertIn(edge, access)
-        self.assertNotIn('Read-only results| Reader', access)
-        alerts = diagrams(root / "03-deployment/stage-06-secrets/procedures/independent-monitoring.md")[2]
-        self.assertIn('flowchart RL', alerts)
-        self.assertIn('Watch -->|Missing heartbeat alert| Admin', alerts)
-        self.assertIn('Log -->|Configured heartbeat| Watch', alerts)
-        external = re.search(r'subgraph External\[.*?\n  end', alerts, re.DOTALL)[0]
-        self.assertNotIn('Admin[', external)
-
-    def test_logging_diagrams_link_to_the_owning_iac_at_each_step(self):
+    def test_logging_guides_link_to_the_owning_iac(self):
         root = UPSTREAM / "docs/03-deployment/stage-03-logging"
         recipes = "../../../tier-0/ansible/playbooks/deployment/"
         main = (root / 'README.md').read_text()
@@ -449,30 +386,17 @@ class DiagramConventions(TierRepositoryTestCase):
         for role in ({'name': 'syslog_ng', 'tasks_from': 'storage'},
                      {'name': 'logging_workflow', 'tasks_from': 'verify'}):
             self.assertIn(role, roles)
-        expected = {
-            "step-6b-redundant-intake.md": [[
-                "../../../tier-0/terraform/deployments/syslog/terraform.tfvars.example",
-                "../../../tier-0/ansible/inventory/hosts.yml.example",
-                "../../../tier-0/ansible/group_vars/syslog.yml.example",
-                recipes + "foundation-logging.yml",
-            ], [
-                "../../../shared/ansible/roles/log_forwarder/templates/sender.conf.j2",
-                "../../../tier-0/ansible/group_vars/syslog.yml.example",
-            ], [
-                recipes + "foundation-logging.yml",
-                "../../../shared/ansible/roles/log_forwarder/templates/sender.conf.j2",
-            ]],
-        }
-        for filename, steps in expected.items():
-            document = root / filename
-            source = document.read_text()
-            captions = [source[figure.end():].lstrip().split('\n\n', 1)[0]
-                        for figure in FIGURES.finditer(source)]
-            self.assertEqual(len(captions), len(steps), filename)
-            for caption, paths in zip(captions, steps):
-                for path in paths:
-                    self.assertIn(f"]({path})", caption)
-                    self.assertTrue((document.parent / path).is_file(), path)
+        redundant = root / "step-6b-redundant-intake.md"
+        source = redundant.read_text(encoding="utf-8")
+        for path in (
+            "../../../tier-0/terraform/deployments/syslog/terraform.tfvars.example",
+            "../../../tier-0/ansible/inventory/hosts.yml.example",
+            "../../../tier-0/ansible/group_vars/syslog.yml.example",
+            recipes + "foundation-logging.yml",
+            "../../../shared/ansible/roles/log_forwarder/templates/sender.conf.j2",
+        ):
+            self.assertIn(f"]({path})", source)
+            self.assertTrue((redundant.parent / path).is_file(), path)
 
 
 if __name__ == "__main__":

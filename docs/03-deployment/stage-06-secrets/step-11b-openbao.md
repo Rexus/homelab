@@ -17,57 +17,23 @@ or recovery executable. Its server owner must already have installed the declare
 
 ## Expected outcome: independent signing service
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":18,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":8,"bottom":20}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  Clients["Authorized operator<br/>and workloads"]
-  subgraph T0["Tier 0"]
-    direction TB
-    subgraph Layout[" "]
-      direction LR
-      API{{"Existing private endpoint<br/>Source-preserving ingress"}}
-      subgraph Runtime["Cryptography Network / cryptography"]
-        subgraph Raft["OpenBao Raft"]
-          direction TB
-          B1["bao-1<br/>PKCS11 plugin / client"]
-          B2["bao-2<br/>PKCS11 plugin / client"]
-          B3["bao-3<br/>PKCS11 plugin / client"]
-          Data[("Per-member<br/>local Raft data")]
-          B1 ~~~ B2 ~~~ B3 ~~~ Data
-        end
-      end
-      HSM["Existing HSM key domain<br/>Qualified provider<br/>or remoting interface"]
-      API -->|HTTPS / selected member| Raft
-      Raft -->|PKCS11 signing| HSM
-    end
-  end
-  Custody["Independent snapshots / original shares<br/>Vendor-native HSM recovery custody"]
-  T0 ~~~ Custody
-  Clients -->|Verified TLS / authorized API| API
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
-  classDef replicas fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  classDef traffic fill:#d8cbb9,stroke:#83715a,color:#352a1e
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  classDef custody fill:#fff2d1,stroke:#926820,color:#584013
-  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
-  class T0 tier0
-  style Layout fill:none,stroke:none
-  class Runtime network
-  class Raft replicas
-  class API traffic
-  class B1,B2,B3,HSM control
-  class Data data
-  class Custody custody
-  class Clients actor
-```
+<a id="reference-expected-outcome-independent-signing-service"></a>
 
-**IaC:** *Figure: The selected three-member OpenBao service has per-member Raft storage and an existing hardware key
+| Scope | Named elements |
+| --- | --- |
+| Ungrouped | Authorized operator · and workloads<br>Independent snapshots / original shares · Vendor-native HSM recovery custody |
+| Tier 0 | Existing private endpoint · Source-preserving ingress<br>Existing HSM key domain · Qualified provider · or remoting interface |
+| Tier 0 › Cryptography Network / cryptography › OpenBao Raft | bao-1 · PKCS11 plugin / client<br>bao-2 · PKCS11 plugin / client<br>bao-3 · PKCS11 plugin / client<br>Per-member · local Raft data |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Existing private endpoint · Source-preserving ingress | HTTPS / selected member → | OpenBao Raft |
+| OpenBao Raft | PKCS11 signing → | Existing HSM key domain · Qualified provider · or remoting interface |
+| Authorized operator · and workloads | Verified TLS / authorized API → | Existing private endpoint · Source-preserving ingress |
+
+**IaC:** The selected three-member OpenBao service has per-member Raft storage and an existing hardware key
 domain. Clients reach the accepted private endpoint; each member uses its qualified PKCS#11 interface.
-Raft replicates service state, while HSM key recovery stays separate.*
+Raft replicates service state, while HSM key recovery stays separate.
 existing [Vault VM root](../../../tier-0/terraform/deployments/vault/main.tf),
 [installer](../../../tier-0/ansible/playbooks/deployment/vault-vm.yml),
 [OpenBao tasks](../../../tier-0/ansible/roles/vault/tasks/openbao.yml), and

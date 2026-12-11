@@ -20,58 +20,32 @@ only to the retained Ansible/direct alternative. Existing sites first complete
 
 ## Expected outcome: Spinnaker with file backups
 
-The [Spinnaker runtime and recovery view](../../../architecture/generated/software-delivery/SpinnakerRuntimeAndRecovery.svg) shows the application services, persistent stores and independent backup destination.
+[![Spinnaker, MySQL, Redis and the independent NAS backup repository](../../../architecture/generated/software-delivery/SpinnakerRuntimeAndRecovery.svg)](../../../architecture/generated/software-delivery/SpinnakerRuntimeAndRecovery.svg)
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":18,"rankSpacing":10,"padding":10,"subGraphTitleMargin":{"top":6,"bottom":16}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart TB
-  subgraph T1["Tier 1"]
-    subgraph ApplicationNetwork["Application Network / application"]
-      subgraph Cluster["Tier 1 Kubernetes / namespace spinnaker"]
-        direction TB
-        Apps["Spinnaker applications<br/>8 Deployments / 7 Envoy sidecars"]
-        Init["spinnaker-databases<br/>SQL provisioning Job"]
-        SQL[("spinnaker-mysql x1<br/>5 schemas / retained PVC")]
-        Redis[("spinnaker-redis x1<br/>AOF / retained PVC")]
-        Backup["spinnaker-backup<br/>CronJob / verify Job"]
-        Stage[("Backup staging PVC<br/>Temporary exports")]
-        Apps ~~~ Init
-        SQL ~~~ Redis
-        Backup ~~~ Stage
-      end
-    end
-  end
-  subgraph T0["Tier 0"]
-    direction LR
-    IdP["Existing Keycloak / OIDC"]
-    NAS[("Existing NAS<br/>Independent restic repository")]
-    IdP ~~~ NAS
-  end
-  T1 ~~~ T0
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  classDef kubernetes fill:#e8eef6,stroke:#6b83a3,color:#263d59
-  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
-  class Apps,Init,Backup services
-  class SQL,Redis,Stage,NAS data
-  class IdP control
-  class Cluster kubernetes
-  class ApplicationNetwork network
-  class T1 tier1
-  class T0 tier0
-```
+**Design view:** *Figure: Spinnaker uses separate MySQL and Redis state. Backup jobs export files to an existing
+independent NAS repository. Temporary staging is inside the workload's recovery boundary.*
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+and select **Tier 1 Delivery | Spinnaker runtime and file recovery**.
 
-**IaC:** *Figure: Eight application services use one MySQL and one Redis instance. Backup exports reach the existing
-NAS through a commissioned file repository; staging is not an independent copy.*
+<details>
+<summary>Deployment detail · application and sidecar counts, storage and IaC references</summary>
+
+<a id="reference-expected-outcome-spinnaker-with-file-backups"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Tier 1 › Application Network / application › Tier 1 Kubernetes / namespace spinnaker | Spinnaker applications · 8 Deployments / 7 Envoy sidecars<br>spinnaker-databases · SQL provisioning Job<br>spinnaker-mysql x1 · 5 schemas / retained PVC<br>spinnaker-redis x1 · AOF / retained PVC<br>spinnaker-backup · CronJob / verify Job<br>Backup staging PVC · Temporary exports |
+| Tier 0 | Existing Keycloak / OIDC<br>Existing NAS · Independent restic repository |
+
+**IaC:** Eight application services use one MySQL and one Redis instance. Backup exports reach the existing
+NAS through a commissioned file repository; staging is not an independent copy.
 [Tier 1 inputs](../../../tier-1/ansible/group_vars/delivery_platform.yml.example),
 [native reference](../../../tier-1/ansible/roles/delivery_platform/tasks/spinnaker-native.yml),
 [persistence](../../../tier-1/ansible/roles/delivery_platform/templates/spinnaker/persistence.yml.j2),
 [backup resources](../../../tier-1/ansible/roles/delivery_platform/templates/spinnaker/backup.yml.j2)
 and [staged apply](../../../tier-1/ansible/roles/delivery_platform/tasks/spinnaker-native-apply.yml).
+
+</details>
 The view shows application and export resources after repository commissioning;
 the transient filesystem commissioning Job runs before data services start.
 The grouped SQL/Redis interfaces apply to their configured consumers: the provisioning Job creates
@@ -96,23 +70,17 @@ before marking this site's v1.0 Spinnaker path ready.
 
 The [native backup behavior](../../../architecture/models/software-delivery/HomelabDeliveryReferenceBehavior.sysml) models the SQL/RDB export and independent NAS handoff.
 
-```mermaid
-%%{init: {"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif","sequence":{"actorFontSize":14,"messageFontSize":14,"noteFontSize":14}}}%%
-sequenceDiagram
-  participant Apps as Spinnaker services
-  participant SQL as MySQL / Redis
-  participant Backup as Backup jobs
-  participant NAS as Existing NAS
-  Apps->>SQL: Native SQL / Redis over TLS
-  Backup->>SQL: Read SQL / RDB exports over TLS
-  SQL-->>Backup: Exported data
-  Backup->>NAS: Encrypted restic files / NFS mount
-```
+<a id="reference-application-and-backup-interfaces"></a>
 
-**IaC:** *Figure: Applications and backup jobs use the same live backends for different operations.
+1. **Spinnaker services → MySQL / Redis** — Native SQL / Redis over TLS
+1. **Backup jobs → MySQL / Redis** — Read SQL / RDB exports over TLS
+1. **MySQL / Redis ⇢ Backup jobs** — Exported data
+1. **Backup jobs → Existing NAS** — Encrypted restic files / NFS mount
+
+**IaC:** Applications and backup jobs use the same live backends for different operations.
 The provisioning Job creates the SQL schemas before normal use. Gate separately uses the existing
 Keycloak OIDC interface shown in the placement view. Temporary staging remains inside the cluster;
-the NAS repository provides the independent copy.*
+the NAS repository provides the independent copy.
 The [persistence resources](../../../tier-1/ansible/roles/delivery_platform/templates/spinnaker/persistence.yml.j2)
 and [backup resources](../../../tier-1/ansible/roles/delivery_platform/templates/spinnaker/backup.yml.j2)
 own these operations.

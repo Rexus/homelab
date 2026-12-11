@@ -27,28 +27,24 @@ TLS and ClamAV definitions, with optional native FreshClam updating them. The se
 shows ordering for acquisition through the proxy and for consumer retrieval.
 Proxmox, selected supply, trust and firewall policy are commissioned prerequisites. Retain local logs
 through commissioning; protected forwarding follows in Stage 3.
+In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/models/software-intake/SoftwareIntakeProductArchitecture.sysml)
+and select **Stage 2 | Verified software publication**.
 
 <a id="figure-verified-intake-requests"></a>
 
-```mermaid
-sequenceDiagram
-  participant Client as Approved consumer
-  participant Web as Nginx
-  participant Worker as intake.service
-  participant Proxy as Existing proxy
-  participant Source as External publisher
-  Worker->>Proxy: HTTPS acquisition request
-  Proxy->>Source: Allowed HTTPS request
-  Source-->>Proxy: Source bytes
-  Proxy-->>Worker: Source bytes
-  Worker->>Worker: Verify / scan and quarantine failures
-  Worker->>Worker: Write accepted immutable version to public files
-  Client->>Web: GET selected version / verified TLS
-  Web-->>Client: Accepted content and receipt
-```
+<a id="reference-step-15b-verified-software-intake"></a>
 
-**Workflow:** *Figure: The worker acquires through the existing proxy and publishes only accepted versions.
-Consumers request the selected version from Nginx; this sequence creates no additional service.*
+1. **intake.service → Existing proxy** — HTTPS acquisition request
+1. **Existing proxy → External publisher** — Allowed HTTPS request
+1. **External publisher ⇢ Existing proxy** — Source bytes
+1. **Existing proxy ⇢ intake.service** — Source bytes
+1. **intake.service → intake.service** — Verify / scan and quarantine failures
+1. **intake.service → intake.service** — Write accepted immutable version to public files
+1. **Approved consumer → Nginx** — GET selected version / verified TLS
+1. **Nginx ⇢ Approved consumer** — Accepted content and receipt
+
+**Workflow:** The worker acquires through the existing proxy and publishes only accepted versions.
+Consumers request the selected version from Nginx; this sequence creates no additional service.
 The same [runtime](../../../tier-1/ansible/roles/software_intake/files/runtime/intake.yml)
 and [Nginx configuration](../../../tier-1/ansible/roles/software_intake/templates/nginx.conf.j2)
 own these operations. Publication writes public files on `scsi1`; it is not an HTTP upload to Nginx.
@@ -210,35 +206,17 @@ not per-repository user authentication.
 
 <a id="figure-2-intake-worker-and-disks"></a>
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":12,"rankSpacing":16,"padding":8,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  subgraph T1["Tier 1"]
-    subgraph Network["Delivery Edge Network / delivery_edge"]
-      subgraph PVE["Proxmox Host"]
-        VM["intake-1<br/>Full Linux clone"]
-        OS[("scsi0 / OS disk")]
-        DATA[("scsi1 / data disk<br/>IaC-managed /srv/intake")]
-        VM --- OS
-        VM --- DATA
-      end
-    end
-  end
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  class VM services
-  class PVE runtime
-  class OS,DATA data
-  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
-  class T1 tier1
-  classDef zoneEdge fill:#fff0f3,stroke:#9b4d67,color:#502638
-  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
-  class Network network
-```
+<a id="reference-3-deploy-the-vm-and-service"></a>
 
-**IaC:** **Figure 2: Intake worker and disks.** Tier 1 [VM inputs](../../../tier-1/terraform/deployments/intake/terraform.tfvars.example),
+| Scope | Named elements |
+| --- | --- |
+| Tier 1 › Delivery Edge Network / delivery_edge › Proxmox Host | intake-1 · Full Linux clone<br>scsi0 / OS disk<br>scsi1 / data disk · IaC-managed /srv/intake |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| intake-1 · Full Linux clone | — | scsi0 / OS disk<br>scsi1 / data disk · IaC-managed /srv/intake |
+
+**IaC:** **Reference 2. Intake worker and disks.** Tier 1 [VM inputs](../../../tier-1/terraform/deployments/intake/terraform.tfvars.example),
 [resource root](../../../tier-1/terraform/deployments/intake/main.tf) and
 [inventory](../../../tier-1/ansible/inventory/hosts.yml.example). The Tier 1
 [deployment playbook](../../../tier-1/ansible/playbooks/deployment/intake.yml) uses Shared's
@@ -247,7 +225,7 @@ UUID mount and growth. Storage links mean attachment.
 The host boundary records local OS/data-disk attachment; it is retained for this storage view only.
 One VM is not HA; its outage pauses both new intake and its publication endpoint.
 
-Provision the worker and attached storage in [Figure 2](#figure-2-intake-worker-and-disks).
+Provision the worker and attached storage using the [worker and disk reference](#figure-2-intake-worker-and-disks).
 
 Run from **`<prefix>-tier-1/`**:
 

@@ -13,36 +13,21 @@ Scope: Keycloak's files-mode backup after database-only preparation. NetBox and
 Grafana reuse the same code with their owning tier's inputs; they are not extra
 databases created by this figure. Storage is commissioned independently.
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":18,"rankSpacing":24,"padding":10,"wrappingWidth":390,"subGraphTitleMargin":{"top":8,"bottom":16}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart TB
-  subgraph T0["Tier 0"]
-    direction TB
-    subgraph Cluster["Tier 0 Kubernetes / keycloak"]
-      direction LR
-      Backup["File-backup resources<br/>keycloak-db-files<br/>ConfigMap + CronJob<br/>keycloak-db-files-first-&lt;revision&gt;<br/>Initial verification Job<br/>Existing PVC: keycloak-db-backups"]
-      Database[("keycloak-db / PostgreSQL x3<br/>Prepared live block PVCs<br/>Not NAS storage")]
-      Backup -->|Request base backup / mTLS| Database
-    end
-    NAS[("Existing NAS / private backup export<br/>pending / completed file sets")]
-    PVE["Existing Proxmox/Ceph<br/>Live database block volumes"]
-    Backup -->|Verified files / NFS CSI mount| NAS
-    Database -. Live volume attachment .-> PVE
-  end
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  class Backup,PVE control
-  class Database,NAS data
-  classDef kubernetes fill:#e8eef6,stroke:#6b83a3,color:#263d59
-  class Cluster kubernetes
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  class T0 tier0
-```
+<a id="reference-what-runs-in-the-selected-backup-path"></a>
 
-*Figure: A scheduled backup Job reads the existing database over mTLS and writes verified files
-to a separate NAS claim. Live database volumes stay on Proxmox/Ceph block storage.*
+| Scope | Named elements |
+| --- | --- |
+| Tier 0 › Tier 0 Kubernetes / keycloak | File-backup resources · keycloak-db-files · ConfigMap + CronJob · keycloak-db-files-first-&lt;revision&gt; · Initial verification Job · Existing PVC: keycloak-db-backups<br>keycloak-db / PostgreSQL x3 · Prepared live block PVCs · Not NAS storage |
+| Tier 0 | Existing NAS / private backup export · pending / completed file sets<br>Existing Proxmox/Ceph · Live database block volumes |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| File-backup resources · keycloak-db-files · ConfigMap + CronJob · keycloak-db-files-first-&lt;revision&gt; · Initial verification Job · Existing PVC: keycloak-db-backups | Request base backup / mTLS → | keycloak-db / PostgreSQL x3 · Prepared live block PVCs · Not NAS storage |
+| File-backup resources · keycloak-db-files · ConfigMap + CronJob · keycloak-db-files-first-&lt;revision&gt; · Initial verification Job · Existing PVC: keycloak-db-backups | Verified files / NFS CSI mount → | Existing NAS / private backup export · pending / completed file sets |
+| keycloak-db / PostgreSQL x3 · Prepared live block PVCs · Not NAS storage | Live volume attachment ⇢ | Existing Proxmox/Ceph · Live database block volumes |
+
+A scheduled backup Job reads the existing database over mTLS and writes verified files
+to a separate NAS claim. Live database volumes stay on Proxmox/Ceph block storage.
 
 **IaC + commissioned storage:** Tier 0 [product inputs](../../../../tier-0/ansible/group_vars/control_applications.yml.example)
 and [backup invocation](../../../../tier-0/ansible/roles/control_applications/tasks/database-files.yml)

@@ -11,8 +11,9 @@ The main path creates a Tier 2 policy proxy/cache; an existing approved proxy or
 On the `external_edge` network, `cache-1` and `cache-2` each run **Squid** and **keepalived**.
 Keepalived advertises the VIP from one member at a time and tracks its local Squid service.
 Each Squid instance uses its own `scsi1` volume at `/var/spool/squid` and retrieves from approved upstreams.
-Select the figure to open the full-size SVG. Review the [typed realization](../../../architecture/models/software-intake/SoftwareIntakeProductArchitecture.sysml),
-the [editable SkyView layout](../../04-development/skyview.md) and the [November 27 realization figure](https://github.com/Rexus/homelab/blob/f69366a60e9c97d07e34c0b159f9cf1ca28b3915/architecture/generated/software-intake/solution/SoftwareIntakeSolutionDesign.svg).
+Select the figure to open the full-size SVG.
+In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/models/software-intake/SoftwareIntakeProductArchitecture.sysml)
+and select **Stage 1 | Software Intake reference deployment**.
 
 **IaC:** Tier 2 [cache inputs](../../../tier-2/terraform/deployments/cache/terraform.tfvars.example)
 and [cache recipe](../../../tier-2/ansible/playbooks/deployment/outbound-cache.yml).

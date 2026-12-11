@@ -11,43 +11,6 @@ The [cryptography overview](README.md#completed-design) owns the cross-tier trus
 map, including optional application and lab authorities. This view expands the
 two Tier 0 issuers under the infrastructure root.
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":20,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":4,"bottom":12}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart BT
-  subgraph T0["Tier 0"]
-    direction BT
-    Identity["Identity issuing CA<br/>Directory authority"]
-    Infrastructure["Infrastructure issuing CA<br/>Independent runtime"]
-    Hosts["Host / identity certificates"]
-    Services["Infrastructure certificates"]
-    Identity -->|Issue| Hosts
-    Infrastructure -->|Issue| Services
-  end
-  Root["Offline root CA<br/>Independent custody"]
-  Root -. Authorized subordinate signing .-> Identity
-  Root -. Authorized subordinate signing .-> Infrastructure
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef controlHeading fill:#e2f3ed,stroke:#e2f3ed,color:#173f36
-  classDef custody fill:#fff2d1,stroke:#926820,color:#584013
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  class Root custody
-  class Services,Hosts services
-  class Identity,Infrastructure control
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  class T0 tier0
-  classDef tier0Heading fill:#c8c8c8,stroke:#c8c8c8,color:#262626
-```
-*Figure: Authorized subordinate signing; no network route. The offline root authorizes two sibling
-issuers. Upward arrows represent certificate signing, so neither routine issuance nor shared root
-trust grants access to the other issuer.*
-
-These arrows represent certificate signing, not network connections. The directory
-pair replicates one identity CA; it does not create an unrelated issuer per host.
-External signing uses FreeIPA's two-phase CA installation interface. [1]
-The infrastructure portal manages infrastructure-issuer records; sharing a root
-does not combine FreeIPA's certificate inventory or administration with that portal.
-
 <a id="offline-ceremony-design-view"></a>
 
 [![OpenXPKI and FreeIPA subordinate requests, manual ORCA custody, and public-object publication](../../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg)](../../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg)
@@ -59,6 +22,35 @@ The [native ceremony model](../../../../architecture/models/trust/HomelabOffline
 binds the reference authorities and the approval, signing and recipient checks. See the
 [signing exchange sequence](#figure-root-signing-exchange) for order, separate issuer publication and
 independent relying-party trust verification.
+In SkyView, open [HomelabOfflineCertificateAuthority.sysml](../../../../architecture/models/trust/HomelabOfflineCertificateAuthority.sysml)
+and select **Trust | Offline CA ceremony**.
+
+<details>
+<summary>Issuer trust hierarchy and the consumers each authority signs for</summary>
+
+<a id="reference-trust-hierarchy"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Tier 0 | Identity issuing CA · Directory authority<br>Infrastructure issuing CA · Independent runtime<br>Host / identity certificates<br>Infrastructure certificates |
+| Ungrouped | Offline root CA · Independent custody |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Identity issuing CA · Directory authority | Issue → | Host / identity certificates |
+| Infrastructure issuing CA · Independent runtime | Issue → | Infrastructure certificates |
+| Offline root CA · Independent custody | Authorized subordinate signing ⇢ | Identity issuing CA · Directory authority<br>Infrastructure issuing CA · Independent runtime |
+*Figure: Authorized subordinate signing; no network route. The offline root authorizes two sibling
+issuers. Upward arrows represent certificate signing, so neither routine issuance nor shared root
+trust grants access to the other issuer.*
+
+</details>
+
+These arrows represent certificate signing, not network connections. The directory
+pair replicates one identity CA; it does not create an unrelated issuer per host.
+External signing uses FreeIPA's two-phase CA installation interface. [1]
+The infrastructure portal manages infrastructure-issuer records; sharing a root
+does not combine FreeIPA's certificate inventory or administration with that portal.
 
 ## Contents
 
@@ -106,39 +98,26 @@ a private signing key; encrypted backup archives follow a separate recovery path
 
 <a id="figure-root-signing-exchange"></a>
 
-```mermaid
-%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px","actorBkg":"#edf0f3","actorBorder":"#697682","actorTextColor":"#293642","signalColor":"#627581","signalTextColor":"#1f2937","labelBoxBkgColor":"#fff2d1","labelBoxBorderColor":"#926820","labelTextColor":"#584013","loopTextColor":"#584013","noteBkgColor":"#fff2d1","noteBorderColor":"#926820","noteTextColor":"#584013"},"sequence":{"wrap":true,"actorMargin":32,"width":185,"messageMargin":18,"mirrorActors":false}}}%%
-sequenceDiagram
-  participant Issuer as Online issuer
-  participant Custodian as Custodian
-  participant Root as Offline root
-  participant Publication as Public-object endpoint
-  participant Client as Relying client
-  rect rgb(252, 235, 220)
-    Issuer->>Issuer: Keep private key locally, create public CSR
-    Issuer-->>Custodian: Public CSR and recorded key hash
-  end
-  rect rgb(255, 242, 209)
-    Custodian->>Root: Transfer and approve public CSR
-    Root->>Root: Unlock original state, authorize signing
-    Note over Root: Private root key stays offline
-    Root-->>Custodian: Issuer certificate, root certificate / CRL
-  end
-  rect rgb(231, 240, 252)
-    Custodian->>Issuer: Install signed issuer certificate and root trust
-    Custodian->>Publication: Transfer public root certificate / CRL
-    Issuer->>Publication: Publish issuer certificate / signed issuer CRL
-    Custodian->>Client: Distribute accepted root trust and fingerprint
-    Client->>Publication: Fetch public certificates / CRLs
-    Publication-->>Client: Public certificates / signed CRLs
-    Client->>Client: Verify trust and signatures
-  end
-```
+<a id="reference-what-leaves-the-offline-root"></a>
 
-*Figure: Offline authorization followed by public trust distribution. The custodian transfers
+1. **Online issuer → Online issuer** — Keep private key locally, create public CSR
+1. **Online issuer ⇢ Custodian** — Public CSR and recorded key hash
+1. **Custodian → Offline root** — Transfer and approve public CSR
+1. **Offline root → Offline root** — Unlock original state, authorize signing
+1. **Note for Offline root** — Private root key stays offline
+1. **Offline root ⇢ Custodian** — Issuer certificate, root certificate / CRL
+1. **Custodian → Online issuer** — Install signed issuer certificate and root trust
+1. **Custodian → Public-object endpoint** — Transfer public root certificate / CRL
+1. **Online issuer → Public-object endpoint** — Publish issuer certificate / signed issuer CRL
+1. **Custodian → Relying client** — Distribute accepted root trust and fingerprint
+1. **Relying client → Public-object endpoint** — Fetch public certificates / CRLs
+1. **Public-object endpoint ⇢ Relying client** — Public certificates / signed CRLs
+1. **Relying client → Relying client** — Verify trust and signatures
+
+Offline authorization followed by public trust distribution. The custodian transfers
 public requests/results; the arrows do not introduce a network route to the root. Both private
 signing keys stay with their owners. An independently encrypted root backup is separate recovery
-custody, not public key distribution.*
+custody, not public key distribution.
 
 The reference maps these roles to ORCA, the protected controller and `ca-1`'s publication endpoint.
 Issuer and publication are separate responsibilities even when they share that initial host.
@@ -147,37 +126,19 @@ supplies the signed issuer certificate; the deployment then publishes `root.cer`
 
 ### Routine online issuance
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":20,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":4,"bottom":12}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  subgraph Authority["Tier 0"]
-    direction LR
-    Portal["Operator portal"]
-    Bridge["Optional adapter<br/>Qualified integration"]
-    Issuer["Issuance policy<br/>and lifecycle"]
-    Keys["Signing provider<br/>Selected custody"]
-    Records[("Issuer records")]
-    Publication["Trust-object endpoint<br/>Certificates / CRLs"]
-    Portal -->|Authorized workflow| Issuer
-    Bridge -->|Authenticated RPC| Issuer
-    Issuer -->|Permitted signing| Keys
-    Issuer -->|Persist| Records
-    Issuer -->|Publish signed objects| Publication
-  end
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef custody fill:#fff2d1,stroke:#926820,color:#584013
-  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  class Authority tier0
-  class Portal,Issuer control
-  class Bridge,Publication services
-  class Keys custody
-  class Records data
-  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-```
+<a id="reference-routine-online-issuance"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Tier 0 | Operator portal<br>Optional adapter · Qualified integration<br>Issuance policy · and lifecycle<br>Signing provider · Selected custody<br>Issuer records<br>Trust-object endpoint · Certificates / CRLs |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Operator portal | Authorized workflow → | Issuance policy · and lifecycle |
+| Optional adapter · Qualified integration | Authenticated RPC → | Issuance policy · and lifecycle |
+| Issuance policy · and lifecycle | Permitted signing → | Signing provider · Selected custody |
+| Issuance policy · and lifecycle | Persist → | Issuer records |
+| Issuance policy · and lifecycle | Publish signed objects → | Trust-object endpoint · Certificates / CRLs |
 *Figure: Portal and adapter requests enter issuer policy from the left. The issuer uses its selected
 key provider, retains records and publishes signed trust objects through separate output contracts.*
 
@@ -186,23 +147,16 @@ authorized leaf request; an operator portal and an automated adapter both reach
 issuer policy through their selected interface. The adapter is optional, separately
 qualified integration work, not an endpoint supplied by the baseline portal installer.
 
-```mermaid
-sequenceDiagram
-  participant Client as Certificate consumer
-  participant Entry as Portal or enrollment adapter
-  participant Issuer as Infrastructure issuer
-  participant Provider as Signing provider
-  rect rgba(57, 115, 102, 0.12)
-  Client->>Entry: Authenticated request and public-key CSR
-  Entry->>Issuer: Request through authorized interface
-  Issuer->>Issuer: Check identity, names, profile and required approval
-  Issuer->>Provider: Sign using approved issuer key
-  Provider-->>Issuer: Signature or explicit error
-  Issuer->>Issuer: Retain issuance and workflow records
-  Issuer-->>Entry: Issued certificate and chain, or failure
-  Entry-->>Client: Enrollment result
-  end
-```
+<a id="reference-routine-online-issuance-2"></a>
+
+1. **Certificate consumer → Portal or enrollment adapter** — Authenticated request and public-key CSR
+1. **Portal or enrollment adapter → Infrastructure issuer** — Request through authorized interface
+1. **Infrastructure issuer → Infrastructure issuer** — Check identity, names, profile and required approval
+1. **Infrastructure issuer → Signing provider** — Sign using approved issuer key
+1. **Signing provider ⇢ Infrastructure issuer** — Signature or explicit error
+1. **Infrastructure issuer → Infrastructure issuer** — Retain issuance and workflow records
+1. **Infrastructure issuer ⇢ Portal or enrollment adapter** — Issued certificate and chain, or failure
+1. **Portal or enrollment adapter ⇢ Certificate consumer** — Enrollment result
 *Figure: The consumer receives a certificate only after issuer authorization and successful signing;
 the root key is absent from this routine workflow.*
 

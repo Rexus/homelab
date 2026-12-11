@@ -1,6 +1,6 @@
 # Proxmox VMID naming convention
 
-![T C NN: tier, category and instance, with category zero reserved in every guest allocation group](vmid-convention.svg)
+[T C NN: tier, category and instance, with category zero reserved in every guest allocation group](vmid-convention.svg)
 
 VMIDs group guests by tier or allocation purpose, category and instance. The reference
 uses **`T C NN`**. Tier 0 omits its leading zero and uses the same categories as the other guest groups.

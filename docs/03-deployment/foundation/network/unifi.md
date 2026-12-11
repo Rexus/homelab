@@ -9,21 +9,19 @@ The [native network-admission requirement](../../../../architecture/models/platf
 for UniFi rules. This setup example describes zone membership; the procedure applies a
 new-connection permission only after approving the exact source, destination and listener.
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":20,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":4,"bottom":12}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart TB
-  Admin["Local privileged<br/>workstation"] --> Controller["Gateway / independent<br/>Network application"]
-  Controller --> Switch["Adopted switch<br/>Optional APs"]
-  Switch --> Hosts["Proxmox management<br/>Guest trunks"]
-  Switch --> Clients["Separate ordinary-client<br/>networks"]
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  class Admin,Clients actor
-  class Controller,Switch,Hosts control
-```
+<a id="reference-unifi-zone-firewall"></a>
 
-**Manual:** **Figure 1: Network commissioning path.** Controller adoption precedes switch-port and
+| Scope | Named elements |
+| --- | --- |
+| Ungrouped | Local privileged · workstation<br>Gateway / independent · Network application<br>Adopted switch · Optional APs<br>Proxmox management · Guest trunks<br>Separate ordinary-client · networks |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Local privileged · workstation | → | Gateway / independent · Network application |
+| Gateway / independent · Network application | → | Adopted switch · Optional APs |
+| Adopted switch · Optional APs | → | Proxmox management · Guest trunks<br>Separate ordinary-client · networks |
+
+**Manual:** **Reference 1. Network commissioning path.** Controller adoption precedes switch-port and
 VLAN/firewall configuration, establishing the host and client attachments used below.
 The [network inputs](../../../../shared/config/platform.tfvars) are references consumed by guest IaC,
 not a UniFi controller or switch installer. Ordinary clients remain Tier 2 / Edge;

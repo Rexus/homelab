@@ -6,14 +6,25 @@ This differs from ephemeral CI build pods and ordinary application delivery.
 
 <a id="figure-lab-ownership"></a>
 
-![Tenant access from the left of Tier 2 with protected lifecycle execution below](../../diagrams/lab-ownership.svg)
+[![Private Lab application ingress, namespace and delivery boundary](../../../../architecture/generated/service-access/PrivateLabApplication.svg)](../../../../architecture/generated/service-access/PrivateLabApplication.svg)
 
-*Figure: Tenant access ends at the allocated Kubernetes API. Tier 0 execution provisions and maintains
+*Figure: The approved private ingress reaches the scoped application inside its Lab namespace. The lifecycle reference shows the distinct protected path for provisioning the cluster.*
+In SkyView, open [HomelabAccessProductArchitecture.sysml](../../../../architecture/models/service-access/HomelabAccessProductArchitecture.sysml)
+and select **Private Lab Application**.
+
+<details>
+<summary>Tenant API, cluster lifecycle and protected execution responsibilities</summary>
+
+[Tenant access from the left of Tier 2 with protected lifecycle execution below](../../diagrams/lab-ownership.svg)
+
+Tenant access ends at the allocated Kubernetes API. Tier 0 execution provisions and maintains
 the node VMs while the tenant manages workloads inside them. The API arrow reaches the project listener;
-the lifecycle arrow reaches the node-VM scope of protected execution.*
+the lifecycle arrow reaches the node-VM scope of protected execution.
 [Editable figure](../../diagrams/lab-ownership.svg).
 
-The figure separates using a cluster from creating or replacing it. The lifecycle
+</details>
+
+The lifecycle reference separates using a cluster from creating or replacing it. The lifecycle
 arrow names privileged operations; it does not grant tenants a return administrative path.
 VM hosting does not establish a dedicated physical failure domain.
 

@@ -8,48 +8,22 @@ identity, segmented reads and the accepted-record durability contract.
 
 ## Choose the protection boundary
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":20,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":4,"bottom":12}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  subgraph T0["Tier 0"]
-    direction LR
-    subgraph Intake["Collector runtime / outside Kubernetes"]
-      direction TB
-      Receiver["Authenticated append intake"]
-      Local[("Local evidence disk")]
-      Receiver --> Local
-    end
-    subgraph Protection["Independent storage and recovery custody"]
-      direction TB
-      subgraph Storage["A / NAS archive custody"]
-        direction TB
-        NAS[("A: NAS archive<br/>Storage-owned snapshots")]
-      end
-      subgraph Recovery["Independent recovery custody"]
-        Copies["Off-device / off-site copies<br/>Portable reader kit<br/>Separately held keys"]
-      end
-      Storage -->|Backup| Recovery
-    end
-    Intake -->|Verified checkpoints| Protection
-  end
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  classDef custody fill:#fff2d1,stroke:#926820,color:#584013
-  class Storage,Protection boundary
-  class Local,NAS data
-  class Recovery,Copies custody
-  classDef kubernetes fill:#e8eef6,stroke:#6b83a3,color:#263d59
-  classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
-  class Intake runtime
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  class T0 tier0
-```
+<a id="reference-choose-the-protection-boundary"></a>
 
-*Figure: Choice A publishes verified checkpoints left-to-right into independent NAS custody.
-The backup branch preserves a recovery copy under separate custody beneath the archive.*
+| Scope | Named elements |
+| --- | --- |
+| Tier 0 › Collector runtime / outside Kubernetes | Authenticated append intake<br>Local evidence disk |
+| Tier 0 › Independent storage and recovery custody › A / NAS archive custody | A: NAS archive · Storage-owned snapshots |
+| Tier 0 › Independent storage and recovery custody › Independent recovery custody | Off-device / off-site copies · Portable reader kit · Separately held keys |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Authenticated append intake | → | Local evidence disk |
+| A / NAS archive custody | Backup → | Independent recovery custody |
+| Collector runtime / outside Kubernetes | Verified checkpoints → | Independent storage and recovery custody |
+
+Choice A publishes verified checkpoints left-to-right into independent NAS custody.
+The backup branch preserves a recovery copy under separate custody beneath the archive.
 
 The receiver publishes portable records to an archive outside its own runtime.
 In the pictured NAS choice, storage-owned snapshots preserve checkpoints against

@@ -29,12 +29,14 @@ class RepositoryStorageInputs(unittest.TestCase):
         self.assertEqual(defaults["delivery_platform_spinnaker_backup_backend"], "s3")
         self.assertEqual(example["delivery_platform_spinnaker_backup_backend"], "filesystem")
         guide = (UPSTREAM / "docs/03-deployment/stage-07-delivery/step-2b-spinnaker.md").read_text()
-        diagram = guide.split("```mermaid", 1)[1].split("```", 1)[0]
-        self.assertIn("Existing NAS", diagram)
-        self.assertIn("Independent restic repository", diagram)
+        self.assertIn('SpinnakerRuntimeAndRecovery.svg', guide)
+        reference = guide.split('id="reference-expected-outcome-spinnaker-with-file-backups"', 1)[1]
+        reference = reference.split('</details>', 1)[0]
+        self.assertIn('Existing NAS', reference)
+        self.assertIn('Independent restic repository', reference)
         self.assertIn("`filesystem_claim`", guide)
         self.assertIn("`delivery_platform_spinnaker_backup_`", guide)
-        self.assertNotIn("S3-compatible", diagram)
+        self.assertNotIn("S3-compatible", reference)
 
 
 @unittest.skipUnless(NATIVE, "Requires native Ansible")

@@ -20,38 +20,22 @@ Applications keep their own release and recovery checks after the controller is 
 
 [D-041](../../07-decisions/README.md#d-041) selects the [Flux and Spinnaker delivery route](../../../architecture/generated/software-delivery/TierOneDeliveryAuthority.svg). The [delivery reference model](../../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml) captures Argo CD as a separately qualified alternative for an explicitly selected scope. Transfer runtime ownership before it takes over the same resources.
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":18,"rankSpacing":18,"padding":10,"subGraphTitleMargin":{"top":6,"bottom":16}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  Admin["Authorized Tier 1<br/>operators"]
-  subgraph T1["Tier 1"]
-    subgraph Cluster["Tier 1 Kubernetes / namespace argocd"]
-      Controller["argocd / Helm release<br/>argocd-server / private HTTPS"]
-      Policy["platform AppProject<br/>Exact sources / local namespaces<br/>Default project denied"]
-      Targets["Allowed local namespaces<br/>Separate application sync"]
-      Controller ~~~ Policy
-      Controller -->|Namespace-scoped delivery| Targets
-    end
-  end
-  Source["Approved bootstrap source<br/>Read-only Git access"]
-  Admin -->|Private HTTPS / SSO| Controller
-  Controller -->|HTTPS source reads| Source
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef kubernetes fill:#e8eef6,stroke:#6b83a3,color:#263d59
-  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
-  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
-  class Admin,Source actor
-  class Controller,Targets services
-  class Cluster kubernetes
-  class T1 tier1
-  classDef policy fill:#f4dce9,stroke:#955076,color:#57253f,stroke-dasharray:3 3
-  class Policy policy
-```
+<a id="reference-expected-outcome-scoped-application-gitops"></a>
 
-**IaC:** *Figure: Argo CD reads approved sources and delivers only into selected local namespaces. The installer
+| Scope | Named elements |
+| --- | --- |
+| Ungrouped | Authorized Tier 1 · operators<br>Approved bootstrap source · Read-only Git access |
+| Tier 1 › Tier 1 Kubernetes / namespace argocd | argocd / Helm release · argocd-server / private HTTPS<br>platform AppProject · Exact sources / local namespaces · Default project denied<br>Allowed local namespaces · Separate application sync |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| argocd / Helm release · argocd-server / private HTTPS | Namespace-scoped delivery → | Allowed local namespaces · Separate application sync |
+| Authorized Tier 1 · operators | Private HTTPS / SSO → | argocd / Helm release · argocd-server / private HTTPS |
+| argocd / Helm release · argocd-server / private HTTPS | HTTPS source reads → | Approved bootstrap source · Read-only Git access |
+
+**IaC:** Argo CD reads approved sources and delivers only into selected local namespaces. The installer
 creates its policy; the bounded application and recovery tests establish whether delivery is accepted. The
-[stage runtime](README.md) retains the network placement.*
+[stage runtime](README.md) retains the network placement.
 Tier 1's [controller task](../../../tier-1/ansible/roles/delivery_platform/tasks/argocd.yml),
 [native values](../../../tier-1/ansible/roles/delivery_platform/templates/argocd-values.yml.j2) and
 [AppProjects](../../../tier-1/ansible/roles/delivery_platform/templates/argocd-projects.yml.j2), selected through

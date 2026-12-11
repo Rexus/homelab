@@ -63,6 +63,15 @@ acceptance. Runtime enforcement requires the planned assessments.
 
 ## Current verification gates
 
+The current guides display all 36 published SkyView views in their owning reader paths. Each caption
+links the rendering SysML file and names the saved view. The earlier inline diagrams have been
+reconciled to published views, ordered interactions, implementation tables and linked references.
+The pull-request workflow runs the guide check and the pinned native publication freshness check.
+These checks validate design and documentation provenance. Site recovery and commissioning retain
+their separate verification gates.
+
+### Previous figure migration gate
+
 The completed November 27 figure review reconciles 176 source artifacts, including 131 inline Mermaid
 figures. The final pass closes the 77 open register entries and adds 19 focused native views.
 The [figure register](legacy-migration.md#november-27-figure-coverage) records superseding views,

@@ -11,14 +11,14 @@ does not replace that evidence or acquire Tier 0 administrative authority.
 
 ## Flow and interfaces
 
-The [model view of evidence, telemetry and recovery](../../../../architecture/generated/trust-and-evidence/HomelabLoggingAndTelemetry.svg)
-shows the approved-copy and recovery dependencies. The implementation figure and sequences below
-show the selected signal pipelines, scoped query access and optional diagnostic streaming.
+[![Scoped telemetry ingestion and independent Tier 1 storage paths](../../../../architecture/generated/trust-and-evidence/ObservabilitySignalPaths.svg)](../../../../architecture/generated/trust-and-evidence/ObservabilitySignalPaths.svg)
 
-![Telemetry analysis and protected evidence placement](../../diagrams/observability-capabilities.svg)
+*Figure: Tier 1 receives approved telemetry. Metrics reach both stores; logs and traces reach
+OpenSearch through Data Prepper.*
+In SkyView, open [ObservabilityProductArchitecture.sysml](../../../../architecture/models/trust-and-evidence/ObservabilityProductArchitecture.sysml)
+and select **Observability | Approved signal paths**.
 
-*Figure: Tier 1 hosts routine telemetry analysis and live diagnostics. Tier 0 keeps protected original
-evidence and independent health; the request sequence below separates these submission paths.*
+[Cross-tier placement reference](../../diagrams/observability-capabilities.svg) includes the independent health and protected evidence roles. The [evidence and recovery view](../../../../architecture/generated/trust-and-evidence/HomelabLoggingAndTelemetry.svg) follows approved copies and retained records.
 
 Applications and tier-local agents submit approved telemetry to gateways using the
 OpenTelemetry Protocol (OTLP). Separate pipelines route metrics to metrics storage
@@ -27,60 +27,40 @@ service/resource identity, timestamps and request/trace IDs; it does not require
 unrestricted database-to-database access. OTLP does not imply that every backend
 accepts the same protocol. [1][2]
 
-```mermaid
-sequenceDiagram
-  participant Producers as Tier-local applications and agents
-  participant Gateway as Telemetry gateways
-  participant Metrics as Metrics backend
-  participant Search as Log and trace ingestion
-  participant Evidence as Protected evidence intake
-  par Approved telemetry
-    Producers->>Gateway: Authenticated OTLP signals
-    Gateway->>Metrics: Metrics pipeline / selected backend protocol
-    Gateway->>Search: Log and trace processing pipeline
-  and Security and audit
-    Producers->>Evidence: Authenticated security records
-  end
-  Note over Gateway,Search: Diagnostic streaming is a separate interface
-```
+<a id="reference-flow-and-interfaces"></a>
 
-*Figure: Approved telemetry and protected security records take separate routes. This logical
-view groups consumers from every tier; each receiving interface enforces its own contract.*
+1. **In parallel**
+   - **Approved telemetry**
+     1. **Tier-local applications and agents → Telemetry gateways** — Authenticated OTLP signals
+     1. **Telemetry gateways → Metrics backend** — Metrics pipeline / selected backend protocol
+     1. **Telemetry gateways → Log and trace ingestion** — Log and trace processing pipeline
+   - **Security and audit**
+     1. **Tier-local applications and agents → Protected evidence intake** — Authenticated security records
+1. **Note for Telemetry gateways and Log and trace ingestion** — Diagnostic streaming is a separate interface
+
+Approved telemetry and protected security records take separate routes. This logical
+view groups consumers from every tier; each receiving interface enforces its own contract.
 
 Critical syslog and audit submissions from every tier go directly to Tier 0; there is no
 second Tier 1 critical-syslog service. The smaller view below follows an approved
 search copy across that boundary. Search copies cannot be edited back into the
 original archive. [Security logging](01-protected-logging.md) owns that contract.
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":20,"padding":10},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart BT
-  subgraph T1["Tier 1"]
-    Search["Scoped log search"]
-  end
-  subgraph T0["Tier 0"]
-    direction RL
-    Original[("Original evidence")]
-    Projection["Approved projection<br/>Permitted sources / fields"]
-    Original -->|Select permitted fields| Projection
-  end
-  T0 -->|Optional approved copies| T1
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  class Search services
-  class Projection control
-  class Original data
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  class T0 tier0
-  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
-  class T1 tier1
-```
+<a id="reference-flow-and-interfaces-2"></a>
 
-*Figure: Tier 0 selects permitted sources and fields before export. Tier 1 searches the
+| Scope | Named elements |
+| --- | --- |
+| Tier 1 | Scoped log search |
+| Tier 0 | Original evidence<br>Approved projection · Permitted sources / fields |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Original evidence | Select permitted fields → | Approved projection · Permitted sources / fields |
+| Tier 0 | Optional approved copies → | Tier 1 |
+
+Tier 0 selects permitted sources and fields before export. Tier 1 searches the
 derived copy; it has no path to modify or delete original evidence through that interface.
-The inter-tier arrow carries only the approved projection, not unrestricted archive access.*
+The inter-tier arrow carries only the approved projection, not unrestricted archive access.
 
 The Tier 0 [projection writer](../../../../tier-0/ansible/roles/logging_archive/files/logging_projection.py)
 and [export role](../../../../tier-0/ansible/roles/logging_export/tasks/main.yml) implement
@@ -207,6 +187,13 @@ Tier 0 visibility stays usable without Tier 1, OpenSearch or normal SSO.
 Tier 2 normally retains collection during Tier 1 outages, not independent querying or alerts.
 
 ## Read boundaries
+
+[![Authorized Grafana, OpenSearch Dashboards and diagnostic readers](../../../../architecture/generated/trust-and-evidence/ObservabilityReaderPaths.svg)](../../../../architecture/generated/trust-and-evidence/ObservabilityReaderPaths.svg)
+
+*Figure: Metrics, search and native diagnostics use separately approved interfaces. Grafana retains
+its own database.*
+In SkyView, open [ObservabilityProductArchitecture.sysml](../../../../architecture/models/trust-and-evidence/ObservabilityProductArchitecture.sysml)
+and select **Observability | Authorized readers**.
 
 OpenSearch can index approved application logs and scoped security projections.
 The export identity has no Tier 0 write/delete, retention or backup authority.

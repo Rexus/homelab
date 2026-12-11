@@ -13,57 +13,32 @@ they do not prove API readiness or etcd quorum. [1][2]
 
 <a id="figure-1-independent-api-gateways"></a>
 
-![Private Control Kubernetes API Endpoint](../../../../architecture/generated/platform/HomelabPrivateApiEndpoint.svg)
+[![Private Control Kubernetes API Endpoint](../../../../architecture/generated/platform/HomelabPrivateApiEndpoint.svg)](../../../../architecture/generated/platform/HomelabPrivateApiEndpoint.svg)
 
 **Design view:** The private Control API path can traverse either configured gateway VM.
 The realization figure below records example placement. Confirm host independence and
-cluster readiness separately. [SysML source](../../../../architecture/models/platform/HomelabPrivateApiEndpoint.sysml).
+cluster readiness separately.
+In SkyView, open [HomelabPrivateApiEndpoint.sysml](../../../../architecture/models/platform/HomelabPrivateApiEndpoint.sysml)
+and select **Private Control Kubernetes API Endpoint**.
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":18,"rankSpacing":20,"padding":10,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  Operator["Privileged client<br/>Private API access"]
-  subgraph T0["Tier 0"]
-    direction TB
-    subgraph ManagementNetwork["Management Network / management"]
-      VIP["Control API VIP<br/>TCP 6443 / TLS passthrough"]
-      subgraph Gateways["API Gateway Hosts"]
-        direction TB
-        subgraph A["pve01"]
-          G1["api-gw-1<br/>HAProxy / Keepalived"]
-        end
-        subgraph B["pve02"]
-          G2["api-gw-2<br/>HAProxy / Keepalived"]
-        end
-      end
-    end
-    subgraph ControlNetwork["Control Cluster Network / control_cluster"]
-      Backend["Planned control planes<br/>Separate deployment"]
-    end
-    VIP -. Active owner .-> Gateways
-    G1 -->|TCP 6443| Backend
-    G2 -->|TCP 6443| Backend
-  end
-  Operator -->|Private API| VIP
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
-  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
-  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
-  class A,B runtime
-  class Operator,Backend actor
-  classDef traffic fill:#d8cbb9,stroke:#83715a,color:#352a1e
-  class VIP traffic
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  class T0 tier0
-  classDef zoneControl fill:#c9e0d5,stroke:#397366,color:#173f36
-  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
-  class ManagementNetwork,ControlNetwork network
-  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  class Gateways group
-```
+<a id="reference-private-kubernetes-api-endpoint"></a>
 
-**IaC:** **Figure 1: Independent API gateways.** [Gateway VM inputs](../../../../tier-0/terraform/deployments/cluster-endpoint/terraform.tfvars.example)
+| Scope | Named elements |
+| --- | --- |
+| Ungrouped | Privileged client · Private API access |
+| Tier 0 › Management Network / management | Control API VIP · TCP 6443 / TLS passthrough |
+| Tier 0 › Management Network / management › API Gateway Hosts › pve01 | api-gw-1 · HAProxy / Keepalived |
+| Tier 0 › Management Network / management › API Gateway Hosts › pve02 | api-gw-2 · HAProxy / Keepalived |
+| Tier 0 › Control Cluster Network / control_cluster | Planned control planes · Separate deployment |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Control API VIP · TCP 6443 / TLS passthrough | Active owner ⇢ | API Gateway Hosts |
+| api-gw-1 · HAProxy / Keepalived | TCP 6443 → | Planned control planes · Separate deployment |
+| api-gw-2 · HAProxy / Keepalived | TCP 6443 → | Planned control planes · Separate deployment |
+| Privileged client · Private API access | Private API → | Control API VIP · TCP 6443 / TLS passthrough |
+
+**IaC:** **Reference 1. Independent API gateways.** [Gateway VM inputs](../../../../tier-0/terraform/deployments/cluster-endpoint/terraform.tfvars.example)
 create `api-gw-1` and `api-gw-2`; [endpoint inputs](../../../../tier-0/ansible/group_vars/cluster_endpoint.yml.example)
 and the [recipe](../../../../tier-0/ansible/playbooks/deployment/cluster-endpoint.yml) install the two native proxies
 and one selected VIP. Existing hypervisors and planned cluster addresses are context, not created

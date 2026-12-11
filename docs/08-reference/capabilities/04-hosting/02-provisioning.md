@@ -4,25 +4,22 @@ Tier 0 owns the hardware-facing control plane. Workload owners describe what
 they need; Tier 0 controls how infrastructure operations are authorized and run.
 This applies across all tiers, not only to the machines hosting Tier 0 itself.
 
-```mermaid
-sequenceDiagram
-  actor Operator as Authorized operator
-  participant Execute as Protected execution host
-  participant State as Owning tier inputs / state
-  participant Platform as Proxmox / guests
-  Operator->>Execute: Select accepted code and deployment scope
-  Execute->>State: Read definitions and existing resource bindings
-  Execute->>Platform: Inspect resources and prepare plan
-  Execute-->>Operator: Proposed changes
-  Operator->>Execute: Accept reviewed scope
-  Execute->>Platform: Apply scoped infrastructure changes
-  Execute->>State: Record resulting resource bindings
-  Execute->>Platform: Configure guests with selected Ansible recipe
-  Execute-->>Operator: Results and verification evidence
-```
+<a id="reference-infrastructure-control"></a>
 
-*Figure: Current operator execution uses protected credentials with the owning tier's inputs and
-state. Infrastructure creation and guest configuration are separate parts of the same workflow.*
+**Human role** — Authorized operator.
+
+1. **Authorized operator → Protected execution host** — Select accepted code and deployment scope
+1. **Protected execution host → Owning tier inputs / state** — Read definitions and existing resource bindings
+1. **Protected execution host → Proxmox / guests** — Inspect resources and prepare plan
+1. **Protected execution host ⇢ Authorized operator** — Proposed changes
+1. **Authorized operator → Protected execution host** — Accept reviewed scope
+1. **Protected execution host → Proxmox / guests** — Apply scoped infrastructure changes
+1. **Protected execution host → Owning tier inputs / state** — Record resulting resource bindings
+1. **Protected execution host → Proxmox / guests** — Configure guests with selected Ansible recipe
+1. **Protected execution host ⇢ Authorized operator** — Results and verification evidence
+
+Current operator execution uses protected credentials with the owning tier's inputs and
+state. Infrastructure creation and guest configuration are separate parts of the same workflow.
 
 The execution host may be an independent workstation, a bootstrap VM or a protected
 runner. Its credentials determine infrastructure authority; the selected repository
@@ -85,34 +82,33 @@ defines the bootstrap and runner handover sequence.
 their own clusters. Infrastructure Control protects VM creation, sizing and retirement and publishes
 the mandatory template baseline. The [native change model](../../../../architecture/models/change-management/HomelabChangeFunctionalArchitecture.sysml)
 owns admission, apply and refusal. The sequence below shows those branches and the scoped response.
+In SkyView, open [PlatformLogicalArchitecture.sysml](../../../../architecture/models/platform/PlatformLogicalArchitecture.sysml)
+and select **Shared Platform | Delegated VM lifecycle authority**.
 
 The target capability is **Tier 2 self-service through Tier 0-owned automation**.
 Tier 0 operators enable and configure the provisioning service in their own
 GitOps definitions. Tier 2 users may then request approved VM creation and
 updates without administering the infrastructure or changing the controller.
 
-```mermaid
-sequenceDiagram
-  actor Request as Tier 2 requester
-  participant Policy as Tier 0 request policy
-  participant Execute as Protected executor
-  participant Platform as Infrastructure APIs
-  Request->>Policy: Bounded create or update request
-  Policy->>Policy: Authorize caller and validate requested scope
-  alt Rejected or incomplete request
-    Policy-->>Request: Refuse the operation
-  else Accepted operation
-    Policy->>Execute: Accepted bounded operation
-    Execute->>Execute: Select scoped credentials and tier-owned state
-    Execute->>Platform: Authorized resource changes
-    Platform-->>Execute: Operation result
-    Execute-->>Request: Result within the granted scope
-  end
-  Note over Policy,Platform: Proposed delegation service<br/>Project integration, not a supplied controller
-```
+<a id="reference-delegated-provisioning"></a>
 
-*Figure: Proposed delegation admits bounded requests before protected execution can reach infrastructure
-APIs. The requester receives project-scoped status, never execution credentials or raw state.*
+**Human role** — Tier 2 requester.
+
+1. **Tier 2 requester → Tier 0 request policy** — Bounded create or update request
+1. **Tier 0 request policy → Tier 0 request policy** — Authorize caller and validate requested scope
+1. **Alternative paths**
+   - **Rejected or incomplete request**
+     1. **Tier 0 request policy ⇢ Tier 2 requester** — Refuse the operation
+   - **Accepted operation**
+     1. **Tier 0 request policy → Protected executor** — Accepted bounded operation
+     1. **Protected executor → Protected executor** — Select scoped credentials and tier-owned state
+     1. **Protected executor → Infrastructure APIs** — Authorized resource changes
+     1. **Infrastructure APIs ⇢ Protected executor** — Operation result
+     1. **Protected executor ⇢ Tier 2 requester** — Result within the granted scope
+1. **Note for Tier 0 request policy and Infrastructure APIs** — Proposed delegation service<br>Project integration, not a supplied controller
+
+Proposed delegation admits bounded requests before protected execution can reach infrastructure
+APIs. The requester receives project-scoped status, never execution credentials or raw state.
 
 Arrows show the request contract, not a dependency on Tier 2 for control-plane
 operation. No implementation or request API is shipped yet.

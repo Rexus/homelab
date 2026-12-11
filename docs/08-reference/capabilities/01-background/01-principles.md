@@ -7,28 +7,21 @@ credential protection and retained evidence support that decision; none replaces
 
 ## A request crosses several boundaries
 
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  Subject["User / workload"] -->|Request| Resource["Resource<br/>local authorization"]
-  Resource ~~~ Identity
-  Resource ~~~ Policy
-  Identity["Identity authority"] -.->|Authenticated identity| Resource
-  Policy["Network policy"] -.->|Restricts path| Resource
-  Resource -->|Evidence| Evidence["Protected records"]
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  class Subject actor
-  class Resource,Identity control
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  class Evidence data
-  classDef policy fill:#f4dce9,stroke:#955076,color:#57253f,stroke-dasharray:3 3
-  class Policy policy
-```
+<a id="reference-a-request-crosses-several-boundaries"></a>
 
-*Figure 1 - A request reaches a resource through a constrained path; the resource authorizes it and records
-evidence.*
+| Scope | Named elements |
+| --- | --- |
+| Ungrouped | User / workload<br>Resource · local authorization<br>Identity authority<br>Network policy<br>Protected records |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| User / workload | Request → | Resource · local authorization |
+| Identity authority | Authenticated identity ⇢ | Resource · local authorization |
+| Network policy | Restricts path ⇢ | Resource · local authorization |
+| Resource · local authorization | Evidence → | Protected records |
+
+A request reaches a resource through a constrained path; the resource authorizes it and records
+evidence.
 
 The [native operating concern](../../../../architecture/models/HomelabConcept.sysml) connects
 [network admission](../../../../architecture/models/platform/HomelabNetworkPolicy.sysml),

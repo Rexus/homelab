@@ -10,53 +10,29 @@ when the website needs a new pool.
 
 ## Expected outcome: edge pool
 
-![Public Edge Reference Deployment](../../../../architecture/generated/service-access/PublicEdgeReference.svg)
+[![Public Edge Reference Deployment](../../../../architecture/generated/service-access/PublicEdgeReference.svg)](../../../../architecture/generated/service-access/PublicEdgeReference.svg)
 
 **Design view:** One configured listener VIP reaches an approved origin through the HAProxy/Keepalived
-pool. The deployment figure below describes the full configured VIP set and
-its placement assumptions. [SysML source](../../../../architecture/models/service-access/HomelabAccessProductArchitecture.sysml).
+pool. The deployment table below lists the configured VIP set and placement assumptions.
+In SkyView, open [HomelabAccessProductArchitecture.sysml](../../../../architecture/models/service-access/HomelabAccessProductArchitecture.sysml)
+and select **Public Edge Reference Deployment**.
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":12,"padding":12,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  Clients["Approved clients<br/>External / internal"]
-  subgraph T2["Tier 2"]
-    direction LR
-    subgraph Zone["Edge Network / external_edge"]
-      direction LR
-      VIP{{"Configured VIP set<br/>Preferred owners / failover"}}
-      subgraph Pool["Edge Services"]
-        direction TB
-        A["lb-1<br/>HAProxy / keepalived"]
-        B["lb-2<br/>HAProxy / keepalived"]
-        C["lb-3<br/>HAProxy / keepalived"]
-        A ~~~ B ~~~ C
-      end
-      VIP -. Address ownership .-> Pool
-    end
-  end
-  Backends["Approved origins<br/>After listener configuration"]
-  Clients -->|Selected published listeners| VIP
-  Pool -->|Configured backend TLS| Backends
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
-  classDef edge fill:#fce8ec,stroke:#9b4d67,color:#502638
-  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
-  classDef replicas fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  classDef zoneEdge fill:#fff0f3,stroke:#9b4d67,color:#502638
-  class A,B,C edge
-  class Clients,Backends actor
-  class Pool replicas
-  classDef traffic fill:#d8cbb9,stroke:#83715a,color:#352a1e
-  class VIP traffic
-  classDef tier2 fill:#f2f2f2,stroke:#a6a6a6,color:#404040
-  class T2 tier2
-  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
-  class Zone network
-```
+<a id="reference-expected-outcome-edge-pool"></a>
 
-**IaC:** *Figure: Three edge VMs manage the selected VIPs. Client and origin traffic becomes available only after
-listeners, verified backend TLS and network policy are configured.*
+| Scope | Named elements |
+| --- | --- |
+| Ungrouped | Approved clients · External / internal<br>Approved origins · After listener configuration |
+| Tier 2 › Edge Network / external_edge | Configured VIP set · Preferred owners / failover |
+| Tier 2 › Edge Network / external_edge › Edge Services | lb-1 · HAProxy / keepalived<br>lb-2 · HAProxy / keepalived<br>lb-3 · HAProxy / keepalived |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Configured VIP set · Preferred owners / failover | Address ownership ⇢ | Edge Services |
+| Approved clients · External / internal | Selected published listeners → | Configured VIP set · Preferred owners / failover |
+| Edge Services | Configured backend TLS → | Approved origins · After listener configuration |
+
+**IaC:** Three edge VMs manage the selected VIPs. Client and origin traffic becomes available only after
+listeners, verified backend TLS and network policy are configured.
 Tier 2 [edge inputs](../../../../tier-2/terraform/deployments/edge/terraform.tfvars.example)
 and [edge recipe](../../../../tier-2/ansible/playbooks/deployment/edge-proxy.yml).
 The starter creates three VMs and configures the VIP/service machinery, but has no application listeners enabled.

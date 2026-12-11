@@ -65,11 +65,17 @@ native view filters.
 | `control-application-reference` | `HL-VIEW-CONTROL-APPLICATION-REFERENCE` | [Control application reference placement](../../architecture/generated/control-services/ControlApplicationReference.svg) | Which named product roles share Control KaaS, and which depend on separate Tier 0 runtime and protected logging? |
 | `observability-approved-side-paths` | `HL-VIEW-OBSERVABILITY-APPROVED-SIDE-PATHS` | [Approved Tier 0 telemetry exports](../../architecture/generated/trust-and-evidence/ObservabilityApprovedSidePaths.svg) | Which protected projections and independent health measurements may cross to Tier 1, and who retains the originals? |
 
-Deployment, development and operations guides link these stable files using relative Markdown links.
+Embed the scoped SVG in its reader-facing guide. Make it clickable to the full-size SVG. Keep
+the caption's explanation, link the exact SysML render input and give the saved SkyView title.
+The source and selection in the manifest identify the diagram independently of its output filename.
 For example, from a file directly under `docs/04-development/`:
 
 ```markdown
-[System overall](../../architecture/generated/HomelabSystemOverall.svg)
+[![Homelab system context](../../architecture/generated/HomelabSystemContext.svg)](../../architecture/generated/HomelabSystemContext.svg)
+
+*Figure: External roles interact with Homelab through scoped interfaces.*
+In SkyView, open [HomelabLogicalArchitecture.sysml](../../architecture/models/HomelabLogicalArchitecture.sysml)
+and select **Homelab | System context — to-be logical foundation**.
 ```
 
 Use the correct relative depth for the consuming document. Do not copy the SVG into documentation
@@ -124,8 +130,9 @@ manifest records its bounded result and unselected fields separately from static
 predicate regression examples remain a separate command; neither gate establishes site resilience.
 The evaluator adapter must match the standards installation's adapter hash. Use the exact source
 revision above and preserve its LF bytes. The official executable reports adapter SHA-256
-`210c447e2d8583c37129e6aaaa933fe9393336fde9b62ce5960b5bf643991f7c`. Hosted CI remains
-unconfigured.
+`210c447e2d8583c37129e6aaaa933fe9393336fde9b62ce5960b5bf643991f7c`.
+The upstream pull-request workflow in `.github/workflows/skyview-publication.yml` installs the pinned
+Linux toolchain and runs both the guide check and `publish --check`.
 
 SkyView's offline CLI accepts a single source input. Context and Overall select native elements from
 `architecture/models/HomelabLogicalArchitecture.sysml`, so that exact file is
@@ -166,9 +173,10 @@ owning model files in the ZIP. Git metadata and untracked local files are outsid
 The project contains only the validated native files from `architecture/models/`. Native evaluation
 fixtures under `tests/` remain available in the checkout for the tests that own them.
 
-These exports are the publication baseline. A Linux runner with the pinned official executable,
-verified standards and exact adapter can use the same `--check` entry point. The current gate
-runs locally. Hosted CI is unconfigured.
+These exports are the publication baseline. The pinned Linux check verifies native SysML, screens
+the selected three-host configuration, and compares regenerated SVGs and the manifest byte for byte.
+The guide check separately verifies that all published views are embedded in their guides and that
+their captions link to the current native inputs and name the selected SkyView views.
 
 ## Use SkyView
 
@@ -305,7 +313,7 @@ capability inventory or an as-is deployment assertion. DMZ → Services → Cont
 when those zones are actually modeled in a selected view; this baseline does not invent zone placement.
 
 Future work includes qualifying focused-view navigation and graphical editing, exercising a proposed
-contract change through its consumers, and running the pinned publication gate in hosted CI.
+contract change through its consumers, and reviewing the first hosted check result.
 Add focused views when a review question needs one. The exports cover the selected native elements
 and relationships. Complete graphical support, OMG conformance, Git synchronization and site
 behavior require separate evidence.

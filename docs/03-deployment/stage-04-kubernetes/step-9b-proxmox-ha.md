@@ -6,46 +6,36 @@ Proxmox VE 9 uses **Resources** and **Affinity Rules** for this setup; no legacy
 
 <a id="figure-control-plane-separation"></a>
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":30,"rankSpacing":30,"padding":10,"subGraphTitleMargin":{"top":4,"bottom":14}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  subgraph T0["Tier 0"]
-    subgraph Cluster["Proxmox cluster"]
-      direction LR
-      Rule["Keep Separate<br/>Resource affinity"]
-      subgraph Host1["pve01"]
-        CP1["k8ctl-1<br/>Control-plane voter"]
-      end
-      subgraph Host2["pve02"]
-        CP2["k8ctl-2<br/>Control-plane voter"]
-      end
-      subgraph Host3["pve03"]
-        CP3["k8ctl-3<br/>Control-plane voter"]
-      end
-      Rule -. Member .-> CP1
-      Rule -. Member .-> CP2
-      Rule -. Member .-> CP3
-    end
-  end
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
-  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  classDef policy fill:#f4dce9,stroke:#955076,color:#57253f,stroke-dasharray:3 3
-  class CP1,CP2,CP3 control
-  class Host1,Host2,Host3 runtime
-  class Cluster group
-  class T0 tier0
-  class Rule policy
-```
+[![Proposed placement of Lab, Services and Control KaaS on three Proxmox hosts](../../../architecture/generated/HomelabThreeHostPlacement.svg)](../../../architecture/generated/HomelabThreeHostPlacement.svg)
 
-**IaC:** *Figure 1: Each control-plane voter occupies a different physical host. The separation rule
+**Design view:** *Figure: The Control voters occupy different physical hosts in the selected design. The procedure applies the Keep Separate rule to the existing guest identities.* [Selected placement model](../../../architecture/models/configurations/ThreeHostBaseline.sysml).
+In SkyView, open [HomelabPlacementViews.sysml](../../../architecture/models/views/HomelabPlacementViews.sysml)
+and select **Homelab | Three-host placement — proposed solution**.
+
+<details>
+<summary>Proxmox resource-affinity rule and reference guest identities</summary>
+
+<a id="reference-step-9b-keep-the-kubernetes-control-plane-vms-separate"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Tier 0 › Proxmox cluster | Keep Separate · Resource affinity |
+| Tier 0 › Proxmox cluster › pve01 | k8ctl-1 · Control-plane voter |
+| Tier 0 › Proxmox cluster › pve02 | k8ctl-2 · Control-plane voter |
+| Tier 0 › Proxmox cluster › pve03 | k8ctl-3 · Control-plane voter |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Keep Separate · Resource affinity | Member ⇢ | k8ctl-1 · Control-plane voter<br>k8ctl-2 · Control-plane voter<br>k8ctl-3 · Control-plane voter |
+
+**IaC:** Each control-plane voter occupies a different physical host. The separation rule
 preserves distinct hosts; dashed links identify rule membership. The rule does not pin a VM
-permanently to the particular host drawn here.*
+permanently to the particular host drawn here.
 [Node inputs](../../../tier-0/terraform/deployments/kubernetes/terraform.tfvars.example) supply the
 names and initial placement; the [HA playbook](../../../tier-0/ansible/playbooks/proxmox-ha.yml)
 maintains the selected rule through the Proxmox API.
+
+</details>
 
 **Branch from:** [Step 9](README.md#step-9-apply-the-reviewed-cluster-plan), after node creation finishes.
 **Change:** Enroll the selected existing VMs and maintain their physical-host separation.

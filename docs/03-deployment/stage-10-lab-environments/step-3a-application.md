@@ -9,44 +9,28 @@ then choose exposure at Step 4 and collection at Step 5 before recovery.
 
 ## Expected outcome: bounded private application
 
-![Private Lab Application](../../../architecture/generated/service-access/PrivateLabApplication.svg)
+[![Private Lab Application](../../../architecture/generated/service-access/PrivateLabApplication.svg)](../../../architecture/generated/service-access/PrivateLabApplication.svg)
 
 **Design view:** The approved private ingress, release and namespace controls apply to this application.
-The deployment figure below identifies the reference inputs and manifests. [SysML source](../../../architecture/models/service-access/HomelabAccessProductArchitecture.sysml).
+The deployment figure below identifies the reference inputs and manifests.
+In SkyView, open [HomelabAccessProductArchitecture.sysml](../../../architecture/models/service-access/HomelabAccessProductArchitecture.sysml)
+and select **Private Lab Application**.
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":18,"rankSpacing":18,"padding":10,"subGraphTitleMargin":{"top":6,"bottom":16}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  Source["Approved application source"]
-  subgraph T2["Tier 2"]
-    subgraph Cluster["Tier 2 Kubernetes / namespace lab-demo"]
-      Route{{"lab-app<br/>Ingress / ClusterIP"}}
-      Apps["lab-app / Deployment<br/>2 replicas"]
-      Policy["budget / quota<br/>Default-deny NetworkPolicy<br/>Scoped reader RBAC"]
-      Route --> Apps
-      Apps ~~~ Policy
-    end
-  end
-  Source -. Approved digest / operator recipe .-> Apps
-  Source ~~~ T2
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  classDef kubernetes fill:#e8eef6,stroke:#6b83a3,color:#263d59
-  classDef tier2 fill:#f2f2f2,stroke:#a6a6a6,color:#404040
-  classDef traffic fill:#d8cbb9,stroke:#83715a,color:#352a1e
-  class Source data
-  class Apps services
-  class Route traffic
-  class Cluster kubernetes
-  class T2 tier2
-  classDef policy fill:#f4dce9,stroke:#955076,color:#57253f,stroke-dasharray:3 3
-  class Policy policy
-```
+<a id="reference-expected-outcome-bounded-private-application"></a>
 
-**IaC:** *Figure: The private route reaches two restricted application replicas. Namespace quota, default-deny policy
+| Scope | Named elements |
+| --- | --- |
+| Ungrouped | Approved application source |
+| Tier 2 › Tier 2 Kubernetes / namespace lab-demo | lab-app · Ingress / ClusterIP<br>lab-app / Deployment · 2 replicas<br>budget / quota · Default-deny NetworkPolicy · Scoped reader RBAC |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| lab-app · Ingress / ClusterIP | → | lab-app / Deployment · 2 replicas |
+| Approved application source | Approved digest / operator recipe ⇢ | lab-app / Deployment · 2 replicas |
+
+**IaC:** The private route reaches two restricted application replicas. Namespace quota, default-deny policy
 and reader RBAC are installed together; cluster and TLS ownership already exist. This focused view omits the
-unchanged [workload network placement](README.md#figure-workload-runtimes).*
+unchanged [workload network placement](README.md#figure-workload-runtimes).
 Tier 2 [application recipe](../../../tier-2/ansible/playbooks/deployment/lab-environment.yml)
 and [inputs](../../../tier-2/ansible/group_vars/lab_environment.yml.example) render/apply
 the [native resources](../../../tier-2/ansible/roles/lab_environment/templates/environment.yml.j2).

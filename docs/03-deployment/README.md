@@ -13,38 +13,23 @@ for supported Secure Boot/vTPM choices, later capacity changes and updates.
 
 <a id="figure-deployment-sequence"></a>
 
-```mermaid
-%%{init: {"theme":"base","block":{"padding":24},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-block-beta
-  columns 3
-  Base["Foundation<br/>Hosts, access<br/>and templates"]
-  Intake["1. Software intake<br/>Controlled<br/>update access"]
-  Trust["2. Cryptographic trust<br/>Offline custody<br/>and issuance"]
-  Identity["5. Identity<br/>Directory<br/>and federation"]
-  Runtime["4. Kubernetes<br/>Control cluster<br/>and basic platform"]
-  Logs["3. Protected logging<br/>Independent<br/>Tier 0 evidence"]
-  Control["6. Secrets<br/>Secret service<br/>and recovery"]
-  Delivery["7. Delivery<br/>Controller<br/>and artifact supply"]
-  Visibility["8. Observability<br/>Logs, metrics, traces<br/>and queries"]
-  space
-  Workloads["10. Lab environments<br/>Scoped runtimes<br/>and requests"]
-  Development["9. Development<br/>platform<br/>GitLab, CI<br/>and handover"]
-  Base --> Intake
-  Intake --> Trust
-  Trust --> Logs
-  Logs --> Runtime
-  Runtime --> Identity
-  Identity --> Control
-  Control --> Delivery
-  Delivery --> Visibility
-  Visibility --> Development
-  Development --> Workloads
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef action fill:#fcebdc,stroke:#a16c43,color:#5b3921
-  class Base,Intake,Logs,Trust,Runtime,Identity,Control,Delivery,Visibility,Development,Workloads action
-```
+<a id="reference-deployment"></a>
 
-**Workflow:** *Figure: Foundation and numbered capability stages form a chronological installation path.*
+| Stage | Outcome |
+| --- | --- |
+| Foundation | Hosts, access and templates |
+| 1. Software intake | Controlled update access |
+| 2. Cryptographic trust | Offline custody and issuance |
+| 3. Protected logging | Independent Tier 0 evidence |
+| 4. Kubernetes | Control cluster and basic platform |
+| 5. Identity | Directory and federation |
+| 6. Secrets | Secret service and recovery |
+| 7. Delivery | Controller and artifact supply |
+| 8. Observability | Logs, metrics, traces and queries |
+| 9. Development | platform GitLab, CI and handover |
+| 10. Lab environments | Scoped runtimes and requests |
+
+**Workflow:** Foundation and numbered capability stages form a chronological installation path.
 The [IaC capability map](#iac-capability-map) links each entry point to its selected deployment view.
 
 Verify the unnumbered [foundation prerequisites](foundation/README.md), then choose

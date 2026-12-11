@@ -15,44 +15,20 @@ Run repository scripts from this root; paths below are repository-relative.
 
 ## Expected outcome: dedicated Vault runtime
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":20,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  Operator["Authorized operator<br/>Manual initialization / unseal"]
-  subgraph T0["Tier 0"]
-    direction BT
-    subgraph Network["Cryptography Network / cryptography"]
-      direction TB
-      subgraph Guest["vault-1 / dedicated VM"]
-        VM["Vault installed / initially sealed"]
-        Data[("OS disk / local Raft data")]
-        VM --> Data
-      end
-    end
-  end
-  Recovery["Independent share and backup custody"]
-  T0 ~~~ Recovery
-  Operator -->|Verified TLS / authorized bootstrap| VM
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
-  classDef custody fill:#fff2d1,stroke:#926820,color:#584013
-  class Operator actor
-  class VM control
-  class Data data
-  class Recovery custody
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  class T0 tier0
-  classDef zoneControl fill:#c9e0d5,stroke:#397366,color:#173f36
-  class Guest boundary
-  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
-  class Network network
-```
+<a id="reference-expected-outcome-dedicated-vault-runtime"></a>
 
-**IaC:** *Figure: The VM installer leaves Vault sealed on its local Raft disk. Authorized custodians initialize and
-unseal it using independently retained recovery material.*
+| Scope | Named elements |
+| --- | --- |
+| Ungrouped | Authorized operator · Manual initialization / unseal<br>Independent share and backup custody |
+| Tier 0 › Cryptography Network / cryptography › vault-1 / dedicated VM | Vault installed / initially sealed<br>OS disk / local Raft data |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Vault installed / initially sealed | → | OS disk / local Raft data |
+| Authorized operator · Manual initialization / unseal | Verified TLS / authorized bootstrap → | Vault installed / initially sealed |
+
+**IaC:** The VM installer leaves Vault sealed on its local Raft disk. Authorized custodians initialize and
+unseal it using independently retained recovery material.
 Tier 0 [VM inputs](../../../tier-0/terraform/deployments/vault/terraform.tfvars.example)
 and [Vault recipe](../../../tier-0/ansible/playbooks/deployment/vault-vm.yml).
 Initialization, unseal and independent share custody are manual operations after installation.

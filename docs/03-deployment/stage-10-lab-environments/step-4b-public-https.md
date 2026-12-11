@@ -14,42 +14,23 @@ This optional path uses the existing Tier 2 HAProxy/keepalived pool.
 
 ## Expected outcome: verified public certificates
 
-![Optional Public Certificate Distribution](../../../architecture/generated/service-access/PublicCertificateDistribution.svg)
+[![Optional Public Certificate Distribution](../../../architecture/generated/service-access/PublicCertificateDistribution.svg)](../../../architecture/generated/service-access/PublicCertificateDistribution.svg)
 
 **Design view:** The Tier 2 controller uses the public ACME authority and the selected edge pool.
-The deployment figure below includes the public and backend TLS trust paths. [SysML source](../../../architecture/models/service-access/HomelabAccessProductArchitecture.sysml).
+The deployment figure below includes the public and backend TLS trust paths.
+In SkyView, open [HomelabAccessProductArchitecture.sysml](../../../architecture/models/service-access/HomelabAccessProductArchitecture.sysml)
+and select **Optional Public Certificate Distribution**.
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":18,"rankSpacing":18,"padding":10,"subGraphTitleMargin":{"top":6,"bottom":16}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  Authority["Existing public<br/>ACME authority"]
-  subgraph T2["Tier 2"]
-    direction LR
-    Controller["Ansible controller<br/>Private order state<br/>Renewal timer"]
-    subgraph Network["Edge Network / external_edge"]
-      direction TB
-      VIP{{"Configured VIP<br/>HTTP-01 listener"}}
-      Pool["Edge Services<br/>lb-1 / lb-2 / lb-3<br/>HAProxy / local HTTP-01"]
-      VIP ~~~ Pool
-    end
-    Controller ~~~ Network
-  end
-  Authority ~~~ T2
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
-  classDef tier2 fill:#f2f2f2,stroke:#a6a6a6,color:#404040
-  classDef traffic fill:#d8cbb9,stroke:#83715a,color:#352a1e
-  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
-  class Controller,Authority actor
-  class Pool services
-  class VIP traffic
-  class Network network
-  class T2 tier2
-```
+<a id="reference-expected-outcome-verified-public-certificates"></a>
 
-**IaC:** *Figure: The controller orders certificates and deploys verified PEM files to the existing edge pool. The
-public authority validates HTTP-01 through the configured VIP; origin trust remains private PKI.*
+| Scope | Named elements |
+| --- | --- |
+| Ungrouped | Existing public · ACME authority |
+| Tier 2 | Ansible controller · Private order state · Renewal timer |
+| Tier 2 › Edge Network / external_edge | Configured VIP · HTTP-01 listener<br>Edge Services · lb-1 / lb-2 / lb-3 · HAProxy / local HTTP-01 |
+
+**IaC:** The controller orders certificates and deploys verified PEM files to the existing edge pool. The
+public authority validates HTTP-01 through the configured VIP; origin trust remains private PKI.
 Tier 2 [public HTTPS inputs](../../../tier-2/ansible/group_vars/public-https.yml.example),
 [certificate recipe](../../../tier-2/ansible/playbooks/maintenance/public-certificates.yml) and
 [controller timer recipe](../../../tier-2/ansible/playbooks/deployment/public-certificate-schedule.yml).
@@ -60,22 +41,17 @@ The [edge deployment view](../stage-07-delivery/procedures/edge-proxy.md#figure-
 
 ### Certificate order and deployment
 
-```mermaid
-%%{init: {"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif","sequence":{"actorFontSize":14,"messageFontSize":14,"noteFontSize":14}}}%%
-sequenceDiagram
-  participant Controller as Ansible controller
-  participant CA as Public ACME authority
-  participant Edge as Edge pool / VIP
-  Controller->>CA: Account / certificate order
-  Controller->>Edge: Deploy HTTP-01 challenges to members
-  CA->>Edge: HTTP-01 validation through VIP
-  CA-->>Controller: Issued certificate
-  Controller->>Edge: Deploy verified PEM files to members
-```
+<a id="reference-certificate-order-and-deployment"></a>
 
-**Workflow:** *Figure: The controller deploys the challenge before the authority validates it through the VIP.
+1. **Ansible controller → Public ACME authority** — Account / certificate order
+1. **Ansible controller → Edge pool / VIP** — Deploy HTTP-01 challenges to members
+1. **Public ACME authority → Edge pool / VIP** — HTTP-01 validation through VIP
+1. **Public ACME authority ⇢ Ansible controller** — Issued certificate
+1. **Ansible controller → Edge pool / VIP** — Deploy verified PEM files to members
+
+**Workflow:** The controller deploys the challenge before the authority validates it through the VIP.
 The same controller then installs the issued certificate on each selected member. The placement
-view above omits these arrows so that order and network placement remain readable.*
+view above omits these arrows so that order and network placement remain readable.
 The [public-certificate recipe](../../../tier-2/ansible/playbooks/maintenance/public-certificates.yml)
 owns challenge deployment, validation and certificate installation.
 

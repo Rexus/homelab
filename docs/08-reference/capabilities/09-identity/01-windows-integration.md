@@ -9,30 +9,19 @@ platform's DNS, PKI or secret-service foundations.
 The [identity capability model](../../../../architecture/models/HomelabCapabilityArchitecture.sysml) keeps Windows compatibility optional
 and distinguishes the native support contract from the alternate integration choices below.
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":20,"padding":10,"subGraphTitleMargin":{"top":4,"bottom":12}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  Windows["Windows clients"] -->|"Selected services"| Kerberos
-  Windows -->|"Domain join / GPO"| Domain
-  subgraph Options["Windows Integration"]
-    direction TB
-    Kerberos["Kerberos interoperability"]
-    Domain["Optional Samba AD extension<br/>Project integration"]
-  end
-  Authority["Primary identity authority<br/>Existing foundation"]
-  Kerberos -->|"Kerberos"| Authority
-  Domain -.->|"Identity alignment<br/>to qualify"| Authority
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
-  class Windows actor
-  class Kerberos,Domain services
-  class Authority control
-  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  class Options group
-```
+<a id="reference-purpose"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Ungrouped | Windows clients<br>Primary identity authority · Existing foundation |
+| Windows Integration | Kerberos interoperability<br>Optional Samba AD extension · Project integration |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Windows clients | Selected services → | Kerberos interoperability |
+| Windows clients | Domain join / GPO → | Optional Samba AD extension · Project integration |
+| Kerberos interoperability | Kerberos → | Primary identity authority · Existing foundation |
+| Optional Samba AD extension · Project integration | Identity alignment · to qualify ⇢ | Primary identity authority · Existing foundation |
 *Figure: The client requirement selects service interoperability or a domain extension. The existing
 authority stays to the right; the dashed alignment link is integration work, not an installed trust.*
 

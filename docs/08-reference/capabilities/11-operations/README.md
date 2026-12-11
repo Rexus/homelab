@@ -11,51 +11,42 @@ remain distinct even when one operator is responsible for all three.
 
 ## Completed design
 
-Review the model-derived [approved signal paths](../../../../architecture/generated/trust-and-evidence/ObservabilitySignalPaths.svg), [protected logging reference](../../../../architecture/generated/trust-and-evidence/ProtectedLoggingReferencePath.svg) and [independent health runtime](../../../../architecture/generated/trust-and-evidence/IndependentHealthRuntime.svg) for the distinct responsibilities shown in the cross-tier operating map.
+[![Tier 0 protected evidence, approved Tier 1 telemetry and compatible recovery sets](../../../../architecture/generated/trust-and-evidence/HomelabLoggingAndTelemetry.svg)](../../../../architecture/generated/trust-and-evidence/HomelabLoggingAndTelemetry.svg)
+
+*Figure: Tier 0 retains protected originals. Tier 1 accepts scoped telemetry and approved query
+copies. Recovery uses a separately retained copy.*
+In SkyView, open [HomelabCapabilityArchitecture.sysml](../../../../architecture/models/HomelabCapabilityArchitecture.sysml)
+and select **Operations | Evidence, telemetry and recovery**.
+
+See [approved signal paths](03-observability.md#flow-and-interfaces),
+[the protected logging reference](../../../05-operations/06-resilience/protected-logging.md#figure-protected-logging-operations)
+and [independent health](../../../03-deployment/stage-06-secrets/procedures/independent-monitoring.md#figure-monitoring-runtime).
 
 The map separates routine telemetry from protected security evidence. Follow the
 application telemetry through Tier 1, then the security submissions into Tier 0.
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":20,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":4,"bottom":12}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart TB
-  subgraph T2["Tier 2"]
-    Producers["Applications / local collection"]
-  end
-  subgraph T1["Tier 1"]
-    subgraph Cluster["Tier 1 Kubernetes"]
-      direction LR
-      Collection["Telemetry gateways"]
-      Backends["Metrics / log and trace search<br/>Scoped queries and UIs"]
-      Collection -->|Logs / metrics / traces| Backends
-    end
-  end
-  subgraph T0["Tier 0"]
-    direction LR
-    Evidence["Security Logging and Audit<br/>Protected intake / original evidence"]
-    Health["Independent health checks<br/>External alert delivery"]
-    Evidence ~~~ Health
-  end
-  T2 -->|Application telemetry| T1
-  T2 -->|Security / audit submissions| T0
-  T1 -->|Security / audit submissions| T0
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  class Evidence,Health control
-  classDef kubernetes fill:#e8eef6,stroke:#6b83a3,color:#263d59
-  class Cluster kubernetes
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  class T0 tier0
-  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
-  class T1 tier1
-  classDef tier2 fill:#f2f2f2,stroke:#a6a6a6,color:#404040
-  class T2 tier2
-```
+<details>
+<summary>Submission and monitoring reference across tiers</summary>
 
-*Figure: Application telemetry reaches Tier 1 query services through gateways. Security
-submissions reach Tier 0 directly; critical visibility has a path outside Tier 1 Kubernetes.*
+<a id="reference-completed-design"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Tier 2 | Applications / local collection |
+| Tier 1 › Tier 1 Kubernetes | Telemetry gateways<br>Metrics / log and trace search · Scoped queries and UIs |
+| Tier 0 | Security Logging and Audit · Protected intake / original evidence<br>Independent health checks · External alert delivery |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Telemetry gateways | Logs / metrics / traces → | Metrics / log and trace search · Scoped queries and UIs |
+| Tier 2 | Application telemetry → | Tier 1 |
+| Tier 2 | Security / audit submissions → | Tier 0 |
+| Tier 1 | Security / audit submissions → | Tier 0 |
+
+Application telemetry reaches Tier 1 query services through gateways. Security
+submissions reach Tier 0 directly; critical visibility has a path outside Tier 1 Kubernetes.
+
+</details>
 
 Tier 1 collectors normalize and route operational logs, metrics and distributed traces
 to their query backends. Operators use those signals to understand service behavior.

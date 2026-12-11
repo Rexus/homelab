@@ -5,55 +5,36 @@ VM/LXC labs and a dedicated workload Kubernetes cluster remain separate selectio
 
 <a id="figure-reference-cluster-capacity"></a>
 
-The [Private Control API Endpoint view](../../../architecture/generated/platform/HomelabPrivateApiEndpoint.svg) locates the operator API and
-its gateways. The [Private Lab Application view](../../../architecture/generated/service-access/PrivateLabApplication.svg) identifies the Lab
-namespace boundary. The operational overview below adds the tier-scoped tools and worker-pool tasks.
+The [private Lab application](../../../architecture/generated/service-access/PrivateLabApplication.svg)
+shows the separately owned Lab namespace boundary.
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":12,"rankSpacing":4,"padding":8,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  subgraph T0["Tier 0"]
-    direction LR
-    subgraph Management["Management Network / management"]
-      direction LR
-      VIP{{"Control API VIP<br/>TCP 6443"}}
-      subgraph Gateways["API Services"]
-        direction TB
-        G1["api-gw-1<br/>HAProxy / keepalived"]
-        G2["api-gw-2<br/>HAProxy / keepalived"]
-        G1 ~~~ G2
-      end
-    end
-    subgraph Control["Control Cluster Network / control_cluster"]
-      subgraph Nodes["control / Talos node VMs"]
-        direction TB
-        CP1["k8ctl-1<br/>Control plane / API 6443"]
-        CP2["k8ctl-2<br/>Control plane / API 6443"]
-        CP3["k8ctl-3<br/>Control plane / API 6443"]
-        CP1 ~~~ CP2 ~~~ CP3
-      end
-    end
-    VIP -->|Active gateway| Gateways
-    Gateways -->|TCP 6443<br/>All three APIs| Nodes
-  end
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
-  classDef replicas fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  class G1,G2,CP1,CP2,CP3 control
-  classDef traffic fill:#d8cbb9,stroke:#83715a,color:#352a1e
-  class VIP traffic
-  classDef zoneControl fill:#c9e0d5,stroke:#397366,color:#173f36
-  class Gateways,Nodes replicas
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  class T0 tier0
-  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
-  class Management,Control network
-```
+[![Private Control API VIP, HAProxy and Keepalived gateways, and Control KaaS](../../../architecture/generated/platform/HomelabPrivateApiEndpoint.svg)](../../../architecture/generated/platform/HomelabPrivateApiEndpoint.svg)
 
-*Figure: IaC reference for node-capacity operations: the API VM pair on `management` fronts three
+*Figure: The private VIP and either independent gateway reach Control KaaS. The operating reference provides the capacity and management tools for the tier.*
+In SkyView, open [HomelabPrivateApiEndpoint.sysml](../../../architecture/models/platform/HomelabPrivateApiEndpoint.sysml)
+and select **Private Control Kubernetes API Endpoint**.
+
+<details>
+<summary>Operating reference with Tier 0 host names, tools and worker-pool scope</summary>
+
+<a id="reference-kubernetes-and-lab-operations"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Tier 0 › Management Network / management | Control API VIP · TCP 6443 |
+| Tier 0 › Management Network / management › API Services | api-gw-1 · HAProxy / keepalived<br>api-gw-2 · HAProxy / keepalived |
+| Tier 0 › Control Cluster Network / control_cluster › control / Talos node VMs | k8ctl-1 · Control plane / API 6443<br>k8ctl-2 · Control plane / API 6443<br>k8ctl-3 · Control plane / API 6443 |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Control API VIP · TCP 6443 | Active gateway → | API Services |
+| API Services | TCP 6443 · All three APIs → | control / Talos node VMs |
+
+IaC reference for node-capacity operations: the API VM pair on `management` fronts three
 schedulable control-plane VMs on `control_cluster`. Each HAProxy uses the three API listeners as
-backends; only one gateway owns the VIP. This starter has no workers.*
+backends; only one gateway owns the VIP. This starter has no workers.
+
+</details>
 
 **Owner:** `<prefix>-tier-0`; [endpoint inputs](../../../tier-0/terraform/deployments/cluster-endpoint/terraform.tfvars.example)
 and [installer](../../../tier-0/ansible/playbooks/deployment/cluster-endpoint.yml),

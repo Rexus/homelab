@@ -46,34 +46,17 @@ restriction, not a zone's architectural colour or permission for its whole subne
 | Amber — Selective | Peer, monitoring or operational paths; allow only the specific participating systems |
 | Red — Restricted | Privileged boundaries or the temporary log-intake exception; tightly scoped allows only |
 
-```mermaid
-%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px","lineColor":"#627581","edgeLabelBackground":"#f8fafc"}}}%%
-block-beta
-  columns 5
-  Direction["Source ↓<br/>Destination →"] Ddmz["DMZ"] Dservices["Services"] Dcontrol["Control"] Dfabric["Fabric<br/>management"]
-  Sdmz["DMZ"] DD["Selective<br/>PEERS · EGRESS<br/>SERVICE"] DS["Routine<br/>INGRESS<br/>SERVICE"] DC["Restricted<br/>SERVICE<br/>ARCHIVE"] DF["Restricted<br/>LOG-IN†"]
-  Sservices["Services"] SD["Routine<br/>EGRESS"] SS["Selective<br/>PEERS · SERVICE<br/>MONITOR"] SC["Restricted<br/>SERVICE<br/>ARCHIVE"] SF["Restricted<br/>LOG-IN†"]
-  Scontrol["Control"] CD["Selective<br/>ADMIN · MONITOR<br/>EGRESS"] CS["Selective<br/>ADMIN · MONITOR<br/>SERVICE"] CC["Selective<br/>PEERS · ADMIN<br/>SERVICE<br/>ARCHIVE"] CF["Restricted<br/>ADMIN · MONITOR<br/>SERVICE"]
-  Sfabric["Fabric<br/>management"] FD["Routine<br/>EGRESS"] FS["Selective<br/>SERVICE"] FC["Restricted<br/>SERVICE<br/>ARCHIVE"] FF["Restricted<br/>PEERS · ADMIN<br/>SERVICE"]
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef custody fill:#fff2d1,stroke:#926820,color:#584013
-  classDef fault fill:#fce8e6,stroke:#a3453d,color:#652c28
-  class Direction,Dfabric,Sfabric boundary
-  classDef zoneEdge fill:#fff0f3,stroke:#9b4d67,color:#502638
-  classDef zoneServices fill:#e1eaf6,stroke:#4d719b,color:#203a5b
-  classDef zoneControl fill:#c9e0d5,stroke:#397366,color:#173f36
-  class Ddmz,Sdmz zoneEdge
-  class Dservices,Sservices zoneServices
-  class Dcontrol,Scontrol zoneControl
-  class DS,SD,FD control
-  class DD,SS,CD,CS,CC,FS custody
-  class DC,DF,SC,SF,CF,FC,FF fault
-```
+<a id="reference-connected-zone-matrix"></a>
 
-*Figure: The intended default-deny matrix classifies new-connection exceptions by source and destination zone,
-including fabric management.*
+| Source / Destination | DMZ | Services | Control | Fabric<br>management |
+| --- | --- | --- | --- | --- |
+| DMZ | Selective<br>PEERS · EGRESS<br>SERVICE | Routine<br>INGRESS<br>SERVICE | Restricted<br>SERVICE<br>ARCHIVE | Restricted<br>LOG-IN† |
+| Services | Routine<br>EGRESS | Selective<br>PEERS · SERVICE<br>MONITOR | Restricted<br>SERVICE<br>ARCHIVE | Restricted<br>LOG-IN† |
+| Control | Selective<br>ADMIN · MONITOR<br>EGRESS | Selective<br>ADMIN · MONITOR<br>SERVICE | Selective<br>PEERS · ADMIN<br>SERVICE<br>ARCHIVE | Restricted<br>ADMIN · MONITOR<br>SERVICE |
+| Fabric<br>management | Routine<br>EGRESS | Selective<br>SERVICE | Restricted<br>SERVICE<br>ARCHIVE | Restricted<br>PEERS · ADMIN<br>SERVICE |
+
+The intended default-deny matrix classifies new-connection exceptions by source and destination zone,
+including fabric management.
 
 **Policy view:** intended new-connection exceptions, not an installed ruleset.
 For example, DMZ → Services permits a named ingress proxy to its application

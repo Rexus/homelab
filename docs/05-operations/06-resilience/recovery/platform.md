@@ -7,43 +7,31 @@ the original services and data. The backup set defines what can be recovered and
 
 ## Recovery sequence
 
-Use the model-derived [authorized restore inputs](../../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg) to identify the inputs and custody boundary. This sequence gives the recovery order when normal services are unavailable.
+[![Authorized writer and independent recovery inputs for an isolated target](../../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg)](../../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg)
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":12,"padding":10},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart TB
-  subgraph RowOne[" "]
-    direction LR
-    Access["1. Independent access<br/>Backups and keys<br/>Network and storage records"]
-    Host["2. Minimum foundation<br/>Proxmox host / cluster<br/>Network / storage / backups"]
-    Access --> Host
-  end
-  subgraph RowTwo[" "]
-    direction RL
-    Boot["3. Restore bootstrap<br/>All required VM disks<br/>Original inputs and state"]
-    Evidence["4. Recover prerequisites<br/>Software supply / logging<br/>Original trust"]
-    Boot --> Evidence
-  end
-  subgraph RowThree[" "]
-    direction LR
-    Services["5. Recover services<br/>Tier 0, then 1 and 2<br/>Original data and identities"]
-    Resume["6. Resume operations<br/>One writer per state<br/>New backup and restore drill"]
-    Services --> Resume
-  end
-  RowOne --> RowTwo
-  RowTwo --> RowThree
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
-  classDef custody fill:#fff2d1,stroke:#926820,color:#584013
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef action fill:#fcebdc,stroke:#a16c43,color:#5b3921
-  class Access,Host,Boot,Evidence,Services,Resume action
-  class RowOne,RowTwo,RowThree boundary
-```
+*Figure: The approved tier writer needs a compatible independent copy and separately custodied inputs
+to restore the isolated target.*
+In SkyView, open [RecoveryAccessArchitecture.sysml](../../../../architecture/models/resilience/RecoveryAccessArchitecture.sysml)
+and select **Recovery | Authorized restore inputs**.
 
-*Figure: Recover independent execution before restoring original services and data. The six boxes
-are ordered recovery actions, rather than deployed resources.*
+Follow the sequence below for the recovery order when normal services are unavailable.
+
+<a id="reference-recovery-sequence"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Ungrouped | 1. Independent access · Backups and keys · Network and storage records<br>2. Minimum foundation · Proxmox host / cluster · Network / storage / backups<br>3. Restore bootstrap · All required VM disks · Original inputs and state<br>4. Recover prerequisites · Software supply / logging · Original trust<br>5. Recover services · Tier 0, then 1 and 2 · Original data and identities<br>6. Resume operations · One writer per state · New backup and restore drill |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| 1. Independent access · Backups and keys · Network and storage records | → | 2. Minimum foundation · Proxmox host / cluster · Network / storage / backups |
+| 3. Restore bootstrap · All required VM disks · Original inputs and state | → | 4. Recover prerequisites · Software supply / logging · Original trust |
+| 5. Recover services · Tier 0, then 1 and 2 · Original data and identities | → | 6. Resume operations · One writer per state · New backup and restore drill |
+| 1. Independent access · Backups and keys · Network and storage records<br>2. Minimum foundation · Proxmox host / cluster · Network / storage / backups | → | 3. Restore bootstrap · All required VM disks · Original inputs and state<br>4. Recover prerequisites · Software supply / logging · Original trust |
+| 3. Restore bootstrap · All required VM disks · Original inputs and state<br>4. Recover prerequisites · Software supply / logging · Original trust | → | 5. Recover services · Tier 0, then 1 and 2 · Original data and identities<br>6. Resume operations · One writer per state · New backup and restore drill |
+
+Recover independent execution before restoring original services and data. The six boxes
+are ordered recovery actions, rather than deployed resources.
 
 **Manual recovery workflow:**
 Read the first row left to right, the second right to left, then the last left to right.

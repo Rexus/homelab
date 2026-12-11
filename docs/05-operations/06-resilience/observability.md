@@ -5,12 +5,22 @@ remain under [protected logging](protected-logging.md); search projections have 
 
 <a id="figure-observability-operating-scope"></a>
 
-![Kubernetes observability placement and persistence](../../08-reference/diagrams/observability-operations.svg)
+[![Separate metrics, search and diagnostic readers in Services KaaS](../../../architecture/generated/trust-and-evidence/ObservabilityReaderPaths.svg)](../../../architecture/generated/trust-and-evidence/ObservabilityReaderPaths.svg)
 
-**IaC / Integration:** *Figure: Placement of the Kubernetes signal, query, database and diagnostic workloads.
+**IaC / Integration:** *Figure: Grafana, OpenSearch Dashboards and Netdata each have a separate authorization scope and
+backend. Grafana keeps its own database.*
+In SkyView, open [ObservabilityProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/ObservabilityProductArchitecture.sysml)
+and select **Observability | Authorized readers**.
+
+<details>
+<summary>Operating reference with placement and replica counts</summary>
+
+[Kubernetes observability placement and persistence](../../08-reference/diagrams/observability-operations.svg)
+
+**IaC / Integration:** Placement of the Kubernetes signal, query, database and diagnostic workloads.
 Backend boxes aggregate native members and their attached persistence; replica counts alone are not availability evidence.
 Grafana queries through `metrics-query` and uses its own PostgreSQL database; Dashboards queries OpenSearch.
-The [signal paths](#signal-paths) distinguish the read and write endpoints and the diagnostic bridge.*
+The [signal paths](#signal-paths) distinguish the read and write endpoints and the diagnostic bridge.
 In **`<prefix>-tier-1/`**, [platform inputs](../../../tier-1/ansible/group_vars/observability_platform.yml.example),
 [release composition](../../../tier-1/ansible/roles/observability_platform/templates/releases.yml.j2),
 [database resources](../../../tier-1/ansible/roles/observability_platform/templates/grafana-database.yml.j2) and the
@@ -24,6 +34,8 @@ The [VM selection](#figure-observability-vm-operations) replaces these Kubernete
 [Tier 0 infrastructure collection](../../03-deployment/stage-08-observability/step-13-infrastructure-monitoring.md),
 [optional protected-log projections](../../03-deployment/stage-08-observability/step-14b-protected-log-search.md) and
 [database backups](backups/postgresql.md) retain separate inputs and acceptance.
+
+</details>
 
 **Design:** [Observability](../../08-reference/capabilities/11-operations/03-observability.md).
 **Install and acceptance:** [Stage 8](../../03-deployment/stage-08-observability/README.md).
@@ -62,34 +74,15 @@ It also installs two Netdata parents on `otel-1/2` and children on the five metr
 
 <a id="figure-observability-vm-operations"></a>
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":18,"rankSpacing":6,"padding":10,"subGraphTitleMargin":{"top":6,"bottom":16}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart TB
-  subgraph T1["Tier 1"]
-    subgraph Network["Observability Network / observability"]
-      O1["otel-1 / otel-2<br/>Collector / Prepper / vmauth<br/>Dashboards / Netdata parents<br/>Selected Grafana instance"]
-      M1["metric-1 / metric-2<br/>VictoriaMetrics / Netdata children"]
-      Search["search-1 / search-2 / search-3<br/>OpenSearch / Netdata children"]
-      Disks[("Seven separate scsi1 data disks<br/>Guest-local queues / backend data / history<br/>Single Grafana / SQLite store")]
-      O1 ~~~ Disks
-      M1 ~~~ Disks
-      Search ~~~ Disks
-    end
-  end
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
-  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
-  class O1,M1,Search services
-  class Disks data
-  class Network network
-  class T1 tier1
-```
+<a id="reference-how-are-dedicated-vms-reconciled"></a>
 
-**IaC:** *Figure: All seven guests on the `observability` network, with co-located processing, query and
+| Scope | Named elements |
+| --- | --- |
+| Tier 1 › Observability Network / observability | otel-1 / otel-2 · Collector / Prepper / vmauth · Dashboards / Netdata parents · Selected Grafana instance<br>metric-1 / metric-2 · VictoriaMetrics / Netdata children<br>search-1 / search-2 / search-3 · OpenSearch / Netdata children<br>Seven separate scsi1 data disks · Guest-local queues / backend data / history · Single Grafana / SQLite store |
+
+**IaC:** All seven guests on the `observability` network, with co-located processing, query and
 diagnostic services. The data-disk shape aggregates seven separate guest-local disks;
-it is not shared backend storage.*
+it is not shared backend storage.
 Tier 1's [VM inputs](../../../tier-1/terraform/deployments/observability/terraform.tfvars.example),
 [service inputs](../../../tier-1/ansible/group_vars/observability.yml.example),
 [service composition](../../../tier-1/ansible/roles/observability_vm/tasks/main.yml) and
@@ -185,89 +178,64 @@ Configuration reconciliation does not replace version-specific database or searc
 
 ## How do signals and queries reach the data?
 
-The model-derived [approved signal paths](../../../architecture/generated/trust-and-evidence/ObservabilitySignalPaths.svg) and [authorized readers](../../../architecture/generated/trust-and-evidence/ObservabilityReaderPaths.svg) show the selected components. The sequences below retain request and response ordering.
+[![Tier 1 signal paths for metrics, logs and traces](../../../architecture/generated/trust-and-evidence/ObservabilitySignalPaths.svg)](../../../architecture/generated/trust-and-evidence/ObservabilitySignalPaths.svg)
+
+*Figure: Approved producers send scoped telemetry to the gateways. Metric samples reach both stores;
+logs and traces pass through Data Prepper to OpenSearch.*
+In SkyView, open [ObservabilityProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/ObservabilityProductArchitecture.sysml)
+and select **Observability | Approved signal paths**.
+
+See the [reader view](#figure-observability-operating-scope) above. The sequences below show request and response order.
 
 ### Signal ingestion
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":18,"rankSpacing":12,"padding":10,"subGraphTitleMargin":{"top":6,"bottom":16}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  Gateway{{"otel-gateway"}}
-  Prepper["data-prepper"]
-  Search["opensearch"]
-  Metrics["metrics-1 / metrics-2"]
-  Gateway -->|Logs / traces| Prepper
-  Prepper -->|Scoped writes| Search
-  Gateway -->|Write both copies| Metrics
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef traffic fill:#d8cbb9,stroke:#83715a,color:#352a1e
-  class Gateway traffic
-  class Prepper,Search,Metrics services
-```
+<a id="reference-signal-ingestion"></a>
 
-*Figure: Collectors write both metric stores and forward scoped logs/traces through Data Prepper
-to OpenSearch. Each gateway maintains its own persistent queues.*
+See [Observability | Approved signal paths](../../../architecture/generated/trust-and-evidence/ObservabilitySignalPaths.svg) for this design.
+
+Collectors write both metric stores and forward scoped logs/traces through Data Prepper
+to OpenSearch. Each gateway maintains its own persistent queues.
 The [Grafana values](../../../tier-1/ansible/roles/observability_platform/templates/grafana-values.yml.j2)
 and [Dashboards values](../../../tier-1/ansible/roles/observability_platform/templates/dashboards-values.yml.j2)
 define their distinct query and database connections.
 
 ### Metrics queries
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":18,"rankSpacing":12,"padding":10,"subGraphTitleMargin":{"top":6,"bottom":16}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  Grafana["grafana"]
-  Query{{"metrics-query / vmauth"}}
-  Metrics["metrics-1 / metrics-2"]
-  DB[("grafana-db")]
-  Grafana -->|Metric queries| Query
-  Query -->|Selected read members| Metrics
-  Grafana -->|SQL / TLS| DB
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  classDef traffic fill:#d8cbb9,stroke:#83715a,color:#352a1e
-  class Grafana,Metrics services
-  class Query traffic
-  class DB data
-```
+<a id="reference-metrics-queries"></a>
 
-*Figure: Grafana queries metric copies through vmauth and retains its own SQL state.*
+| Scope | Named elements |
+| --- | --- |
+| Ungrouped | grafana<br>metrics-query / vmauth<br>metrics-1 / metrics-2<br>grafana-db |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| grafana | Metric queries → | metrics-query / vmauth |
+| metrics-query / vmauth | Selected read members → | metrics-1 / metrics-2 |
+| grafana | SQL / TLS → | grafana-db |
+
+Grafana queries metric copies through vmauth and retains its own SQL state.
 
 ### Log and trace queries
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":18,"rankSpacing":12,"padding":10,"subGraphTitleMargin":{"top":6,"bottom":16}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  Dashboards["dashboards"] -->|Scoped queries| Search["opensearch"]
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  class Dashboards,Search services
-```
+<a id="reference-log-and-trace-queries"></a>
 
-*Figure: Dashboards queries OpenSearch. This read path is separate from signal ingestion.*
+See [Observability | Authorized readers](../../../architecture/generated/trust-and-evidence/ObservabilityReaderPaths.svg) for this design.
+
+Dashboards queries OpenSearch. This read path is separate from signal ingestion.
 
 ### Diagnostic metric export
 
-```mermaid
-%%{init: {"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif","sequence":{"actorFontSize":14,"messageFontSize":14,"noteFontSize":14}}}%%
-sequenceDiagram
-  participant Agents as Node/state agents
-  participant Parent as Netdata parents
-  participant Bridge as netdata-metrics
-  participant Gateway as otel-gateway
-  participant Stores as metrics-1 / metrics-2
-  Agents->>Parent: Authenticated TLS streams
-  Note over Parent: Parents also peer-stream
-  Bridge->>Parent: HTTPS scrape / selected metrics
-  Parent-->>Bridge: Metric samples
-  Bridge->>Gateway: Allowlisted metrics / mTLS
-  Gateway->>Stores: Separate write queues to both stores
-```
+<a id="reference-diagnostic-metric-export"></a>
 
-*Figure: The diagnostic bridge scrapes the selected parent and forwards its allowlist through
-the same gateway. Parent streaming remains separate from the metric-export path.*
+1. **Node/state agents → Netdata parents** — Authenticated TLS streams
+1. **Note for Netdata parents** — Parents also peer-stream
+1. **netdata-metrics → Netdata parents** — HTTPS scrape / selected metrics
+1. **Netdata parents ⇢ netdata-metrics** — Metric samples
+1. **netdata-metrics → otel-gateway** — Allowlisted metrics / mTLS
+1. **otel-gateway → metrics-1 / metrics-2** — Separate write queues to both stores
+
+The diagnostic bridge scrapes the selected parent and forwards its allowlist through
+the same gateway. Parent streaming remains separate from the metric-export path.
 The [bridge values](../../../tier-1/ansible/roles/observability_platform/templates/bridge-values.yml.j2)
 and [Netdata values](../../../tier-1/ansible/roles/observability_platform/templates/netdata-values.yml.j2)
 own these connections. The VM alternative co-locates its selected scraper with `otel-1` instead

@@ -106,25 +106,16 @@ The key is identical in all three maps. Template selection and storage/node refe
 are inherited through the existing [catalog/profile contract](../08-reference/platform-inputs.md);
 `local` is a logical storage class, not necessarily the Proxmox datastore named `local`.
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":20,"padding":10,"subGraphTitleMargin":{"top":4,"bottom":10}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart TB
-  subgraph Tier["Tier 2"]
-    direction TB
-  Ansible["Inventory + IP map<br/>hosts.yml / lab.yml<br/>lab-2"]
-  Hardware["Hardware map<br/>terraform.tfvars<br/>lab-2"]
-    Guest["One Linux VM<br/>module.vms[lab-2]"]
-    Ansible -->|Identity / address| Guest
-    Hardware -->|Hardware selection| Guest
-  end
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef tier2 fill:#f2f2f2,stroke:#a6a6a6,color:#404040
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  class Tier tier2
-  class Ansible,Hardware data
-  class Guest control
-```
+<a id="reference-3-select-the-hardware"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Tier 2 | Inventory + IP map · hosts.yml / lab.yml · lab-2<br>Hardware map · terraform.tfvars · lab-2<br>One Linux VM · module.vms[lab-2] |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Inventory + IP map · hosts.yml / lab.yml · lab-2 | Identity / address → | One Linux VM · module.vms[lab-2] |
+| Hardware map · terraform.tfvars · lab-2 | Hardware selection → | One Linux VM · module.vms[lab-2] |
 
 **Code example:** edits to Tier 2's [inventory](../../tier-2/ansible/inventory/hosts.yml.example),
 [IP map](../../tier-2/ansible/group_vars/lab.yml.example) and

@@ -11,77 +11,43 @@ Hosts use directory authority directly; applications use an identity provider
 (IdP) and retain their own permission mappings. The IdP depends on the directory,
 which remains outside the cluster it helps administrators access.
 
-The [Identity Reference Deployment view](../../../../architecture/generated/control-services/IdentityReferenceDeployment.svg) connects the Stage 5 FreeIPA
-VMs, Keycloak and its verified TLS database path. The overview below also shows sign-in roles and
-network rules. The [service-access model](../../../../architecture/models/service-access/HomelabServiceAccess.sysml) owns local authorization.
+The [service-access model](../../../../architecture/models/service-access/HomelabServiceAccess.sysml)
+owns local authorization.
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":12,"rankSpacing":20,"padding":8,"subGraphTitleMargin":{"top":4,"bottom":28}},"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px","lineColor":"#627581","edgeLabelBackground":"#f8fafc"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  NetworkRule["Incoming access rule<br/>Approved HTTPS sign-in"]
-  Consumers["Applications / shared services<br/>Authorized sign-in clients"]
-  Hosts["Enrolled hosts<br/>Directory protocols"]
-  subgraph T0["Tier 0"]
-    direction LR
-    subgraph IdentityServices["Identity Services"]
-      direction LR
-      subgraph Cluster["Tier 0 Kubernetes / control_cluster"]
-        direction TB
-        Ingress{{"HTTPS sign-in<br/>Ingress"}}
-        subgraph IdPNamespace["IdP Namespace"]
-          direction TB
-          IdP["Identity provider<br/>SSO replicas"]
-          Data[("IdP state")]
-          IdP -->|Database| Data
-        end
-        Ingress -->|HTTPS| IdPNamespace
-      end
-      subgraph Directory["Identity Network / identity"]
-        direction TB
-        subgraph Pair["Directory Services"]
-          direction TB
-          Primary["Directory primary"]
-          Replica["Directory replica"]
-          Primary <-->|Replication| Replica
-        end
-      end
-      IdPNamespace -->|LDAPS| Directory
-    end
-  end
-  NetworkRule -. Governs HTTPS .-> Ingress
-  Consumers -->|OIDC sign-in| Ingress
-  Hosts ---->|Directory protocols| Directory
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  class IdP default
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  class T0 tier0
-  classDef deploymentGroup fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  class IdentityServices deploymentGroup
-  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  class IdPNamespace group
-  classDef kubernetes fill:#e8eef6,stroke:#6b83a3,color:#263d59
-  class Cluster kubernetes
-  classDef zoneControl fill:#c9e0d5,stroke:#397366,color:#173f36
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  class Primary,Replica,IdP control
-  classDef replicas fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  class Pair replicas
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  class Data data
-  classDef traffic fill:#d8cbb9,stroke:#83715a,color:#352a1e
-  class Ingress traffic
-  classDef policy fill:#f4dce9,stroke:#955076,color:#57253f,stroke-dasharray:3 3
-  class NetworkRule policy
-  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
-  class Consumers,Hosts actor
-  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
-  class Directory network
-```
+[![Keycloak, PostgreSQL and the separate FreeIPA directory members](../../../../architecture/generated/control-services/IdentityReferenceDeployment.svg)](../../../../architecture/generated/control-services/IdentityReferenceDeployment.svg)
+
+*Figure: Keycloak and its verified TLS database path run in Control KaaS while dedicated FreeIPA members retain directory authority.*
+In SkyView, open [IdentityProductArchitecture.sysml](../../../../architecture/models/control-services/IdentityProductArchitecture.sysml)
+and select **Identity Reference Deployment**.
+
+<details>
+<summary>Sign-in roles, approved incoming rule and directory protocols</summary>
+
+<a id="reference-completed-design"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Ungrouped | Incoming access rule · Approved HTTPS sign-in<br>Applications / shared services · Authorized sign-in clients<br>Enrolled hosts · Directory protocols |
+| Tier 0 › Identity Services › Tier 0 Kubernetes / control_cluster | HTTPS sign-in · Ingress |
+| Tier 0 › Identity Services › Tier 0 Kubernetes / control_cluster › IdP Namespace | Identity provider · SSO replicas<br>IdP state |
+| Tier 0 › Identity Services › Identity Network / identity › Directory Services | Directory primary<br>Directory replica |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Identity provider · SSO replicas | Database → | IdP state |
+| HTTPS sign-in · Ingress | HTTPS → | IdP Namespace |
+| Directory primary | Replication ↔ | Directory replica |
+| IdP Namespace | LDAPS → | Identity Network / identity |
+| Incoming access rule · Approved HTTPS sign-in | Governs HTTPS ⇢ | HTTPS sign-in · Ingress |
+| Applications / shared services · Authorized sign-in clients | OIDC sign-in → | HTTPS sign-in · Ingress |
+| Enrolled hosts · Directory protocols | Directory protocols → | Identity Network / identity |
 *Figure: Authorized consumers enter from outside Tier 0. Within the dotted Identity services grouping,
 Kubernetes on `control_cluster` is to the left of directory authority on `identity`.
 The IdP namespace contains the application and its state below it. Enrolled hosts use the directory directly.*
 The incoming-rule annotation sits outside Tier 0 and points directly to the warm-beige ingress.
 Identity services is a functional grouping, not a network or a shared runtime.
+
+</details>
 
 The figure separates ownership from access. Publishing an authentication endpoint
 to a consuming tier does not give that tier control of the directory or IdP runtime.
@@ -135,31 +101,20 @@ service, the IdP uses directory authority and the service applies
 its own authorization. This is a logical authentication scenario; exact token
 exchanges depend on the selected application integration.
 
-```mermaid
-sequenceDiagram
-  participant Client as Client
-  participant Service as Published service
-  participant IdP as Identity provider
-  participant Directory as Directory authority
-  rect rgba(77, 113, 155, 0.12)
-  Client->>Service: HTTPS application request
-  Service-->>Client: Authentication required
-  end
-  rect rgba(57, 115, 102, 0.12)
-  Client->>IdP: Authentication through selected OIDC flow
-  IdP->>Directory: Configured LDAP user federation or identity lookup
-  Directory-->>IdP: Authoritative identity information
-  IdP-->>Client: Authentication response
-  end
-  rect rgba(77, 113, 155, 0.12)
-  Client->>Service: Complete the selected login flow
-  Service->>Service: Validate identity and apply local authorization
-  Service-->>Client: Authorized application response
-  end
-```
+<a id="reference-service-access"></a>
 
-*Figure: Authentication travels from the client through the IdP to directory authority; responses
-return to the client, then the service validates the login and applies its own authorization.*
+1. **Client → Published service** — HTTPS application request
+1. **Published service ⇢ Client** — Authentication required
+1. **Client → Identity provider** — Authentication through selected OIDC flow
+1. **Identity provider → Directory authority** — Configured LDAP user federation or identity lookup
+1. **Directory authority ⇢ Identity provider** — Authoritative identity information
+1. **Identity provider ⇢ Client** — Authentication response
+1. **Client → Published service** — Complete the selected login flow
+1. **Published service → Published service** — Validate identity and apply local authorization
+1. **Published service ⇢ Client** — Authorized application response
+
+Authentication travels from the client through the IdP to directory authority; responses
+return to the client, then the service validates the login and applies its own authorization.
 
 Read the final exchange as a second decision: an authenticated identity can still
 lack permission for the requested operation. Group claims and service roles need

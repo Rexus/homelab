@@ -97,7 +97,7 @@ class ReaderRoles(TierRepositoryTestCase):
         for document in ("05-networking/README.md", "04-hosting/README.md", "06-data/README.md", "09-identity/README.md",
                          "08-cryptography/README.md", "10-delivery/README.md", "11-operations/README.md"):
             content = (root / document).read_text()
-            self.assertIn("```mermaid", content, document)
+            self.assertRegex(content, r'In SkyView, open|<a id="reference-', document)
         interactions = {
             "09-identity/README.md": "## Service access",
             "10-delivery/README.md": "## Application delivery",
@@ -106,30 +106,19 @@ class ReaderRoles(TierRepositoryTestCase):
         for document, heading in interactions.items():
             content = (root / document).read_text()
             self.assertIn(heading, content)
-            self.assertIn("sequenceDiagram", content)
+            self.assertRegex(content, r'(?m)^\d+\. \*\*[^\n]+[→⇢][^\n]+\*\*')
         self.assertIn("kubernetes.md", (root / "04-hosting/01-runtime.md").read_text())
 
     def test_capability_placement_and_identity_detail_use_the_same_roles(self):
         root = UPSTREAM / "docs/08-reference/capabilities"
         overview = (root / "README.md").read_text()
-        capability_map = overview.split("## Functional structure\n", 1)[1].split(
-            "## Capabilities\n", 1)[0]
-        self.assertIn("flowchart TB", capability_map)
-        self.assertIn('subgraph Control["Control Services"]', capability_map)
-        for ordered in (('T2["Tier 2', 'T1["Tier 1', 'T0["Tier 0'),
-                        ('Edge["Edge', 'Workloads["Application', 'Control["Control')):
-            positions = [capability_map.index(label) for label in ordered]
-            self.assertEqual(positions, sorted(positions))
-        control = capability_map.split('T0["Tier 0', 1)[1].split('Offline[', 1)[0]
-        for capability in ('Directory authority', 'Identity provider',
-                           'Certificate issuance', 'SSO / secrets'):
-            self.assertIn(capability, control)
-        self.assertIn("Outside connected runtimes", capability_map)
-        identity = (root / "09-identity/README.md").read_text()
-        for expected in ("## Terminology", "Identity and access management (IAM)",
-                         "LDAP user federation", "Identity brokering", 'subgraph T0["Tier 0"]',
-                         "Directory primary", "Directory replica", "Tier 0 Kubernetes / control_cluster",
-                         "Consumers -->|OIDC sign-in| Ingress"):
+        self.assertIn('HomelabSystemOverall.svg', overview)
+        self.assertIn('HomelabLogicalArchitecture.sysml', overview)
+        identity = (root / '09-identity/README.md').read_text(encoding='utf-8')
+        for expected in ('## Terminology', 'Identity and access management (IAM)',
+                         'LDAP user federation', 'Identity brokering', 'IdentityReferenceDeployment.svg',
+                         'Directory primary', 'Directory replica', 'Tier 0 Kubernetes / control_cluster',
+                         'OIDC sign-in →'):
             self.assertIn(expected, identity)
         self.assertNotRegex(identity, r"\bIAP\b")
         sequence = identity.split("## Service access\n", 1)[1].split("## Components and interfaces\n", 1)[0]

@@ -79,6 +79,11 @@ or in the owning model's native documentation; do not rely on chat history.
   versioned selections under `scripts/skyview/`. The repo-root review ZIP places editable copies
   beside their owning models. Preserve existing layouts and use default colours.
 - Publish SVGs and the manifest under `architecture/generated/` and link to them from guides.
+  Embed the matching generated SVG where readers need the figure. Every figure caption explains
+  what is shown, links the exact rendering `.sysml` file, and gives the exact saved SkyView view title.
+  Use the ownership and selection recorded in the publication manifest. Keep historical dates and
+  migration notes in the engineering register. Express procedures or datasets that need additional
+  detail as steps, tables, or linked evidence. Do not put Mermaid in the guides.
   Organize new subsystem outputs by owner. Keep a single authoritative model and regenerate its
   outputs. The review ZIP preserves repository paths and limits native inputs to `architecture/models/`.
 - Reconcile replaced architecture figures against the [historical figure register](docs/engineering/legacy-migration.md#november-27-figure-coverage).
@@ -122,7 +127,8 @@ or in the owning model's native documentation; do not rely on chat history.
   existing identities. Record source/status and unresolved coverage, then remove superseded workflows
   and repair their consumers. Historical passes do not become evidence for the current model.
 - Run `python3 scripts/skyview/workflow.py publish` using the pinned Linux tool, then its `--check`
-  mode. Consult publication instructions for environment/toolchain setup and exact invocation.
+  mode. Run `python3 scripts/skyview/check_guide_figures.py` to verify all embeds and captions.
+  Pull requests run these checks together. Consult publication instructions for exact tooling.
 - Before completing a reusable-model change, check the accepted baseline, a materially different
   configuration and an invalid boundary. Verify actual multiplicities and placement/failure
   constraints, not only parameter attributes or prose; distinguish OSD/device counts from host

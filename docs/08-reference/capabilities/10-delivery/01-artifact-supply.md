@@ -11,6 +11,8 @@ which artifact is approved.
 *Figure: The registry enforces separate push and pull scope. The runtime or image builder verifies
 the exact digest selected by the accepted target revision. Only the scoped release authority and
 its approved writer may advance that revision.*
+In SkyView, open [HomelabArtifactSupply.sysml](../../../../architecture/models/software-delivery/HomelabArtifactSupply.sysml)
+and select **Software Delivery | Approval and exact OCI pull**.
 
 The [native artifact contract](../../../../architecture/models/software-delivery/HomelabArtifactSupply.sysml)
 traces publication, exact-digest retrieval and independent recovery inputs. A denied release preserves

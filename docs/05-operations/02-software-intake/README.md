@@ -11,6 +11,8 @@ For verified publication, use [verified software intake operations](verified-pub
 
 *Figure: The Stage 1 reference deployment. Select the figure to open the full-size SVG.*
 [Model and editable layout](../../engineering/publication.md#ownership-and-stable-links).
+In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/models/software-intake/SoftwareIntakeProductArchitecture.sysml)
+and select **Stage 1 | Software Intake reference deployment**.
 
 In the supplied implementation, approved clients request the Cache VIP, and the proxy requests
 approved sources. Each instance has its own cache disk; one member owns the VIP. Failover does not

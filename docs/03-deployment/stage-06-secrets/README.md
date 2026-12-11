@@ -10,10 +10,21 @@ FreeIPA, the issuer and the identity provider already exist.
 
 ## Expected outcome: secrets and operator tools
 
-![Secrets and operator tools in the accepted control platform](../../08-reference/diagrams/control-applications-placement.svg)
+[![Headlamp, NetBox, Keycloak and Vault in Control KaaS with dedicated Tier 0 dependencies](../../../architecture/generated/control-services/ControlApplicationReference.svg)](../../../architecture/generated/control-services/ControlApplicationReference.svg)
 
-**IaC:** *Figure: Vault, NetBox and Headlamp join the existing control cluster. Directory, issuer and protected logging
-retain their dedicated runtimes.*
+**IaC:** *Figure: Vault, NetBox and Headlamp use distinct services and storage. The existing CA, directory and
+protected logging keep their separate runtimes.*
+[Control-application recipe](../../../tier-0/ansible/playbooks/deployment/control-applications.yml).
+In SkyView, open [ControlApplicationsReference.sysml](../../../architecture/models/control-services/ControlApplicationsReference.sysml)
+and select **Control | Application reference placement**.
+
+<details>
+<summary>Deployment reference with replica counts and network attachments</summary>
+
+[Secrets and operator tools in the accepted control platform](../../08-reference/diagrams/control-applications-placement.svg)
+
+**IaC:** Vault, NetBox and Headlamp join the existing control cluster. Directory, issuer and protected logging
+retain their dedicated runtimes.
 Tier 0 [control-application recipe](../../../tier-0/ansible/playbooks/deployment/control-applications.yml),
 [product role](../../../tier-0/ansible/roles/control_applications) and
 [example inputs](../../../tier-0/ansible/group_vars/control_applications.yml.example)
@@ -26,10 +37,11 @@ the added group contains separate services, not one replicated application.
 Dedicated guest attachments follow the [foundation inputs](../../../tier-0/terraform/deployments/foundation/terraform.tfvars.example)
 and [log-host inputs](../../../tier-0/terraform/deployments/syslog/terraform.tfvars.example);
 their shared Tier 0 ownership does not combine these networks with `control_cluster`.
+
+</details>
+
 The [Vault VM alternative](step-1b-vault-vm.md) replaces, rather than duplicates, the cluster Vault instance.
 Independent monitoring is a separate [selected integration](procedures/independent-monitoring.md), not an installed workload here.
-
-Review the model-derived [Control application reference placement](../../../architecture/generated/control-services/ControlApplicationReference.svg) for named application dependencies and the separate Tier 0 directory and logging runtimes.
 
 **Prerequisites:** accepted [Identity](../stage-05-identity/README.md),
 service storage/backups and independent recovery inputs.

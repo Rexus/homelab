@@ -5,39 +5,21 @@ These cold component copies are separate from GitLab Toolbox backups and applica
 
 <a id="figure-gitlab-component-backups"></a>
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":32,"padding":10,"wrappingWidth":350,"subGraphTitleMargin":{"top":8,"bottom":16}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart TB
-  subgraph T1["Tier 1"]
-    direction TB
-      Jobs["On each VM<br/>development-data-backup.timer<br/>development-data-backup.service"]
-      Disks[("Live Proxmox/Ceph-backed disks<br/>db-1 / PostgreSQL<br/>kv-1 / Redis<br/>repo-1 / Gitaly")]
-      Disks -->|Cold component copy| Jobs
-  end
-  subgraph T0["Tier 0"]
-    direction LR
-    NAS[("Existing NAS / dedicated exports<br/>Encrypted restic repositories")]
-    PVE["Existing Proxmox/Ceph<br/>Live VM disk hosting"]
-  end
-  Jobs -->|Encrypted backup files| NAS
-  Disks -. Live disk hosting .-> PVE
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  class Jobs services
-  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  class PVE control
-  class Disks,NAS data
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  class T0 tier0
-  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
-  class T1 tier1
-```
+<a id="reference-gitlab-data-vm-backups"></a>
 
-*Figure: Each existing GitLab data VM creates an encrypted component backup on the separate NAS.
-The live disks remain hosted by Proxmox/Ceph; backup custody is independently commissioned.*
+| Scope | Named elements |
+| --- | --- |
+| Tier 1 | On each VM · development-data-backup.timer · development-data-backup.service<br>Live Proxmox/Ceph-backed disks · db-1 / PostgreSQL · kv-1 / Redis · repo-1 / Gitaly |
+| Tier 0 | Existing NAS / dedicated exports · Encrypted restic repositories<br>Existing Proxmox/Ceph · Live VM disk hosting |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Live Proxmox/Ceph-backed disks · db-1 / PostgreSQL · kv-1 / Redis · repo-1 / Gitaly | Cold component copy → | On each VM · development-data-backup.timer · development-data-backup.service |
+| On each VM · development-data-backup.timer · development-data-backup.service | Encrypted backup files → | Existing NAS / dedicated exports · Encrypted restic repositories |
+| Live Proxmox/Ceph-backed disks · db-1 / PostgreSQL · kv-1 / Redis · repo-1 / Gitaly | Live disk hosting ⇢ | Existing Proxmox/Ceph · Live VM disk hosting |
+
+Each existing GitLab data VM creates an encrypted component backup on the separate NAS.
+The live disks remain hosted by Proxmox/Ceph; backup custody is independently commissioned.
 
 **IaC + commissioned storage:** Tier 1 [backup tasks](../../../../tier-1/ansible/roles/development_data/tasks/backup.yml),
 [job](../../../../tier-1/ansible/roles/development_data/templates/backup.sh.j2) and

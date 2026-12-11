@@ -4,7 +4,6 @@ import re
 import xml.etree.ElementTree as ET
 
 from tier_repo_test_support import TierRepositoryTestCase, UPSTREAM
-from test_tier_diagrams import figure_sources
 
 
 class DeploymentPaths(TierRepositoryTestCase):
@@ -97,7 +96,10 @@ class DeploymentPaths(TierRepositoryTestCase):
                          "control_applications_ldap_bind_dn", "read-only FreeIPA federation", "**IaC:**"):
                 self.assertIn(term, federation)
             self.assertIn("## Step 1: Select Vault placement and seal", secrets)
-            svg = ET.fromstring(figure_sources(root / 'stage-06-secrets/README.md')[0])
+            reference = docs / '08-reference/diagrams/control-applications-placement.svg'
+            self.assertIn('ControlApplicationReference.svg', secrets)
+            self.assertIn(reference.name, secrets)
+            svg = ET.parse(reference).getroot()
             nodes = {node.get('id'): node for node in svg.iter() if node.get('id')}
             self.assertIn('Existing Keycloak / IdP', ''.join(nodes['Keycloak'].itertext()))
             added = ''.join(nodes['Added'].itertext())
@@ -105,9 +107,8 @@ class DeploymentPaths(TierRepositoryTestCase):
             self.assertIn("step-1b-vault-vm.md", secrets)
             self.assertIn("step-1c-seal-integration.md", secrets)
             index = (root / "README.md").read_text()
-            self.assertIn('Runtime["4. Kubernetes<br/>', index)
-            self.assertIn('Identity["5. Identity<br/>', index)
-            self.assertIn('Control["6. Secrets<br/>', index)
+            self.assertLess(index.index('| 4. Kubernetes |'), index.index('| 5. Identity |'))
+            self.assertLess(index.index('| 5. Identity |'), index.index('| 6. Secrets |'))
 
     def test_foundation_is_unnumbered_and_intake_precedes_logging(self):
         self.generate()
@@ -131,15 +132,8 @@ class DeploymentPaths(TierRepositoryTestCase):
                 content = (root / relative).read_text()
                 steps = re.findall(r"(?m)^## Step (\d+):", content)
                 self.assertEqual(steps, expected, relative)
-                sections = re.split(r"(?m)^## Step \d+:", content)[1:]
-                self.assertIn("```mermaid", content, relative)
-                # A step can refer to a result figure introduced earlier; action
-                # numbering must not force a duplicate diagram for the same topology.
-                if relative not in ("stage-03-logging/README.md", "stage-08-observability/README.md",
-                                    "stage-10-lab-environments/step-5b-telemetry.md"):
-                    for section in sections:
-                        if "```mermaid" not in section:
-                            self.assertRegex(section, r"\]\(#figure-[^)]+\)", relative)
+                self.assertIn('In SkyView, open', content, relative)
+                self.assertTrue('<a id="reference-' in content or 'and select **' in content, relative)
                 self.assertRegex(content, r"\*\*(?:Working repositor(?:y|ies)|Work in):\*\*", relative)
                 self.assertRegex(content, r"\*\*(?:Prerequisites|Before starting):\*\*", relative)
             logging = stages[2].read_text()
@@ -180,7 +174,9 @@ class DeploymentPaths(TierRepositoryTestCase):
                 self.assertNotIn(manual_step, normal_commands)
             self.assertEqual(re.findall(r"(?m)^\| \*\*(\d+[a-z]):", logging),
                              ["6a", "6b", "7a", "7b"])
-            self.assertEqual(len(figure_sources(stages[2])), 4)
+            for entry in ('ProtectedLoggingReferencePath.svg', 'figure-2-log-host-and-local-storage',
+                          'figure-4-logging-enrollment'):
+                self.assertIn(entry, logging)
             self.assertIn("neither a shared VIP", actions[6])
             for field in ("step-7a-nas-archive.md", "step-7b-retention-lock.md", "backup policy",
                           "uncheckpointed-tail", "duplicate/loss limits"):

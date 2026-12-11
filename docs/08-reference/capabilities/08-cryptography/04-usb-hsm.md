@@ -16,6 +16,8 @@ contracts, even when they use the same hardware.
 A consumer selects either direct PKCS#11 or an optional signing API. Additional members require
 qualified application reconnect or failover. Device keys and API state have separate recovery paths.
 Independent offline custody is outside the Tier 0 service boundary.*
+In SkyView, open [HomelabUsbHsm.sysml](../../../../architecture/models/trust/HomelabUsbHsm.sysml)
+and select **USB HSM | Provider placement and access options**.
 
 The [native model](../../../../architecture/models/trust/HomelabUsbHsm.sysml) owns the reference
 and its access selection. The [earlier context figure](../../diagrams/usb-key-service-context.svg)
@@ -94,11 +96,11 @@ A **ceremony environment** is a trusted, temporary place for privileged key oper
 connected preparation, device administration and offline root authority, even when their operating
 images share public tools.
 
-![Connected preparation, on-demand device administration and separate offline root custody](../../diagrams/ceremony-environment.svg)
+[Connected preparation, on-demand device administration and separate offline root custody](../../diagrams/ceremony-environment.svg)
 
-*Figure: The reference realization separates `boot-1`, its public image builder, `cadm-1` and ORCA.
+The reference realization separates `boot-1`, its public image builder, `cadm-1` and ORCA.
 Dashed transfers carry verified public tools, not root secrets or an online route to ORCA.
-The three root media have independent physical backing; a VM does not make its hypervisor offline.*
+The three root media have independent physical backing; a VM does not make its hypervisor offline.
 
 | Responsibility | Allowed work | Retained custody |
 | --- | --- | --- |
@@ -134,32 +136,24 @@ separate disposable runtime, persistent keys and disk/root/backup unlock respons
 
 ### Operator-assisted root maintenance
 
-```mermaid
-%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px","actorBkg":"#edf0f3","actorBorder":"#697682","actorTextColor":"#293642","signalColor":"#627581","signalTextColor":"#1f2937","labelBoxBkgColor":"#fff2d1","labelBoxBorderColor":"#926820","labelTextColor":"#584013","loopTextColor":"#584013","noteBkgColor":"#fff2d1","noteBorderColor":"#926820","noteTextColor":"#584013"},"sequence":{"mirrorActors":false,"wrap":true}}}%%
-sequenceDiagram
-  participant Operator as Custodian
-  participant Root as Offline root runtime
-  participant Media as Independent custody media
-  rect rgb(255, 242, 209)
-    Operator->>Root: Boot accepted image, verify kit and clock
-    Operator->>Media: Unlock retained root, mount transfer and backup
-    Operator->>Root: Run local maintenance, enter passphrase
-    Root->>Media: Validate original identity and retained history
-    Root->>Root: Renew and verify current CRL
-    Root->>Media: Encrypt backup, write public receipt, sync
-    alt All checks and backup succeed
-      Root-->>Operator: Public CRL and receipt ready for later publication
-      opt Poweroff explicitly selected
-        Root->>Root: Request local shutdown
-      end
-    else A check or backup fails
-      Root-->>Operator: Stop and leave runtime available for diagnosis
-    end
-  end
-```
+<a id="reference-operator-assisted-root-maintenance"></a>
 
-*Figure: Maintenance automates the work after a custodian has started and unlocked the root.
-Publication happens later on the connected side. The helper never starts a VM, unlocks media or downloads updates.*
+1. **Custodian → Offline root runtime** — Boot accepted image, verify kit and clock
+1. **Custodian → Independent custody media** — Unlock retained root, mount transfer and backup
+1. **Custodian → Offline root runtime** — Run local maintenance, enter passphrase
+1. **Offline root runtime → Independent custody media** — Validate original identity and retained history
+1. **Offline root runtime → Offline root runtime** — Renew and verify current CRL
+1. **Offline root runtime → Independent custody media** — Encrypt backup, write public receipt, sync
+1. **Alternative paths**
+   - **All checks and backup succeed**
+     1. **Offline root runtime ⇢ Custodian** — Public CRL and receipt ready for later publication
+     1. **Optional — Poweroff explicitly selected**
+        1. **Offline root runtime → Offline root runtime** — Request local shutdown
+   - **A check or backup fails**
+     1. **Offline root runtime ⇢ Custodian** — Stop and leave runtime available for diagnosis
+
+Maintenance automates the work after a custodian has started and unlocked the root.
+Publication happens later on the connected side. The helper never starts a VM, unlocks media or downloads updates.
 
 The local `maintain [--poweroff]` helper combines renewal, encrypted backup and a public receipt.
 It does not remove human approval or keep root-unlock secrets on the stager. A scoped runtime operator
@@ -178,26 +172,19 @@ later ceremonies and recovery of the original CA state.
 
 ## Request and response
 
-```mermaid
-sequenceDiagram
-  participant App as Authorized application
-  participant API as Optional signing API
-  participant Host as Selected device host
-  participant Token as Local USB HSM
-  rect rgba(57, 115, 102, 0.12)
-    App->>API: Authenticate and sign using permitted key
-    API->>API: Check identity, operation and key policy
-    API->>Host: Qualified PKCS#35;11 session
-    Host->>Token: Perform private-key operation
-    Token-->>Host: Signature or explicit error
-    Host-->>API: Operation result
-    API-->>App: Result with key/version identity
-    Note over App,Token: Direct PKCS#35;11 consumers perform<br/>application-side checks themselves
-  end
-```
+<a id="reference-request-and-response"></a>
 
-*Figure: The signing workflow returns a result without exporting the private key. A broken session
-produces an error; transport cannot determine whether retrying an operation is safe.*
+1. **Authorized application → Optional signing API** — Authenticate and sign using permitted key
+1. **Optional signing API → Optional signing API** — Check identity, operation and key policy
+1. **Optional signing API → Selected device host** — Qualified PKCS#11 session
+1. **Selected device host → Local USB HSM** — Perform private-key operation
+1. **Local USB HSM ⇢ Selected device host** — Signature or explicit error
+1. **Selected device host ⇢ Optional signing API** — Operation result
+1. **Optional signing API ⇢ Authorized application** — Result with key/version identity
+1. **Note for Authorized application and Local USB HSM** — Direct PKCS#11 consumers perform<br>application-side checks themselves
+
+The signing workflow returns a result without exporting the private key. A broken session
+produces an error; transport cannot determine whether retrying an operation is safe.
 
 The return path matters: a disconnected session can leave the caller unsure whether
 the device completed an operation. Safe retries and key/version checks belong to

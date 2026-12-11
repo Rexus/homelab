@@ -13,10 +13,12 @@ class CertificateAuthorityContracts(TierRepositoryTestCase):
             for expected in ('OpenXPKI Community', 'permanent infrastructure issuer',
                              'Enterprise-only', 'acme2certifier', 'DataVault', 'missing signing identity'):
                 self.assertIn(expected, design)
-            for issuer in ('Infrastructure', 'Identity'):
-                # Dashed trust edges may carry labels in either native Mermaid layout.
-                self.assertRegex(design, rf'Root -\.(?: [^.\n]+ \.)?-> {issuer}\b')
-            self.assertRegex(design, r'(?:block:T0|subgraph T0)\b')
+            self.assertIn('HomelabOfflineCertificateAuthority.svg', design)
+            signing = next(line for line in design.splitlines()
+                           if 'Offline root CA' in line and '| Authorized subordinate signing ⇢ |' in line)
+            for issuer in ('Infrastructure issuing CA', 'Identity issuing CA'):
+                self.assertIn(issuer, signing)
+            self.assertIn('Independent custody', signing)
             self.assertIn('Authorized subordinate signing; no network route', design)
             self.assertIn('Vault remains a secret service', design)
             reference = (docs / '08-reference/capabilities/03-reference-platform.md').read_text()

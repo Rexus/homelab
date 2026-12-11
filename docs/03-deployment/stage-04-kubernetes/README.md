@@ -6,48 +6,34 @@ is the capability; Talos is the supplied node-OS implementation.
 
 <a id="figure-1-control-cluster-runtime"></a>
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":20,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  subgraph T0["Tier 0"]
-    direction LR
-    subgraph Network["Control Cluster Network / control_cluster"]
-      direction TB
-      subgraph Cluster["Tier 0 Kubernetes"]
-        direction TB
-        CP1["k8ctl-1<br/>Talos control plane<br/>ide2 / static NoCloud"]
-        CP2["k8ctl-2<br/>Talos control plane<br/>ide2 / static NoCloud"]
-        CP3["k8ctl-3<br/>Talos control plane<br/>ide2 / static NoCloud"]
-        CP1 ~~~ CP2 ~~~ CP3
-      end
-    end
-    subgraph ManagementNetwork["Management Network / management"]
-      API["Existing independent API endpoint<br/>Control-plane load balancing"]
-    end
-  end
-    API -->|TCP 6443 / all three APIs| Cluster
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
-  classDef traffic fill:#d8cbb9,stroke:#83715a,color:#352a1e
-  class API traffic
-  classDef kubernetes fill:#e8eef6,stroke:#6b83a3,color:#263d59
-  class Cluster kubernetes
-  classDef zoneControl fill:#c9e0d5,stroke:#397366,color:#173f36
-  class CP1,CP2,CP3 boundary
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  class T0 tier0
-  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
-  class Network,ManagementNetwork network
-```
+[![Proposed placement of Lab, Services and Control KaaS on three Proxmox hosts](../../../architecture/generated/HomelabThreeHostPlacement.svg)](../../../architecture/generated/HomelabThreeHostPlacement.svg)
 
-**IaC:** **Figure 1: Control-cluster runtime.** Tier 0 [Kubernetes inputs](../../../tier-0/terraform/deployments/kubernetes/terraform.tfvars.example)
+**Design view:** *Figure: The proposed three-host design separates the Control voters across Proxmox hosts. The Stage 4 reference identifies the Talos guests and network used here.* [Selected placement model](../../../architecture/models/configurations/ThreeHostBaseline.sysml).
+In SkyView, open [HomelabPlacementViews.sysml](../../../architecture/models/views/HomelabPlacementViews.sysml)
+and select **Homelab | Three-host placement — proposed solution**.
+
+<details>
+<summary>Stage 4 reference with Talos guest names, control_cluster and API dependencies</summary>
+
+<a id="reference-stage-4-kubernetes"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Tier 0 › Control Cluster Network / control_cluster › Tier 0 Kubernetes | k8ctl-1 · Talos control plane · ide2 / static NoCloud<br>k8ctl-2 · Talos control plane · ide2 / static NoCloud<br>k8ctl-3 · Talos control plane · ide2 / static NoCloud |
+| Tier 0 › Management Network / management | Existing independent API endpoint · Control-plane load balancing |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Existing independent API endpoint · Control-plane load balancing | TCP 6443 / all three APIs → | Tier 0 Kubernetes |
+
+**IaC:** **Reference 1. Control-cluster runtime.** Tier 0 [Kubernetes inputs](../../../tier-0/terraform/deployments/kubernetes/terraform.tfvars.example)
 and [cluster entry point](../../../tier-0/scripts/kubernetes-cluster.sh) create these three VMs and bootstrap Kubernetes.
 The API endpoint, IP allocations and approved boot artifacts already exist.
 Each VM receives a network-only NoCloud drive at `ide2`, plus its live boot/EFI disks;
 the Talos API applies machine configuration. DHCP bootstrap remains an explicit legacy option.
 No workers are active in this starter; application and add-on manifests are separate inputs.
+
+</details>
 
 **Related:** [Architecture](../../08-reference/capabilities/04-hosting/03-kubernetes.md) Ã‚Â· [Operations](../../05-operations/01-hosting/kubernetes-and-labs.md)
 
@@ -298,9 +284,9 @@ Set `secure_boot.install_media_attached = false` through the reviewed plan/apply
 
 <a id="figure-2-basic-platform-services"></a>
 
-![Basic platform services and accepted dependencies](../../08-reference/diagrams/kubernetes-platform.svg)
+[Basic platform services and accepted dependencies](../../08-reference/diagrams/kubernetes-platform.svg)
 
-**IaC:** **Figure 2: Basic platform services and dependencies (placement).** Tier 0's [platform playbook](../../../tier-0/ansible/playbooks/deployment/cluster-platform.yml)
+**IaC:** **Reference 2. Basic platform services and dependencies (placement).** Tier 0's [platform playbook](../../../tier-0/ansible/playbooks/deployment/cluster-platform.yml)
 owns the selected pinned releases; reusable execution roles install them on the existing cluster.
 Scope: the five chart releases in the Tier 0 example, their Flux source/decryption
 objects and the accepted existing block CSI prerequisite. Application databases
@@ -357,50 +343,35 @@ Ansible `apply` changes the selected release immediately; it is not the VM helpe
 
 <a id="figure-3-protected-cluster-collection"></a>
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":12,"padding":10,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  subgraph T0["Tier 0"]
-    direction LR
-    subgraph ControlNetwork["Control Cluster Network / control_cluster"]
-      subgraph Cluster["Tier 0 Kubernetes / cluster-security-logging"]
-        direction TB
-        Sources["Talos / API audit / pod logs<br/>All three existing nodes"]
-        subgraph Agents["Log Collectors / Fluent Bit"]
-          direction TB
-          A1["security-log-control-k8ctl-1<br/>Node-local queue / cursor"]
-          A2["security-log-control-k8ctl-2<br/>Node-local queue / cursor"]
-          A3["security-log-control-k8ctl-3<br/>Node-local queue / cursor"]
-          A1 ~~~ A2 ~~~ A3
-        end
-        Sources -->|Node-local reads<br/>Per node| Agents
-      end
-    end
-    subgraph ManagementNetwork["Management Network / management"]
-      Receiver["Existing log-1 / protected intake<br/>Per-node CN / observed IP"]
-    end
-  end
-    Agents -->|RFC5424 / mTLS<br/>Per node| Receiver
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
-  classDef replicas fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  class Receiver control
-  class Agents replicas
-  classDef kubernetes fill:#e8eef6,stroke:#6b83a3,color:#263d59
-  class Cluster kubernetes
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  class T0 tier0
-  classDef zoneControl fill:#c9e0d5,stroke:#397366,color:#173f36
-  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
-  class ControlNetwork,ManagementNetwork network
-```
+[![Protected intake, retained records and asynchronous NAS checkpoints](../../../architecture/generated/trust-and-evidence/ProtectedLoggingReferencePath.svg)](../../../architecture/generated/trust-and-evidence/ProtectedLoggingReferencePath.svg)
 
-**IaC:** **Figure 3: Protected cluster collection.** The Tier 0 [collection playbook](../../../tier-0/ansible/playbooks/deployment/cluster-security-logging.yml)
+**Design view:** *Figure: The protected Tier 0 receiver owns retained originals. The node collection figure shows the per-node agents, cursors and endpoint configured in this step.* [Protected logging model](../../../architecture/models/trust-and-evidence/IndependentOperationsProductArchitecture.sysml).
+In SkyView, open [IndependentOperationsProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/IndependentOperationsProductArchitecture.sysml)
+and select **Protected logging | Retained reference path**.
+
+<details>
+<summary>Node collection realization with Fluent Bit, cursor state and authenticated forwarding</summary>
+
+<a id="reference-step-14-enroll-and-install-protected-node-collection"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Tier 0 › Control Cluster Network / control_cluster › Tier 0 Kubernetes / cluster-security-logging | Talos / API audit / pod logs · All three existing nodes |
+| Tier 0 › Control Cluster Network / control_cluster › Tier 0 Kubernetes / cluster-security-logging › Log Collectors / Fluent Bit | security-log-control-k8ctl-1 · Node-local queue / cursor<br>security-log-control-k8ctl-2 · Node-local queue / cursor<br>security-log-control-k8ctl-3 · Node-local queue / cursor |
+| Tier 0 › Management Network / management | Existing log-1 / protected intake · Per-node CN / observed IP |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Talos / API audit / pod logs · All three existing nodes | Node-local reads · Per node → | Log Collectors / Fluent Bit |
+| Log Collectors / Fluent Bit | RFC5424 / mTLS · Per node → | Existing log-1 / protected intake · Per-node CN / observed IP |
+
+**IaC:** **Reference 3. Protected cluster collection.** The Tier 0 [collection playbook](../../../tier-0/ansible/playbooks/deployment/cluster-security-logging.yml)
 and [node inputs](../../../tier-0/ansible/group_vars/cluster_security_logging.yml.example)
 select these three releases from the [Shared role](../../../shared/ansible/roles/cluster_security_logging).
 Scope: cluster sources and bounded local queues; the receiver and its archive are existing Stage 3 services.
 Each collector owns its node-local queue; collectors do not replicate queue contents.
+
+</details>
 
 For [Figure 3](#figure-3-protected-cluster-collection), merge the rendered `receiver-sources.yml` entries
 into **Tier 0 `ansible/group_vars/syslog.yml`** under `syslog_ng_sources`, preserving the complete existing catalogue. Update the

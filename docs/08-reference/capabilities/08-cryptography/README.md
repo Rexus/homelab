@@ -11,59 +11,35 @@ Routine consumers depend on the online issuer and secret service. Root custody
 remains separately controlled, and signing and secret-service startup protection
 retain independent provider choices.
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":20,"padding":10,"subGraphTitleMargin":{"top":4,"bottom":12}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart BT
-  subgraph T2["Tier 2"]
-    direction LR
-    Workloads["Certificate / secret consumers"]
-    LabCA["Optional lab CA<br/>Lab-only trust"]
-    Workloads ~~~ LabCA
-  end
-  subgraph T1["Tier 1"]
-    direction LR
-    Enrollment["Enrollment clients<br/>Scoped infrastructure requests"]
-    AppCA["Optional application CA<br/>Shared application trust"]
-    Enrollment ~~~ AppCA
-  end
-  subgraph T0["Tier 0"]
-    direction BT
-    subgraph Online["Trust Services"]
-      direction LR
-      Secrets["Secret service<br/>Separate seal"]
-      subgraph Issuers["Issuing authorities"]
-        direction LR
-        Identity["Identity issuer<br/>Directory CA"]
-        Issuer["Infrastructure issuer<br/>Selected signing provider"]
-        Identity ~~~ Issuer
-      end
-      Secrets ~~~ Issuers
-    end
-  end
-  Root["Offline root / recovery custody<br/>Authorized ceremony; no network route"]
-  Root -. Signed intermediate certificates .-> Online
-  T0 ~~~ T1 ~~~ T2
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
-  classDef tier2 fill:#f2f2f2,stroke:#a6a6a6,color:#404040
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  classDef custody fill:#fff2d1,stroke:#926820,color:#584013
-  class T0 tier0
-  class T1 tier1
-  class T2 tier2
-  class Workloads,Enrollment services
-  class AppCA,LabCA,Secrets,Identity,Issuer control
-  class Online,Issuers group
-  class Root custody
-```
+[![Offline root signing, infrastructure and directory issuers, and public-object handoffs](../../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg)](../../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg)
+
+*Figure: The offline root authorizes the infrastructure and directory issuers through separately controlled public-object handoffs.*
+In SkyView, open [HomelabOfflineCertificateAuthority.sysml](../../../../architecture/models/trust/HomelabOfflineCertificateAuthority.sysml)
+and select **Trust | Offline CA ceremony**.
+
+<details>
+<summary>Scope of application, lab, secret and certificate authorities across the tiers</summary>
+
+<a id="reference-completed-design"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Tier 2 | Certificate / secret consumers<br>Optional lab CA · Lab-only trust |
+| Tier 1 | Enrollment clients · Scoped infrastructure requests<br>Optional application CA · Shared application trust |
+| Tier 0 › Trust Services | Secret service · Separate seal |
+| Tier 0 › Trust Services › Issuing authorities | Identity issuer · Directory CA<br>Infrastructure issuer · Selected signing provider |
+| Ungrouped | Offline root / recovery custody · Authorized ceremony; no network route |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Offline root / recovery custody · Authorized ceremony; no network route | Signed intermediate certificates ⇢ | Trust Services |
 *Figure: Online consumers sit above Tier 0 trust services. The upward dashed link supplies offline-signed
 intermediate certificates to the two issuing authorities; it is not network traffic or a secret-service
 seal dependency. Optional application and lab CAs have their own trust scopes.*
 
-Read the figure from the consumers down to their trust foundation. An infrastructure
+</details>
+
+Read the cross-tier scope from the consumers down to their trust foundation. An infrastructure
 client enrolls with the online issuer, which applies certificate policy and uses its
 selected signing provider. The root key stays offline: it authorizes the intermediate
 issuer during a ceremony rather than participating in routine requests. The identity

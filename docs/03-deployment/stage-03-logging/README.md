@@ -5,13 +5,23 @@ Complete the actions below; the normal path requires no guest SSH session or man
 
 <a id="figure-1-nas-retention-and-independent-recovery"></a>
 
-The model-derived [retained logging reference path](../../../architecture/generated/trust-and-evidence/ProtectedLoggingReferencePath.svg) follows originals on log-1 and asynchronous completed checkpoint copies to the qualified NAS. The separate [Control audit receipt design](../../../architecture/generated/trust-and-evidence/HomelabProtectedEvidenceReceipt.svg) governs when an audit-required write can return success.
+[![Authenticated evidence, retained originals on log-1 and qualified NAS checkpoint copies](../../../architecture/generated/trust-and-evidence/ProtectedLoggingReferencePath.svg)](../../../architecture/generated/trust-and-evidence/ProtectedLoggingReferencePath.svg)
 
-![Protected logging retention and independent recovery](../../08-reference/diagrams/protected-logging.svg)
+**Design view:** *Figure: Enrolled sources send authenticated records to log-1. The receiver retains the originals and
+sends completed asynchronous checkpoints to the qualified NAS.*
+In SkyView, open [IndependentOperationsProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/IndependentOperationsProductArchitecture.sysml)
+and select **Protected logging | Retained reference path**.
 
-**IaC / Integration:** *Figure 1: Selected producers send authenticated records to the receiver.
-NAS checkpoints and independent backups are the retention choice in Step 7; they are separate from local intake.*
+<details>
+<summary>Independent backup and offline custody reference</summary>
+
+[Protected logging retention and independent recovery](../../08-reference/diagrams/protected-logging.svg)
+
+**IaC / Integration:** Selected producers send authenticated records to the receiver.
+NAS checkpoints and independent backups are the retention choice in Step 7; they are separate from local intake.
 [Figure source](../../08-reference/diagrams/protected-logging-render.md).
+
+</details>
 
 The [model view of evidence, telemetry and recovery](../../../architecture/generated/trust-and-evidence/HomelabLoggingAndTelemetry.svg)
 locates protected originals, approved query copies and recovery. The [independent audit receipt design](../../../architecture/generated/trust-and-evidence/HomelabProtectedEvidenceReceipt.svg)
@@ -76,43 +86,20 @@ Existing configuration and state are preserved. No `host_vars` file is required.
 
 <a id="figure-2-log-host-and-local-storage"></a>
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":20,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  subgraph T0["Tier 0"]
-    direction LR
-    subgraph Infrastructure["Network Devices"]
-      Devices["Gateway / switches<br/>Retain local logs"]
-    end
-    subgraph PVE["Proxmox Host"]
-      direction TB
-      Host["Hypervisor logs<br/>Retain locally"]
-      Template["Approved<br/>Linux template"]
-      VM["log-1<br/>New VM / OS disk"]
-      Data[("scsi1 / local data disk<br/>Guarded filesystem<br/>UUID mount")]
-      Template -->|Clone| VM
-      VM -->|Attached disk| Data
-    end
-    Infrastructure ~~~ PVE
-  end
-  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
-  class PVE boundary
-  class Template,Data data
-  class VM control
-  class Devices,Host actor
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  class T0 tier0
-  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
-  class Infrastructure group
-```
+<a id="reference-step-2-configure-the-vm-storage-and-dns"></a>
 
-**IaC:** *Figure 2: Terraform attaches the data disk; Ansible validates, formats only an accepted blank disk
-and persists its UUID mount. The OS disk remains separate.* [VM deployment](../../../tier-0/terraform/deployments/syslog/main.tf).
+| Scope | Named elements |
+| --- | --- |
+| Tier 0 › Network Devices | Gateway / switches · Retain local logs |
+| Tier 0 › Proxmox Host | Hypervisor logs · Retain locally<br>Approved · Linux template<br>log-1 · New VM / OS disk<br>scsi1 / local data disk · Guarded filesystem · UUID mount |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Approved · Linux template | Clone → | log-1 · New VM / OS disk |
+| log-1 · New VM / OS disk | Attached disk → | scsi1 / local data disk · Guarded filesystem · UUID mount |
+
+**IaC:** Terraform attaches the data disk; Ansible validates, formats only an accepted blank disk
+and persists its UUID mount. The OS disk remains separate. [VM deployment](../../../tier-0/terraform/deployments/syslog/main.tf).
 
 Edit these files in **Tier 0**, preserving existing entries:
 
@@ -202,86 +189,46 @@ missed-heartbeat alert. Multiple hosts must not share one URL because one host c
 
 <a id="figure-3-authenticated-source-collection"></a>
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":20,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  Sources["Other approved producers<br/>Tier 1 / Tier 2 as added"]
-  subgraph T0["Tier 0"]
-    direction TB
-    %% Keep the heading above a content-sized placement group, independent of external links.
-    subgraph Layout[" "]
-      direction LR
-      subgraph Infrastructure["Network Access"]
-        Devices["Gateway / switches<br/>Device-native export"]
-      end
-      subgraph Network["Management Network / management"]
-        Host["Existing Proxmox hosts<br/>OS / audit logs"]
-        subgraph Guest["log-1 / receiver VM"]
-          VM["logs / TLS 6514<br/>syslog-ng"]
-          Records[("Local data disk<br/>JSONL / delivery queues")]
-          VM --> Records
-        end
-        Host -->|TLS| VM
-      end
-      Devices -->|Approved export| VM
-      Infrastructure ~~~ Network
-    end
-  end
-  Admin["Authorized security reader"]
-  Sources ~~~ Devices
-  Sources ~~~ Host
-  Admin ~~~ Devices
-  Admin ~~~ Host
-  Admin -->|Read / audit| Records
-  Sources -->|Approved TLS intake| VM
-  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
-  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef controlHeading fill:#e2f3ed,stroke:#e2f3ed,color:#173f36
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  class Guest boundary
-  classDef zoneControl fill:#c9e0d5,stroke:#397366,color:#173f36
-  class Sources,Devices,Host,Admin actor
-  classDef traffic fill:#d8cbb9,stroke:#83715a,color:#352a1e
-  class VM traffic
-  style Layout fill:none,stroke:none
-  class Records data
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  class T0 tier0
-  classDef tier0Heading fill:#c8c8c8,stroke:#c8c8c8,color:#262626
-  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
-  class Infrastructure group
-  class Network network
-```
+<a id="reference-step-4-deploy-and-approve-certificates"></a>
 
-**IaC:** *Figure 3: Certificate identity and observed source address bind each stream to a receiver-owned namespace.
-The run prepares keys, submits requests, installs approved TLS material and tests ingestion.* [Enrollment tasks](../../../tier-0/ansible/roles/logging_pki/tasks/main.yml).
+| Scope | Named elements |
+| --- | --- |
+| Ungrouped | Other approved producers · Tier 1 / Tier 2 as added<br>Authorized security reader |
+| Tier 0 › Network Access | Gateway / switches · Device-native export |
+| Tier 0 › Management Network / management | Existing Proxmox hosts · OS / audit logs |
+| Tier 0 › Management Network / management › log-1 / receiver VM | logs / TLS 6514 · syslog-ng<br>Local data disk · JSONL / delivery queues |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| logs / TLS 6514 · syslog-ng | → | Local data disk · JSONL / delivery queues |
+| Existing Proxmox hosts · OS / audit logs | TLS → | logs / TLS 6514 · syslog-ng |
+| Gateway / switches · Device-native export | Approved export → | logs / TLS 6514 · syslog-ng |
+| Authorized security reader | Read / audit → | Local data disk · JSONL / delivery queues |
+| Other approved producers · Tier 1 / Tier 2 as added | Approved TLS intake → | logs / TLS 6514 · syslog-ng |
+
+**IaC:** Certificate identity and observed source address bind each stream to a receiver-owned namespace.
+The run prepares keys, submits requests, installs approved TLS material and tests ingestion. [Enrollment tasks](../../../tier-0/ansible/roles/logging_pki/tasks/main.yml).
 
 <a id="figure-4-logging-enrollment"></a>
 
-```mermaid
-sequenceDiagram
-  participant Run as Deployment controller
-  participant Host as Selected producer
-  participant PKI as Infrastructure issuer
-  actor RA as Separate RA Operator
-  Run->>Host: Prepare retained host key and client CSR
-  Host-->>Run: Public CSR only
-  Note over Run: Retain receiver key<br/>Derive names, SANs and request manifest
-  Run->>PKI: Submit exact public requests
-  PKI-->>Run: Workflow IDs or issued certificates
-  PKI-->>RA: Await independent approval
-  RA->>PKI: Review and approve permitted identities
-  Run->>PKI: Resume the same workflows
-  PKI-->>Run: Verified public leaves, chain and CRL
-  Run->>Host: Install public identity, retain host private key
-  Run->>Run: Install receiver and verify retained test event
-```
+<a id="reference-step-4-deploy-and-approve-certificates-2"></a>
 
-**IaC / Approval:** *Figure 4: The deployment owns preparation, request submission and installation.
-The separate RA Operator owns certificate approval; retries resume the printed requests.*
+**Human role** — Separate RA Operator.
+
+1. **Deployment controller → Selected producer** — Prepare retained host key and client CSR
+1. **Selected producer ⇢ Deployment controller** — Public CSR only
+1. **Note for Deployment controller** — Retain receiver key<br>Derive names, SANs and request manifest
+1. **Deployment controller → Infrastructure issuer** — Submit exact public requests
+1. **Infrastructure issuer ⇢ Deployment controller** — Workflow IDs or issued certificates
+1. **Infrastructure issuer ⇢ Separate RA Operator** — Await independent approval
+1. **Separate RA Operator → Infrastructure issuer** — Review and approve permitted identities
+1. **Deployment controller → Infrastructure issuer** — Resume the same workflows
+1. **Infrastructure issuer ⇢ Deployment controller** — Verified public leaves, chain and CRL
+1. **Deployment controller → Selected producer** — Install public identity, retain host private key
+1. **Deployment controller → Deployment controller** — Install receiver and verify retained test event
+
+**IaC / Approval:** The deployment owns preparation, request submission and installation.
+The separate RA Operator owns certificate approval; retries resume the printed requests.
 [Enrollment implementation](../../../tier-0/ansible/roles/logging_pki/tasks/main.yml).
 
 Run in **`<prefix>-tier-0/`**:

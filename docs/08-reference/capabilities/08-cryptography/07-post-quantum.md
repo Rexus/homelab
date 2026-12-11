@@ -9,24 +9,17 @@ The reference CA deployment currently uses classical certificate signatures.
 Treat it as a migration-capable baseline; make a quantum-resistance claim only for
 the exact protocols, libraries, providers and consumers that have been qualified.
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":22,"padding":10},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  Client["Client"] -->|"TLS hop A"| Edge["Edge proxy"]
-  Edge -->|"TLS hop B"| Origin["Origin service"]
-  Cert["Certificate signatures<br/>Separate qualification"] -.->|"Authenticate"| Edge
-  Cert -.->|"Authenticate"| Origin
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
-  classDef edge fill:#fce8ec,stroke:#9b4d67,color:#502638
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  class Client actor
-  classDef traffic fill:#d8cbb9,stroke:#83715a,color:#352a1e
-  class Edge traffic
-  class Origin services
-  class Cert control
-```
+<a id="reference-post-quantum-readiness"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Ungrouped | Client<br>Edge proxy<br>Origin service<br>Certificate signatures · Separate qualification |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Client | TLS hop A → | Edge proxy |
+| Edge proxy | TLS hop B → | Origin service |
+| Certificate signatures · Separate qualification | Authenticate ⇢ | Edge proxy<br>Origin service |
 *Figure: TLS hops A and B negotiate independently. Dashed authentication links identify a separate
 signature requirement; a hybrid key exchange on one hop changes neither the other hop nor its certificate chain.*
 

@@ -5,54 +5,26 @@ aligned with that accepted choice. Separate these responsibilities and their aut
 
 <a id="authority-and-ownership"></a>
 
-```mermaid
-%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"flowchart":{"nodeSpacing":16,"rankSpacing":24,"padding":10,"subGraphTitleMargin":{"top":4,"bottom":12}}}}%%
-flowchart BT
-  subgraph T2["Tier 2"]
-    Workload["Application runtimes"]
-  end
-  subgraph T1["Tier 1"]
-    direction LR
-    Platform["Managed<br/>services"]
-    D["Release<br/>orchestration"]
-    PF["Reconciliation"]
-    Release["Accepted state<br/>Platform / apps"]
-    Platform ~~~ PF
-    PF -- "Apply state" --> Platform
-    PF -- "Read state" --> Release
-    D -- "Promote app" --> Release
-  end
-  subgraph T0["Tier 0"]
-    direction LR
-    Control["Control services"]
-    F["Control<br/>reconciliation"]
-    Approved["Independent<br/>accepted state"]
-    Control ~~~ F
-    F -- "Apply state" --> Control
-    F -- "Read state" --> Approved
-  end
-  T0 ~~~ T1
-  T1 -. "Optional approved integration" .-> T2
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef action fill:#fcebdc,stroke:#a16c43,color:#5b3921
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  class Workload,Platform,PF services
-  class D action
-  class F,Control control
-  class Release,Approved data
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  class T0 tier0
-  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
-  class T1 tier1
-  classDef tier2 fill:#f2f2f2,stroke:#a6a6a6,color:#404040
-  class T2 tier2
-```
+<a id="reference-release-orchestration-and-reconciliation"></a>
 
-*Figure: Release orchestration advances application intent. Reconciliation reads that intent and
+| Scope | Named elements |
+| --- | --- |
+| Tier 2 | Application runtimes |
+| Tier 1 | Managed · services<br>Release · orchestration<br>Reconciliation<br>Accepted state · Platform / apps |
+| Tier 0 | Control services<br>Control · reconciliation<br>Independent · accepted state |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| Reconciliation | Apply state → | Managed · services |
+| Reconciliation | Read state → | Accepted state · Platform / apps |
+| Release · orchestration | Promote app → | Accepted state · Platform / apps |
+| Control · reconciliation | Apply state → | Control services |
+| Control · reconciliation | Read state → | Independent · accepted state |
+| Tier 1 | Optional approved integration ⇢ | Tier 2 |
+
+Release orchestration advances application intent. Reconciliation reads that intent and
 controls its authorized resources. Platform and application state have separate write permissions;
-Tier 0 retains independent reconciliation and recovery. The boxes are logical roles, not products.*
+Tier 0 retains independent reconciliation and recovery. The table uses product-neutral roles.
 
 ## Contents
 
@@ -84,28 +56,21 @@ Continuous reconciliation includes dependency coordination: controllers must exi
 custom resources, storage before databases, and restored compatible data before application writers.
 File order alone establishes none of those conditions.
 
-```mermaid
-%%{init: {"fontFamily":"Arial, sans-serif","themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px"}}}%%
-sequenceDiagram
-  participant Reconcile as Reconciliation
-  participant State as Accepted state
-  participant Data as Data service
-  participant App as Application
-  Reconcile->>State: Read selected revision<br/>Dependencies / checks
-  Reconcile->>Data: Apply accepted data-service configuration
-  Data-->>Reconcile: Not ready<br/>Restore incomplete
-  Note over Reconcile,App: Dependent application remains held
-  Reconcile->>Data: Reobserve readiness<br/>and restore evidence
-  Data-->>Reconcile: Accepted generation<br/>Data checks passed
-  Reconcile->>App: Apply accepted consumer configuration
-  App-->>Reconcile: Observed revision / health
-  loop While accepted state remains active
-    Reconcile->>App: Compare desired / observed state<br/>Correct drift
-  end
-```
+<a id="reference-dependency-ordering"></a>
 
-*Figure: Dependency gates delay consumers until their prerequisites satisfy the declared checks.
-The loop maintains accepted state; it does not choose a new release or substitute for native data recovery.*
+1. **Reconciliation → Accepted state** — Read selected revision<br>Dependencies / checks
+1. **Reconciliation → Data service** — Apply accepted data-service configuration
+1. **Data service ⇢ Reconciliation** — Not ready<br>Restore incomplete
+1. **Note for Reconciliation and Application** — Dependent application remains held
+1. **Reconciliation → Data service** — Reobserve readiness<br>and restore evidence
+1. **Data service ⇢ Reconciliation** — Accepted generation<br>Data checks passed
+1. **Reconciliation → Application** — Apply accepted consumer configuration
+1. **Application ⇢ Reconciliation** — Observed revision / health
+1. **Repeat — While accepted state remains active**
+   1. **Reconciliation → Application** — Compare desired / observed state<br>Correct drift
+
+Dependency gates delay consumers until their prerequisites satisfy the declared checks.
+The loop maintains accepted state; it does not choose a new release or substitute for native data recovery.
 
 This is **desired-state reconciliation with dependency ordering**. Release orchestration coordinates
 the wider release workflow, which may include human decisions, tests and promotion between targets.

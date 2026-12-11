@@ -60,39 +60,23 @@ files separate responsibilities, not numbered execution steps. [1][2]
 The figure focuses on tier-local Terraform composition. The linked entry-point
 chain below supplies execution and Shared reference inputs.
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":20,"padding":10,"subGraphTitleMargin":{"top":4,"bottom":10}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart TB
-  subgraph Tier["Tier 2"]
-    direction TB
-    Root["deployments/lab/main.tf<br/>Root composition"]
-    Inputs["inventory/hosts.yml<br/>group_vars/all.yml + lab.yml"]
-    subgraph Modules["terraform/modules / definitions"]
-      direction TB
-      Resolve["environment_guests<br/>Resolve guest inputs"]
-      Resources["vm / lxc<br/>Guest resources"]
-      Resolve -->|Resolved inputs via root| Resources
-    end
-    State[("lab / prod<br/>Terraform state")]
-    Root -->|Calls resolver| Resolve
-    Root -->|Instantiates resources| Resources
-    Inputs -->|YAML inputs| Resolve
-    Root -->|Backend bindings| State
-  end
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  classDef tier2 fill:#f2f2f2,stroke:#a6a6a6,color:#404040
-  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  class Tier tier2
-  class Modules group
-  class Root,Resolve,Resources control
-  class Inputs,State data
-```
+<a id="reference-linux-provisioning-path"></a>
 
-*Figure: The Tier 2 root calls input resolution and resource modules separately; their outputs feed
-guest resources while the backend retains bindings.*
+| Scope | Named elements |
+| --- | --- |
+| Tier 2 | deployments/lab/main.tf · Root composition<br>inventory/hosts.yml · group_vars/all.yml + lab.yml<br>lab / prod · Terraform state |
+| Tier 2 › terraform/modules / definitions | environment_guests · Resolve guest inputs<br>vm / lxc · Guest resources |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| environment_guests · Resolve guest inputs | Resolved inputs via root → | vm / lxc · Guest resources |
+| deployments/lab/main.tf · Root composition | Calls resolver → | environment_guests · Resolve guest inputs |
+| deployments/lab/main.tf · Root composition | Instantiates resources → | vm / lxc · Guest resources |
+| inventory/hosts.yml · group_vars/all.yml + lab.yml | YAML inputs → | environment_guests · Resolve guest inputs |
+| deployments/lab/main.tf · Root composition | Backend bindings → | lab / prod · Terraform state |
+
+The Tier 2 root calls input resolution and resource modules separately; their outputs feed
+guest resources while the backend retains bindings.
 
 **Code — Linux provisioning branch:** [Tier 2 wrapper](../../tier-2/scripts/deploy.sh) →
 [Shared helper](../../shared/scripts/deploy.sh) →
@@ -105,33 +89,21 @@ Shared references are defined by the [input contract](../08-reference/platform-i
 
 ## Ansible configuration path
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":20,"padding":10,"subGraphTitleMargin":{"top":4,"bottom":10}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart TB
-  subgraph Tier["Owning tier / ansible"]
-    direction TB
-    Entry["playbooks/lab.yml<br/>Compatibility entry"]
-    Inputs["inventory/hosts.yml<br/>group_vars/all.yml + lab.yml"]
-    Recipe["playbooks/deployment/<br/>lab-vms.yml"]
-    Entry -->|import_playbook| Recipe
-    Inputs -->|Hosts / variables| Recipe
-  end
-  subgraph Shared["Sibling Shared / ansible"]
-    Baseline["roles/baseline<br/>Linux baseline behavior"]
-  end
-  Recipe -->|Finds baseline role| Shared
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  classDef ownership fill:#f3f1ed,stroke:#8b857c,color:#3f3a34
-  class Tier,Shared ownership
-  class Entry,Recipe,Baseline services
-  class Inputs data
-```
+<a id="reference-ansible-configuration-path"></a>
 
-*Figure: The owning tier selects hosts and a deployment recipe; Shared supplies baseline behavior
-without owning the tier's inventory or state.*
+| Scope | Named elements |
+| --- | --- |
+| Owning tier / ansible | playbooks/lab.yml · Compatibility entry<br>inventory/hosts.yml · group_vars/all.yml + lab.yml<br>playbooks/deployment/ lab-vms.yml |
+| Sibling Shared / ansible | roles/baseline · Linux baseline behavior |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| playbooks/lab.yml · Compatibility entry | import_playbook → | playbooks/deployment/ lab-vms.yml |
+| inventory/hosts.yml · group_vars/all.yml + lab.yml | Hosts / variables → | playbooks/deployment/ lab-vms.yml |
+| playbooks/deployment/ lab-vms.yml | Finds baseline role → | Sibling Shared / ansible |
+
+The owning tier selects hosts and a deployment recipe; Shared supplies baseline behavior
+without owning the tier's inventory or state.
 
 **Code — same lab inputs:** Shared's helper passes the owning tier's inventory/vars to
 [`playbooks/lab.yml`](../../tier-2/ansible/playbooks/lab.yml), which imports

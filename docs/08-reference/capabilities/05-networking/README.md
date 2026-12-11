@@ -24,53 +24,37 @@ The [network-admission requirement](../../../../architecture/models/platform/Hom
 explicit route, listener and firewall rule. This topology summarizes the zones and
 boundaries without establishing site wiring or application reachability.
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":32,"padding":8,"subGraphTitleMargin":{"top":4,"bottom":12}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  subgraph Access["Callers"]
-    direction TB
-    Internet["External<br/>application<br/>client"]
-    AdminEntry["Approved<br/>administration<br/>entry"]
-  end
-  subgraph Edge["Edge / DMZ"]
-    Gateways["Public<br/>entry"]
-  end
-  subgraph Application["Application / Services"]
-    Services["Ingress /<br/>listener"]
-  end
-  subgraph Control["Control"]
-    direction TB
-    Endpoints["Identity /<br/>trust /<br/>operations<br/>interfaces"]
-    Administration["Protected<br/>infrastructure<br/>administration"]
-  end
-  Internet -->|Public<br/>HTTPS| Gateways
-  Gateways -->|Backend<br/>HTTPS| Services
-  Services -->|Service<br/>protocols| Endpoints
-  AdminEntry ---->|Authorized administration| Administration
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
-  classDef edge fill:#fce8ec,stroke:#9b4d67,color:#502638
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
-  class Internet,AdminEntry actor
-  class Endpoints,Administration control
-  classDef traffic fill:#d8cbb9,stroke:#83715a,color:#352a1e
-  class Gateways,Services traffic
-  classDef zoneEdge fill:#fff0f3,stroke:#9b4d67,color:#502638
-  class Edge zoneEdge
-  classDef zoneServices fill:#e1eaf6,stroke:#4d719b,color:#203a5b
-  class Application zoneServices
-  classDef zoneControl fill:#c9e0d5,stroke:#397366,color:#173f36
-  class Control zoneControl
-  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  class Access group
-```
+[![Shared platform execution, storage and network providers](../../../../architecture/generated/platform/SharedPlatformProviders.svg)](../../../../architecture/generated/platform/SharedPlatformProviders.svg)
 
-*Figure: Links terminate on their actual interfaces: the external client uses the public Edge
+*Figure: Shared platform provides guest network attachments alongside storage and execution. Admission for each new connection remains a separate policy decision.*
+In SkyView, open [PlatformLogicalArchitecture.sysml](../../../../architecture/models/platform/PlatformLogicalArchitecture.sysml)
+and select **Shared Platform | Guest providers and physical equipment**.
+
+<details>
+<summary>Connected zone vocabulary and topology</summary>
+
+<a id="reference-completed-connectivity"></a>
+
+| Scope | Named elements |
+| --- | --- |
+| Callers | External · application · client<br>Approved · administration · entry |
+| Edge / DMZ | Public · entry |
+| Application / Services | Ingress / listener |
+| Control | Identity / trust / operations · interfaces<br>Protected · infrastructure · administration |
+
+| From | Relationship | To |
+| --- | --- | --- |
+| External · application · client | Public · HTTPS → | Public · entry |
+| Public · entry | Backend · HTTPS → | Ingress / listener |
+| Ingress / listener | Service · protocols → | Identity / trust / operations · interfaces |
+| Approved · administration · entry | Authorized administration → | Protected · infrastructure · administration |
+
+Links terminate on their actual interfaces: the external client uses the public Edge
 listener; Edge uses the Application / Services backend; that service uses Control identity,
 trust and operations interfaces. The approved administration entry separately uses protected
-infrastructure administration. The caller group is not a shared network or authority.*
+infrastructure administration. The caller group is not a shared network or authority.
+
+</details>
 
 Ingress and egress are distinct functions, not necessarily one gateway service.
 Application entry and administrative entry have separate policy and credentials.
@@ -127,21 +111,34 @@ from installing software or approving a release. A deployed backend can remain
 private; a published endpoint can route to an already existing service without
 changing that service's release owner.
 
-```mermaid
-sequenceDiagram
-  participant Client as Application client
-  participant Edge as Published edge listener
-  participant Backend as Approved runtime / backend
-  Client->>Edge: Request published application
-  Edge->>Backend: Forward to configured backend listener
-  Backend->>Backend: Apply service authentication / authorization
-  Backend-->>Edge: Application result
-  Edge-->>Client: Response on the client connection
-  Note over Edge,Backend: Frontend and backend connections<br/>have separate transport / TLS policy
-```
+[![Public service listener VIP, edge proxy pool and verified origin TLS](../../../../architecture/generated/service-access/PublicEdgeReference.svg)](../../../../architecture/generated/service-access/PublicEdgeReference.svg)
 
-*Figure: A published request crosses two selected connections and returns through the edge. The
-backend response does not grant permission to initiate arbitrary reverse connections.*
+*Figure: Public service traffic reaches an approved origin through the named edge proxy path.*
+In SkyView, open [HomelabAccessProductArchitecture.sysml](../../../../architecture/models/service-access/HomelabAccessProductArchitecture.sysml)
+and select **Public Edge Reference Deployment**.
+
+[![Private Control API VIP, HAProxy and Keepalived gateways, and Control KaaS](../../../../architecture/generated/platform/HomelabPrivateApiEndpoint.svg)](../../../../architecture/generated/platform/HomelabPrivateApiEndpoint.svg)
+
+*Figure: Control administration reaches the private API through its independent gateway and VIP.*
+In SkyView, open [HomelabPrivateApiEndpoint.sysml](../../../../architecture/models/platform/HomelabPrivateApiEndpoint.sysml)
+and select **Private Control Kubernetes API Endpoint**.
+
+<details>
+<summary>Service reachability rules, admission branches and established replies</summary>
+
+<a id="reference-service-reachability-and-publication"></a>
+
+1. **Application client → Published edge listener** — Request published application
+1. **Published edge listener → Approved runtime / backend** — Forward to configured backend listener
+1. **Approved runtime / backend → Approved runtime / backend** — Apply service authentication / authorization
+1. **Approved runtime / backend ⇢ Published edge listener** — Application result
+1. **Published edge listener ⇢ Application client** — Response on the client connection
+1. **Note for Published edge listener and Approved runtime / backend** — Frontend and backend connections<br>have separate transport / TLS policy
+
+A published request crosses two selected connections and returns through the edge. The
+backend response does not grant permission to initiate arbitrary reverse connections.
+
+</details>
 
 This is the selected proxy path once a listener is commissioned. The edge starter
 has no application listeners enabled: the [edge guide](../../../03-deployment/stage-07-delivery/procedures/edge-proxy.md)
