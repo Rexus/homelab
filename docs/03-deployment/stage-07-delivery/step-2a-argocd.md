@@ -18,6 +18,8 @@ Applications keep their own release and recovery checks after the controller is 
 
 ## Expected outcome: scoped application GitOps
 
+[D-041](../../07-decisions/README.md#d-041) selects the [Flux and Spinnaker delivery route](../../../architecture/generated/software-delivery/TierOneDeliveryAuthority.svg). The [delivery reference model](../../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml) captures Argo CD as a separately qualified alternative for an explicitly selected scope. Transfer runtime ownership before it takes over the same resources.
+
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"nodeSpacing":18,"rankSpacing":18,"padding":10,"subGraphTitleMargin":{"top":6,"bottom":16}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
 flowchart LR

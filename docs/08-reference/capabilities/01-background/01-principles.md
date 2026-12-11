@@ -30,6 +30,12 @@ flowchart LR
 *Figure 1 - A request reaches a resource through a constrained path; the resource authorizes it and records
 evidence.*
 
+The [native operating concern](../../../../architecture/models/HomelabConcept.sysml) connects
+[network admission](../../../../architecture/models/platform/HomelabNetworkPolicy.sysml),
+[resource authorization](../../../../architecture/models/service-access/HomelabServiceAccess.sysml)
+and the [scoped Control audit receipt](../../../../architecture/generated/trust-and-evidence/HomelabProtectedEvidenceReceipt.svg).
+The receipt applies where the Control write requires audit acceptance.
+
 ## Table of contents
 
 - [Purpose](#purpose)

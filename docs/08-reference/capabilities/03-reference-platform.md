@@ -18,6 +18,11 @@ Tier 0 separates the control cluster, operations VMs, directory and issuer by th
 attachments, with directory and issuer authority on the right. Offline custody remains below connected
 services. Vertical placement identifies ownership, while foundational authorities sit to the right.*
 
+Use [System Overall](../../../architecture/generated/HomelabSystemOverall.svg) for the shared
+responsibilities and [Three-host placement](../../../architecture/generated/HomelabThreeHostPlacement.svg)
+for the selected hosts, cluster members and proposed Control storage. The [linked subsystem views](../../../architecture/README.md#follow-a-responsibility)
+expand the individual native roles. This reference figure keeps the wider Proxmox and network placement.
+
 ## Table of contents
 
 - [Service placement](#service-placement)

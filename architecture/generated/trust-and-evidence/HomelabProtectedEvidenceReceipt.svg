@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1230 425" role="img" aria-labelledby="title" data-view-id="protected-evidence-receipt">
+<title id="title">Control | Independent audit receipt</title>
+<metadata>renderer=skyview-svg-12; source-sha256=fffdfccee993ed382a060fcb986146d97e302d6b3d8d405ffb865058be2108f4; view-sha256=361dc2a4a3fabe8369ccefe050b71b8ea830a50fda8e88bba0302576111ef915</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1230" height="425" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="write-scope" data-boundary-kind="group" data-parent=""><title>Layout annotation: Tier 0 persistent write</title>
+<rect x="25" y="67" width="392" height="293" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="221" y="90" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 0 persistent write</text></g>
+<g data-model="HL-EVIDENCE-ACKNOWLEDGING-SERVICE" data-parent="write-scope"><title>HomelabTrustAndEvidenceContracts::Qualified audit receipt exchange::Acknowledging Control service</title>
+<g transform="translate(46 127)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 195" width="350" height="195"><title>HomelabTrustAndEvidenceContracts::Qualified audit receipt exchange::Acknowledging Control service</title><rect class="diagram-card-paper" x=".75" y=".75" width="348.5" height="193.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H345.5 A3 3 0 0 1 348.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="348.5" height="193.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Acknowledging Control service</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: EvidenceProducerContract</text><path d="M1 59 H349" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">submissions : DurableEvidenceSubmissionOutput</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">receipts : EvidenceReceiptInput</text><rect class="diagram-card-port" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="344" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="344" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-boundary="logging-scope" data-boundary-kind="group" data-parent=""><title>Layout annotation: Independent Tier 0 logging</title>
+<rect x="810" y="67" width="394" height="293" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1007" y="90" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Independent Tier 0 logging</text></g>
+<g data-model="HL-EVIDENCE-INDEPENDENT-INTAKE" data-parent="logging-scope"><title>HomelabTrustAndEvidenceContracts::Qualified audit receipt exchange::Independent protected intake</title>
+<g transform="translate(829 127)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 195" width="350" height="195"><title>HomelabTrustAndEvidenceContracts::Qualified audit receipt exchange::Independent protected intake</title><rect class="diagram-card-paper" x=".75" y=".75" width="348.5" height="193.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H345.5 A3 3 0 0 1 348.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="348.5" height="193.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independent protected intake</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProtectedEvidenceArchive</text><path d="M1 59 H349" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">submissions : EvidenceSubmissionInput</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">durableSubmissions : DurableEvidenceSubmissionInput</text><text x="12" y="115" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">durableReceipts : EvidenceReceiptOutput</text><text x="12" y="129" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">approvedCopies : EvidenceProjectionOutput</text><text x="12" y="143" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">acceptedCheckpoints : EvidenceCheckpointOutput</text><rect class="diagram-card-port" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="344" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="344" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="109.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="344" y="109.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="123.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="344" y="123.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="137.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="344" y="137.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-EVIDENCE-TERMINAL-SUBMISSION" data-kind="flow" data-from="HL-EVIDENCE-ACKNOWLEDGING-SERVICE" data-to="HL-EVIDENCE-INDEPENDENT-INTAKE"><title>HomelabTrustAndEvidenceContracts::Qualified audit receipt exchange::Committed terminal outcome</title><polyline class="relationship-line" points="396,182 829,182 "/>
+<text x="611" y="153" class="relationship-label">Committed terminal outcome</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-EVIDENCE-CORRELATED-RECEIPT" data-kind="flow" data-from="HL-EVIDENCE-INDEPENDENT-INTAKE" data-to="HL-EVIDENCE-ACKNOWLEDGING-SERVICE"><title>HomelabTrustAndEvidenceContracts::Qualified audit receipt exchange::Matching durable receipt</title><polyline class="relationship-line" points="829,258 396,258 "/>
+<text x="611" y="283" class="relationship-label">Matching durable receipt</text></g>
+</svg>

@@ -259,7 +259,7 @@ package HomelabCapabilityArchitecture {
             roles/control_applications/tasks/main.yml. The selected reference is Tier 0-owned.
             Installed records, reconciliation and access/recovery acceptance remain unverified. */
     }
-    part def OperationsAndRecovery {
+    part def <'HL-OPERATIONS-AND-RECOVERY-TYPE'> OperationsAndRecovery {
         part <'HL-INVENTORY'> Inventory : InventoryManagement {
             attribute tier : HomelabLogicalArchitecture::TierKind =
                 HomelabLogicalArchitecture::TierKind::tier0;

@@ -5,6 +5,8 @@ handoff for the selected failure contract.
 
 <a id="figure-1-independent-receivers"></a>
 
+The [retained logging reference path](../../../architecture/generated/trust-and-evidence/ProtectedLoggingReferencePath.svg) covers the single receiver. This procedure compares the separate integration and acceptance choices for log-2, sender routing and a shared endpoint.
+
 ![Independent receiver hosts and separate disks; alternate routing needs integration](../../08-reference/diagrams/logging-receivers.svg)
 
 **IaC:** **Figure 1: Independent receivers.** Tier 0 [optional VM definition](../../../tier-0/terraform/deployments/syslog/terraform.tfvars.example),

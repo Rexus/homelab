@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1540 721" role="img" aria-labelledby="title" data-view-id="delivery-spinnaker-recovery">
+<title id="title">Tier 1 Delivery | Spinnaker runtime and file recovery</title>
+<metadata>renderer=skyview-svg-12; source-sha256=b132dc6f07248168228924212ccf9574d09758c1a067111b8ab91ce36cff1643; view-sha256=0bf2b5744de7884ee0f3fe83232965f04d3e8d8e719d101049e871ecca490a2e</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1540" height="721" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="spinnaker" data-boundary-kind="group" data-parent=""><title>Layout annotation: Tier 1 Services KaaS / Spinnaker</title>
+<rect x="410" y="59" width="732" height="632" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="776" y="82" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 1 Services KaaS / Spinnaker</text></g>
+<g data-model="HL-DELIVERY-REFERENCE-SPINNAKER-SPINNAKER" data-parent="spinnaker"><title>HomelabDeliveryReferenceConfigurations::Spinnaker runtime and recovery::Spinnaker services</title>
+<g transform="translate(470 95)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 255 100" width="255" height="100"><title>HomelabDeliveryReferenceConfigurations::Spinnaker runtime and recovery::Spinnaker services</title><rect class="diagram-card-outline" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Spinnaker services</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">HomelabCapabilityArchitecture::Rele…</text></svg></g></g>
+<g data-model="HL-DELIVERY-REFERENCE-SPINNAKER-SQL-INIT" data-parent="spinnaker"><title>HomelabDeliveryReferenceConfigurations::Spinnaker runtime and recovery::SQL provisioning Job</title>
+<g transform="translate(425 480)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 255 100" width="255" height="100"><title>HomelabDeliveryReferenceConfigurations::Spinnaker runtime and recovery::SQL provisioning Job</title><rect class="diagram-card-paper" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H250.5 A3 3 0 0 1 253.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">SQL provisioning Job</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: DataInitializationJob</text><path d="M1 59 H254" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Initializes the required MySQL databases</text></svg></g></g>
+<g data-model="HL-DELIVERY-REFERENCE-SPINNAKER-MYSQL" data-parent="spinnaker"><title>HomelabDeliveryReferenceConfigurations::Spinnaker runtime and recovery::MySQL / five schemas</title>
+<g transform="translate(470 300)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 255 100" width="255" height="100"><title>HomelabDeliveryReferenceConfigurations::Spinnaker runtime and recovery::MySQL / five schemas</title><rect class="diagram-card-outline" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">MySQL / five schemas</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">HomelabCapabilityArchitecture::Rela…</text></svg></g></g>
+<g data-model="HL-DELIVERY-REFERENCE-SPINNAKER-REDIS" data-parent="spinnaker"><title>HomelabDeliveryReferenceConfigurations::Spinnaker runtime and recovery::Redis / AOF volume</title>
+<g transform="translate(850 300)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 255 100" width="255" height="100"><title>HomelabDeliveryReferenceConfigurations::Spinnaker runtime and recovery::Redis / AOF volume</title><rect class="diagram-card-paper" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H250.5 A3 3 0 0 1 253.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Redis / AOF volume</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SpinnakerCacheState</text><path d="M1 59 H254" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Tier 1 Redis retains append-only</text></svg></g></g>
+<g data-model="HL-DELIVERY-REFERENCE-SPINNAKER-BACKUP" data-parent="spinnaker"><title>HomelabDeliveryReferenceConfigurations::Spinnaker runtime and recovery::Backup and verify jobs</title>
+<g transform="translate(690 540)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 255 100" width="255" height="100"><title>HomelabDeliveryReferenceConfigurations::Spinnaker runtime and recovery::Backup and verify jobs</title><rect class="diagram-card-paper" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H250.5 A3 3 0 0 1 253.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Backup and verify jobs</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: BackupAndVerificationJobs</text><path d="M1 59 H254" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Scheduled file exports and verification</text></svg></g></g>
+<g data-model="HL-DELIVERY-REFERENCE-SPINNAKER-CLIENT" data-parent=""><title>HomelabDeliveryReferenceConfigurations::Spinnaker runtime and recovery::Approved clients</title>
+<g transform="translate(55 95)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 255 100" width="255" height="100"><title>HomelabDeliveryReferenceConfigurations::Spinnaker runtime and recovery::Approved clients</title><rect class="diagram-card-paper" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H250.5 A3 3 0 0 1 253.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved clients</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: DeliveryOperatorClient</text><path d="M1 59 H254" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Operators use the private HTTPS</text></svg></g></g>
+<g data-model="HL-DELIVERY-REFERENCE-SPINNAKER-OIDC" data-parent=""><title>HomelabDeliveryReferenceConfigurations::Spinnaker runtime and recovery::Keycloak OIDC</title>
+<g transform="translate(1230 95)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 255 100" width="255" height="100"><title>HomelabDeliveryReferenceConfigurations::Spinnaker runtime and recovery::Keycloak OIDC</title><rect class="diagram-card-outline" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Keycloak OIDC</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">HomelabCapabilityArchitecture::Iden…</text></svg></g></g>
+<g data-model="HL-DELIVERY-REFERENCE-SPINNAKER-NAS" data-parent=""><title>HomelabDeliveryReferenceConfigurations::Spinnaker runtime and recovery::NAS / restic repository</title>
+<g transform="translate(1230 540)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 255 100" width="255" height="100"><title>HomelabDeliveryReferenceConfigurations::Spinnaker runtime and recovery::NAS / restic repository</title><rect class="diagram-card-outline" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">NAS / restic repository</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">HomelabCapabilityArchitecture::File…</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-REFERENCE-SPINNAKER-REL-OPERATOR" data-kind="dependency" data-from="HL-DELIVERY-REFERENCE-SPINNAKER-CLIENT" data-to="HL-DELIVERY-REFERENCE-SPINNAKER-SPINNAKER"><title>HomelabDeliveryReferenceConfigurations::Spinnaker runtime and recovery::Private HTTPS</title><polyline class="relationship-line" points="310,145 470,145 "/>
+<text x="390" y="128" class="relationship-label">Private HTTPS</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-REFERENCE-SPINNAKER-REL-IDENTITY" data-kind="dependency" data-from="HL-DELIVERY-REFERENCE-SPINNAKER-SPINNAKER" data-to="HL-DELIVERY-REFERENCE-SPINNAKER-OIDC"><title>HomelabDeliveryReferenceConfigurations::Spinnaker runtime and recovery::OIDC login</title><polyline class="relationship-line" points="725,145 1230,145 "/>
+<text x="977" y="128" class="relationship-label">OIDC login</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-REFERENCE-SPINNAKER-REL-PROVISION" data-kind="dependency" data-from="HL-DELIVERY-REFERENCE-SPINNAKER-SQL-INIT" data-to="HL-DELIVERY-REFERENCE-SPINNAKER-MYSQL"><title>HomelabDeliveryReferenceConfigurations::Spinnaker runtime and recovery::Initializes database identities</title><polyline class="relationship-line" points="552,480 552,440 597,440 597,400 "/>
+<text x="574" y="423" class="relationship-label">Initializes database identities</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-REFERENCE-SPINNAKER-REL-SQL" data-kind="dependency" data-from="HL-DELIVERY-REFERENCE-SPINNAKER-SPINNAKER" data-to="HL-DELIVERY-REFERENCE-SPINNAKER-MYSQL"><title>HomelabDeliveryReferenceConfigurations::Spinnaker runtime and recovery::Retains application state</title><polyline class="relationship-line" points="597,195 597,300 "/>
+<text x="707" y="247" class="relationship-label">Retains application state</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-REFERENCE-SPINNAKER-REL-CACHE" data-kind="dependency" data-from="HL-DELIVERY-REFERENCE-SPINNAKER-SPINNAKER" data-to="HL-DELIVERY-REFERENCE-SPINNAKER-REDIS"><title>HomelabDeliveryReferenceConfigurations::Spinnaker runtime and recovery::Retains Redis state</title><polyline class="relationship-line" points="597.5,95 597.5,88 838,88 838,350 850,350 "/>
+<path class="relationship-label-leader" d="M838 226.5 L848.5 226.5"/>
+<text x="917" y="230" class="relationship-label">Retains Redis state</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-REFERENCE-SPINNAKER-REL-SQL-EXPORT" data-kind="dependency" data-from="HL-DELIVERY-REFERENCE-SPINNAKER-BACKUP" data-to="HL-DELIVERY-REFERENCE-SPINNAKER-MYSQL"><title>HomelabDeliveryReferenceConfigurations::Spinnaker runtime and recovery::Exports SQL</title><polyline class="relationship-line" points="817,540 817,350 725,350 "/>
+<path class="relationship-label-leader" d="M725 350 L649.0904522613065 441"/>
+<text x="642" y="453" class="relationship-label">Exports SQL</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-REFERENCE-SPINNAKER-REL-CACHE-EXPORT" data-kind="dependency" data-from="HL-DELIVERY-REFERENCE-SPINNAKER-BACKUP" data-to="HL-DELIVERY-REFERENCE-SPINNAKER-REDIS"><title>HomelabDeliveryReferenceConfigurations::Spinnaker runtime and recovery::Exports RDB</title><polyline class="relationship-line" points="945,590 977,590 977,400 "/>
+<text x="957" y="453" class="relationship-label">Exports RDB</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-REFERENCE-SPINNAKER-REL-FILES" data-kind="dependency" data-from="HL-DELIVERY-REFERENCE-SPINNAKER-BACKUP" data-to="HL-DELIVERY-REFERENCE-SPINNAKER-NAS"><title>HomelabDeliveryReferenceConfigurations::Spinnaker runtime and recovery::Encrypted restic file backups</title><polyline class="relationship-line" points="817.5,640 817.5,647 1218,647 1218,590 1230,590 "/>
+<path class="relationship-label-leader" d="M1087 647 L1087 578"/>
+<text x="1087" y="573" class="relationship-label">Encrypted restic file backups</text></g>
+</svg>

@@ -9,6 +9,11 @@ A service needs a particular storage interface, not simply a place with spare
 capacity. First choose the access contract, then identify the authoritative data
 and the independent material needed to recover it.
 
+The [Shared Platform Providers view](../../../../architecture/generated/platform/SharedPlatformProviders.svg) identifies the local and replicated
+guest storage interfaces. The [Control Write Coverage view](../../../../architecture/generated/resilience/HomelabControlWriteCoverage.svg) identifies durable
+and independently recorded Control state. The diagram below also lists data consumers and
+selected storage interfaces across the tiers.
+
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
 block-beta

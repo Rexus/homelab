@@ -14,7 +14,7 @@ this recipe creates neither another syslog server nor an authoritative archive.
 
 ## Expected outcome: scoped application collection
 
-![Namespace-local collection and tier-owned telemetry](../../08-reference/diagrams/workload-telemetry-placement.svg)
+![Namespace-local collection and tier-owned telemetry](../../../architecture/generated/trust-and-evidence/ObservabilityWorkloadExport.svg)
 
 **IaC:** *Figure: Two namespace-local Collectors buffer instrumented application signals and send them to private Tier
 1 intake with distinct client identities. The shared export trunk represents both replicas' selected routes;
@@ -24,6 +24,8 @@ Tier 2 [Collector recipe](../../../tier-2/ansible/playbooks/deployment/workload-
 [native chart values](../../../tier-2/ansible/roles/workload_telemetry/templates/values.yml.j2).
 Scope: two application-namespace Collector replicas, their queue PVCs and network policies.
 The application SDK, cluster, CSI class and Tier 1 gateway already exist.
+
+[Reference figure](../../08-reference/diagrams/workload-telemetry-placement.svg) with the original deployment placement and identities.
 
 The namespace Service selects a Collector replica; the application does not duplicate each signal
 to both replicas. Each replica retains its own queue. Separate metrics and application identities

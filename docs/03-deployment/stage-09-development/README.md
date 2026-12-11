@@ -17,6 +17,8 @@ on-demand Kubernetes job pods and a separate Tier 0 infrastructure runner.
 
 ## Expected outcome: source control and its data
 
+The [GitLab placement view](../../../architecture/generated/software-delivery/GitLabReferencePlacement.svg) shows where the service runs and how it connects to its identity, repository and data providers.
+
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"nodeSpacing":18,"rankSpacing":12,"padding":10,"subGraphTitleMargin":{"top":6,"bottom":16}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
 flowchart TB
@@ -478,6 +480,8 @@ maintenance/recovery accordingly. Keep original backups outside GitLab and norma
 
 ## Step 14: Select and install general build execution
 
+The [build execution view](../../../architecture/generated/software-delivery/BuildExecutionBoundaries.svg) shows both general runner profiles and the separate Tier 0 trusted runner.
+
 <a id="figure-kubernetes-runners"></a>
 
 ```mermaid
@@ -590,6 +594,10 @@ or secret values. Preserve this root's original state. Real job-token tests wait
 <a id="18-install-the-dedicated-infrastructure-runner"></a>
 
 ## Step 18: Install the dedicated infrastructure runner
+
+The [build execution view](../../../architecture/generated/software-delivery/BuildExecutionBoundaries.svg) shows the optional Tier 0 trusted runner, its retained source and credential boundaries, and independent recovery.
+
+The [native trusted-job behavior](../../../architecture/models/software-delivery/HomelabDeliveryReferenceBehavior.sysml) models protected job and credential decisions before execution.
 
 <a id="figure-infrastructure-handover"></a>
 

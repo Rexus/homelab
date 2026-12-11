@@ -14,6 +14,11 @@ This optional path uses the existing Tier 2 HAProxy/keepalived pool.
 
 ## Expected outcome: verified public certificates
 
+![Optional Public Certificate Distribution](../../../architecture/generated/service-access/PublicCertificateDistribution.svg)
+
+**Design view:** The Tier 2 controller uses the public ACME authority and the selected edge pool.
+The deployment figure below includes the public and backend TLS trust paths. [SysML source](../../../architecture/models/service-access/HomelabAccessProductArchitecture.sysml).
+
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"nodeSpacing":18,"rankSpacing":18,"padding":10,"subGraphTitleMargin":{"top":6,"bottom":16}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
 flowchart LR

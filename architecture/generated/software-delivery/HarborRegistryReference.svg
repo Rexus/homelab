@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1540 678" role="img" aria-labelledby="title" data-view-id="delivery-harbor-runtime">
+<title id="title">Tier 1 Delivery | Independent Harbor registry</title>
+<metadata>renderer=skyview-svg-12; source-sha256=b132dc6f07248168228924212ccf9574d09758c1a067111b8ab91ce36cff1643; view-sha256=4cf22f5e055cfb17a7507eb458aeabfc97d6a955c9b73c31a608f654046c17d7</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1540" height="678" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="harbor" data-boundary-kind="group" data-parent=""><title>Layout annotation: Tier 1 application network / Services KaaS</title>
+<rect x="377" y="57" width="1138" height="589" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="946" y="80" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 1 application network / Services KaaS</text></g>
+<g data-model="HL-DELIVERY-REFERENCE-HARBOR-INGRESS" data-parent="harbor"><title>HomelabDeliveryReferenceConfigurations::Harbor registry reference::Private HTTPS Ingress</title>
+<g transform="translate(405 205)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 255 100" width="255" height="100"><title>HomelabDeliveryReferenceConfigurations::Harbor registry reference::Private HTTPS Ingress</title><rect class="diagram-card-paper" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H250.5 A3 3 0 0 1 253.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Private HTTPS Ingress</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: PrivateRegistryIngress</text><path d="M1 59 H254" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">The application-network endpoint routes</text></svg></g></g>
+<g data-model="HL-DELIVERY-REFERENCE-HARBOR-CORE" data-parent="harbor"><title>HomelabDeliveryReferenceConfigurations::Harbor registry reference::Harbor core and portal</title>
+<g transform="translate(785 100)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 255 100" width="255" height="100"><title>HomelabDeliveryReferenceConfigurations::Harbor registry reference::Harbor core and portal</title><rect class="diagram-card-paper" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H250.5 A3 3 0 0 1 253.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Harbor core and portal</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: HarborApplicationServices</text><path d="M1 59 H254" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Core and portal serve the authenticated</text></svg></g></g>
+<g data-model="HL-DELIVERY-REFERENCE-HARBOR-REGISTRY" data-parent="harbor"><title>HomelabDeliveryReferenceConfigurations::Harbor registry reference::Harbor registry</title>
+<g transform="translate(785 305)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 255 100" width="255" height="100"><title>HomelabDeliveryReferenceConfigurations::Harbor registry reference::Harbor registry</title><rect class="diagram-card-outline" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Harbor registry</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">HomelabArtifactSupply::ArtifactRegi…</text></svg></g></g>
+<g data-model="HL-DELIVERY-REFERENCE-HARBOR-JOBS" data-parent="harbor"><title>HomelabDeliveryReferenceConfigurations::Harbor registry reference::Jobservice and Trivy</title>
+<g transform="translate(785 510)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 255 100" width="255" height="100"><title>HomelabDeliveryReferenceConfigurations::Harbor registry reference::Jobservice and Trivy</title><rect class="diagram-card-paper" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H250.5 A3 3 0 0 1 253.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Jobservice and Trivy</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: HarborBackgroundServices</text><path d="M1 59 H254" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Background jobs and scanning use</text></svg></g></g>
+<g data-model="HL-DELIVERY-REFERENCE-HARBOR-POSTGRES" data-parent="harbor"><title>HomelabDeliveryReferenceConfigurations::Harbor registry reference::Internal PostgreSQL</title>
+<g transform="translate(1230 100)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 255 100" width="255" height="100"><title>HomelabDeliveryReferenceConfigurations::Harbor registry reference::Internal PostgreSQL</title><rect class="diagram-card-outline" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Internal PostgreSQL</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">HomelabCapabilityArchitecture::Rela…</text></svg></g></g>
+<g data-model="HL-DELIVERY-REFERENCE-HARBOR-REDIS" data-parent="harbor"><title>HomelabDeliveryReferenceConfigurations::Harbor registry reference::Internal Redis</title>
+<g transform="translate(1230 510)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 255 100" width="255" height="100"><title>HomelabDeliveryReferenceConfigurations::Harbor registry reference::Internal Redis</title><rect class="diagram-card-paper" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H250.5 A3 3 0 0 1 253.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Internal Redis</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: RegistryCache</text><path d="M1 59 H254" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">The chart-managed cache/queue uses a</text></svg></g></g>
+<g data-model="HL-DELIVERY-REFERENCE-HARBOR-CLIENTS" data-parent=""><title>HomelabDeliveryReferenceConfigurations::Harbor registry reference::Approved OCI clients</title>
+<g transform="translate(45 205)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 255 100" width="255" height="100"><title>HomelabDeliveryReferenceConfigurations::Harbor registry reference::Approved OCI clients</title><rect class="diagram-card-paper" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H250.5 A3 3 0 0 1 253.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved OCI clients</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: OciClients</text><path d="M1 59 H254" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Publishers and consumers use separately</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-REFERENCE-HARBOR-REL-HTTPS" data-kind="dependency" data-from="HL-DELIVERY-REFERENCE-HARBOR-CLIENTS" data-to="HL-DELIVERY-REFERENCE-HARBOR-INGRESS"><title>HomelabDeliveryReferenceConfigurations::Harbor registry reference::Scoped HTTPS push / pull</title><polyline class="relationship-line" points="300,255 405,255 "/>
+<text x="352" y="238" class="relationship-label">Scoped HTTPS push / pull</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-REFERENCE-HARBOR-REL-CORE-ROUTE" data-kind="dependency" data-from="HL-DELIVERY-REFERENCE-HARBOR-INGRESS" data-to="HL-DELIVERY-REFERENCE-HARBOR-CORE"><title>HomelabDeliveryReferenceConfigurations::Harbor registry reference::Core and portal routes</title><polyline class="relationship-line" points="660,255 676,255 676,150 785,150 "/>
+<text x="730" y="133" class="relationship-label">Core and portal routes</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-REFERENCE-HARBOR-REL-REGISTRY-ROUTE" data-kind="dependency" data-from="HL-DELIVERY-REFERENCE-HARBOR-INGRESS" data-to="HL-DELIVERY-REFERENCE-HARBOR-REGISTRY"><title>HomelabDeliveryReferenceConfigurations::Harbor registry reference::OCI registry route</title><polyline class="relationship-line" points="532.5,305 532.5,355 785,355 "/>
+<path class="relationship-label-leader" d="M715 355 L715 243"/>
+<text x="715" y="238" class="relationship-label">OCI registry route</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-REFERENCE-HARBOR-REL-METADATA" data-kind="dependency" data-from="HL-DELIVERY-REFERENCE-HARBOR-CORE" data-to="HL-DELIVERY-REFERENCE-HARBOR-POSTGRES"><title>HomelabDeliveryReferenceConfigurations::Harbor registry reference::Persistent metadata</title><polyline class="relationship-line" points="1040,150 1230,150 "/>
+<text x="1135" y="133" class="relationship-label">Persistent metadata</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-REFERENCE-HARBOR-REL-BACKGROUND" data-kind="dependency" data-from="HL-DELIVERY-REFERENCE-HARBOR-JOBS" data-to="HL-DELIVERY-REFERENCE-HARBOR-REDIS"><title>HomelabDeliveryReferenceConfigurations::Harbor registry reference::Background queue</title><polyline class="relationship-line" points="1040,560 1230,560 "/>
+<text x="1135" y="543" class="relationship-label">Background queue</text></g>
+</svg>

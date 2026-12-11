@@ -63,6 +63,33 @@ acceptance. Runtime enforcement requires the planned assessments.
 
 ## Current verification gates
 
+The completed November 27 figure review reconciles 176 source artifacts, including 131 inline Mermaid
+figures. The final pass closes the 77 open register entries and adds 19 focused native views.
+The [figure register](legacy-migration.md#november-27-figure-coverage) records superseding views,
+behavior and the reason each retained companion is still needed. Deployment labels and boundaries
+describe the selected reference designs and are traced to their native sources and IaC.
+
+The pinned pilot validated 50 native sources with zero project or library findings. The selected
+three-host check passed all nine predicates and bounded placement checks. The manifest covers 36
+default-colour SVGs and records the model fingerprint
+`afdaa3b20b2abd563e84dd6b846ea0cf9fd39f2a41c48a3a9e7e527a5a902579`.
+WSL Git timed out during bundle packaging. The publisher resumed from fresh native and configuration
+results after comparing source and tool hashes, using a Windows Git capture of the same bundle inputs.
+The [publication manifest](../../architecture/generated/manifest.json) records the verified snapshot.
+Site enforcement, receipt durability, commissioning and recovery still require operational evidence.
+
+### Previous figure adoption gate
+
+The diagram adoption pass validated all 41 native sources with zero project or library findings.
+The selected three-host configuration screen passed. The pinned publisher produced all 17 SVGs
+with fingerprint `196e151a399279dc6bb4c325ab2914e890aff10ebbf8e6e242edfa2ad6c148af`.
+The native and configuration checks completed on the exact current sources. Rendering and ZIP
+packaging resumed separately after AlmaLinux interruptions, using the matching source and tool
+hashes. See the [view catalog](publication.md#ownership-and-stable-links) and
+[historical figure disposition](legacy-migration.md#current-figure-disposition).
+
+### Previous trust review gate
+
 On 2026-12-10, the pinned v0.9.0 publication gate validated all 41 native
 sources with zero project or library findings. Selected three-host screening passed and the gate
 generated all 10 SVGs. The model fingerprint is `65dd194041da4006046184dc28f900018290439ecbb521f4cbdb21282652bbb2`.

@@ -16,16 +16,16 @@ two Tier 0 issuers under the infrastructure root.
 flowchart BT
   subgraph T0["Tier 0"]
     direction BT
-    Root["Offline root CA<br/>Separate custody"]
     Identity["Identity issuing CA<br/>Directory authority"]
     Infrastructure["Infrastructure issuing CA<br/>Independent runtime"]
     Hosts["Host / identity certificates"]
     Services["Infrastructure certificates"]
-    Root -. Authorized subordinate signing .-> Identity
-    Root -. Authorized subordinate signing .-> Infrastructure
     Identity -->|Issue| Hosts
     Infrastructure -->|Issue| Services
   end
+  Root["Offline root CA<br/>Independent custody"]
+  Root -. Authorized subordinate signing .-> Identity
+  Root -. Authorized subordinate signing .-> Infrastructure
   classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
   classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
   classDef controlHeading fill:#e2f3ed,stroke:#e2f3ed,color:#173f36

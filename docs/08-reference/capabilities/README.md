@@ -10,6 +10,9 @@ Their capability figures are implementation-owned illustrations unless listed in
 *Figure: Model-derived logical design view. The baseline is deliberately bounded; this chapter's existing
 implementation detail is not evidence that every capability has been modeled or deployed.*
 
+[Follow a responsibility](../../../architecture/README.md#follow-a-responsibility) from this
+system view into the owning design, behavior and reference deployment.
+
 Use the [engineering profile](../../engineering/methodology.md) and
 [model-to-implementation bindings](../../engineering/implementation-binding.md) when changing a contract.
 

@@ -1,0 +1,92 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "protected-evidence-receipt",
+      "title": "Control | Independent audit receipt",
+      "owner": ".",
+      "subject": "HL-EVIDENCE-RECEIPT-EXCHANGE",
+      "presentation": true,
+      "width": 1230,
+      "height": 425,
+      "boundaries": [
+        {
+          "id": "write-scope",
+          "label": "Tier 0 persistent write",
+          "kind": "group",
+          "x": 25,
+          "y": 67,
+          "width": 392,
+          "height": 293
+        },
+        {
+          "id": "logging-scope",
+          "label": "Independent Tier 0 logging",
+          "kind": "group",
+          "x": 810,
+          "y": 67,
+          "width": 394,
+          "height": 293
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-EVIDENCE-ACKNOWLEDGING-SERVICE",
+          "x": 46,
+          "y": 127,
+          "width": 350,
+          "height": 195,
+          "parent": "write-scope"
+        },
+        {
+          "element": "HL-EVIDENCE-INDEPENDENT-INTAKE",
+          "x": 829,
+          "y": 127,
+          "width": 350,
+          "height": 195,
+          "parent": "logging-scope"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-EVIDENCE-TERMINAL-SUBMISSION",
+          "from": "HL-EVIDENCE-ACKNOWLEDGING-SERVICE",
+          "to": "HL-EVIDENCE-INDEPENDENT-INTAKE",
+          "points": [
+            [
+              396,
+              182
+            ],
+            [
+              829,
+              182
+            ]
+          ],
+          "label": [
+            611,
+            153
+          ]
+        },
+        {
+          "element": "HL-EVIDENCE-CORRELATED-RECEIPT",
+          "from": "HL-EVIDENCE-INDEPENDENT-INTAKE",
+          "to": "HL-EVIDENCE-ACKNOWLEDGING-SERVICE",
+          "points": [
+            [
+              829,
+              258
+            ],
+            [
+              396,
+              258
+            ]
+          ],
+          "label": [
+            611,
+            283
+          ]
+        }
+      ]
+    }
+  ]
+}

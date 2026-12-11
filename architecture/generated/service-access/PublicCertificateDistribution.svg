@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1450 498" role="img" aria-labelledby="title" data-view-id="public-certificate-distribution">
+<title id="title">Optional Public Certificate Distribution</title>
+<metadata>renderer=skyview-svg-12; source-sha256=a1f2cf0f1cef7e1bc68d8cf08fba6828993b5872456a289b7accb9311021334b; view-sha256=0dff1ceb4ede840b96768376686d1dbc0669266fe512f23a32b324fdadfe71f2</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1450" height="498" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="tier2" data-boundary-kind="group" data-parent=""><title>Layout annotation: Tier 2 · public edge certificate lifecycle</title>
+<rect x="520" y="220" width="900" height="238" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="970" y="243" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 2 · public edge certificate lifecycle</text></g>
+<g data-model="HL-PUBLIC-CERT-CONTROLLER" data-parent="tier2"><title>HomelabAccessProductArchitecture::Optional public certificate distribution::Tier 2 Ansible controller</title>
+<g transform="translate(565 283)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 265 60" width="265" height="60"><title>HomelabAccessProductArchitecture::Optional public certificate distribution::Tier 2 Ansible controller</title><rect class="diagram-card-outline" x=".75" y=".75" width="263.5" height="58.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Tier 2 Ansible controller</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: PublicCertificateController</text><rect class="diagram-card-port" x="1" y="19.166666666666668" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="259" y="19.166666666666668" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="35.833333333333336" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="259" y="35.833333333333336" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-PUBLIC-CERT-EDGE" data-parent="tier2"><title>HomelabAccessProductArchitecture::Optional public certificate distribution::Selected edge pool</title>
+<g transform="translate(1125 283)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 60" width="250" height="60"><title>HomelabAccessProductArchitecture::Optional public certificate distribution::Selected edge pool</title><rect class="diagram-card-outline" x=".75" y=".75" width="248.5" height="58.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Selected edge pool</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: PublicEdgeService</text><rect class="diagram-card-port" x="1" y="19.166666666666668" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="244" y="19.166666666666668" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="35.833333333333336" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="244" y="35.833333333333336" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-PUBLIC-CERT-AUTHORITY" data-parent=""><title>HomelabAccessProductArchitecture::Optional public certificate distribution::Public ACME authority</title>
+<g transform="translate(55 80)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 265 60" width="265" height="60"><title>HomelabAccessProductArchitecture::Optional public certificate distribution::Public ACME authority</title><rect class="diagram-card-outline" x=".75" y=".75" width="263.5" height="58.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Public ACME authority</text><rect class="diagram-card-port" x="1" y="19.166666666666668" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="259" y="19.166666666666668" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="35.833333333333336" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="259" y="35.833333333333336" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PUBLIC-CERT-ORDER" data-kind="connection" data-from="HL-PUBLIC-CERT-CONTROLLER" data-to="HL-PUBLIC-CERT-AUTHORITY"><title>HomelabAccessProductArchitecture::Optional public certificate distribution::ACME order and issue</title><polyline class="relationship-line" points="565,304.6666666666667 553,304.6666666666667 553,101.66666666666667 320,101.66666666666667 "/>
+<path class="relationship-label-leader" d="M553 101.66666666666669 L593.3333333333334 90.66666666666669"/>
+<text x="624.5" y="85.66666666666669" class="relationship-label">ACME order and issue</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PUBLIC-CERT-CHALLENGE" data-kind="connection" data-from="HL-PUBLIC-CERT-AUTHORITY" data-to="HL-PUBLIC-CERT-EDGE"><title>HomelabAccessProductArchitecture::Optional public certificate distribution::HTTP-01 through selected VIP</title><polyline class="relationship-line" points="320,118.33333333333334 1118,118.33333333333334 1118,304.6666666666667 1125,304.6666666666667 "/>
+<path class="relationship-label-leader" d="M700.1666666666667 118.33333333333334 L700.1666666666667 107.33333333333334"/>
+<text x="700.1666666666667" y="102.33333333333334" class="relationship-label">HTTP-01 through selected VIP</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PUBLIC-CERT-DEPLOY-CHANNEL" data-kind="connection" data-from="HL-PUBLIC-CERT-CONTROLLER" data-to="HL-PUBLIC-CERT-EDGE"><title>HomelabAccessProductArchitecture::Optional public certificate distribution::Challenge files / verified PEM</title><polyline class="relationship-line" points="830,321.3333333333333 838,321.3333333333333 838,314 1117,314 1117,321.3333333333333 1125,321.3333333333333 "/>
+<path class="relationship-label-leader" d="M981 314 L981 302"/>
+<text x="981" y="297" class="relationship-label">Challenge files / verified PEM</text></g>
+</svg>

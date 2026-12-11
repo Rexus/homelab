@@ -14,6 +14,8 @@ prerequisite for the earlier collector.
 
 ## Expected outcome: independent monitoring runtime
 
+The model-derived [independent health runtime](../../../../architecture/generated/trust-and-evidence/IndependentHealthRuntime.svg) shows the monitored inputs, native target alerts and separate missing-heartbeat observer. The procedure supplies the managed VM and existing-host alternatives.
+
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"nodeSpacing":20,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
 flowchart TB

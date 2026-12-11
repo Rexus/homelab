@@ -29,6 +29,8 @@ their shared Tier 0 ownership does not combine these networks with `control_clus
 The [Vault VM alternative](step-1b-vault-vm.md) replaces, rather than duplicates, the cluster Vault instance.
 Independent monitoring is a separate [selected integration](procedures/independent-monitoring.md), not an installed workload here.
 
+Review the model-derived [Control application reference placement](../../../architecture/generated/control-services/ControlApplicationReference.svg) for named application dependencies and the separate Tier 0 directory and logging runtimes.
+
 **Prerequisites:** accepted [Identity](../stage-05-identity/README.md),
 service storage/backups and independent recovery inputs.
 **Working repository:** `<prefix>-tier-0` (source: `tier-0/`).

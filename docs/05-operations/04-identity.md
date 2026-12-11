@@ -3,6 +3,11 @@
 The operating scope is the accepted directory pair, sign-in service and its database. Application
 authorization and independently held recovery material remain separate responsibilities.
 
+The [Identity Reference Deployment view](../../architecture/generated/control-services/IdentityReferenceDeployment.svg) shows the selected sign-in,
+LDAPS and database connections. The [Offline Certificate Authority view](../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg)
+shows the separately controlled CA custody boundary. This operating map combines them with backup
+and recovery placement.
+
 ![Identity services with IdP storage below Keycloak and offline custody at the bottom](../08-reference/diagrams/identity-operations.svg)
 
 *Figure: The completed reference keeps the sign-in runtime to the left of its directory dependency.

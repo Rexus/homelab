@@ -6,6 +6,8 @@ tools; a downloaded package or successful build alone is not release approval.
 
 ## Completed design
 
+The [Tier 1 delivery authority view](../../../../architecture/generated/software-delivery/TierOneDeliveryAuthority.svg) shows who can advance each Git source. The [artifact delivery view](../../../../architecture/generated/software-delivery/ApprovedArtifactDelivery.svg) shows how the target tier consumes an approved OCI digest.
+
 The view places lifecycle functions by ownership. Source authority and approved
 artifact supply sit to the right of their build/deployment consumers. These are
 stable capabilities, not a pipeline execution order or an installed-service inventory.

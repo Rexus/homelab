@@ -1,0 +1,1020 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "observability-signal-paths",
+      "title": "Observability | Approved signal paths",
+      "owner": ".",
+      "subject": "HL-OBS-SIGNALS",
+      "presentation": true,
+      "width": 1480,
+      "height": 560,
+      "boundaries": [
+        {
+          "id": "services",
+          "label": "Tier 1  |  Services KaaS",
+          "kind": "group",
+          "x": 397,
+          "y": 62,
+          "width": 1070,
+          "height": 431
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-OBS-SIGNALS-PRODUCERS",
+          "x": 28,
+          "y": 124,
+          "width": 230,
+          "height": 102
+        },
+        {
+          "element": "HL-OBS-SIGNALS-PROJECTION",
+          "x": 28,
+          "y": 425,
+          "width": 230,
+          "height": 102
+        },
+        {
+          "element": "HL-OBS-SIGNALS-GATEWAY",
+          "x": 427,
+          "y": 190,
+          "width": 230,
+          "height": 102,
+          "parent": "services"
+        },
+        {
+          "element": "HL-OBS-SIGNALS-PREP",
+          "x": 821,
+          "y": 340,
+          "width": 230,
+          "height": 102,
+          "parent": "services"
+        },
+        {
+          "element": "HL-OBS-SIGNALS-METRICS1",
+          "x": 821,
+          "y": 126,
+          "width": 230,
+          "height": 102,
+          "parent": "services"
+        },
+        {
+          "element": "HL-OBS-SIGNALS-METRICS2",
+          "x": 1208,
+          "y": 126,
+          "width": 230,
+          "height": 102,
+          "parent": "services"
+        },
+        {
+          "element": "HL-OBS-SIGNALS-SEARCH",
+          "x": 1208,
+          "y": 340,
+          "width": 230,
+          "height": 102,
+          "parent": "services"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-OBS-SIGNALS-R1",
+          "from": "HL-OBS-SIGNALS-PRODUCERS",
+          "to": "HL-OBS-SIGNALS-GATEWAY",
+          "points": [
+            [
+              258,
+              175
+            ],
+            [
+              336,
+              175
+            ],
+            [
+              336,
+              221
+            ],
+            [
+              427,
+              221
+            ]
+          ],
+          "label": [
+            336,
+            147
+          ]
+        },
+        {
+          "element": "HL-OBS-SIGNALS-R2",
+          "from": "HL-OBS-SIGNALS-PROJECTION",
+          "to": "HL-OBS-SIGNALS-GATEWAY",
+          "points": [
+            [
+              258,
+              476
+            ],
+            [
+              337,
+              476
+            ],
+            [
+              337,
+              264
+            ],
+            [
+              427,
+              264
+            ]
+          ],
+          "label": [
+            316,
+            444
+          ]
+        },
+        {
+          "element": "HL-OBS-SIGNALS-R3",
+          "from": "HL-OBS-SIGNALS-GATEWAY",
+          "to": "HL-OBS-SIGNALS-METRICS1",
+          "points": [
+            [
+              657,
+              218
+            ],
+            [
+              729,
+              218
+            ],
+            [
+              729,
+              177
+            ],
+            [
+              821,
+              177
+            ]
+          ],
+          "label": [
+            738,
+            190
+          ]
+        },
+        {
+          "element": "HL-OBS-SIGNALS-R4",
+          "from": "HL-OBS-SIGNALS-GATEWAY",
+          "to": "HL-OBS-SIGNALS-METRICS2",
+          "points": [
+            [
+              657,
+              244
+            ],
+            [
+              696,
+              244
+            ],
+            [
+              696,
+              281
+            ],
+            [
+              1323,
+              281
+            ],
+            [
+              1323,
+              228
+            ]
+          ],
+          "label": [
+            1051,
+            256
+          ]
+        },
+        {
+          "element": "HL-OBS-SIGNALS-R5",
+          "from": "HL-OBS-SIGNALS-GATEWAY",
+          "to": "HL-OBS-SIGNALS-PREP",
+          "points": [
+            [
+              542,
+              292
+            ],
+            [
+              542,
+              391
+            ],
+            [
+              821,
+              391
+            ]
+          ],
+          "label": [
+            679,
+            369
+          ]
+        },
+        {
+          "element": "HL-OBS-SIGNALS-R6",
+          "from": "HL-OBS-SIGNALS-PREP",
+          "to": "HL-OBS-SIGNALS-SEARCH",
+          "points": [
+            [
+              1051,
+              391
+            ],
+            [
+              1208,
+              391
+            ]
+          ],
+          "label": [
+            1129,
+            365
+          ]
+        }
+      ]
+    },
+    {
+      "id": "observability-reader-paths",
+      "title": "Observability | Authorized readers",
+      "owner": ".",
+      "subject": "HL-OBS-READ",
+      "presentation": true,
+      "width": 1480,
+      "height": 767,
+      "boundaries": [
+        {
+          "id": "services",
+          "label": "Tier 1  |  Services KaaS",
+          "kind": "group",
+          "x": 407,
+          "y": 63,
+          "width": 1062,
+          "height": 685
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-OBS-READ-METRICREADER",
+          "x": 26,
+          "y": 122,
+          "width": 230,
+          "height": 102
+        },
+        {
+          "element": "HL-OBS-READ-SEARCHREADER",
+          "x": 26,
+          "y": 367,
+          "width": 230,
+          "height": 102
+        },
+        {
+          "element": "HL-OBS-READ-GRAFANA",
+          "x": 436,
+          "y": 122,
+          "width": 230,
+          "height": 102,
+          "parent": "services"
+        },
+        {
+          "element": "HL-OBS-READ-DASH",
+          "x": 436,
+          "y": 367,
+          "width": 230,
+          "height": 102,
+          "parent": "services"
+        },
+        {
+          "element": "HL-OBS-READ-QUERY",
+          "x": 829,
+          "y": 111,
+          "width": 230,
+          "height": 102,
+          "parent": "services"
+        },
+        {
+          "element": "HL-OBS-READ-DB",
+          "x": 829,
+          "y": 245,
+          "width": 230,
+          "height": 102,
+          "parent": "services"
+        },
+        {
+          "element": "HL-OBS-READ-SEARCH",
+          "x": 829,
+          "y": 379,
+          "width": 230,
+          "height": 102,
+          "parent": "services"
+        },
+        {
+          "element": "HL-OBS-READ-METRICS",
+          "x": 1222,
+          "y": 111,
+          "width": 230,
+          "height": 102,
+          "parent": "services"
+        },
+        {
+          "element": "HL-OBS-READ-DIAG",
+          "x": 26,
+          "y": 557,
+          "width": 230,
+          "height": 102
+        },
+        {
+          "element": "HL-OBS-READ-NETDATA1",
+          "x": 436,
+          "y": 557,
+          "width": 230,
+          "height": 102,
+          "parent": "services"
+        },
+        {
+          "element": "HL-OBS-READ-NETDATA2",
+          "x": 829,
+          "y": 557,
+          "width": 230,
+          "height": 102,
+          "parent": "services"
+        },
+        {
+          "element": "HL-OBS-READ-NETMETRICS",
+          "x": 1222,
+          "y": 557,
+          "width": 230,
+          "height": 102,
+          "parent": "services"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-OBS-READ-R1",
+          "from": "HL-OBS-READ-METRICREADER",
+          "to": "HL-OBS-READ-GRAFANA",
+          "points": [
+            [
+              256,
+              173
+            ],
+            [
+              436,
+              173
+            ]
+          ],
+          "label": [
+            346,
+            148
+          ]
+        },
+        {
+          "element": "HL-OBS-READ-R2",
+          "from": "HL-OBS-READ-SEARCHREADER",
+          "to": "HL-OBS-READ-DASH",
+          "points": [
+            [
+              256,
+              418
+            ],
+            [
+              436,
+              418
+            ]
+          ],
+          "label": [
+            346,
+            394
+          ]
+        },
+        {
+          "element": "HL-OBS-READ-R3",
+          "from": "HL-OBS-READ-GRAFANA",
+          "to": "HL-OBS-READ-QUERY",
+          "points": [
+            [
+              666,
+              150
+            ],
+            [
+              829,
+              150
+            ]
+          ],
+          "label": [
+            744,
+            126
+          ]
+        },
+        {
+          "element": "HL-OBS-READ-R4",
+          "from": "HL-OBS-READ-GRAFANA",
+          "to": "HL-OBS-READ-DB",
+          "points": [
+            [
+              666,
+              179
+            ],
+            [
+              735,
+              179
+            ],
+            [
+              735,
+              296
+            ],
+            [
+              829,
+              296
+            ]
+          ],
+          "label": [
+            744,
+            270
+          ]
+        },
+        {
+          "element": "HL-OBS-READ-R5",
+          "from": "HL-OBS-READ-DASH",
+          "to": "HL-OBS-READ-SEARCH",
+          "points": [
+            [
+              666,
+              418
+            ],
+            [
+              829,
+              418
+            ]
+          ],
+          "label": [
+            746,
+            394
+          ]
+        },
+        {
+          "element": "HL-OBS-READ-R6",
+          "from": "HL-OBS-READ-QUERY",
+          "to": "HL-OBS-READ-METRICS",
+          "points": [
+            [
+              1059,
+              162
+            ],
+            [
+              1222,
+              162
+            ]
+          ],
+          "label": [
+            1140,
+            137
+          ]
+        },
+        {
+          "element": "HL-OBS-READ-R7",
+          "from": "HL-OBS-READ-DIAG",
+          "to": "HL-OBS-READ-NETDATA1",
+          "points": [
+            [
+              256,
+              600
+            ],
+            [
+              436,
+              600
+            ]
+          ],
+          "label": [
+            351,
+            574
+          ]
+        },
+        {
+          "element": "HL-OBS-READ-R8",
+          "from": "HL-OBS-READ-DIAG",
+          "to": "HL-OBS-READ-NETDATA2",
+          "points": [
+            [
+              256,
+              630
+            ],
+            [
+              343,
+              630
+            ],
+            [
+              343,
+              704
+            ],
+            [
+              943,
+              704
+            ],
+            [
+              943,
+              659
+            ]
+          ],
+          "label": [
+            638,
+            679
+          ]
+        },
+        {
+          "element": "HL-OBS-READ-R9",
+          "from": "HL-OBS-READ-NETMETRICS",
+          "to": "HL-OBS-READ-NETDATA1",
+          "points": [
+            [
+              1337,
+              557
+            ],
+            [
+              1337,
+              514
+            ],
+            [
+              551,
+              514
+            ],
+            [
+              551,
+              557
+            ]
+          ],
+          "label": [
+            955,
+            490
+          ]
+        }
+      ]
+    },
+    {
+      "id": "observability-workload-export",
+      "title": "Lab | Scoped workload telemetry",
+      "owner": ".",
+      "subject": "HL-OBS-LAB",
+      "presentation": true,
+      "width": 1396,
+      "height": 433,
+      "boundaries": [
+        {
+          "id": "lab",
+          "label": "Tier 2  |  Lab KaaS",
+          "kind": "group",
+          "x": 12,
+          "y": 60,
+          "width": 936,
+          "height": 335
+        },
+        {
+          "id": "services",
+          "label": "Tier 1  |  Services KaaS",
+          "kind": "group",
+          "x": 1113,
+          "y": 60,
+          "width": 266,
+          "height": 335
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-OBS-LAB-APP",
+          "x": 25,
+          "y": 176,
+          "width": 230,
+          "height": 102,
+          "parent": "lab"
+        },
+        {
+          "element": "HL-OBS-LAB-SVC",
+          "x": 367,
+          "y": 176,
+          "width": 230,
+          "height": 102,
+          "parent": "lab"
+        },
+        {
+          "element": "HL-OBS-LAB-AGENT0",
+          "x": 700,
+          "y": 109,
+          "width": 230,
+          "height": 102,
+          "parent": "lab"
+        },
+        {
+          "element": "HL-OBS-LAB-AGENT1",
+          "x": 700,
+          "y": 269,
+          "width": 230,
+          "height": 102,
+          "parent": "lab"
+        },
+        {
+          "element": "HL-OBS-LAB-GATEWAY",
+          "x": 1135,
+          "y": 176,
+          "width": 230,
+          "height": 102,
+          "parent": "services"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-OBS-LAB-R1",
+          "from": "HL-OBS-LAB-APP",
+          "to": "HL-OBS-LAB-SVC",
+          "points": [
+            [
+              255,
+              227
+            ],
+            [
+              367,
+              227
+            ]
+          ],
+          "label": [
+            309,
+            201
+          ]
+        },
+        {
+          "element": "HL-OBS-LAB-R2",
+          "from": "HL-OBS-LAB-SVC",
+          "to": "HL-OBS-LAB-AGENT0",
+          "points": [
+            [
+              597,
+              207
+            ],
+            [
+              650,
+              207
+            ],
+            [
+              650,
+              160
+            ],
+            [
+              700,
+              160
+            ]
+          ],
+          "label": [
+            655,
+            135
+          ]
+        },
+        {
+          "element": "HL-OBS-LAB-R3",
+          "from": "HL-OBS-LAB-SVC",
+          "to": "HL-OBS-LAB-AGENT1",
+          "points": [
+            [
+              597,
+              249
+            ],
+            [
+              650,
+              249
+            ],
+            [
+              650,
+              320
+            ],
+            [
+              700,
+              320
+            ]
+          ],
+          "label": [
+            654,
+            291
+          ]
+        },
+        {
+          "element": "HL-OBS-LAB-R4",
+          "from": "HL-OBS-LAB-AGENT0",
+          "to": "HL-OBS-LAB-GATEWAY",
+          "points": [
+            [
+              930,
+              160
+            ],
+            [
+              1030,
+              160
+            ],
+            [
+              1030,
+              204
+            ],
+            [
+              1135,
+              204
+            ]
+          ],
+          "label": [
+            1034,
+            132
+          ]
+        },
+        {
+          "element": "HL-OBS-LAB-R5",
+          "from": "HL-OBS-LAB-AGENT1",
+          "to": "HL-OBS-LAB-GATEWAY",
+          "points": [
+            [
+              930,
+              320
+            ],
+            [
+              1045,
+              320
+            ],
+            [
+              1045,
+              249
+            ],
+            [
+              1135,
+              249
+            ]
+          ],
+          "label": [
+            1033,
+            294
+          ]
+        }
+      ]
+    },
+    {
+      "id": "observability-approved-side-paths",
+      "title": "Observability | Tier 0 approved exports",
+      "owner": ".",
+      "subject": "HL-OBS-TIER0",
+      "presentation": true,
+      "width": 1480,
+      "height": 775,
+      "boundaries": [
+        {
+          "id": "services",
+          "label": "Tier 1  |  Services KaaS",
+          "kind": "group",
+          "x": 439,
+          "y": 67,
+          "width": 1033,
+          "height": 192
+        },
+        {
+          "id": "tier0",
+          "label": "Tier 0  |  Protected logging",
+          "kind": "group",
+          "x": 12,
+          "y": 358,
+          "width": 1128,
+          "height": 161
+        },
+        {
+          "id": "metrics",
+          "label": "Tier 0  |  Independent health",
+          "kind": "group",
+          "x": 12,
+          "y": 580,
+          "width": 668,
+          "height": 164
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-OBS-TIER0-GATEWAY",
+          "x": 462,
+          "y": 121,
+          "width": 230,
+          "height": 102,
+          "parent": "services"
+        },
+        {
+          "element": "HL-OBS-TIER0-PREP",
+          "x": 849,
+          "y": 121,
+          "width": 230,
+          "height": 102,
+          "parent": "services"
+        },
+        {
+          "element": "HL-OBS-TIER0-SEARCH",
+          "x": 1227,
+          "y": 121,
+          "width": 230,
+          "height": 102,
+          "parent": "services"
+        },
+        {
+          "element": "HL-OBS-TIER0-RECORDS",
+          "x": 26,
+          "y": 400,
+          "width": 230,
+          "height": 102,
+          "parent": "tier0"
+        },
+        {
+          "element": "HL-OBS-TIER0-COPY",
+          "x": 426,
+          "y": 400,
+          "width": 230,
+          "height": 102,
+          "parent": "tier0"
+        },
+        {
+          "element": "HL-OBS-TIER0-EXPORT",
+          "x": 825,
+          "y": 400,
+          "width": 292,
+          "height": 102,
+          "parent": "tier0"
+        },
+        {
+          "element": "HL-OBS-TIER0-NETDATA",
+          "x": 26,
+          "y": 625,
+          "width": 230,
+          "height": 102,
+          "parent": "metrics"
+        },
+        {
+          "element": "HL-OBS-TIER0-BRIDGE",
+          "x": 426,
+          "y": 625,
+          "width": 230,
+          "height": 102,
+          "parent": "metrics"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-OBS-TIER0-R1",
+          "from": "HL-OBS-TIER0-RECORDS",
+          "to": "HL-OBS-TIER0-COPY",
+          "points": [
+            [
+              256,
+              451
+            ],
+            [
+              426,
+              451
+            ]
+          ],
+          "label": [
+            342,
+            424
+          ]
+        },
+        {
+          "element": "HL-OBS-TIER0-R2",
+          "from": "HL-OBS-TIER0-COPY",
+          "to": "HL-OBS-TIER0-EXPORT",
+          "points": [
+            [
+              656,
+              451
+            ],
+            [
+              825,
+              451
+            ]
+          ],
+          "label": [
+            744,
+            424
+          ]
+        },
+        {
+          "element": "HL-OBS-TIER0-R3",
+          "from": "HL-OBS-TIER0-EXPORT",
+          "to": "HL-OBS-TIER0-GATEWAY",
+          "points": [
+            [
+              971,
+              400
+            ],
+            [
+              971,
+              299
+            ],
+            [
+              600,
+              299
+            ],
+            [
+              600,
+              223
+            ]
+          ],
+          "label": [
+            842,
+            270
+          ]
+        },
+        {
+          "element": "HL-OBS-TIER0-R4",
+          "from": "HL-OBS-TIER0-GATEWAY",
+          "to": "HL-OBS-TIER0-PREP",
+          "points": [
+            [
+              692,
+              172
+            ],
+            [
+              849,
+              172
+            ]
+          ],
+          "label": [
+            771,
+            145
+          ]
+        },
+        {
+          "element": "HL-OBS-TIER0-R5",
+          "from": "HL-OBS-TIER0-PREP",
+          "to": "HL-OBS-TIER0-SEARCH",
+          "points": [
+            [
+              1079,
+              172
+            ],
+            [
+              1227,
+              172
+            ]
+          ],
+          "label": [
+            1153,
+            145
+          ]
+        },
+        {
+          "element": "HL-OBS-TIER0-R6",
+          "from": "HL-OBS-TIER0-NETDATA",
+          "to": "HL-OBS-TIER0-BRIDGE",
+          "points": [
+            [
+              256,
+              676
+            ],
+            [
+              426,
+              676
+            ]
+          ],
+          "label": [
+            341,
+            648
+          ]
+        },
+        {
+          "element": "HL-OBS-TIER0-R7",
+          "from": "HL-OBS-TIER0-BRIDGE",
+          "to": "HL-OBS-TIER0-GATEWAY",
+          "points": [
+            [
+              656,
+              674
+            ],
+            [
+              763,
+              674
+            ],
+            [
+              763,
+              539
+            ],
+            [
+              369,
+              539
+            ],
+            [
+              369,
+              252
+            ],
+            [
+              533,
+              252
+            ],
+            [
+              533,
+              223
+            ]
+          ],
+          "label": [
+            288,
+            339
+          ]
+        }
+      ]
+    }
+  ]
+}

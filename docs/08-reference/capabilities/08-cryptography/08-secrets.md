@@ -9,6 +9,8 @@ service or its login path is unavailable.
 
 ![Secret access and independent recovery](../../diagrams/secrets-context.svg)
 
+The [SysML secret access contract](../../../../architecture/models/trust/HomelabSecretAccess.sysml) covers request authorization and denial. The model-derived [authorized restore inputs](../../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg) show independent input custody and the approved recovery writer.
+
 *Figure: Consumers enter from the left of the policy-controlled secret runtime. Audit events flow to independent
 protected logging on the right; offline custody below the connected services supports authorized recovery.*
 

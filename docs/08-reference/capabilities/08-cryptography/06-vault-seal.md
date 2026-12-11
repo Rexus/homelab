@@ -27,10 +27,9 @@ flowchart TB
       Data[("Persistent<br/>service state")]
       B -->|Persist| Data
     end
-    Custody["Offline recovery custody<br/>Independently held Shamir shares<br/>and recovery records"]
-    Runtime ~~~ Custody
-    Custody -. Authorized unseal / recovery .-> Runtime
   end
+  Custody["Offline recovery custody<br/>Independently held Shamir shares<br/>and recovery records"]
+  Custody -. Authorized unseal / recovery .-> Runtime
   classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
   classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
   classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
@@ -49,7 +48,9 @@ link supplies the secret service's unseal or recovery material, not an online pr
 The service's persistent state and its unseal material have separate custody and
 recovery responsibilities. A data restore still needs the selected startup material;
 holding shares alone does not restore lost service data. The seal also does not
-replace application authentication, access policy or audit.
+replace application authentication, access policy or audit. See the [protected service and
+recovery contracts](../../../../architecture/models/HomelabCapabilityArchitecture.sysml)
+for the startup and custody authorities shared by the VM and cluster options.
 
 ## Table of contents
 

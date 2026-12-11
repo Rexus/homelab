@@ -5,6 +5,10 @@ VM/LXC labs and a dedicated workload Kubernetes cluster remain separate selectio
 
 <a id="figure-reference-cluster-capacity"></a>
 
+The [Private Control API Endpoint view](../../../architecture/generated/platform/HomelabPrivateApiEndpoint.svg) locates the operator API and
+its gateways. The [Private Lab Application view](../../../architecture/generated/service-access/PrivateLabApplication.svg) identifies the Lab
+namespace boundary. The operational overview below adds the tier-scoped tools and worker-pool tasks.
+
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"nodeSpacing":12,"rankSpacing":4,"padding":8,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
 flowchart LR

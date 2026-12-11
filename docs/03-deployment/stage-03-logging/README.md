@@ -5,11 +5,18 @@ Complete the actions below; the normal path requires no guest SSH session or man
 
 <a id="figure-1-nas-retention-and-independent-recovery"></a>
 
+The model-derived [retained logging reference path](../../../architecture/generated/trust-and-evidence/ProtectedLoggingReferencePath.svg) follows originals on log-1 and asynchronous completed checkpoint copies to the qualified NAS. The separate [Control audit receipt design](../../../architecture/generated/trust-and-evidence/HomelabProtectedEvidenceReceipt.svg) governs when an audit-required write can return success.
+
 ![Protected logging retention and independent recovery](../../08-reference/diagrams/protected-logging.svg)
 
 **IaC / Integration:** *Figure 1: Selected producers send authenticated records to the receiver.
 NAS checkpoints and independent backups are the retention choice in Step 7; they are separate from local intake.*
 [Figure source](../../08-reference/diagrams/protected-logging-render.md).
+
+The [model view of evidence, telemetry and recovery](../../../architecture/generated/trust-and-evidence/HomelabLoggingAndTelemetry.svg)
+locates protected originals, approved query copies and recovery. The [independent audit receipt design](../../../architecture/generated/trust-and-evidence/HomelabProtectedEvidenceReceipt.svg)
+defines the additional acknowledgment boundary for audit-required Control writes. Stage 3 here uses asynchronous
+NAS checkpoints with an exposed tail and supplies no independent durable operation receipt.
 
 **Working repository:** `<prefix>-tier-0` on the bootstrap/controller.
 **Before starting:** completed [foundation](../foundation/README.md), accepted
@@ -105,7 +112,7 @@ flowchart LR
 ```
 
 **IaC:** *Figure 2: Terraform attaches the data disk; Ansible validates, formats only an accepted blank disk
-and persists its UUID mount. The OS disk remains separate.*
+and persists its UUID mount. The OS disk remains separate.* [VM deployment](../../../tier-0/terraform/deployments/syslog/main.tf).
 
 Edit these files in **Tier 0**, preserving existing entries:
 
@@ -250,7 +257,7 @@ flowchart LR
 ```
 
 **IaC:** *Figure 3: Certificate identity and observed source address bind each stream to a receiver-owned namespace.
-The run prepares keys, submits requests, installs approved TLS material and tests ingestion.*
+The run prepares keys, submits requests, installs approved TLS material and tests ingestion.* [Enrollment tasks](../../../tier-0/ansible/roles/logging_pki/tasks/main.yml).
 
 <a id="figure-4-logging-enrollment"></a>
 

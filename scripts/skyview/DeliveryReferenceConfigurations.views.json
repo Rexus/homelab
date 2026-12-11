@@ -1,0 +1,1242 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "delivery-flux-authority",
+      "title": "Tier 1 Delivery | Flux and Spinnaker authority",
+      "owner": ".",
+      "subject": "HL-DELIVERY-REFERENCE-FLUX",
+      "presentation": true,
+      "width": 1540,
+      "height": 668,
+      "boundaries": [
+        {
+          "id": "tier1",
+          "label": "Tier 1 delivery authority",
+          "kind": "group",
+          "x": 34,
+          "y": 260,
+          "width": 1072,
+          "height": 373
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-DELIVERY-REFERENCE-FLUX-BOOTSTRAP",
+          "x": 1230,
+          "y": 100,
+          "width": 255,
+          "height": 100
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-FLUX-PLATFORM",
+          "x": 1230,
+          "y": 300,
+          "width": 255,
+          "height": 100
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-FLUX-APPLICATIONS",
+          "x": 1230,
+          "y": 500,
+          "width": 255,
+          "height": 100
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-FLUX-FLUX",
+          "x": 785,
+          "y": 300,
+          "width": 255,
+          "height": 100,
+          "parent": "tier1"
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-FLUX-SPINNAKER",
+          "x": 55,
+          "y": 500,
+          "width": 255,
+          "height": 100,
+          "parent": "tier1"
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-FLUX-PROMOTION",
+          "x": 435,
+          "y": 500,
+          "width": 255,
+          "height": 100,
+          "parent": "tier1"
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-FLUX-CONTROL",
+          "x": 55,
+          "y": 100,
+          "width": 255,
+          "height": 100
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-DELIVERY-REFERENCE-FLUX-REL-BOOTSTRAP-SOURCE",
+          "from": "HL-DELIVERY-REFERENCE-FLUX-FLUX",
+          "to": "HL-DELIVERY-REFERENCE-FLUX-BOOTSTRAP",
+          "points": [
+            [
+              1040,
+              350
+            ],
+            [
+              1035,
+              350
+            ],
+            [
+              1035,
+              150
+            ],
+            [
+              1230,
+              150
+            ]
+          ],
+          "label": [
+            1132,
+            133
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-FLUX-REL-PLATFORM-SOURCE",
+          "from": "HL-DELIVERY-REFERENCE-FLUX-FLUX",
+          "to": "HL-DELIVERY-REFERENCE-FLUX-PLATFORM",
+          "points": [
+            [
+              1040,
+              350
+            ],
+            [
+              1230,
+              350
+            ]
+          ],
+          "label": [
+            1135,
+            333
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-FLUX-REL-APPLICATION-SOURCE",
+          "from": "HL-DELIVERY-REFERENCE-FLUX-FLUX",
+          "to": "HL-DELIVERY-REFERENCE-FLUX-APPLICATIONS",
+          "points": [
+            [
+              1040,
+              350
+            ],
+            [
+              1230,
+              350
+            ],
+            [
+              1230,
+              550
+            ],
+            [
+              1230,
+              550
+            ]
+          ],
+          "label": [
+            1135,
+            333
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-FLUX-REL-PROPOSAL",
+          "from": "HL-DELIVERY-REFERENCE-FLUX-SPINNAKER",
+          "to": "HL-DELIVERY-REFERENCE-FLUX-PROMOTION",
+          "points": [
+            [
+              310,
+              550
+            ],
+            [
+              435,
+              550
+            ]
+          ],
+          "label": [
+            372,
+            533
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-FLUX-REL-ACCEPTED-PUBLICATION",
+          "from": "HL-DELIVERY-REFERENCE-FLUX-PROMOTION",
+          "to": "HL-DELIVERY-REFERENCE-FLUX-APPLICATIONS",
+          "points": [
+            [
+              690,
+              550
+            ],
+            [
+              1230,
+              550
+            ]
+          ],
+          "label": [
+            960,
+            533
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delivery-gitlab-runtime",
+      "title": "Development | GitLab and external data services",
+      "owner": ".",
+      "subject": "HL-DELIVERY-REFERENCE-GITLAB",
+      "presentation": true,
+      "width": 1540,
+      "height": 750,
+      "boundaries": [
+        {
+          "id": "services-kaas",
+          "label": "Tier 1 Services KaaS",
+          "kind": "group",
+          "x": 468,
+          "y": 265,
+          "width": 322,
+          "height": 176
+        },
+        {
+          "id": "development-data",
+          "label": "Tier 1 development data VMs",
+          "kind": "group",
+          "x": 805,
+          "y": 265,
+          "width": 711,
+          "height": 461
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-DELIVERY-REFERENCE-GITLAB-CLIENTS",
+          "x": 55,
+          "y": 300,
+          "width": 255,
+          "height": 100
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-GITLAB-IDENTITY",
+          "x": 1230,
+          "y": 100,
+          "width": 255,
+          "height": 100
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-GITLAB-GITLAB",
+          "x": 505,
+          "y": 300,
+          "width": 255,
+          "height": 100,
+          "parent": "services-kaas"
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-GITLAB-GITALY",
+          "x": 1230,
+          "y": 460,
+          "width": 255,
+          "height": 100,
+          "parent": "development-data"
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-GITLAB-POSTGRES",
+          "x": 825,
+          "y": 580,
+          "width": 255,
+          "height": 100,
+          "parent": "development-data"
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-GITLAB-REDIS",
+          "x": 1230,
+          "y": 300,
+          "width": 255,
+          "height": 100,
+          "parent": "development-data"
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-GITLAB-BUCKETS",
+          "x": 445,
+          "y": 580,
+          "width": 255,
+          "height": 100
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-GITLAB-VM-OPTION",
+          "x": 55,
+          "y": 100,
+          "width": 255,
+          "height": 100
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-DELIVERY-REFERENCE-GITLAB-REL-SOURCE-ACCESS",
+          "from": "HL-DELIVERY-REFERENCE-GITLAB-CLIENTS",
+          "to": "HL-DELIVERY-REFERENCE-GITLAB-GITLAB",
+          "points": [
+            [
+              310,
+              350
+            ],
+            [
+              505,
+              350
+            ]
+          ],
+          "label": [
+            407,
+            333
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-GITLAB-REL-OIDC",
+          "from": "HL-DELIVERY-REFERENCE-GITLAB-GITLAB",
+          "to": "HL-DELIVERY-REFERENCE-GITLAB-IDENTITY",
+          "points": [
+            [
+              760,
+              350
+            ],
+            [
+              855,
+              350
+            ],
+            [
+              855,
+              150
+            ],
+            [
+              1230,
+              150
+            ]
+          ],
+          "label": [
+            1042,
+            133
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-GITLAB-REL-CACHE",
+          "from": "HL-DELIVERY-REFERENCE-GITLAB-GITLAB",
+          "to": "HL-DELIVERY-REFERENCE-GITLAB-REDIS",
+          "points": [
+            [
+              760,
+              350
+            ],
+            [
+              1230,
+              350
+            ]
+          ],
+          "label": [
+            995,
+            333
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-GITLAB-REL-REPOSITORIES",
+          "from": "HL-DELIVERY-REFERENCE-GITLAB-GITLAB",
+          "to": "HL-DELIVERY-REFERENCE-GITLAB-GITALY",
+          "points": [
+            [
+              760,
+              350
+            ],
+            [
+              1150,
+              350
+            ],
+            [
+              1150,
+              510
+            ],
+            [
+              1230,
+              510
+            ]
+          ],
+          "label": [
+            955,
+            333
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-GITLAB-REL-DATABASE",
+          "from": "HL-DELIVERY-REFERENCE-GITLAB-GITLAB",
+          "to": "HL-DELIVERY-REFERENCE-GITLAB-POSTGRES",
+          "points": [
+            [
+              632,
+              400
+            ],
+            [
+              632,
+              490
+            ],
+            [
+              952,
+              490
+            ],
+            [
+              952,
+              580
+            ]
+          ],
+          "label": [
+            892,
+            473
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-GITLAB-REL-OBJECTS",
+          "from": "HL-DELIVERY-REFERENCE-GITLAB-GITLAB",
+          "to": "HL-DELIVERY-REFERENCE-GITLAB-BUCKETS",
+          "points": [
+            [
+              632,
+              400
+            ],
+            [
+              632,
+              490
+            ],
+            [
+              572,
+              490
+            ],
+            [
+              572,
+              580
+            ]
+          ],
+          "label": [
+            522,
+            473
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delivery-ci-execution",
+      "title": "Development | General CI and optional trusted infrastructure execution",
+      "owner": ".",
+      "subject": "HL-DELIVERY-REFERENCE-CI",
+      "presentation": true,
+      "width": 1540,
+      "height": 692,
+      "boundaries": [
+        {
+          "id": "general-build",
+          "label": "Tier 1 Kubernetes runner profile",
+          "kind": "group",
+          "x": 405,
+          "y": 60,
+          "width": 715,
+          "height": 170
+        },
+        {
+          "id": "trusted-execution",
+          "label": "Tier 0 optional protected execution",
+          "kind": "group",
+          "x": 405,
+          "y": 485,
+          "width": 715,
+          "height": 177
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-DELIVERY-REFERENCE-CI-GITLAB",
+          "x": 1230,
+          "y": 300,
+          "width": 255,
+          "height": 100
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-CI-MANAGER",
+          "x": 435,
+          "y": 95,
+          "width": 255,
+          "height": 100,
+          "parent": "general-build"
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-CI-JOBS",
+          "x": 825,
+          "y": 95,
+          "width": 255,
+          "height": 100,
+          "parent": "general-build"
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-CI-PODMAN",
+          "x": 435,
+          "y": 300,
+          "width": 255,
+          "height": 100
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-CI-REGISTRY",
+          "x": 825,
+          "y": 300,
+          "width": 255,
+          "height": 100
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-CI-RUNNER",
+          "x": 435,
+          "y": 520,
+          "width": 255,
+          "height": 100,
+          "parent": "trusted-execution"
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-CI-VAULT",
+          "x": 825,
+          "y": 520,
+          "width": 255,
+          "height": 100,
+          "parent": "trusted-execution"
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-CI-BOOTSTRAP",
+          "x": 55,
+          "y": 520,
+          "width": 255,
+          "height": 100
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-DELIVERY-REFERENCE-CI-REL-MANAGES-JOBS",
+          "from": "HL-DELIVERY-REFERENCE-CI-MANAGER",
+          "to": "HL-DELIVERY-REFERENCE-CI-JOBS",
+          "points": [
+            [
+              690,
+              145
+            ],
+            [
+              825,
+              145
+            ]
+          ],
+          "label": [
+            757,
+            128
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-CI-REL-SOURCE-POLL",
+          "from": "HL-DELIVERY-REFERENCE-CI-MANAGER",
+          "to": "HL-DELIVERY-REFERENCE-CI-GITLAB",
+          "points": [
+            [
+              562,
+              195
+            ],
+            [
+              562,
+              248
+            ],
+            [
+              1357,
+              248
+            ],
+            [
+              1357,
+              300
+            ]
+          ],
+          "label": [
+            950,
+            230
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-CI-REL-REGISTRY-OPTION",
+          "from": "HL-DELIVERY-REFERENCE-CI-PODMAN",
+          "to": "HL-DELIVERY-REFERENCE-CI-REGISTRY",
+          "points": [
+            [
+              690,
+              350
+            ],
+            [
+              825,
+              350
+            ]
+          ],
+          "label": [
+            757,
+            333
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-CI-REL-PROTECTED-SOURCE",
+          "from": "HL-DELIVERY-REFERENCE-CI-RUNNER",
+          "to": "HL-DELIVERY-REFERENCE-CI-GITLAB",
+          "points": [
+            [
+              562,
+              520
+            ],
+            [
+              562,
+              440
+            ],
+            [
+              1357,
+              440
+            ],
+            [
+              1357,
+              400
+            ]
+          ],
+          "label": [
+            950,
+            422
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-CI-REL-TRUSTED-SECRETS",
+          "from": "HL-DELIVERY-REFERENCE-CI-RUNNER",
+          "to": "HL-DELIVERY-REFERENCE-CI-VAULT",
+          "points": [
+            [
+              690,
+              570
+            ],
+            [
+              825,
+              570
+            ]
+          ],
+          "label": [
+            757,
+            553
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delivery-spinnaker-recovery",
+      "title": "Tier 1 Delivery | Spinnaker runtime and file recovery",
+      "owner": ".",
+      "subject": "HL-DELIVERY-REFERENCE-SPINNAKER",
+      "presentation": true,
+      "width": 1540,
+      "height": 721,
+      "boundaries": [
+        {
+          "id": "spinnaker",
+          "label": "Tier 1 Services KaaS / Spinnaker",
+          "kind": "group",
+          "x": 410,
+          "y": 59,
+          "width": 732,
+          "height": 632
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-DELIVERY-REFERENCE-SPINNAKER-CLIENT",
+          "x": 55,
+          "y": 95,
+          "width": 255,
+          "height": 100
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-SPINNAKER-SPINNAKER",
+          "x": 470,
+          "y": 95,
+          "width": 255,
+          "height": 100,
+          "parent": "spinnaker"
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-SPINNAKER-OIDC",
+          "x": 1230,
+          "y": 95,
+          "width": 255,
+          "height": 100
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-SPINNAKER-SQL-INIT",
+          "x": 425,
+          "y": 480,
+          "width": 255,
+          "height": 100,
+          "parent": "spinnaker"
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-SPINNAKER-MYSQL",
+          "x": 470,
+          "y": 300,
+          "width": 255,
+          "height": 100,
+          "parent": "spinnaker"
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-SPINNAKER-REDIS",
+          "x": 850,
+          "y": 300,
+          "width": 255,
+          "height": 100,
+          "parent": "spinnaker"
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-SPINNAKER-BACKUP",
+          "x": 690,
+          "y": 540,
+          "width": 255,
+          "height": 100,
+          "parent": "spinnaker"
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-SPINNAKER-NAS",
+          "x": 1230,
+          "y": 540,
+          "width": 255,
+          "height": 100
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-DELIVERY-REFERENCE-SPINNAKER-REL-OPERATOR",
+          "from": "HL-DELIVERY-REFERENCE-SPINNAKER-CLIENT",
+          "to": "HL-DELIVERY-REFERENCE-SPINNAKER-SPINNAKER",
+          "points": [
+            [
+              310,
+              145
+            ],
+            [
+              470,
+              145
+            ]
+          ],
+          "label": [
+            390,
+            128
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-SPINNAKER-REL-IDENTITY",
+          "from": "HL-DELIVERY-REFERENCE-SPINNAKER-SPINNAKER",
+          "to": "HL-DELIVERY-REFERENCE-SPINNAKER-OIDC",
+          "points": [
+            [
+              725,
+              145
+            ],
+            [
+              1230,
+              145
+            ]
+          ],
+          "label": [
+            977,
+            128
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-SPINNAKER-REL-PROVISION",
+          "from": "HL-DELIVERY-REFERENCE-SPINNAKER-SQL-INIT",
+          "to": "HL-DELIVERY-REFERENCE-SPINNAKER-MYSQL",
+          "points": [
+            [
+              552,
+              480
+            ],
+            [
+              552,
+              440
+            ],
+            [
+              597,
+              440
+            ],
+            [
+              597,
+              400
+            ]
+          ],
+          "label": [
+            574,
+            423
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-SPINNAKER-REL-SQL",
+          "from": "HL-DELIVERY-REFERENCE-SPINNAKER-SPINNAKER",
+          "to": "HL-DELIVERY-REFERENCE-SPINNAKER-MYSQL",
+          "points": [
+            [
+              597,
+              195
+            ],
+            [
+              597,
+              300
+            ]
+          ],
+          "label": [
+            707,
+            247
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-SPINNAKER-REL-CACHE",
+          "from": "HL-DELIVERY-REFERENCE-SPINNAKER-SPINNAKER",
+          "to": "HL-DELIVERY-REFERENCE-SPINNAKER-REDIS",
+          "points": [
+            [
+              597,
+              195
+            ],
+            [
+              597,
+              247
+            ],
+            [
+              977,
+              247
+            ],
+            [
+              977,
+              300
+            ]
+          ],
+          "label": [
+            917,
+            230
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-SPINNAKER-REL-SQL-EXPORT",
+          "from": "HL-DELIVERY-REFERENCE-SPINNAKER-BACKUP",
+          "to": "HL-DELIVERY-REFERENCE-SPINNAKER-MYSQL",
+          "points": [
+            [
+              817,
+              540
+            ],
+            [
+              817,
+              470
+            ],
+            [
+              597,
+              470
+            ],
+            [
+              597,
+              400
+            ]
+          ],
+          "label": [
+            642,
+            453
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-SPINNAKER-REL-CACHE-EXPORT",
+          "from": "HL-DELIVERY-REFERENCE-SPINNAKER-BACKUP",
+          "to": "HL-DELIVERY-REFERENCE-SPINNAKER-REDIS",
+          "points": [
+            [
+              817,
+              540
+            ],
+            [
+              817,
+              470
+            ],
+            [
+              977,
+              470
+            ],
+            [
+              977,
+              400
+            ]
+          ],
+          "label": [
+            957,
+            453
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-SPINNAKER-REL-FILES",
+          "from": "HL-DELIVERY-REFERENCE-SPINNAKER-BACKUP",
+          "to": "HL-DELIVERY-REFERENCE-SPINNAKER-NAS",
+          "points": [
+            [
+              945,
+              590
+            ],
+            [
+              1230,
+              590
+            ]
+          ],
+          "label": [
+            1087,
+            573
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delivery-harbor-runtime",
+      "title": "Tier 1 Delivery | Independent Harbor registry",
+      "owner": ".",
+      "subject": "HL-DELIVERY-REFERENCE-HARBOR",
+      "presentation": true,
+      "width": 1540,
+      "height": 678,
+      "boundaries": [
+        {
+          "id": "harbor",
+          "label": "Tier 1 application network / Services KaaS",
+          "kind": "group",
+          "x": 377,
+          "y": 57,
+          "width": 1138,
+          "height": 589
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-DELIVERY-REFERENCE-HARBOR-CLIENTS",
+          "x": 45,
+          "y": 205,
+          "width": 255,
+          "height": 100
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-HARBOR-INGRESS",
+          "x": 405,
+          "y": 205,
+          "width": 255,
+          "height": 100,
+          "parent": "harbor"
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-HARBOR-CORE",
+          "x": 785,
+          "y": 100,
+          "width": 255,
+          "height": 100,
+          "parent": "harbor"
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-HARBOR-REGISTRY",
+          "x": 785,
+          "y": 305,
+          "width": 255,
+          "height": 100,
+          "parent": "harbor"
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-HARBOR-JOBS",
+          "x": 785,
+          "y": 510,
+          "width": 255,
+          "height": 100,
+          "parent": "harbor"
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-HARBOR-POSTGRES",
+          "x": 1230,
+          "y": 100,
+          "width": 255,
+          "height": 100,
+          "parent": "harbor"
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-HARBOR-REDIS",
+          "x": 1230,
+          "y": 510,
+          "width": 255,
+          "height": 100,
+          "parent": "harbor"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-DELIVERY-REFERENCE-HARBOR-REL-HTTPS",
+          "from": "HL-DELIVERY-REFERENCE-HARBOR-CLIENTS",
+          "to": "HL-DELIVERY-REFERENCE-HARBOR-INGRESS",
+          "points": [
+            [
+              300,
+              255
+            ],
+            [
+              405,
+              255
+            ]
+          ],
+          "label": [
+            352,
+            238
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-HARBOR-REL-CORE-ROUTE",
+          "from": "HL-DELIVERY-REFERENCE-HARBOR-INGRESS",
+          "to": "HL-DELIVERY-REFERENCE-HARBOR-CORE",
+          "points": [
+            [
+              660,
+              255
+            ],
+            [
+              676,
+              255
+            ],
+            [
+              676,
+              150
+            ],
+            [
+              785,
+              150
+            ]
+          ],
+          "label": [
+            730,
+            133
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-HARBOR-REL-REGISTRY-ROUTE",
+          "from": "HL-DELIVERY-REFERENCE-HARBOR-INGRESS",
+          "to": "HL-DELIVERY-REFERENCE-HARBOR-REGISTRY",
+          "points": [
+            [
+              660,
+              255
+            ],
+            [
+              770,
+              255
+            ],
+            [
+              770,
+              355
+            ],
+            [
+              785,
+              355
+            ]
+          ],
+          "label": [
+            715,
+            238
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-HARBOR-REL-METADATA",
+          "from": "HL-DELIVERY-REFERENCE-HARBOR-CORE",
+          "to": "HL-DELIVERY-REFERENCE-HARBOR-POSTGRES",
+          "points": [
+            [
+              1040,
+              150
+            ],
+            [
+              1230,
+              150
+            ]
+          ],
+          "label": [
+            1135,
+            133
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-HARBOR-REL-BACKGROUND",
+          "from": "HL-DELIVERY-REFERENCE-HARBOR-JOBS",
+          "to": "HL-DELIVERY-REFERENCE-HARBOR-REDIS",
+          "points": [
+            [
+              1040,
+              560
+            ],
+            [
+              1230,
+              560
+            ]
+          ],
+          "label": [
+            1135,
+            543
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delivery-boot-image-publication",
+      "title": "Development | Optional bootable image publication",
+      "owner": ".",
+      "subject": "HL-DELIVERY-REFERENCE-BOOT-IMAGE",
+      "presentation": true,
+      "width": 1240,
+      "height": 515,
+      "boundaries": [
+        {
+          "id": "construction",
+          "label": "Tier 0 image build and controller handoff",
+          "kind": "group",
+          "x": 445,
+          "y": 61,
+          "width": 750,
+          "height": 179
+        },
+        {
+          "id": "publication",
+          "label": "Tier 0 template publication authority",
+          "kind": "group",
+          "x": 445,
+          "y": 307,
+          "width": 750,
+          "height": 178
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-DELIVERY-REFERENCE-BOOT-IMAGE-BASE",
+          "x": 55,
+          "y": 100,
+          "width": 255,
+          "height": 100
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-BOOT-IMAGE-BUILDER",
+          "x": 475,
+          "y": 100,
+          "width": 255,
+          "height": 100,
+          "parent": "construction"
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-BOOT-IMAGE-BUNDLE",
+          "x": 895,
+          "y": 100,
+          "width": 255,
+          "height": 100,
+          "parent": "construction"
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-BOOT-IMAGE-PUBLISHER",
+          "x": 895,
+          "y": 345,
+          "width": 255,
+          "height": 100,
+          "parent": "publication"
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-BOOT-IMAGE-TEMPLATE",
+          "x": 475,
+          "y": 345,
+          "width": 255,
+          "height": 100,
+          "parent": "publication"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-DELIVERY-REFERENCE-BOOT-IMAGE-REL-DIGEST",
+          "from": "HL-DELIVERY-REFERENCE-BOOT-IMAGE-BUILDER",
+          "to": "HL-DELIVERY-REFERENCE-BOOT-IMAGE-BASE",
+          "points": [
+            [
+              475,
+              150
+            ],
+            [
+              310,
+              150
+            ]
+          ],
+          "label": [
+            392,
+            133
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-BOOT-IMAGE-REL-OUTPUT",
+          "from": "HL-DELIVERY-REFERENCE-BOOT-IMAGE-BUILDER",
+          "to": "HL-DELIVERY-REFERENCE-BOOT-IMAGE-BUNDLE",
+          "points": [
+            [
+              730,
+              150
+            ],
+            [
+              895,
+              150
+            ]
+          ],
+          "label": [
+            812,
+            133
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-BOOT-IMAGE-REL-REVIEW",
+          "from": "HL-DELIVERY-REFERENCE-BOOT-IMAGE-PUBLISHER",
+          "to": "HL-DELIVERY-REFERENCE-BOOT-IMAGE-BUNDLE",
+          "points": [
+            [
+              1022,
+              345
+            ],
+            [
+              1022,
+              200
+            ]
+          ],
+          "label": [
+            1132,
+            272
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-BOOT-IMAGE-REL-PUBLICATION",
+          "from": "HL-DELIVERY-REFERENCE-BOOT-IMAGE-PUBLISHER",
+          "to": "HL-DELIVERY-REFERENCE-BOOT-IMAGE-TEMPLATE",
+          "points": [
+            [
+              895,
+              395
+            ],
+            [
+              730,
+              395
+            ]
+          ],
+          "label": [
+            812,
+            378
+          ]
+        }
+      ]
+    }
+  ]
+}

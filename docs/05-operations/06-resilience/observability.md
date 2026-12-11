@@ -185,6 +185,8 @@ Configuration reconciliation does not replace version-specific database or searc
 
 ## How do signals and queries reach the data?
 
+The model-derived [approved signal paths](../../../architecture/generated/trust-and-evidence/ObservabilitySignalPaths.svg) and [authorized readers](../../../architecture/generated/trust-and-evidence/ObservabilityReaderPaths.svg) show the selected components. The sequences below retain request and response ordering.
+
 ### Signal ingestion
 
 ```mermaid

@@ -15,7 +15,11 @@ The dashed arrow is a manual restore. [Health checks](#figure-logging-health) ha
 Tier 0 producers, including the receiver OS, use the same authenticated intake.
 The producer aggregate retains each source's tier ownership; the outer box scopes the retention service.
 
-**Design:** [security logging](../../08-reference/capabilities/11-operations/01-protected-logging.md).
+**Design:** [security logging](../../08-reference/capabilities/11-operations/01-protected-logging.md)
+and [evidence, telemetry and recovery](../../../architecture/generated/trust-and-evidence/HomelabLoggingAndTelemetry.svg).
+This operational NAS path retains completed checkpoints. Its exposed tail and transport submission
+boundary are distinct from the
+[planned Control audit receipt](../../../architecture/generated/trust-and-evidence/HomelabProtectedEvidenceReceipt.svg).
 **Prerequisites:** accepted [receiver/archive integration](../../03-deployment/stage-03-logging/README.md)
 and recorded failure, retention, access and recovery contracts.
 

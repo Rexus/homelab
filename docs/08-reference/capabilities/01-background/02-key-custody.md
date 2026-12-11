@@ -25,6 +25,10 @@ sequenceDiagram
 changes operation and recovery obligations. The branches compare custody choices;
 they do not imply a supplied adapter or a network route to an offline root.*
 
+For Homelab's selected boundaries, follow [USB provider and recovery authority](../../../../architecture/generated/trust/HomelabUsbHsm.svg)
+and the [offline CA handoff](../../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg).
+The provider-operated branch above remains a trade-off reference.
+
 ## Local and cloud boundaries
 
 Public cloud key management is useful, but it is not the same as keeping a

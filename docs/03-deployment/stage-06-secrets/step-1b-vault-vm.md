@@ -29,8 +29,9 @@ flowchart LR
         VM --> Data
       end
     end
-    Recovery["Independent share and backup custody"]
   end
+  Recovery["Independent share and backup custody"]
+  T0 ~~~ Recovery
   Operator -->|Verified TLS / authorized bootstrap| VM
   classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
   classDef actor fill:#edf0f3,stroke:#697682,color:#293642
@@ -55,6 +56,8 @@ unseal it using independently retained recovery material.*
 Tier 0 [VM inputs](../../../tier-0/terraform/deployments/vault/terraform.tfvars.example)
 and [Vault recipe](../../../tier-0/ansible/playbooks/deployment/vault-vm.yml).
 Initialization, unseal and independent share custody are manual operations after installation.
+The [seal architecture](../../08-reference/capabilities/08-cryptography/06-vault-seal.md#seal-placement)
+shows the shared separation between service state and startup custody.
 
 > [!TIP]
 > **Recovery and maintenance:**

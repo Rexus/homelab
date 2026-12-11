@@ -54,10 +54,31 @@ package HomelabConcept {
             preserve authoritative state and protected evidence. Recover a service with compatible
             independently retained inputs when its normal runtime, identity or source service is
             unavailable. Shared physical resources do not merge tier/cluster authorities. */
+        doc RequestBoundaries /* Admission constrains the exact connection. The resource owner
+            verifies applicable identity and authorizes the operation separately. Retain the
+            required access evidence at its owning boundary. Only a scoped audit-required
+            Control write uses the qualified independent durable acknowledgment.
+            Source: docs/08-reference/capabilities/01-background/01-principles.md. */
+        doc SharedExecution /* Reusing execution tooling does not transfer tier inventory,
+            resource state or writer authority. Protected template and security baselines
+            remain Tier 0-owned. Shared identity, trust and evidence interfaces do not grant
+            administration of their providers. Sources: docs/08-reference/capabilities/
+            02-organization/01-tier-ownership.md and 02-organization/README.md. */
         doc SourceStatus /* Intended operating concerns from the tier-ownership, identity,
             provisioning, release-authorization and operations guides. This concern frames the
             existing native contracts; it does not assert their implementation or verification. */
     }
+    dependency <'HL-NEED-ROUTE-ADMISSION'> 'Scoped connection admission'
+        from operationalNeeds to HomelabNetworkPolicy::networkAdmission;
+    dependency <'HL-NEED-OPERATION-AUTHORITY'> 'Resource-local access authorization'
+        from operationalNeeds to HomelabServiceAccess::serviceAccessBoundary;
+    dependency <'HL-NEED-QUALIFIED-EVIDENCE'> 'Scoped Control audit acknowledgment'
+        from operationalNeeds to HomelabRecoveryRequirements::controlAuditReceipt;
+    dependency <'HL-NEED-STATE-CUSTODY'> 'Tier-owned state and writer'
+        from operationalNeeds to HomelabSystemSpecification::changeStateCustody;
+    dependency <'HL-NEED-GUEST-BASELINE'> 'Protected guest baseline'
+        from operationalNeeds to HomelabSystemSpecification::protectedGuestBaseline;
+
     concern <'HL-OPERATIONAL-OBJECTIVE'> operationalObjectives : SYSMOD::ExtendedConcern {
         subject system : HomelabLogicalArchitecture::Homelab =
             HomelabLogicalArchitecture::context.homelab;

@@ -12,6 +12,19 @@ copies do not replace retained originals.
 
 ## Authority and flow
 
+[![Tier 0 protected originals, Tier 1 approved query copies and recovery](../../../../architecture/generated/trust-and-evidence/HomelabLoggingAndTelemetry.svg)](../../../../architecture/generated/trust-and-evidence/HomelabLoggingAndTelemetry.svg)
+
+Follow [Control write coverage](../../../../architecture/generated/resilience/HomelabControlWriteCoverage.svg)
+and the [independent audit receipt](../../../../architecture/generated/trust-and-evidence/HomelabProtectedEvidenceReceipt.svg)
+for a persistent Control write classified as audit-required. Its success depends on a durable terminal
+outcome and the matching receipt. A missing or untrusted receipt leaves the result pending or uncertain.
+Reconcile the same operation and event after a timeout. The
+[native guard](../../../../architecture/models/resilience/HomelabRecoveryRequirements.sysml)
+and [planned verification](../../../../architecture/models/resilience/HomelabRecoveryVerificationCases.sysml)
+own the exact correlation and host-loss cases. The authority map below still shows the producer,
+reader and retention-custodian scopes. In the model view, the dependencies point from the consumer
+of an approved copy or checkpoint to its evidence provider. The retained figures explain delivery direction.
+
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":20,"padding":10,"subGraphTitleMargin":{"top":4,"bottom":12}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
 flowchart TB

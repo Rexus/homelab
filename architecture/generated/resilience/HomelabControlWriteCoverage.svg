@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1400 545" role="img" aria-labelledby="title" data-view-id="control-write-coverage">
+<title id="title">Control | One-host write coverage</title>
+<metadata>renderer=skyview-svg-12; source-sha256=03e68ee99d8acc034764344d2432eb32df84a607aee35d9ec9de3af5adec0e18; view-sha256=d6ef8dc474b025c7d0014e7dbb246cedf0e5c957eef3bde21c3a60b7e8be78a0</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1400" height="545" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="proposed-contracts" data-boundary-kind="group" data-parent=""><title>Layout annotation: Proposed durability mechanisms</title>
+<rect x="24" y="56" width="1352" height="188" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="700" y="79" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Proposed durability mechanisms</text></g>
+<g data-model="HL-WRITES-IDP" data-parent="proposed-contracts"><title>HomelabControlWriteCoverage::Keycloak identity state</title>
+<g transform="translate(42 105)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 309 108" width="309" height="108"><title>HomelabControlWriteCoverage::Keycloak identity state</title><rect class="diagram-card-paper" x=".75" y=".75" width="307.5" height="106.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H304.5 A3 3 0 0 1 307.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="307.5" height="106.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Keycloak identity state</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: DatasetWriteCoverage</text><path d="M1 59 H308" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">= DesignStatus::proposedDurability</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">designStatus : DesignStatus</text></svg></g></g>
+<g data-model="HL-WRITES-INVENTORY" data-parent="proposed-contracts"><title>HomelabControlWriteCoverage::NetBox inventory state</title>
+<g transform="translate(375 105)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 309 108" width="309" height="108"><title>HomelabControlWriteCoverage::NetBox inventory state</title><rect class="diagram-card-paper" x=".75" y=".75" width="307.5" height="106.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H304.5 A3 3 0 0 1 307.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="307.5" height="106.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">NetBox inventory state</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: DatasetWriteCoverage</text><path d="M1 59 H308" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">= DesignStatus::proposedDurability</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">designStatus : DesignStatus</text></svg></g></g>
+<g data-model="HL-WRITES-SECRETS" data-parent="proposed-contracts"><title>HomelabControlWriteCoverage::Vault secrets state</title>
+<g transform="translate(708 105)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 309 108" width="309" height="108"><title>HomelabControlWriteCoverage::Vault secrets state</title><rect class="diagram-card-paper" x=".75" y=".75" width="307.5" height="106.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H304.5 A3 3 0 0 1 307.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="307.5" height="106.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Vault secrets state</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: DatasetWriteCoverage</text><path d="M1 59 H308" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">= DesignStatus::proposedDurability</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">designStatus : DesignStatus</text></svg></g></g>
+<g data-model="HL-WRITES-CLUSTER" data-parent="proposed-contracts"><title>HomelabControlWriteCoverage::Control KaaS API state</title>
+<g transform="translate(1041 105)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 309 108" width="309" height="108"><title>HomelabControlWriteCoverage::Control KaaS API state</title><rect class="diagram-card-paper" x=".75" y=".75" width="307.5" height="106.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H304.5 A3 3 0 0 1 307.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="307.5" height="106.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Control KaaS API state</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: DatasetWriteCoverage</text><path d="M1 59 H308" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">= DesignStatus::proposedDurability</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">designStatus : DesignStatus</text></svg></g></g>
+<g data-boundary="open-contracts" data-boundary-kind="group" data-parent=""><title>Layout annotation: Durability design open</title>
+<rect x="24" y="285" width="1008" height="188" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="528" y="308" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Durability design open</text></g>
+<g data-model="HL-WRITES-DIRECTORY" data-parent="open-contracts"><title>HomelabControlWriteCoverage::FreeIPA directory and DNS</title>
+<g transform="translate(42 334)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 309 108" width="309" height="108"><title>HomelabControlWriteCoverage::FreeIPA directory and DNS</title><rect class="diagram-card-paper" x=".75" y=".75" width="307.5" height="106.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H304.5 A3 3 0 0 1 307.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="307.5" height="106.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">FreeIPA directory and DNS</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: DatasetWriteCoverage</text><path d="M1 59 H308" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">= DesignStatus::durabilityDesignOpen</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">designStatus : DesignStatus</text></svg></g></g>
+<g data-model="HL-WRITES-ISSUER" data-parent="open-contracts"><title>HomelabControlWriteCoverage::OpenXPKI issuer state</title>
+<g transform="translate(375 334)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 309 108" width="309" height="108"><title>HomelabControlWriteCoverage::OpenXPKI issuer state</title><rect class="diagram-card-paper" x=".75" y=".75" width="307.5" height="106.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H304.5 A3 3 0 0 1 307.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="307.5" height="106.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">OpenXPKI issuer state</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: DatasetWriteCoverage</text><path d="M1 59 H308" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">= DesignStatus::durabilityDesignOpen</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">designStatus : DesignStatus</text></svg></g></g>
+<g data-model="HL-WRITES-INFRASTRUCTURE" data-parent="open-contracts"><title>HomelabControlWriteCoverage::Control infrastructure state</title>
+<g transform="translate(708 334)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 309 108" width="309" height="108"><title>HomelabControlWriteCoverage::Control infrastructure state</title><rect class="diagram-card-paper" x=".75" y=".75" width="307.5" height="106.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H304.5 A3 3 0 0 1 307.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="307.5" height="106.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Control infrastructure state</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: DatasetWriteCoverage</text><path d="M1 59 H308" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">= DesignStatus::durabilityDesignOpen</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">designStatus : DesignStatus</text></svg></g></g>
+<g data-boundary="known-gap" data-boundary-kind="group" data-parent=""><title>Layout annotation: Bounded-loss reference gap</title>
+<rect x="1053" y="285" width="323" height="188" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1214.5" y="308" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Bounded-loss reference gap</text></g>
+<g data-model="HL-WRITES-EVIDENCE" data-parent="known-gap"><title>HomelabControlWriteCoverage::Protected evidence originals</title>
+<g transform="translate(1073 334)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 283 108" width="283" height="108"><title>HomelabControlWriteCoverage::Protected evidence originals</title><rect class="diagram-card-paper" x=".75" y=".75" width="281.5" height="106.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H278.5 A3 3 0 0 1 281.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="281.5" height="106.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Protected evidence originals</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: DatasetWriteCoverage</text><path d="M1 59 H282" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">= DesignStatus::boundedLossGap</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">designStatus : DesignStatus</text></svg></g></g>
+</svg>

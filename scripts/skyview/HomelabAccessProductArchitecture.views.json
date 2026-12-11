@@ -1,0 +1,528 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "published-service-reference",
+      "title": "Public Edge Reference Deployment",
+      "owner": ".",
+      "subject": "HL-PUBLIC-EDGE-REFERENCE",
+      "presentation": true,
+      "width": 1650,
+      "height": 565,
+      "boundaries": [
+        {
+          "id": "external-edge",
+          "label": "Tier 2 · DMZ / external_edge",
+          "kind": "group",
+          "x": 362,
+          "y": 85,
+          "width": 761,
+          "height": 400
+        },
+        {
+          "id": "origin",
+          "label": "Selected Services or Lab origin",
+          "kind": "group",
+          "x": 1340,
+          "y": 182,
+          "width": 279,
+          "height": 210
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-PUBLIC-EDGE-REFERENCE-CLIENT",
+          "x": 25,
+          "y": 246,
+          "width": 225,
+          "height": 60
+        },
+        {
+          "element": "HL-PUBLIC-EDGE-REFERENCE-VIP",
+          "x": 385,
+          "y": 246,
+          "width": 220,
+          "height": 60,
+          "parent": "external-edge"
+        },
+        {
+          "element": "HL-PUBLIC-EDGE-REFERENCE-LB1",
+          "x": 865,
+          "y": 147,
+          "width": 230,
+          "height": 60,
+          "parent": "external-edge"
+        },
+        {
+          "element": "HL-PUBLIC-EDGE-REFERENCE-LB2",
+          "x": 865,
+          "y": 246,
+          "width": 230,
+          "height": 60,
+          "parent": "external-edge"
+        },
+        {
+          "element": "HL-PUBLIC-EDGE-REFERENCE-LB3",
+          "x": 865,
+          "y": 345,
+          "width": 230,
+          "height": 60,
+          "parent": "external-edge"
+        },
+        {
+          "element": "HL-PUBLIC-EDGE-REFERENCE-ORIGIN",
+          "x": 1364,
+          "y": 246,
+          "width": 230,
+          "height": 60,
+          "parent": "origin"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-PUBLIC-EDGE-REFERENCE-LISTEN",
+          "from": "HL-PUBLIC-EDGE-REFERENCE-CLIENT",
+          "to": "HL-PUBLIC-EDGE-REFERENCE-VIP",
+          "points": [
+            [
+              250,
+              276
+            ],
+            [
+              385,
+              276
+            ]
+          ],
+          "label": [
+            318,
+            259
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-PUBLIC-EDGE-REFERENCE-VIP1",
+          "from": "HL-PUBLIC-EDGE-REFERENCE-VIP",
+          "to": "HL-PUBLIC-EDGE-REFERENCE-LB1",
+          "points": [
+            [
+              605,
+              256
+            ],
+            [
+              683,
+              256
+            ],
+            [
+              683,
+              177
+            ],
+            [
+              865,
+              177
+            ]
+          ],
+          "label": [
+            767,
+            161
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-PUBLIC-EDGE-REFERENCE-VIP2",
+          "from": "HL-PUBLIC-EDGE-REFERENCE-VIP",
+          "to": "HL-PUBLIC-EDGE-REFERENCE-LB2",
+          "points": [
+            [
+              605,
+              276
+            ],
+            [
+              865,
+              276
+            ]
+          ],
+          "label": [
+            736,
+            258
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-PUBLIC-EDGE-REFERENCE-VIP3",
+          "from": "HL-PUBLIC-EDGE-REFERENCE-VIP",
+          "to": "HL-PUBLIC-EDGE-REFERENCE-LB3",
+          "points": [
+            [
+              605,
+              298
+            ],
+            [
+              683,
+              298
+            ],
+            [
+              683,
+              375
+            ],
+            [
+              865,
+              375
+            ]
+          ],
+          "label": [
+            768,
+            359
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-PUBLIC-EDGE-REFERENCE-ORIGIN1",
+          "from": "HL-PUBLIC-EDGE-REFERENCE-LB1",
+          "to": "HL-PUBLIC-EDGE-REFERENCE-ORIGIN",
+          "points": [
+            [
+              1095,
+              177
+            ],
+            [
+              1223,
+              177
+            ],
+            [
+              1223,
+              256
+            ],
+            [
+              1364,
+              256
+            ]
+          ],
+          "label": [
+            1214,
+            160
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-PUBLIC-EDGE-REFERENCE-ORIGIN2",
+          "from": "HL-PUBLIC-EDGE-REFERENCE-LB2",
+          "to": "HL-PUBLIC-EDGE-REFERENCE-ORIGIN",
+          "points": [
+            [
+              1095,
+              276
+            ],
+            [
+              1364,
+              276
+            ]
+          ],
+          "label": [
+            1228,
+            261
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-PUBLIC-EDGE-REFERENCE-ORIGIN3",
+          "from": "HL-PUBLIC-EDGE-REFERENCE-LB3",
+          "to": "HL-PUBLIC-EDGE-REFERENCE-ORIGIN",
+          "points": [
+            [
+              1095,
+              375
+            ],
+            [
+              1223,
+              375
+            ],
+            [
+              1223,
+              297
+            ],
+            [
+              1364,
+              297
+            ]
+          ],
+          "label": [
+            1215,
+            359
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        }
+      ]
+    },
+    {
+      "id": "lab-application-access",
+      "title": "Private Lab Application",
+      "owner": ".",
+      "subject": "HL-LAB-APPLICATION-REFERENCE",
+      "presentation": true,
+      "width": 1338,
+      "height": 544,
+      "boundaries": [
+        {
+          "id": "lab",
+          "label": "Lab KaaS · lab-demo namespace",
+          "kind": "group",
+          "x": 374,
+          "y": 190,
+          "width": 916,
+          "height": 305
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-LAB-APP-CLIENT",
+          "x": 25,
+          "y": 270,
+          "width": 240,
+          "height": 60
+        },
+        {
+          "element": "HL-LAB-APP-INGRESS",
+          "x": 400,
+          "y": 270,
+          "width": 220,
+          "height": 60,
+          "parent": "lab"
+        },
+        {
+          "element": "HL-LAB-APP-DEPLOYMENT",
+          "x": 848,
+          "y": 270,
+          "width": 220,
+          "height": 60,
+          "parent": "lab"
+        },
+        {
+          "element": "HL-LAB-APP-CONTROLS",
+          "x": 848,
+          "y": 397,
+          "width": 220,
+          "height": 60,
+          "parent": "lab"
+        },
+        {
+          "element": "HL-LAB-APP-SOURCE",
+          "x": 848,
+          "y": 65,
+          "width": 220,
+          "height": 60
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-LAB-APP-CLIENT-ROUTE",
+          "from": "HL-LAB-APP-CLIENT",
+          "to": "HL-LAB-APP-INGRESS",
+          "points": [
+            [
+              265,
+              300
+            ],
+            [
+              400,
+              300
+            ]
+          ],
+          "label": [
+            339,
+            282
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-LAB-APP-BACKEND",
+          "from": "HL-LAB-APP-INGRESS",
+          "to": "HL-LAB-APP-DEPLOYMENT",
+          "points": [
+            [
+              620,
+              300
+            ],
+            [
+              848,
+              300
+            ]
+          ],
+          "label": [
+            734,
+            282
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-LAB-APP-ORIGIN",
+          "from": "HL-LAB-APP-DEPLOYMENT",
+          "to": "HL-LAB-APP-SOURCE",
+          "points": [
+            [
+              955,
+              270
+            ],
+            [
+              955,
+              125
+            ]
+          ],
+          "label": [
+            1046,
+            164
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-LAB-APP-BOUNDARY",
+          "from": "HL-LAB-APP-DEPLOYMENT",
+          "to": "HL-LAB-APP-CONTROLS",
+          "points": [
+            [
+              955,
+              330
+            ],
+            [
+              955,
+              397
+            ]
+          ],
+          "label": [
+            1033,
+            366
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        }
+      ]
+    },
+    {
+      "id": "public-certificate-distribution",
+      "title": "Optional Public Certificate Distribution",
+      "owner": ".",
+      "subject": "HL-PUBLIC-CERT-REFERENCE",
+      "presentation": true,
+      "width": 1450,
+      "height": 498,
+      "boundaries": [
+        {
+          "id": "tier2",
+          "label": "Tier 2 · public edge certificate lifecycle",
+          "kind": "group",
+          "x": 520,
+          "y": 220,
+          "width": 900,
+          "height": 238
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-PUBLIC-CERT-AUTHORITY",
+          "x": 55,
+          "y": 80,
+          "width": 265,
+          "height": 60
+        },
+        {
+          "element": "HL-PUBLIC-CERT-CONTROLLER",
+          "x": 565,
+          "y": 283,
+          "width": 265,
+          "height": 60,
+          "parent": "tier2"
+        },
+        {
+          "element": "HL-PUBLIC-CERT-EDGE",
+          "x": 1125,
+          "y": 283,
+          "width": 250,
+          "height": 60,
+          "parent": "tier2"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-PUBLIC-CERT-ORDER",
+          "from": "HL-PUBLIC-CERT-CONTROLLER",
+          "to": "HL-PUBLIC-CERT-AUTHORITY",
+          "points": [
+            [
+              565,
+              314
+            ],
+            [
+              190,
+              314
+            ],
+            [
+              190,
+              140
+            ]
+          ],
+          "label": [
+            371,
+            298
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-PUBLIC-CERT-CHALLENGE",
+          "from": "HL-PUBLIC-CERT-AUTHORITY",
+          "to": "HL-PUBLIC-CERT-EDGE",
+          "points": [
+            [
+              320,
+              110
+            ],
+            [
+              1248,
+              110
+            ],
+            [
+              1248,
+              283
+            ]
+          ],
+          "label": [
+            755,
+            94
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-PUBLIC-CERT-DEPLOY-CHANNEL",
+          "from": "HL-PUBLIC-CERT-CONTROLLER",
+          "to": "HL-PUBLIC-CERT-EDGE",
+          "points": [
+            [
+              830,
+              314
+            ],
+            [
+              1125,
+              314
+            ]
+          ],
+          "label": [
+            981,
+            297
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        }
+      ]
+    }
+  ]
+}

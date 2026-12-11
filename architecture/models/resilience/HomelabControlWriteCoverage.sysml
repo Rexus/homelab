@@ -1,4 +1,4 @@
-package HomelabControlWriteCoverage {
+package <'HL-CONTROL-WRITE-COVERAGE-PACKAGE'> HomelabControlWriteCoverage {
     doc /* Design coverage for Homelab's selected reference services. Sources: retained
         docs/08-reference/capabilities/03-reference-platform.md, Data and recovery, its
         provider guides and the repository implementations identified below. This inventory
@@ -21,7 +21,7 @@ package HomelabControlWriteCoverage {
             recovery for each commissioned instance. Compatible backups cover separate faults. */
     }
 
-    item <'HL-WRITES-IDP'> identityData : DatasetWriteCoverage {
+    item <'HL-WRITES-IDP'> 'Keycloak identity state' : DatasetWriteCoverage {
         ref part :>> owner = HomelabLogicalArchitecture::context.homelab.Identity.'Identity provider';
         ref part :>> proposedProduct = ControlServicesProductArchitecture::identityDatabase;
         attribute :>> designStatus = DesignStatus::proposedDurability;
@@ -32,7 +32,7 @@ package HomelabControlWriteCoverage {
             fail each host including the primary, and recover the same data and service identity.
             Exercise safe promotion and reject success when the required durable copies are lost. */
     }
-    item <'HL-WRITES-INVENTORY'> inventoryData : DatasetWriteCoverage {
+    item <'HL-WRITES-INVENTORY'> 'NetBox inventory state' : DatasetWriteCoverage {
         ref part :>> owner = HomelabLogicalArchitecture::context.homelab.'Operations and recovery'.Inventory;
         ref part :>> proposedProduct = ControlServicesProductArchitecture::inventoryDatabase;
         attribute :>> designStatus = DesignStatus::proposedDurability;
@@ -42,7 +42,7 @@ package HomelabControlWriteCoverage {
         doc Assessment /* Observe unique acknowledged inventory changes independently, verify
             their committed history after safe failover, and repeat operations while degraded. */
     }
-    item <'HL-WRITES-SECRETS'> secretsData : DatasetWriteCoverage {
+    item <'HL-WRITES-SECRETS'> 'Vault secrets state' : DatasetWriteCoverage {
         ref part :>> owner = HomelabLogicalArchitecture::context.homelab.Trust.Secrets;
         ref part :>> proposedProduct = ControlServicesProductArchitecture::secretService;
         attribute :>> designStatus = DesignStatus::proposedDurability;
@@ -52,7 +52,7 @@ package HomelabControlWriteCoverage {
         doc Assessment /* Exercise leader loss, unsealed survivor access and quorum-limited
             writes. Verify acknowledged data and applicable version history through rejoin. */
     }
-    item <'HL-WRITES-CLUSTER'> controlClusterState : DatasetWriteCoverage {
+    item <'HL-WRITES-CLUSTER'> 'Control KaaS API state' : DatasetWriteCoverage {
         ref part :>> owner = HomelabLogicalArchitecture::context.homelab.'Control KaaS';
         attribute :>> designStatus = DesignStatus::proposedDurability;
         doc Success /* Observe a successful durable Kubernetes API state mutation backed by the
@@ -63,7 +63,7 @@ package HomelabControlWriteCoverage {
             voter and API endpoint loss, retain history through rejoin, and check refused or
             uncertain outcomes when durable commitment cannot be established. */
     }
-    item <'HL-WRITES-DIRECTORY'> directoryAndDnsState : DatasetWriteCoverage {
+    item <'HL-WRITES-DIRECTORY'> 'FreeIPA directory and DNS' : DatasetWriteCoverage {
         ref part :>> owner = HomelabLogicalArchitecture::context.homelab.Identity.Directory;
         attribute :>> designStatus = DesignStatus::durabilityDesignOpen;
         doc Success /* Scope includes authoritative directory, directory-managed DNS and the
@@ -75,7 +75,7 @@ package HomelabControlWriteCoverage {
             host, then verify authoritative directory/DNS and identity-issuer histories on the
             surviving path. Current reference replication does not establish zero loss. */
     }
-    item <'HL-WRITES-ISSUER'> infrastructureIssuerState : DatasetWriteCoverage {
+    item <'HL-WRITES-ISSUER'> 'OpenXPKI issuer state' : DatasetWriteCoverage {
         ref part :>> owner = HomelabLogicalArchitecture::context.homelab.Trust.'Certificate issuance';
         attribute :>> designStatus = DesignStatus::durabilityDesignOpen;
         doc Success /* Observe successful issuance, revocation and administrative state changes
@@ -87,7 +87,7 @@ package HomelabControlWriteCoverage {
             history and its public objects after each host loss. Qualify durability and original
             identity custody. A backed-up issuer or mirrored CRL cannot establish this result. */
     }
-    item <'HL-WRITES-EVIDENCE'> protectedEvidence : DatasetWriteCoverage {
+    item <'HL-WRITES-EVIDENCE'> 'Protected evidence originals' : DatasetWriteCoverage {
         ref part :>> owner = HomelabLogicalArchitecture::context.homelab.'Operations and recovery'.'Protected logging';
         attribute :>> designStatus = DesignStatus::boundedLossGap;
         doc Success /* For an audit-required Control write, observe the independent Tier 0
@@ -102,7 +102,7 @@ package HomelabControlWriteCoverage {
             and event identities. The current asynchronous NAS profile leaves an exposed tail
             and supplies no independent durable receipt for the operation. */
     }
-    item <'HL-WRITES-INFRASTRUCTURE'> controlInfrastructureState : DatasetWriteCoverage {
+    item <'HL-WRITES-INFRASTRUCTURE'> 'Control infrastructure state' : DatasetWriteCoverage {
         ref part :>> owner = HomelabLogicalArchitecture::context.homelab.'Shared platform'.Control;
         attribute :>> designStatus = DesignStatus::durabilityDesignOpen;
         doc Success /* For commissioned Tier 0 provisioning, record the successful protected
@@ -117,5 +117,5 @@ package HomelabControlWriteCoverage {
     dependency <'HL-CONTROL-WRITES-COVERAGE'> 'Dataset coverage for the Control write obligation'
         from HomelabControlWriteCoverage to HomelabRecoveryRequirements::controlWriteDurability;
     dependency <'HL-WRITES-EVIDENCE-AUDIT-RECEIPT'> 'Protected evidence success boundary'
-        from protectedEvidence to HomelabRecoveryRequirements::controlAuditReceipt;
+        from 'Protected evidence originals' to HomelabRecoveryRequirements::controlAuditReceipt;
 }

@@ -11,6 +11,10 @@ does not replace that evidence or acquire Tier 0 administrative authority.
 
 ## Flow and interfaces
 
+The [model view of evidence, telemetry and recovery](../../../../architecture/generated/trust-and-evidence/HomelabLoggingAndTelemetry.svg)
+shows the approved-copy and recovery dependencies. The implementation figure and sequences below
+show the selected signal pipelines, scoped query access and optional diagnostic streaming.
+
 ![Telemetry analysis and protected evidence placement](../../diagrams/observability-capabilities.svg)
 
 *Figure: Tier 1 hosts routine telemetry analysis and live diagnostics. Tier 0 keeps protected original

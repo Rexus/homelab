@@ -1,0 +1,108 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "logging-and-telemetry",
+      "title": "Operations | Evidence, telemetry and recovery",
+      "owner": ".",
+      "subject": "HL-OPERATIONS-AND-RECOVERY-TYPE",
+      "presentation": true,
+      "width": 1300,
+      "height": 655,
+      "boundaries": [
+        {
+          "id": "services-tier",
+          "label": "Tier 1 · Approved query copies",
+          "kind": "tier",
+          "x": 22,
+          "y": 51,
+          "width": 1251,
+          "height": 202
+        },
+        {
+          "id": "control-tier",
+          "label": "Tier 0 · Original evidence and independent operations",
+          "kind": "tier",
+          "x": 22,
+          "y": 326,
+          "width": 1251,
+          "height": 265
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-TELEMETRY",
+          "x": 81,
+          "y": 106,
+          "width": 310,
+          "height": 109,
+          "parent": "services-tier"
+        },
+        {
+          "element": "HL-PROTECTED-LOGGING",
+          "x": 81,
+          "y": 423,
+          "width": 310,
+          "height": 130,
+          "parent": "control-tier"
+        },
+        {
+          "element": "HL-RECOVERY",
+          "x": 556,
+          "y": 423,
+          "width": 321,
+          "height": 130,
+          "parent": "control-tier"
+        },
+        {
+          "element": "HL-INDEPENDENT-HEALTH",
+          "x": 904,
+          "y": 423,
+          "width": 318,
+          "height": 130,
+          "parent": "control-tier"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-TELEMETRY-COPIES",
+          "from": "HL-TELEMETRY",
+          "to": "HL-PROTECTED-LOGGING",
+          "points": [
+            [
+              240,
+              215
+            ],
+            [
+              240,
+              423
+            ]
+          ],
+          "label": [
+            383,
+            285
+          ]
+        },
+        {
+          "element": "HL-RECOVERY-EVIDENCE",
+          "from": "HL-RECOVERY",
+          "to": "HL-PROTECTED-LOGGING",
+          "points": [
+            [
+              556,
+              478
+            ],
+            [
+              391,
+              478
+            ]
+          ],
+          "label": [
+            475,
+            442
+          ]
+        }
+      ]
+    }
+  ]
+}

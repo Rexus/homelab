@@ -22,6 +22,37 @@ The project root contains `architecture/`, `docs/`, `AGENTS.md` and the implemen
 7. Under **models → service-access → HomelabRuntimeTrust.sysml → Diagrams**, open
    **Trust | Service certificates and client peer verification** for the separate runtime path.
 
+Open the **Diagrams** branch of these sources for the additional saved views.
+
+| Saved view | Project file under `architecture/models/` |
+| --- | --- |
+| [Shared platform providers](../../architecture/generated/platform/SharedPlatformProviders.svg) | `platform/PlatformLogicalArchitecture.sysml` |
+| [Delegated provisioning](../../architecture/generated/platform/DelegatedProvisioning.svg) | `platform/PlatformLogicalArchitecture.sysml` |
+| [Control write coverage](../../architecture/generated/resilience/HomelabControlWriteCoverage.svg) | `resilience/HomelabControlWriteCoverage.sysml` |
+| [Protected evidence receipt](../../architecture/generated/trust-and-evidence/HomelabProtectedEvidenceReceipt.svg) | `trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml` |
+| [Logging and telemetry](../../architecture/generated/trust-and-evidence/HomelabLoggingAndTelemetry.svg) | `HomelabCapabilityArchitecture.sysml` |
+| [Verified software publication](../../architecture/generated/software-intake/VerifiedSoftwarePublication.svg) | `software-intake/SoftwareIntakeProductArchitecture.sysml` |
+| [Approved artifact delivery](../../architecture/generated/software-delivery/ApprovedArtifactDelivery.svg) | `software-delivery/HomelabArtifactSupply.sysml` |
+| [Identity Reference Deployment](../../architecture/generated/control-services/IdentityReferenceDeployment.svg) | `control-services/IdentityProductArchitecture.sysml` |
+| [Private Control Kubernetes API Endpoint](../../architecture/generated/platform/HomelabPrivateApiEndpoint.svg) | `platform/HomelabPrivateApiEndpoint.sysml` |
+| [Public Edge Reference Deployment](../../architecture/generated/service-access/PublicEdgeReference.svg) | `service-access/HomelabAccessProductArchitecture.sysml` |
+| [Private Lab Application](../../architecture/generated/service-access/PrivateLabApplication.svg) | `service-access/HomelabAccessProductArchitecture.sysml` |
+| [Optional Public Certificate Distribution](../../architecture/generated/service-access/PublicCertificateDistribution.svg) | `service-access/HomelabAccessProductArchitecture.sysml` |
+| [Tier 1 delivery authority](../../architecture/generated/software-delivery/TierOneDeliveryAuthority.svg) | `software-delivery/HomelabDeliveryReferenceConfigurations.sysml` |
+| [GitLab reference placement](../../architecture/generated/software-delivery/GitLabReferencePlacement.svg) | `software-delivery/HomelabDeliveryReferenceConfigurations.sysml` |
+| [Build execution boundaries](../../architecture/generated/software-delivery/BuildExecutionBoundaries.svg) | `software-delivery/HomelabDeliveryReferenceConfigurations.sysml` |
+| [Spinnaker runtime and recovery](../../architecture/generated/software-delivery/SpinnakerRuntimeAndRecovery.svg) | `software-delivery/HomelabDeliveryReferenceConfigurations.sysml` |
+| [Harbor registry reference](../../architecture/generated/software-delivery/HarborRegistryReference.svg) | `software-delivery/HomelabDeliveryReferenceConfigurations.sysml` |
+| [Boot image publication](../../architecture/generated/software-delivery/BootImagePublication.svg) | `software-delivery/HomelabDeliveryReferenceConfigurations.sysml` |
+| [Approved signal paths](../../architecture/generated/trust-and-evidence/ObservabilitySignalPaths.svg) | `trust-and-evidence/ObservabilityProductArchitecture.sysml` |
+| [Authorized observability readers](../../architecture/generated/trust-and-evidence/ObservabilityReaderPaths.svg) | `trust-and-evidence/ObservabilityProductArchitecture.sysml` |
+| [Lab workload telemetry](../../architecture/generated/trust-and-evidence/ObservabilityWorkloadExport.svg) | `trust-and-evidence/ObservabilityProductArchitecture.sysml` |
+| [Independent health runtime](../../architecture/generated/trust-and-evidence/IndependentHealthRuntime.svg) | `trust-and-evidence/IndependentOperationsProductArchitecture.sysml` |
+| [Protected logging reference path](../../architecture/generated/trust-and-evidence/ProtectedLoggingReferencePath.svg) | `trust-and-evidence/IndependentOperationsProductArchitecture.sysml` |
+| [Authorized recovery inputs](../../architecture/generated/resilience/AuthorizedRecoveryPath.svg) | `resilience/RecoveryAccessArchitecture.sysml` |
+| [Control application reference placement](../../architecture/generated/control-services/ControlApplicationReference.svg) | `control-services/ControlApplicationsReference.sysml` |
+| [Approved Tier 0 telemetry exports](../../architecture/generated/trust-and-evidence/ObservabilityApprovedSidePaths.svg) | `trust-and-evidence/ObservabilityProductArchitecture.sysml` |
+
 `architecture/models/views/HomelabViews.sysml` contains the native viewpoint and view declarations. Opening
 its automatic **Model diagram** shows those declarations; the saved architecture overview belongs
 to the logical model file above. The placement file instead contains typed references bound to

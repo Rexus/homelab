@@ -7,6 +7,15 @@ replacing it. Tier ownership remains separate from physical placement.
 
 ## Completed hosting model
 
+[![Shared Platform guest providers and physical equipment](../../../../architecture/generated/platform/SharedPlatformProviders.svg)](../../../../architecture/generated/platform/SharedPlatformProviders.svg)
+
+**Logical view.** The Tier 0 hosting, storage and network providers support separately owned guests.
+The equipment row shows the reference server-to-network attachment. See the [provider model](../../../../architecture/models/platform/PlatformLogicalArchitecture.sysml),
+[System Overall](../../../../architecture/generated/HomelabSystemOverall.svg) for consumer-to-provider
+and equipment-backing dependencies, and [Three-host placement](../../../../architecture/generated/HomelabThreeHostPlacement.svg)
+for the proposed Proxmox, Ceph and KaaS placement. The reference realization below describes the
+additional VM-to-Kubernetes nesting and workload ownership.
+
 **Reference realization:** Proxmox supplies connected VM execution across the tiers. A service can run in a
 dedicated VM or in a Kubernetes cluster whose nodes are VMs. The hosting layer
 does not change the service's authority classification or transfer its resource

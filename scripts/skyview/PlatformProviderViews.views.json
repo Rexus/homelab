@@ -1,0 +1,306 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "shared-platform-providers",
+      "title": "Shared Platform | Guest providers and physical equipment",
+      "owner": ".",
+      "subject": "HL-PLATFORM-SERVICES-TYPE",
+      "presentation": true,
+      "width": 1300,
+      "height": 715,
+      "boundaries": [
+        {
+          "id": "shared-providers",
+          "label": "Tier 0 · Shared platform providers",
+          "kind": "tier",
+          "x": 45,
+          "y": 50,
+          "width": 1210,
+          "height": 375
+        },
+        {
+          "id": "equipment",
+          "label": "Physical equipment · Reference attachment",
+          "kind": "group",
+          "x": 45,
+          "y": 475,
+          "width": 1210,
+          "height": 200
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-PLATFORM-STORAGE",
+          "x": 80,
+          "y": 110,
+          "width": 255,
+          "height": 112,
+          "parent": "shared-providers"
+        },
+        {
+          "element": "HL-PLATFORM-HOSTING",
+          "x": 557,
+          "y": 110,
+          "width": 240,
+          "height": 112,
+          "parent": "shared-providers"
+        },
+        {
+          "element": "HL-PLATFORM-NETWORK",
+          "x": 80,
+          "y": 285,
+          "width": 255,
+          "height": 112,
+          "parent": "shared-providers"
+        },
+        {
+          "element": "HL-PLATFORM-FABRIC",
+          "x": 557,
+          "y": 285,
+          "width": 240,
+          "height": 112,
+          "parent": "shared-providers"
+        },
+        {
+          "element": "HL-INFRASTRUCTURE-CONTROL",
+          "x": 910,
+          "y": 110,
+          "width": 302,
+          "height": 112,
+          "parent": "shared-providers"
+        },
+        {
+          "element": "HL-NETWORK-ENFORCEMENT",
+          "x": 910,
+          "y": 285,
+          "width": 302,
+          "height": 112,
+          "parent": "shared-providers"
+        },
+        {
+          "element": "HL-EQUIPMENT-SERVERS",
+          "x": 80,
+          "y": 530,
+          "width": 255,
+          "height": 110,
+          "parent": "equipment"
+        },
+        {
+          "element": "HL-EQUIPMENT-NETWORK",
+          "x": 557,
+          "y": 530,
+          "width": 240,
+          "height": 110,
+          "parent": "equipment"
+        },
+        {
+          "element": "HL-EQUIPMENT-STORAGE",
+          "x": 910,
+          "y": 530,
+          "width": 302,
+          "height": 110,
+          "parent": "equipment"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-GUEST-STORAGE-PROVIDER",
+          "from": "HL-PLATFORM-STORAGE",
+          "to": "HL-PLATFORM-HOSTING",
+          "points": [
+            [
+              335,
+              170
+            ],
+            [
+              557,
+              170
+            ]
+          ],
+          "label": [
+            444,
+            143
+          ]
+        },
+        {
+          "element": "HL-GUEST-NETWORK-PROVIDER",
+          "from": "HL-PLATFORM-NETWORK",
+          "to": "HL-PLATFORM-HOSTING",
+          "points": [
+            [
+              206,
+              285
+            ],
+            [
+              206,
+              251
+            ],
+            [
+              670,
+              251
+            ],
+            [
+              670,
+              222
+            ]
+          ],
+          "label": [
+            417,
+            230
+          ]
+        },
+        {
+          "element": "HL-GUEST-TRANSPORT",
+          "from": "HL-PLATFORM-NETWORK",
+          "to": "HL-PLATFORM-FABRIC",
+          "points": [
+            [
+              335,
+              336
+            ],
+            [
+              557,
+              336
+            ]
+          ],
+          "label": [
+            444,
+            313
+          ]
+        },
+        {
+          "element": "HL-EQUIPMENT-ATTACHMENT",
+          "from": "HL-EQUIPMENT-SERVERS",
+          "to": "HL-EQUIPMENT-NETWORK",
+          "points": [
+            [
+              335,
+              582
+            ],
+            [
+              557,
+              582
+            ]
+          ],
+          "label": [
+            446,
+            555
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delegated-provisioning",
+      "title": "Shared Platform | Delegated VM lifecycle authority",
+      "owner": ".",
+      "subject": "HL-DELEGATED-PROVISIONING",
+      "presentation": true,
+      "width": 1260,
+      "height": 640,
+      "boundaries": [
+        {
+          "id": "lab-authority",
+          "label": "Tier 2 · Lab capacity and cluster ownership",
+          "kind": "tier",
+          "x": 45,
+          "y": 45,
+          "width": 590,
+          "height": 150
+        },
+        {
+          "id": "services-authority",
+          "label": "Tier 1 · Services capacity and cluster ownership",
+          "kind": "tier",
+          "x": 45,
+          "y": 230,
+          "width": 590,
+          "height": 150
+        },
+        {
+          "id": "platform-authority",
+          "label": "Tier 0 · Protected VM execution and template baseline",
+          "kind": "tier",
+          "x": 650,
+          "y": 400,
+          "width": 565,
+          "height": 190
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-PROVISIONING-LAB",
+          "x": 120,
+          "y": 97,
+          "width": 365,
+          "height": 75,
+          "parent": "lab-authority"
+        },
+        {
+          "element": "HL-PROVISIONING-SERVICES",
+          "x": 120,
+          "y": 282,
+          "width": 365,
+          "height": 75,
+          "parent": "services-authority"
+        },
+        {
+          "element": "HL-PROVISIONING-CONTROL",
+          "x": 780,
+          "y": 467,
+          "width": 350,
+          "height": 85,
+          "parent": "platform-authority"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-PROVISIONING-LAB-REQUEST",
+          "from": "HL-PROVISIONING-LAB",
+          "to": "HL-PROVISIONING-CONTROL",
+          "points": [
+            [
+              485,
+              134
+            ],
+            [
+              1046,
+              134
+            ],
+            [
+              1046,
+              467
+            ]
+          ],
+          "label": [
+            820,
+            108
+          ]
+        },
+        {
+          "element": "HL-PROVISIONING-SERVICES-REQUEST",
+          "from": "HL-PROVISIONING-SERVICES",
+          "to": "HL-PROVISIONING-CONTROL",
+          "points": [
+            [
+              485,
+              319
+            ],
+            [
+              870,
+              319
+            ],
+            [
+              870,
+              467
+            ]
+          ],
+          "label": [
+            752,
+            292
+          ]
+        }
+      ]
+    }
+  ]
+}

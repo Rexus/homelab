@@ -20,6 +20,8 @@ only to the retained Ansible/direct alternative. Existing sites first complete
 
 ## Expected outcome: Spinnaker with file backups
 
+The [Spinnaker runtime and recovery view](../../../architecture/generated/software-delivery/SpinnakerRuntimeAndRecovery.svg) shows the application services, persistent stores and independent backup destination.
+
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"nodeSpacing":18,"rankSpacing":10,"padding":10,"subGraphTitleMargin":{"top":6,"bottom":16}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
 flowchart TB
@@ -91,6 +93,8 @@ before marking this site's v1.0 Spinnaker path ready.
 <a id="figure-spinnaker-interfaces"></a>
 
 ### Application and backup interfaces
+
+The [native backup behavior](../../../architecture/models/software-delivery/HomelabDeliveryReferenceBehavior.sysml) models the SQL/RDB export and independent NAS handoff.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif","sequence":{"actorFontSize":14,"messageFontSize":14,"noteFontSize":14}}}%%

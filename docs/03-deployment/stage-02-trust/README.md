@@ -13,6 +13,8 @@ persistent CA state on the cryptography network. The separate ORCA signs its cer
 upward link carries public signed objects. The provider interface represents the selected software
 token or hardware device, not an additional VM. [Editable figure and rendering](../../08-reference/diagrams/trust-render.md).*
 
+The model-derived [offline CA ceremony](../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg) shows the authorized public-object handoff and independent offline custody boundary.
+
 Tier 0 [foundation inputs](../../../tier-0/terraform/deployments/foundation/terraform.tfvars.example),
 [network inputs](../../../tier-0/terraform/common.tfvars.example) and
 [issuer recipe](../../../tier-0/ansible/playbooks/deployment/openxpki.yml) own the VM and its data mount.

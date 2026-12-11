@@ -189,6 +189,29 @@ package HomelabTrustAndEvidenceContracts {
             independent-copy or host-loss acceptance result is claimed. */
     }
 
+    part <'HL-EVIDENCE-RECEIPT-EXCHANGE'> 'Qualified audit receipt exchange' {
+        ref part <'HL-EVIDENCE-ACKNOWLEDGING-SERVICE'> 'Acknowledging Control service' : EvidenceProducerContract;
+        ref part <'HL-EVIDENCE-INDEPENDENT-INTAKE'> 'Independent protected intake' : ProtectedEvidenceArchive =
+            HomelabLogicalArchitecture::context.homelab.'Operations and recovery'.'Protected logging';
+        flow <'HL-EVIDENCE-TERMINAL-SUBMISSION'> 'Committed terminal outcome'
+            from 'Acknowledging Control service'.submissions.records
+            to 'Independent protected intake'.durableSubmissions.records;
+        flow <'HL-EVIDENCE-CORRELATED-RECEIPT'> 'Matching durable receipt'
+            from 'Independent protected intake'.durableReceipts.receipts
+            to 'Acknowledging Control service'.receipts.receipts;
+        doc Scope /* Accepted to-be interaction for a service that owns an audit-required write.
+            The typed interactions use the existing protected logging responsibility. They select
+            no deployment realization, network route, storage product or runtime result. */
+        doc Response /* Acknowledge only after the state durability and exact independent receipt
+            checks defined by HL-CONTROL-AUDIT-SUCCESS-GATE. An absent, untrusted or mismatched
+            receipt keeps the result pending or uncertain. Reconcile the original operation and
+            event after a timeout or crash without applying the mutation again. */
+    }
+    dependency <'HL-EVIDENCE-RECEIPT-SUCCESS-GATE'> 'Control acknowledgment guard'
+        from 'Qualified audit receipt exchange' to HomelabRecoveryRequirements::AuditRequiredControlSuccess;
+    dependency <'HL-EVIDENCE-RECEIPT-INTAKE-DECISION'> 'Qualified issuance decision'
+        from 'Qualified audit receipt exchange' to acceptEvidence;
+
     item def EvidenceAcceptanceFinding {
         item record : ReceiptEligibleEvidenceRecord;
         attribute producerAuthenticated : ScalarValues::Boolean;

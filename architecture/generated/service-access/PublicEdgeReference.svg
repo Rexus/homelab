@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1650 565" role="img" aria-labelledby="title" data-view-id="published-service-reference">
+<title id="title">Public Edge Reference Deployment</title>
+<metadata>renderer=skyview-svg-12; source-sha256=a1f2cf0f1cef7e1bc68d8cf08fba6828993b5872456a289b7accb9311021334b; view-sha256=81c02c41cd70e8d7cc386de6b2c4a5a64c87a40e5c58a586a7668516e6465e82</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1650" height="565" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="external-edge" data-boundary-kind="group" data-parent=""><title>Layout annotation: Tier 2 · DMZ / external_edge</title>
+<rect x="362" y="85" width="761" height="400" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="742.5" y="108" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 2 · DMZ / external_edge</text></g>
+<g data-model="HL-PUBLIC-EDGE-REFERENCE-VIP" data-parent="external-edge"><title>HomelabAccessProductArchitecture::Public edge reference::Configured listener VIP</title>
+<g transform="translate(385 246)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 60" width="220" height="60"><title>HomelabAccessProductArchitecture::Public edge reference::Configured listener VIP</title><rect class="diagram-card-outline" x=".75" y=".75" width="218.5" height="58.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Configured listener VIP</text><rect class="diagram-card-port" x="1" y="19.166666666666668" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="214" y="19.166666666666668" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="35.833333333333336" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="214" y="35.833333333333336" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-PUBLIC-EDGE-REFERENCE-LB1" data-parent="external-edge"><title>HomelabAccessProductArchitecture::Public edge reference::lb-1 · HAProxy / Keepalived</title>
+<g transform="translate(865 147)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 60" width="230" height="60"><title>HomelabAccessProductArchitecture::Public edge reference::lb-1 · HAProxy / Keepalived</title><rect class="diagram-card-outline" x=".75" y=".75" width="228.5" height="58.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">lb-1 · HAProxy / Keepalived</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ReferenceEdgeMember</text><rect class="diagram-card-port" x="1" y="19.166666666666668" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="224" y="19.166666666666668" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="35.833333333333336" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="224" y="35.833333333333336" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-PUBLIC-EDGE-REFERENCE-LB2" data-parent="external-edge"><title>HomelabAccessProductArchitecture::Public edge reference::lb-2 · HAProxy / Keepalived</title>
+<g transform="translate(865 246)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 60" width="230" height="60"><title>HomelabAccessProductArchitecture::Public edge reference::lb-2 · HAProxy / Keepalived</title><rect class="diagram-card-outline" x=".75" y=".75" width="228.5" height="58.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">lb-2 · HAProxy / Keepalived</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ReferenceEdgeMember</text><rect class="diagram-card-port" x="1" y="19.166666666666668" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="224" y="19.166666666666668" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="35.833333333333336" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="224" y="35.833333333333336" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-PUBLIC-EDGE-REFERENCE-LB3" data-parent="external-edge"><title>HomelabAccessProductArchitecture::Public edge reference::lb-3 · HAProxy / Keepalived</title>
+<g transform="translate(865 345)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 60" width="230" height="60"><title>HomelabAccessProductArchitecture::Public edge reference::lb-3 · HAProxy / Keepalived</title><rect class="diagram-card-outline" x=".75" y=".75" width="228.5" height="58.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">lb-3 · HAProxy / Keepalived</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ReferenceEdgeMember</text><rect class="diagram-card-port" x="1" y="19.166666666666668" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="224" y="19.166666666666668" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="35.833333333333336" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="224" y="35.833333333333336" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-boundary="origin" data-boundary-kind="group" data-parent=""><title>Layout annotation: Selected Services or Lab origin</title>
+<rect x="1340" y="182" width="279" height="210" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1479.5" y="205" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Selected Services or Lab origin</text></g>
+<g data-model="HL-PUBLIC-EDGE-REFERENCE-ORIGIN" data-parent="origin"><title>HomelabAccessProductArchitecture::Public edge reference::Approved origin</title>
+<g transform="translate(1364 246)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 60" width="230" height="60"><title>HomelabAccessProductArchitecture::Public edge reference::Approved origin</title><rect class="diagram-card-outline" x=".75" y=".75" width="228.5" height="58.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved origin</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ApplicationService</text><rect class="diagram-card-port" x="1" y="27.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="224" y="27.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-PUBLIC-EDGE-REFERENCE-CLIENT" data-parent=""><title>HomelabAccessProductArchitecture::Public edge reference::Approved clients</title>
+<g transform="translate(25 246)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 225 60" width="225" height="60"><title>HomelabAccessProductArchitecture::Public edge reference::Approved clients</title><rect class="diagram-card-outline" x=".75" y=".75" width="223.5" height="58.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved clients</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ExternalClients</text><rect class="diagram-card-port" x="1" y="27.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="219" y="27.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PUBLIC-EDGE-REFERENCE-LISTEN" data-kind="connection" data-from="HL-PUBLIC-EDGE-REFERENCE-CLIENT" data-to="HL-PUBLIC-EDGE-REFERENCE-VIP"><title>HomelabAccessProductArchitecture::Public edge reference::Selected HTTPS listener</title><polyline class="relationship-line" points="250,276 377,276 377,267.6666666666667 385,267.6666666666667 "/>
+<path class="relationship-label-leader" d="M322.16666666666663 276 L322.16666666666663 264"/>
+<text x="322.16666666666663" y="259" class="relationship-label">Selected HTTPS listener</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PUBLIC-EDGE-REFERENCE-VIP1" data-kind="connection" data-from="HL-PUBLIC-EDGE-REFERENCE-VIP" data-to="HL-PUBLIC-EDGE-REFERENCE-LB1"><title>HomelabAccessProductArchitecture::Public edge reference::When lb-1 owns this VIP</title><polyline class="relationship-line" points="605,284.3333333333333 613,284.3333333333333 613,256 683,256 683,177 857,177 857,168.66666666666666 865,168.66666666666666 "/>
+<path class="relationship-label-leader" d="M757 177 L757 166"/>
+<text x="757" y="161" class="relationship-label">When lb-1 owns this VIP</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PUBLIC-EDGE-REFERENCE-VIP2" data-kind="connection" data-from="HL-PUBLIC-EDGE-REFERENCE-VIP" data-to="HL-PUBLIC-EDGE-REFERENCE-LB2"><title>HomelabAccessProductArchitecture::Public edge reference::When lb-2 owns this VIP</title><polyline class="relationship-line" points="605,284.3333333333333 613,284.3333333333333 613,276 857,276 857,267.6666666666667 865,267.6666666666667 "/>
+<path class="relationship-label-leader" d="M736 276 L736 263"/>
+<text x="736" y="258" class="relationship-label">When lb-2 owns this VIP</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PUBLIC-EDGE-REFERENCE-VIP3" data-kind="connection" data-from="HL-PUBLIC-EDGE-REFERENCE-VIP" data-to="HL-PUBLIC-EDGE-REFERENCE-LB3"><title>HomelabAccessProductArchitecture::Public edge reference::When lb-3 owns this VIP</title><polyline class="relationship-line" points="605,284.3333333333333 613,284.3333333333333 613,298 683,298 683,375 857,375 857,366.6666666666667 865,366.6666666666667 "/>
+<path class="relationship-label-leader" d="M765.3333333333333 375 L765.3333333333333 364"/>
+<text x="765.3333333333333" y="359" class="relationship-label">When lb-3 owns this VIP</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PUBLIC-EDGE-REFERENCE-ORIGIN1" data-kind="connection" data-from="HL-PUBLIC-EDGE-REFERENCE-LB1" data-to="HL-PUBLIC-EDGE-REFERENCE-ORIGIN"><title>HomelabAccessProductArchitecture::Public edge reference::Verify origin TLS via lb-1</title><polyline class="relationship-line" points="1095,185.33333333333334 1103,185.33333333333334 1103,177 1223,177 1223,256 1356,256 1356,276 1364,276 "/>
+<path class="relationship-label-leader" d="M1214 177 L1214 170.83333333333334"/>
+<text x="1214" y="165.83333333333334" class="relationship-label">Verify origin TLS via lb-1</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PUBLIC-EDGE-REFERENCE-ORIGIN2" data-kind="connection" data-from="HL-PUBLIC-EDGE-REFERENCE-LB2" data-to="HL-PUBLIC-EDGE-REFERENCE-ORIGIN"><title>HomelabAccessProductArchitecture::Public edge reference::Verify origin TLS via lb-2</title><polyline class="relationship-line" points="1095,284.3333333333333 1103,284.3333333333333 1103,276 1364,276 "/>
+<path class="relationship-label-leader" d="M1223.8333333333333 276 L1223.8333333333333 266"/>
+<text x="1223.8333333333333" y="261" class="relationship-label">Verify origin TLS via lb-2</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PUBLIC-EDGE-REFERENCE-ORIGIN3" data-kind="connection" data-from="HL-PUBLIC-EDGE-REFERENCE-LB3" data-to="HL-PUBLIC-EDGE-REFERENCE-ORIGIN"><title>HomelabAccessProductArchitecture::Public edge reference::Verify origin TLS via lb-3</title><polyline class="relationship-line" points="1095,383.3333333333333 1103,383.3333333333333 1103,375 1223,375 1223,297 1356,297 1356,276 1364,276 "/>
+<text x="1215" y="352.66666666666663" class="relationship-label">Verify origin TLS via lb-3</text></g>
+</svg>

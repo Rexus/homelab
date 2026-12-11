@@ -34,6 +34,11 @@ operated foundation. The stack groups its functions; the boundary links show sco
 use and an optional external integration, not internal call order, a supplied
 public-cloud installer or network permission.*
 
+[System Context](../../../../architecture/generated/HomelabSystemContext.svg) identifies the
+adopted external roles. [System Overall](../../../../architecture/generated/HomelabSystemOverall.svg)
+shows their operating foundation. The [operating purpose](../../../../architecture/models/HomelabConcept.sysml)
+allows a qualified external service contract where one is selected.
+
 ## Table of contents
 
 - [Purpose](#purpose)

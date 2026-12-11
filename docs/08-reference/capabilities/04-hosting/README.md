@@ -9,6 +9,10 @@ A service consumes execution, network attachments and persistent datasets. Its o
 controls the service within that allocation; a separate infrastructure authority
 controls the hosts and privileged lifecycle operations.
 
+The [Shared Platform Providers view](../../../../architecture/generated/platform/SharedPlatformProviders.svg) shows how hosting, guest networking and
+storage supply the roles in this overview. The [Three-Host Placement view](../../../../architecture/generated/HomelabThreeHostPlacement.svg)
+locates the selected Proxmox and Kubernetes members. The diagram below adds orchestration context.
+
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":20,"padding":10,"subGraphTitleMargin":{"top":4,"bottom":12}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
 flowchart LR

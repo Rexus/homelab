@@ -21,6 +21,8 @@ the optional Step 15 image-lifecycle choice, then Steps 16-17 protected CI/Vault
 
 ## Expected outcome: general Podman runner
 
+The [build execution view](../../../architecture/generated/software-delivery/BuildExecutionBoundaries.svg) locates the Podman VM alongside the alternative Kubernetes profile and the separate protected Tier 0 runner.
+
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"nodeSpacing":20,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
 flowchart LR

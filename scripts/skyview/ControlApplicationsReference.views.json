@@ -1,0 +1,321 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "control-application-reference",
+      "title": "Control | Application reference placement",
+      "owner": ".",
+      "subject": "HL-CTRL-APPS",
+      "presentation": true,
+      "width": 1449,
+      "height": 666,
+      "boundaries": [
+        {
+          "id": "control",
+          "label": "Tier 0  |  Control KaaS",
+          "kind": "group",
+          "x": 12,
+          "y": 60,
+          "width": 1037,
+          "height": 588
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-CTRL-APPS-HEAD",
+          "x": 26,
+          "y": 122,
+          "width": 230,
+          "height": 102,
+          "parent": "control"
+        },
+        {
+          "element": "HL-CTRL-APPS-API",
+          "x": 399,
+          "y": 122,
+          "width": 230,
+          "height": 102,
+          "parent": "control"
+        },
+        {
+          "element": "HL-CTRL-APPS-KEYCLOAK",
+          "x": 784,
+          "y": 122,
+          "width": 230,
+          "height": 102,
+          "parent": "control"
+        },
+        {
+          "element": "HL-CTRL-APPS-DIRECTORY",
+          "x": 1192,
+          "y": 122,
+          "width": 230,
+          "height": 102
+        },
+        {
+          "element": "HL-CTRL-APPS-NETBOX",
+          "x": 26,
+          "y": 326,
+          "width": 230,
+          "height": 102,
+          "parent": "control"
+        },
+        {
+          "element": "HL-CTRL-APPS-CACHE",
+          "x": 399,
+          "y": 326,
+          "width": 230,
+          "height": 102,
+          "parent": "control"
+        },
+        {
+          "element": "HL-CTRL-APPS-KEYDB",
+          "x": 784,
+          "y": 302,
+          "width": 230,
+          "height": 102,
+          "parent": "control"
+        },
+        {
+          "element": "HL-CTRL-APPS-NETDB",
+          "x": 784,
+          "y": 482,
+          "width": 230,
+          "height": 102,
+          "parent": "control"
+        },
+        {
+          "element": "HL-CTRL-APPS-VAULT",
+          "x": 26,
+          "y": 482,
+          "width": 230,
+          "height": 102,
+          "parent": "control"
+        },
+        {
+          "element": "HL-CTRL-APPS-RAFT",
+          "x": 399,
+          "y": 482,
+          "width": 230,
+          "height": 102,
+          "parent": "control"
+        },
+        {
+          "element": "HL-CTRL-APPS-LOG",
+          "x": 1192,
+          "y": 482,
+          "width": 230,
+          "height": 102
+        },
+        {
+          "element": "HL-CTRL-APPS-ISSUER",
+          "x": 1192,
+          "y": 302,
+          "width": 230,
+          "height": 102
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-CTRL-APPS-R1",
+          "from": "HL-CTRL-APPS-HEAD",
+          "to": "HL-CTRL-APPS-API",
+          "points": [
+            [
+              256,
+              174
+            ],
+            [
+              399,
+              174
+            ]
+          ],
+          "label": [
+            326,
+            146
+          ]
+        },
+        {
+          "element": "HL-CTRL-APPS-R2",
+          "from": "HL-CTRL-APPS-API",
+          "to": "HL-CTRL-APPS-KEYCLOAK",
+          "points": [
+            [
+              629,
+              174
+            ],
+            [
+              784,
+              174
+            ]
+          ],
+          "label": [
+            708,
+            146
+          ]
+        },
+        {
+          "element": "HL-CTRL-APPS-R3",
+          "from": "HL-CTRL-APPS-KEYCLOAK",
+          "to": "HL-CTRL-APPS-DIRECTORY",
+          "points": [
+            [
+              1014,
+              174
+            ],
+            [
+              1192,
+              174
+            ]
+          ],
+          "label": [
+            1103,
+            146
+          ]
+        },
+        {
+          "element": "HL-CTRL-APPS-R4",
+          "from": "HL-CTRL-APPS-KEYCLOAK",
+          "to": "HL-CTRL-APPS-KEYDB",
+          "points": [
+            [
+              899,
+              224
+            ],
+            [
+              899,
+              302
+            ]
+          ],
+          "label": [
+            899,
+            270
+          ]
+        },
+        {
+          "element": "HL-CTRL-APPS-R5",
+          "from": "HL-CTRL-APPS-KEYCLOAK",
+          "to": "HL-CTRL-APPS-ISSUER",
+          "points": [
+            [
+              1014,
+              199
+            ],
+            [
+              1104,
+              199
+            ],
+            [
+              1104,
+              353
+            ],
+            [
+              1192,
+              353
+            ]
+          ],
+          "label": [
+            1105,
+            323
+          ]
+        },
+        {
+          "element": "HL-CTRL-APPS-R6",
+          "from": "HL-CTRL-APPS-NETBOX",
+          "to": "HL-CTRL-APPS-CACHE",
+          "points": [
+            [
+              256,
+              377
+            ],
+            [
+              399,
+              377
+            ]
+          ],
+          "label": [
+            327,
+            350
+          ]
+        },
+        {
+          "element": "HL-CTRL-APPS-R7",
+          "from": "HL-CTRL-APPS-NETBOX",
+          "to": "HL-CTRL-APPS-NETDB",
+          "points": [
+            [
+              256,
+              405
+            ],
+            [
+              313,
+              405
+            ],
+            [
+              313,
+              450
+            ],
+            [
+              891,
+              450
+            ],
+            [
+              891,
+              482
+            ]
+          ],
+          "label": [
+            779,
+            435
+          ]
+        },
+        {
+          "element": "HL-CTRL-APPS-R8",
+          "from": "HL-CTRL-APPS-VAULT",
+          "to": "HL-CTRL-APPS-RAFT",
+          "points": [
+            [
+              256,
+              533
+            ],
+            [
+              399,
+              533
+            ]
+          ],
+          "label": [
+            328,
+            504
+          ]
+        },
+        {
+          "element": "HL-CTRL-APPS-R9",
+          "from": "HL-CTRL-APPS-VAULT",
+          "to": "HL-CTRL-APPS-LOG",
+          "points": [
+            [
+              141,
+              584
+            ],
+            [
+              141,
+              624
+            ],
+            [
+              1307,
+              624
+            ],
+            [
+              1307,
+              584
+            ]
+          ],
+          "label": [
+            766,
+            602
+          ]
+        }
+      ]
+    }
+  ]
+}

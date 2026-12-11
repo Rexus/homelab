@@ -11,58 +11,7 @@ This extension works with either Stage 1 supply route; it does not deploy Kubern
 
 <a id="figure-1-verified-publication-and-consumers"></a>
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":18,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":8,"bottom":20}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart TB
-  subgraph Layout[" "]
-    direction LR
-    UP["Approved external<br/>publishers / definitions"]
-    subgraph T2["Tier 2"]
-      subgraph CacheNetwork["Edge Network / external_edge"]
-        PROXY{{"cache-1 / cache-2<br/>Approved proxy route"}}
-      end
-    end
-    UP ~~~ T2
-  end
-  subgraph T1["Tier 1"]
-    subgraph Network["Delivery Edge Network / delivery_edge"]
-      subgraph VM["intake-1 / publication VM"]
-        direction LR
-        WEB{{"Nginx<br/>GET / HEAD publication"}}
-        JOBS["intake.service<br/>Fetch / verify / ClamAV / publish"]
-        DATA[("scsi1 / /srv/intake<br/>Private work / quarantine<br/>Accepted versions")]
-        WEB -->|Read public files| DATA
-        JOBS -->|Gated publication| DATA
-      end
-    end
-  end
-  subgraph T0["Tier 0"]
-    C["Selected repositories / artifacts<br/>Independent verification / recovery"]
-  end
-  Layout ~~~ T1 ~~~ T0
-  style Layout fill:none,stroke:none
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
-  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
-  classDef tier2 fill:#f2f2f2,stroke:#a6a6a6,color:#404040
-  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
-  classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
-  classDef traffic fill:#d8cbb9,stroke:#83715a,color:#352a1e
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
-  class T0 tier0
-  class T1 tier1
-  class T2 tier2
-  class CacheNetwork,Network network
-  class VM runtime
-  class WEB,PROXY traffic
-  class JOBS services
-  class C control
-  class DATA data
-  class UP actor
-```
+[![Tier 1 intake-1 with scheduled verified publication, private storage, Nginx and the selected reader](../../../architecture/generated/software-intake/VerifiedSoftwarePublication.svg)](../../../architecture/generated/software-intake/VerifiedSoftwarePublication.svg)
 
 **IaC:** **Figure 1: Verified publication and consumers.** Tier 1 [installer](../../../tier-1/ansible/playbooks/deployment/intake.yml),
 [runtime](../../../tier-1/ansible/roles/software_intake/files/runtime/intake.yml) and
@@ -70,9 +19,12 @@ flowchart TB
 The [intake VM](../../../tier-1/terraform/deployments/intake/terraform.tfvars.example)
 uses `delivery_edge`; the existing [cache VMs](../../../tier-2/terraform/deployments/cache/terraform.tfvars.example)
 use `external_edge`. These remain distinct networks across their tier boundaries.
-The opening view shows placement; the request sequence below shows acquisition through the proxy and
-consumer access to Nginx. Within the VM, the arrows show gated publication and reads of public files. The job aggregates `intake-fetch`, `intake-scan` and root publication;
-OS storage holds policy, TLS and ClamAV definitions, with optional native FreshClam updating them.
+The [connected realization](../../../architecture/models/software-intake/SoftwareIntakeProductArchitecture.sysml)
+shows the optional Stage 1 Cache VIP route, `intake.service`, the scheduled option,
+Nginx's public read scope and the Tier 0 reader's separate verification responsibility.
+The job aggregates `intake-fetch`, `intake-scan` and root publication. OS storage holds policy,
+TLS and ClamAV definitions, with optional native FreshClam updating them. The sequence below
+shows ordering for acquisition through the proxy and for consumer retrieval.
 Proxmox, selected supply, trust and firewall policy are commissioned prerequisites. Retain local logs
 through commissioning; protected forwarding follows in Stage 3.
 

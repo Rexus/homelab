@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1449 335" role="img" aria-labelledby="title" data-view-id="protected-logging-reference-path">
+<title id="title">Protected logging | Retained reference path</title>
+<metadata>renderer=skyview-svg-12; source-sha256=ae63135040ed0325d87c0ed66235c75b42ee4ee0a0c635a83203291508fcdee1; view-sha256=045a633b4152fca37158851658995158c4e4d5973cd55a9807ec33d4723fd546</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1449" height="335" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="logging" data-boundary-kind="group" data-parent=""><title>Layout annotation: Tier 0  |  Independent logging VM</title>
+<rect x="363" y="62" width="655" height="237" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="690.5" y="85" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 0  |  Independent logging VM</text></g>
+<g data-model="HL-OPS-LOG-HOST" data-parent="logging"><title>IndependentOperationsProductArchitecture::Protected logging reference path::log-1 (syslog-ng)</title>
+<g transform="translate(386 165)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 102" width="230" height="102"><title>IndependentOperationsProductArchitecture::Protected logging reference path::log-1 (syslog-ng)</title><rect class="diagram-card-paper" x=".75" y=".75" width="228.5" height="100.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 73.25 V3 A3 3 0 0 1 3 0 H225.5 A3 3 0 0 1 228.5 3 V73.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="228.5" height="100.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">log-1 (syslog-ng)</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">HomelabCapabilityArchitecture::…</text><path d="M1 74 H229" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="88" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><rect class="diagram-card-port" x="1" y="33.16666666666667" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="224" y="33.16666666666667" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="63.83333333333334" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="224" y="63.83333333333334" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-OPS-LOG-DISK" data-parent="logging"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Local log storage</title>
+<g transform="translate(760 165)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 102" width="230" height="102"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Local log storage</title><rect class="diagram-card-paper" x=".75" y=".75" width="228.5" height="100.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H225.5 A3 3 0 0 1 228.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="228.5" height="100.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Local log storage</text><path d="M1 44 H229" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">originalEvidenceRecordIn :…</text><text x="12" y="86" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">completedCheckpointOut :…</text><rect class="diagram-card-port" x="1" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="224" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="80.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="224" y="80.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-boundary="nas" data-boundary-kind="group" data-parent=""><title>Layout annotation: Independent retained evidence</title>
+<rect x="1119" y="62" width="312" height="237" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1275" y="85" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Independent retained evidence</text></g>
+<g data-model="HL-OPS-LOG-NAS" data-parent="nas"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Qualified NAS archive</title>
+<g transform="translate(1140 165)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 102" width="270" height="102"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Qualified NAS archive</title><rect class="diagram-card-paper" x=".75" y=".75" width="268.5" height="100.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H265.5 A3 3 0 0 1 268.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="268.5" height="100.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Qualified NAS archive</text><path d="M1 44 H269" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">completedCheckpointIn :…</text><rect class="diagram-card-port" x="1" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="264" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-OPS-LOG-PRODUCERS" data-parent=""><title>IndependentOperationsProductArchitecture::Protected logging reference path::Enrolled sources</title>
+<g transform="translate(28 165)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 102" width="230" height="102"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Enrolled sources</title><rect class="diagram-card-paper" x=".75" y=".75" width="228.5" height="100.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H225.5 A3 3 0 0 1 228.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="228.5" height="100.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Enrolled sources</text><path d="M1 44 H229" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">enrolledEvidenceOut :…</text><rect class="diagram-card-port" x="1" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="224" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPS-LOG-R1" data-kind="flow" data-from="HL-OPS-LOG-PRODUCERS" data-to="HL-OPS-LOG-HOST"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Authenticated evidence / TLS</title><polyline class="relationship-line" points="258,216 386,216 "/>
+<text x="321" y="190" class="relationship-label">Authenticated evidence / TLS</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPS-LOG-R2" data-kind="flow" data-from="HL-OPS-LOG-HOST" data-to="HL-OPS-LOG-DISK"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Original records</title><polyline class="relationship-line" points="616,216 760,216 "/>
+<text x="688" y="190" class="relationship-label">Original records</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPS-LOG-R3" data-kind="flow" data-from="HL-OPS-LOG-DISK" data-to="HL-OPS-LOG-NAS"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Completed checkpoint copy</title><polyline class="relationship-line" points="990,216 1140,216 "/>
+<text x="1062" y="190" class="relationship-label">Completed checkpoint copy</text></g>
+</svg>

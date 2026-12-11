@@ -11,6 +11,10 @@ offline custody and outage visibility independent of the clusters they recover.
 
 ## Cluster boundaries
 
+The [Three-Host Placement view](../../../../architecture/generated/HomelabThreeHostPlacement.svg) shows how the three independently
+operated Kubernetes clusters share selected Proxmox hosts. The diagram below adds the
+cluster-level control-plane, worker and add-on roles used to interpret that placement.
+
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":16,"padding":10,"wrappingWidth":350,"subGraphTitleMargin":{"top":2,"bottom":10}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
 flowchart TB

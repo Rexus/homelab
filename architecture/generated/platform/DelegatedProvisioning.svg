@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1260 640" role="img" aria-labelledby="title" data-view-id="delegated-provisioning">
+<title id="title">Shared Platform | Delegated VM lifecycle authority</title>
+<metadata>renderer=skyview-svg-12; source-sha256=39dc2f1c179f493b709d7ad980d687f58f0a4fa75b983fb0ebf82c12e338980f; view-sha256=fbbbb51d365e78f6dc8d6c5e47940bb6b27994d3b8ab061b538e2ebb73a56260</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1260" height="640" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="lab-authority" data-boundary-kind="tier" data-parent=""><title>Layout annotation: Tier 2 · Lab capacity and cluster ownership</title>
+<rect x="45" y="45" width="590" height="150" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="340" y="68" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 2 · Lab capacity and cluster ownership</text></g>
+<g data-model="HL-PROVISIONING-LAB" data-parent="lab-authority"><title>PlatformLogicalArchitecture::Delegated provisioning::Lab KaaS</title>
+<g transform="translate(120 97)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 365 75" width="365" height="75"><title>PlatformLogicalArchitecture::Delegated provisioning::Lab KaaS</title><rect class="diagram-card-outline" x=".75" y=".75" width="363.5" height="73.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Lab KaaS</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: HomelabLogicalArchitecture::KubernetesService</text></svg></g></g>
+<g data-boundary="services-authority" data-boundary-kind="tier" data-parent=""><title>Layout annotation: Tier 1 · Services capacity and cluster ownership</title>
+<rect x="45" y="230" width="590" height="150" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="340" y="253" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 1 · Services capacity and cluster ownership</text></g>
+<g data-model="HL-PROVISIONING-SERVICES" data-parent="services-authority"><title>PlatformLogicalArchitecture::Delegated provisioning::Services KaaS</title>
+<g transform="translate(120 282)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 365 75" width="365" height="75"><title>PlatformLogicalArchitecture::Delegated provisioning::Services KaaS</title><rect class="diagram-card-outline" x=".75" y=".75" width="363.5" height="73.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Services KaaS</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: HomelabLogicalArchitecture::KubernetesService</text></svg></g></g>
+<g data-boundary="platform-authority" data-boundary-kind="tier" data-parent=""><title>Layout annotation: Tier 0 · Protected VM execution and template baseline</title>
+<rect x="650" y="400" width="565" height="190" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="932.5" y="423" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 0 · Protected VM execution and template baseline</text></g>
+<g data-model="HL-PROVISIONING-CONTROL" data-parent="platform-authority"><title>PlatformLogicalArchitecture::Delegated provisioning::Infrastructure control</title>
+<g transform="translate(780 467)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 85" width="350" height="85"><title>PlatformLogicalArchitecture::Delegated provisioning::Infrastructure control</title><rect class="diagram-card-outline" x=".75" y=".75" width="348.5" height="83.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Infrastructure control</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: InfrastructureControl</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PROVISIONING-LAB-REQUEST" data-kind="dependency" data-from="HL-PROVISIONING-LAB" data-to="HL-PROVISIONING-CONTROL"><title>PlatformLogicalArchitecture::Delegated provisioning::Lab VM lifecycle request</title><polyline class="relationship-line" points="485,134 1046,134 1046,467 "/>
+<text x="820" y="108" class="relationship-label">Lab VM lifecycle request</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PROVISIONING-SERVICES-REQUEST" data-kind="dependency" data-from="HL-PROVISIONING-SERVICES" data-to="HL-PROVISIONING-CONTROL"><title>PlatformLogicalArchitecture::Delegated provisioning::Services VM lifecycle request</title><polyline class="relationship-line" points="485,319 870,319 870,467 "/>
+<text x="752" y="292" class="relationship-label">Services VM lifecycle request</text></g>
+</svg>

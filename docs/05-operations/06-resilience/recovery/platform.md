@@ -7,6 +7,8 @@ the original services and data. The backup set defines what can be recovered and
 
 ## Recovery sequence
 
+Use the model-derived [authorized restore inputs](../../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg) to identify the inputs and custody boundary. This sequence gives the recovery order when normal services are unavailable.
+
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":12,"padding":10},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
 flowchart TB

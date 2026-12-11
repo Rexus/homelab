@@ -19,7 +19,9 @@ the proxy, then publishes accepted content. Tier 0 pulls selected versions and r
 recovery supply below its connected consumer.*
 [Editable figure](../../diagrams/verified-intake-placement.svg).
 
-**Architecture:** the optional worker and publication interface have a separate
+**Architecture:** the [selected publication view](../../../../architecture/generated/software-intake/VerifiedSoftwarePublication.svg)
+shows the scoped Stage 2 solution on `intake-1`. The placement figure above also shows
+independent recovery supply. The optional worker and publication interface have a separate
 [deployment path](../../../03-deployment/stage-02-trust/step-15b-verified-intake.md).
 Publication is a scoped write; recovery custody is independent of this connected
 supplier path. No online route to offline material is implied. Other tiers can also
@@ -75,8 +77,10 @@ flowchart LR
 *Figure: Verified intake publishes only candidates that pass the selected checks; failed or incomplete checks
 cannot replace the last accepted version.*
 
-Read this gate from candidate to publication: every required check applies to the
-same sealed bytes. Rejection or an incomplete check takes the hold path rather than
+Read this gate from candidate to publication. The
+[native worker contract](../../../../architecture/models/software-intake/SoftwareIntakeProductArchitecture.sysml)
+keeps the assessment attached to the same sealed bytes. The flowchart records acceptance
+and refusal ordering alongside the structural view. Rejection or an incomplete check takes the hold path rather than
 making a partial release visible. The vulnerability-assessment extension is not
 installed by the native worker.
 

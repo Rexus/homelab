@@ -1,0 +1,223 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "identity-reference-deployment",
+      "title": "Identity Reference Deployment",
+      "owner": ".",
+      "subject": "HL-IDENTITY-REFERENCE",
+      "presentation": true,
+      "width": 1570,
+      "height": 700,
+      "boundaries": [
+        {
+          "id": "control",
+          "label": "Control KaaS · keycloak namespace",
+          "kind": "group",
+          "x": 345,
+          "y": 90,
+          "width": 824,
+          "height": 275
+        },
+        {
+          "id": "directory",
+          "label": "Tier 0 · identity network",
+          "kind": "group",
+          "x": 749,
+          "y": 405,
+          "width": 772,
+          "height": 235
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-IDENTITY-REFERENCE-CLIENT",
+          "x": 25,
+          "y": 200,
+          "width": 245,
+          "height": 60
+        },
+        {
+          "element": "HL-IDENTITY-REFERENCE-INGRESS",
+          "x": 370,
+          "y": 200,
+          "width": 220,
+          "height": 60,
+          "parent": "control"
+        },
+        {
+          "element": "HL-IDENTITY-REFERENCE-IDP",
+          "x": 740,
+          "y": 200,
+          "width": 155,
+          "height": 60,
+          "parent": "control"
+        },
+        {
+          "element": "HL-IDENTITY-REFERENCE-DB",
+          "x": 925,
+          "y": 300,
+          "width": 222,
+          "height": 60,
+          "parent": "control"
+        },
+        {
+          "element": "HL-IDENTITY-REFERENCE-PRIMARY",
+          "x": 780,
+          "y": 495,
+          "width": 245,
+          "height": 60,
+          "parent": "directory"
+        },
+        {
+          "element": "HL-IDENTITY-REFERENCE-REPLICA",
+          "x": 1250,
+          "y": 495,
+          "width": 245,
+          "height": 60,
+          "parent": "directory"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-IDENTITY-REFERENCE-SIGN-IN",
+          "from": "HL-IDENTITY-REFERENCE-CLIENT",
+          "to": "HL-IDENTITY-REFERENCE-INGRESS",
+          "points": [
+            [
+              270,
+              230
+            ],
+            [
+              370,
+              230
+            ]
+          ],
+          "label": [
+            320,
+            214
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-IDENTITY-REFERENCE-BACKEND",
+          "from": "HL-IDENTITY-REFERENCE-INGRESS",
+          "to": "HL-IDENTITY-REFERENCE-IDP",
+          "points": [
+            [
+              590,
+              230
+            ],
+            [
+              740,
+              230
+            ]
+          ],
+          "label": [
+            665,
+            214
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-IDENTITY-REFERENCE-DATA",
+          "from": "HL-IDENTITY-REFERENCE-IDP",
+          "to": "HL-IDENTITY-REFERENCE-DB",
+          "points": [
+            [
+              895,
+              230
+            ],
+            [
+              1040,
+              230
+            ],
+            [
+              1040,
+              300
+            ]
+          ],
+          "label": [
+            1027,
+            214
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-IDENTITY-REFERENCE-LDAP-PRIMARY",
+          "from": "HL-IDENTITY-REFERENCE-IDP",
+          "to": "HL-IDENTITY-REFERENCE-PRIMARY",
+          "points": [
+            [
+              800,
+              260
+            ],
+            [
+              800,
+              495
+            ]
+          ],
+          "label": [
+            898,
+            398
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-IDENTITY-REFERENCE-LDAP-REPLICA",
+          "from": "HL-IDENTITY-REFERENCE-IDP",
+          "to": "HL-IDENTITY-REFERENCE-REPLICA",
+          "points": [
+            [
+              870,
+              260
+            ],
+            [
+              870,
+              382
+            ],
+            [
+              1372,
+              382
+            ],
+            [
+              1372,
+              495
+            ]
+          ],
+          "label": [
+            1185,
+            366
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-IDENTITY-REFERENCE-REPLICATION",
+          "from": "HL-IDENTITY-REFERENCE-PRIMARY",
+          "to": "HL-IDENTITY-REFERENCE-REPLICA",
+          "points": [
+            [
+              1025,
+              525
+            ],
+            [
+              1250,
+              525
+            ]
+          ],
+          "label": [
+            1137,
+            509
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        }
+      ]
+    }
+  ]
+}

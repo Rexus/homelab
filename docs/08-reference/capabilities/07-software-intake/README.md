@@ -55,6 +55,11 @@ Domain access is not repository-path, package or version approval. [1]
 The client is any machine using approved software supply; it need not belong to
 one tier or run a specific package manager. The transport determines what can be cached.
 HTTPS CONNECT tunnels forward encrypted bytes and do not provide object caching or scanning.
+The [native retrieval behavior](../../../../architecture/models/software-intake/SoftwareIntakeFunctionalArchitecture.sysml)
+defines `HL-BEHAVIOR-CONNECT` and `HL-BEHAVIOR-HTTP`, including refusal and client verification.
+The sequence figures preserve the ordering and branches. The
+[Stage 1 realization](../../../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg)
+identifies the Cache VIP and the installed-service roles in the selected reference.
 
 ### HTTPS tunnel
 
@@ -67,14 +72,29 @@ sequenceDiagram
   participant P2 as Approved source
   P0->>P1: CONNECT source:443
   P1->>P1: Check client, destination and port
-  alt Allowed#59; TCP/TLS succeeds
+  alt Allowed
     P1->>P2: Open permitted TCP connection
-    P2-->>P1: Connection established
-    P1-->>P0: 200 Connection Established
-    Note over P0,P2: Client authenticates source TLS through the tunnel. No payload caching or scanning.
-    P0->>P2: Fetch through client-to-source TLS
-    P2-->>P0: Encrypted response through the tunnel
-    P0->>P0: Verify trusted metadata / signatures#59; stop on failure
+    alt Connection established
+      P2-->>P1: Connection established
+      P1-->>P0: 200 Connection Established
+      P0->>P2: Authenticate source TLS through the tunnel
+      alt Source TLS accepted
+        Note over P0,P2: No payload caching, interception or scanning.
+        P0->>P2: Fetch through client-to-source TLS
+        P2-->>P0: Encrypted response through the tunnel
+        P0->>P0: Verify trusted metadata / signatures
+        alt Publisher verification passed
+          P0->>P0: Accept verified content for use
+        else Publisher verification failed
+          P0->>P0: Reject content#59; stop before use
+        end
+      else Source TLS rejected
+        P0->>P0: Stop before fetching software
+      end
+    else Connection failed
+      P1-->>P0: Return tunnel failure
+      P0->>P0: Stop retrieval
+    end
   else Denied by policy
     P1-->>P0: Deny without a source connection
   end

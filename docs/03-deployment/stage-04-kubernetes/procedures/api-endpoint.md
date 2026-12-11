@@ -13,6 +13,12 @@ they do not prove API readiness or etcd quorum. [1][2]
 
 <a id="figure-1-independent-api-gateways"></a>
 
+![Private Control Kubernetes API Endpoint](../../../../architecture/generated/platform/HomelabPrivateApiEndpoint.svg)
+
+**Design view:** The private Control API path can traverse either configured gateway VM.
+The realization figure below records example placement. Confirm host independence and
+cluster readiness separately. [SysML source](../../../../architecture/models/platform/HomelabPrivateApiEndpoint.sysml).
+
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"nodeSpacing":18,"rankSpacing":20,"padding":10,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
 flowchart LR

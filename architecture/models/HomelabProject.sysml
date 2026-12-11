@@ -63,4 +63,13 @@ package HomelabProject {
     dependency <'HL-PROJECT-OFFLINE-CA'> from project to HomelabOfflineCertificateAuthority;
     dependency <'HL-PROJECT-RUNTIME-TRUST'> from project to HomelabRuntimeTrust;
     dependency <'HL-PROJECT-SECRET-ACCESS'> from project to HomelabSecretAccess;
+    dependency <'HL-PROJECT-IDENTITY-PRODUCT-ARCHITECTURE'> from project to IdentityProductArchitecture;
+    dependency <'HL-PROJECT-PRIVATE-API-ENDPOINT'> from project to HomelabPrivateApiEndpoint;
+    dependency <'HL-PROJECT-ACCESS-PRODUCT-ARCHITECTURE'> from project to HomelabAccessProductArchitecture;
+    dependency <'HL-PROJECT-DELIVERY-REFERENCE-BEHAVIOR'> from project to HomelabDeliveryReferenceBehavior;
+    dependency <'HL-PROJECT-DELIVERY-REFERENCE-CONFIGURATIONS'> from project to HomelabDeliveryReferenceConfigurations;
+    dependency <'HL-PROJECT-CONTROL-APPLICATIONS-REFERENCE'> from project to ControlApplicationsReference;
+    dependency <'HL-PROJECT-RECOVERY-ACCESS-ARCHITECTURE'> from project to RecoveryAccessArchitecture;
+    dependency <'HL-PROJECT-INDEPENDENT-OPERATIONS-PRODUCT-ARCHITECTURE'> from project to IndependentOperationsProductArchitecture;
+    dependency <'HL-PROJECT-OBSERVABILITY-PRODUCT-ARCHITECTURE'> from project to ObservabilityProductArchitecture;
 }

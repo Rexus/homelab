@@ -18,6 +18,7 @@ instances, replace allocations with dependencies, or flatten contextual paths.
 
 ## Contents
 
+- [Figure adoption handover](#figure-adoption-handover)
 - [Contextual inherited members](#1-saved-views-cannot-select-contextual-inherited-members)
 - [Sibling-file declarations](#2-saved-views-cannot-select-sibling-file-declarations)
 - [Allocation endpoints and edges](#3-native-allocation-syntax-loses-endpoints-and-cannot-render-allocation-edges)
@@ -219,6 +220,61 @@ difference. Other content and geometry agree. The receipt refresh preflight reta
 parity failure, qualified only that exact existing artifact pair, and separately checked the
 live SVGs against their sealed pre-refresh bytes. Evidence:
 `.tmp/skyview/receipt-refresh-20261206T130623.824734Z/snapshot-report.json`.
+
+### Cross-file port items lose saved-flow endpoints
+
+This is a port-item endpoint case for the offline complete-project renderer. Verified with official
+SkyView v0.9.0, revision `4e362c6193861f718708cecd30b8d4bfd583b672`.
+
+Save these two model sources separately.
+
+```sysml
+package ExampleEvidencePorts {
+    item def Record;
+    port def EvidenceOut { out item records : Record; }
+    port def EvidenceIn { in item records : Record; }
+}
+```
+
+```sysml
+package ExampleEvidenceExchange {
+    part <'EXAMPLE-EXCHANGE'> exchange {
+        part <'EXAMPLE-PRODUCER'> producer {
+            port output : ExampleEvidencePorts::EvidenceOut;
+        }
+        part <'EXAMPLE-INTAKE'> intake {
+            port input : ExampleEvidencePorts::EvidenceIn;
+        }
+        flow <'EXAMPLE-RECORD-FLOW'> 'Evidence record'
+            from producer.output.records to intake.input.records;
+    }
+}
+```
+
+Save the first source as `ExampleEvidencePorts.sysml`, the second as
+`ExampleEvidenceExchange.sysml`, and this view as `EvidenceExchange.views.json`.
+
+```json
+{"version":2,"views":[{"id":"evidence-exchange","title":"Evidence exchange","owner":".","subject":"EXAMPLE-EXCHANGE","width":730,"height":210,"presentation":true,"nodes":[{"element":"EXAMPLE-PRODUCER","x":25,"y":54,"width":243,"height":108},{"element":"EXAMPLE-INTAKE","x":460,"y":54,"width":244,"height":108}],"edges":[{"element":"EXAMPLE-RECORD-FLOW","from":"EXAMPLE-PRODUCER","to":"EXAMPLE-INTAKE","points":[[268,103],[460,103]],"label":[366,82]}]}]}
+```
+
+```sh
+skyview render -in ExampleEvidenceExchange.sysml -views EvidenceExchange.views.json \
+  -view evidence-exchange -out crossed.svg
+cat ExampleEvidencePorts.sysml ExampleEvidenceExchange.sysml > SameFileControl.sysml
+skyview render -in SameFileControl.sysml -views EvidenceExchange.views.json \
+  -view evidence-exchange -out control.svg
+```
+
+The first invocation exits 1 with `edge EXAMPLE-RECORD-FLOW endpoints differ from native model`.
+The same-file control exits 0 and renders the directed flow using the same view. A project-aware
+offline export should use the existing typed endpoints and attachment positions across file
+boundaries. On Homelab the two existing archive flows still specify approved evidence projections
+and protected checkpoint copies. The published operations view selects the original dependencies,
+and the retained guide figures show the delivery direction and sequence.
+
+The official 2026-04 validator passes the two-file project with zero project and library
+findings. The verified projection failure is limited to the pinned offline renderer.
 
 ## 6. Enhancement: independent intersecting swimlane guides
 
@@ -855,6 +911,169 @@ The official 2026-04 native runner reported no diagnostic on this probe.
 **Expected**. Both native directed relationships are selectable. The explicitly typed relationship retains its exact payload type, endpoints, direction and stable ID in the view and export. Keep the untyped control as a regression.
 
 **Dedup check**. The Homelab handover already has separate inherited-port and complete-project export findings under item 5 as well as action/expression and allocation findings. This single-file minimal unsupported production isolates explicit flow payload projection, which was absent from those entries. The offline ceremony uses the native binary form with the identical typed port-item endpoints while this is open.
+
+## Figure adoption handover
+
+### Qualified type labels disappear in narrow SVG nodes
+
+In SkyView v0.9.0 (`4e362c6`), using the portable `skyview render` command, a bound `ref part` with a long package-qualified type displays a bare colon in a 185 × 60 node. The same native bind with a scoped import displays `: StateService`. Track this with SVG node text fitting or qualifier handling if already reported. I verified the portable CLI; live-workbench impact has yet to be verified.
+
+Save these two model files alongside the selection JSON.
+
+`Domain.sysml`
+```sysml
+package PlatformArchitectureProviderModel { part def StateService; part directory : StateService; }
+```
+
+`Deployment.sysml`
+```sysml
+package Deployment { part <'EXAMPLE'> DeploymentTopology {
+        ref part <'DIR-REF'> 'Database'
+            : PlatformArchitectureProviderModel::StateService = PlatformArchitectureProviderModel::directory { port service; }
+    }
+}
+
+```
+
+`Type.views.json`
+```json
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "type-label",
+      "title": "Qualified type label",
+      "owner": ".",
+      "subject": "EXAMPLE",
+      "presentation": true,
+      "width": 370,
+      "height": 120,
+      "nodes": [
+        {
+          "element": "DIR-REF",
+          "x": 18,
+          "y": 20,
+          "width": 185,
+          "height": 60
+        }
+      ],
+      "edges": []
+    }
+  ]
+}
+```
+
+```sh
+skyview render -in Deployment.sysml -views Type.views.json -view type-label -out Type.svg
+```
+
+Inspect the Database node's type line. Actual: only `:` is written into the SVG. Expected: a useful qualified-name elision, wrapped label, or short type name with the full name available. Expanding the card or importing the type within the Deployment package preserves semantics and can work around the defect. The same saved diagram and bound native part should work with either SysML spelling.
+
+### Periods inside quoted flow endpoint names
+
+The Homelab-pinned SkyView CLI fails to render a saved, explicitly directed typed flow when one part name is a quoted unrestricted name containing a period. This occurred on the model representation of a systemd timer. We retained the exact unit name in its SysML documentation and used a display alias without the period. The runtime design and flow type are unchanged.
+
+**Reproduction**
+
+Save as `QuotedFlow.sysml`.
+
+```sysml
+package QuotedFlow {
+    item def Heartbeat;
+    port def HeartbeatOutput { out item value : Heartbeat; }
+    port def HeartbeatInput { in item value : Heartbeat; }
+    part <'CASE'> Detector {
+        part <'TIMER'> 'health.timer' { port outbox : HeartbeatOutput; }
+        part <'OBSERVER'> Observer { port inbox : HeartbeatInput; }
+        flow <'PULSE'> 'Heartbeat sent'
+            from 'health.timer'.outbox.value to Observer.inbox.value;
+    }
+}
+```
+
+Save as `QuotedFlow.views.json`.
+
+```json
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "quoted-flow",
+      "title": "Quoted flow",
+      "owner": ".",
+      "subject": "CASE",
+      "presentation": true,
+      "width": 740,
+      "height": 262,
+      "nodes": [
+        {
+          "element": "TIMER",
+          "x": 35,
+          "y": 110,
+          "width": 200,
+          "height": 100
+        },
+        {
+          "element": "OBSERVER",
+          "x": 480,
+          "y": 110,
+          "width": 200,
+          "height": 100
+        }
+      ],
+      "edges": [
+        {
+          "element": "PULSE",
+          "from": "TIMER",
+          "to": "OBSERVER",
+          "points": [
+            [
+              235,
+              160
+            ],
+            [
+              480,
+              160
+            ]
+          ],
+          "label": [
+            350,
+            136
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+Run:
+
+```sh
+skyview render -in QuotedFlow.sysml -views QuotedFlow.views.json -view quoted-flow -out QuotedFlow.svg
+```
+
+The SysML Pilot 2026-04 native validator accepts the fixture with zero model or library diagnostics. The Homelab-pinned SkyView renderer exits 1 and reports `edge PULSE endpoints differ from native model`. As a control, replace both occurrences of `'health.timer'` with `'health timer'`, leave the view IDs and route unchanged, and render to a fresh output path. The control exits 0 and produces the SVG.
+
+**Expected**
+
+Honor the quoted name as one segment and resolve the real TIMER owner, skipping only the separators outside the quoted name. The matching saved edge should render with the typed flow and retain its original source name and geometry. Test the rename-free fixture in parser/projection, saved-view renderer and SVG export. Also verify that genuinely detached endpoints still fail.
+
+**Existing scope**
+
+This is concrete downstream evidence for the existing `QuotedFlowBindingProbe.sysml` track in the v0.14 backlog. Cross-reference [#95 for graphical flow coverage](https://github.com/Rexus/SkyView/issues/95) and [#106 for qualified projection and quoted segments](https://github.com/Rexus/SkyView/issues/106). The scope of [#127](https://github.com/Rexus/SkyView/issues/127) is outer binding relationships. This reproducer uses an ordinary typed item flow and one file. No need to reopen a closed issue without checking the official release and current development build.
+
+Reproduced with the CLI pinned by Homelab. Current live application and official release comparisons remain open.
+
+### Native sequence views
+
+Attach to the existing native sequence graphics roadmap in SkyView's viewer design.
+Open **Examples → Inspection drone**. In Code or Grid, inspect the native
+`Mission::nominalSequence` messages, typed payloads, endpoints and successions.
+Try to open, save and export that sequence from the interactive view. The example's
+independent preview does not exercise a native saved SVG sequence. Expected support includes
+ordered lifelines, message direction and an export tied to the same semantic identities.
+The Homelab guides keep the historical sequence companions while their supported behavior lives in SysML.
 
 ## What already works
 

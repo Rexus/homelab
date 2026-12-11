@@ -79,6 +79,13 @@ defines the bootstrap and runner handover sequence.
 
 ## Delegated provisioning
 
+[![Lab and Services request VM lifecycle changes through Tier 0 Infrastructure Control](../../../../architecture/generated/platform/DelegatedProvisioning.svg)](../../../../architecture/generated/platform/DelegatedProvisioning.svg)
+
+**Authority view.** Lab and Services choose their capacity within delegated policy and maintain
+their own clusters. Infrastructure Control protects VM creation, sizing and retirement and publishes
+the mandatory template baseline. The [native change model](../../../../architecture/models/change-management/HomelabChangeFunctionalArchitecture.sysml)
+owns admission, apply and refusal. The sequence below shows those branches and the scoped response.
+
 The target capability is **Tier 2 self-service through Tier 0-owned automation**.
 Tier 0 operators enable and configure the provisioning service in their own
 GitOps definitions. Tier 2 users may then request approved VM creation and

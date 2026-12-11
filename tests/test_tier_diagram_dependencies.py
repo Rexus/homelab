@@ -57,16 +57,25 @@ class DiagramDependencies(unittest.TestCase):
         self.assertEqual(nodes['Offline'].get('class'), 'custody')
 
     def test_access_and_publication_links_identify_the_actual_caller_and_listener(self):
-        cases = (
-            ('05-networking/README.md', {('Internet', 'Gateways'), ('Gateways', 'Services'),
-                                        ('Services', 'Endpoints'), ('AdminEntry', 'Administration')}),
-            ('10-delivery/01-artifact-supply.md', {('Source', 'Registry'), ('Direct', 'Registry')}),
-        )
-        for path, expected in cases:
-            with self.subTest(document=path):
-                code = diagrams(DOCS / '08-reference/capabilities' / path)[0]
-                edges = set(re.findall(r'^\s*(\w+)\s*-{2,}>\|[^|\n]*\|\s*(\w+)\s*$', code, re.M))
-                self.assertEqual(edges, expected)
+        access = diagrams(DOCS / '08-reference/capabilities/05-networking/README.md')[0]
+        access_edges = set(re.findall(r'^\s*(\w+)\s*-{2,}>\|[^|\n]*\|\s*(\w+)\s*$', access, re.M))
+        self.assertEqual(access_edges, {('Internet', 'Gateways'), ('Gateways', 'Services'),
+                                        ('Services', 'Endpoints'), ('AdminEntry', 'Administration')})
+
+        supply = DOCS / '08-reference/capabilities/10-delivery/01-artifact-supply.md'
+        artifact = ET.fromstring(figure_sources(supply)[0])
+        self.assertEqual(artifact.get('data-view-id'), 'approved-artifact-delivery')
+        artifact_edges = {node.get('data-relation'): (node.get('data-from'), node.get('data-to'))
+                          for node in artifact.iter() if node.get('data-relation')}
+        prefix = 'HL-ARTIFACT-DELIVERY-'
+        expected = {
+            'CANDIDATE': ('BUILD', 'REGISTRY'),
+            'PULL': ('CONSUMER', 'REGISTRY'),
+            'SELECTION': ('CONSUMER', 'RECONCILER'),
+            'AUTHORITY': ('RECONCILER', 'RELEASE'),
+        }
+        self.assertEqual(artifact_edges, {prefix + relation: (prefix + caller, prefix + provider)
+                                          for relation, (caller, provider) in expected.items()})
 
     def test_recovery_copies_and_keys_survive_the_protected_runtime(self):
         namespace = {'svg': 'http://www.w3.org/2000/svg'}
@@ -86,8 +95,10 @@ class DiagramDependencies(unittest.TestCase):
         edges = {(edge.get('data-from'), edge.get('data-to')) for edge in svg.findall('.//svg:path[@data-from]', namespace)}
         self.assertEqual(edges, {('Source', 'Backup'), ('Backup', 'Offsite'), ('Backup', 'Target'),
                                  ('Offsite', 'Target'), ('Operator', 'Target'), ('Custody', 'Target')})
-        self.assertEqual(figure_sources(DOCS / '08-reference/capabilities/11-operations/04-backup-recovery.md')[0],
-                         BACKUP_SVG.read_text())
+        guide = DOCS / '08-reference/capabilities/11-operations/04-backup-recovery.md'
+        published = DOCS.parent / 'architecture/generated/resilience/AuthorizedRecoveryPath.svg'
+        self.assertEqual(figure_sources(guide)[0], published.read_text(encoding="utf-8"))
+        self.assertIn(f'](../../diagrams/{BACKUP_SVG.name})', guide.read_text())
 
     def test_external_entry_is_left_of_the_top_tier_and_reaches_real_interfaces(self):
         cases = (

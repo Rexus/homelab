@@ -170,4 +170,37 @@ package HomelabArtifactSupply {
     }
     dependency <'HL-ARTIFACT-RECOVERY-INPUTS'> 'Assesses independently retained approved inputs'
         from assessArtifactRecovery to PlatformLogicalArchitecture::RetainedRecoveryInputs;
+
+    part def ArtifactConsumer {
+        doc /* Runtime or image-builder role. It requests the accepted target revision's
+            exact repository and digest under its own read scope and verifies content.
+            A runtime pull does not advance release state or grant write authority. */ }
+
+    part <'HL-ARTIFACT-DELIVERY-CONTEXT'> 'Approved OCI delivery' {
+        doc /* Contract arrangement for accepted OCI artifacts. The arrows identify
+            qualified usage and authority dependencies, not sequence order, deployment
+            topology or the authority to change infrastructure. Guarded change owns
+            denial, previous accepted revision and approved-writer recovery. */
+        ref part <'HL-ARTIFACT-DELIVERY-BUILD'> 'Build / publication job'
+            : HomelabCapabilityArchitecture::BuildService =
+                HomelabLogicalArchitecture::context.homelab.'Software Delivery'.Build;
+        ref part <'HL-ARTIFACT-DELIVERY-REGISTRY'> 'Registry authority' : ArtifactRegistry =
+            HomelabLogicalArchitecture::context.homelab.'Software Delivery'.Registry;
+        ref part <'HL-ARTIFACT-DELIVERY-RELEASE'> 'Scoped release authority'
+            : HomelabCapabilityArchitecture::ReleaseOrchestration =
+                HomelabLogicalArchitecture::context.homelab.'Software Delivery'.Release;
+        ref part <'HL-ARTIFACT-DELIVERY-RECONCILER'> 'Approved writer / reconciler'
+            : HomelabCapabilityArchitecture::DesiredStateReconciliation =
+                HomelabLogicalArchitecture::context.homelab.'Software Delivery'.Reconciliation;
+        ref part <'HL-ARTIFACT-DELIVERY-CONSUMER'> 'Runtime / image builder' : ArtifactConsumer;
+
+        dependency <'HL-ARTIFACT-DELIVERY-CANDIDATE'> 'Publish candidate within push scope'
+            from 'Build / publication job' to 'Registry authority';
+        dependency <'HL-ARTIFACT-DELIVERY-PULL'> 'Pull exact digest within read scope'
+            from 'Runtime / image builder' to 'Registry authority';
+        dependency <'HL-ARTIFACT-DELIVERY-SELECTION'> 'Uses accepted target revision'
+            from 'Runtime / image builder' to 'Approved writer / reconciler';
+        dependency <'HL-ARTIFACT-DELIVERY-AUTHORITY'> 'Uses scoped release acceptance'
+            from 'Approved writer / reconciler' to 'Scoped release authority';
+    }
 }

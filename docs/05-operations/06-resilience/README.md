@@ -8,6 +8,8 @@ The [service-boundary design](../../08-reference/capabilities/02-organization/RE
 
 <a id="figure-resilience-operating-scope"></a>
 
+The model-derived [authorized restore inputs](../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg) show the independent copy and custody inputs for the affected tier’s writer. The operating map below gives the broader maintenance and recovery context.
+
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"nodeSpacing":12,"rankSpacing":4,"padding":8,"subGraphTitleMargin":{"top":2,"bottom":8}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
 flowchart TB

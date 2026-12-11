@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1420 502" role="img" aria-labelledby="title" data-view-id="authorized-recovery-path">
+<title id="title">Recovery | Authorized restore inputs</title>
+<metadata>renderer=skyview-svg-12; source-sha256=8b2fe92d1f1b9c96a75df1555a6dd3c96a7806c2c59aa0a978a1184798c45f59; view-sha256=678e88e1991c3a830bca98550fa3ce33a2f8b5c4c3641ca812e1ecc1a59c39ce</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1420" height="502" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="retained" data-boundary-kind="group" data-parent=""><title>Layout annotation: Independent recovery destination</title>
+<rect x="372" y="109" width="275" height="204" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="509.5" y="132" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Independent recovery destination</text></g>
+<g data-model="HL-REC-ACCESS-COPY" data-parent="retained"><title>RecoveryAccessArchitecture::Authorized recovery path::Independent retained copy</title>
+<g transform="translate(394 181)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 102" width="230" height="102"><title>RecoveryAccessArchitecture::Authorized recovery path::Independent retained copy</title><rect class="diagram-card-paper" x=".75" y=".75" width="228.5" height="100.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 73.25 V3 A3 3 0 0 1 3 0 H225.5 A3 3 0 0 1 228.5 3 V73.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="228.5" height="100.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independent retained copy</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">HomelabCapabilityArchitecture::…</text><path d="M1 74 H229" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="88" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><rect class="diagram-card-port" x="1" y="33.16666666666667" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="224" y="33.16666666666667" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="63.83333333333334" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="224" y="63.83333333333334" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-REC-ACCESS-SERVICE" data-parent=""><title>RecoveryAccessArchitecture::Authorized recovery path::Tier-owned source state</title>
+<g transform="translate(24 181)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 102" width="230" height="102"><title>RecoveryAccessArchitecture::Authorized recovery path::Tier-owned source state</title><rect class="diagram-card-paper" x=".75" y=".75" width="228.5" height="100.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H225.5 A3 3 0 0 1 228.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="228.5" height="100.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Tier-owned source state</text><path d="M1 44 H229" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">recoverySetOut : RecoverySetOutput</text><rect class="diagram-card-port" x="1" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="224" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-REC-ACCESS-CUSTODY" data-parent=""><title>RecoveryAccessArchitecture::Authorized recovery path::Offline custody</title>
+<g transform="translate(394 356)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 102" width="230" height="102"><title>RecoveryAccessArchitecture::Authorized recovery path::Offline custody</title><rect class="diagram-card-paper" x=".75" y=".75" width="228.5" height="100.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 73.25 V3 A3 3 0 0 1 3 0 H225.5 A3 3 0 0 1 228.5 3 V73.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="228.5" height="100.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Offline custody</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">HomelabLogicalArchitecture::Rec…</text><path d="M1 74 H229" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="88" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><rect class="diagram-card-port" x="1" y="48.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="224" y="48.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-REC-ACCESS-WRITER" data-parent=""><title>RecoveryAccessArchitecture::Authorized recovery path::Approved tier writer</title>
+<g transform="translate(779 181)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 102" width="230" height="102"><title>RecoveryAccessArchitecture::Authorized recovery path::Approved tier writer</title><rect class="diagram-card-paper" x=".75" y=".75" width="228.5" height="100.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H225.5 A3 3 0 0 1 228.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="228.5" height="100.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved tier writer</text><path d="M1 44 H229" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">recoverySetIn : RecoverySetInput</text><text x="12" y="86" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">custodiedRecoveryInputsIn :…</text><text x="12" y="100" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">restoreOperationOut :…</text><rect class="diagram-card-port" x="1" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="224" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="80.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="224" y="80.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="94.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="224" y="94.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-REC-ACCESS-TARGET" data-parent=""><title>RecoveryAccessArchitecture::Authorized recovery path::Isolated restore target</title>
+<g transform="translate(1164 181)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 102" width="230" height="102"><title>RecoveryAccessArchitecture::Authorized recovery path::Isolated restore target</title><rect class="diagram-card-paper" x=".75" y=".75" width="228.5" height="100.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H225.5 A3 3 0 0 1 228.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="228.5" height="100.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Isolated restore target</text><path d="M1 44 H229" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">restoreOperationIn :…</text><rect class="diagram-card-port" x="1" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="224" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-REC-ACCESS-R1" data-kind="flow" data-from="HL-REC-ACCESS-SERVICE" data-to="HL-REC-ACCESS-COPY"><title>RecoveryAccessArchitecture::Authorized recovery path::Retain compatible set</title><polyline class="relationship-line" points="254,232 394,232 "/>
+<text x="324" y="203" class="relationship-label">Retain compatible set</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-REC-ACCESS-R2" data-kind="flow" data-from="HL-REC-ACCESS-COPY" data-to="HL-REC-ACCESS-WRITER"><title>RecoveryAccessArchitecture::Authorized recovery path::Accepted recovery set</title><polyline class="relationship-line" points="624,232 779,232 "/>
+<text x="701" y="203" class="relationship-label">Accepted recovery set</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-REC-ACCESS-R3" data-kind="flow" data-from="HL-REC-ACCESS-CUSTODY" data-to="HL-REC-ACCESS-WRITER"><title>RecoveryAccessArchitecture::Authorized recovery path::Authorized recovery inputs</title><polyline class="relationship-line" points="624,407 703,407 703,260 779,260 "/>
+<text x="697" y="379" class="relationship-label">Authorized recovery inputs</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-REC-ACCESS-R4" data-kind="flow" data-from="HL-REC-ACCESS-WRITER" data-to="HL-REC-ACCESS-TARGET"><title>RecoveryAccessArchitecture::Authorized recovery path::Scoped restore</title><polyline class="relationship-line" points="1009,232 1164,232 "/>
+<text x="1085" y="203" class="relationship-label">Scoped restore</text></g>
+</svg>

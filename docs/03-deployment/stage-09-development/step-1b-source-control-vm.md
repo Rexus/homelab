@@ -15,6 +15,8 @@ Run repository scripts from this root; paths below are repository-relative.
 
 ## Expected outcome: dedicated source-control VM
 
+The [GitLab placement view](../../../architecture/generated/software-delivery/GitLabReferencePlacement.svg) identifies this VM as a source-control placement option. The procedure below covers its local dependencies.
+
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"nodeSpacing":20,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
 flowchart LR

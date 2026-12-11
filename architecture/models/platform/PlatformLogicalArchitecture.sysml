@@ -101,7 +101,7 @@ package PlatformLogicalArchitecture {
             This decision changes no deployed resources. */
     }
 
-    part def PlatformServices {
+    part def <'HL-PLATFORM-SERVICES-TYPE'> PlatformServices {
         part <'HL-INFRASTRUCTURE-CONTROL'> Control : InfrastructureControl;
         part <'HL-PLATFORM-HOSTING'> Hosting : VirtualExecutionProvider;
         part <'HL-PLATFORM-STORAGE'> 'Guest storage' : GuestStorageProvider;
@@ -136,8 +136,9 @@ package PlatformLogicalArchitecture {
     part def NetworkEquipment { port attachment : PhysicalAttachment; }
     part def EquipmentPlatform {
         ref part configuration : PlatformConfiguration::PlatformConfiguration;
-        part <'HL-EQUIPMENT-SERVERS'> 'Physical servers' : ServerEquipmentGroup;
-        bind 'Physical servers'.configuration = configuration;
+        part <'HL-EQUIPMENT-SERVERS'> 'Physical servers' : ServerEquipmentGroup {
+            ref part :>> configuration = EquipmentPlatform::configuration;
+        }
         part <'HL-EQUIPMENT-STORAGE'> 'Storage devices' : StorageEquipment;
         part <'HL-EQUIPMENT-NETWORK'> 'Network equipment' : NetworkEquipment;
         connection <'HL-EQUIPMENT-ATTACHMENT'> 'Reference server-network attachment'
@@ -146,5 +147,28 @@ package PlatformLogicalArchitecture {
             the selected configuration; other equipment is not a count or chosen site device.
             The connection preserves the legacy reference topology only; cabling, drive/host
             placement and physical failure separation remain unverified. It grants no access. */
+    }
+
+    part <'HL-DELEGATED-PROVISIONING'> 'Delegated provisioning' {
+        ref part <'HL-PROVISIONING-LAB'> 'Lab KaaS' : HomelabLogicalArchitecture::KubernetesService =
+            HomelabLogicalArchitecture::context.homelab.'Lab KaaS';
+        ref part <'HL-PROVISIONING-SERVICES'> 'Services KaaS' : HomelabLogicalArchitecture::KubernetesService =
+            HomelabLogicalArchitecture::context.homelab.'Services KaaS';
+        ref part <'HL-PROVISIONING-CONTROL'> 'Infrastructure control' : InfrastructureControl =
+            HomelabLogicalArchitecture::context.homelab.'Shared platform'.Control;
+        dependency <'HL-PROVISIONING-LAB-REQUEST'> 'Lab VM lifecycle request'
+            from 'Lab KaaS' to 'Infrastructure control';
+        dependency <'HL-PROVISIONING-SERVICES-REQUEST'> 'Services VM lifecycle request'
+            from 'Services KaaS' to 'Infrastructure control';
+        doc /* These references select existing cluster and infrastructure roles for the
+            delegated request boundary. Lab and Services own capacity choices and the
+            maintenance of their separate Kubernetes clusters. Infrastructure Control
+            owns protected VM execution and template/security baseline publication.
+            Both dependencies apply to a requested VM lifecycle operation. Existing
+            cluster operation, Tier 0 bootstrap and recovery do not require a live requester.
+            The same protected admission applies to Control-owned resources.
+            See HomelabChangeFunctionalArchitecture::changeCapacity for admission and
+            refusal, and HomelabLabEnvironmentSpecification::useIsolatedLab for the
+            narrower tenant handoff. No new controller or API is selected by this view. */
     }
 }

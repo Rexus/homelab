@@ -7,6 +7,10 @@ and experiments. Begin with reviewed operator deployments; future self-service
 requests use bounded profiles and explicit authorization. Application delivery
 remains separate from hypervisor and cluster lifecycle authority.
 
+For the ownership boundary, see [Delegated VM lifecycle authority](../../../architecture/generated/platform/DelegatedProvisioning.svg)
+and the [native Lab contract](../../../architecture/models/lab-environments/HomelabLabEnvironmentSpecification.sysml).
+The placement and procedure figures below describe the concrete lab VM, LXC and cluster choices.
+
 <a id="figure-workload-runtimes"></a>
 
 ## Expected outcome: selected workload runtimes

@@ -1,0 +1,110 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "control-write-coverage",
+      "title": "Control | One-host write coverage",
+      "owner": ".",
+      "subject": "HL-CONTROL-WRITE-COVERAGE-PACKAGE",
+      "presentation": true,
+      "width": 1400,
+      "height": 545,
+      "boundaries": [
+        {
+          "id": "proposed-contracts",
+          "label": "Proposed durability mechanisms",
+          "kind": "group",
+          "x": 24,
+          "y": 56,
+          "width": 1352,
+          "height": 188
+        },
+        {
+          "id": "open-contracts",
+          "label": "Durability design open",
+          "kind": "group",
+          "x": 24,
+          "y": 285,
+          "width": 1008,
+          "height": 188
+        },
+        {
+          "id": "known-gap",
+          "label": "Bounded-loss reference gap",
+          "kind": "group",
+          "x": 1053,
+          "y": 285,
+          "width": 323,
+          "height": 188
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-WRITES-IDP",
+          "x": 42,
+          "y": 105,
+          "width": 309,
+          "height": 108,
+          "parent": "proposed-contracts"
+        },
+        {
+          "element": "HL-WRITES-INVENTORY",
+          "x": 375,
+          "y": 105,
+          "width": 309,
+          "height": 108,
+          "parent": "proposed-contracts"
+        },
+        {
+          "element": "HL-WRITES-SECRETS",
+          "x": 708,
+          "y": 105,
+          "width": 309,
+          "height": 108,
+          "parent": "proposed-contracts"
+        },
+        {
+          "element": "HL-WRITES-CLUSTER",
+          "x": 1041,
+          "y": 105,
+          "width": 309,
+          "height": 108,
+          "parent": "proposed-contracts"
+        },
+        {
+          "element": "HL-WRITES-DIRECTORY",
+          "x": 42,
+          "y": 334,
+          "width": 309,
+          "height": 108,
+          "parent": "open-contracts"
+        },
+        {
+          "element": "HL-WRITES-ISSUER",
+          "x": 375,
+          "y": 334,
+          "width": 309,
+          "height": 108,
+          "parent": "open-contracts"
+        },
+        {
+          "element": "HL-WRITES-INFRASTRUCTURE",
+          "x": 708,
+          "y": 334,
+          "width": 309,
+          "height": 108,
+          "parent": "open-contracts"
+        },
+        {
+          "element": "HL-WRITES-EVIDENCE",
+          "x": 1073,
+          "y": 334,
+          "width": 283,
+          "height": 108,
+          "parent": "known-gap"
+        }
+      ],
+      "edges": []
+    }
+  ]
+}

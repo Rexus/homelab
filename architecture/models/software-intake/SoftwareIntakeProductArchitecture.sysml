@@ -169,4 +169,67 @@ package SoftwareIntakeProductArchitecture {
     allocation <'HL-ALLOC-PUBLICATION-WORKER'> allocate
         HomelabLogicalArchitecture::context.homelab.'Software Delivery'.Publication
         to publicationWorker;
+
+    part def PublicationWebServer {
+        doc /* The selected Nginx template serves GET and HEAD under /srv/intake/public.
+            It reads the publication tree without access to private work or quarantine.
+            The installer receives externally issued HTTPS trust material. */ }
+    part def PublicationDisk {
+        doc /* One local virtual disk assigned to this guest. That attachment does not
+            identify a physical drive or establish availability, restore or fault separation. */ }
+    part def PublicationTimer {
+        doc /* Optional systemd scheduling. The installer leaves the timer disabled by
+            default; enabling it schedules this same serialized service. */ }
+
+    part <'HL-VERIFIED-PUBLICATION-REFERENCE'> 'Verified publication reference' {
+        doc /* Tier 1 reference solution from the Stage 2 step-15b guide, the tier-1
+            Terraform intake example, and the software_intake runtime and Nginx templates.
+            This independently configured one-guest option selects delivery_edge. The
+            Stage 1 cache route, if used, remains on external_edge. The selected guest
+            does not require Harbor or Kubernetes. Its contents are design/reference
+            observations, not inventory or qualified availability. */
+        ref part <'HL-VERIFIED-PUBLICATION-UPSTREAM'> 'Approved publishers / definitions'
+            : ApprovedSoftwareSource =
+                HomelabLogicalArchitecture::context.homelab.'Software Intake'.sources;
+        ref part <'HL-VERIFIED-PUBLICATION-PROXY'> 'Stage 1 Cache VIP' : ActiveOwnerListener =
+            referenceExample.'Cache VIP' {
+            doc /* Reference to the existing Stage 1 realization only where this
+                acquisition route is chosen. An independently approved supply path
+                remains possible. */ }
+        ref part <'HL-VERIFIED-PUBLICATION-CONSUMER'> 'Tier 0 verifier' : UpdateClient =
+            HomelabLogicalArchitecture::context.homelab.'Software Intake'.clients {
+            doc /* This view selects the Tier 0 reader scope of the existing update
+                client role. A versioned receipt and permitted TLS endpoint do not
+                replace consumer verification or independently retained supply for
+                recovery. No routine dependence on live Tier 1 delivery is introduced. */ }
+        part <'HL-VERIFIED-PUBLICATION-GUEST'> 'intake-1' {
+            ref part <'HL-VERIFIED-PUBLICATION-JOB'> 'intake.service' : VerifiedPublicationWorker =
+                publicationWorker;
+            part <'HL-VERIFIED-PUBLICATION-TIMER'> 'intake.timer'[0..1] : PublicationTimer;
+            part <'HL-VERIFIED-PUBLICATION-NGINX'> 'Nginx · HTTPS GET/HEAD' : PublicationWebServer;
+            part <'HL-VERIFIED-PUBLICATION-OS'> 'scsi0 · OS disk' : PublicationDisk {
+                doc /* Contains guest OS, policy, issued TLS material and selected
+                    scanner definitions. This is not a fallback for intake data. */ }
+            part <'HL-VERIFIED-PUBLICATION-DATA'> 'scsi1 · /srv/intake' : PublicationDisk {
+                doc /* Stores private work, quarantine, approved versions and receipts
+                    in separate paths. Only the public tree is exposed for read-only
+                    retrieval. Terraform owns the volume and Ansible its UUID mount. */ }
+
+            dependency <'HL-VERIFIED-PUBLICATION-SCHEDULE'> 'Schedules when enabled'
+                from 'intake.timer' to 'intake.service';
+            dependency <'HL-VERIFIED-PUBLICATION-POLICY'> 'Policy, TLS and scanner inputs'
+                from 'intake.service' to 'scsi0 · OS disk';
+            dependency <'HL-VERIFIED-PUBLICATION-PUBLISH'> 'Gated publication'
+                from 'intake.service' to 'scsi1 · /srv/intake';
+            dependency <'HL-VERIFIED-PUBLICATION-READ'> 'Reads public files only'
+                from 'Nginx · HTTPS GET/HEAD' to 'scsi1 · /srv/intake';
+        }
+
+        dependency <'HL-VERIFIED-PUBLICATION-SOURCE'> 'Checks approved source identity'
+            from 'intake-1'::'intake.service' to 'Approved publishers / definitions';
+        dependency <'HL-VERIFIED-PUBLICATION-ROUTE'> 'Uses proxy if configured'
+            from 'intake-1'::'intake.service' to 'Stage 1 Cache VIP';
+        dependency <'HL-VERIFIED-PUBLICATION-GET'> 'Retrieves selected version over HTTPS'
+            from 'Tier 0 verifier' to 'intake-1'::'Nginx · HTTPS GET/HEAD';
+    }
 }

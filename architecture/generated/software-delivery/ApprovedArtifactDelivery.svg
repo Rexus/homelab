@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1410 627" role="img" aria-labelledby="title" data-view-id="approved-artifact-delivery">
+<title id="title">Software Delivery | Approval and exact OCI pull</title>
+<metadata>renderer=skyview-svg-12; source-sha256=1f0a0da36b190554ea7cba5bd22d7d415fed5ed9f571bb494ef465562d1221de; view-sha256=4d0fbcbfb95201ef96cecbc0adfb87cabbb4b327d310105ed0f9126251bd083f</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1410" height="627" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="target-authority" data-boundary-kind="group" data-parent=""><title>Layout annotation: Target-owned release and reconciliation</title>
+<rect x="32" y="352" width="850" height="224" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="457" y="375" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Target-owned release and reconciliation</text></g>
+<g data-model="HL-ARTIFACT-DELIVERY-RELEASE" data-parent="target-authority"><title>HomelabArtifactSupply::Approved OCI delivery::Scoped release authority</title>
+<g transform="translate(61 414)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 125" width="280" height="125"><title>HomelabArtifactSupply::Approved OCI delivery::Scoped release authority</title><rect class="diagram-card-outline" x=".75" y=".75" width="278.5" height="123.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Scoped release authority</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">HomelabCapabilityArchitecture::ReleaseO…</text></svg></g></g>
+<g data-model="HL-ARTIFACT-DELIVERY-RECONCILER" data-parent="target-authority"><title>HomelabArtifactSupply::Approved OCI delivery::Approved writer / reconciler</title>
+<g transform="translate(543 414)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 309 125" width="309" height="125"><title>HomelabArtifactSupply::Approved OCI delivery::Approved writer / reconciler</title><rect class="diagram-card-outline" x=".75" y=".75" width="307.5" height="123.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved writer / reconciler</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">HomelabCapabilityArchitecture::DesiredStateR…</text></svg></g></g>
+<g data-model="HL-ARTIFACT-DELIVERY-BUILD" data-parent=""><title>HomelabArtifactSupply::Approved OCI delivery::Build / publication job</title>
+<g transform="translate(61 110)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 125" width="280" height="125"><title>HomelabArtifactSupply::Approved OCI delivery::Build / publication job</title><rect class="diagram-card-outline" x=".75" y=".75" width="278.5" height="123.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Build / publication job</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">HomelabCapabilityArchitecture::BuildSer…</text></svg></g></g>
+<g data-model="HL-ARTIFACT-DELIVERY-REGISTRY" data-parent=""><title>HomelabArtifactSupply::Approved OCI delivery::Registry authority</title>
+<g transform="translate(1040 110)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 316 125" width="316" height="125"><title>HomelabArtifactSupply::Approved OCI delivery::Registry authority</title><rect class="diagram-card-paper" x=".75" y=".75" width="314.5" height="123.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H311.5 A3 3 0 0 1 314.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="314.5" height="123.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Registry authority</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ArtifactRegistry</text><path d="M1 59 H315" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">publication : ArtifactPublicationInput</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">retrieval : ArtifactPullInput</text><text x="12" y="115" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">content : ArtifactContentOutput</text><rect class="diagram-card-port" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="310" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="310" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="109.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="310" y="109.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-ARTIFACT-DELIVERY-CONSUMER" data-parent=""><title>HomelabArtifactSupply::Approved OCI delivery::Runtime / image builder</title>
+<g transform="translate(1040 414)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 316 125" width="316" height="125"><title>HomelabArtifactSupply::Approved OCI delivery::Runtime / image builder</title><rect class="diagram-card-outline" x=".75" y=".75" width="314.5" height="123.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Runtime / image builder</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ArtifactConsumer</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-ARTIFACT-DELIVERY-CANDIDATE" data-kind="dependency" data-from="HL-ARTIFACT-DELIVERY-BUILD" data-to="HL-ARTIFACT-DELIVERY-REGISTRY"><title>HomelabArtifactSupply::Approved OCI delivery::Publish candidate within push scope</title><polyline class="relationship-line" points="341,173 1040,173 "/>
+<text x="690" y="146" class="relationship-label">Publish candidate within push scope</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-ARTIFACT-DELIVERY-PULL" data-kind="dependency" data-from="HL-ARTIFACT-DELIVERY-CONSUMER" data-to="HL-ARTIFACT-DELIVERY-REGISTRY"><title>HomelabArtifactSupply::Approved OCI delivery::Pull exact digest within read scope</title><polyline class="relationship-line" points="1197,414 1197,235 "/>
+<text x="1180" y="329" class="relationship-label">Pull exact digest within read scope</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-ARTIFACT-DELIVERY-SELECTION" data-kind="dependency" data-from="HL-ARTIFACT-DELIVERY-CONSUMER" data-to="HL-ARTIFACT-DELIVERY-RECONCILER"><title>HomelabArtifactSupply::Approved OCI delivery::Uses accepted target revision</title><polyline class="relationship-line" points="1040,475 852,475 "/>
+<text x="948" y="451" class="relationship-label">Uses accepted target revision</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-ARTIFACT-DELIVERY-AUTHORITY" data-kind="dependency" data-from="HL-ARTIFACT-DELIVERY-RECONCILER" data-to="HL-ARTIFACT-DELIVERY-RELEASE"><title>HomelabArtifactSupply::Approved OCI delivery::Uses scoped release acceptance</title><polyline class="relationship-line" points="543,478 341,478 "/>
+<text x="445" y="452" class="relationship-label">Uses scoped release acceptance</text></g>
+</svg>

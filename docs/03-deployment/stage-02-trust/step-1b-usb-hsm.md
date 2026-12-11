@@ -33,9 +33,9 @@ flowchart TB
       end
       A ~~~ B
     end
-    Custody["Offline recovery custody<br/>Original keys and device-specific backups"]
-    Network ~~~ Custody
   end
+  Custody["Offline recovery custody<br/>Original keys and device-specific backups"]
+  T0 ~~~ Custody
   classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
   classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
   classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
@@ -58,6 +58,8 @@ The host boundaries show `proxmox_node_name` and host-local USB mappings: device
 question here, so `pve01` and `pve02` remain explicit in a dotted placement group.
 Only the guest NICs attach to `cryptography`; the physical hosts and USB devices are not that network.
 This view adds no signing application, key replication or VIP; shared transport is selected at action 2.
+Compare the [USB HSM architecture view](../../../architecture/generated/trust/HomelabUsbHsm.svg)
+for provider access choices and the two independent recovery responsibilities.
 
 **First installation:** select custody at Stage 2 action 1; prepare the issuer through
 [actions 2-9](README.md#step-2-initialize-the-issuer-inputs), then execute this option

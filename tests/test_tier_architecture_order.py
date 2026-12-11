@@ -40,7 +40,9 @@ class ArchitectureOrder(TierRepositoryTestCase):
         self.assertEqual(len(exchanges), 2)
         tunnel, cache = exchanges
         self.assertIn("CONNECT source:443", tunnel)
-        self.assertIn("No payload caching or scanning", tunnel)
+        self.assertIn("No payload caching, interception or scanning", tunnel)
+        for failure in ("Connection failed", "Source TLS rejected", "Publisher verification failed"):
+            self.assertIn(f"else {failure}", tunnel)
         self.assertNotIn("Return cached response", tunnel)
         self.assertIn("Fresh eligible cache hit", cache)
         self.assertIn("Return cached response", cache)

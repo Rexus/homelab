@@ -39,9 +39,9 @@ flowchart BT
       end
       Secrets ~~~ Issuers
     end
-    Root["Offline root / recovery custody<br/>Authorized ceremony; no network route"]
-    Root -. Signed intermediate certificates .-> Online
   end
+  Root["Offline root / recovery custody<br/>Authorized ceremony; no network route"]
+  Root -. Signed intermediate certificates .-> Online
   T0 ~~~ T1 ~~~ T2
   classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
   classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626

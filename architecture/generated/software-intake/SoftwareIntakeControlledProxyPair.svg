@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1300 850" role="img" aria-labelledby="title" data-view-id="controlled-proxy-pair">
 <title id="title">Stage 1 | Software Intake reference deployment</title>
-<metadata>renderer=skyview-svg-12; source-sha256=d133b28ac59aeb175446232221393b4f42c3653e9654d1e2d2e9c911a2f3735a; view-sha256=7563e56d5ed187d795ad841d1c7b30df5886de8b3e921b2a636bd2a1d78b4959</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=f4929d28007a95f4a3882d26d821e6f6cbf7bd627bf5c1e5b1bc9d065e6ca319; view-sha256=7563e56d5ed187d795ad841d1c7b30df5886de8b3e921b2a636bd2a1d78b4959</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

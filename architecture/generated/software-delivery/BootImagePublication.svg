@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1240 515" role="img" aria-labelledby="title" data-view-id="delivery-boot-image-publication">
+<title id="title">Development | Optional bootable image publication</title>
+<metadata>renderer=skyview-svg-12; source-sha256=b132dc6f07248168228924212ccf9574d09758c1a067111b8ab91ce36cff1643; view-sha256=dac566d28ebb36e2afbb623eb71048e40e1a543e3a7138e2135aa20bed1a1337</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1240" height="515" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="construction" data-boundary-kind="group" data-parent=""><title>Layout annotation: Tier 0 image build and controller handoff</title>
+<rect x="445" y="61" width="750" height="179" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="820" y="84" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 0 image build and controller handoff</text></g>
+<g data-model="HL-DELIVERY-REFERENCE-BOOT-IMAGE-BUILDER" data-parent="construction"><title>HomelabDeliveryReferenceConfigurations::Boot image publication::rhel-10-immu-tmpl builder</title>
+<g transform="translate(475 100)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 255 100" width="255" height="100"><title>HomelabDeliveryReferenceConfigurations::Boot image publication::rhel-10-immu-tmpl builder</title><rect class="diagram-card-paper" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H250.5 A3 3 0 0 1 253.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">rhel-10-immu-tmpl builder</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: BootImageBuilder</text><path d="M1 59 H254" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">The Tier 0 image-build reference is a</text></svg></g></g>
+<g data-model="HL-DELIVERY-REFERENCE-BOOT-IMAGE-BUNDLE" data-parent="construction"><title>HomelabDeliveryReferenceConfigurations::Boot image publication::qcow2, SHA-256, publication.yml</title>
+<g transform="translate(895 100)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 255 100" width="255" height="100"><title>HomelabDeliveryReferenceConfigurations::Boot image publication::qcow2, SHA-256, publication.yml</title><rect class="diagram-card-paper" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H250.5 A3 3 0 0 1 253.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">qcow2, SHA-256, publication.yml</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: BootImagePublicationBundle</text><path d="M1 59 H254" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">The controller receives a disk, checksum</text></svg></g></g>
+<g data-boundary="publication" data-boundary-kind="group" data-parent=""><title>Layout annotation: Tier 0 template publication authority</title>
+<rect x="445" y="307" width="750" height="178" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="820" y="330" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 0 template publication authority</text></g>
+<g data-model="HL-DELIVERY-REFERENCE-BOOT-IMAGE-PUBLISHER" data-parent="publication"><title>HomelabDeliveryReferenceConfigurations::Boot image publication::Protected template publisher</title>
+<g transform="translate(895 345)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 255 100" width="255" height="100"><title>HomelabDeliveryReferenceConfigurations::Boot image publication::Protected template publisher</title><rect class="diagram-card-outline" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Protected template publisher</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">PlatformLogicalArchitecture::Infras…</text></svg></g></g>
+<g data-model="HL-DELIVERY-REFERENCE-BOOT-IMAGE-TEMPLATE" data-parent="publication"><title>HomelabDeliveryReferenceConfigurations::Boot image publication::Separate Proxmox template</title>
+<g transform="translate(475 345)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 255 100" width="255" height="100"><title>HomelabDeliveryReferenceConfigurations::Boot image publication::Separate Proxmox template</title><rect class="diagram-card-paper" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H250.5 A3 3 0 0 1 253.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Separate Proxmox template</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: PublishedBootableTemplate</text><path d="M1 59 H254" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">The approved published guest image is a</text></svg></g></g>
+<g data-model="HL-DELIVERY-REFERENCE-BOOT-IMAGE-BASE" data-parent=""><title>HomelabDeliveryReferenceConfigurations::Boot image publication::Accepted bootc image</title>
+<g transform="translate(55 100)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 255 100" width="255" height="100"><title>HomelabDeliveryReferenceConfigurations::Boot image publication::Accepted bootc image</title><rect class="diagram-card-paper" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H250.5 A3 3 0 0 1 253.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="253.5" height="98.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Accepted bootc image</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: AcceptedBootcInput</text><path d="M1 59 H254" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">The Tier 1 OCI reference names the</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-REFERENCE-BOOT-IMAGE-REL-DIGEST" data-kind="dependency" data-from="HL-DELIVERY-REFERENCE-BOOT-IMAGE-BUILDER" data-to="HL-DELIVERY-REFERENCE-BOOT-IMAGE-BASE"><title>HomelabDeliveryReferenceConfigurations::Boot image publication::Exact approved bootc digest</title><polyline class="relationship-line" points="475,150 310,150 "/>
+<text x="392" y="133" class="relationship-label">Exact approved bootc digest</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-REFERENCE-BOOT-IMAGE-REL-OUTPUT" data-kind="dependency" data-from="HL-DELIVERY-REFERENCE-BOOT-IMAGE-BUILDER" data-to="HL-DELIVERY-REFERENCE-BOOT-IMAGE-BUNDLE"><title>HomelabDeliveryReferenceConfigurations::Boot image publication::Exports review bundle</title><polyline class="relationship-line" points="730,150 895,150 "/>
+<text x="812" y="133" class="relationship-label">Exports review bundle</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-REFERENCE-BOOT-IMAGE-REL-REVIEW" data-kind="dependency" data-from="HL-DELIVERY-REFERENCE-BOOT-IMAGE-PUBLISHER" data-to="HL-DELIVERY-REFERENCE-BOOT-IMAGE-BUNDLE"><title>HomelabDeliveryReferenceConfigurations::Boot image publication::Reviews disk and catalog</title><polyline class="relationship-line" points="1022,345 1022,200 "/>
+<text x="1132" y="272" class="relationship-label">Reviews disk and catalog</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-REFERENCE-BOOT-IMAGE-REL-PUBLICATION" data-kind="dependency" data-from="HL-DELIVERY-REFERENCE-BOOT-IMAGE-PUBLISHER" data-to="HL-DELIVERY-REFERENCE-BOOT-IMAGE-TEMPLATE"><title>HomelabDeliveryReferenceConfigurations::Boot image publication::Registers approved template</title><polyline class="relationship-line" points="895,395 730,395 "/>
+<text x="812" y="378" class="relationship-label">Registers approved template</text></g>
+</svg>

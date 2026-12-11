@@ -6,6 +6,9 @@ Windows integration extends the primary identity model for Windows clients.
 It is an optional compatibility function, not an alternative owner for the
 platform's DNS, PKI or secret-service foundations.
 
+The [identity capability model](../../../../architecture/models/HomelabCapabilityArchitecture.sysml) keeps Windows compatibility optional
+and distinguishes the native support contract from the alternate integration choices below.
+
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":20,"padding":10,"subGraphTitleMargin":{"top":4,"bottom":12}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
 flowchart LR

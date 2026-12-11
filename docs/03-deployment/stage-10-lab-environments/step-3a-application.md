@@ -9,6 +9,11 @@ then choose exposure at Step 4 and collection at Step 5 before recovery.
 
 ## Expected outcome: bounded private application
 
+![Private Lab Application](../../../architecture/generated/service-access/PrivateLabApplication.svg)
+
+**Design view:** The approved private ingress, release and namespace controls apply to this application.
+The deployment figure below identifies the reference inputs and manifests. [SysML source](../../../architecture/models/service-access/HomelabAccessProductArchitecture.sysml).
+
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"nodeSpacing":18,"rankSpacing":18,"padding":10,"subGraphTitleMargin":{"top":6,"bottom":16}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
 flowchart LR

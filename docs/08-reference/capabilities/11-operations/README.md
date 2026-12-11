@@ -11,6 +11,8 @@ remain distinct even when one operator is responsible for all three.
 
 ## Completed design
 
+Review the model-derived [approved signal paths](../../../../architecture/generated/trust-and-evidence/ObservabilitySignalPaths.svg), [protected logging reference](../../../../architecture/generated/trust-and-evidence/ProtectedLoggingReferencePath.svg) and [independent health runtime](../../../../architecture/generated/trust-and-evidence/IndependentHealthRuntime.svg) for the distinct responsibilities shown in the cross-tier operating map.
+
 The map separates routine telemetry from protected security evidence. Follow the
 application telemetry through Tier 1, then the security submissions into Tier 0.
 

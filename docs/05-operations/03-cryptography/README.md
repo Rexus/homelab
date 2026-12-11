@@ -25,6 +25,8 @@ This is the main-path reference selection; use the project's completion records 
 [VM Vault](../../03-deployment/stage-06-secrets/step-1b-vault-vm.md) and
 [optional OpenBao signing](../../03-deployment/stage-06-secrets/step-11b-openbao.md) have separate selections.
 
+Review the model-derived [offline CA ceremony](../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg), [runtime trust path](../../../architecture/generated/service-access/HomelabRuntimeTrust.svg) and [Control application reference placement](../../../architecture/generated/control-services/ControlApplicationReference.svg) for their separate trust, publication and Vault roles.
+
 **Design:** [Cryptography](../../08-reference/capabilities/08-cryptography/README.md),
 [certificate authorities](../../08-reference/capabilities/08-cryptography/01-certificate-authority.md)
 and [Secrets](../../08-reference/capabilities/08-cryptography/08-secrets.md).

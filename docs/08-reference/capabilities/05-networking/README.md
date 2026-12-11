@@ -19,6 +19,11 @@ The connected platform distinguishes published application traffic, service
 dependencies, controlled egress and privileged administration. Each connection
 below represents a named endpoint contract, not access to an entire zone.
 
+The [Shared Platform Providers view](../../../../architecture/generated/platform/SharedPlatformProviders.svg) locates the guest-attachment role.
+The [network-admission requirement](../../../../architecture/models/platform/HomelabNetworkPolicy.sysml) gates each new connection with an
+explicit route, listener and firewall rule. This topology summarizes the zones and
+boundaries without establishing site wiring or application reachability.
+
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":32,"padding":8,"subGraphTitleMargin":{"top":4,"bottom":12}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
 flowchart LR
@@ -111,6 +116,11 @@ logical networks without making their policies or failure domains identical.
 - [References](#references)
 
 ## Service reachability and publication
+
+The [Public Edge Reference Deployment view](../../../../architecture/generated/service-access/PublicEdgeReference.svg) models a selected service
+listener and verified origin TLS. The [Private Control API Endpoint view](../../../../architecture/generated/platform/HomelabPrivateApiEndpoint.svg)
+models the separate management-to-Control path. The policy summary below explains connection
+initiation, established replies, and explicitly approved services.
 
 Publication exposes a deliberately selected application interface. It is separate
 from installing software or approving a release. A deployed backend can remain

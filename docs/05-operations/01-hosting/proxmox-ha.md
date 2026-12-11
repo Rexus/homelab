@@ -157,6 +157,10 @@ record after migration and inspect its Terraform preview for unexpected replacem
 
 <a id="figure-fenced-recovery"></a>
 
+The [platform realization model](../../../architecture/models/platform/PlatformProductArchitecture.sysml) requires safe fencing and the complete
+resource set before another host can restart the guest. The figure below shows what to check
+before and after that transfer.
+
 ```mermaid
 %%{init: {"fontFamily":"Arial, sans-serif","flowchart":{"nodeSpacing":12,"rankSpacing":18,"padding":8,"subGraphTitleMargin":{"top":4,"bottom":16}},"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px"},"sequence":{"actorFontSize":14,"messageFontSize":14,"noteFontSize":14}}}%%
 sequenceDiagram

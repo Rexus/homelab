@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 import yaml
 
 from tier_repo_test_support import UPSTREAM
-from test_tier_diagrams import FIGURES, IDENTITY_SVG, LOGGING_SVG, figure_sources
+from test_tier_diagrams import FIGURES, IDENTITY_SVG, LOGGING_SVG, SIGNAL_SVG, figure_sources
 
 
 DOCS = UPSTREAM / "docs"
@@ -145,6 +145,34 @@ class DeploymentViews(unittest.TestCase):
             self.assertEqual(edge.get("data-kind"), "dependency")
             self.assertEqual(edge.get("data-to"), node.get("data-model"))
 
+    def test_trust_companion_mermaid_keeps_custody_outside_tier_zero(self):
+        capability = "08-reference/capabilities/08-cryptography"
+        figures = {
+            f"{capability}/01-certificate-authority.md": "Root",
+            f"{capability}/06-vault-seal.md": "Custody",
+            f"{capability}/README.md": "Root",
+            "03-deployment/stage-02-trust/step-1b-usb-hsm.md": "Custody",
+            "03-deployment/stage-06-secrets/step-11b-openbao.md": "Custody",
+            "03-deployment/stage-06-secrets/step-1b-vault-vm.md": "Recovery",
+        }
+        for relative, role in figures.items():
+            with self.subTest(guide=relative):
+                diagram = FENCES.search((DOCS / relative).read_text(encoding="utf-8")).group(1)
+                groups = []
+                declared = False
+                for line in diagram.splitlines():
+                    statement = line.strip()
+                    group = re.match(r"subgraph\s+(\w+)\[", statement)
+                    if group:
+                        groups.append(group[1])
+                    elif statement == "end":
+                        groups.pop()
+                    elif statement.startswith(role + "["):
+                        self.assertNotIn("T0", groups)
+                        declared = True
+                self.assertTrue(declared)
+                self.assertFalse(groups)
+
     def test_logging_layout_separates_intake_nas_backup_and_offline_custody(self):
         svg = ET.parse(LOGGING_SVG).getroot()
         namespace = {'svg': 'http://www.w3.org/2000/svg'}
@@ -276,8 +304,8 @@ class DeploymentViews(unittest.TestCase):
         self.assertEqual(len(urls), 2)
         for source, target in (('Ingress', 'Service'), ('Service', 'IdP')):
             self.assertIsNotNone(svg.find(f".//svg:path[@data-from='{source}'][@data-to='{target}']", namespace))
-        self.assertEqual(figure_sources(DOCS / '03-deployment/stage-05-identity/README.md')[1],
-                         IDENTITY_SVG.read_text())
+        self.assertIn(IDENTITY_SVG.read_text(),
+                      figure_sources(DOCS / '03-deployment/stage-05-identity/README.md'))
         offline_ids = {element.get('id') for element in nodes['Recovery'].iter() if element.get('id')}
         for path in svg.findall('.//svg:path[@data-from]', namespace):
             self.assertNotIn(path.get('data-from'), offline_ids)
@@ -296,6 +324,13 @@ class DeploymentViews(unittest.TestCase):
         node = ET.fromstring(code).find(".//{http://www.w3.org/2000/svg}g[@id='Added']")
         self.assertEqual(node.get('class'), 'group')
 
+    @staticmethod
+    def visible_guest_labels(figure):
+        if figure.startswith('<svg'):
+            return '\n'.join(''.join(label.itertext()) for label in
+                             ET.fromstring(figure).iter('{http://www.w3.org/2000/svg}text'))
+        return '\n'.join(re.findall(r'\["([^"\n]+)"\]', figure))
+
     def test_operating_reference_aggregates_keep_the_owned_guest_names(self):
         cases = (
             ("01-hosting/kubernetes-and-labs.md", 0, "tier-0", ("talos_control_plane", "cluster_endpoint")),
@@ -308,8 +343,7 @@ class DeploymentViews(unittest.TestCase):
         for relative, index, tier, selected in cases:
             with self.subTest(page=relative):
                 code = figure_sources(DOCS / "05-operations" / relative)[index]
-                guest_labels = (" ".join(ET.fromstring(code).itertext()) if code.startswith('<svg')
-                                else "\n".join(re.findall(r'\["([^"\n]+)"\]', code)))
+                guest_labels = self.visible_guest_labels(code)
                 groups = inventory_groups(tier)
                 for name in guest_names({key: groups[key] for key in selected}):
                     matches = re.findall(rf"(?<![\w-]){re.escape(name)}(?![\w-])", guest_labels)
@@ -318,7 +352,9 @@ class DeploymentViews(unittest.TestCase):
     def test_identity_replica_views_match_the_product_defaults(self):
         defaults = yaml.safe_load((UPSTREAM /
             "tier-0/ansible/roles/control_applications/defaults/main.yml").read_text())
-        stage = ' '.join(ET.fromstring(figure_sources(DOCS / '03-deployment/stage-05-identity/README.md')[1]).itertext())
+        guide = DOCS / '03-deployment/stage-05-identity/README.md'
+        self.assertIn('../../08-reference/diagrams/identity-operations.svg', guide.read_text())
+        stage = ' '.join(ET.parse(IDENTITY_SVG).getroot().itertext())
         operation = ' '.join(ET.parse(IDENTITY_SVG).getroot().itertext())
         for code in (stage, operation):
             self.assertIn(f'PostgreSQL x{defaults["control_applications_database_instances"]}', code)
@@ -382,10 +418,9 @@ class DeploymentViews(unittest.TestCase):
         # Each row expands an actual input/inventory selection, not a second guest catalogue.
         cases = [
             ("stage-03-logging/README.md", 1, "tier-0", "syslog", ["foundation_logging"]),
-            ("stage-02-trust/README.md", 0, "tier-0", "foundation",
-             ["issuing_ca", "identity_primary", "identity_replicas"]),
+            ("stage-02-trust/README.md", 0, "tier-0", "foundation", ["issuing_ca"]),
             ("stage-02-trust/step-1b-usb-hsm.md", 0, "tier-0", "hsm", ["hsm_gateways"]),
-            ("stage-05-identity/README.md", 0, "tier-0", "foundation",
+            ("stage-05-identity/README.md", 1, "tier-0", "foundation",
              ["issuing_ca", "identity_primary", "identity_replicas"]),
             ("stage-04-kubernetes/README.md", 0, "tier-0", "kubernetes", ["talos_control_plane"]),
             ("stage-06-secrets/step-1b-vault-vm.md", 0, "tier-0", "vault", ["vault"]),
@@ -397,7 +432,7 @@ class DeploymentViews(unittest.TestCase):
             ("stage-09-development/step-14b-podman-runner.md", 0, "tier-1", "podman-runner", ["podman_runner"]),
             ("stage-09-development/step-15b-image-based-linux.md", 0, "tier-0", "immutable-template",
              ["immutable_template_builders"]),
-            ("stage-07-delivery/procedures/edge-proxy.md", 0, "tier-2", "edge", ["edge_load_balancers"]),
+            ("stage-07-delivery/procedures/edge-proxy.md", 1, "tier-2", "edge", ["edge_load_balancers"]),
             ("stage-10-lab-environments/README.md", 0, "tier-2", "kubernetes", ["talos_control_plane"]),
             ("stage-10-lab-environments/README.md", 0, "tier-2", "lab", ["lab"]),
             ("stage-10-lab-environments/README.md", 0, "tier-0", "infrastructure-runner", ["infrastructure_runner"]),
@@ -411,15 +446,21 @@ class DeploymentViews(unittest.TestCase):
                 selections.setdefault((relative, index), set()).update(hosts)
                 inputs = (UPSTREAM / tier / f"terraform/deployments/{setup}/terraform.tfvars.example").read_text()
                 self.assertTrue(hosts)
+                labels = self.visible_guest_labels(code) if code.startswith('<svg') else code
+                directory_guests = guest_names({key: groups[key] for key in selected if key.startswith("identity_")})
                 for name in hosts:
-                    self.assertRegex(inputs, rf'(?m)^\s*(?:"{re.escape(name)}"|{re.escape(name)})\s*=\s*\{{')
-                    self.assertEqual(len(re.findall(rf"(?<![\w-]){re.escape(name)}(?![\w-])", code)), 1,
+                    # Stage 2 creates the issuer. Stage 5 selects the commented FreeIPA pair.
+                    staged = r"#\s*" if relative.startswith("stage-05-identity/") and name in directory_guests else ""
+                    self.assertRegex(inputs, rf'(?m)^\s*{staged}(?:"{re.escape(name)}"|{re.escape(name)})\s*=\s*\{{')
+                    self.assertEqual(len(re.findall(rf"(?<![\w-]){re.escape(name)}(?![\w-])", labels)), 1,
                                      f"{relative}: one depicted instance per guest key: {name}")
                 self.assertIn(f"Tier {tier[-1]}", code)
-        all_hosts = set().union(*(guest_names(inventory_groups(f"tier-{tier}")) for tier in range(3)))
+        all_hosts = set().union(*(guest_names({name: group for name, group in inventory_groups(f"tier-{tier}").items()
+                                             if name != "hypervisors"}) for tier in range(3)))
         for (relative, index), selected in selections.items():
             code = figure_sources(DOCS / "03-deployment" / relative)[index]
-            drawn = {name for name in all_hosts if re.search(rf"(?<![\w-]){re.escape(name)}(?![\w-])", code)}
+            labels = self.visible_guest_labels(code) if code.startswith('<svg') else code
+            drawn = {name for name in all_hosts if re.search(rf"(?<![\w-]){re.escape(name)}(?![\w-])", labels)}
             self.assertEqual(drawn, selected, relative)
 
     def test_application_installers_are_not_confused_with_owned_gitops_starters(self):
@@ -465,7 +506,10 @@ class DeploymentViews(unittest.TestCase):
             'data-prepper': 'observability_prepper_replicas',
             'opensearch': 'observability_search_replicas',
         }
-        svg = ET.fromstring(pictures[1])
+        guide = DOCS / '03-deployment/stage-08-observability/README.md'
+        self.assertIn('../../08-reference/diagrams/signal-pipelines.svg', guide.read_text())
+        self.assertIn('../../../architecture/generated/trust-and-evidence/ObservabilitySignalPaths.svg', guide.read_text())
+        svg = ET.parse(SIGNAL_SVG).getroot()
         for name, key in expected_counts.items():
             match = next(node for node in svg.iter() if node.get('data-replicas') and name in ''.join(node.itertext()))
             self.assertEqual(int(match.get('data-replicas')), inputs[key])

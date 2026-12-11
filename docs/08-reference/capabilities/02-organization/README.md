@@ -32,6 +32,11 @@ flowchart LR
 *Figure 1 - Applications consume scoped shared interfaces. The dashed link aggregates supporting identity,
 trust and evidence contracts; the group is functional, not a common runtime or ownership boundary.*
 
+[Shared platform providers](../../../../architecture/generated/platform/SharedPlatformProviders.svg)
+shows the reusable resources. The [native access contract](../../../../architecture/models/service-access/HomelabServiceAccess.sysml)
+and [trust and evidence](../../../../architecture/models/trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml)
+define admission, ownership and the separate protected handoffs.
+
 ## Contents
 
 - [Responsibilities](#responsibilities)

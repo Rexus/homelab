@@ -54,6 +54,10 @@ This operator-selected example uses the existing `idm-1` and `idm-2` directory m
 on separate hosts, with a third eligible host retaining recovery capacity. The local HA inputs
 maintain one negative resource-affinity rule for the pair.
 
+The [Identity Reference Deployment view](../../../../architecture/generated/control-services/IdentityReferenceDeployment.svg) shows the selected directory pair
+and connection fallback. The [Three-Host Placement view](../../../../architecture/generated/HomelabThreeHostPlacement.svg) covers physical
+failure domains; the two figures here illustrate example placement before and after a loss.
+
 ```mermaid
 %%{init: {"theme":"base","fontFamily":"Arial, sans-serif","flowchart":{"nodeSpacing":12,"rankSpacing":18,"padding":8,"subGraphTitleMargin":{"top":4,"bottom":16}},"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px","lineColor":"#627581","edgeLabelBackground":"#f8fafc"}}}%%
 flowchart LR

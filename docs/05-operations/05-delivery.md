@@ -11,6 +11,10 @@ Tier 1 Flux owns selected Kubernetes platform services and application reconcili
 approves/promotes application Git; external authorized maintenance advances platform revisions and
 repairs Flux independently. Terraform/Ansible retain infrastructure and non-Kubernetes services.
 
+Review [accepted artifact supply](../../architecture/generated/software-delivery/ApprovedArtifactDelivery.svg)
+for candidate publication and exact-digest retrieval. The [native change workflow](../../architecture/models/change-management/HomelabChangeFunctionalArchitecture.sysml)
+preserves the last accepted revision on denial and resumes through the approved writer after recovery.
+
 <a id="figure-delivery-operating-scope"></a>
 
 ```mermaid
@@ -91,6 +95,8 @@ and infrastructure authority; Argo CD/direct Spinnaker and standalone GitLab rem
 - [Choose another task](#choose-another-task)
 
 ## Find the owner
+
+Use the [Tier 1 delivery authority view](../../architecture/generated/software-delivery/TierOneDeliveryAuthority.svg) for source and runtime ownership, the [GitLab placement view](../../architecture/generated/software-delivery/GitLabReferencePlacement.svg) for development data, and the [Spinnaker recovery view](../../architecture/generated/software-delivery/SpinnakerRuntimeAndRecovery.svg) for application state and file backups.
 
 | Scope | Inputs / owner |
 | --- | --- |

@@ -11,6 +11,10 @@ Hosts use directory authority directly; applications use an identity provider
 (IdP) and retain their own permission mappings. The IdP depends on the directory,
 which remains outside the cluster it helps administrators access.
 
+The [Identity Reference Deployment view](../../../../architecture/generated/control-services/IdentityReferenceDeployment.svg) connects the Stage 5 FreeIPA
+VMs, Keycloak and its verified TLS database path. The overview below also shows sign-in roles and
+network rules. The [service-access model](../../../../architecture/models/service-access/HomelabServiceAccess.sysml) owns local authorization.
+
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"nodeSpacing":12,"rankSpacing":20,"padding":8,"subGraphTitleMargin":{"top":4,"bottom":28}},"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px","lineColor":"#627581","edgeLabelBackground":"#f8fafc"},"fontFamily":"Arial, sans-serif"}}%%
 flowchart LR
@@ -121,6 +125,10 @@ remains the source for users and groups. **Identity brokering** instead delegate
 authentication to another IdP, such as an upstream OIDC or SAML provider. [4]
 
 ## Service access
+
+The [native service-access contract](../../../../architecture/models/service-access/HomelabServiceAccess.sysml)
+separates route admission, fresh login, directory lookup and operation authorization.
+Keep the sequence below for the human login and its message order.
 
 Published services expose named application endpoints. For an OpenID Connect (OIDC)-capable
 service, the IdP uses directory authority and the service applies

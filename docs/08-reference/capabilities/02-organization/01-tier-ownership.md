@@ -31,6 +31,11 @@ block-beta
 
 *Figure 1 - Tiers own their resources and state; shared automation supports each tier without taking ownership.*
 
+Review tier responsibilities in [System Overall](../../../../architecture/generated/HomelabSystemOverall.svg)
+and VM request authority in [Delegated provisioning](../../../../architecture/generated/platform/DelegatedProvisioning.svg).
+The [native state-custody and guest-baseline requirements](../../../../architecture/models/HomelabSystemSpecification.sysml)
+govern the writer and the protected settings.
+
 ## Table of contents
 
 - [Tier meanings](#tier-meanings)

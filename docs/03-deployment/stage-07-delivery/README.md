@@ -10,6 +10,8 @@ Kubernetes platform services. Stage 8 Observability and Stage 9 GitLab/runners r
 
 ## Expected outcome: delivery runtime
 
+The [Tier 1 delivery authority view](../../../architecture/generated/software-delivery/TierOneDeliveryAuthority.svg) shows the bootstrap, platform and application source ownership for the runtime below.
+
 ![Tier 1 node VMs, independent Flux and Spinnaker](../../08-reference/diagrams/platform-cluster-runtime.svg)
 
 **IaC:** *Figure: Three starter node VMs provide Tier 1 Kubernetes. Independent Flux owns selected

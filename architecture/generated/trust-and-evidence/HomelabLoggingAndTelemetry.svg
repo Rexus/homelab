@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1300 655" role="img" aria-labelledby="title" data-view-id="logging-and-telemetry">
+<title id="title">Operations | Evidence, telemetry and recovery</title>
+<metadata>renderer=skyview-svg-12; source-sha256=29eb92aa2ff1a0e9efea34f6e2ce89246a2ac2cf4248977e66d79b44a5c82f65; view-sha256=8f1af1b88ec57af6b3a027f21120c09ca576cb410d8eadb1fb4209af4cd731e6</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1300" height="655" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="services-tier" data-boundary-kind="tier" data-parent=""><title>Layout annotation: Tier 1 · Approved query copies</title>
+<rect x="22" y="51" width="1251" height="202" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="647.5" y="74" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 1 · Approved query copies</text></g>
+<g data-model="HL-TELEMETRY" data-parent="services-tier"><title>HomelabCapabilityArchitecture::OperationsAndRecovery::Operational telemetry</title>
+<g transform="translate(81 106)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 109" width="310" height="109"><title>HomelabCapabilityArchitecture::OperationsAndRecovery::Operational telemetry</title><rect class="diagram-card-paper" x=".75" y=".75" width="308.5" height="107.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H305.5 A3 3 0 0 1 308.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="308.5" height="107.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Operational telemetry</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: OperationalTelemetry</text><path d="M1 59 H309" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">tier : HomelabLogicalArchitecture::TierKind =…</text><rect class="diagram-card-port" x="1" y="52" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="304" y="52" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-boundary="control-tier" data-boundary-kind="tier" data-parent=""><title>Layout annotation: Tier 0 · Original evidence and independent operations</title>
+<rect x="22" y="326" width="1251" height="265" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="647.5" y="349" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 0 · Original evidence and independent operations</text></g>
+<g data-model="HL-PROTECTED-LOGGING" data-parent="control-tier"><title>HomelabCapabilityArchitecture::OperationsAndRecovery::Protected logging</title>
+<g transform="translate(81 423)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 130" width="310" height="130"><title>HomelabCapabilityArchitecture::OperationsAndRecovery::Protected logging</title><rect class="diagram-card-paper" x=".75" y=".75" width="308.5" height="128.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H305.5 A3 3 0 0 1 308.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="308.5" height="128.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Protected logging</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProtectedLogging</text><path d="M1 59 H309" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">tier : HomelabLogicalArchitecture::TierKind =…</text></svg></g></g>
+<g data-model="HL-RECOVERY" data-parent="control-tier"><title>HomelabCapabilityArchitecture::OperationsAndRecovery::Recovery</title>
+<g transform="translate(556 423)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 321 130" width="321" height="130"><title>HomelabCapabilityArchitecture::OperationsAndRecovery::Recovery</title><rect class="diagram-card-paper" x=".75" y=".75" width="319.5" height="128.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H316.5 A3 3 0 0 1 319.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="319.5" height="128.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Recovery</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: BackupRecovery</text><path d="M1 59 H320" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">tier : HomelabLogicalArchitecture::TierKind =…</text></svg></g></g>
+<g data-model="HL-INDEPENDENT-HEALTH" data-parent="control-tier"><title>HomelabCapabilityArchitecture::OperationsAndRecovery::Independent health</title>
+<g transform="translate(904 423)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 318 130" width="318" height="130"><title>HomelabCapabilityArchitecture::OperationsAndRecovery::Independent health</title><rect class="diagram-card-paper" x=".75" y=".75" width="316.5" height="128.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H313.5 A3 3 0 0 1 316.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="316.5" height="128.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independent health</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: IndependentHealth</text><path d="M1 59 H317" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">tier : HomelabLogicalArchitecture::TierKind =…</text><path d="M1 92 H317" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="106" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="120" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">heartbeat : DetectorHeartbeatOutput</text><rect class="diagram-card-port" x="1" y="114.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="312" y="114.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="82.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="312" y="82.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TELEMETRY-COPIES" data-kind="dependency" data-from="HL-TELEMETRY" data-to="HL-PROTECTED-LOGGING"><title>HomelabCapabilityArchitecture::OperationsAndRecovery::Approved query copies</title><polyline class="relationship-line" points="240,215 240,423 "/>
+<text x="383" y="285" class="relationship-label">Approved query copies</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-RECOVERY-EVIDENCE" data-kind="dependency" data-from="HL-RECOVERY" data-to="HL-PROTECTED-LOGGING"><title>HomelabCapabilityArchitecture::OperationsAndRecovery::Independent protected copy</title><polyline class="relationship-line" points="556,478 391,478 "/>
+<text x="475" y="442" class="relationship-label">Independent protected copy</text></g>
+</svg>

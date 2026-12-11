@@ -6,6 +6,8 @@ These are distinct functions even when one product exposes several interfaces.
 
 ## Service arrangement
 
+The [GitLab placement view](../../../../architecture/generated/software-delivery/GitLabReferencePlacement.svg) shows the source and data services. The [build execution view](../../../../architecture/generated/software-delivery/BuildExecutionBoundaries.svg) shows general runner placement and the optional Tier 0 trusted runner.
+
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"nodeSpacing":20,"rankSpacing":24,"padding":12},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
 flowchart BT
@@ -80,6 +82,10 @@ not merely this runner installation. A source-control deployment is not a provis
 - [Realization](#realization)
 
 ## Build-job communication
+
+The [build execution view](../../../../architecture/generated/software-delivery/BuildExecutionBoundaries.svg) identifies the manager and job pods used by this sequence.
+
+The [native job lifecycle](../../../../architecture/models/software-delivery/HomelabDeliveryReferenceBehavior.sysml) models the authorized path, result reporting and cleanup.
 
 The runner manager controls job-pod lifecycle. The job receives only its selected
 source and artifact access; the manager's Kubernetes permissions are not job credentials.

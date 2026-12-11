@@ -5,6 +5,10 @@ The controller and recovery path remain available independently of hosted platfo
 
 <a id="figure-1-network-commissioning-path"></a>
 
+The [native network-admission requirement](../../../../architecture/models/platform/HomelabNetworkPolicy.sysml) supplies the acceptance boundary
+for UniFi rules. This setup example describes zone membership; the procedure applies a
+new-connection permission only after approving the exact source, destination and listener.
+
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"nodeSpacing":20,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":4,"bottom":12}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
 flowchart TB

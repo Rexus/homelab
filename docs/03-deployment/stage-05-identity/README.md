@@ -9,6 +9,11 @@ FreeIPA on dedicated VMs; the accepted Tier 0 Kubernetes platform hosts the iden
 
 ## Expected outcome: directory authority
 
+![Identity Reference Deployment](../../../architecture/generated/control-services/IdentityReferenceDeployment.svg)
+
+**Design view:** FreeIPA directory members support the Control KaaS sign-in path.
+The deployment figure below identifies the existing issuer on its own network. [SysML source](../../../architecture/models/control-services/IdentityProductArchitecture.sysml).
+
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"nodeSpacing":12,"rankSpacing":2,"padding":8,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
 flowchart TB

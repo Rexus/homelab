@@ -16,6 +16,8 @@ and its registry destination are accepted. This adds host-image lifecycle, not a
 
 ## Expected outcome: initial image publication (3a)
 
+The [boot image publication view](../../../architecture/generated/software-delivery/BootImagePublication.svg) follows the accepted bootc digest through the builder, reviewed bundle and separate Proxmox template.
+
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":16,"padding":8,"subGraphTitleMargin":{"top":8,"bottom":16}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
 flowchart TB

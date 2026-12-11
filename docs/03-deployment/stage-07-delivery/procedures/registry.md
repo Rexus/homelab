@@ -18,6 +18,8 @@ entry to the approved platform root; preserve Spinnaker's separate `platform/del
 
 ## Expected outcome: independent Harbor registry (8a)
 
+The [Harbor registry reference view](../../../../architecture/generated/software-delivery/HarborRegistryReference.svg) shows the components behind the private HTTPS endpoint and the separate persisted state.
+
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"nodeSpacing":18,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
 flowchart LR
@@ -73,7 +75,8 @@ The chart supplies no Dragonfly deployment or independent backup service.
 The cluster variant uses [clusters/tier1/platform/artifact-registry/](../../../../tier-1/clusters/tier1/platform/artifact-registry);
 the integrated source-control variant uses the selected source-control deployment.
 
-**Design:** [artifact supply options A-C](../../../08-reference/capabilities/10-delivery/01-artifact-supply.md).
+**Design:** [OCI publication, release authority and exact pull](../../../../architecture/generated/software-delivery/ApprovedArtifactDelivery.svg)
+and [artifact supply options A-C](../../../08-reference/capabilities/10-delivery/01-artifact-supply.md).
 **Prerequisites:** approved runtime, storage, TLS/DNS, identity policy and retained
 bootstrap artifacts. **Owner:** Tier 1. The
 [native delivery installer](delivery-installer.md) supplies pinned official Harbor

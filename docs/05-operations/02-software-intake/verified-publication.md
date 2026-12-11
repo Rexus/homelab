@@ -6,45 +6,14 @@ the [design](../../08-reference/capabilities/07-software-intake/01-verification.
 
 <a id="figure-reference-verified-publication"></a>
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"nodeSpacing":12,"rankSpacing":4,"padding":8,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-flowchart LR
-  subgraph T1["Tier 1"]
-    subgraph DMZ["Delivery Edge Network / delivery_edge"]
-      subgraph VM["intake-1 / worker and publication VM"]
-        direction TB
-          Timer["intake.timer<br/>When enabled"]
-          Job["intake.service<br/>Fetch / verify / ClamAV<br/>Gated publication"]
-          Web{{"Nginx / HTTPS listener<br/>GET / HEAD"}}
-          Timer -->|Serialized run| Job
-          OS[("OS disk<br/>Policy / TLS<br/>Scanner definitions")]
-          Data[("scsi1 / /srv/intake<br/>Private work / quarantine<br/>Approved versions / receipts")]
-        Job -->|Read / write<br/>intake state| Data
-        Web -->|Read /public only| Data
-      end
-    end
-  end
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
-  classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
-  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
-  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
-  class VM runtime
-  class Timer,Job services
-  classDef traffic fill:#d8cbb9,stroke:#83715a,color:#352a1e
-  class Web traffic
-  classDef zoneEdge fill:#fff0f3,stroke:#9b4d67,color:#502638
-  class OS,Data data
-  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
-  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
-  class T1 tier1
-  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
-  class DMZ network
-```
+[![Tier 1 intake-1 with scheduled verified publication, private storage, Nginx and the selected reader](../../../architecture/generated/software-intake/VerifiedSoftwarePublication.svg)](../../../architecture/generated/software-intake/VerifiedSoftwarePublication.svg)
 
 *Figure: IaC reference for the optional publication service on `delivery_edge`. One VM owns acquisition,
-gating, HTTPS and its attached local disks; Nginx can serve only approved public content.
-There is no redundant worker.*
+gating, HTTPS and its attached local disks. The optional timer schedules the same worker.
+Nginx serves only the public tree.*
+
+See the [typed publication arrangement](../../../architecture/models/software-intake/SoftwareIntakeProductArchitecture.sysml)
+for acquisition, storage and reader boundaries.
 
 **Owner:** `<prefix>-tier-1`; [VM inputs](../../../tier-1/terraform/deployments/intake/terraform.tfvars.example),
 [policy inputs](../../../tier-1/ansible/group_vars/intake.yml.example),

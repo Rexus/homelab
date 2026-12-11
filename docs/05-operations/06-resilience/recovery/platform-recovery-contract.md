@@ -3,8 +3,13 @@
 Use the Tier 1 recovery entry point on an independent Linux bootstrap or execution host.
 The [platform sequence](platform.md#recovery-sequence) shows the dependency order.
 The retained package supplies Git bundles and artifacts. Native backups supply the selected data.
+The [native recovery and approved-writer contract](../../../../architecture/models/change-management/HomelabChangeFunctionalArchitecture.sysml)
+owns the resumption guard. Compare the [Control write boundaries](../../../../architecture/generated/resilience/HomelabControlWriteCoverage.svg)
+when validating restored state. Keep the sequence for the operator's recovery order.
 
 <a id="figure-automated-platform-recovery"></a>
+
+The model-derived [authorized restore inputs](../../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg) show scoped writer and compatible-copy dependencies. The sequence below retains the approval and retry order.
 
 ```mermaid
 %%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px","lineColor":"#627581","edgeLabelBackground":"#f8fafc"},"flowchart":{"nodeSpacing":16,"rankSpacing":16,"padding":10}}}%%

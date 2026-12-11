@@ -1,0 +1,325 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "independent-health-runtime",
+      "title": "Independent health | Detection and notification",
+      "owner": ".",
+      "subject": "HL-OPS-HEALTH",
+      "presentation": true,
+      "width": 1450,
+      "height": 500,
+      "boundaries": [
+        {
+          "id": "detector",
+          "label": "Tier 0  |  mon-1 reference management VM",
+          "kind": "group",
+          "x": 367,
+          "y": 59,
+          "width": 654,
+          "height": 397
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-OPS-HEALTH-TARGETS",
+          "x": 26,
+          "y": 171,
+          "width": 230,
+          "height": 102
+        },
+        {
+          "element": "HL-OPS-HEALTH-NETDATA",
+          "x": 390,
+          "y": 125,
+          "width": 230,
+          "height": 102,
+          "parent": "detector"
+        },
+        {
+          "element": "HL-OPS-HEALTH-HISTORY",
+          "x": 390,
+          "y": 295,
+          "width": 230,
+          "height": 102,
+          "parent": "detector"
+        },
+        {
+          "element": "HL-OPS-HEALTH-HEART",
+          "x": 733,
+          "y": 125,
+          "width": 262,
+          "height": 102,
+          "parent": "detector"
+        },
+        {
+          "element": "HL-OPS-HEALTH-OBSERVER",
+          "x": 1152,
+          "y": 125,
+          "width": 270,
+          "height": 102
+        },
+        {
+          "element": "HL-OPS-HEALTH-OPERATOR",
+          "x": 1152,
+          "y": 339,
+          "width": 270,
+          "height": 102
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-OPS-HEALTH-R1",
+          "from": "HL-OPS-HEALTH-NETDATA",
+          "to": "HL-OPS-HEALTH-TARGETS",
+          "points": [
+            [
+              390,
+              175
+            ],
+            [
+              317,
+              175
+            ],
+            [
+              317,
+              222
+            ],
+            [
+              256,
+              222
+            ]
+          ],
+          "label": [
+            320,
+            149
+          ]
+        },
+        {
+          "element": "HL-OPS-HEALTH-R2",
+          "from": "HL-OPS-HEALTH-NETDATA",
+          "to": "HL-OPS-HEALTH-HISTORY",
+          "points": [
+            [
+              505,
+              227
+            ],
+            [
+              505,
+              295
+            ]
+          ],
+          "label": [
+            607,
+            260
+          ]
+        },
+        {
+          "element": "HL-OPS-HEALTH-R3",
+          "from": "HL-OPS-HEALTH-HEART",
+          "to": "HL-OPS-HEALTH-NETDATA",
+          "points": [
+            [
+              733,
+              176
+            ],
+            [
+              620,
+              176
+            ]
+          ],
+          "label": [
+            677,
+            149
+          ]
+        },
+        {
+          "element": "HL-OPS-HEALTH-R4",
+          "from": "HL-OPS-HEALTH-HEART",
+          "to": "HL-OPS-HEALTH-OBSERVER",
+          "points": [
+            [
+              995,
+              176
+            ],
+            [
+              1152,
+              176
+            ]
+          ],
+          "label": [
+            1071,
+            149
+          ]
+        },
+        {
+          "element": "HL-OPS-HEALTH-R5",
+          "from": "HL-OPS-HEALTH-NETDATA",
+          "to": "HL-OPS-HEALTH-OPERATOR",
+          "points": [
+            [
+              620,
+              203
+            ],
+            [
+              678,
+              203
+            ],
+            [
+              678,
+              390
+            ],
+            [
+              1152,
+              390
+            ]
+          ],
+          "label": [
+            925,
+            362
+          ]
+        },
+        {
+          "element": "HL-OPS-HEALTH-R6",
+          "from": "HL-OPS-HEALTH-OBSERVER",
+          "to": "HL-OPS-HEALTH-OPERATOR",
+          "points": [
+            [
+              1287,
+              227
+            ],
+            [
+              1287,
+              339
+            ]
+          ],
+          "label": [
+            1287,
+            271
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protected-logging-reference-path",
+      "title": "Protected logging | Retained reference path",
+      "owner": ".",
+      "subject": "HL-OPS-LOG",
+      "presentation": true,
+      "width": 1449,
+      "height": 335,
+      "boundaries": [
+        {
+          "id": "logging",
+          "label": "Tier 0  |  Independent logging VM",
+          "kind": "group",
+          "x": 363,
+          "y": 62,
+          "width": 655,
+          "height": 237
+        },
+        {
+          "id": "nas",
+          "label": "Independent retained evidence",
+          "kind": "group",
+          "x": 1119,
+          "y": 62,
+          "width": 312,
+          "height": 237
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-OPS-LOG-PRODUCERS",
+          "x": 28,
+          "y": 165,
+          "width": 230,
+          "height": 102
+        },
+        {
+          "element": "HL-OPS-LOG-HOST",
+          "x": 386,
+          "y": 165,
+          "width": 230,
+          "height": 102,
+          "parent": "logging"
+        },
+        {
+          "element": "HL-OPS-LOG-DISK",
+          "x": 760,
+          "y": 165,
+          "width": 230,
+          "height": 102,
+          "parent": "logging"
+        },
+        {
+          "element": "HL-OPS-LOG-NAS",
+          "x": 1140,
+          "y": 165,
+          "width": 270,
+          "height": 102,
+          "parent": "nas"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-OPS-LOG-R1",
+          "from": "HL-OPS-LOG-PRODUCERS",
+          "to": "HL-OPS-LOG-HOST",
+          "points": [
+            [
+              258,
+              216
+            ],
+            [
+              386,
+              216
+            ]
+          ],
+          "label": [
+            321,
+            190
+          ]
+        },
+        {
+          "element": "HL-OPS-LOG-R2",
+          "from": "HL-OPS-LOG-HOST",
+          "to": "HL-OPS-LOG-DISK",
+          "points": [
+            [
+              616,
+              216
+            ],
+            [
+              760,
+              216
+            ]
+          ],
+          "label": [
+            688,
+            190
+          ]
+        },
+        {
+          "element": "HL-OPS-LOG-R3",
+          "from": "HL-OPS-LOG-DISK",
+          "to": "HL-OPS-LOG-NAS",
+          "points": [
+            [
+              990,
+              216
+            ],
+            [
+              1140,
+              216
+            ]
+          ],
+          "label": [
+            1062,
+            190
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -357,6 +357,282 @@
           "labelMoved": true
         }
       ]
+    },
+    {
+      "id": "verified-software-publication",
+      "title": "Stage 2 | Verified software publication",
+      "owner": ".",
+      "subject": "HL-VERIFIED-PUBLICATION-REFERENCE",
+      "presentation": true,
+      "width": 1500,
+      "height": 1100,
+      "boundaries": [
+        {
+          "id": "supply",
+          "label": "Tier 2 · external_edge",
+          "kind": "tier",
+          "x": 520,
+          "y": 53,
+          "width": 370,
+          "height": 196
+        },
+        {
+          "id": "publication",
+          "label": "Tier 1 · Verified publication",
+          "kind": "tier",
+          "x": 380,
+          "y": 310,
+          "width": 1100,
+          "height": 550
+        },
+        {
+          "id": "guest",
+          "label": "intake-1 · delivery_edge",
+          "kind": "group",
+          "x": 428,
+          "y": 355,
+          "width": 1000,
+          "height": 462,
+          "parent": "publication"
+        },
+        {
+          "id": "client-tier",
+          "label": "Tier 0 · Independent verification",
+          "kind": "tier",
+          "x": 1053,
+          "y": 904,
+          "width": 390,
+          "height": 178
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-VERIFIED-PUBLICATION-UPSTREAM",
+          "x": 45,
+          "y": 99,
+          "width": 335,
+          "height": 111
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-PROXY",
+          "x": 545,
+          "y": 95,
+          "width": 315,
+          "height": 115,
+          "parent": "supply"
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-TIMER",
+          "x": 502,
+          "y": 393,
+          "width": 270,
+          "height": 92,
+          "parent": "guest"
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-JOB",
+          "x": 500,
+          "y": 533,
+          "width": 295,
+          "height": 110,
+          "parent": "guest"
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-NGINX",
+          "x": 1057,
+          "y": 533,
+          "width": 286,
+          "height": 110,
+          "parent": "guest"
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-OS",
+          "x": 500,
+          "y": 690,
+          "width": 295,
+          "height": 97,
+          "parent": "guest"
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-DATA",
+          "x": 1057,
+          "y": 690,
+          "width": 286,
+          "height": 97,
+          "parent": "guest"
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-CONSUMER",
+          "x": 1100,
+          "y": 950,
+          "width": 285,
+          "height": 110,
+          "parent": "client-tier"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-VERIFIED-PUBLICATION-SOURCE",
+          "from": "HL-VERIFIED-PUBLICATION-JOB",
+          "to": "HL-VERIFIED-PUBLICATION-UPSTREAM",
+          "points": [
+            [
+              500,
+              565
+            ],
+            [
+              215,
+              565
+            ],
+            [
+              215,
+              210
+            ]
+          ],
+          "label": [
+            202,
+            318
+          ]
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-ROUTE",
+          "from": "HL-VERIFIED-PUBLICATION-JOB",
+          "to": "HL-VERIFIED-PUBLICATION-PROXY",
+          "points": [
+            [
+              795,
+              565
+            ],
+            [
+              830,
+              565
+            ],
+            [
+              830,
+              210
+            ]
+          ],
+          "label": [
+            919,
+            266
+          ]
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-SCHEDULE",
+          "from": "HL-VERIFIED-PUBLICATION-TIMER",
+          "to": "HL-VERIFIED-PUBLICATION-JOB",
+          "points": [
+            [
+              631,
+              485
+            ],
+            [
+              631,
+              533
+            ]
+          ],
+          "label": [
+            755,
+            510
+          ]
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-POLICY",
+          "from": "HL-VERIFIED-PUBLICATION-JOB",
+          "to": "HL-VERIFIED-PUBLICATION-OS",
+          "points": [
+            [
+              646,
+              643
+            ],
+            [
+              646,
+              690
+            ]
+          ],
+          "label": [
+            800,
+            666
+          ]
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-PUBLISH",
+          "from": "HL-VERIFIED-PUBLICATION-JOB",
+          "to": "HL-VERIFIED-PUBLICATION-DATA",
+          "points": [
+            [
+              795,
+              618
+            ],
+            [
+              967,
+              618
+            ],
+            [
+              967,
+              739
+            ],
+            [
+              1057,
+              739
+            ]
+          ],
+          "label": [
+            920,
+            597
+          ]
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-READ",
+          "from": "HL-VERIFIED-PUBLICATION-NGINX",
+          "to": "HL-VERIFIED-PUBLICATION-DATA",
+          "points": [
+            [
+              1110,
+              643
+            ],
+            [
+              1110,
+              690
+            ]
+          ],
+          "label": [
+            1243,
+            667
+          ]
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-GET",
+          "from": "HL-VERIFIED-PUBLICATION-CONSUMER",
+          "to": "HL-VERIFIED-PUBLICATION-NGINX",
+          "points": [
+            [
+              1354,
+              950
+            ],
+            [
+              1354,
+              905
+            ],
+            [
+              1380,
+              905
+            ],
+            [
+              1380,
+              581
+            ],
+            [
+              1343,
+              581
+            ]
+          ],
+          "label": [
+            1235,
+            873
+          ]
+        }
+      ]
     }
   ]
 }

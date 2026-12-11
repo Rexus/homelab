@@ -40,8 +40,9 @@ flowchart LR
       API -->|HTTPS / selected member| Raft
       Raft -->|PKCS11 signing| HSM
     end
-    Custody["Independent snapshots / original shares<br/>Vendor-native HSM recovery custody"]
   end
+  Custody["Independent snapshots / original shares<br/>Vendor-native HSM recovery custody"]
+  T0 ~~~ Custody
   Clients -->|Verified TLS / authorized API| API
   classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
   classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
@@ -78,6 +79,8 @@ This logical placement view follows the Vault root's `cryptography` attachment;
 host placement remains in the selected signing inputs. Each member uses its local Raft disk and qualified PKCS#11 client;
 the [signing sequence](../../08-reference/capabilities/08-cryptography/04-usb-hsm.md#request-and-response)
 shows authenticated request/result flow. Offline custody has no normal network route.
+The [USB HSM architecture view](../../../architecture/generated/trust/HomelabUsbHsm.svg)
+shows the shared optional signing contract and the separate API-state and device-key recovery paths.
 
 ## Table of contents
 

@@ -10,6 +10,8 @@ Application-only search skips this exporter.
 
 ## Expected outcome: approved search copy
 
+The model-derived [approved Tier 0 exports](../../../architecture/generated/trust-and-evidence/ObservabilityApprovedSidePaths.svg) follows the restricted operations projection from log-1 to the fixed search index. The sequence below retains enrollment and exporter ordering.
+
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"nodeSpacing":18,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":8,"bottom":20}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
 flowchart TB

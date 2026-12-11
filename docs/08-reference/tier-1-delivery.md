@@ -77,6 +77,8 @@ remains `flux2`, with target/storage namespace `flux-system`. The child health K
 
 ## Three source contracts
 
+The [Tier 1 delivery authority view](../../architecture/generated/software-delivery/TierOneDeliveryAuthority.svg) shows the three sources, their readers, and who can advance the application revision.
+
 | Flux source | Revision and contents | Who can advance it |
 | --- | --- | --- |
 | `platform` | Exact immutable bootstrap commit; `./clusters/tier1/bootstrap`; RBAC and SOPS canary only | External authorized bootstrap/recovery maintenance |

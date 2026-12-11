@@ -1,0 +1,149 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "authorized-recovery-path",
+      "title": "Recovery | Authorized restore inputs",
+      "owner": ".",
+      "subject": "HL-REC-ACCESS",
+      "presentation": true,
+      "width": 1420,
+      "height": 502,
+      "boundaries": [
+        {
+          "id": "retained",
+          "label": "Independent recovery destination",
+          "kind": "group",
+          "x": 372,
+          "y": 109,
+          "width": 275,
+          "height": 204
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-REC-ACCESS-SERVICE",
+          "x": 24,
+          "y": 181,
+          "width": 230,
+          "height": 102
+        },
+        {
+          "element": "HL-REC-ACCESS-COPY",
+          "x": 394,
+          "y": 181,
+          "width": 230,
+          "height": 102,
+          "parent": "retained"
+        },
+        {
+          "element": "HL-REC-ACCESS-CUSTODY",
+          "x": 394,
+          "y": 356,
+          "width": 230,
+          "height": 102
+        },
+        {
+          "element": "HL-REC-ACCESS-WRITER",
+          "x": 779,
+          "y": 181,
+          "width": 230,
+          "height": 102
+        },
+        {
+          "element": "HL-REC-ACCESS-TARGET",
+          "x": 1164,
+          "y": 181,
+          "width": 230,
+          "height": 102
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-REC-ACCESS-R1",
+          "from": "HL-REC-ACCESS-SERVICE",
+          "to": "HL-REC-ACCESS-COPY",
+          "points": [
+            [
+              254,
+              232
+            ],
+            [
+              394,
+              232
+            ]
+          ],
+          "label": [
+            324,
+            203
+          ]
+        },
+        {
+          "element": "HL-REC-ACCESS-R2",
+          "from": "HL-REC-ACCESS-COPY",
+          "to": "HL-REC-ACCESS-WRITER",
+          "points": [
+            [
+              624,
+              232
+            ],
+            [
+              779,
+              232
+            ]
+          ],
+          "label": [
+            701,
+            203
+          ]
+        },
+        {
+          "element": "HL-REC-ACCESS-R3",
+          "from": "HL-REC-ACCESS-CUSTODY",
+          "to": "HL-REC-ACCESS-WRITER",
+          "points": [
+            [
+              624,
+              407
+            ],
+            [
+              703,
+              407
+            ],
+            [
+              703,
+              260
+            ],
+            [
+              779,
+              260
+            ]
+          ],
+          "label": [
+            697,
+            379
+          ]
+        },
+        {
+          "element": "HL-REC-ACCESS-R4",
+          "from": "HL-REC-ACCESS-WRITER",
+          "to": "HL-REC-ACCESS-TARGET",
+          "points": [
+            [
+              1009,
+              232
+            ],
+            [
+              1164,
+              232
+            ]
+          ],
+          "label": [
+            1085,
+            203
+          ]
+        }
+      ]
+    }
+  ]
+}

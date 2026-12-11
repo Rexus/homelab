@@ -10,6 +10,12 @@ when the website needs a new pool.
 
 ## Expected outcome: edge pool
 
+![Public Edge Reference Deployment](../../../../architecture/generated/service-access/PublicEdgeReference.svg)
+
+**Design view:** One configured listener VIP reaches an approved origin through the HAProxy/Keepalived
+pool. The deployment figure below describes the full configured VIP set and
+its placement assumptions. [SysML source](../../../../architecture/models/service-access/HomelabAccessProductArchitecture.sysml).
+
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":12,"padding":12,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
 flowchart LR

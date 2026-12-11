@@ -66,6 +66,8 @@ that cannot migrate because of local devices, storage or placement constraints. 
 
 ### Unexpected host loss
 
+The [native recovery requirements](../../../../architecture/models/resilience/HomelabRecoveryRequirements.sysml) distinguish host-loss recovery, accepted writer authority and independent restore. The sequence below describes the fenced VM restart path.
+
 The second row requires a decision about safe ownership before a restart. Starting the same
 disk on two uncontrolled writers risks corruption; an unreachable host is not proof it stopped. [2]
 

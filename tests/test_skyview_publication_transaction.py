@@ -1,6 +1,7 @@
 """Publication transaction unit tests; native validation and rendering are explicitly mocked."""
 
 import argparse
+from collections import defaultdict
 import hashlib
 import importlib.util
 import io
@@ -60,32 +61,22 @@ class PublicationTransaction(unittest.TestCase):
         self.render_source = models / 'HomelabLogicalArchitecture.sysml'
         placement_source = models / 'views/HomelabPlacementViews.sysml'
         configuration_source = models / 'platform/PlatformConfiguration.sysml'
-        intake_source = models / 'software-intake/SoftwareIntakeProductArchitecture.sysml'
-        intake_logical_source = models / 'software-intake/SoftwareIntakeLogicalArchitecture.sysml'
-        trust_views = {
-            'hsm-client-path': 'trust/HomelabHsmAccess',
-            'usb-hsm-internals': 'trust/HomelabUsbHsm',
-            'offline-ca-ceremony': 'trust/HomelabOfflineCertificateAuthority',
-            'runtime-service-trust': 'service-access/HomelabRuntimeTrust',
+        view_inputs = {
+            view: tuple(self.root / path.relative_to(self.workflow.ROOT) for path in paths)
+            for view, paths in self.workflow.VIEW_INPUTS.items()
         }
-        trust_inputs = {view: (models / f'{name}.sysml', here / f'{Path(name).name}.views.json')
-                        for view, name in trust_views.items()}
-        trust_sources = tuple(source for source, _ in trust_inputs.values())
-        for source in (models / 'HomelabProject.sysml', self.render_source, placement_source,
-                       configuration_source, intake_source, intake_logical_source, *trust_sources):
+        layouts = defaultdict(list)
+        for view, (_, layout) in view_inputs.items():
+            layouts[layout].append(view)
+        fixture_sources = {source for source, _ in view_inputs.values()}
+        fixture_sources.add(models / 'HomelabProject.sysml')
+        for source in fixture_sources:
             source.parent.mkdir(parents=True, exist_ok=True)
             source.write_text('package PublicationUnitFixture;\n')
         self.layout = here / 'Homelab.views.json'
         placement = here / 'HomelabPlacement.views.json'
         configuration = here / 'HomelabConfiguration.views.json'
-        intake = here / 'SoftwareIntakeProxyPair.views.json'
-        intake_logical = here / 'SoftwareIntakeLogicalView.views.json'
-        trust_layouts = tuple((layout, (view,)) for view, (_, layout) in trust_inputs.items())
-        for path, names in ((self.layout, ('system-context', 'system-overall')),
-                            (placement, ('three-host-placement',)),
-                            (configuration, ('configuration-design',)),
-                            (intake, ('controlled-proxy-pair',)),
-                            (intake_logical, ('software-intake-logical',)), *trust_layouts):
+        for path, names in layouts.items():
             path.write_text(json.dumps({'views': [
                 {'id': name, 'subject': 'UNIT-FIXTURE', 'nodes': [], 'edges': []} for name in names]}))
         lock = here / 'toolchain.lock.json'
@@ -118,13 +109,7 @@ class PublicationTransaction(unittest.TestCase):
             'WORK': work, 'OUTPUT': output, 'CONFIG': self.layout, 'PLACEMENT_CONFIG': placement,
             'CONFIGURATION_CONFIG': configuration, 'LOCK': lock,
             'PROVENANCE': provenance, '__file__': str(here / 'workflow.py'),
-            'VIEW_INPUTS': {'system-context': (self.render_source, self.layout),
-                            'system-overall': (self.render_source, self.layout),
-                            'three-host-placement': (placement_source, placement),
-                            'configuration-design': (configuration_source, configuration),
-                            'controlled-proxy-pair': (intake_source, intake),
-                            'software-intake-logical': (intake_logical_source, intake_logical),
-                            **trust_inputs}}
+            'VIEW_INPUTS': view_inputs}
         # Stop patches explicitly; their fixture values must not leak into another test.
         self.path_patch = patch.multiple(self.workflow, **paths)
         self.path_patch.start()

@@ -7,10 +7,10 @@ administration or offline root work. Keep those sessions separate from bootstrap
 
 ![Public image preparation, device administration and separate offline root custody](../../../08-reference/diagrams/ceremony-environment.svg)
 
-*Figure 1: `boot-1` provisions the connected `cbuild-1` builder. Its public live image supplies an
+**IaC / Ceremony:** *Figure 1: `boot-1` provisions the connected `cbuild-1` builder. Its public live image supplies an
 on-demand `cadm-1` administration session and a separate ORCA session. Dashed links carry approved
 tools or controlled media transfers. ORCA's working, transfer and backup media are separate physical
-devices. The image contains no signing state or private credentials.*
+devices. The image contains no signing state or private credentials.* [Builder inputs](../../../../tier-0/terraform/deployments/ceremony-build/terraform.tfvars.example).
 
 **IaC:** Tier 0 [builder inputs](../../../../tier-0/terraform/deployments/ceremony-build/terraform.tfvars.example),
 [image inputs](../../../../tier-0/ansible/group_vars/ceremony_build.yml.example) and optional
@@ -32,7 +32,7 @@ can remain Rocky/AlmaLinux.
 
 ![A disposable live session reopens the same retained signing state](../../../08-reference/diagrams/ceremony-live-cycle.svg)
 
-*Figure 2 — Workflow: the accepted ISO supplies an operating system and tools. A fresh session uses
+**Workflow:** *Figure 2: The accepted ISO supplies an operating system and tools. A fresh session uses
 retained state, then shuts down; its RAM/writable overlay is discarded. The encrypted working disk,
 HSM keys and independent backups remain. [Editable figures and rendering](../../../08-reference/diagrams/trust-render.md).*
 
@@ -61,9 +61,9 @@ The root private key stays in custody; public certificates and signed CRLs are r
 
 ![Disk unlock, root signing authorization and independent backup recovery](../../../08-reference/diagrams/orca-key-custody.svg)
 
-*Figure 3 — Current custody: unlocking the working disk, using the encrypted root key and restoring
+**Manual:** *Figure 3: Unlocking the working disk, using the encrypted root key and restoring
 an age-encrypted backup are separate operations. The public backup recipient may be in the image;
-the recovery identity and unlock secrets stay with independent custodians.*
+the recovery identity and unlock secrets stay with independent custodians.* [Unlock and recovery](orca-disk-unlock.md).
 
 | Material | Current use | Keep it |
 | --- | --- | --- |

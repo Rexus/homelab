@@ -24,6 +24,8 @@ or administer Tier 0.
 
 ## Expected outcome: signal and query services
 
+Review the model-derived [approved signal paths](../../../architecture/generated/trust-and-evidence/ObservabilitySignalPaths.svg) and [authorized readers](../../../architecture/generated/trust-and-evidence/ObservabilityReaderPaths.svg) for the selected Services KaaS profile.
+
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"nodeSpacing":20,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
 flowchart TB
@@ -324,7 +326,7 @@ the application installer prepares or qualifies only the selected cluster-side b
 
 <a id="figure-signal-pipelines"></a>
 
-![Scoped telemetry ingestion and backend pipelines](../../08-reference/diagrams/signal-pipelines.svg)
+![Scoped telemetry ingestion and backend pipelines](../../../architecture/generated/trust-and-evidence/ObservabilitySignalPaths.svg)
 
 **IaC:** *Figure: Scoped OTLP reaches the gateways. Metrics write to both independent stores; logs and traces pass
 through Data Prepper into OpenSearch.*
@@ -336,6 +338,8 @@ flow omits the unchanged network/runtime wrappers shown in the [opening view](#f
 Producers already exist; this step installs no workload agents. Security/audit
 submissions still use the accepted direct Tier 0 path from Stage 4, omitted here;
 these analytical pipelines do not replace protected logging.
+
+[Reference figure](../../08-reference/diagrams/signal-pipelines.svg) with the source-network labels.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif","sequence":{"actorFontSize":14,"messageFontSize":14,"noteFontSize":14}}}%%
@@ -435,6 +439,8 @@ Require readiness again. Never re-enable the flag for restart, scaling or recove
 ## Step 13: Extend infrastructure collection
 
 <a id="figure-infrastructure-metrics"></a>
+
+The model-derived [approved Tier 0 exports](../../../architecture/generated/trust-and-evidence/ObservabilityApprovedSidePaths.svg) shows the separate allowlisted metric bridge and protected projection paths.
 
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":8,"padding":10,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
@@ -544,6 +550,8 @@ sources here. Mark unconnected scopes unverified instead of claiming their cover
 ## Step 15: Verify readers, continuity and recovery
 
 <a id="figure-query-access"></a>
+
+The model-derived [authorized readers](../../../architecture/generated/trust-and-evidence/ObservabilityReaderPaths.svg) relates each query surface to its own scope and backend. Keep the diagnostics authorization and continuity checks with this procedure.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif","sequence":{"actorFontSize":14,"messageFontSize":14,"noteFontSize":14}}}%%

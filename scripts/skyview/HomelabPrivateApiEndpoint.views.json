@@ -1,0 +1,214 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "private-kubernetes-api-endpoint",
+      "title": "Private Control Kubernetes API Endpoint",
+      "owner": ".",
+      "subject": "HL-PRIVATE-CONTROL-API-REFERENCE",
+      "presentation": true,
+      "width": 1690,
+      "height": 560,
+      "boundaries": [
+        {
+          "id": "management",
+          "label": "Management network · independent gateway VMs",
+          "kind": "group",
+          "x": 388,
+          "y": 105,
+          "width": 758,
+          "height": 330
+        },
+        {
+          "id": "control-cluster",
+          "label": "control_cluster · private Control KaaS",
+          "kind": "group",
+          "x": 1370,
+          "y": 165,
+          "width": 286,
+          "height": 221
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-PRIVATE-API-CLIENT",
+          "x": 25,
+          "y": 235,
+          "width": 230,
+          "height": 60
+        },
+        {
+          "element": "HL-PRIVATE-API-VIP",
+          "x": 412,
+          "y": 235,
+          "width": 197,
+          "height": 60,
+          "parent": "management"
+        },
+        {
+          "element": "HL-PRIVATE-API-GW1",
+          "x": 881,
+          "y": 155,
+          "width": 238,
+          "height": 60,
+          "parent": "management"
+        },
+        {
+          "element": "HL-PRIVATE-API-GW2",
+          "x": 881,
+          "y": 320,
+          "width": 238,
+          "height": 60,
+          "parent": "management"
+        },
+        {
+          "element": "HL-PRIVATE-API-CONTROL",
+          "x": 1390,
+          "y": 235,
+          "width": 246,
+          "height": 60,
+          "parent": "control-cluster"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-PRIVATE-API-FRONT",
+          "from": "HL-PRIVATE-API-CLIENT",
+          "to": "HL-PRIVATE-API-VIP",
+          "points": [
+            [
+              255,
+              265
+            ],
+            [
+              412,
+              265
+            ]
+          ],
+          "label": [
+            334,
+            249
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-PRIVATE-API-VIP-GW1",
+          "from": "HL-PRIVATE-API-VIP",
+          "to": "HL-PRIVATE-API-GW1",
+          "points": [
+            [
+              609,
+              256
+            ],
+            [
+              723,
+              256
+            ],
+            [
+              723,
+              185
+            ],
+            [
+              881,
+              185
+            ]
+          ],
+          "label": [
+            750,
+            143
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-PRIVATE-API-VIP-GW2",
+          "from": "HL-PRIVATE-API-VIP",
+          "to": "HL-PRIVATE-API-GW2",
+          "points": [
+            [
+              609,
+              278
+            ],
+            [
+              723,
+              278
+            ],
+            [
+              723,
+              350
+            ],
+            [
+              881,
+              350
+            ]
+          ],
+          "label": [
+            752,
+            382
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-PRIVATE-API-GW1-BACKEND",
+          "from": "HL-PRIVATE-API-GW1",
+          "to": "HL-PRIVATE-API-CONTROL",
+          "points": [
+            [
+              1119,
+              185
+            ],
+            [
+              1242,
+              185
+            ],
+            [
+              1242,
+              253
+            ],
+            [
+              1390,
+              253
+            ]
+          ],
+          "label": [
+            1240,
+            143
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-PRIVATE-API-GW2-BACKEND",
+          "from": "HL-PRIVATE-API-GW2",
+          "to": "HL-PRIVATE-API-CONTROL",
+          "points": [
+            [
+              1119,
+              350
+            ],
+            [
+              1242,
+              350
+            ],
+            [
+              1242,
+              279
+            ],
+            [
+              1390,
+              279
+            ]
+          ],
+          "label": [
+            1241,
+            382
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        }
+      ]
+    }
+  ]
+}
