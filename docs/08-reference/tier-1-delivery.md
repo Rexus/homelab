@@ -14,6 +14,46 @@ selected composition enforces it.
 
 <a id="figure-tier1-flux-ownership"></a>
 
+![Tier 1 bootstrap, platform maintenance, promotion, reconciliation and independent recovery](diagrams/tier1-flux-ownership.svg)
+
+*Figure: Selected ownership and control flow. Solid arrows name operations; dashed arrows show
+independent recovery inputs or the unselected Tier 2 integration. Tier 0 keeps separate Flux,
+credentials and recovery. Stage 8/9 services are later, explicit selections.*
+[Editable SVG and render record](diagrams/tier1-flux-ownership-render.md).
+[Cluster bootstrap](../../shared/ansible/roles/cluster_platform),
+[native delivery renderer](../../tier-1/ansible/roles/delivery_platform), and
+[project-owned cluster configuration](../../tier-1/clusters/tier1) implement the selected boundary.
+This is a selected technical view, not a live deployment inventory or acceptance record.
+
+<a id="figure-promotion-credential-boundary"></a>
+
+[![Spinnaker calls the promotion authority through a scoped Job and Tier 1 Flux reads the accepted revision](../../architecture/generated/software-delivery/TierOnePromotionBoundary.svg)](../../architecture/generated/software-delivery/TierOnePromotionBoundary.svg)
+
+*Spinnaker runs the client Job in `delivery-promotion`. The Job presents a scoped token over
+verified HTTPS. The authority in `delivery-promotion-authority` holds the Git write and signing
+credentials and publishes only the approved application revision. Tier 1 Flux reads that revision.
+The ownership figure above also shows independent platform bootstrap and recovery.*
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+and select **Tier 1 Delivery | Promotion credential boundary**.
+
+[![Services KaaS | Promotion workload ownership](../../architecture/generated/software-delivery/kubernetes/ServicesPromotionWorkloadOwnership.svg)](../../architecture/generated/software-delivery/kubernetes/ServicesPromotionWorkloadOwnership.svg)
+
+*The Services cluster scopes the Orca, promotion-job and writer resources in their actual namespaces.
+Deployments manage ReplicaSets, while each Job or ReplicaSet owns its Pods. The Service selects endpoints.*
+In SkyView, open [ServicesWorkloadArchitecture.sysml](../../architecture/models/software-delivery/kubernetes/ServicesWorkloadArchitecture.sysml)
+and select **Services KaaS | Promotion workload ownership**.
+
+[![Services KaaS | Promotion network dependencies](../../architecture/generated/software-delivery/kubernetes/ServicesPromotionNetworkDependencies.svg)](../../architecture/generated/software-delivery/kubernetes/ServicesPromotionNetworkDependencies.svg)
+
+*Orca uses Clouddriver to submit scoped Kubernetes Jobs. The job Pods reach the isolated authority over
+HTTPS. The authority separately uses the Kubernetes API for TokenReview.*
+In SkyView, open [ServicesWorkloadArchitecture.sysml](../../architecture/models/software-delivery/kubernetes/ServicesWorkloadArchitecture.sysml)
+and select **Services KaaS | Promotion network dependencies**.
+
+
+<details>
+<summary>SkyView design view</summary>
+
 [![Separate bootstrap, platform and application authority for Tier 1 delivery](../../architecture/generated/software-delivery/TierOneDeliveryAuthority.svg)](../../architecture/generated/software-delivery/TierOneDeliveryAuthority.svg)
 
 *Figure: Tier 1 Flux reads the bootstrap, platform and accepted application revisions. Spinnaker requests
@@ -21,13 +61,8 @@ promotion and the scoped writer advances application Git. Tier 0 retains separat
 In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
 and select **Tier 1 Delivery | Flux and Spinnaker authority**.
 
-The [lifecycle reference figure](diagrams/tier1-flux-ownership.svg) shows independent recovery inputs
-and the optional Tier 2 integration. Stage 8 and 9 services are later, explicit selections.
-[Editable SVG and render record](diagrams/tier1-flux-ownership-render.md).
-[Cluster bootstrap](../../shared/ansible/roles/cluster_platform),
-[native delivery renderer](../../tier-1/ansible/roles/delivery_platform), and
-[project-owned cluster configuration](../../tier-1/clusters/tier1) implement the selected boundary.
-This is a selected technical view, not a live deployment inventory or acceptance record.
+</details>
+
 
 ## Contents
 
@@ -81,8 +116,7 @@ remains `flux2`, with target/storage namespace `flux-system`. The child health K
 
 ## Three source contracts
 
-Refer to the [ownership figure above](#figure-tier1-flux-ownership) for the three source readers and
-the authority that can advance the application revision.
+The [Tier 1 delivery authority view](../../architecture/generated/software-delivery/TierOneDeliveryAuthority.svg) shows the three sources, their readers, and who can advance the application revision.
 
 | Flux source | Revision and contents | Who can advance it |
 | --- | --- | --- |

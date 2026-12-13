@@ -6,6 +6,9 @@ The project root contains `architecture/`, `docs/`, `AGENTS.md` and the implemen
 
 1. For **System Overall**, expand **architecture → models**, then **HomelabLogicalArchitecture.sysml → Diagrams**.
    Choose **Homelab | System overall**. Use **Fit diagram to window** to see all tiers and offline custody.
+   Double-click **Software Intake** for the logical service boundary or **Trust** for the combined
+   boot, service and recovery view. Follow the [connected review map](../engineering/connected-architecture.md#from-system-overall)
+   to open other focused views under their owners.
 2. For [three-host placement](../../architecture/generated/HomelabThreeHostPlacement.svg),
    use **models → views → HomelabPlacementViews.sysml → Diagrams → Homelab | Three-host placement**.
 3. For [reusable configuration design](../../architecture/generated/HomelabConfigurationDesign.svg),
@@ -14,7 +17,8 @@ The project root contains `architecture/`, `docs/`, `AGENTS.md` and the implemen
    **models → software-intake → SoftwareIntakeProductArchitecture.sysml → Diagrams**.
    Select **Stage 1 | Software Intake reference deployment**.
 5. For [reusable Software Intake roles](../../architecture/generated/software-intake/SoftwareIntakeLogicalView.svg),
-   use **models → software-intake → SoftwareIntakeLogicalArchitecture.sysml → Diagrams**.
+   use **HomelabLogicalArchitecture.sysml → Diagrams → Software Intake | Logical service boundary**.
+   The reusable logical definition is in **models → software-intake → SoftwareIntakeLogicalArchitecture.sysml**.
    For boot trust and recovery, open **models → platform → PlatformBootIntegrity.sysml** in **Code**.
 6. Under **models → trust**, open the **Diagrams** branch of `HomelabHsmAccess.sysml`,
    `HomelabUsbHsm.sysml`, or `HomelabOfflineCertificateAuthority.sysml` for the
@@ -26,13 +30,70 @@ Open the **Diagrams** branch of these sources for the additional saved views.
 
 | Saved view | Project file under `architecture/models/` |
 | --- | --- |
+| [Trust \| Infrastructure issuer roles and obligations](../../architecture/generated/trust/HomelabIssuerObligations.svg) | `HomelabLogicalArchitecture.sysml` |
+| [Shared Platform \| Proxmox switched host networking](../../architecture/generated/platform/ProxmoxSwitchedHostNetworking.svg) | `platform/networking/ProxmoxHostNetworkRealization.sysml` |
+| [Shared Platform \| Ceph OSD backing and physical media](../../architecture/generated/platform/CephOsdPhysicalBacking.svg) | `platform/PlatformProductArchitecture.sysml` |
+| [Shared Platform \| Tagged bridge and SDN VNet](../../architecture/generated/platform/ProxmoxGuestAttachmentVariants.svg) | `platform/PlatformProductArchitecture.sysml` |
+| [Development \| Protected infrastructure runner and recovery](../../architecture/generated/software-delivery/ProtectedInfrastructureRunner.svg) | `software-delivery/HomelabDeliveryReferenceConfigurations.sysml` |
+| [Vault \| Claims, CSI and proposed physical placement](../../architecture/generated/control-services/VaultPersistenceAndPlacement.svg) | `control-services/ControlServicesProductArchitecture.sysml` |
+| [Vault \| Audit delivery and independent acceptance](../../architecture/generated/control-services/VaultAuditDeliveryAndAcceptance.svg) | `control-services/ControlServicesProductArchitecture.sysml` |
+| [Public Edge \| Load-balancer guest and platform backing](../../architecture/generated/service-access/PublicEdgeGuestRealization.svg) | `service-access/HomelabAccessProductArchitecture.sysml` |
+| [Identity \| Dedicated FreeIPA guests](../../architecture/generated/control-services/IdentityGuestRealization.svg) | `HomelabLogicalArchitecture.sysml` |
+| [Protected logging \| Receiver guest realization](../../architecture/generated/trust-and-evidence/ProtectedLoggingReceiverRealization.svg) | `trust-and-evidence/IndependentOperationsProductArchitecture.sysml` |
+| [Protected logging \| Receiver and routing choices](../../architecture/generated/trust-and-evidence/ProtectedLoggingRoutingChoices.svg) | `trust-and-evidence/IndependentOperationsProductArchitecture.sysml` |
+| [Protected logging \| Original custody and checkpoint recovery](../../architecture/generated/trust-and-evidence/ProtectedLoggingCheckpointRecovery.svg) | `trust-and-evidence/IndependentOperationsProductArchitecture.sysml` |
+| [Public Edge \| Approved template and cloned guest](../../architecture/generated/service-access/PublicEdgeCloneProvenance.svg) | `service-access/HomelabAccessProductArchitecture.sysml` |
+| [Public Edge \| Approved Linux template contents](../../architecture/generated/service-access/PublicEdgeTemplateContents.svg) | `service-access/HomelabAccessProductArchitecture.sysml` |
+| [Trust \| Infrastructure issuer placement](../../architecture/generated/trust/HomelabIssuerProductArchitecture.svg) | `trust/HomelabIssuerProductArchitecture.sysml` |
+| [Vault \| Independent Transit unseal alternative](../../architecture/generated/control-services/VaultTransitUnsealRealization.svg) | `control-services/VaultTransitUnsealRealization.sysml` |
+| [Trust \| Optional network HSM issuer path](../../architecture/generated/trust/NetworkHsmIssuerRealization.svg) | `trust/NetworkHsmIssuerRealization.sysml` |
+| [Trust \| Infrastructure PKI chain evidence](../../architecture/generated/trust/HomelabInfrastructureTrustChain.svg) | `trust/HomelabInfrastructureTrustChain.sysml` |
+| [Trust \| Logging certificate enrollment](../../architecture/generated/trust/LoggingCertificateEnrollment.svg) | `trust/HomelabCertificateEnrollment.sysml` |
+| [Software Intake \| Roles and obligations](../../architecture/generated/software-intake/SoftwareIntakeObligations.svg) | `software-intake/SoftwareIntakeRequirements.sysml` |
+| [Stage 1 \| Cache guest realization](../../architecture/generated/software-intake/SoftwareIntakeCacheGuestRealization.svg) | `software-intake/SoftwareIntakeProductArchitecture.sysml` |
+| [Shared Platform \| Selected network attachments across tiers](../../architecture/generated/platform/PlatformReferenceNetworkAttachments.svg) | `platform/networking/PlatformNetworkArchitecture.sysml` |
+| [Shared Platform \| Reference networks by protection zone](../../architecture/generated/platform/PlatformReferenceNetworkPlan.svg) | `platform/networking/PlatformNetworkArchitecture.sysml` |
+| [Foundation network \| Commissioning and verification order](../../architecture/generated/platform/FoundationNetworkCommissioningOrder.svg) | `platform/networking/FoundationNetworkCommissioning.sysml` |
+| [Foundation network \| Commissioning paths](../../architecture/generated/platform/FoundationNetworkCommissioning.svg) | `platform/networking/FoundationNetworkCommissioning.sysml` |
+| [Deployment \| Reference installation order](../../architecture/generated/deployment/HomelabDeploymentOrder.svg) | `deployment/HomelabDeploymentLifecycle.sysml` |
+| [Foundation ready for IaC \| Execution and recovery](../../architecture/generated/deployment/HomelabFoundationReference.svg) | `deployment/HomelabFoundationReference.sysml` |
+| [Foundation bootstrap \| boot-1 guest realization](../../architecture/generated/deployment/HomelabBootstrapExecutionRealization.svg) | `deployment/HomelabFoundationReference.sysml` |
+| [Organization \| Tier repository ownership](../../architecture/generated/change-management/HomelabTierOwnership.svg) | `change-management/HomelabTierOwnership.sysml` |
+| [Deployment order](../../architecture/generated/deployment/HomelabDeploymentOrder.svg) | `deployment/HomelabDeploymentLifecycle.sysml` |
+| [Foundation ready for IaC](../../architecture/generated/deployment/HomelabFoundationReference.svg) | `deployment/HomelabFoundationReference.sysml` |
+| [Tier repository ownership](../../architecture/generated/change-management/HomelabTierOwnership.svg) | `change-management/HomelabTierOwnership.sysml` |
 | [Shared platform providers](../../architecture/generated/platform/SharedPlatformProviders.svg) | `platform/PlatformLogicalArchitecture.sysml` |
 | [Delegated provisioning](../../architecture/generated/platform/DelegatedProvisioning.svg) | `platform/PlatformLogicalArchitecture.sysml` |
+| [Platform \| VMID full-clone cutover](../../architecture/generated/change-management/VmidFullCloneCutover.svg) | `change-management/HomelabVmidCutoverReference.sysml` |
+| [Availability \| Placement after a host rejoins](../../architecture/generated/resilience/PlatformPostRejoinPlacement.svg) | `resilience/PlatformAvailabilityScenarios.sysml` |
+| [Recovery \| Complete host loss](../../architecture/generated/resilience/PlatformCompleteHostLossRecovery.svg) | `resilience/RecoveryAccessArchitecture.sysml` |
+| [Software Intake \| Retrieval goals and proxy checks](../../architecture/generated/software-intake/SoftwareIntakeUseCaseCoverage.svg) | `software-intake/SoftwareIntakeUseCases.sysml` |
+| [Availability \| Qualified HA maintenance path](../../architecture/generated/resilience/ClusterHaMaintenanceAcceptance.svg) | `resilience/ProxmoxHaBehavior.sysml` |
+| [Lab \| Workload telemetry placement](../../architecture/generated/trust-and-evidence/ObservabilityWorkloadPlacement.svg) | `trust-and-evidence/ObservabilityProductArchitecture.sysml` |
+| [Observability \| Signal pipelines and queue placement](../../architecture/generated/trust-and-evidence/ObservabilityPipelinePlacement.svg) | `trust-and-evidence/ObservabilityProductArchitecture.sysml` |
+| [Availability \| Running-member failover](../../architecture/generated/resilience/PlatformRunningMemberFailover.svg) | `resilience/PlatformAvailabilityScenarios.sysml` |
+| [Availability \| Fenced VM restart](../../architecture/generated/resilience/PlatformFencedVmRestart.svg) | `resilience/PlatformAvailabilityScenarios.sysml` |
+| [Availability \| Planned live migration](../../architecture/generated/resilience/PlatformPlannedLiveMigration.svg) | `resilience/PlatformAvailabilityScenarios.sysml` |
+| [Availability \| Live migration, fenced restart and service failover](../../architecture/generated/resilience/PlatformAvailabilityMechanisms.svg) | `resilience/PlatformAvailabilityScenarios.sysml` |
+| [Shared platform \| Direct Proxmox host management](../../architecture/generated/platform/ProxmoxHostManagementReference.svg) | `deployment/ProxmoxHostManagementReference.sysml` |
+| [Recovery \| Verified restore and controlled cutover](../../architecture/generated/resilience/PlatformRecoveryCutover.svg) | `resilience/PlatformRecoveryCutover.sysml` |
+| [Observability \| Dedicated VM initial placement](../../architecture/generated/trust-and-evidence/ObservabilityInitialPlacementReference.svg) | `trust-and-evidence/ObservabilityInitialPlacementReference.sysml` |
+| [Trust \| Software issuer key custody](../../architecture/generated/trust/SoftwareIssuerKeyRealization.svg) | `trust/SoftwareIssuerKeyRealization.sysml` |
+| [Trust \| USB provider members and recovery](../../architecture/generated/trust/HomelabHsmRecovery.svg) | `trust/HomelabHsmAccess.sysml` |
+| [Trust \| Single local USB issuer](../../architecture/generated/trust/LocalUsbIssuerRealization.svg) | `trust/LocalUsbIssuerRealization.sysml` |
+| [Shared platform \| VMID allocation and retained identity](../../architecture/generated/change-management/HomelabVmidAllocationReference.svg) | `change-management/HomelabVmidAllocationReference.sysml` |
 | [Control write coverage](../../architecture/generated/resilience/HomelabControlWriteCoverage.svg) | `resilience/HomelabControlWriteCoverage.sysml` |
+| [Control state backing](../../architecture/generated/resilience/HomelabControlStateBacking.svg) | `resilience/HomelabControlWriteCoverage.sysml` |
 | [Protected evidence receipt](../../architecture/generated/trust-and-evidence/HomelabProtectedEvidenceReceipt.svg) | `trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml` |
 | [Logging and telemetry](../../architecture/generated/trust-and-evidence/HomelabLoggingAndTelemetry.svg) | `HomelabCapabilityArchitecture.sysml` |
+| [Observability \| Kubernetes diagnostic metric export](../../architecture/generated/trust-and-evidence/KubernetesDiagnosticRealization.svg) | `trust-and-evidence/KubernetesDiagnosticRealization.sysml` |
+| [Protected logging \| Checkpoint and backup health](../../architecture/generated/trust-and-evidence/ProtectedLoggingJobHealth.svg) | `trust-and-evidence/ProtectedLoggingJobHealth.sysml` |
+| [Public edge \| Qualify both TLS hops and signature paths](../../architecture/generated/service-access/PublishedTlsQualification.svg) | `service-access/PublishedTlsQualification.sysml` |
+| [Identity \| Optional Windows compatibility](../../architecture/generated/control-services/WindowsIdentityCompatibilityReference.svg) | `control-services/WindowsIdentityCompatibilityReference.sysml` |
 | [Verified software publication](../../architecture/generated/software-intake/VerifiedSoftwarePublication.svg) | `software-intake/SoftwareIntakeProductArchitecture.sysml` |
+| [Verified Publication \| Intake guest and platform backing](../../architecture/generated/software-intake/VerifiedPublicationGuestRealization.svg) | `software-intake/SoftwareIntakeProductArchitecture.sysml` |
 | [Approved artifact delivery](../../architecture/generated/software-delivery/ApprovedArtifactDelivery.svg) | `software-delivery/HomelabArtifactSupply.sysml` |
+| [Software Delivery \| Registry publication and retrieval](../../architecture/generated/software-delivery/ArtifactRegistryAuthority.svg) | `software-delivery/HomelabArtifactSupply.sysml` |
 | [Identity Reference Deployment](../../architecture/generated/control-services/IdentityReferenceDeployment.svg) | `control-services/IdentityProductArchitecture.sysml` |
 | [Private Control Kubernetes API Endpoint](../../architecture/generated/platform/HomelabPrivateApiEndpoint.svg) | `platform/HomelabPrivateApiEndpoint.sysml` |
 | [Public Edge Reference Deployment](../../architecture/generated/service-access/PublicEdgeReference.svg) | `service-access/HomelabAccessProductArchitecture.sysml` |
@@ -40,16 +101,36 @@ Open the **Diagrams** branch of these sources for the additional saved views.
 | [Optional Public Certificate Distribution](../../architecture/generated/service-access/PublicCertificateDistribution.svg) | `service-access/HomelabAccessProductArchitecture.sysml` |
 | [Tier 1 delivery authority](../../architecture/generated/software-delivery/TierOneDeliveryAuthority.svg) | `software-delivery/HomelabDeliveryReferenceConfigurations.sysml` |
 | [GitLab reference placement](../../architecture/generated/software-delivery/GitLabReferencePlacement.svg) | `software-delivery/HomelabDeliveryReferenceConfigurations.sysml` |
+| [Standalone GitLab VM \| Service and live data](../../architecture/generated/software-delivery/GitLabStandaloneVm.svg) | `software-delivery/GitLabStandaloneVmRealization.sysml` |
 | [Build execution boundaries](../../architecture/generated/software-delivery/BuildExecutionBoundaries.svg) | `software-delivery/HomelabDeliveryReferenceConfigurations.sysml` |
+| [Kubernetes runner \| Job image startup](../../architecture/generated/software-delivery/KubernetesJobImageStart.svg) | `software-delivery/HomelabDeliveryReferenceBehavior.sysml` |
+| [Protected logging \| Control node collectors](../../architecture/generated/trust-and-evidence/ProtectedControlNodeCollection.svg) | `trust-and-evidence/ProtectedLogProducerRealization.sysml` |
+| [Protected logging \| Authenticated producers and readers](../../architecture/generated/trust-and-evidence/ProtectedLogProducerScope.svg) | `trust-and-evidence/ProtectedLogProducerRealization.sysml` |
+| [Guest provisioning \| One tier-owned input set](../../architecture/generated/deployment/TierGuestProvisioningInputs.svg) | `deployment/GuestProvisioningInputs.sysml` |
+| [Linux guest deployment \| State and configuration handoff](../../architecture/generated/deployment/LinuxGuestDeploymentState.svg) | `deployment/GuestProvisioningInputs.sysml` |
+| [Tier 1 Delivery \| Argo CD scoped application alternative](../../architecture/generated/software-delivery/ArgoCdApplicationRealization.svg) | `software-delivery/ArgoCdApplicationRealization.sysml` |
+| [General Podman runner VM \| Job and artifact boundaries](../../architecture/generated/software-delivery/GeneralPodmanRunnerVm.svg) | `software-delivery/PodmanRunnerVmRealization.sysml` |
 | [Spinnaker runtime and recovery](../../architecture/generated/software-delivery/SpinnakerRuntimeAndRecovery.svg) | `software-delivery/HomelabDeliveryReferenceConfigurations.sysml` |
 | [Harbor registry reference](../../architecture/generated/software-delivery/HarborRegistryReference.svg) | `software-delivery/HomelabDeliveryReferenceConfigurations.sysml` |
 | [Boot image publication](../../architecture/generated/software-delivery/BootImagePublication.svg) | `software-delivery/HomelabDeliveryReferenceConfigurations.sysml` |
 | [Approved signal paths](../../architecture/generated/trust-and-evidence/ObservabilitySignalPaths.svg) | `trust-and-evidence/ObservabilityProductArchitecture.sysml` |
 | [Authorized observability readers](../../architecture/generated/trust-and-evidence/ObservabilityReaderPaths.svg) | `trust-and-evidence/ObservabilityProductArchitecture.sysml` |
+| [Observability \| Log and trace queries](../../architecture/generated/trust-and-evidence/ObservabilityLogAndTraceQueries.svg) | `trust-and-evidence/ObservabilityProductArchitecture.sysml` |
 | [Lab workload telemetry](../../architecture/generated/trust-and-evidence/ObservabilityWorkloadExport.svg) | `trust-and-evidence/ObservabilityProductArchitecture.sysml` |
 | [Independent health runtime](../../architecture/generated/trust-and-evidence/IndependentHealthRuntime.svg) | `trust-and-evidence/IndependentOperationsProductArchitecture.sysml` |
+| [Observability \| Deployment profiles](../../architecture/generated/trust-and-evidence/ObservabilityDeploymentProfiles.svg) | `trust-and-evidence/ObservabilityDeploymentProfiles.sysml` |
+| [Dedicated observability VMs \| Runtime and local state](../../architecture/generated/trust-and-evidence/ObservabilityDedicatedVms.svg) | `trust-and-evidence/ObservabilityVmRealization.sysml` |
+| [Independent monitoring \| Guest and network placement](../../architecture/generated/trust-and-evidence/IndependentMonitoringPlacement.svg) | `trust-and-evidence/IndependentOperationsProductArchitecture.sysml` |
+| [Trust \| ORCA original-state custody](../../architecture/generated/trust/OrcaOriginalStateCustody.svg) | `trust/HomelabOfflineCertificateAuthority.sysml` |
+| [Dedicated observability VMs \| Metrics and search delivery](../../architecture/generated/trust-and-evidence/ObservabilityDedicatedDelivery.svg) | `trust-and-evidence/ObservabilityVmRealization.sysml` |
 | [Protected logging reference path](../../architecture/generated/trust-and-evidence/ProtectedLoggingReferencePath.svg) | `trust-and-evidence/IndependentOperationsProductArchitecture.sysml` |
 | [Authorized recovery inputs](../../architecture/generated/resilience/AuthorizedRecoveryPath.svg) | `resilience/RecoveryAccessArchitecture.sysml` |
+| [GitLab data VMs \| Cold component copies to NAS](../../architecture/generated/software-delivery/GitLabDataFilesystemBackup.svg) | `software-delivery/GitLabDataBackupRealization.sysml` |
+| [Control \| Keycloak database file backup](../../architecture/generated/control-services/KeycloakFilesBackup.svg) | `control-services/ControlApplicationsReference.sysml` |
+| [Recovery \| Independent and offsite copies](../../architecture/generated/resilience/OffsiteRecoveryPath.svg) | `resilience/RecoveryAccessArchitecture.sysml` |
+| [Control \| Keycloak database file recovery](../../architecture/generated/control-services/KeycloakFilesRecovery.svg) | `control-services/ControlApplicationsReference.sysml` |
+| [Control KaaS \| Signed Talos VM realization](../../architecture/generated/platform/ControlKaasTalosVmRealization.svg) | `platform/kubernetes/ControlKaasTalosReference.sysml` |
+| [Control KaaS \| Basic platform reference deployment](../../architecture/generated/platform/ControlBasicPlatform.svg) | `platform/kubernetes/ControlPlatformProductArchitecture.sysml` |
 | [Control application reference placement](../../architecture/generated/control-services/ControlApplicationReference.svg) | `control-services/ControlApplicationsReference.sysml` |
 | [Approved Tier 0 telemetry exports](../../architecture/generated/trust-and-evidence/ObservabilityApprovedSidePaths.svg) | `trust-and-evidence/ObservabilityProductArchitecture.sysml` |
 
@@ -67,6 +148,20 @@ saved layouts. The project uses SkyView's default colours.
 Generic definitions use count-driven collections and placement predicates; worker and per-host OSD
 values remain unknown. Illustrative twenty-host eligibility and two-host rejection are analytical
 screens, not deployed configurations or runtime resilience results.
+
+## Open a saved diagram by URL
+
+Keep the `project` and `workspace` parameters from your SkyView tab. Set `file` to the
+repository-relative model path and `view` to the saved view ID. For System Overall, the
+two navigation parameters are:
+
+```text
+file=architecture%2Fmodels%2FHomelabLogicalArchitecture.sysml&view=system-overall
+```
+
+For another diagram, use `renderInput.path` and `id` from the
+[publication manifest](../../architecture/generated/manifest.json). Encode the model path as a
+query value. The project already needs to contain the model and saved diagram.
 
 ## Whole-system review
 

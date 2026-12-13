@@ -6,8 +6,9 @@ package PlatformLogicalArchitecture {
         Existing Homelab Hardware is the sole equipment-platform usage. */
 
     part def VirtualExecutionProvider {
-        doc /* Supplies virtual execution without taking ownership of consuming-tier definitions,
-            state roots or authority. Running a guest does not transfer infrastructure control. */
+        doc /* Supplies virtual execution and the guest-management observations selected by
+            the approved profile. Tier 0 retains infrastructure control. Running a guest
+            does not transfer consuming-tier definitions, state roots or authority. */
     }
     part def BlockStorageAccess;
     part def GuestStorageProvider {

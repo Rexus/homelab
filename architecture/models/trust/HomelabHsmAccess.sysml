@@ -88,10 +88,12 @@ package HomelabHsmAccess {
             from 'hsm-1-token' to 'Offline custody';
         dependency <'HL-HSM-REMOTE-RECOVERY-2'> 'Original key custody for hsm-2'
             from 'hsm-2-token' to 'Offline custody';
-        doc /* The recovery dependencies describe separately governed original-key material
-            and the accepted public-key record. They do not establish an online custody route
-            or a replication recipe. A mismatching original public key prevents reuse of
-            that endpoint. The supplied client probe checks each endpoint separately. */
+        doc /* The recovery dependencies describe separately governed original-key and
+            compatible wrapping material, credentials and the accepted public-key record.
+            Recover device keys and application state separately. Use the qualified
+            same-family recovery mechanism unless cross-family recovery has been separately
+            demonstrated. They do not establish an online custody route or automatic
+            replication. The supplied client probe checks each endpoint separately. */
     }
 
     verification def <'HL-VC-HSM-REMOTE-ACCESS'> assessRestrictedPkcs11Access {
@@ -99,9 +101,24 @@ package HomelabHsmAccess {
         doc /* Planned commissioning assessment. For each selected endpoint, qualify the
             client account and permitted route, accepted host key, USB token binding,
             approved original public-key identity and permitted sign/verify result. Check
-            refusal on rejected identity or key and document how the real client handles
-            disconnect and reconnect with an uncertain result. Verify retained recovery
-            inputs independently from application state. No site results are available. */
+            refusal on rejected identity or key. Qualify how the exact consumer discards
+            failed sessions and reconciles an uncertain operation before retrying. When
+            alternate service is required, explicitly select a different pinned serial,
+            verify the same approved public key and allowed operations, and demonstrate
+            surviving route and capacity under the accepted failure. A client fixed to
+            one serial has no transparent substitution. Verify its retained device
+            recovery inputs independently from application state. No site results are available. */
+        doc CapacitySetup /* For the selected PKCS#11 consumer, record the operation and key
+            mechanism, request size, competing issuer or application load, concurrency and
+            accepted steady and degraded service limits. Identify the selected SDK/connector,
+            firmware, transport and session-reuse settings. The vendor idle-device figures
+            in docs/08-reference/yubihsm-performance.md are planning context. */
+        doc CapacityObservation /* Observe successful end-to-end operation latency and rate
+            at the declared load. Record session establishment and reused-session operations
+            separately. Where alternate service is required, safely remove the selected path
+            in the isolated trial. Record reconnect time, refused and uncertain operations,
+            correct recovery of the original key identity and capacity on the permitted survivor.
+            A missing bound, load profile or observation leaves capacity acceptance open. */
     }
     dependency <'HL-HSM-REMOTE-ASSESSMENT'> 'Assesses the selected remoting reference'
         from assessRestrictedPkcs11Access to remoteAccessExample;

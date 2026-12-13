@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "infrastructure-trust-chain",
+      "title": "Trust | Infrastructure PKI chain evidence",
+      "owner": ".",
+      "subject": "HL-INFRASTRUCTURE-TRUST-CHAIN",
+      "presentation": true,
+      "width": 1660,
+      "height": 441,
+      "boundaries": [
+        {"id": "peer-verification", "label": "Relying party and observed service identity", "kind": "group", "x": 25, "y": 34, "width": 632, "height": 366},
+        {"id": "tier0-public-authority", "label": "Tier 0 · Issuing authority and public objects", "kind": "tier", "x": 697, "y": 34, "width": 281, "height": 366},
+        {"id": "independent-custody", "label": "Independent offline custody", "kind": "group", "x": 1364, "y": 192, "width": 265, "height": 208}
+      ],
+      "nodes": [
+        {"element": "HL-INFRASTRUCTURE-TRUST-CLIENT", "x": 49, "y": 91, "width": 225, "height": 82, "parent": "peer-verification"},
+        {"element": "HL-INFRASTRUCTURE-TRUST-PEER", "x": 49, "y": 262, "width": 225, "height": 91, "parent": "peer-verification"},
+        {"element": "HL-INFRASTRUCTURE-TRUST-OBS", "x": 388, "y": 91, "width": 245, "height": 82, "parent": "peer-verification"},
+        {"element": "HL-INFRASTRUCTURE-TRUST-LEAF", "x": 388, "y": 262, "width": 245, "height": 91, "parent": "peer-verification"},
+        {"element": "HL-INFRASTRUCTURE-TRUST-PUBLICATION", "x": 722, "y": 91, "width": 231, "height": 82, "parent": "tier0-public-authority"},
+        {"element": "HL-INFRASTRUCTURE-TRUST-ISSUER", "x": 722, "y": 262, "width": 231, "height": 91, "parent": "tier0-public-authority"},
+        {"element": "HL-INFRASTRUCTURE-TRUST-RETURN", "x": 1040, "y": 262, "width": 239, "height": 91},
+        {"element": "HL-INFRASTRUCTURE-TRUST-OFFLINE", "x": 1384, "y": 262, "width": 225, "height": 91, "parent": "independent-custody"}
+      ],
+      "edges": [
+        {"element": "HL-INFRASTRUCTURE-TRUST-PEER-EVIDENCE", "from": "HL-INFRASTRUCTURE-TRUST-PEER", "to": "HL-INFRASTRUCTURE-TRUST-CLIENT", "points": [[161,262],[161,173]], "label": [107,219], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-INFRASTRUCTURE-TRUST-EXACT-PEER", "from": "HL-INFRASTRUCTURE-TRUST-PEER", "to": "HL-INFRASTRUCTURE-TRUST-LEAF", "points": [[274,306],[388,306]], "label": [329,378], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-INFRASTRUCTURE-TRUST-EXACT-ISSUANCE", "from": "HL-INFRASTRUCTURE-TRUST-LEAF", "to": "HL-INFRASTRUCTURE-TRUST-ISSUER", "points": [[633,306],[722,306]], "label": [677,243], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-INFRASTRUCTURE-TRUST-ISSUER-EVIDENCE", "from": "HL-INFRASTRUCTURE-TRUST-ISSUER", "to": "HL-INFRASTRUCTURE-TRUST-RETURN", "points": [[953,306],[1040,306]], "label": [995,243], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-INFRASTRUCTURE-TRUST-OFFLINE-EVIDENCE", "from": "HL-INFRASTRUCTURE-TRUST-RETURN", "to": "HL-INFRASTRUCTURE-TRUST-OFFLINE", "points": [[1279,306],[1384,306]], "label": [1331,243], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-INFRASTRUCTURE-TRUST-PUBLIC-EVIDENCE", "from": "HL-INFRASTRUCTURE-TRUST-OBS", "to": "HL-INFRASTRUCTURE-TRUST-PUBLICATION", "points": [[633,130],[722,130]], "label": [679,209], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-INFRASTRUCTURE-TRUST-OBSERVED-PEER", "from": "HL-INFRASTRUCTURE-TRUST-OBS", "to": "HL-INFRASTRUCTURE-TRUST-PEER", "points": [[388,142],[321,142],[321,233],[235,233],[235,262]], "label": [447,201], "routeMoved": true, "labelMoved": true}
+      ]
+    }
+  ]
+}

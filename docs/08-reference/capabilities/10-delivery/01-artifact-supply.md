@@ -6,6 +6,40 @@ which artifact is approved.
 
 ## Components and variants
 
+### Registry publication and retrieval
+
+[![Registry publication and retrieval](../../../../architecture/generated/software-delivery/ArtifactRegistryAuthority.svg)](../../../../architecture/generated/software-delivery/ArtifactRegistryAuthority.svg)
+
+*Figure: The build publishes a candidate to the approved registry authority. Authorized runtimes and
+image builders pull the approved version by exact digest.*
+In SkyView, open [HomelabArtifactSupply.sysml](../../../../architecture/models/software-delivery/HomelabArtifactSupply.sysml)
+and select **Software Delivery | Registry publication and retrieval**.
+
+<a id="original-m040"></a>
+
+```mermaid
+%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":20,"padding":10,"subGraphTitleMargin":{"top":4,"bottom":12}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
+flowchart LR
+  subgraph Clients["Authorized clients"]
+    direction TB
+    Source["Build /<br/>publication job"]
+    Direct["Runtime /<br/>image builder"]
+  end
+  Registry["Approved<br/>registry<br/>authority"]
+  Source -->|Publish<br/>candidate| Registry
+  Direct -->|Pull approved<br/>version| Registry
+  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
+  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
+  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
+  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
+  class Registry data
+  class Source,Direct actor
+  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
+  class Clients group
+```
+
+*Figure: The build publishes a candidate to the registry authority. Authorized runtime and build clients pull the approved version.*
+
 [![Candidate publication, scoped release and exact OCI pull](../../../../architecture/generated/software-delivery/ApprovedArtifactDelivery.svg)](../../../../architecture/generated/software-delivery/ApprovedArtifactDelivery.svg)
 
 *Figure: The registry enforces separate push and pull scope. The runtime or image builder verifies

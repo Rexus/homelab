@@ -6,23 +6,26 @@ certificate requests use `ca-1`; reopen the retained ORCA only for root ceremoni
 
 <a id="figure-1-offline-root-and-online-issuer"></a>
 
+![Offline root and online infrastructure issuer](../../08-reference/diagrams/stage2-trust.svg)
+
+**IaC / Ceremony:** *Figure 1: ORCA and the online issuer. `ca-1` uses its selected key provider and
+persistent CA state on the cryptography network. The separate ORCA signs its certificate; the dashed
+upward link carries public signed objects. The provider interface represents the selected software
+token or hardware device, not an additional VM. [Editable figure and rendering](../../08-reference/diagrams/trust-render.md).*
+
+<details>
+<summary>SkyView design view</summary>
+
 [![Offline root signing, infrastructure and directory issuers, and public-object handoffs](../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg)](../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg)
 
 **Design view:** *Figure: This stage uses the infrastructure issuer and ORCA handoff. The separately owned FreeIPA issuer is added in Stage 5.* [Offline CA model](../../../architecture/models/trust/HomelabOfflineCertificateAuthority.sysml).
 In SkyView, open [HomelabOfflineCertificateAuthority.sysml](../../../architecture/models/trust/HomelabOfflineCertificateAuthority.sysml)
 and select **Trust | Offline CA ceremony**.
 
-<details>
-<summary>Stage 2 realization with ca-1, attached state and the selected provider interface</summary>
-
-[Offline root and online infrastructure issuer](../../08-reference/diagrams/stage2-trust.svg)
-
-**IaC / Ceremony:** ORCA and the online issuer. `ca-1` uses its selected key provider and
-persistent CA state on the cryptography network. The separate ORCA signs its certificate; the dashed
-upward link carries public signed objects. The provider interface represents the selected software
-token or hardware device, not an additional VM. [Editable figure and rendering](../../08-reference/diagrams/trust-render.md).
-
 </details>
+
+
+The model-derived [offline CA ceremony](../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg) shows the authorized public-object handoff and independent offline custody boundary.
 
 Tier 0 [foundation inputs](../../../tier-0/terraform/deployments/foundation/terraform.tfvars.example),
 [network inputs](../../../tier-0/terraform/common.tfvars.example) and
@@ -203,6 +206,15 @@ before this first Terraform apply. Software custody leaves them absent.
 <a id="step-7-provision-the-issuer-and-attached-storage"></a>
 
 ## Step 4: Provision the issuer and attached storage
+
+[![The ca-1 reference issuer with Debian, OpenXPKI, MariaDB and separate boot and data disks](../../../architecture/generated/trust/HomelabIssuerProductArchitecture.svg)](../../../architecture/generated/trust/HomelabIssuerProductArchitecture.svg)
+
+**Design view:** *Figure: The selected `ca-1` reference binds its virtual NIC to the cryptographic
+services network and its boot and issuer data disks to local Proxmox storage. Debian hosts OpenXPKI,
+MariaDB and the separate public-object endpoint. The exact host, datastore and signing provider
+follow the [issuer inputs](procedures/issuer.md). The guest vTPM represents the fresh guest profile.*
+In SkyView, open [HomelabIssuerProductArchitecture.sysml](../../../architecture/models/trust/HomelabIssuerProductArchitecture.sysml)
+and select **Trust | Infrastructure issuer placement**.
 
 Run from **`<prefix>-tier-0/`**:
 
@@ -542,6 +554,12 @@ not a second host/runtime installation. Keep the root offline throughout routine
 <a id="step-3-enable-and-verify-routine-issuance"></a>
 
 ## Step 14: Accept issuance and recovery
+
+[![Issuing authority, OpenXPKI, MariaDB and the independent receipt requirement](../../../architecture/generated/trust/HomelabIssuerObligations.svg)](../../../architecture/generated/trust/HomelabIssuerObligations.svg)
+
+**Design view:** *Figure: The infrastructure authority is allocated to OpenXPKI inside Debian on `ca-1`. MariaDB retains workflow state. A separate provider supplies the original issuer signing key. An audit-required Control write needs the independent receipt for its committed terminal event before success.*
+In SkyView, open [HomelabLogicalArchitecture.sysml](../../../architecture/models/HomelabLogicalArchitecture.sysml)
+and select **Trust | Infrastructure issuer roles and obligations**.
 
 Pass the [CA acceptance matrix](../../05-operations/03-cryptography/certificate-authority.md#acceptance-evidence):
 allowed/denied requests, separate approval, renewal, revocation, publication and an independent restore.

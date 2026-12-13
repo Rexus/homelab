@@ -209,6 +209,279 @@
           "routeMoved": true
         }
       ]
+    },
+    {
+      "id": "private-api-gateway-backing",
+      "title": "Private Control API | Gateway placement and VIP recovery",
+      "owner": ".",
+      "subject": "HL-PRIVATE-CONTROL-API-REFERENCE",
+      "presentation": true,
+      "width": 1750,
+      "height": 767,
+      "boundaries": [
+        {
+          "id": "tier0",
+          "label": "Tier 0  |  Private API gateway reference",
+          "kind": "group",
+          "x": 24,
+          "y": 55,
+          "width": 1701,
+          "height": 505
+        },
+        {
+          "id": "physical",
+          "label": "Physical hosts  |  Independent initial examples",
+          "kind": "group",
+          "x": 25,
+          "y": 609,
+          "width": 1698,
+          "height": 145
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-PRIVATE-API-VIP",
+          "x": 728,
+          "y": 126,
+          "width": 267,
+          "height": 108,
+          "parent": "tier0"
+        },
+        {
+          "element": "HL-VC-PRIVATE-API-GATEWAY-LOSS",
+          "x": 1220,
+          "y": 125,
+          "width": 387,
+          "height": 106,
+          "parent": "tier0"
+        },
+        {
+          "element": "HL-PRIVATE-API-GW1",
+          "x": 98,
+          "y": 368,
+          "width": 355,
+          "height": 122,
+          "parent": "tier0"
+        },
+        {
+          "element": "HL-PRIVATE-API-GW2",
+          "x": 1285,
+          "y": 368,
+          "width": 355,
+          "height": 122,
+          "parent": "tier0"
+        },
+        {
+          "element": "HL-PRIVATE-API-MGMT-NET",
+          "x": 725,
+          "y": 372,
+          "width": 277,
+          "height": 113,
+          "parent": "tier0"
+        },
+        {
+          "element": "HL-PRIVATE-API-HOST-A",
+          "x": 130,
+          "y": 658,
+          "width": 340,
+          "height": 76,
+          "parent": "physical"
+        },
+        {
+          "element": "HL-PRIVATE-API-HOST-B",
+          "x": 1299,
+          "y": 658,
+          "width": 340,
+          "height": 76,
+          "parent": "physical"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-PRIVATE-API-GATEWAY-LOSS-CASE",
+          "from": "HL-VC-PRIVATE-API-GATEWAY-LOSS",
+          "to": "HL-PRIVATE-API-VIP",
+          "points": [
+            [
+              1220,
+              173
+            ],
+            [
+              995,
+              173
+            ]
+          ],
+          "label": [
+            1137,
+            105
+          ]
+        },
+        {
+          "element": "HL-PRIVATE-API-VIP-GW1",
+          "from": "HL-PRIVATE-API-VIP",
+          "to": "HL-PRIVATE-API-GW1",
+          "points": [
+            [
+              728,
+              177
+            ],
+            [
+              544,
+              177
+            ],
+            [
+              544,
+              392
+            ],
+            [
+              453,
+              392
+            ]
+          ],
+          "label": [
+            405,
+            296
+          ]
+        },
+        {
+          "element": "HL-PRIVATE-API-VIP-GW2",
+          "from": "HL-PRIVATE-API-VIP",
+          "to": "HL-PRIVATE-API-GW2",
+          "points": [
+            [
+              995,
+              188
+            ],
+            [
+              1197,
+              188
+            ],
+            [
+              1197,
+              392
+            ],
+            [
+              1285,
+              392
+            ]
+          ],
+          "label": [
+            1361,
+            296
+          ]
+        },
+        {
+          "element": "HL-PRIVATE-API-VIP-MGMT",
+          "from": "HL-PRIVATE-API-VIP",
+          "to": "HL-PRIVATE-API-MGMT-NET",
+          "points": [
+            [
+              861,
+              234
+            ],
+            [
+              861,
+              372
+            ]
+          ],
+          "label": [
+            860,
+            330
+          ]
+        },
+        {
+          "element": "HL-PRIVATE-API-GW1-NIC",
+          "from": "HL-PRIVATE-API-GW1",
+          "to": "HL-PRIVATE-API-MGMT-NET",
+          "points": [
+            [
+              453,
+              447
+            ],
+            [
+              574,
+              447
+            ],
+            [
+              574,
+              420
+            ],
+            [
+              725,
+              420
+            ]
+          ],
+          "label": [
+            434,
+            521
+          ]
+        },
+        {
+          "element": "HL-PRIVATE-API-GW2-NIC",
+          "from": "HL-PRIVATE-API-GW2",
+          "to": "HL-PRIVATE-API-MGMT-NET",
+          "points": [
+            [
+              1285,
+              447
+            ],
+            [
+              1150,
+              447
+            ],
+            [
+              1150,
+              440
+            ],
+            [
+              1002,
+              440
+            ]
+          ],
+          "label": [
+            1298,
+            521
+          ]
+        },
+        {
+          "element": "HL-PRIVATE-API-GW1-PHYSICAL",
+          "from": "HL-PRIVATE-API-GW1",
+          "to": "HL-PRIVATE-API-HOST-A",
+          "points": [
+            [
+              278,
+              490
+            ],
+            [
+              278,
+              658
+            ]
+          ],
+          "label": [
+            315,
+            588
+          ]
+        },
+        {
+          "element": "HL-PRIVATE-API-GW2-PHYSICAL",
+          "from": "HL-PRIVATE-API-GW2",
+          "to": "HL-PRIVATE-API-HOST-B",
+          "points": [
+            [
+              1468,
+              490
+            ],
+            [
+              1468,
+              658
+            ]
+          ],
+          "label": [
+            1505,
+            588
+          ]
+        }
+      ]
     }
   ]
 }

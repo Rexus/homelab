@@ -10,6 +10,7 @@ inventory. It tailors architecture-description practice without claiming ISO 420
 - [Structure and names](#structure-and-names)
 - [Reusable definitions and baseline configuration](#reusable-definitions-and-baseline-configuration)
 - [Semantics and traceability](#semantics-and-traceability)
+- [Kubernetes API scope and runtime](#kubernetes-api-scope-and-runtime)
 - [Views and layout](#views-and-layout)
 - [Decisions and open questions](#decisions-and-open-questions)
 
@@ -112,6 +113,50 @@ not a tautological Boolean expression. Do not add a satisfaction assertion befor
 is justified. Adding one later still does not establish verification. Product allocation and external
 implementation bindings remain distinct from native composition or physical hosting.
 
+A guest composes its virtual devices and running operating system. The operating system hosts
+service processes. An approved VM template is a provisioning input, and the cloned guest retains
+its own operating-system instance. A NIC attaches to a separately owned network. A virtual disk
+uses external storage backing through a datastore. Model the service access point and the service
+that publishes or owns it separately when there is a failover decision. Select one proven physical
+owner only when the configuration supplies it.
+
+## Kubernetes API scope and runtime
+
+Start a service review at its logical purpose and follow the selected workload realization to the
+cluster that hosts it. In a cluster-facing view, group the resources that the Kubernetes API scopes
+to a namespace under that namespace. Keep namespaces at the same level. Keep cluster-scoped resources
+such as Nodes, StorageClasses and CRDs at the cluster level. An operator can run in one namespace
+and reconcile a namespaced custom resource in another. See the [namespace rules](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/).
+
+Show the named workload controller and its declared Pod template when those answer the view's question.
+Show Kubernetes ownership as its own relationship. The Deployment controller manages ReplicaSets,
+which own Pods. StatefulSets and Jobs own their Pods. Show a Service's selector or explicit backend separately
+from those ownership links. Use the same logical service identity across the service and cluster views.
+See [owners and dependents](https://kubernetes.io/docs/concepts/overview/working-with-objects/owners-dependents/)
+and [Service routing](https://kubernetes.io/docs/concepts/services-networking/service/).
+
+The runtime view follows the declared control-plane and worker roles through the selected Kubernetes
+nodes, Talos VMs and Proxmox physical placements. Pod scheduling is a separate relationship.
+Use the selected control-plane scheduling setting when a compact profile has zero dedicated workers.
+Keep voter, worker, workload replica and desired completion counts separate. Show one representative
+template for identical replicas. Expand individual observed Pods or nodes when identity, scheduling,
+storage or failure behavior matters. See [Kubernetes nodes](https://kubernetes.io/docs/concepts/architecture/nodes/).
+
+Bind each selected realization to its actual IaC owner and cluster context. Check Terraform's planned
+nodes and effective Talos role settings separately from rendered Kubernetes objects. For the workload
+scope under review, check the exact API group, kind and resource identity together with its namespace
+or cluster scope. Compare meaningful replica settings, selectors, named ports and dependency references
+with the effective render. A live readback separately checks ownership UIDs, ready endpoints, actual
+Pod placement and backing when the acceptance case needs them.
+
+Trace network dependencies from their actual consumer. Show site DNS and an ingress frontend when
+clients enter the cluster. Inside the cluster, trace the service name to the selected Service and its
+backend. A headless Service with a selector exposes Pod addresses through cluster DNS, while a regular
+Service provides a virtual service address. Keep DNS and routing distinct from policy admission and
+ready endpoints. Model a Kubernetes API dependency for consumers that call it, including bootstrap
+agents and controllers. An application API carried by Ingress has its own lifecycle and consumers.
+See [Kubernetes Service DNS](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/).
+
 ## Views and layout
 
 | Stable view ID | Native view | Primary question |
@@ -134,6 +179,11 @@ not a complete function/use-case/verification diagram. Current SkyView rendering
 in [publication](publication.md); do not fabricate graphical support. Native model detail remains
 accessible even when a renderer cannot show that construct. New views need a distinct engineering
 question, not a mandatory diagram checklist.
+The [connected review map](connected-architecture.md#from-system-overall) gives every Overall card a
+route to focused views. Use a single selected card in the overview and choose fewer or different
+members for the focus view. The hierarchy of `.sysml` files and the hierarchy of displayed parts
+serve different purposes. Keep editable declarations with their engineering owner and use scoped
+exposure or bound references when a view crosses owners.
 Use element kinds, labels and placement to keep software, virtual resources, tangible equipment
 and information distinguishable. The cross-tier operations aggregate
 does not acquire one tier merely from its position; its child roles carry native tier attributes.

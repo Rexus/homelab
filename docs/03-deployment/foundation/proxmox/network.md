@@ -10,32 +10,50 @@ The [Shared Platform Providers view](../../../../architecture/generated/platform
 attachment. The [network-admission requirement](../../../../architecture/models/platform/HomelabNetworkPolicy.sysml) separately controls
 connections. The diagram below expands the sample trunk, bridge and storage-fabric wiring.
 
-[![Shared platform execution, storage and network providers](../../../../architecture/generated/platform/SharedPlatformProviders.svg)](../../../../architecture/generated/platform/SharedPlatformProviders.svg)
-
-**Design view:** *Figure: The reusable host foundation separates guest attachments from execution and storage. The wiring option below names the bridges, bonds and fabric paths.* [Shared platform model](../../../../architecture/models/platform/PlatformLogicalArchitecture.sysml).
-In SkyView, open [PlatformLogicalArchitecture.sysml](../../../../architecture/models/platform/PlatformLogicalArchitecture.sysml)
-and select **Shared Platform | Guest providers and physical equipment**.
-
-<details>
-<summary>Optional Proxmox fabric, bridge and storage wiring</summary>
 
 <a id="reference-proxmox-host-networking"></a>
 
-| Scope | Named elements |
-| --- | --- |
-| Ungrouped | Managed switches or upstream fabric |
-| Fabric | bond0 · fabric bond · MTU 1500<br>vmbr0 · fabric bridge · VLAN-aware · MTU 1500<br>Host-management IPs · Proxmox UI, API, SSH<br>corosync 1<br>access, identity, application, · external_edge, cryptography guests |
-| Storage Fabric | bond1 · storage bond · MTU 9000<br>vmbr1 · storage bridge · VLAN-aware · MTU 9000<br>corosync 2 · often MTU 1500<br>ceph_public<br>ceph_cluster |
+```mermaid
+%%{init: {"theme":"base","flowchart":{"nodeSpacing":20,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":4,"bottom":12}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
+flowchart LR
+  Switches["Managed switches or upstream fabric"]
+  subgraph Fabric["Fabric"]
+    direction TB
+    FabricBond["bond0<br/>fabric bond<br/>MTU 1500"]
+    FabricBridge["vmbr0<br/>fabric bridge<br/>VLAN-aware<br/>MTU 1500"]
+    Management["Host-management IPs<br/>Proxmox UI, API, SSH"]
+    QuorumPrimary["corosync 1"]
+    Guests["access, identity, application,<br/>external_edge, cryptography guests"]
+    FabricBond --> FabricBridge
+    FabricBridge --> Management
+    FabricBridge --> QuorumPrimary
+    FabricBridge --> Guests
+  end
+  subgraph Storage["Storage Fabric"]
+    direction TB
+    StorageBond["bond1<br/>storage bond<br/>MTU 9000"]
+    StorageBridge["vmbr1<br/>storage bridge<br/>VLAN-aware<br/>MTU 9000"]
+    QuorumSecondary["corosync 2<br/>often MTU 1500"]
+    CephPublic["ceph_public"]
+    CephCluster["ceph_cluster"]
+    StorageBond --> StorageBridge
+    StorageBridge --> QuorumSecondary
+    StorageBridge --> CephPublic
+    StorageBridge --> CephCluster
+  end
+  Switches --> FabricBond
+  Switches --> StorageBond
+  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
+  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
+  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
+  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
+  class Switches,FabricBond,FabricBridge,StorageBond,StorageBridge,Management,QuorumPrimary,QuorumSecondary control
+  class Storage,CephPublic,CephCluster data
+  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
+  class Fabric network
+```
 
-| From | Relationship | To |
-| --- | --- | --- |
-| bond0 · fabric bond · MTU 1500 | → | vmbr0 · fabric bridge · VLAN-aware · MTU 1500 |
-| vmbr0 · fabric bridge · VLAN-aware · MTU 1500 | → | Host-management IPs · Proxmox UI, API, SSH<br>corosync 1<br>access, identity, application, · external_edge, cryptography guests |
-| bond1 · storage bond · MTU 9000 | → | vmbr1 · storage bridge · VLAN-aware · MTU 9000 |
-| vmbr1 · storage bridge · VLAN-aware · MTU 9000 | → | corosync 2 · often MTU 1500<br>ceph_public<br>ceph_cluster |
-| Managed switches or upstream fabric | → | bond0 · fabric bond · MTU 1500<br>bond1 · storage bond · MTU 9000 |
-
-**Manual:** **Reference 1. Separated fabric and storage paths.** Normal platform VLANs use a fabric
+**Manual:** **Figure 1: Separated fabric and storage paths.** Normal platform VLANs use a fabric
 bond/bridge; Ceph and a second Corosync path use a separate storage bond/bridge on existing Tier 0 hosts.
 This is the selected dual-fabric reference, not the minimum initial trunk: `bond0`, `bond1`, `vmbr1`,
 Ceph and the second Corosync path are optional selections, not prerequisites for a single-host pilot.
@@ -43,7 +61,17 @@ The [shared platform profile](../../../../shared/config/platform.tfvars) and
 [Tier 0 network inputs](../../../../tier-0/terraform/common.tfvars.example)
 reference prepared bridges; guest Terraform does not create these bonds or host fabrics.
 
+<details>
+<summary>SkyView design view</summary>
+
+[![Shared platform execution, storage and network providers](../../../../architecture/generated/platform/SharedPlatformProviders.svg)](../../../../architecture/generated/platform/SharedPlatformProviders.svg)
+
+**Design view:** *Figure: The reusable host foundation separates guest attachments from execution and storage. The wiring option below names the bridges, bonds and fabric paths.* [Shared platform model](../../../../architecture/models/platform/PlatformLogicalArchitecture.sysml).
+In SkyView, open [PlatformLogicalArchitecture.sysml](../../../../architecture/models/platform/PlatformLogicalArchitecture.sysml)
+and select **Shared Platform | Guest providers and physical equipment**.
+
 </details>
+
 
 **Working repository:** `<prefix>-tier-0` (source: `tier-0/`).
 
@@ -66,6 +94,12 @@ reference prepared bridges; guest Terraform does not create these bonds or host 
 - [Single-trunk fallback](#single-trunk-fallback)
 - [Host-side notes](#host-side-notes)
 - [Validation checklist](#validation-checklist)
+
+[![Physical switch ports through Proxmox NICs and bonds to the guest and storage bridges](../../../../architecture/generated/platform/ProxmoxSwitchedHostNetworking.svg)](../../../../architecture/generated/platform/ProxmoxSwitchedHostNetworking.svg)
+
+**Design view:** *Figure: The optional switched layout uses the 1500-MTU `bond0` and `vmbr0` fabric for management, guest VLANs and the first Corosync link. The 9000-MTU `bond1` and `vmbr1` fabric carries Ceph client and replication traffic, with a second Corosync link when selected. The site qualifies actual ports, MTU and migration transport.*
+In SkyView, open [ProxmoxHostNetworkRealization.sysml](../../../../architecture/models/platform/networking/ProxmoxHostNetworkRealization.sysml)
+and select **Shared Platform | Proxmox switched host networking**.
 
 ## Step 1: Prepare the guest trunk
 
@@ -213,6 +247,11 @@ Use this for the storage side only:
 - adapt NIC names, IP addresses, MTU, and path costs per node
 - prefer a switched storage fabric when the cluster will grow beyond three
   nodes
+
+[![Optional three-host direct Ceph storage fabric](../../../../architecture/generated/platform/ProxmoxDirectCephFabric.svg)](../../../../architecture/generated/platform/ProxmoxDirectCephFabric.svg)
+
+**Design view:** Each of the three Proxmox hosts supplies two dedicated peer NICs to an Open vSwitch storage bridge with RSTP. The three cables form a physical triangle. Qualify `ceph_public` client access and `ceph_cluster` OSD replication and recovery separately over the candidate fabric. Site port identities, addressing, MTU and spanning-tree settings require verification. In SkyView, open [ProxmoxHostNetworkRealization.sysml](../../../../architecture/models/platform/networking/ProxmoxHostNetworkRealization.sysml) and select **Shared Platform | Optional direct Ceph storage fabric**.
+
 
 Minimal storage-fabric shape:
 

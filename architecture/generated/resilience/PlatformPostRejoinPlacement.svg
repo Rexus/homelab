@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1180 469" role="img" aria-labelledby="title" data-view-id="availability-post-rejoin-placement">
+<title id="title">Availability | Placement after a host rejoins</title>
+<metadata>renderer=skyview-svg-12; source-sha256=a767991fa0ef329d89838040fdfa81ed0bd985811619def191e778feb822690e; view-sha256=2e8073457c46f59905fb11c58e63ae95d0891aca947e39317e602f062ab885b4</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1180" height="469" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-model="HL-AVAILABILITY-PRIORITY-FAILBACK" data-parent=""><title>PlatformAvailabilityScenarios::Platform availability mechanisms::Post-rejoin placement qualification::Preferred-host failback</title>
+<g transform="translate(59 94)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 355 116" width="355" height="116"><title>PlatformAvailabilityScenarios::Platform availability mechanisms::Post-rejoin placement qualification::Preferred-host failback</title><rect class="diagram-card-paper" x=".75" y=".75" width="353.5" height="114.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H350.5 A3 3 0 0 1 353.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="353.5" height="114.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Preferred-host failback</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: PreferredHostReturnEvidence</text><path d="M1 59 H354" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">A higher-priority node is available and the enrolled</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">resource permits failback.</text></svg></g></g>
+<g data-model="HL-AVAILABILITY-PERIODIC-REBALANCE" data-parent=""><title>PlatformAvailabilityScenarios::Platform availability mechanisms::Post-rejoin placement qualification::Periodic CRS rebalancing</title>
+<g transform="translate(59 283)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 355 116" width="355" height="116"><title>PlatformAvailabilityScenarios::Platform availability mechanisms::Post-rejoin placement qualification::Periodic CRS rebalancing</title><rect class="diagram-card-paper" x=".75" y=".75" width="353.5" height="114.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H350.5 A3 3 0 0 1 353.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="353.5" height="114.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Periodic CRS rebalancing</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: AutomaticLoadRebalanceEvidence</text><path d="M1 59 H354" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Sustained imbalance qualifies and the cluster and affected</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">resources allow rebalancing.</text></svg></g></g>
+<g data-model="HL-AVAILABILITY-MOBILITY" data-parent=""><title>PlatformAvailabilityScenarios::Platform availability mechanisms::Post-rejoin placement qualification::Qualified migration destination</title>
+<g transform="translate(759 155)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 357 178" width="357" height="178"><title>PlatformAvailabilityScenarios::Platform availability mechanisms::Post-rejoin placement qualification::Qualified migration destination</title><rect class="diagram-card-paper" x=".75" y=".75" width="355.5" height="176.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H352.5 A3 3 0 0 1 355.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="355.5" height="176.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Qualified migration destination</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: PostRejoinMobilityEvidence</text><path d="M1 59 H356" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">The healthy destination is released for placement and</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">meets affinity and live migration requirements.</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-AVAILABILITY-FAILBACK-ELIGIBILITY" data-kind="dependency" data-from="HL-AVAILABILITY-PRIORITY-FAILBACK" data-to="HL-AVAILABILITY-MOBILITY"><title>PlatformAvailabilityScenarios::Platform availability mechanisms::Post-rejoin placement qualification::Check failback eligibility</title><polyline class="relationship-line" points="414,156 620,156 620,196 759,196 "/>
+<text x="566" y="138" class="relationship-label">Check failback eligibility</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-AVAILABILITY-REBALANCE-ELIGIBILITY" data-kind="dependency" data-from="HL-AVAILABILITY-PERIODIC-REBALANCE" data-to="HL-AVAILABILITY-MOBILITY"><title>PlatformAvailabilityScenarios::Platform availability mechanisms::Post-rejoin placement qualification::Check rebalance eligibility</title><polyline class="relationship-line" points="414,344 620,344 620,296 759,296 "/>
+<text x="538" y="320" class="relationship-label">Check rebalance eligibility</text></g>
+</svg>

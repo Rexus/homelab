@@ -25,6 +25,11 @@ independent **stopped full-VM backup with every data disk**, then use
 [original-token checks](../../03-deployment/stage-02-trust/step-1a-software-hsm.md#7-retain-and-rehearse-recovery).
 Retain PINs separately. Restoring only this logical archive cannot recreate a lost token/key.
 
+[![Original issuer backup, independent custody and isolated restore](../../../architecture/generated/trust/OriginalIssuerRecovery.svg)](../../../architecture/generated/trust/OriginalIssuerRecovery.svg)
+
+**Design view:** Capture the quiesced OpenXPKI application state and retain the encrypted copy independently. Restore the selected compatible set on a clean, inactive target with the original signing identity and separately held recovery inputs. Activate only the approved Tier 0 writer after independent identity and history checks. In SkyView, open [HomelabIssuerProductArchitecture.sysml](../../../architecture/models/trust/HomelabIssuerProductArchitecture.sysml) and select **Trust | Original issuer recovery**.
+
+
 <a id="contents"></a>
 
 ## Tasks

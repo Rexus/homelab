@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1600 650" role="img" aria-labelledby="title" data-view-id="delivery-promotion-boundary">
+<title id="title">Tier 1 Delivery | Promotion credential boundary</title>
+<metadata>renderer=skyview-svg-12; source-sha256=70b7a02a1bc72f7249f5f95d2e63bac0e0d486d58d9bc7c5507cf79277a1bb38; view-sha256=0a7805d379bb48d385c493f5e6fda0b528cc341d2aa662155ef7c8fd713d824b</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1600" height="650" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="services" data-boundary-kind="group" data-parent=""><title>Layout annotation: Tier 1 Services KaaS  |  Selected promotion path</title>
+<rect x="30" y="63" width="1203" height="545" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="631.5" y="86" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 1 Services KaaS  |  Selected promotion path</text></g>
+<g data-boundary="client-namespace" data-boundary-kind="group" data-parent="services"><title>Layout annotation: delivery-promotion</title>
+<rect x="336" y="175" width="320" height="215" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="496" y="198" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">delivery-promotion</text></g>
+<g data-model="HL-DELIVERY-PROMOTION-CLIENT" data-parent="client-namespace"><title>HomelabDeliveryReferenceConfigurations::Tier 1 delivery authority::Secretless promotion Job</title>
+<g transform="translate(356 247)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 279 126" width="279" height="126"><title>HomelabDeliveryReferenceConfigurations::Tier 1 delivery authority::Secretless promotion Job</title><rect class="diagram-card-outline" x=".75" y=".75" width="277.5" height="124.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Secretless promotion Job</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SecretlessPromotionClientJob</text></svg></g></g>
+<g data-boundary="authority-namespace" data-boundary-kind="group" data-parent="services"><title>Layout annotation: delivery-promotion-authority</title>
+<rect x="699" y="175" width="330" height="215" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="864" y="198" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">delivery-promotion-authority</text></g>
+<g data-model="HL-DELIVERY-REFERENCE-FLUX-PROMOTION" data-parent="authority-namespace"><title>HomelabDeliveryReferenceConfigurations::Tier 1 delivery authority::Promotion authority</title>
+<g transform="translate(724 247)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 126" width="280" height="126"><title>HomelabDeliveryReferenceConfigurations::Tier 1 delivery authority::Promotion authority</title><rect class="diagram-card-paper" x=".75" y=".75" width="278.5" height="124.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H275.5 A3 3 0 0 1 278.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="278.5" height="124.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Promotion authority</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: IsolatedApplicationPublisher</text><path d="M1 59 H279" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">A separately credentialed writer accepts an</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">exact authorized application change,…</text></svg></g></g>
+<g data-model="HL-DELIVERY-REFERENCE-FLUX-SPINNAKER" data-parent="services"><title>HomelabDeliveryReferenceConfigurations::Tier 1 delivery authority::Spinnaker</title>
+<g transform="translate(58 247)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 126" width="240" height="126"><title>HomelabDeliveryReferenceConfigurations::Tier 1 delivery authority::Spinnaker</title><rect class="diagram-card-paper" x=".75" y=".75" width="238.5" height="124.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 73.25 V3 A3 3 0 0 1 3 0 H235.5 A3 3 0 0 1 238.5 3 V73.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="238.5" height="124.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Spinnaker</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">HomelabCapabilityArchitecture::Re…</text><path d="M1 74 H239" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="88" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="102" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Coordinates release and observes</text><text x="12" y="116" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">outcomes. Its judgment supplies no…</text></svg></g></g>
+<g data-model="HL-DELIVERY-REFERENCE-FLUX-FLUX" data-parent="services"><title>HomelabDeliveryReferenceConfigurations::Tier 1 delivery authority::Tier 1 Flux</title>
+<g transform="translate(744 465)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 116" width="260" height="116"><title>HomelabDeliveryReferenceConfigurations::Tier 1 delivery authority::Tier 1 Flux</title><rect class="diagram-card-paper" x=".75" y=".75" width="258.5" height="114.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 73.25 V3 A3 3 0 0 1 3 0 H255.5 A3 3 0 0 1 258.5 3 V73.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="258.5" height="114.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Tier 1 Flux</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">HomelabCapabilityArchitecture::Desir…</text><path d="M1 74 H259" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="88" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="102" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Runtime writer for the approved Tier 1</text></svg></g></g>
+<g data-boundary="git" data-boundary-kind="group" data-parent=""><title>Layout annotation: Separate application Git project</title>
+<rect x="1269" y="230" width="308" height="221" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1423" y="253" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Separate application Git project</text></g>
+<g data-model="HL-DELIVERY-REFERENCE-FLUX-APPLICATIONS" data-parent="git"><title>HomelabDeliveryReferenceConfigurations::Tier 1 delivery authority::tier1-applications</title>
+<g transform="translate(1291 291)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 111" width="264" height="111"><title>HomelabDeliveryReferenceConfigurations::Tier 1 delivery authority::tier1-applications</title><rect class="diagram-card-paper" x=".75" y=".75" width="262.5" height="109.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 73.25 V3 A3 3 0 0 1 3 0 H259.5 A3 3 0 0 1 262.5 3 V73.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="262.5" height="109.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">tier1-applications</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">HomelabDeliveryIntegration::Applicati…</text><path d="M1 74 H263" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="88" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="102" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">The separate protected Tier 1 application</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-PROMOTION-CLIENT-JOB" data-kind="dependency" data-from="HL-DELIVERY-REFERENCE-FLUX-SPINNAKER" data-to="HL-DELIVERY-PROMOTION-CLIENT"><title>HomelabDeliveryReferenceConfigurations::Tier 1 delivery authority::Runs a scoped promotion client Job</title><polyline class="relationship-line" points="298,302 356,302 "/>
+<text x="226" y="224" class="relationship-label">Runs a scoped promotion client Job</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-PROMOTION-CLIENT-AUTH" data-kind="dependency" data-from="HL-DELIVERY-PROMOTION-CLIENT" data-to="HL-DELIVERY-REFERENCE-FLUX-PROMOTION"><title>HomelabDeliveryReferenceConfigurations::Tier 1 delivery authority::Calls the authority over verified HTTPS</title><polyline class="relationship-line" points="635,302 724,302 "/>
+<text x="677" y="228" class="relationship-label">Calls the authority over verified HTTPS</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-REFERENCE-FLUX-REL-ACCEPTED-PUBLICATION" data-kind="dependency" data-from="HL-DELIVERY-REFERENCE-FLUX-PROMOTION" data-to="HL-DELIVERY-REFERENCE-FLUX-APPLICATIONS"><title>HomelabDeliveryReferenceConfigurations::Tier 1 delivery authority::Advances approved application revision</title><polyline class="relationship-line" points="1004,302 1197,302 1197,323 1291,323 "/>
+<text x="1134" y="277" class="relationship-label">Advances approved application revision</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-REFERENCE-FLUX-REL-APPLICATION-SOURCE" data-kind="dependency" data-from="HL-DELIVERY-REFERENCE-FLUX-FLUX" data-to="HL-DELIVERY-REFERENCE-FLUX-APPLICATIONS"><title>HomelabDeliveryReferenceConfigurations::Tier 1 delivery authority::Reads accepted revision</title><polyline class="relationship-line" points="1004,520 1146,520 1146,366 1291,366 "/>
+<text x="1135" y="493" class="relationship-label">Reads accepted revision</text></g>
+</svg>

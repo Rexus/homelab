@@ -100,6 +100,8 @@ package HomelabChangeVerification {
         to HomelabChangeUseCases::changeDesiredCapacity;
     dependency <'HL-VC-CHANGE-RELEASE'> from assessChangeAuthority
         to HomelabChangeUseCases::releaseAcceptedSoftware;
+    dependency <'HL-VC-CHANGE-STATE-DEPENDENCY-GATE'> 'Observes the pre-apply consumer hold'
+        from assessChangeStateCustody to HomelabChangeFunctionalArchitecture::ReconcileAcceptedState;
     dependency <'HL-VC-CHANGE-STATE-SCENARIO'> from assessChangeStateCustody
         to HomelabChangeUseCases::releaseAcceptedSoftware;
     dependency <'HL-VC-CHANGE-MAINTENANCE-SCENARIO'> from assessProtectedGuestMaintenance

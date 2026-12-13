@@ -7,6 +7,11 @@ For verified publication, use [verified software intake operations](verified-pub
 
 <a id="figure-reference-cache-deployment"></a>
 
+[![Software intake clients, cache VIP, paired guests and local disks](../../08-reference/diagrams/legacy-model/SoftwareIntakeSolutionDesign.svg)](https://github.com/Rexus/homelab/blob/f69366a60e9c97d07e34c0b159f9cf1ca28b3915/architecture/generated/software-intake/solution/SoftwareIntakeSolutionDesign.svg)
+
+**Design view:** *Figure: The original operations overview locates the shared Cache VIP and the two guests’
+local disks. The current SkyView deployment follows.*
+
 [![Stage 1 reference deployment showing the Cache VIP, both Squid and keepalived guests, and their local disks](../../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg)](../../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg)
 
 *Figure: The Stage 1 reference deployment. Select the figure to open the full-size SVG.*

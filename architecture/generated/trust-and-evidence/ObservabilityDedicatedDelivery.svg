@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1740 820" role="img" aria-labelledby="title" data-view-id="dedicated-observability-delivery">
+<title id="title">Dedicated observability VMs | Metrics and search delivery</title>
+<metadata>renderer=skyview-svg-12; source-sha256=f70cf88df26ac71f74a7e28e73ec4f1baa804d52556d6c170a1f1b957a48a547; view-sha256=a4791ce4e9d3bc4cc5cae19e2262e523df5106a24162d5f6213f5ad4b0877fda</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1740" height="820" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-model="HL-OBS-VM-METRIC-1" data-parent=""><title>ObservabilityVmRealization::Dedicated observability VMs::metric-1</title>
+<g transform="translate(42 206)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 103" width="300" height="103"><title>ObservabilityVmRealization::Dedicated observability VMs::metric-1</title><rect class="diagram-card-outline" x=".75" y=".75" width="298.5" height="101.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">metric-1</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ObservabilityVm</text></svg></g></g>
+<g data-model="HL-OBS-VM-METRIC-2" data-parent=""><title>ObservabilityVmRealization::Dedicated observability VMs::metric-2</title>
+<g transform="translate(42 553)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 103" width="300" height="103"><title>ObservabilityVmRealization::Dedicated observability VMs::metric-2</title><rect class="diagram-card-outline" x=".75" y=".75" width="298.5" height="101.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">metric-2</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ObservabilityVm</text></svg></g></g>
+<g data-model="HL-OBS-VM-OTEL-1" data-parent=""><title>ObservabilityVmRealization::Dedicated observability VMs::otel-1</title>
+<g transform="translate(657 200)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 117" width="400" height="117"><title>ObservabilityVmRealization::Dedicated observability VMs::otel-1</title><rect class="diagram-card-outline" x=".75" y=".75" width="398.5" height="115.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">otel-1</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ObservabilityVm</text></svg></g></g>
+<g data-model="HL-OBS-VM-OTEL-2" data-parent=""><title>ObservabilityVmRealization::Dedicated observability VMs::otel-2</title>
+<g transform="translate(657 549)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 117" width="400" height="117"><title>ObservabilityVmRealization::Dedicated observability VMs::otel-2</title><rect class="diagram-card-outline" x=".75" y=".75" width="398.5" height="115.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">otel-2</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ObservabilityVm</text></svg></g></g>
+<g data-model="HL-OBS-VM-SEARCH-1" data-parent=""><title>ObservabilityVmRealization::Dedicated observability VMs::search-1</title>
+<g transform="translate(1392 138)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 306 103" width="306" height="103"><title>ObservabilityVmRealization::Dedicated observability VMs::search-1</title><rect class="diagram-card-outline" x=".75" y=".75" width="304.5" height="101.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">search-1</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ObservabilityVm</text></svg></g></g>
+<g data-model="HL-OBS-VM-SEARCH-2" data-parent=""><title>ObservabilityVmRealization::Dedicated observability VMs::search-2</title>
+<g transform="translate(1392 365)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 306 103" width="306" height="103"><title>ObservabilityVmRealization::Dedicated observability VMs::search-2</title><rect class="diagram-card-outline" x=".75" y=".75" width="304.5" height="101.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">search-2</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ObservabilityVm</text></svg></g></g>
+<g data-model="HL-OBS-VM-SEARCH-3" data-parent=""><title>ObservabilityVmRealization::Dedicated observability VMs::search-3</title>
+<g transform="translate(1392 633)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 306 103" width="306" height="103"><title>ObservabilityVmRealization::Dedicated observability VMs::search-3</title><rect class="diagram-card-outline" x=".75" y=".75" width="304.5" height="101.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">search-3</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ObservabilityVm</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OBS-VM-OTEL-1-WRITE-METRIC-1" data-kind="flow" data-from="HL-OBS-VM-OTEL-1" data-to="HL-OBS-VM-METRIC-1"><title>ObservabilityVmRealization::Dedicated observability VMs::Metrics write from otel-1 to metric-1</title><polyline class="relationship-line" points="657,231 342,231 "/>
+<text x="495" y="215" class="relationship-label">Metrics write from otel-1 to metric-1 · otel-1.Linux guest OS.OTel Collector.metricsWrite.payload · metric-1.Linux guest OS.VictoriaMetrics.ingest.payload</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OBS-VM-OTEL-1-WRITE-METRIC-2" data-kind="flow" data-from="HL-OBS-VM-OTEL-1" data-to="HL-OBS-VM-METRIC-2"><title>ObservabilityVmRealization::Dedicated observability VMs::Metrics write from otel-1 to metric-2</title><polyline class="relationship-line" points="657,276 519,276 519,572 342,572 "/>
+<text x="561" y="556" class="relationship-label">Metrics write from otel-1 to metric-2 · otel-1.Linux guest OS.OTel Collector.metricsWrite.payload · metric-2.Linux guest OS.VictoriaMetrics.ingest.payload</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OBS-VM-OTEL-2-WRITE-METRIC-1" data-kind="flow" data-from="HL-OBS-VM-OTEL-2" data-to="HL-OBS-VM-METRIC-1"><title>ObservabilityVmRealization::Dedicated observability VMs::Metrics write from otel-2 to metric-1</title><polyline class="relationship-line" points="657,566 645,566 645,257.5 342,257.5 "/>
+<path class="relationship-label-leader" d="M478 257.5 L478 297"/>
+<text x="478" y="309" class="relationship-label">Metrics write from otel-2 to metric-1 · otel-2.Linux guest OS.OTel Collector.metricsWrite.payload · metric-1.Linux guest OS.VictoriaMetrics.ingest.payload</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OBS-VM-OTEL-2-WRITE-METRIC-2" data-kind="flow" data-from="HL-OBS-VM-OTEL-2" data-to="HL-OBS-VM-METRIC-2"><title>ObservabilityVmRealization::Dedicated observability VMs::Metrics write from otel-2 to metric-2</title><polyline class="relationship-line" points="657,639 342,639 "/>
+<text x="488" y="623" class="relationship-label">Metrics write from otel-2 to metric-2 · otel-2.Linux guest OS.OTel Collector.metricsWrite.payload · metric-2.Linux guest OS.VictoriaMetrics.ingest.payload</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OBS-VM-OTEL-1-INDEX-SEARCH-1" data-kind="flow" data-from="HL-OBS-VM-OTEL-1" data-to="HL-OBS-VM-SEARCH-1"><title>ObservabilityVmRealization::Dedicated observability VMs::Indexed signals from otel-1 to search-1</title><polyline class="relationship-line" points="1057,220 1160,220 1160,162 1392,162 "/>
+<text x="1229" y="147" class="relationship-label">Indexed signals from otel-1 to search-1 · otel-1.Linux guest OS.Data Prepper.indexed.payload · search-1.Linux guest OS.OpenSearch.indexIngress.payload</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OBS-VM-OTEL-1-INDEX-SEARCH-2" data-kind="flow" data-from="HL-OBS-VM-OTEL-1" data-to="HL-OBS-VM-SEARCH-2"><title>ObservabilityVmRealization::Dedicated observability VMs::Indexed signals from otel-1 to search-2</title><polyline class="relationship-line" points="1057,252 1194,252 1194,389 1392,389 "/>
+<text x="1231" y="374" class="relationship-label">Indexed signals from otel-1 to search-2 · otel-1.Linux guest OS.Data Prepper.indexed.payload · search-2.Linux guest OS.OpenSearch.indexIngress.payload</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OBS-VM-OTEL-1-INDEX-SEARCH-3" data-kind="flow" data-from="HL-OBS-VM-OTEL-1" data-to="HL-OBS-VM-SEARCH-3"><title>ObservabilityVmRealization::Dedicated observability VMs::Indexed signals from otel-1 to search-3</title><polyline class="relationship-line" points="1057,284 1127,284 1127,656 1392,656 "/>
+<text x="1228" y="641" class="relationship-label">Indexed signals from otel-1 to search-3 · otel-1.Linux guest OS.Data Prepper.indexed.payload · search-3.Linux guest OS.OpenSearch.indexIngress.payload</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OBS-VM-OTEL-2-INDEX-SEARCH-1" data-kind="flow" data-from="HL-OBS-VM-OTEL-2" data-to="HL-OBS-VM-SEARCH-1"><title>ObservabilityVmRealization::Dedicated observability VMs::Indexed signals from otel-2 to search-1</title><polyline class="relationship-line" points="1057,571 1360,571 1360,217 1392,217 "/>
+<text x="1235" y="202" class="relationship-label">Indexed signals from otel-2 to search-1 · otel-2.Linux guest OS.Data Prepper.indexed.payload · search-1.Linux guest OS.OpenSearch.indexIngress.payload</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OBS-VM-OTEL-2-INDEX-SEARCH-2" data-kind="flow" data-from="HL-OBS-VM-OTEL-2" data-to="HL-OBS-VM-SEARCH-2"><title>ObservabilityVmRealization::Dedicated observability VMs::Indexed signals from otel-2 to search-2</title><polyline class="relationship-line" points="1057,600 1295,600 1295,443 1392,443 "/>
+<text x="1241" y="460" class="relationship-label">Indexed signals from otel-2 to search-2 · otel-2.Linux guest OS.Data Prepper.indexed.payload · search-2.Linux guest OS.OpenSearch.indexIngress.payload</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OBS-VM-OTEL-2-INDEX-SEARCH-3" data-kind="flow" data-from="HL-OBS-VM-OTEL-2" data-to="HL-OBS-VM-SEARCH-3"><title>ObservabilityVmRealization::Dedicated observability VMs::Indexed signals from otel-2 to search-3</title><polyline class="relationship-line" points="1057,631 1160,631 1160,712 1392,712 "/>
+<text x="1233" y="697" class="relationship-label">Indexed signals from otel-2 to search-3 · otel-2.Linux guest OS.Data Prepper.indexed.payload · search-3.Linux guest OS.OpenSearch.indexIngress.payload</text></g>
+</svg>

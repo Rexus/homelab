@@ -71,6 +71,71 @@ package HomelabCapabilityArchitecture {
             The current reference can colocate infrastructure publication with its issuer;
             publication and signing remain separate responsibilities and privileges. */
     }
+    part def ScopedCertificateConsumerScope {
+        ref part approvedConsumers[0..*] : Parts::Part;
+        ref part approvedStores[0..*] : ScopedConsumerTrustStore;
+        doc /* One accepted application or lab trust boundary. Select its intended
+            consumers and their trust stores explicitly. A deployed app, cluster or
+            tier label alone does not enroll all its members or peers in that scope. */
+    }
+    part def ScopedConsumerTrustStore {
+        ref part relyingPartyScope : ScopedCertificateConsumerScope;
+        ref item acceptedAnchors[0..*] : HomelabTrustAndEvidenceContracts::PublicCaCertificate;
+        doc /* Consumer-owned acceptance of exact, approved trust anchors for this
+            scope. Trust anchors are public. Installing one does not confer CA signing,
+            administration or access to another scope's private keys or recovery. */
+    }
+    item def ScopedCertificateNamePolicy {
+        attribute approvedNameScopes[0..*] : ScalarValues::String;
+        doc /* Accepted names and usages for the identified consumer scope. The owning
+            site supplies the exact namespaces, name forms and certificate profiles. An
+            unfilled reference declares no approved name or certificate profile. */
+    }
+    part def ScopedCertificateAuthority {
+        ref part scope : ScopedCertificateConsumerScope;
+        item namePolicy : ScopedCertificateNamePolicy;
+        ref part keyCustody : KeyProtection;
+        ref part recovery : BackupRecovery;
+        port publicObjects : HomelabTrustAndEvidenceContracts::PublicTrustObjectOutput;
+        doc /* Optional application- or lab-scoped authority. The selected issuer's key,
+            issuance/revocation history and recovery stay within its admitted scope. This
+            reuses the public-object, custody and recovery contracts without binding the
+            Tier 0 infrastructure issuer, its signer, or its public endpoint. No chain,
+            trust store, signer product or deployment is selected by this definition. */
+    }
+    enum def ScopedDelegationKind {
+        enum crossSigning;
+        enum subordinateDelegation;
+    }
+    item def ScopedCertificateDelegationProposal {
+        ref part authority : ScopedCertificateAuthority;
+        attribute counterpartAuthorityIdentity : ScalarValues::String;
+        attribute operation : ScopedDelegationKind;
+        doc /* A specific proposed delegation for this authority and counterpart.
+            No parent CA is supplied by the existence of this proposal. */
+    }
+    item def ScopedCertificateDelegationReview {
+        ref item reviewedProposal : ScopedCertificateDelegationProposal;
+        attribute explicitPolicyApproval : ScalarValues::Boolean;
+        attribute acceptedPathAndNameConstraints : ScalarValues::Boolean;
+        attribute acceptedTrustStoresAndConsumerScope : ScalarValues::Boolean;
+        doc /* Accountable review of the proposed path and exact permitted trust scope,
+            including restrictions that must hold at relying parties. */
+    }
+    action def <'HL-ACT-SCOPED-CA-DELEGATION-REVIEW'> ReviewScopedCertificateDelegation {
+        in item proposal[0..1] : ScopedCertificateDelegationProposal;
+        in item review[0..1] : ScopedCertificateDelegationReview;
+        out item approvedForSeparateDelegation[0..1] : ScopedCertificateDelegationProposal =
+            if proposal === null or review === null ? null else (
+                if review.reviewedProposal === proposal and review.explicitPolicyApproval
+                    and review.acceptedPathAndNameConstraints and review.acceptedTrustStoresAndConsumerScope
+                ? proposal else null
+            );
+        doc /* Explicit policy and constraints acceptance allows the exact proposal to
+            enter its separately authorized delegation procedure. This review does not
+            sign or install a certificate, widen a trust store or select a delegating CA. */
+    }
+
     item def ProtectedServiceState;
     part def PersistentServiceMember {
         item 'Persistent state' : ProtectedServiceState;
@@ -191,8 +256,9 @@ package HomelabCapabilityArchitecture {
             from Analysis to Ingestion;
         doc /* Operates selected query copies/metrics/traces. Analytics administration and
             application-reader access do not grant protected-original or retention authority.
-            Only central ingestion/analysis is allocated to Services KaaS. Collection remains
-            with each source-owning tier; these references do not commission collectors or
+            Stage 08's normal reference allocates central ingestion and analysis to Services
+            KaaS. Its optional dedicated VM profile binds the same responsibilities. Collection
+            stays with each source-owning tier; these references do not commission collectors or
             grant Tier 1 access to Tier 0 management APIs/raw diagnostics. */
     }
     part def TierLocalTelemetryCollection {
@@ -308,12 +374,6 @@ package HomelabCapabilityArchitecture {
     allocation <'HL-ALLOC-SECRETS-CONTROL-RUNTIME'> allocate
         HomelabLogicalArchitecture::context.homelab.Trust.Secrets
         to HomelabLogicalArchitecture::context.homelab.'Control KaaS';
-    allocation <'HL-ALLOC-TELEMETRY-INGEST-SERVICES'> allocate
-        HomelabLogicalArchitecture::context.homelab.'Operations and recovery'.'Operational telemetry'.Ingestion
-        to HomelabLogicalArchitecture::context.homelab.'Services KaaS';
-    allocation <'HL-ALLOC-TELEMETRY-ANALYSIS-SERVICES'> allocate
-        HomelabLogicalArchitecture::context.homelab.'Operations and recovery'.'Operational telemetry'.Analysis
-        to HomelabLogicalArchitecture::context.homelab.'Services KaaS';
     allocation <'HL-ALLOC-DIRECTORY-VM-RUNTIME'> allocate
         HomelabLogicalArchitecture::context.homelab.Identity.Directory
         to HomelabLogicalArchitecture::context.homelab.Identity.Directory.execution;
@@ -334,9 +394,8 @@ package HomelabCapabilityArchitecture {
         runtime placement, not commissioned guests, selected counts, actual host allocations
         or physical failure independence. Existing per-member product/data placements remain
         authoritative; no entire Identity/Trust aggregate is placed in Control KaaS.
-        Central Tier 1 ingestion/analysis uses Services KaaS per 11-operations/03-observability.md,
-        Components and placement, and tier-1/ansible/roles/observability_platform. Tier-local
-        collectors, Tier 0 protected originals and independent critical diagnostics are excluded
-        from those allocations. Existing Kubernetes installer paths establish repository intent,
-        not commissioned workloads, availability, retained data or tested failure behavior. */
+        ObservabilityDeploymentProfiles owns central Tier 1 ingestion and analysis placement
+        across the Stage 08 normal Services KaaS reference and the dedicated VM alternative.
+        Tier-local collection, Tier 0 originals and independent diagnostics remain outside
+        both placement options. Runtime acceptance, retention and failure results remain site evidence. */
 }

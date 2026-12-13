@@ -56,14 +56,19 @@ class InfrastructureMonitoring(TierRepositoryTestCase):
             self.assertEqual(monitor["infrastructure_monitoring_export_endpoint"], "")
             self.assertFalse((collection / f"{prefix}shared/ansible/inventory").exists())
             overview = (docs / "03-deployment/stage-08-observability/README.md").read_text()
-            metrics = overview.split('<a id="figure-infrastructure-metrics"></a>', 1)[1]
-            self.assertIn("ObservabilityApprovedSidePaths.svg", metrics)
-            for expected in ("Tier 0", "Tier 1", "Native streaming", "Approved OTLP metrics"):
-                self.assertIn(expected, metrics)
+            section = overview.split('<a id="figure-infrastructure-metrics"></a>', 1)[1]
+            code = re.search(r"```mermaid\n(.*?)```", section, re.DOTALL)[1]
+            for expected in ('subgraph T1["Tier 1"]', 'subgraph T0["Tier 0"]', "Tier 1 Kubernetes",
+                             "Installed metric pipeline", "Existing independent Netdata",
+                             "Native streaming", "VictoriaMetrics / both copies"):
+                self.assertIn(expected, code)
             self.assertIn("roles/infrastructure_monitoring", overview)
             self.assertIn("roles/observability_platform", overview)
             for tier, role in (("tier-0", "infrastructure_monitoring"),
                                ("tier-1", "observability_platform")):
                 self.assertTrue((collection / f"{prefix}{tier}/ansible/roles/{role}/tasks/main.yml").is_file())
-            self.assertIn('| Allowlisted metric bridge | Approved OTLP metrics → | otel-gateway', metrics)
-            self.assertRegex(metrics, r'(?m)^\| Proxmox hosts / storage \| Host / storage health metrics → \| Existing independent Netdata')
+            self.assertIn("flowchart BT", code)
+            self.assertIn("Hosts -->|Host / storage health metrics| Parent", code)
+            self.assertIn("BMC -->|Hardware health metrics| Parent", code)
+            self.assertIn("Parent -->|Prometheus metrics| Export", code)
+            self.assertIn("Export ---->|Approved OTLP metrics| Gateways", code)

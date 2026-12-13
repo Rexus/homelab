@@ -10,6 +10,16 @@ remote binding below. An existing issuer needs a qualified migration. Complete t
 
 <a id="figure-1-restricted-provider-remoting"></a>
 
+![Pinned SSH provider endpoints and host-bound USB tokens](../../../08-reference/diagrams/pkcs11-provider-placement.svg)
+
+**IaC:** **Figure 1: Restricted provider remoting.** The existing [HSM VM inputs](../../../../tier-0/terraform/deployments/hsm/terraform.tfvars.example)
+own the provider guest and its native USB attachment. This view depicts two host-bound endpoints.
+It creates no client VM, key copies or shared session state. Larger selected pools retain one approved
+physical token and endpoint per host.
+
+<details>
+<summary>SkyView design view</summary>
+
 [![Restricted PKCS#11 paths from an existing client to its selected provider and assigned token](../../../../architecture/generated/trust/HomelabHsmAccess.svg)](../../../../architecture/generated/trust/HomelabHsmAccess.svg)
 
 **IaC:** **Figure 1: Restricted provider remoting.** The existing [HSM VM inputs](../../../../tier-0/terraform/deployments/hsm/terraform.tfvars.example)
@@ -26,8 +36,10 @@ Offline custody retains the original-key backup and approved public-key record s
 In SkyView, open [HomelabHsmAccess.sysml](../../../../architecture/models/trust/HomelabHsmAccess.sysml)
 and select **Trust | Restricted PKCS#11 provider endpoints**.
 
+</details>
+
 [Native PKCS#11 access model](../../../../architecture/models/trust/HomelabHsmAccess.sysml) ·
-[Provider VM, physical device and network placement](../../../08-reference/diagrams/pkcs11-provider-placement.svg)
+[provider placement reference](../../../08-reference/diagrams/pkcs11-provider-placement.svg)
 
 ## Contents
 

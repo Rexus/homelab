@@ -12,6 +12,13 @@ package HomelabTrustAndEvidenceVerification {
                 retrieval contract; not a claim of issuer or whole-platform availability. */
         }
         doc Method /* Inspection and authorized verifier/route demonstration; not executed. */
+        doc ReferenceSelection /* For the colocated OpenXPKI/Apache reference, inspect whether
+            the selected installed bundle writer and read-only route agree on the effective public
+            directory and embedded URLs. Follow native CA/CRL request IDs through actual completion.
+            Retrieve the approved public issuer certificate and independently verify the signed
+            issuer CRL and its freshness. Check the publication reader grants and designated public
+            contents, including refusal of access to private custody and administrative functions.
+            The configured timer, an enqueued workflow or a readable file alone is insufficient. */
         doc Setup /* Retain independent trusted signer references, original object identities,
             expected embedded locations and validity/rollback policy. Declare the required outage
             envelope and freshness deadlines. Keep issuer and publication authority distinct. */
@@ -28,6 +35,9 @@ package HomelabTrustAndEvidenceVerification {
     }
     dependency <'HL-VC-TRUST-PUBLICATION-CONTRACT'> 'Assesses public-object contract'
         from assessPublicTrustObjects to HomelabTrustAndEvidenceContracts::PublicTrustObjectPublication;
+
+    dependency <'HL-VC-TRUST-PUBLICATION-ISSUER-REFERENCE'> 'Assess selected issuer public-object supply'
+        from assessPublicTrustObjects to HomelabIssuerProductArchitecture::'Infrastructure issuer reference';
 
     verification def <'HL-VC-PROTECTED-EVIDENCE'> assessEvidenceAuthority {
         subject archive : HomelabTrustAndEvidenceContracts::ProtectedEvidenceArchive =
@@ -81,11 +91,18 @@ package HomelabTrustAndEvidenceVerification {
         doc Method /* Set inspection and authorized isolated clean-target restore; not executed. */
         doc Setup /* Enumerate selected dataset/service targets and every required data, media,
             object, configuration, original identity, key, credential and version/schema input.
-            Identify completed compatible checkpoints and independently usable recovery access. */
+            Identify completed compatible checkpoints, independently usable recovery access and
+            the authorized operator, writer, selected scope, retained set and isolated target. */
         doc Action /* With the source/normal identity/dashboard unavailable, restore the selected
             sets into approved isolated targets. Include external PVC/object/NAS material only
             where explicitly protected; verify application, data and original-identity probes.
-            Record measured time, absent records, consistency limits and retained custody. */
+            When qualifying loss of the first backup location, select a complete offsite set
+            and recover its keys and tools independently. Check that removing access to the first
+            repository leaves the offsite set readable and the isolated restore verifiable.
+            In the isolated qualification, withhold approval and try an approval for a different
+            scope, set or target before approving the exact restore. The writer must refuse each
+            mismatch and leave the isolated target unchanged until authorized. Record measured
+            time, absent records, consistency limits and retained custody. */
         doc Acceptance /* Each selected target restores from its declared compatible set with
             original identities, usable data/configuration and scoped independent access.
             Independent job successes do not replace consistency evidence. Missing commissioned
@@ -94,6 +111,11 @@ package HomelabTrustAndEvidenceVerification {
     }
     dependency <'HL-VC-RECOVERY-SET-CONTRACT'> 'Assesses compatible recovery contract'
         from assessCompatibleRecoverySets to HomelabTrustAndEvidenceContracts::CompatibleRecoveryService;
+    dependency <'HL-VC-RECOVERY-OPERATOR-AUTHORITY'> 'Assesses scoped operator authorization before restore'
+        from assessCompatibleRecoverySets to RecoveryAccessArchitecture::'Authorized recovery path'::'Authorize restore';
+    dependency <'HL-VC-OFFSITE-RECOVERY-PATH'> 'Assesses the selected offsite restore'
+        from assessCompatibleRecoverySets
+        to RecoveryAccessArchitecture::'Authorized recovery path'::'Qualified offsite copy';
 
     verification def <'HL-VC-TIER0-RUNTIME-SEPARATION'> assessAuthorityRuntimeSeparation {
         subject system : HomelabLogicalArchitecture::Homelab =

@@ -1,0 +1,801 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "dedicated-observability-vms",
+      "title": "Dedicated observability VMs | Runtime and local state",
+      "owner": ".",
+      "subject": "HL-OBS-VM-REFERENCE",
+      "presentation": true,
+      "width": 1510,
+      "height": 920,
+      "boundaries": [
+        {
+          "id": "tier-1-guests",
+          "label": "Tier 1 · Guests on the observability network",
+          "kind": "tier",
+          "x": 34,
+          "y": 41,
+          "width": 1068,
+          "height": 861
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-OBS-VM-NETWORK",
+          "x": 1140,
+          "y": 105,
+          "width": 350,
+          "height": 73
+        },
+        {
+          "element": "HL-OBS-VM-SDN",
+          "x": 1140,
+          "y": 233,
+          "width": 350,
+          "height": 73
+        },
+        {
+          "element": "HL-OBS-VM-HOSTING",
+          "x": 1140,
+          "y": 419,
+          "width": 350,
+          "height": 73
+        },
+        {
+          "element": "HL-OBS-VM-LOCAL-STORAGE",
+          "x": 1140,
+          "y": 552,
+          "width": 350,
+          "height": 73
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-1",
+          "x": 45,
+          "y": 80,
+          "width": 488,
+          "height": 302,
+          "parent": "tier-1-guests"
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-1-OS",
+          "x": 59,
+          "y": 121,
+          "width": 460,
+          "height": 194,
+          "parent": "HL-OBS-VM-OTEL-1"
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-1-DATA",
+          "x": 61,
+          "y": 322,
+          "width": 456,
+          "height": 48,
+          "parent": "HL-OBS-VM-OTEL-1"
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-1-COLLECTOR",
+          "x": 77,
+          "y": 161,
+          "width": 138,
+          "height": 64,
+          "parent": "HL-OBS-VM-OTEL-1-OS"
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-1-PREPPER",
+          "x": 233,
+          "y": 161,
+          "width": 138,
+          "height": 64,
+          "parent": "HL-OBS-VM-OTEL-1-OS"
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-1-READROUTER",
+          "x": 374,
+          "y": 161,
+          "width": 138,
+          "height": 64,
+          "parent": "HL-OBS-VM-OTEL-1-OS"
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-1-DASHBOARDS",
+          "x": 77,
+          "y": 245,
+          "width": 138,
+          "height": 64,
+          "parent": "HL-OBS-VM-OTEL-1-OS"
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-1-DIAGNOSTICS",
+          "x": 233,
+          "y": 245,
+          "width": 138,
+          "height": 64,
+          "parent": "HL-OBS-VM-OTEL-1-OS"
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-1-GRAFANA",
+          "x": 374,
+          "y": 245,
+          "width": 138,
+          "height": 64,
+          "parent": "HL-OBS-VM-OTEL-1-OS"
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-2",
+          "x": 600,
+          "y": 80,
+          "width": 488,
+          "height": 302,
+          "parent": "tier-1-guests"
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-2-OS",
+          "x": 614,
+          "y": 121,
+          "width": 460,
+          "height": 194,
+          "parent": "HL-OBS-VM-OTEL-2"
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-2-DATA",
+          "x": 616,
+          "y": 322,
+          "width": 456,
+          "height": 48,
+          "parent": "HL-OBS-VM-OTEL-2"
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-2-COLLECTOR",
+          "x": 632,
+          "y": 161,
+          "width": 138,
+          "height": 64,
+          "parent": "HL-OBS-VM-OTEL-2-OS"
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-2-PREPPER",
+          "x": 788,
+          "y": 161,
+          "width": 138,
+          "height": 64,
+          "parent": "HL-OBS-VM-OTEL-2-OS"
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-2-READROUTER",
+          "x": 929,
+          "y": 161,
+          "width": 138,
+          "height": 64,
+          "parent": "HL-OBS-VM-OTEL-2-OS"
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-2-DASHBOARDS",
+          "x": 632,
+          "y": 245,
+          "width": 138,
+          "height": 64,
+          "parent": "HL-OBS-VM-OTEL-2-OS"
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-2-DIAGNOSTICS",
+          "x": 788,
+          "y": 245,
+          "width": 138,
+          "height": 64,
+          "parent": "HL-OBS-VM-OTEL-2-OS"
+        },
+        {
+          "element": "HL-OBS-VM-METRIC-1",
+          "x": 45,
+          "y": 416,
+          "width": 488,
+          "height": 229,
+          "parent": "tier-1-guests"
+        },
+        {
+          "element": "HL-OBS-VM-METRIC-1-OS",
+          "x": 59,
+          "y": 457,
+          "width": 460,
+          "height": 122,
+          "parent": "HL-OBS-VM-METRIC-1"
+        },
+        {
+          "element": "HL-OBS-VM-METRIC-1-STORE",
+          "x": 70,
+          "y": 507,
+          "width": 212,
+          "height": 62,
+          "parent": "HL-OBS-VM-METRIC-1-OS"
+        },
+        {
+          "element": "HL-OBS-VM-METRIC-1-DIAGNOSTICS",
+          "x": 294,
+          "y": 507,
+          "width": 212,
+          "height": 62,
+          "parent": "HL-OBS-VM-METRIC-1-OS"
+        },
+        {
+          "element": "HL-OBS-VM-METRIC-1-DATA",
+          "x": 61,
+          "y": 590,
+          "width": 456,
+          "height": 45,
+          "parent": "HL-OBS-VM-METRIC-1"
+        },
+        {
+          "element": "HL-OBS-VM-METRIC-2",
+          "x": 600,
+          "y": 416,
+          "width": 488,
+          "height": 229,
+          "parent": "tier-1-guests"
+        },
+        {
+          "element": "HL-OBS-VM-METRIC-2-OS",
+          "x": 614,
+          "y": 457,
+          "width": 460,
+          "height": 122,
+          "parent": "HL-OBS-VM-METRIC-2"
+        },
+        {
+          "element": "HL-OBS-VM-METRIC-2-STORE",
+          "x": 625,
+          "y": 507,
+          "width": 212,
+          "height": 62,
+          "parent": "HL-OBS-VM-METRIC-2-OS"
+        },
+        {
+          "element": "HL-OBS-VM-METRIC-2-DIAGNOSTICS",
+          "x": 849,
+          "y": 507,
+          "width": 212,
+          "height": 62,
+          "parent": "HL-OBS-VM-METRIC-2-OS"
+        },
+        {
+          "element": "HL-OBS-VM-METRIC-2-DATA",
+          "x": 616,
+          "y": 590,
+          "width": 456,
+          "height": 45,
+          "parent": "HL-OBS-VM-METRIC-2"
+        },
+        {
+          "element": "HL-OBS-VM-SEARCH-1",
+          "x": 45,
+          "y": 655,
+          "width": 299,
+          "height": 229,
+          "parent": "tier-1-guests"
+        },
+        {
+          "element": "HL-OBS-VM-SEARCH-1-OS",
+          "x": 59,
+          "y": 696,
+          "width": 271,
+          "height": 122,
+          "parent": "HL-OBS-VM-SEARCH-1"
+        },
+        {
+          "element": "HL-OBS-VM-SEARCH-1-STORE",
+          "x": 70,
+          "y": 746,
+          "width": 118,
+          "height": 62,
+          "parent": "HL-OBS-VM-SEARCH-1-OS"
+        },
+        {
+          "element": "HL-OBS-VM-SEARCH-1-DIAGNOSTICS",
+          "x": 200,
+          "y": 746,
+          "width": 118,
+          "height": 62,
+          "parent": "HL-OBS-VM-SEARCH-1-OS"
+        },
+        {
+          "element": "HL-OBS-VM-SEARCH-1-DATA",
+          "x": 61,
+          "y": 829,
+          "width": 267,
+          "height": 45,
+          "parent": "HL-OBS-VM-SEARCH-1"
+        },
+        {
+          "element": "HL-OBS-VM-SEARCH-2",
+          "x": 413,
+          "y": 655,
+          "width": 299,
+          "height": 229,
+          "parent": "tier-1-guests"
+        },
+        {
+          "element": "HL-OBS-VM-SEARCH-2-OS",
+          "x": 427,
+          "y": 696,
+          "width": 271,
+          "height": 122,
+          "parent": "HL-OBS-VM-SEARCH-2"
+        },
+        {
+          "element": "HL-OBS-VM-SEARCH-2-STORE",
+          "x": 438,
+          "y": 746,
+          "width": 118,
+          "height": 62,
+          "parent": "HL-OBS-VM-SEARCH-2-OS"
+        },
+        {
+          "element": "HL-OBS-VM-SEARCH-2-DIAGNOSTICS",
+          "x": 568,
+          "y": 746,
+          "width": 118,
+          "height": 62,
+          "parent": "HL-OBS-VM-SEARCH-2-OS"
+        },
+        {
+          "element": "HL-OBS-VM-SEARCH-2-DATA",
+          "x": 429,
+          "y": 829,
+          "width": 267,
+          "height": 45,
+          "parent": "HL-OBS-VM-SEARCH-2"
+        },
+        {
+          "element": "HL-OBS-VM-SEARCH-3",
+          "x": 789,
+          "y": 655,
+          "width": 299,
+          "height": 229,
+          "parent": "tier-1-guests"
+        },
+        {
+          "element": "HL-OBS-VM-SEARCH-3-OS",
+          "x": 803,
+          "y": 696,
+          "width": 271,
+          "height": 122,
+          "parent": "HL-OBS-VM-SEARCH-3"
+        },
+        {
+          "element": "HL-OBS-VM-SEARCH-3-STORE",
+          "x": 814,
+          "y": 746,
+          "width": 118,
+          "height": 62,
+          "parent": "HL-OBS-VM-SEARCH-3-OS"
+        },
+        {
+          "element": "HL-OBS-VM-SEARCH-3-DIAGNOSTICS",
+          "x": 944,
+          "y": 746,
+          "width": 118,
+          "height": 62,
+          "parent": "HL-OBS-VM-SEARCH-3-OS"
+        },
+        {
+          "element": "HL-OBS-VM-SEARCH-3-DATA",
+          "x": 805,
+          "y": 829,
+          "width": 267,
+          "height": 45,
+          "parent": "HL-OBS-VM-SEARCH-3"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-OBS-VM-VNET-BINDING",
+          "from": "HL-OBS-VM-NETWORK",
+          "to": "HL-OBS-VM-SDN",
+          "points": [
+            [
+              1315,
+              178
+            ],
+            [
+              1315,
+              233
+            ]
+          ],
+          "label": [
+            1332,
+            205
+          ]
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-2-EXECUTES",
+          "from": "HL-OBS-VM-OTEL-2",
+          "to": "HL-OBS-VM-HOSTING",
+          "points": [
+            [
+              1088,
+              320
+            ],
+            [
+              1117,
+              320
+            ],
+            [
+              1117,
+              455
+            ],
+            [
+              1140,
+              455
+            ]
+          ],
+          "label": [
+            1270,
+            389
+          ]
+        },
+        {
+          "element": "HL-OBS-VM-METRIC-2-DATA-BACKING",
+          "from": "HL-OBS-VM-METRIC-2-DATA",
+          "to": "HL-OBS-VM-LOCAL-STORAGE",
+          "points": [
+            [
+              1072,
+              610
+            ],
+            [
+              1117,
+              610
+            ],
+            [
+              1117,
+              589
+            ],
+            [
+              1140,
+              589
+            ]
+          ],
+          "label": [
+            1297,
+            648
+          ]
+        },
+        {
+          "element": "HL-OBS-VM-GRAFANA-QUERY",
+          "from": "HL-OBS-VM-OTEL-1-GRAFANA",
+          "to": "HL-OBS-VM-OTEL-1-READROUTER",
+          "points": [
+            [
+              441,
+              245
+            ],
+            [
+              441,
+              225
+            ]
+          ],
+          "label": [
+            469,
+            235
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dedicated-observability-delivery",
+      "title": "Dedicated observability VMs | Metrics and search delivery",
+      "owner": ".",
+      "subject": "HL-OBS-VM-REFERENCE",
+      "presentation": true,
+      "width": 1740,
+      "height": 820,
+      "nodes": [
+        {
+          "element": "HL-OBS-VM-METRIC-1",
+          "x": 42,
+          "y": 206,
+          "width": 300,
+          "height": 103
+        },
+        {
+          "element": "HL-OBS-VM-METRIC-2",
+          "x": 42,
+          "y": 553,
+          "width": 300,
+          "height": 103
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-1",
+          "x": 657,
+          "y": 200,
+          "width": 400,
+          "height": 117
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-2",
+          "x": 657,
+          "y": 549,
+          "width": 400,
+          "height": 117
+        },
+        {
+          "element": "HL-OBS-VM-SEARCH-1",
+          "x": 1392,
+          "y": 138,
+          "width": 306,
+          "height": 103
+        },
+        {
+          "element": "HL-OBS-VM-SEARCH-2",
+          "x": 1392,
+          "y": 365,
+          "width": 306,
+          "height": 103
+        },
+        {
+          "element": "HL-OBS-VM-SEARCH-3",
+          "x": 1392,
+          "y": 633,
+          "width": 306,
+          "height": 103
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-OBS-VM-OTEL-1-WRITE-METRIC-1",
+          "from": "HL-OBS-VM-OTEL-1",
+          "to": "HL-OBS-VM-METRIC-1",
+          "points": [
+            [
+              657,
+              231
+            ],
+            [
+              342,
+              231
+            ]
+          ],
+          "label": [
+            495,
+            215
+          ]
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-1-WRITE-METRIC-2",
+          "from": "HL-OBS-VM-OTEL-1",
+          "to": "HL-OBS-VM-METRIC-2",
+          "points": [
+            [
+              657,
+              276
+            ],
+            [
+              519,
+              276
+            ],
+            [
+              519,
+              572
+            ],
+            [
+              342,
+              572
+            ]
+          ],
+          "label": [
+            561,
+            556
+          ]
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-2-WRITE-METRIC-1",
+          "from": "HL-OBS-VM-OTEL-2",
+          "to": "HL-OBS-VM-METRIC-1",
+          "points": [
+            [
+              657,
+              566
+            ],
+            [
+              432,
+              566
+            ],
+            [
+              432,
+              286
+            ],
+            [
+              342,
+              286
+            ]
+          ],
+          "label": [
+            478,
+            309
+          ]
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-2-WRITE-METRIC-2",
+          "from": "HL-OBS-VM-OTEL-2",
+          "to": "HL-OBS-VM-METRIC-2",
+          "points": [
+            [
+              657,
+              639
+            ],
+            [
+              342,
+              639
+            ]
+          ],
+          "label": [
+            488,
+            623
+          ]
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-1-INDEX-SEARCH-1",
+          "from": "HL-OBS-VM-OTEL-1",
+          "to": "HL-OBS-VM-SEARCH-1",
+          "points": [
+            [
+              1057,
+              220
+            ],
+            [
+              1160,
+              220
+            ],
+            [
+              1160,
+              162
+            ],
+            [
+              1392,
+              162
+            ]
+          ],
+          "label": [
+            1229,
+            147
+          ]
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-1-INDEX-SEARCH-2",
+          "from": "HL-OBS-VM-OTEL-1",
+          "to": "HL-OBS-VM-SEARCH-2",
+          "points": [
+            [
+              1057,
+              252
+            ],
+            [
+              1194,
+              252
+            ],
+            [
+              1194,
+              389
+            ],
+            [
+              1392,
+              389
+            ]
+          ],
+          "label": [
+            1231,
+            374
+          ]
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-1-INDEX-SEARCH-3",
+          "from": "HL-OBS-VM-OTEL-1",
+          "to": "HL-OBS-VM-SEARCH-3",
+          "points": [
+            [
+              1057,
+              284
+            ],
+            [
+              1127,
+              284
+            ],
+            [
+              1127,
+              656
+            ],
+            [
+              1392,
+              656
+            ]
+          ],
+          "label": [
+            1228,
+            641
+          ]
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-2-INDEX-SEARCH-1",
+          "from": "HL-OBS-VM-OTEL-2",
+          "to": "HL-OBS-VM-SEARCH-1",
+          "points": [
+            [
+              1057,
+              571
+            ],
+            [
+              1360,
+              571
+            ],
+            [
+              1360,
+              217
+            ],
+            [
+              1392,
+              217
+            ]
+          ],
+          "label": [
+            1235,
+            202
+          ]
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-2-INDEX-SEARCH-2",
+          "from": "HL-OBS-VM-OTEL-2",
+          "to": "HL-OBS-VM-SEARCH-2",
+          "points": [
+            [
+              1057,
+              600
+            ],
+            [
+              1295,
+              600
+            ],
+            [
+              1295,
+              443
+            ],
+            [
+              1392,
+              443
+            ]
+          ],
+          "label": [
+            1241,
+            460
+          ]
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-2-INDEX-SEARCH-3",
+          "from": "HL-OBS-VM-OTEL-2",
+          "to": "HL-OBS-VM-SEARCH-3",
+          "points": [
+            [
+              1057,
+              631
+            ],
+            [
+              1160,
+              631
+            ],
+            [
+              1160,
+              712
+            ],
+            [
+              1392,
+              712
+            ]
+          ],
+          "label": [
+            1233,
+            697
+          ]
+        }
+      ]
+    }
+  ]
+}

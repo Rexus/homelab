@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1760 870" role="img" aria-labelledby="title" data-view-id="original-infrastructure-issuer-recovery">
+<title id="title">Trust | Original issuer recovery</title>
+<metadata>renderer=skyview-svg-12; source-sha256=8569d769438104abef8a67d87c1a9285428c6fb29388c8995cfc28212513edaf; view-sha256=4d5299f9496f75fc08fa67b38fc98626841cce97352fca200cc23a3d3647782f</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1760" height="870" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="original" data-boundary-kind="group" data-parent=""><title>Layout annotation: Original issuer and captured state</title>
+<rect x="27" y="56" width="524" height="622" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="289" y="79" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Original issuer and captured state</text></g>
+<g data-model="HL-ISSUER-REC-SOURCE" data-parent="original"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Original OpenXPKI writer</title>
+<g transform="translate(53 144)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 226 78" width="226" height="78"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Original OpenXPKI writer</title><rect class="diagram-card-outline" x=".75" y=".75" width="224.5" height="76.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Original OpenXPKI writer</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: OpenXPKIIssuer</text></svg></g></g>
+<g data-model="HL-ISSUER-REC-DATABASE" data-parent="original"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Original MariaDB history</title>
+<g transform="translate(53 284)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 226 81" width="226" height="81"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Original MariaDB history</title><rect class="diagram-card-outline" x=".75" y=".75" width="224.5" height="79.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Original MariaDB history</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: IssuerDatabase</text></svg></g></g>
+<g data-model="HL-ISSUER-REC-DISK" data-parent="original"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Original scsi1 issuer data disk</title>
+<g transform="translate(53 425)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 226 79" width="226" height="79"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Original scsi1 issuer data disk</title><rect class="diagram-card-outline" x=".75" y=".75" width="224.5" height="77.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Original scsi1 issuer data</text><text x="12" y="56" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">disk</text><text x="12" y="71" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VirtualGuestDisk</text></svg></g></g>
+<g data-model="HL-ISSUER-REC-KEY" data-parent="original"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Original issuer signing provider</title>
+<g transform="translate(61 565)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 84" width="288" height="84"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Original issuer signing provider</title><rect class="diagram-card-outline" x=".75" y=".75" width="286.5" height="82.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Original issuer signing provider</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">HomelabCapabilityArchitecture::KeyProtect…</text></svg></g></g>
+<g data-model="HL-ISSUER-REC-CAPTURE" data-parent="original"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Quiesced issuer capture</title>
+<g transform="translate(315 263)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 118" width="212" height="118"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Quiesced issuer capture</title><rect class="diagram-card-paper" x=".75" y=".75" width="210.5" height="116.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H207.5 A3 3 0 0 1 210.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="210.5" height="116.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Quiesced issuer capture</text><path d="M1 44 H211" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none" data-diagram-port="HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Quiesced issuer capture::encryptedResult">encryptedResult :…</text><path d="M1 77 H211" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="91" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="105" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Verify the original installation</text><rect class="diagram-card-port" data-diagram-port="HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Quiesced issuer capture::encryptedResult" x="1" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Quiesced issuer capture::encryptedResult" x="206" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-boundary="retention" data-boundary-kind="group" data-parent=""><title>Layout annotation: Independent retention and custody</title>
+<rect x="594" y="55" width="352" height="484" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="770" y="78" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Independent retention and custody</text></g>
+<g data-model="HL-ISSUER-REC-OFFHOST" data-parent="retention"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Independently accepted recovery copy</title>
+<g transform="translate(624 166)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 115" width="292" height="115"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Independently accepted recovery copy</title><rect class="diagram-card-paper" x=".75" y=".75" width="290.5" height="113.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 73.25 V3 A3 3 0 0 1 3 0 H287.5 A3 3 0 0 1 290.5 3 V73.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="290.5" height="113.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independently accepted recovery copy</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">HomelabCapabilityArchitecture::BackupReco…</text><path d="M1 74 H291" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="88" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="102" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none" data-diagram-port="HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Independently accepted recovery copy::encryptedCapture">encryptedCapture : ProtectedIssuerArchiveInput</text><rect class="diagram-card-port" data-diagram-port="HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Independently accepted recovery copy::encryptedCapture" x="1" y="96.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Independently accepted recovery copy::encryptedCapture" x="286" y="96.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Independently accepted recovery copy::selectedArchive" x="1" y="55" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Independently accepted recovery copy::selectedArchive" x="286" y="55" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabTrustAndEvidenceContracts::CompatibleRecoveryService::checkpoints" x="1" y="81.25" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabTrustAndEvidenceContracts::CompatibleRecoveryService::checkpoints" x="286" y="81.25" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-ISSUER-REC-CUSTODY" data-parent="retention"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Independent recovery custody</title>
+<g transform="translate(624 418)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 92" width="292" height="92"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Independent recovery custody</title><rect class="diagram-card-outline" x=".75" y=".75" width="290.5" height="90.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independent recovery custody</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">HomelabLogicalArchitecture::RecoveryCusto…</text><rect class="diagram-card-port" data-diagram-port="HomelabLogicalArchitecture::RecoveryCustody::signedPublicObjects" x="1" y="43.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabLogicalArchitecture::RecoveryCustody::signedPublicObjects" x="286" y="43.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-boundary="restore" data-boundary-kind="group" data-parent=""><title>Layout annotation: Isolated restore and separate writer activation</title>
+<rect x="984" y="57" width="747" height="766" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1357.5" y="80" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Isolated restore and separate writer activation</text></g>
+<g data-model="HL-ISSUER-REC-ISOLATED" data-parent="restore"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Isolated clean issuer target</title>
+<g transform="translate(1018 231)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 134" width="268" height="134"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Isolated clean issuer target</title><rect class="diagram-card-paper" x=".75" y=".75" width="266.5" height="132.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H263.5 A3 3 0 0 1 266.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="266.5" height="132.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Isolated clean issuer target</text><path d="M1 44 H267" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none" data-diagram-port="HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Isolated clean issuer target::retainedArchive">retainedArchive :…</text><path d="M1 77 H267" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="91" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="105" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">The protected controller validates the</text><text x="12" y="119" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">expected manifest before transferring the…</text><rect class="diagram-card-port" data-diagram-port="HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Isolated clean issuer target::retainedArchive" x="1" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Isolated clean issuer target::retainedArchive" x="262" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-ISSUER-REC-COMPATIBLE-SET" data-parent="restore"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Compatible original issuer recovery inputs</title>
+<g transform="translate(1414 148)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 289 91" width="289" height="91"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Compatible original issuer recovery inputs</title><rect class="diagram-card-outline" x=".75" y=".75" width="287.5" height="89.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Compatible original issuer recovery</text><text x="12" y="56" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">inputs</text><text x="12" y="71" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: OriginalIssuerRecoverySet</text></svg></g></g>
+<g data-model="HL-ISSUER-REC-ACCEPT" data-parent="restore"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Accept recovered issuer before activation</title>
+<g transform="translate(1414 330)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 289 131" width="289" height="131"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Accept recovered issuer before activation</title><rect class="diagram-card-paper" x=".75" y=".75" width="287.5" height="129.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 60.25 V3 A3 3 0 0 1 3 0 H284.5 A3 3 0 0 1 287.5 3 V60.25 Z" fill="#f1e3e3"/><rect class="diagram-card-outline" x=".75" y=".75" width="287.5" height="129.5" rx="3" fill="none" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Accept recovered issuer before</text><text x="12" y="56" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">activation</text><path d="M1 61 H288" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="75" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="89" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Independently compare original fingerprint and</text><text x="12" y="103" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">token aliases, latest issued and revoked…</text></svg></g></g>
+<g data-model="HL-ISSUER-REC-WRITER" data-parent="restore"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Approved Tier 0 issuer writer</title>
+<g transform="translate(1414 604)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 289 117" width="289" height="117"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Approved Tier 0 issuer writer</title><rect class="diagram-card-outline" x=".75" y=".75" width="287.5" height="115.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved Tier 0 issuer writer</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: Parts::Part</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-ISSUER-REC-CAPTURE-WRITER" data-kind="dependency" data-from="HL-ISSUER-REC-CAPTURE" data-to="HL-ISSUER-REC-SOURCE"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Requires writer quiescence</title><polyline class="relationship-line" points="315,279 297,279 297,183 279,183 "/>
+<text x="422" y="196" class="relationship-label">Requires writer quiescence</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-ISSUER-REC-CAPTURE-HISTORY" data-kind="dependency" data-from="HL-ISSUER-REC-CAPTURE" data-to="HL-ISSUER-REC-DATABASE"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Reads consistent logical history</title><polyline class="relationship-line" points="315,319 279,319 "/>
+<text x="311" y="399" class="relationship-label">Reads consistent logical history</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-ISSUER-REC-CAPTURE-STATE" data-kind="dependency" data-from="HL-ISSUER-REC-CAPTURE" data-to="HL-ISSUER-REC-DISK"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Reads bound issuer state</title><polyline class="relationship-line" points="315,365 297,365 297,469 279,469 "/>
+<text x="421" y="469" class="relationship-label">Reads bound issuer state</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-ISSUER-REC-RETAIN" data-kind="flow" data-from="HL-ISSUER-REC-CAPTURE" data-to="HL-ISSUER-REC-OFFHOST"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Retain encrypted issuer recovery archive</title><polyline class="relationship-line" points="527,332 573,332 573,265 624,265 "/>
+<text x="546" y="126" class="relationship-label">Retain encrypted issuer recovery archive</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-ISSUER-REC-RESTORE-ARCHIVE" data-kind="flow" data-from="HL-ISSUER-REC-OFFHOST" data-to="HL-ISSUER-REC-ISOLATED"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Select archive for isolated restore</title><polyline class="relationship-line" points="916,223.5 965,223.5 965,300 1018,300 "/>
+<text x="977" y="124" class="relationship-label">Select archive for isolated restore</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-ISSUER-REC-NEEDS-CUSTODY" data-kind="dependency" data-from="HL-ISSUER-REC-ISOLATED" data-to="HL-ISSUER-REC-CUSTODY"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Requires independent recovery authority</title><polyline class="relationship-line" points="1018,333 964,333 964,460 916,460 "/>
+<text x="786" y="380" class="relationship-label">Requires independent recovery authority</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-ISSUER-REC-NEEDS-KEY" data-kind="dependency" data-from="HL-ISSUER-REC-ISOLATED" data-to="HL-ISSUER-REC-KEY"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Verifies original provider identity</title><polyline class="relationship-line" points="1127,365 1127,609 349,609 "/>
+<text x="759" y="588" class="relationship-label">Verifies original provider identity</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-ISSUER-REC-COMPATIBILITY" data-kind="dependency" data-from="HL-ISSUER-REC-ISOLATED" data-to="HL-ISSUER-REC-COMPATIBLE-SET"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Requires the same accepted input set</title><polyline class="relationship-line" points="1286,259 1348,259 1348,191 1414,191 "/>
+<text x="1285" y="216" class="relationship-label">Requires the same accepted input set</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-ISSUER-REC-READBACK" data-kind="dependency" data-from="HL-ISSUER-REC-ACCEPT" data-to="HL-ISSUER-REC-ISOLATED"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Checks recovered inactive target</title><polyline class="relationship-line" points="1414,380 1357,380 1357,337 1286,337 "/>
+<text x="1305" y="416" class="relationship-label">Checks recovered inactive target</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-ISSUER-REC-APPROVED-WRITER" data-kind="dependency" data-from="HL-ISSUER-REC-WRITER" data-to="HL-ISSUER-REC-ACCEPT"><title>HomelabIssuerProductArchitecture::Original infrastructure issuer recovery::Requires separate acceptance before activation</title><polyline class="relationship-line" points="1558,604 1558,461 "/>
+<text x="1548" y="542" class="relationship-label">Requires separate acceptance before activation</text></g>
+</svg>

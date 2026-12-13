@@ -9,6 +9,37 @@ A service needs a particular storage interface, not simply a place with spare
 capacity. First choose the access contract, then identify the authoritative data
 and the independent material needed to recover it.
 
+The [Shared Platform Providers view](../../../../architecture/generated/platform/SharedPlatformProviders.svg) identifies the local and replicated
+guest storage interfaces. The [Control Write Coverage view](../../../../architecture/generated/resilience/HomelabControlWriteCoverage.svg) identifies durable
+and independently recorded Control state. The diagram below also lists data consumers and
+selected storage interfaces across the tiers.
+
+
+<a id="reference-data-and-storage"></a>
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
+block-beta
+  columns 2
+  Volumes["Guest / database<br/>volumes"] Block["Block interface<br/>Attached volume<br/>Filesystem"]
+  Files["Shared files /<br/>file-backup<br/>repositories"] File["File interface<br/>Directories / permissions<br/>Locking contract"]
+  Objects["Native object<br/>clients"] Object["Object interface<br/>Buckets / keys<br/>Application API"]
+  Volumes --> Block
+  Files --> File
+  Objects --> Object
+  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
+  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
+  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
+  class Volumes,Files,Objects services
+  class Block,File,Object data
+```
+
+*Figure: Consumers access storage through their supported block, file or object interface. The rows
+are distinct contracts; an available file share cannot stand in for a required object API.*
+
+<details>
+<summary>SkyView design view</summary>
+
 [![Control datasets and their acknowledged write boundaries](../../../../architecture/generated/resilience/HomelabControlWriteCoverage.svg)](../../../../architecture/generated/resilience/HomelabControlWriteCoverage.svg)
 
 *Figure: Each selected Control dataset has a success boundary. Audit-required operations also require
@@ -16,19 +47,16 @@ a durable independent receipt.*
 In SkyView, open [HomelabControlWriteCoverage.sysml](../../../../architecture/models/resilience/HomelabControlWriteCoverage.sysml)
 and select **Control | One-host write coverage**.
 
-The [shared platform providers view](../../../../architecture/generated/platform/SharedPlatformProviders.svg)
-identifies local and replicated guest storage. The contracts below also cover file and object storage.
+[![Reference state backing for the Control API, directory and issuer](../../../../architecture/generated/resilience/HomelabControlStateBacking.svg)](../../../../architecture/generated/resilience/HomelabControlStateBacking.svg)
 
-<a id="reference-data-and-storage"></a>
+*Figure. The three Talos etcd voters use the starter datastore reference. The two FreeIPA services
+have their own directory state disks. OpenXPKI uses MariaDB and the issuer data disk. A host-loss
+trial still checks the effective site backing and compares actual acknowledged operations.*
+In SkyView, open [HomelabControlWriteCoverage.sysml](../../../../architecture/models/resilience/HomelabControlWriteCoverage.sysml)
+and select **Control | State backing for API, directory and issuer**.
 
-| Data use | Interface | Provides |
-| --- | --- | --- |
-| Guest / database volumes | Block interface | Attached volume, Filesystem |
-| Shared files / file-backup repositories | File interface | Directories / permissions, Locking contract |
-| Native object clients | Object interface | Buckets / keys, Application API |
+</details>
 
-Consumers access storage through their supported block, file or object interface. The rows
-are distinct contracts; an available file share cannot stand in for a required object API.
 
 For example, a database can keep live data on block volumes and send completed
 backups to a file repository. That backup destination does not become its live

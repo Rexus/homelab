@@ -26,6 +26,12 @@ this is an API compatibility baseline, not a claim that those old pins are curre
 
 ## How to select an isolated target and completed NAS set?
 
+[![Keycloak selected NAS file set, temporary PostgreSQL and the fresh isolated recovery target](../../../../architecture/generated/control-services/KeycloakFilesRecovery.svg)](../../../../architecture/generated/control-services/KeycloakFilesRecovery.svg)
+
+**Design view:** *Figure: The Keycloak file-mode reference selects one completed set from the retained NAS area. The temporary PostgreSQL job qualifies the read-only import and stages it on fresh block storage. The isolated target bootstraps through private PostgreSQL and uses independently retained trust material. The planned HL-VC-KEYCLOAK-FILES-RECOVERY case records the application and data checks required before handoff.*
+In SkyView, open [ControlApplicationsReference.sysml](../../../../architecture/models/control-services/ControlApplicationsReference.sysml)
+and select **Control | Keycloak database file recovery**.
+
 1. Keep applications, ingress and GitOps/Helm reconciliation absent. Select an independent recovery
 context and create the original product namespace **as a new namespace** there. Do not use a production
 context or attach a live CNPG claim. Retain the source set and logs after every failed attempt.

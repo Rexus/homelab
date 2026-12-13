@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1510 725" role="img" aria-labelledby="title" data-view-id="vmid-allocation-convention">
+<title id="title">Shared platform | VMID allocation and retained identity</title>
+<metadata>renderer=skyview-svg-12; source-sha256=05f17b489360ead4740a37b30e278d0e8b9828a522b1322b2af977dc1e70245f; view-sha256=ad373c6f7398c8a86ea30be8751d0b372a3fb578895f6b3146af0a3b47edc024</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1510" height="725" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="new-allocations" data-boundary-kind="group" data-parent=""><title>Layout annotation: New cluster ID candidates</title>
+<rect x="38" y="188" width="436" height="382" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="256" y="211" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">New cluster ID candidates</text></g>
+<g data-model="HL-VMID-ALLOCATION-GUEST" data-parent="new-allocations"><title>HomelabVmidAllocationReference::Proxmox VMID allocation reference::New VM or LXC · T C NN</title>
+<g transform="translate(65 245)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 365 121" width="365" height="121"><title>HomelabVmidAllocationReference::Proxmox VMID allocation reference::New VM or LXC · T C NN</title><rect class="diagram-card-paper" x=".75" y=".75" width="363.5" height="119.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H360.5 A3 3 0 0 1 363.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="363.5" height="119.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">New VM or LXC · T C NN</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: NewGuestVmidCandidate</text><path d="M1 59 H364" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">groupDigit : Integer</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">categoryDigit : Integer</text><text x="12" y="115" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">instanceSlot : Integer</text></svg></g></g>
+<g data-model="HL-VMID-ALLOCATION-TEMPLATE" data-parent="new-allocations"><title>HomelabVmidAllocationReference::Proxmox VMID allocation reference::New catalog allocation · 9xxx</title>
+<g transform="translate(65 447)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 365 87" width="365" height="87"><title>HomelabVmidAllocationReference::Proxmox VMID allocation reference::New catalog allocation · 9xxx</title><rect class="diagram-card-paper" x=".75" y=".75" width="363.5" height="85.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H360.5 A3 3 0 0 1 363.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="363.5" height="85.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">New catalog allocation · 9xxx</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: NewTemplateCatalogVmid</text><path d="M1 59 H364" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text></svg></g></g>
+<g data-boundary="retained-identities" data-boundary-kind="group" data-parent=""><title>Layout annotation: Existing and adopted identities</title>
+<rect x="1055" y="191" width="410" height="383" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1260" y="214" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Existing and adopted identities</text></g>
+<g data-model="HL-VMID-ALLOCATION-RETAINED" data-parent="retained-identities"><title>HomelabVmidAllocationReference::Proxmox VMID allocation reference::Retain existing and adopted IDs</title>
+<g transform="translate(1090 343)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 331 95" width="331" height="95"><title>HomelabVmidAllocationReference::Proxmox VMID allocation reference::Retain existing and adopted IDs</title><rect class="diagram-card-paper" x=".75" y=".75" width="329.5" height="93.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H326.5 A3 3 0 0 1 329.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="329.5" height="93.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Retain existing and adopted IDs</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: RetainedVmidAssignment</text><path d="M1 59 H330" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">existingVmid : Integer</text></svg></g></g>
+<g data-model="HL-VMID-ALLOCATION-CUTOVER" data-parent="retained-identities"><title>HomelabVmidAllocationReference::Proxmox VMID allocation reference::Separately authorized VMID cutover</title>
+<g transform="translate(1090 488)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 331 70" width="331" height="70"><title>HomelabVmidAllocationReference::Proxmox VMID allocation reference::Separately authorized VMID cutover</title><rect class="diagram-card-outline" x=".75" y=".75" width="329.5" height="68.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Separately authorized VMID cutover</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: Part</text></svg></g></g>
+<g data-model="HL-VMID-ALLOCATION-RESERVATION" data-parent=""><title>HomelabVmidAllocationReference::Proxmox VMID allocation reference::Cluster-wide reservation evidence</title>
+<g transform="translate(633 338)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 306 107" width="306" height="107"><title>HomelabVmidAllocationReference::Proxmox VMID allocation reference::Cluster-wide reservation evidence</title><rect class="diagram-card-paper" x=".75" y=".75" width="304.5" height="105.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H301.5 A3 3 0 0 1 304.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="304.5" height="105.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Cluster-wide reservation evidence</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ClusterVmidReservationEvidence</text><path d="M1 59 H305" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">candidateVmid : Integer</text></svg></g></g>
+<g data-model="HL-VMID-ALLOCATION-TIER2" data-parent=""><title>HomelabVmidAllocationReference::Proxmox VMID allocation reference::Tier 2 · Lab and ordinary clients</title>
+<g transform="translate(590 66)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 345 93" width="345" height="93"><title>HomelabVmidAllocationReference::Proxmox VMID allocation reference::Tier 2 · Lab and ordinary clients</title><rect class="diagram-card-paper" x=".75" y=".75" width="343.5" height="91.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H340.5 A3 3 0 0 1 343.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="343.5" height="91.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Tier 2 · Lab and ordinary clients</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: TierRepositoryScope</text><path d="M1 59 H344" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">tier : HomelabLogicalArchitecture::TierKind</text></svg></g></g>
+<g data-model="HL-VMID-ALLOCATION-TIER0" data-parent=""><title>HomelabVmidAllocationReference::Proxmox VMID allocation reference::Tier 0 · Template publication</title>
+<g transform="translate(558 602)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 345 83" width="345" height="83"><title>HomelabVmidAllocationReference::Proxmox VMID allocation reference::Tier 0 · Template publication</title><rect class="diagram-card-outline" x=".75" y=".75" width="343.5" height="81.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Tier 0 · Template publication</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: TierRepositoryScope</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VMID-ALLOCATION-GUEST-OWNER" data-kind="dependency" data-from="HL-VMID-ALLOCATION-GUEST" data-to="HL-VMID-ALLOCATION-TIER2"><title>HomelabVmidAllocationReference::Proxmox VMID allocation reference::Groups 3 and 4 retain Tier 2 ownership</title><polyline class="relationship-line" points="326,245 326,112 590,112 "/>
+<text x="455" y="94" class="relationship-label">Groups 3 and 4 retain Tier 2 ownership</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VMID-ALLOCATION-NEW-RESERVATION" data-kind="dependency" data-from="HL-VMID-ALLOCATION-GUEST" data-to="HL-VMID-ALLOCATION-RESERVATION"><title>HomelabVmidAllocationReference::Proxmox VMID allocation reference::Check the target cluster</title><polyline class="relationship-line" points="430,307 542,307 542,358 633,358 "/>
+<text x="520" y="286" class="relationship-label">Check the target cluster</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VMID-ALLOCATION-TEMPLATE-OWNER" data-kind="dependency" data-from="HL-VMID-ALLOCATION-TEMPLATE" data-to="HL-VMID-ALLOCATION-TIER0"><title>HomelabVmidAllocationReference::Proxmox VMID allocation reference::Uses the Tier 0 catalog</title><polyline class="relationship-line" points="289,534 289,648 558,648 "/>
+<text x="432" y="625" class="relationship-label">Uses the Tier 0 catalog</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VMID-ALLOCATION-CATALOG-RESERVATION" data-kind="dependency" data-from="HL-VMID-ALLOCATION-TEMPLATE" data-to="HL-VMID-ALLOCATION-RESERVATION"><title>HomelabVmidAllocationReference::Proxmox VMID allocation reference::Shares the cluster-wide ID space</title><polyline class="relationship-line" points="430,477 535,477 535,421 633,421 "/>
+<text x="554" y="498" class="relationship-label">Shares the cluster-wide ID space</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VMID-ALLOCATION-LEGACY-RESERVATION" data-kind="dependency" data-from="HL-VMID-ALLOCATION-RESERVATION" data-to="HL-VMID-ALLOCATION-RETAINED"><title>HomelabVmidAllocationReference::Proxmox VMID allocation reference::Account for IDs already in use</title><polyline class="relationship-line" points="939,389 1090,389 "/>
+<text x="1030" y="321" class="relationship-label">Account for IDs already in use</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VMID-ALLOCATION-CHANGE-RESERVATION" data-kind="dependency" data-from="HL-VMID-ALLOCATION-CUTOVER" data-to="HL-VMID-ALLOCATION-RESERVATION"><title>HomelabVmidAllocationReference::Proxmox VMID allocation reference::Replacement needs an approved free ID</title><polyline class="relationship-line" points="1090,526 984,526 984,431 939,431 "/>
+<text x="998" y="593" class="relationship-label">Replacement needs an approved free ID</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VMID-ALLOCATION-RETAIN-STATE" data-kind="dependency" data-from="HL-VMID-ALLOCATION-CUTOVER" data-to="HL-VMID-ALLOCATION-RETAINED"><title>HomelabVmidAllocationReference::Proxmox VMID allocation reference::Protect prior identity and state</title><polyline class="relationship-line" points="1252,488 1252,438 "/>
+<text x="1301" y="463" class="relationship-label">Protect prior identity and state</text></g>
+</svg>

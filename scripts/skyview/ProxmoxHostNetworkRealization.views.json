@@ -1,0 +1,529 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "proxmox-dual-network-underlay",
+      "title": "Shared Platform | Proxmox switched host networking",
+      "owner": ".",
+      "subject": "HL-UNDERLAY-SWITCHED-DUAL-TYPE",
+      "presentation": true,
+      "width": 1735,
+      "height": 922,
+      "boundaries": [
+        {
+          "id": "main-transport-path",
+          "label": "Fabric · management and guest trunk",
+          "kind": "group",
+          "x": 560,
+          "y": 35,
+          "width": 1152,
+          "height": 391
+        },
+        {
+          "id": "storage-transport-path",
+          "label": "Storage fabric · host-only transport",
+          "kind": "group",
+          "x": 560,
+          "y": 455,
+          "width": 1152,
+          "height": 377
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-UNDERLAY-MANAGED-SWITCH",
+          "x": 24,
+          "y": 353,
+          "width": 238,
+          "height": 122
+        },
+        {
+          "element": "HL-UNDERLAY-FABRIC-PORT-CHOICE",
+          "x": 299,
+          "y": 203,
+          "width": 222,
+          "height": 129
+        },
+        {
+          "element": "HL-UNDERLAY-STORAGE-PORT-CHOICE",
+          "x": 299,
+          "y": 636,
+          "width": 222,
+          "height": 129
+        },
+        {
+          "element": "HL-UNDERLAY-FABRIC-NICS",
+          "x": 586,
+          "y": 208,
+          "width": 207,
+          "height": 113,
+          "parent": "main-transport-path"
+        },
+        {
+          "element": "HL-UNDERLAY-BOND0",
+          "x": 854,
+          "y": 208,
+          "width": 164,
+          "height": 129,
+          "parent": "main-transport-path"
+        },
+        {
+          "element": "HL-UNDERLAY-BRIDGE0",
+          "x": 1084,
+          "y": 208,
+          "width": 191,
+          "height": 113,
+          "parent": "main-transport-path"
+        },
+        {
+          "element": "HL-UNDERLAY-HOST-MANAGEMENT",
+          "x": 1432,
+          "y": 95,
+          "width": 250,
+          "height": 76,
+          "parent": "main-transport-path"
+        },
+        {
+          "element": "HL-UNDERLAY-GUEST-TRUNK",
+          "x": 1432,
+          "y": 221,
+          "width": 250,
+          "height": 83,
+          "parent": "main-transport-path"
+        },
+        {
+          "element": "HL-UNDERLAY-COROSYNC-PRIMARY",
+          "x": 1432,
+          "y": 349,
+          "width": 250,
+          "height": 70,
+          "parent": "main-transport-path"
+        },
+        {
+          "element": "HL-UNDERLAY-STORAGE-NICS",
+          "x": 586,
+          "y": 642,
+          "width": 207,
+          "height": 113,
+          "parent": "storage-transport-path"
+        },
+        {
+          "element": "HL-UNDERLAY-BOND1",
+          "x": 854,
+          "y": 642,
+          "width": 164,
+          "height": 129,
+          "parent": "storage-transport-path"
+        },
+        {
+          "element": "HL-UNDERLAY-BRIDGE1",
+          "x": 1084,
+          "y": 642,
+          "width": 191,
+          "height": 113,
+          "parent": "storage-transport-path"
+        },
+        {
+          "element": "HL-UNDERLAY-CEPH-PUBLIC",
+          "x": 1432,
+          "y": 500,
+          "width": 250,
+          "height": 66,
+          "parent": "storage-transport-path"
+        },
+        {
+          "element": "HL-UNDERLAY-CEPH-CLUSTER",
+          "x": 1432,
+          "y": 612,
+          "width": 250,
+          "height": 66,
+          "parent": "storage-transport-path"
+        },
+        {
+          "element": "HL-UNDERLAY-COROSYNC-SECONDARY",
+          "x": 1432,
+          "y": 710,
+          "width": 250,
+          "height": 102,
+          "parent": "storage-transport-path"
+        },
+        {
+          "element": "HL-UNDERLAY-MIGRATION",
+          "x": 1071,
+          "y": 847,
+          "width": 391,
+          "height": 70
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-UNDERLAY-SWITCH-FABRIC",
+          "from": "HL-UNDERLAY-FABRIC-PORT-CHOICE",
+          "to": "HL-UNDERLAY-MANAGED-SWITCH",
+          "points": [
+            [
+              299,
+              252
+            ],
+            [
+              281,
+              252
+            ],
+            [
+              281,
+              384
+            ],
+            [
+              262,
+              384
+            ]
+          ],
+          "label": [
+            147,
+            261
+          ]
+        },
+        {
+          "element": "HL-UNDERLAY-SWITCH-STORAGE",
+          "from": "HL-UNDERLAY-STORAGE-PORT-CHOICE",
+          "to": "HL-UNDERLAY-MANAGED-SWITCH",
+          "points": [
+            [
+              299,
+              685
+            ],
+            [
+              280,
+              685
+            ],
+            [
+              280,
+              442
+            ],
+            [
+              262,
+              442
+            ]
+          ],
+          "label": [
+            145,
+            678
+          ]
+        },
+        {
+          "element": "HL-UNDERLAY-FABRIC-CABLE",
+          "from": "HL-UNDERLAY-FABRIC-PORT-CHOICE",
+          "to": "HL-UNDERLAY-FABRIC-NICS",
+          "points": [
+            [
+              521,
+              284
+            ],
+            [
+              586,
+              284
+            ]
+          ],
+          "label": [
+            553,
+            190
+          ]
+        },
+        {
+          "element": "HL-UNDERLAY-STORAGE-CABLE",
+          "from": "HL-UNDERLAY-STORAGE-PORT-CHOICE",
+          "to": "HL-UNDERLAY-STORAGE-NICS",
+          "points": [
+            [
+              521,
+              716
+            ],
+            [
+              586,
+              716
+            ]
+          ],
+          "label": [
+            553,
+            623
+          ]
+        },
+        {
+          "element": "HL-UNDERLAY-NIC-BOND0",
+          "from": "HL-UNDERLAY-FABRIC-NICS",
+          "to": "HL-UNDERLAY-BOND0",
+          "points": [
+            [
+              793,
+              270
+            ],
+            [
+              854,
+              270
+            ]
+          ],
+          "label": [
+            826,
+            190
+          ]
+        },
+        {
+          "element": "HL-UNDERLAY-NIC-BOND1",
+          "from": "HL-UNDERLAY-STORAGE-NICS",
+          "to": "HL-UNDERLAY-BOND1",
+          "points": [
+            [
+              793,
+              705
+            ],
+            [
+              854,
+              705
+            ]
+          ],
+          "label": [
+            825,
+            623
+          ]
+        },
+        {
+          "element": "HL-UNDERLAY-BOND0-BRIDGE",
+          "from": "HL-UNDERLAY-BOND0",
+          "to": "HL-UNDERLAY-BRIDGE0",
+          "points": [
+            [
+              1018,
+              275
+            ],
+            [
+              1084,
+              275
+            ]
+          ],
+          "label": [
+            1050,
+            190
+          ]
+        },
+        {
+          "element": "HL-UNDERLAY-BOND1-BRIDGE",
+          "from": "HL-UNDERLAY-BOND1",
+          "to": "HL-UNDERLAY-BRIDGE1",
+          "points": [
+            [
+              1018,
+              710
+            ],
+            [
+              1084,
+              710
+            ]
+          ],
+          "label": [
+            1050,
+            623
+          ]
+        },
+        {
+          "element": "HL-UNDERLAY-MGMT-BRIDGE",
+          "from": "HL-UNDERLAY-HOST-MANAGEMENT",
+          "to": "HL-UNDERLAY-BRIDGE0",
+          "points": [
+            [
+              1432,
+              136
+            ],
+            [
+              1347,
+              136
+            ],
+            [
+              1347,
+              235
+            ],
+            [
+              1275,
+              235
+            ]
+          ],
+          "label": [
+            1308,
+            121
+          ]
+        },
+        {
+          "element": "HL-UNDERLAY-GUEST-BRIDGE",
+          "from": "HL-UNDERLAY-GUEST-TRUNK",
+          "to": "HL-UNDERLAY-BRIDGE0",
+          "points": [
+            [
+              1432,
+              271
+            ],
+            [
+              1275,
+              271
+            ]
+          ],
+          "label": [
+            1357,
+            253
+          ]
+        },
+        {
+          "element": "HL-UNDERLAY-COROSYNC1-BRIDGE",
+          "from": "HL-UNDERLAY-COROSYNC-PRIMARY",
+          "to": "HL-UNDERLAY-BRIDGE0",
+          "points": [
+            [
+              1432,
+              381
+            ],
+            [
+              1343,
+              381
+            ],
+            [
+              1343,
+              304
+            ],
+            [
+              1275,
+              304
+            ]
+          ],
+          "label": [
+            1284,
+            398
+          ]
+        },
+        {
+          "element": "HL-UNDERLAY-CEPH-PUBLIC-BRIDGE",
+          "from": "HL-UNDERLAY-CEPH-PUBLIC",
+          "to": "HL-UNDERLAY-BRIDGE1",
+          "points": [
+            [
+              1432,
+              533
+            ],
+            [
+              1344,
+              533
+            ],
+            [
+              1344,
+              664
+            ],
+            [
+              1275,
+              664
+            ]
+          ],
+          "label": [
+            1332,
+            513
+          ]
+        },
+        {
+          "element": "HL-UNDERLAY-CEPH-CLUSTER-BRIDGE",
+          "from": "HL-UNDERLAY-CEPH-CLUSTER",
+          "to": "HL-UNDERLAY-BRIDGE1",
+          "points": [
+            [
+              1432,
+              643
+            ],
+            [
+              1384,
+              643
+            ],
+            [
+              1384,
+              700
+            ],
+            [
+              1275,
+              700
+            ]
+          ],
+          "label": [
+            1345,
+            623
+          ]
+        },
+        {
+          "element": "HL-UNDERLAY-COROSYNC2-BRIDGE",
+          "from": "HL-UNDERLAY-COROSYNC-SECONDARY",
+          "to": "HL-UNDERLAY-BRIDGE1",
+          "points": [
+            [
+              1432,
+              775
+            ],
+            [
+              1343,
+              775
+            ],
+            [
+              1343,
+              735
+            ],
+            [
+              1275,
+              735
+            ]
+          ],
+          "label": [
+            1283,
+            802
+          ]
+        }
+      ]
+    },
+    {
+      "id": "proxmox-direct-ceph-fabric",
+      "title": "Shared Platform | Optional direct Ceph storage fabric",
+      "owner": ".",
+      "subject": "HL-DIRECT-CEPH-FABRIC-TYPE",
+      "presentation": true,
+      "width": 1800,
+      "height": 800,
+      "nodes": [
+        {"element": "HL-DIRECT-CEPH-PUBLIC", "x": 477, "y": 45, "width": 330, "height": 97},
+        {"element": "HL-DIRECT-CEPH-CLUSTER", "x": 946, "y": 45, "width": 418, "height": 97},
+        {"element": "HL-DIRECT-CEPH-HOST-A", "x": 90, "y": 318, "width": 458, "height": 346},
+        {"element": "HL-DIRECT-CEPH-HOST-B", "x": 668, "y": 318, "width": 458, "height": 346},
+        {"element": "HL-DIRECT-CEPH-HOST-C", "x": 1246, "y": 318, "width": 458, "height": 346},
+        {"element": "HL-DIRECT-CEPH-OVS-A", "x": 170, "y": 392, "width": 299, "height": 87, "parent": "HL-DIRECT-CEPH-HOST-A"},
+        {"element": "HL-DIRECT-CEPH-OVS-B", "x": 748, "y": 392, "width": 299, "height": 87, "parent": "HL-DIRECT-CEPH-HOST-B"},
+        {"element": "HL-DIRECT-CEPH-OVS-C", "x": 1326, "y": 392, "width": 299, "height": 87, "parent": "HL-DIRECT-CEPH-HOST-C"},
+        {"element": "HL-DIRECT-CEPH-A-TO-C", "x": 108, "y": 531, "width": 199, "height": 89, "parent": "HL-DIRECT-CEPH-HOST-A"},
+        {"element": "HL-DIRECT-CEPH-A-TO-B", "x": 327, "y": 531, "width": 199, "height": 89, "parent": "HL-DIRECT-CEPH-HOST-A"},
+        {"element": "HL-DIRECT-CEPH-B-TO-A", "x": 686, "y": 531, "width": 199, "height": 89, "parent": "HL-DIRECT-CEPH-HOST-B"},
+        {"element": "HL-DIRECT-CEPH-B-TO-C", "x": 905, "y": 531, "width": 199, "height": 89, "parent": "HL-DIRECT-CEPH-HOST-B"},
+        {"element": "HL-DIRECT-CEPH-C-TO-B", "x": 1264, "y": 531, "width": 199, "height": 89, "parent": "HL-DIRECT-CEPH-HOST-C"},
+        {"element": "HL-DIRECT-CEPH-C-TO-A", "x": 1483, "y": 531, "width": 199, "height": 89, "parent": "HL-DIRECT-CEPH-HOST-C"}
+      ],
+      "edges": [
+        {"element": "HL-DIRECT-CEPH-CABLE-AB", "from": "HL-DIRECT-CEPH-HOST-A", "to": "HL-DIRECT-CEPH-HOST-B",
+         "points": [[548, 565], [668, 565]], "label": [608, 497], "labelMoved": true},
+        {"element": "HL-DIRECT-CEPH-CABLE-BC", "from": "HL-DIRECT-CEPH-HOST-B", "to": "HL-DIRECT-CEPH-HOST-C",
+         "points": [[1126, 565], [1246, 565]], "label": [1186, 517], "labelMoved": true},
+        {"element": "HL-DIRECT-CEPH-CABLE-CA", "from": "HL-DIRECT-CEPH-HOST-C", "to": "HL-DIRECT-CEPH-HOST-A",
+         "points": [[1704, 622], [1755, 622], [1755, 721], [48, 721], [48, 622], [90, 622]], "label": [900, 758]},
+        {"element": "HL-DIRECT-CEPH-PUBLIC-A", "from": "HL-DIRECT-CEPH-PUBLIC", "to": "HL-DIRECT-CEPH-OVS-A",
+         "points": [[542, 142], [542, 174], [405, 174], [405, 392]], "label": [309, 221]},
+        {"element": "HL-DIRECT-CEPH-PUBLIC-B", "from": "HL-DIRECT-CEPH-PUBLIC", "to": "HL-DIRECT-CEPH-OVS-B",
+         "points": [[662, 142], [662, 206], [983, 206], [983, 392]], "label": [818, 194]},
+        {"element": "HL-DIRECT-CEPH-PUBLIC-C", "from": "HL-DIRECT-CEPH-PUBLIC", "to": "HL-DIRECT-CEPH-OVS-C",
+         "points": [[742, 142], [742, 248], [1560, 248], [1560, 392]], "label": [1271, 237]},
+        {"element": "HL-DIRECT-CEPH-CLUSTER-A", "from": "HL-DIRECT-CEPH-CLUSTER", "to": "HL-DIRECT-CEPH-OVS-A",
+         "points": [[1012, 142], [1012, 285], [448, 285], [448, 392]], "label": [580, 272]},
+        {"element": "HL-DIRECT-CEPH-CLUSTER-B", "from": "HL-DIRECT-CEPH-CLUSTER", "to": "HL-DIRECT-CEPH-OVS-B",
+         "points": [[1088, 142], [1088, 172], [1024, 172], [1024, 392]], "label": [1125, 160]},
+        {"element": "HL-DIRECT-CEPH-CLUSTER-C", "from": "HL-DIRECT-CEPH-CLUSTER", "to": "HL-DIRECT-CEPH-OVS-C",
+         "points": [[1178, 142], [1178, 202], [1603, 202], [1603, 392]], "label": [1473, 185]}
+      ]
+    }
+  ]
+}

@@ -10,6 +10,22 @@ Kubernetes platform services. Stage 8 Observability and Stage 9 GitLab/runners r
 
 ## Expected outcome: delivery runtime
 
+The [Tier 1 delivery authority view](../../../architecture/generated/software-delivery/TierOneDeliveryAuthority.svg) shows the bootstrap, platform and application source ownership for the runtime below.
+
+![Tier 1 node VMs, independent Flux and Spinnaker](../../08-reference/diagrams/platform-cluster-runtime.svg)
+
+**IaC:** *Figure: Three starter node VMs provide Tier 1 Kubernetes. Independent Flux owns selected
+platform services, including Spinnaker; Spinnaker promotes application Git. This logical grouping
+does not assign pods to individual VMs or establish high availability.*
+[Selected ownership and source mapping](../../08-reference/tier-1-delivery.md),
+[editable SVG/render record](../../08-reference/diagrams/tier1-flux-ownership-render.md),
+[Tier 1 node inputs](../../../tier-1/terraform/deployments/kubernetes/terraform.tfvars.example),
+[shared bootstrap](../../../shared/ansible/roles/cluster_platform) and
+[native delivery renderer](../../../tier-1/ansible/roles/delivery_platform).
+
+<details>
+<summary>SkyView design view</summary>
+
 [![Tier 1 Flux reads independent bootstrap, platform and application sources](../../../architecture/generated/software-delivery/TierOneDeliveryAuthority.svg)](../../../architecture/generated/software-delivery/TierOneDeliveryAuthority.svg)
 
 **Design view:** *Figure: Tier 1 Flux reads the approved sources. Spinnaker requests promotion and the scoped writer advances
@@ -17,14 +33,8 @@ application Git. Tier 0 keeps its own Flux.*
 In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
 and select **Tier 1 Delivery | Flux and Spinnaker authority**.
 
-The [node placement reference](../../08-reference/diagrams/platform-cluster-runtime.svg) shows the
-three starter node VMs. It shows the cluster boundary without assigning pods to individual VMs.
-High availability requires separate evidence.
-[Selected ownership and source mapping](../../08-reference/tier-1-delivery.md),
-[editable SVG/render record](../../08-reference/diagrams/tier1-flux-ownership-render.md),
-[Tier 1 node inputs](../../../tier-1/terraform/deployments/kubernetes/terraform.tfvars.example),
-[shared bootstrap](../../../shared/ansible/roles/cluster_platform) and
-[native delivery renderer](../../../tier-1/ansible/roles/delivery_platform).
+</details>
+
 
 The [bootstrap/maintenance/promotion/recovery flow](../../08-reference/tier-1-delivery.md#figure-tier1-flux-ownership)
 shows the separate sources and actual tier boundaries. Stage 8/9 services are explicit later selections.

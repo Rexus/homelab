@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1210 605" role="img" aria-labelledby="title" data-view-id="public-edge-template-contents">
+<title id="title">Public Edge | Approved Linux template contents</title>
+<metadata>renderer=skyview-svg-12; source-sha256=47c31f91613bc3ad417b00d7824140bb4ba16e914d4ad6ddf0f8e55876301571; view-sha256=65db021b091c76163e09a68bd113793679c042a4473a12833f708ceff7f16fca</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1210" height="605" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-model="HL-EDGE-GUEST-TEMPLATE" data-parent=""><title>HomelabAccessProductArchitecture::ReferenceEdgeMember::Approved Linux clone source</title>
+<g transform="translate(35 42)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1137 523" width="1137" height="523"><title>HomelabAccessProductArchitecture::ReferenceEdgeMember::Approved Linux clone source</title><rect class="diagram-card-paper" x=".75" y=".75" width="1135.5" height="521.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H1132.5 A3 3 0 0 1 1135.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="1135.5" height="521.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved Linux clone source</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ApprovedLinuxGuestTemplate</text></svg></g></g>
+<g data-model="HL-EDGE-TEMPLATE-SCSI0" data-parent="HL-EDGE-GUEST-TEMPLATE"><title>HomelabAccessProductArchitecture::ReferenceEdgeMember::Approved Linux clone source::Template scsi0</title>
+<g transform="translate(73 211)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 294 90" width="294" height="90"><title>HomelabAccessProductArchitecture::ReferenceEdgeMember::Approved Linux clone source::Template scsi0</title><rect class="diagram-card-outline" x=".75" y=".75" width="292.5" height="88.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Template scsi0</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VirtualGuestDisk</text></svg></g></g>
+<g data-model="HL-EDGE-TEMPLATE-BOOT-IMAGE" data-parent="HL-EDGE-GUEST-TEMPLATE"><title>HomelabAccessProductArchitecture::ReferenceEdgeMember::Approved Linux clone source::Approved boot image</title>
+<g transform="translate(459 126)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 658 367" width="658" height="367"><title>HomelabAccessProductArchitecture::ReferenceEdgeMember::Approved Linux clone source::Approved boot image</title><rect class="diagram-card-paper" x=".75" y=".75" width="656.5" height="365.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H653.5 A3 3 0 0 1 656.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="656.5" height="365.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved boot image</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ApprovedLinuxBootImage</text></svg></g></g>
+<g data-model="HL-EDGE-TEMPLATE-OS-CONTENT" data-parent="HL-EDGE-TEMPLATE-BOOT-IMAGE"><title>HomelabAccessProductArchitecture::ReferenceEdgeMember::Approved Linux clone source::Approved boot image::Approved Enterprise Linux OS content</title>
+<g transform="translate(486 199)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 601 252" width="601" height="252"><title>HomelabAccessProductArchitecture::ReferenceEdgeMember::Approved Linux clone source::Approved boot image::Approved Enterprise Linux OS content</title><rect class="diagram-card-paper" x=".75" y=".75" width="599.5" height="250.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H596.5 A3 3 0 0 1 599.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="599.5" height="250.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved Enterprise Linux OS content</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ApprovedLinuxOsImageContent</text></svg></g></g>
+<g data-model="HL-EDGE-TEMPLATE-QEMU-PACKAGE" data-parent="HL-EDGE-TEMPLATE-OS-CONTENT"><title>HomelabAccessProductArchitecture::ReferenceEdgeMember::Approved Linux clone source::Approved boot image::Approved Enterprise Linux OS content::QEMU guest-agent package</title>
+<g transform="translate(552 290)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 461 88" width="461" height="88"><title>HomelabAccessProductArchitecture::ReferenceEdgeMember::Approved Linux clone source::Approved boot image::Approved Enterprise Linux OS content::QEMU guest-agent package</title><rect class="diagram-card-outline" x=".75" y=".75" width="459.5" height="86.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">QEMU guest-agent package</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: QemuGuestAgentPackage</text></svg></g></g>
+<g data-model="HL-EDGE-TEMPLATE-DEVICE-DEFAULTS" data-parent="HL-EDGE-GUEST-TEMPLATE"><title>HomelabAccessProductArchitecture::ReferenceEdgeMember::Approved Linux clone source::Initial virtual hardware</title>
+<g transform="translate(73 401)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 294 91" width="294" height="91"><title>HomelabAccessProductArchitecture::ReferenceEdgeMember::Approved Linux clone source::Initial virtual hardware</title><rect class="diagram-card-outline" x=".75" y=".75" width="292.5" height="89.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Initial virtual hardware</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: LinuxCloneDeviceDefaults</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-EDGE-TEMPLATE-DISK-IMPORT" data-kind="dependency" data-from="HL-EDGE-TEMPLATE-SCSI0" data-to="HL-EDGE-TEMPLATE-BOOT-IMAGE"><title>HomelabAccessProductArchitecture::ReferenceEdgeMember::Imported from SHA-pinned image</title><polyline class="relationship-line" points="367,253 459,253 "/>
+<path class="relationship-label-leader" d="M367 253 L347.1788617886179 200"/>
+<text x="344" y="195" class="relationship-label">Imported from SHA-pinned image</text></g>
+</svg>

@@ -138,7 +138,9 @@ owners. Site configuration, credential and fault observations remain open.
 The [Control write coverage](../../architecture/models/resilience/HomelabControlWriteCoverage.sysml)
 maps reference owners and successful-write observations into `HL-VC-CONTROL-WRITES`. Its directory,
 issuer, infrastructure state and logging entries expose the cases the PostgreSQL/Vault proposal
-cannot cover by itself. Site inventory, storage and failover evidence remain open. The existing
+cannot cover by itself. [Reference state backing](../../architecture/generated/resilience/HomelabControlStateBacking.svg)
+locates the Talos, FreeIPA and OpenXPKI runtime and storage scopes named by the case. Site inventory, storage
+and failover evidence remain open. The existing
 bounded-loss logging profile is explicit and cannot establish the zero acknowledged-loss target.
 The [logging contract](../../architecture/models/trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml)
 defines a separate durable receipt for the committed terminal outcome. The planned audit case
@@ -187,20 +189,76 @@ The management-computer clone use case and Homelab owner walkthrough also remain
 A dependency recording scenario coverage is not validation evidence. Preserve these distinctions when
 adding executable bindings or reporting coverage.
 
+### Control audit receipt predicate
+
+The [synthetic SysML probe](../../tests/fixtures/ControlAuditReceiptProbe.sysml) calls
+`HL-CONTROL-AUDIT-SUCCESS-GATE`. It accepts a matching receipt and checks refusal when the
+receipt, authority or durable service state is missing, or when the operation, terminal event,
+terminal content, producer or receiver scope differs. The existing pinned publication check
+records the result and fixture digest in the generated manifest.
+
+`HL-VC-CONTROL-AUDIT-RECEIPT` still owns the planned observations of the service's durable
+commit, independent receiver authentication, durable receipt issuance, lost replies and
+client-visible acknowledgment during host loss and recovery.
+
 ### Trust authorization and custody
+
+For `HL-VC-BOOT-INTEGRITY`, follow the [native boot and recovery model](../../architecture/models/platform/PlatformBootIntegrity.sysml).
+It binds the selected chain and enrolled UEFI trust to a particular machine, relates the optional
+volume and TPM to that same machine, and distinguishes original recovery from replacement. The
+[synthetic SysML fixture](../../tests/fixtures/BootProtectionProbe.sysml) exercises the startup and
+unlock findings plus refusal of mismatched machine/TPM identities, missing enrollment, unenforced
+signatures, and recovery without independent access. These cases are run by the publication gate.
+Actual acceptance still requires the installed-disk cold boot, observed firmware enforcement and
+selected volume behavior, and an isolated restore of the original compatible recovery set.
+
+For `HL-VC-INFRASTRUCTURE-TRUST-CHAIN`, use the
+[infrastructure trust-chain model](../../architecture/models/trust/HomelabInfrastructureTrustChain.sysml)
+to compare the accepted public ceremony output with independently qualified issuer and trust-anchor
+fingerprints and the exact installed leaf observed by the relying party. The publication check runs
+the [synthetic SysML fixture](../../tests/fixtures/InfrastructureTrustChainProbe.sysml) through the
+pinned native evaluator and records its scope in the manifest. The fixture accepts matching public
+observations and rejects a different root, sibling issuer, wrong published issuer, empty identities,
+a failed peer check or an unverified publication. It exercises the predicate over synthetic evidence.
+The native verification case still calls for a controlled TLS demonstration with an independent trust
+store, appropriate evidence freshness, the actual installed leaf and authorization/refusal checks.
 
 The native cases own the assessment intent. Record the selected endpoint or issuer, trust identity,
 procedure and exact outcome when exercising these cases. Fixture results cover only their declared inputs.
 
 | Scope | Native case | Planned acceptance evidence |
 | --- | --- | --- |
-| Restricted PKCS#11 access | [`HL-VC-HSM-REMOTE-ACCESS`](../../architecture/models/trust/HomelabHsmAccess.sysml) | Qualify the declared endpoint, host pin, token and original key. Observe rejection of a wrong identity or key, and the client's response to an uncertain operation after disconnect. |
+| Restricted PKCS#11 access | [`HL-VC-HSM-REMOTE-ACCESS`](../../architecture/models/trust/HomelabHsmAccess.sysml) | Qualify the declared endpoint, host pin, token and original key. Observe rejection of a wrong identity or key, and the client's response to an uncertain operation after disconnect. For the selected consumer, measure end-to-end latency and successful rate at the declared load, with session establishment and reuse recorded separately. When alternates are required, observe safe reconnect and surviving capacity under the selected failure. The [vendor figures](../08-reference/yubihsm-performance.md) provide planning context. |
 | Optional signing API | [`HL-VC-USB-SIGNING-API`](../../architecture/models/trust/HomelabUsbHsm.sysml) | For the selected API, observe authorized signing, denial without signature, and audit correlation to the exact caller, key and operation. Qualify state recovery separately from device key custody. |
 | Offline subordinate ceremony | [`HL-VC-OFFLINE-CA-CEREMONY`](../../architecture/models/trust/HomelabOfflineCertificateAuthority.sysml) | Exercise the selected issuer's CSR and approved root, swap issuer/request or returned chain, and observe refusal before installation. Verify the public handoff and independent trust and custody. |
 | Service TLS identity | [`HL-VC-TLS-SERVICE-PEER`](../../architecture/models/service-access/HomelabRuntimeTrust.sysml) | Correlate the issued leaf, active endpoint and peer finding with the same access request and session. Observe refusal for stale or mismatched evidence and for untrusted peers. Verify that pending/refused enrollment supplies no candidate active leaf. |
 
 The [implementation bindings](implementation-binding.md#initial-bindings) locate configuration,
 operating checks and candidate fixtures. Site acceptance for these cases is planned.
+
+### Optional Vault Transit startup
+
+The [Transit startup probe](../../tests/fixtures/VaultTransitStartupProbe.sysml) exercises
+synthetic independence, verified provider identity, scoped credentials, provider readiness,
+and completion of the same accepted operation. It is separate from the
+[planned Transit qualification case](../../architecture/models/control-services/VaultTransitUnsealRealization.sysml),
+which requires actual provider, original-key recovery and restart evidence for the proposed option.
+
+### VMID allocation format and observed reservation
+
+The [VMID format probe](../../tests/fixtures/VmidAllocationFormatProbe.sysml) screens synthetic
+guest and template number combinations. The [allocation model](../../architecture/models/change-management/HomelabVmidAllocationReference.sysml)
+keeps format separate from booked cluster-wide uniqueness and retained identity. Apply the
+site review and approved cutover case when an existing ID is affected.
+
+### Proxmox guest recovery and cluster maintenance
+
+The [Proxmox HA boundary](../../architecture/models/resilience/ProxmoxHaBehavior.sysml)
+separates positive fencing, failed-start retry budgets, target eligibility and observed
+protection during maintenance. Publication evaluates the
+[synthetic probe](../../tests/fixtures/ProxmoxHaBoundaryProbe.sysml) and records its result in
+the manifest. The operational case `HL-VC-PROXMOX-HA-BOUNDARY` remains planned. Record
+the writer, durable state and client acknowledgment separately for any Control recovery claim.
 
 ## Evidence and baselines
 

@@ -63,6 +63,14 @@ and a separate **Lab** zone for untrusted experiments. Move the selected network
 to that zone; do not add another tier-derived zone or assign one network twice.
 Same-zone rules still require explicit review. [1]
 
+[![Reference purposes grouped under DMZ, Services, Control and Fabric protection zones](../../architecture/generated/platform/PlatformReferenceNetworkPlan.svg)](../../architecture/generated/platform/PlatformReferenceNetworkPlan.svg)
+
+*Figure: Purpose networks sit in their reference protection zones. DMZ separates External edge,
+Delivery edge and ordinary clients. Services and Control retain their individual application and
+privileged networks. Fabric separates host management from quorum and storage transport.*
+In SkyView, open [PlatformNetworkArchitecture.sysml](../../architecture/models/platform/networking/PlatformNetworkArchitecture.sysml)
+and select **Shared Platform | Reference networks by protection zone**.
+
 ## Network allocations
 
 **SDN VNet ID** below is the attachment ID in the selected SDN variant. `—` means no guest VNet
@@ -119,6 +127,15 @@ An optional `telemetry_gateway` network uses VLAN `230` only when its separately
 selected intake policy needs it; no default attachment or subnet is supplied.
 
 ## Deployment mapping
+
+[![Tier 2 cache and Tier 1 runner use separate DMZ networks, and all three clusters attach to distinct purpose networks](../../architecture/generated/platform/PlatformReferenceNetworkAttachments.svg)](../../architecture/generated/platform/PlatformReferenceNetworkAttachments.svg)
+
+*Figure: Tier 2's selected proxy pair uses External edge. Tier 1's optional VM runner uses Delivery
+edge in the same protection zone. Lab and Services KaaS nodes use separate networks in Services.
+Control KaaS nodes use the Control cluster network. These reference attachments identify resource dependencies. The
+[admission contract](../08-reference/capabilities/05-networking/01-firewall-policy.md) governs traffic.*
+In SkyView, open [PlatformNetworkArchitecture.sysml](../../architecture/models/platform/networking/PlatformNetworkArchitecture.sysml)
+and select **Shared Platform | Selected network attachments across tiers**.
 
 The following rows describe **current starter inputs**, including direct bridge
 attachments and optional variants. Creating a zone or writing a table does not

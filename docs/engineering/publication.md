@@ -16,10 +16,9 @@ refresh records are retained for comparison.
 ## Ownership and stable links
 
 Native files under `architecture/models/` own design intent and typed relationships. The versioned
-[overview layout](../../scripts/skyview/Homelab.views.json),
+[overview and Intake drill-down layout](../../scripts/skyview/Homelab.views.json),
 [placement layout](../../scripts/skyview/HomelabPlacement.views.json),
 [configuration layout](../../scripts/skyview/HomelabConfiguration.views.json),
-[logical intake layout](../../scripts/skyview/SoftwareIntakeLogicalView.views.json) and
 [proxy-pair layout](../../scripts/skyview/SoftwareIntakeProxyPair.views.json) select those same native identities.
 They may position elements and add tier frames; they must not invent relationships or duplicate obligations.
 Native view usages record viewpoints and exposed subjects. SkyView uses its default colours and
@@ -30,38 +29,134 @@ native view filters.
 | --- | --- | --- | --- |
 | `system-context` | `HL-VIEW-CONTEXT` | [HomelabSystemContext.svg](../../architecture/generated/HomelabSystemContext.svg) | Which external roles interact with Homelab? |
 | `system-overall` | `HL-VIEW-OVERALL` | [HomelabSystemOverall.svg](../../architecture/generated/HomelabSystemOverall.svg) | How do the modeled capabilities and controlled supply relate? |
+| `complete-host-loss-recovery` | `HL-VIEW-COMPLETE-HOST-LOSS-RECOVERY` | [Recovery \| Complete host loss](../../architecture/generated/resilience/PlatformCompleteHostLossRecovery.svg) | Which independent inputs, tier checks, and writer observations qualify manual recovery and a new backup? |
+| `software-intake-use-case-coverage` | `HL-VIEW-INTAKE-USE-CASE-COVERAGE` | [Software Intake \| Retrieval goals and proxy checks](../../architecture/generated/software-intake/SoftwareIntakeUseCaseCoverage.svg) | Which retrieval cases reach the admission guardrail, Squid and its separate relay and refusal checks? |
+| `cluster-ha-maintenance-acceptance` | `HL-VIEW-HA-MAINTENANCE-ACCEPTANCE` | [Availability \| Qualified HA maintenance path](../../architecture/generated/resilience/ClusterHaMaintenanceAcceptance.svg) | Which observations allow cluster maintenance and qualify restored protection? |
+| `observability-workload-placement` | `HL-VIEW-OBSERVABILITY-WORKLOAD-PLACEMENT` | [Lab \| Workload telemetry placement](../../architecture/generated/trust-and-evidence/ObservabilityWorkloadPlacement.svg) | How are the namespace Service, collector queues and existing gateway connected? |
+| `observability-pipeline-placement` | `HL-VIEW-OBSERVABILITY-PIPELINE-PLACEMENT` | [Observability \| Signal pipelines and queue placement](../../architecture/generated/trust-and-evidence/ObservabilityPipelinePlacement.svg) | Where do admitted signals queue, reach both metrics stores and pass to OpenSearch? |
+| `availability-running-member-failover` | `HL-VIEW-AVAILABILITY-APP-PHASES` | [Availability \| Running-member failover](../../architecture/generated/resilience/PlatformRunningMemberFailover.svg) | How does the private Control API resume through existing members? |
+| `availability-fenced-vm-restart` | `HL-VIEW-AVAILABILITY-RESTART-PHASES` | [Availability \| Fenced VM restart](../../architecture/generated/resilience/PlatformFencedVmRestart.svg) | Which observations allow the original VM to cold-start on a survivor? |
+| `availability-planned-live-migration` | `HL-VIEW-AVAILABILITY-LIVE-PHASES` | [Availability \| Planned live migration](../../architecture/generated/resilience/PlatformPlannedLiveMigration.svg) | How does the original running guest move to a qualified host? |
+| `platform-availability-mechanisms` | `HL-VIEW-PLATFORM-AVAILABILITY-MECHANISMS` | [Availability \| Live migration, fenced restart and service failover](../../architecture/generated/resilience/PlatformAvailabilityMechanisms.svg) | Which provider does each availability mechanism use? |
+| `directory-initial-placement` | `HL-VIEW-DIRECTORY-INITIAL` | [Availability \| Illustrative directory placement before failure](../../architecture/generated/resilience/DirectoryInitialPlacement.svg) | Where do the original directory guests run before failure and which host retains recovery capacity? |
+| `directory-post-fence-placement` | `HL-VIEW-DIRECTORY-POST-FENCE` | [Availability \| Illustrative directory placement after fencing](../../architecture/generated/resilience/DirectoryPostFencePlacement.svg) | Where do the original directory guests run in the illustrative post-fence case? |
+| `control-acknowledged-state-backing` | `HL-VIEW-CONTROL-STATE-BACKING` | [Control \| State backing for API, directory and issuer](../../architecture/generated/resilience/HomelabControlStateBacking.svg) | Which reference components and backing must a Control host-loss trial observe? |
+| `delivery-cross-tier-authority` | `HL-VIEW-DELIVERY-CROSS-TIER` | [Delivery \| Independent reconciliation and release scope](../../architecture/generated/software-delivery/CrossTierDeliveryAuthority.svg) | Which actor advances accepted Tier 1 application intent, and which reconciler may apply it? |
+| `resource-access-boundaries` | `HL-VIEW-RESOURCE-ACCESS-BOUNDARIES` | [Service access \| Resource authorization boundaries](../../architecture/generated/service-access/ResourceAccessBoundaries.svg) | Which existing responsibilities qualify a protected service operation? |
+| `infrastructure-issuer-realization` | `HL-VIEW-INFRASTRUCTURE-ISSUER-REALIZATION` | [Trust \| Infrastructure issuer placement](../../architecture/generated/trust/HomelabIssuerProductArchitecture.svg) | Which service processes and shared providers support the selected infrastructure issuer? |
+| `original-infrastructure-issuer-recovery` | `HL-VIEW-ISSUER-ORIGINAL-RECOVERY` | [Trust \| Original issuer recovery](../../architecture/generated/trust/OriginalIssuerRecovery.svg) | Which compatible inputs and separate approval let the original infrastructure issuer resume with the approved writer? |
+| `infrastructure-issuer-routine-public-objects` | `HL-VIEW-INFRASTRUCTURE-ISSUER-ROUTINE-PUBLIC-OBJECTS` | [Trust \| Routine issuer public objects](../../architecture/generated/trust/InfrastructureIssuerRoutinePublicObjects.svg) | Which public issuer objects reach the existing publication input? |
+| `cnpg-claim-storage-and-backing` | `HL-VIEW-CNPG-CLAIM-STORAGE-AND-BACKING` | [Control \| Database claims and backing](../../architecture/generated/control-services/ControlDatabaseClaimStorage.svg) | Which class do the Keycloak and NetBox claims request, and what readback qualifies actual backing? |
+| `cnpg-claim-collection-review` | `HL-VIEW-CNPG-CLAIM-COLLECTION` | [Control \| PostgreSQL databases, instances and claims](../../architecture/generated/control-services/ControlDatabaseInstancesAndClaims.svg) | Which application database lives in each PostgreSQL cluster, and how are its repeated instances and claims checked? |
+| `secret-access-and-recovery-context` | `HL-VIEW-SECRET-ACCESS-AND-RECOVERY-CONTEXT` | [Trust \| Scoped secret access and independent recovery](../../architecture/generated/trust/ScopedSecretAccessAndRecovery.svg) | How do scoped secret access, independent audit and authorized recovery relate? |
+| `control-netbox-cache-workload` | `HL-VIEW-K8S-NETBOX-CACHE` | [Control \| NetBox cache workload](../../architecture/generated/control-services/kubernetes/ControlNetBoxCacheWorkload.svg) | How do the NetBox namespace, headless Service and StatefulSet relate to the cache Pods? |
+| `control-netbox-network-dependencies` | `HL-VIEW-K8S-NETBOX-NETWORK` | [Control \| NetBox network dependencies](../../architecture/generated/control-services/kubernetes/ControlNetBoxNetworkDependencies.svg) | Which DNS, ingress, Service and API dependencies must be available to the NetBox deployment? |
+| `services-promotion-workload-ownership` | `HL-VIEW-K8S-SERVICES-WORKLOADS` | [Services KaaS \| Promotion workload ownership](../../architecture/generated/software-delivery/kubernetes/ServicesPromotionWorkloadOwnership.svg) | Which namespace and controller own each promotion workload? |
+| `services-promotion-network-dependencies` | `HL-VIEW-K8S-SERVICES-NETWORK` | [Services KaaS \| Promotion network dependencies](../../architecture/generated/software-delivery/kubernetes/ServicesPromotionNetworkDependencies.svg) | Which DNS and API paths reach promotion Jobs and the isolated authority? |
+| `vault-dedicated-vm-runtime` | `HL-VIEW-VAULT-DEDICATED-VM` | [Vault \| Dedicated VM runtime](../../architecture/generated/control-services/VaultDedicatedVm.svg) | How does the Tier 0 VM serve Vault over TLS and retain Raft state and independent recovery inputs? |
+| `vault-transit-unseal-alternative` | `HL-VIEW-TRANSIT-ALTERNATIVE` | [Vault \| Independent Transit unseal alternative](../../architecture/generated/control-services/VaultTransitUnsealRealization.svg) | What must be independently available for the Transit startup alternative? |
+| `network-hsm-issuer-alternative` | `HL-VIEW-NETWORK-HSM-ISSUER-ALTERNATIVE` | [Trust \| Optional network HSM issuer path](../../architecture/generated/trust/NetworkHsmIssuerRealization.svg) | How could the existing issuer use a private appliance with separate custody? |
+| `infrastructure-trust-chain` | `HL-VIEW-INFRASTRUCTURE-TRUST-CHAIN` | [Trust \| Infrastructure PKI chain evidence](../../architecture/generated/trust/HomelabInfrastructureTrustChain.svg) | How does the accepted offline infrastructure CA chain support the leaf observed by a TLS client? |
+| `logging-certificate-enrollment` | `HL-VIEW-LOG-CERTIFICATE-ENROLLMENT` | [Trust \| Logging certificate enrollment](../../architecture/generated/trust/LoggingCertificateEnrollment.svg) | How do protected logging producers enroll through the independent RA and existing issuer? |
+| `software-intake-obligations` | `HL-VIEW-SOFTWARE-INTAKE-OBLIGATIONS` | [Software Intake \| Roles and obligations](../../architecture/generated/software-intake/SoftwareIntakeObligations.svg) | Who owns admission, publisher verification, independent recovery and independent network enforcement? |
+| `cache-guest-realization` | `HL-VIEW-CACHE-GUEST-REALIZATION` | [Stage 1 \| Cache guest realization](../../architecture/generated/software-intake/SoftwareIntakeCacheGuestRealization.svg) | How are the selected cache guest, processes, disks, network and VIP connected to platform providers? |
+| `platform-reference-attachments` | `HL-VIEW-PLATFORM-NETWORK-ATTACHMENTS` | [Shared Platform \| Selected network attachments across tiers](../../architecture/generated/platform/PlatformReferenceNetworkAttachments.svg) | Which networks do selected guest and cluster deployments consume? |
+| `platform-reference-network-plan` | `HL-VIEW-PLATFORM-NETWORK-PLAN` | [Shared Platform \| Reference networks by protection zone](../../architecture/generated/platform/PlatformReferenceNetworkPlan.svg) | Which named networks belong to each protection zone? |
+| `foundation-network-commissioning-order` | `HL-VIEW-FOUNDATION-NETWORK-COMMISSIONING-ORDER` | [Foundation network \| Commissioning and verification order](../../architecture/generated/platform/FoundationNetworkCommissioningOrder.svg) | What is the Tier 0 commissioning and verification sequence? |
+| `foundation-network-commissioning-path` | `HL-VIEW-FOUNDATION-NETWORK-COMMISSIONING-PATH` | [Foundation network \| Commissioning paths](../../architecture/generated/platform/FoundationNetworkCommissioning.svg) | How does independent gateway control prepare ordinary-client and Proxmox attachments? |
 | `three-host-placement` | `HL-VIEW-PLACEMENT` | [HomelabThreeHostPlacement.svg](../../architecture/generated/HomelabThreeHostPlacement.svg) | Where are the declared KaaS and selected Control stateful members allocated across the three hosts? |
 | `configuration-design` | `HL-VIEW-CONFIGURATION` | [HomelabConfigurationDesign.svg](../../architecture/generated/HomelabConfigurationDesign.svg) | Which independent counts, placement vectors and resilience predicates define an eligible configuration? |
+| `deployment-reference-order` | `HL-VIEW-DEPLOYMENT-ORDER` | [Deployment order](../../architecture/generated/deployment/HomelabDeploymentOrder.svg) | What does Foundation and each numbered stage make available, and in what order? |
+| `foundation-bootstrap-reference` | `HL-VIEW-FOUNDATION-REFERENCE` | [Foundation ready for IaC](../../architecture/generated/deployment/HomelabFoundationReference.svg) | How does an authorized workstation prepare the platform through the execution host? |
+| `foundation-bootstrap-guest-realization` | `HL-VIEW-FOUNDATION-BOOTSTRAP-GUEST-REALIZATION` | [Foundation bootstrap \| boot-1 guest realization](../../architecture/generated/deployment/HomelabBootstrapExecutionRealization.svg) | How does the manually cloned bootstrap guest reach platform services and retain independent recovery? |
+| `tier-repository-ownership` | `HL-VIEW-TIER-OWNERSHIP` | [Tier repository ownership](../../architecture/generated/change-management/HomelabTierOwnership.svg) | Which tier repositories own resources and state, and what can shared code do? |
 | `software-intake-logical` | `HL-VIEW-SOFTWARE-INTAKE-LOGICAL` | [SoftwareIntakeLogicalView.svg](../../architecture/generated/software-intake/SoftwareIntakeLogicalView.svg) | Which reusable roles and interfaces provide controlled retrieval? |
 | `controlled-proxy-pair` | `HL-VIEW-CONTROLLED-PROXY-PAIR` | [SoftwareIntakeControlledProxyPair.svg](../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg) | How do clients reach the Cache VIP, and where do Squid, keepalived and the local cache volumes run in the Stage 1 example? |
 | `hsm-client-path` | `HL-VIEW-HSM-CLIENT-PATH` | [HomelabHsmAccess.svg](../../architecture/generated/trust/HomelabHsmAccess.svg) | How does an authorized client reach a host-bound PKCS#11 provider? |
+| `usb-provider-members-and-recovery` | `HL-VIEW-USB-PROVIDER-MEMBERS-AND-RECOVERY` | [Trust \| USB provider members and recovery](../../architecture/generated/trust/HomelabHsmRecovery.svg) | Which provider and custody relationships qualify use of a recovered or alternate endpoint? |
+| `local-usb-issuer` | `HL-VIEW-LOCAL-USB-ISSUER` | [Trust \| Single local USB issuer](../../architecture/generated/trust/LocalUsbIssuerRealization.svg) | How does the existing issuer use one local USB token and recover its original key and issuer state? |
 | `usb-hsm-internals` | `HL-VIEW-USB-HSM-INTERNALS` | [HomelabUsbHsm.svg](../../architecture/generated/trust/HomelabUsbHsm.svg) | Where do the signing API, hardware provider and protected key operations sit in the USB HSM design? |
 | `offline-ca-ceremony` | `HL-VIEW-OFFLINE-CA-CEREMONY` | [HomelabOfflineCertificateAuthority.svg](../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg) | What crosses the offline root boundary during subordinate enrollment? |
 | `runtime-service-trust` | `HL-VIEW-RUNTIME-SERVICE-TRUST` | [HomelabRuntimeTrust.svg](../../architecture/generated/service-access/HomelabRuntimeTrust.svg) | How does the client verify the identity presented by the serving endpoint after enrollment? |
 | `shared-platform-providers` | `HL-VIEW-PLATFORM-PROVIDERS` | [Shared platform providers](../../architecture/generated/platform/SharedPlatformProviders.svg) | Which execution, storage, network and physical backing roles serve the tiers? |
 | `delegated-provisioning` | `HL-VIEW-DELEGATED-PROVISIONING` | [Delegated provisioning](../../architecture/generated/platform/DelegatedProvisioning.svg) | Who controls the baseline, guest lifecycle and capacity for each tier? |
+| `vmid-full-clone-cutover` | `HL-VIEW-VMID-FULL-CLONE-CUTOVER` | [Platform \| VMID full-clone cutover](../../architecture/generated/change-management/VmidFullCloneCutover.svg) | How does the owning tier accept a full clone while preserving the original as a rollback target? |
+| `availability-post-rejoin-placement` | `HL-VIEW-AVAILABILITY-POST-REJOIN` | [Availability \| Placement after a host rejoins](../../architecture/generated/resilience/PlatformPostRejoinPlacement.svg) | Which independent controls can move an enrolled guest after a node rejoins? |
+| `proxmox-host-management-ssh` | `HL-VIEW-PROXMOX-HOST-MGMT` | [Shared platform \| Direct Proxmox host management](../../architecture/generated/platform/ProxmoxHostManagementReference.svg) | How does the approved Tier 0 execution host establish and verify direct Proxmox SSH access? |
+| `platform-recovery-cutover` | `HL-VIEW-PLATFORM-RECOVERY-CUTOVER` | [Recovery \| Verified restore and controlled cutover](../../architecture/generated/resilience/PlatformRecoveryCutover.svg) | Which verified receipts allow the approved writer and production connectivity to resume? |
+| `observability-dedicated-vm-initial-placement` | `HL-VIEW-OBS-VM-INITIAL-PLACEMENT` | [Observability \| Dedicated VM initial placement](../../architecture/generated/trust-and-evidence/ObservabilityInitialPlacementReference.svg) | Where does the optional Stage 08 starter initially place the seven modeled guests? |
+| `software-issuer-key-custody` | `HL-VIEW-SOFTWARE-ISSUER-KEY-CUSTODY` | [Trust \| Software issuer key custody](../../architecture/generated/trust/SoftwareIssuerKeyRealization.svg) | Which original disk, public identity and independently held credentials does software signing recovery require? |
+| `vmid-allocation-convention` | `HL-VIEW-VMID-ALLOCATION` | [Shared platform \| VMID allocation and retained identity](../../architecture/generated/change-management/HomelabVmidAllocationReference.svg) | How do owners qualify guest and template numbering without replacing existing identities? |
 | `control-write-coverage` | `HL-VIEW-CONTROL-WRITE-COVERAGE` | [Control write coverage](../../architecture/generated/resilience/HomelabControlWriteCoverage.svg) | Which eight datasets have distinct successful-write boundaries? |
 | `protected-evidence-receipt` | `HL-VIEW-PROTECTED-EVIDENCE-RECEIPT` | [Protected evidence receipt](../../architecture/generated/trust-and-evidence/HomelabProtectedEvidenceReceipt.svg) | Which terminal event and correlated receipt cross the independent logging boundary? |
 | `logging-and-telemetry` | `HL-VIEW-LOGGING-AND-TELEMETRY` | [Logging and telemetry](../../architecture/generated/trust-and-evidence/HomelabLoggingAndTelemetry.svg) | Who owns protected originals, derived queries and compatible recovery copies? |
+| `observability-kubernetes-diagnostic-export` | `HL-VIEW-KAAS-DIAGNOSTIC-EXPORT` | [Observability \| Kubernetes diagnostic metric export](../../architecture/generated/trust-and-evidence/KubernetesDiagnosticRealization.svg) | How does the Kubernetes diagnostic export reach both metric stores? |
+| `protected-logging-job-health` | `HL-VIEW-PROTECTED-LOGGING-JOB-HEALTH` | [Protected logging \| Checkpoint and backup health](../../architecture/generated/trust-and-evidence/ProtectedLoggingJobHealth.svg) | Which checkpoints and backup checks can report success and who observes missed deadlines? |
+| `published-tls-qualification` | `HL-VIEW-PUBLISHED-TLS-QUALIFICATION` | [Public edge \| Qualify both TLS hops and signature paths](../../architecture/generated/service-access/PublishedTlsQualification.svg) | How are negotiation and signatures qualified independently on each hop? |
+| `windows-identity-compatibility-options` | `HL-VIEW-WINDOWS-IDENTITY-COMPATIBILITY` | [Identity \| Optional Windows compatibility](../../architecture/generated/control-services/WindowsIdentityCompatibilityReference.svg) | When is Windows service interoperability enough and what needs a domain extension? |
 | `verified-software-publication` | `HL-VIEW-VERIFIED-SOFTWARE-PUBLICATION` | [Verified software publication](../../architecture/generated/software-intake/VerifiedSoftwarePublication.svg) | Where does Tier 1 qualify and publish content, and who verifies it independently? |
+| `verified-publication-guest-realization` | `HL-VIEW-VERIFIED-PUBLICATION-GUEST` | [Intake guest and platform backing](../../architecture/generated/software-intake/VerifiedPublicationGuestRealization.svg) | How does the worker reach its cloned boot disk, separate publication storage and Delivery edge? |
 | `approved-artifact-delivery` | `HL-VIEW-APPROVED-ARTIFACT-DELIVERY` | [Approved artifact delivery](../../architecture/generated/software-delivery/ApprovedArtifactDelivery.svg) | Which authorities publish, authorize and retrieve an approved OCI digest? |
+| `registry-publication-retrieval` | `HL-VIEW-ARTIFACT-REGISTRY-AUTHORITY` | [Registry publication and retrieval](../../architecture/generated/software-delivery/ArtifactRegistryAuthority.svg) | Which approved clients publish and retrieve versions at the registry boundary? |
 | `identity-reference-deployment` | `HL-VIEW-IDENTITY-REFERENCE-DEPLOYMENT` | [Identity Reference Deployment](../../architecture/generated/control-services/IdentityReferenceDeployment.svg) | Where do the reference directory, identity provider and its database run, and which paths join them? |
 | `private-kubernetes-api-endpoint` | `HL-VIEW-PRIVATE-KUBERNETES-API-ENDPOINT` | [Private Control Kubernetes API Endpoint](../../architecture/generated/platform/HomelabPrivateApiEndpoint.svg) | How does the private Control API VIP reach Control KaaS through independent gateways? |
+| `private-api-gateway-backing` | `HL-VIEW-PRIVATE-API-GATEWAY-BACKING` | [Private Control API \| Gateway placement and VIP recovery](../../architecture/generated/platform/PrivateApiGatewayBacking.svg) | Which hosts run the two gateway examples and how does the private VIP recover after one gateway fails? |
 | `published-service-reference` | `HL-VIEW-PUBLISHED-SERVICE-REFERENCE` | [Public Edge Reference Deployment](../../architecture/generated/service-access/PublicEdgeReference.svg) | How do a configured VIP and the Tier 2 edge pool publish one approved application origin? |
 | `lab-application-access` | `HL-VIEW-LAB-APPLICATION-ACCESS` | [Private Lab Application](../../architecture/generated/service-access/PrivateLabApplication.svg) | Which ingress, release and isolation boundaries apply to the reference Lab application? |
 | `public-certificate-distribution` | `HL-VIEW-PUBLIC-CERTIFICATE-DISTRIBUTION` | [Optional Public Certificate Distribution](../../architecture/generated/service-access/PublicCertificateDistribution.svg) | Where does the Tier 2 controller order and deploy the public leaf, and where does the public challenge arrive? |
 | `delivery-flux-authority` | `HL-VIEW-DELIVERY-FLUX-AUTHORITY` | [Tier 1 delivery authority](../../architecture/generated/software-delivery/TierOneDeliveryAuthority.svg) | Which Tier 1 actor can advance each source and reconcile the accepted revision? |
+| `delivery-promotion-boundary` | `HL-VIEW-DELIVERY-PROMOTION-BOUNDARY` | [Tier 1 Delivery \| Promotion credential boundary](../../architecture/generated/software-delivery/TierOnePromotionBoundary.svg) | Which Job reaches the isolated promotion authority and who owns the application Git write? |
 | `delivery-gitlab-runtime` | `HL-VIEW-DELIVERY-GITLAB-RUNTIME` | [GitLab reference placement](../../architecture/generated/software-delivery/GitLabReferencePlacement.svg) | Where does GitLab run, and which independently operated data and identity services does it use? |
+| `gitlab-standalone-vm` | `HL-VIEW-GITLAB-VM-STANDALONE` | [Standalone GitLab VM \| Service and live data](../../architecture/generated/software-delivery/GitLabStandaloneVm.svg) | How does the standalone GitLab option connect approved clients and keep persistent state? |
 | `delivery-ci-execution` | `HL-VIEW-DELIVERY-CI-EXECUTION` | [Build execution boundaries](../../architecture/generated/software-delivery/BuildExecutionBoundaries.svg) | How are general CI jobs and optional privileged infrastructure execution separated? |
+| `delivery-kubernetes-job-image-start` | `HL-VIEW-DELIVERY-KUBERNETES-JOB-IMAGE-START` | [Kubernetes runner \| Job image startup](../../architecture/generated/software-delivery/KubernetesJobImageStart.svg) | Which runtime starts the approved Kubernetes job image? |
+| `protected-control-node-collection` | `HL-VIEW-PROTECTED-CONTROL-NODE-COLLECTION` | [Protected logging \| Control node collectors](../../architecture/generated/trust-and-evidence/ProtectedControlNodeCollection.svg) | How do the Control nodes submit bounded local records to the existing receiver? |
+| `protected-log-producer-scope` | `HL-VIEW-PROTECTED-LOG-PRODUCER-SCOPE` | [Protected logging \| Authenticated producers and readers](../../architecture/generated/trust-and-evidence/ProtectedLogProducerScope.svg) | How does the receiver bind an enrolled producer to the allowed reader scope? |
+| `tier-guest-provisioning-inputs` | `HL-VIEW-TIER-GUEST-INPUTS` | [Guest provisioning \| One tier-owned input set](../../architecture/generated/deployment/TierGuestProvisioningInputs.svg) | How do both tools use the same tier-owned inputs for the guide guest? |
+| `lab-runtime-profiles` | `HL-VIEW-LAB-RUNTIME-PROFILES` | [Lab \| Independent workload deployment roots](../../architecture/generated/lab-environments/LabRuntimeProfiles.svg) | Which deployment roots realize direct Linux guests and Lab KaaS, and how do their example networks and execution authority differ? |
+| `linux-guest-deployment-state` | `HL-VIEW-LINUX-GUEST-DEPLOYMENT-STATE` | [Linux guest deployment \| State and configuration handoff](../../architecture/generated/deployment/LinuxGuestDeploymentState.svg) | When can the owning tier retry configuration without applying an already completed plan again? |
+| `delivery-argocd-scoped-application` | `HL-VIEW-ARGO-SCOPED-APP` | [Tier 1 Delivery \| Argo CD scoped application alternative](../../architecture/generated/software-delivery/ArgoCdApplicationRealization.svg) | What existing services and scope does the optional local GitOps controller use? |
+| `general-podman-runner-vm` | `HL-VIEW-PODMAN-RUNNER-VM` | [General Podman runner VM \| Job and artifact boundaries](../../architecture/generated/software-delivery/GeneralPodmanRunnerVm.svg) | Where does the general Podman runner execute and which services and platform resources does it use? |
+| `ceph-osd-physical-backing` | `HL-VIEW-CEPH-OSD-PHYSICAL-BACKING` | [Ceph OSD backing and physical media](../../architecture/generated/platform/CephOsdPhysicalBacking.svg) | Which extents and devices back each host’s OSDs, and what remains a site selection? |
+| `guest-attachment-variants` | `HL-VIEW-GUEST-ATTACHMENT-VARIANTS` | [Tagged bridge and SDN VNet](../../architecture/generated/platform/ProxmoxGuestAttachmentVariants.svg) | Which element owns VLAN tagging and the guest network in each attachment variant? |
+| `protected-infrastructure-runner` | `HL-VIEW-PROTECTED-INFRASTRUCTURE-RUNNER` | [Protected infrastructure runner and recovery](../../architecture/generated/software-delivery/ProtectedInfrastructureRunner.svg) | Where does the selected trusted runner execute, obtain scoped credentials, keep state and recover? |
 | `delivery-spinnaker-recovery` | `HL-VIEW-DELIVERY-SPINNAKER-RECOVERY` | [Spinnaker runtime and recovery](../../architecture/generated/software-delivery/SpinnakerRuntimeAndRecovery.svg) | Where does Spinnaker retain its state, and how does the file-backup path recover it? |
 | `delivery-harbor-runtime` | `HL-VIEW-DELIVERY-HARBOR-RUNTIME` | [Harbor registry reference](../../architecture/generated/software-delivery/HarborRegistryReference.svg) | Which endpoint, services and retained datasets support scoped OCI access? |
 | `delivery-boot-image-publication` | `HL-VIEW-DELIVERY-BOOT-IMAGE-PUBLICATION` | [Boot image publication](../../architecture/generated/software-delivery/BootImagePublication.svg) | How does a candidate bootable disk become an approved Tier 0 template? |
 | `observability-signal-paths` | `HL-VIEW-OBSERVABILITY-SIGNAL-PATHS` | [Approved signal paths](../../architecture/generated/trust-and-evidence/ObservabilitySignalPaths.svg) | Where do approved operational signals go, and where does protected evidence retain separate authority? |
 | `observability-reader-paths` | `HL-VIEW-OBSERVABILITY-READER-PATHS` | [Authorized observability readers](../../architecture/generated/trust-and-evidence/ObservabilityReaderPaths.svg) | Which authorization and query paths serve metrics readers and search readers? |
+| `log-and-trace-queries` | `HL-VIEW-LOG-AND-TRACE-QUERIES` | [Log and trace queries](../../architecture/generated/trust-and-evidence/ObservabilityLogAndTraceQueries.svg) | How does OpenSearch Dashboards query its approved OpenSearch indices? |
 | `observability-workload-export` | `HL-VIEW-OBSERVABILITY-WORKLOAD-EXPORT` | [Lab workload telemetry](../../architecture/generated/trust-and-evidence/ObservabilityWorkloadExport.svg) | How do scoped Lab signals pass through the namespace collector to central Tier 1 ingestion? |
 | `independent-health-runtime` | `HL-VIEW-INDEPENDENT-HEALTH-RUNTIME` | [Independent health runtime](../../architecture/generated/trust-and-evidence/IndependentHealthRuntime.svg) | How do target alerts and detector-liveness alerts reach an operator when ordinary telemetry is unavailable? |
+| `observability-deployment-profiles` | `HL-VIEW-OBS-DEPLOYMENT-PROFILES` | [Observability \| Deployment profiles](../../architecture/generated/trust-and-evidence/ObservabilityDeploymentProfiles.svg) | How do two alternative deployments realize the same Tier 1 telemetry work? |
+| `dedicated-observability-vms` | `HL-VIEW-OBS-VM-DEDICATED` | [Dedicated observability VMs \| Runtime and local state](../../architecture/generated/trust-and-evidence/ObservabilityDedicatedVms.svg) | Where do the dedicated Tier 1 signal, query and diagnostic services and their data disks run? |
+| `independent-monitoring-placement` | `HL-VIEW-INDEPENDENT-MONITORING-PLACEMENT` | [Independent monitoring \| Guest and network placement](../../architecture/generated/trust-and-evidence/IndependentMonitoringPlacement.svg) | How does the independent Tier 0 monitor attach to management and retain its local history? |
+| `orca-original-state-custody` | `HL-VIEW-ORCA-CUSTODY` | [Trust \| ORCA original-state custody](../../architecture/generated/trust/OrcaOriginalStateCustody.svg) | Which independent authorizations govern volume unlock, use of the root key and original-state recovery? |
+| `ceremony-environment-reference` | `HL-VIEW-CEREMONY-ENVIRONMENT` | [Trust \| Ceremony environment and custody](../../architecture/generated/trust/CeremonyEnvironmentReference.svg) | Which public tools can pass from connected preparation to each local ceremony and which custody stays separate? |
+| `independent-openbao-signing` | `HL-VIEW-INDEPENDENT-OPENBAO-SIGNING` | [Trust \| Independent OpenBao signing](../../architecture/generated/trust/OpenBaoSigningReference.svg) | How does the optional signing API reach its eligible members and retain separate service and key recovery? |
+| `dedicated-observability-delivery` | `HL-VIEW-OBS-VM-DELIVERY` | [Dedicated observability VMs \| Metrics and search delivery](../../architecture/generated/trust-and-evidence/ObservabilityDedicatedDelivery.svg) | Which VictoriaMetrics and OpenSearch endpoints does each dedicated gateway have configured? |
 | `protected-logging-reference-path` | `HL-VIEW-PROTECTED-LOGGING-REFERENCE-PATH` | [Protected logging reference path](../../architecture/generated/trust-and-evidence/ProtectedLoggingReferencePath.svg) | Where are protected originals retained in the reference, and how do completed checkpoint copies cross to the NAS? |
 | `authorized-recovery-path` | `HL-VIEW-AUTHORIZED-RECOVERY-PATH` | [Authorized recovery inputs](../../architecture/generated/resilience/AuthorizedRecoveryPath.svg) | How does the affected tier’s approved writer obtain a compatible independent copy and verify an isolated restore? |
+| `gitlab-data-filesystem-backup` | `HL-VIEW-GITLAB-DATA-BACKUP` | [GitLab data VMs \| Cold component copies to NAS](../../architecture/generated/software-delivery/GitLabDataFilesystemBackup.svg) | How do separately owned GitLab components create cold snapshots in independent NAS repositories? |
+| `keycloak-files-backup` | `HL-VIEW-KEYCLOAK-FILES-BACKUP` | [Control \| Keycloak database file backup](../../architecture/generated/control-services/KeycloakFilesBackup.svg) | How does the file-mode backup job retain complete sets outside the live Keycloak database? |
+| `offsite-recovery-path` | `HL-VIEW-OFFSITE-RECOVERY-PATH` | [Recovery \| Independent and offsite copies](../../architecture/generated/resilience/OffsiteRecoveryPath.svg) | How is the offsite set kept and selected if the first backup location is lost? |
+| `keycloak-files-recovery` | `HL-VIEW-KEYCLOAK-FILES-RECOVERY` | [Control \| Keycloak database file recovery](../../architecture/generated/control-services/KeycloakFilesRecovery.svg) | How is one selected Keycloak set restored, checked and handed over through an isolated target? |
+| `netbox-paired-recovery` | `HL-VIEW-NETBOX-PAIRED-RECOVERY` | [Control \| NetBox database and media recovery](../../architecture/generated/control-services/NetBoxPairedRecovery.svg) | Which separately retained NetBox recovery points are selected and checked together before application cutover? |
+| `infrastructure-issuer-obligations` | `HL-VIEW-INFRASTRUCTURE-ISSUER-OBLIGATIONS` | [Infrastructure issuer roles and obligations](../../architecture/generated/trust/HomelabIssuerObligations.svg) | How does OpenXPKI realize the issuing authority and where does acceptance depend on separate signing and protected logging? |
+| `proxmox-dual-network-underlay` | `HL-VIEW-PROXMOX-HOST-UNDERLAY` | [Proxmox switched host networking](../../architecture/generated/platform/ProxmoxSwitchedHostNetworking.svg) | How do switch ports, physical NICs, bonds and bridges carry management, guest, quorum and Ceph traffic in the dual-fabric reference? |
+| `proxmox-direct-ceph-fabric` | `HL-VIEW-DIRECT-CEPH-FABRIC` | [Shared Platform \| Optional direct Ceph storage fabric](../../architecture/generated/platform/ProxmoxDirectCephFabric.svg) | Which peer NICs and cables form the direct storage mesh, and which two Ceph paths require separate qualification? |
+| `vault-persistence-and-placement` | `HL-VIEW-VAULT-PERSISTENCE-AND-PLACEMENT` | [Vault claims, CSI and proposed physical placement](../../architecture/generated/control-services/VaultPersistenceAndPlacement.svg) | How do Vault's separate claims use the selected block class, and how would the proposed Raft backing reach physical hosts? |
+| `vault-audit-delivery-and-acceptance` | `HL-VIEW-VAULT-AUDIT-DELIVERY-AND-ACCEPTANCE` | [Vault audit delivery and independent acceptance](../../architecture/generated/control-services/VaultAuditDeliveryAndAcceptance.svg) | Which audit evidence is retained locally or forwarded, and what must an audit-required Vault write wait for before success? |
+| `public-edge-guest-realization` | `HL-VIEW-PUBLIC-EDGE-GUEST` | [Public edge guest and platform backing](../../architecture/generated/service-access/PublicEdgeGuestRealization.svg) | How does a reference edge VM host the listener and VIP software, and which shared resources does it use? |
+| `identity-guest-realization` | `HL-VIEW-IDENTITY-GUEST-REALIZATION` | [Dedicated FreeIPA guests](../../architecture/generated/control-services/IdentityGuestRealization.svg) | How do the existing directory primary and replica reach the approved EL image, network, guest disks, and Proxmox providers? |
+| `protected-logging-receiver` | `HL-VIEW-PROTECTED-LOGGING-RECEIVER` | [Protected logging receiver guest](../../architecture/generated/trust-and-evidence/ProtectedLoggingReceiverRealization.svg) | How does log-1 host syslog-ng, attach to the management network and preserve originals on a separate local disk? |
+| `protected-logging-routing` | `HL-VIEW-PROTECTED-LOGGING-ROUTING` | [Protected logging receiver and routing choices](../../architecture/generated/trust-and-evidence/ProtectedLoggingRoutingChoices.svg) | Which endpoint does the supplied sender use, and which unselected integrations can add sender redundancy or a shared endpoint? |
+| `protected-checkpoint-recovery` | `HL-VIEW-PROTECTED-CHECKPOINT-RECOVERY` | [Protected logging original custody and checkpoint recovery](../../architecture/generated/trust-and-evidence/ProtectedLoggingCheckpointRecovery.svg) | Where are regulatory originals, completed checkpoint copies and independent backups retained, and what is required separately for a durable receipt? |
+| `public-edge-clone-provenance` | `HL-VIEW-PUBLIC-EDGE-CLONE-PROVENANCE` | [Public edge approved template and cloned guest](../../architecture/generated/service-access/PublicEdgeCloneProvenance.svg) | Which boot image and device defaults does the template supply, and what does the cloned VM own and configure? |
+| `public-edge-template-contents` | `HL-VIEW-PUBLIC-EDGE-TEMPLATE-CONTENTS` | [Public edge approved Linux template contents](../../architecture/generated/service-access/PublicEdgeTemplateContents.svg) | Which approved OS and selected guest-agent package does the stopped template contain? |
+| `boot-integrity-key-protection` | `HL-VIEW-BOOT-INTEGRITY-KEY-PROTECTION` | [Boot integrity, service trust and protected keys](../../architecture/generated/trust/HomelabBootIntegrityAndKeyProtection.svg) | Which independent boot, unlock, identity and custody decisions protect a running system? |
+| `control-talos-vm-realization` | `HL-VIEW-CONTROL-TALOS-VM-REALIZATION` | [Signed Talos Control VM](../../architecture/generated/platform/ControlKaasTalosVmRealization.svg) | Where do the guest, disks, EFI, vTPM, network and signed boot inputs run? |
+| `control-basic-platform` | `HL-VIEW-CONTROL-BASIC-PLATFORM` | [Basic Control platform](../../architecture/generated/platform/ControlBasicPlatform.svg) | Which Control products, CSI selection and independent Git source support applications? |
 | `control-application-reference` | `HL-VIEW-CONTROL-APPLICATION-REFERENCE` | [Control application reference placement](../../architecture/generated/control-services/ControlApplicationReference.svg) | Which named product roles share Control KaaS, and which depend on separate Tier 0 runtime and protected logging? |
 | `observability-approved-side-paths` | `HL-VIEW-OBSERVABILITY-APPROVED-SIDE-PATHS` | [Approved Tier 0 telemetry exports](../../architecture/generated/trust-and-evidence/ObservabilityApprovedSidePaths.svg) | Which protected projections and independent health measurements may cross to Tier 1, and who retains the originals? |
 
@@ -83,15 +178,37 @@ folders. Renaming a view or semantic identity requires reviewing all incoming li
 Do not hand-edit generated files. The [generated manifest](../../architecture/generated/manifest.json)
 records normalized source hashes, saved-view hashes, deployment baseline, exact renderer
 revision and executable hash, native checker identity, selected subjects and output hashes.
-The manifest describes design-view generation; it is not operational verification evidence.
+The manifest describes design-view generation. Operational verification lives with its assessment.
+
+### Replacing a guide figure
+
+Start from the figure's current place in the guide. Record what the reader uses it to distinguish,
+including order, boundaries, names, alternatives and realization detail. Map those details to
+native parts, actions, allocations or recorded evidence. Select and lay out the existing native
+elements, or add missing source-backed detail to the owning model. Compare both rendered figures
+in the actual guide at a readable width. Preserve their visual organization where it carries meaning.
+
+Keep the original inline while a related SkyView figure is being reviewed. Sequences, analysis plots
+and deployer-specific views remain visible when the native projection lacks a necessary feature.
+The [figure register](legacy-migration.md#november-27-figure-coverage) records available views and
+remaining visual coverage. Replace a reader figure in the same section once its owner accepts the
+rendered successor. Record the exact original figure and approved view ID in the register, then
+update the guide checker to recognize that specific replacement in the same section and order.
+Until review, the checker requires each reference figure to stay visible.
 
 ## Publish and check
 
+Software Intake and the boot-protection view are listed beside System Overall in
+`HomelabLogicalArchitecture.sysml`. They use the actual `HL-INTAKE` and `HL-TRUST` overview
+usages as their subjects. The offline publisher uses SkyView's project-aware renderer over the
+validated source snapshot to select elements in the owning Intake, platform, service-access and
+ceremony files. Existing single-file views retain their original rendering mode and editable layout.
+
 Run from the repository root in Linux, using the existing AlmaLinux WSL environment on this laptop.
 The executable and standards lock are pinned in [toolchain.lock.json](../../scripts/skyview/toolchain.lock.json).
-Use the official Linux amd64 executable from the [SkyView v0.9.0 release](https://github.com/Rexus/SkyView/releases/tag/v0.9.0).
-The release archive SHA-256 is `dadfbfd6a965b83e8ad3c30cb1bf78dadf5022a20cf4bb8db12895abb05eb9fc`.
-The verifier uses the [adapter at the same source revision](https://github.com/Rexus/SkyView/blob/4e362c6193861f718708cecd30b8d4bfd583b672/internal/standards/SkyViewValidator.java).
+Use the official Linux amd64 executable from the [SkyView v0.14.0 release](https://github.com/Rexus/SkyView/releases/tag/v0.14.0).
+The release archive SHA-256 is `e1de72fad897c07aa47e1e6e016fe9a328627e22dc046e2b5e9a37d6104cb56a`.
+The verifier uses the [adapter at the same source revision](https://github.com/Rexus/SkyView/blob/33bbad69c8b4f99f173f9a9e8347a8b8a91f805a/internal/standards/SkyViewValidator.java).
 Set these to the installed Linux paths:
 
 ```sh
@@ -110,7 +227,7 @@ run through the pinned Linux toolchain.
 
 For a fresh Linux environment, use the release's documented JDK and
 `"$SKYVIEW_BIN" standards-setup -toolchain "$SKYVIEW_SYSML_HOME"` to provision its pinned standards
-bundle before verifying it. See the [standards setup guide](https://github.com/Rexus/SkyView/blob/4e362c6193861f718708cecd30b8d4bfd583b672/docs/standards.md).
+bundle before verifying it. See the [standards setup guide](https://github.com/Rexus/SkyView/blob/33bbad69c8b4f99f173f9a9e8347a8b8a91f805a/docs/standards.md).
 
 Publication first verifies the executable and standards installation, then runs the actual native
 project validator on every `.sysml`/`.kerml` input under `architecture/models/`, including SYSMOD.
@@ -130,11 +247,11 @@ manifest records its bounded result and unselected fields separately from static
 predicate regression examples remain a separate command; neither gate establishes site resilience.
 The evaluator adapter must match the standards installation's adapter hash. Use the exact source
 revision above and preserve its LF bytes. The official executable reports adapter SHA-256
-`210c447e2d8583c37129e6aaaa933fe9393336fde9b62ce5960b5bf643991f7c`.
+`938a4f73a6515ca22b55f651f041b14cfcca5755f89666c263a9aec207567d04`.
 The upstream pull-request workflow in `.github/workflows/skyview-publication.yml` installs the pinned
 Linux toolchain and runs both the guide check and `publish --check`.
 
-SkyView's offline CLI accepts a single source input. Context and Overall select native elements from
+Publication passes the owning source file to SkyView. Context and Overall select native elements from
 `architecture/models/HomelabLogicalArchitecture.sysml`, so that exact file is
 the rendering input for both CLI and browser. The published boundary explicitly refines its inherited
 public supply port; the complete project retains the owning capability definitions in separate files.
@@ -157,6 +274,11 @@ redefinitions bind existing contextual occurrences across the logical/product fi
 create another host, member or operational volume. Complete native validation resolves those bindings.
 The publication manifest records each view's actual input and selection file separately.
 
+The combined boot and key-protection view starts from the same **Trust** usage shown in System
+Overall. Publication resolves selections across the validated project snapshot so the boot contract,
+runtime trust and offline ceremony remain in their owning files. The saved selectors and native
+viewpoint record the review concern. They do not model an additional runtime system.
+
 Configuration design uses
 [PlatformConfiguration.sysml](../../architecture/models/platform/PlatformConfiguration.sysml),
 subject `HL-CFG-PLATFORM-TYPE`, as its rendering input. It shows reusable contracts, while
@@ -169,18 +291,24 @@ regenerates into scratch and compares the SVGs and manifest without modifying pu
 It also prepares `.tmp/skyview/Homelab.skyview.zip`, rooted at Homelab with reviewable
 Git-tracked sources, guides, code and IaC. It keeps the original repository paths, includes the
 freshly rendered outputs and manifest, and places editable saved selections alongside their
-owning model files in the ZIP. Git metadata and untracked local files are outside the ZIP.
+owning model files in the ZIP. The connected review map and retained intake SVGs are included
+during pre-commit review. Git metadata and other untracked local files are outside the ZIP.
 The project contains only the validated native files from `architecture/models/`. Native evaluation
 fixtures under `tests/` remain available in the checkout for the tests that own them.
 
 These exports are the publication baseline. The pinned Linux check verifies native SysML, screens
 the selected three-host configuration, and compares regenerated SVGs and the manifest byte for byte.
-The guide check separately verifies that all published views are embedded in their guides and that
-their captions link to the current native inputs and name the selected SkyView views.
+The guide check verifies published embeds and their exact native captions. It also checks that
+the original reader figures remain visible in order unless covered by a recorded replacement.
+
+The manifest's `proxmoxHaAssessment` runs the pinned native evaluator against 26
+synthetic cases for original-guest restart, bounded retry and safe maintenance. The
+[HA case](../../architecture/models/resilience/ProxmoxHaBehavior.sysml) owns the planned
+site acceptance. The synthetic result establishes no site operation or Control write durability.
 
 ## Use SkyView
 
-Open the local [SkyView workbench](http://127.0.0.1:8081), choose **Add project → Upload ZIP**, and import
+Open the local [SkyView workbench](https://127.0.0.1:8081), choose **Add project → Upload ZIP**, and import
 `.tmp/skyview/Homelab.skyview.zip`. The upload defaults to **Homelab architecture** and opens System
 Overall. Give a review import a descriptive name so it is easy to distinguish from earlier snapshots.
 The [project-tree guide](../04-development/skyview.md) locates the saved views at their repository
@@ -320,7 +448,7 @@ behavior require separate evidence.
 
 ## References
 
-1. [SkyView source-preserving exchange and shared views](https://github.com/Rexus/SkyView/blob/4e362c6193861f718708cecd30b8d4bfd583b672/docs/model-exchange.md).
-2. [SkyView native validation and project bundles](https://github.com/Rexus/SkyView/blob/4e362c6193861f718708cecd30b8d4bfd583b672/docs/standards.md).
-3. [SkyView portable project format](https://github.com/Rexus/SkyView/blob/4e362c6193861f718708cecd30b8d4bfd583b672/docs/projects.md).
-4. [SkyView projection parser](https://github.com/Rexus/SkyView/blob/4e362c6193861f718708cecd30b8d4bfd583b672/internal/sysml/parser.go).
+1. [SkyView source-preserving exchange and shared views](https://github.com/Rexus/SkyView/blob/33bbad69c8b4f99f173f9a9e8347a8b8a91f805a/docs/model-exchange.md).
+2. [SkyView native validation and project bundles](https://github.com/Rexus/SkyView/blob/33bbad69c8b4f99f173f9a9e8347a8b8a91f805a/docs/standards.md).
+3. [SkyView portable project format](https://github.com/Rexus/SkyView/blob/33bbad69c8b4f99f173f9a9e8347a8b8a91f805a/docs/projects.md).
+4. [SkyView projection parser](https://github.com/Rexus/SkyView/blob/33bbad69c8b4f99f173f9a9e8347a8b8a91f805a/internal/sysml/parser.go).

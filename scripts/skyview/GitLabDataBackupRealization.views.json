@@ -1,0 +1,454 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "gitlab-data-filesystem-backup",
+      "title": "GitLab data VMs | Cold component copies to NAS",
+      "owner": ".",
+      "subject": "HL-GITLAB-NAS-BACKUP-REFERENCE",
+      "presentation": true,
+      "width": 1510,
+      "height": 949,
+      "boundaries": [
+        {
+          "id": "tier-1-guests",
+          "label": "Tier 1 · GitLab data VMs",
+          "kind": "tier",
+          "x": 226,
+          "y": 34,
+          "width": 712,
+          "height": 604
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-GITLAB-BACKUP-NAS",
+          "x": 1107,
+          "y": 73,
+          "width": 367,
+          "height": 541
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-LIVE-PROVIDER",
+          "x": 25,
+          "y": 677,
+          "width": 280,
+          "height": 72
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-RETENTION",
+          "x": 1124,
+          "y": 746,
+          "width": 300,
+          "height": 73
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-RECOVERY-WRITER",
+          "x": 663,
+          "y": 746,
+          "width": 270,
+          "height": 75
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-CUSTODY",
+          "x": 1124,
+          "y": 852,
+          "width": 300,
+          "height": 73
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-RESTORE-TARGET",
+          "x": 345,
+          "y": 746,
+          "width": 215,
+          "height": 75
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-DB",
+          "x": 247,
+          "y": 73,
+          "width": 669,
+          "height": 173,
+          "parent": "tier-1-guests"
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-DB-DISK",
+          "x": 269,
+          "y": 155,
+          "width": 237,
+          "height": 72,
+          "parent": "HL-GITLAB-BACKUP-DB"
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-DB-OS",
+          "x": 547,
+          "y": 112,
+          "width": 348,
+          "height": 119,
+          "parent": "HL-GITLAB-BACKUP-DB"
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-DB-JOB",
+          "x": 563,
+          "y": 158,
+          "width": 314,
+          "height": 65,
+          "parent": "HL-GITLAB-BACKUP-DB-OS"
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-DB-STORE",
+          "x": 1124,
+          "y": 157,
+          "width": 334,
+          "height": 68,
+          "parent": "HL-GITLAB-BACKUP-NAS"
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-KV",
+          "x": 247,
+          "y": 257,
+          "width": 669,
+          "height": 173,
+          "parent": "tier-1-guests"
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-KV-DISK",
+          "x": 269,
+          "y": 339,
+          "width": 237,
+          "height": 72,
+          "parent": "HL-GITLAB-BACKUP-KV"
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-KV-OS",
+          "x": 547,
+          "y": 296,
+          "width": 348,
+          "height": 119,
+          "parent": "HL-GITLAB-BACKUP-KV"
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-KV-JOB",
+          "x": 563,
+          "y": 342,
+          "width": 314,
+          "height": 65,
+          "parent": "HL-GITLAB-BACKUP-KV-OS"
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-KV-STORE",
+          "x": 1124,
+          "y": 341,
+          "width": 334,
+          "height": 68,
+          "parent": "HL-GITLAB-BACKUP-NAS"
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-REPO",
+          "x": 247,
+          "y": 441,
+          "width": 669,
+          "height": 173,
+          "parent": "tier-1-guests"
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-REPO-DISK",
+          "x": 269,
+          "y": 523,
+          "width": 237,
+          "height": 72,
+          "parent": "HL-GITLAB-BACKUP-REPO"
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-REPO-OS",
+          "x": 547,
+          "y": 480,
+          "width": 348,
+          "height": 119,
+          "parent": "HL-GITLAB-BACKUP-REPO"
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-REPO-JOB",
+          "x": 563,
+          "y": 526,
+          "width": 314,
+          "height": 65,
+          "parent": "HL-GITLAB-BACKUP-REPO-OS"
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-REPO-STORE",
+          "x": 1124,
+          "y": 525,
+          "width": 334,
+          "height": 68,
+          "parent": "HL-GITLAB-BACKUP-NAS"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-GITLAB-BACKUP-QUALIFY-SET",
+          "from": "HL-GITLAB-BACKUP-RETENTION",
+          "to": "HL-GITLAB-BACKUP-NAS",
+          "points": [
+            [
+              1274,
+              746
+            ],
+            [
+              1274,
+              614
+            ]
+          ],
+          "label": [
+            1360,
+            678
+          ]
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-AUTHORIZED-RECOVERY",
+          "from": "HL-GITLAB-BACKUP-RECOVERY-WRITER",
+          "to": "HL-GITLAB-BACKUP-RETENTION",
+          "points": [
+            [
+              933,
+              783
+            ],
+            [
+              1124,
+              783
+            ]
+          ],
+          "label": [
+            1030,
+            772
+          ]
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-RECOVERY-INPUTS",
+          "from": "HL-GITLAB-BACKUP-RECOVERY-WRITER",
+          "to": "HL-GITLAB-BACKUP-CUSTODY",
+          "points": [
+            [
+              800,
+              821
+            ],
+            [
+              800,
+              889
+            ],
+            [
+              1124,
+              889
+            ]
+          ],
+          "label": [
+            1006,
+            913
+          ]
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-ISOLATED-RECOVERY",
+          "from": "HL-GITLAB-BACKUP-RECOVERY-WRITER",
+          "to": "HL-GITLAB-BACKUP-RESTORE-TARGET",
+          "points": [
+            [
+              663,
+              784
+            ],
+            [
+              560,
+              784
+            ]
+          ],
+          "label": [
+            610,
+            839
+          ]
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-DB-COPY",
+          "from": "HL-GITLAB-BACKUP-DB-JOB",
+          "to": "HL-GITLAB-BACKUP-DB-DISK",
+          "points": [
+            [
+              563,
+              191
+            ],
+            [
+              506,
+              191
+            ]
+          ],
+          "label": [
+            535,
+            176
+          ]
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-DB-SNAPSHOT",
+          "from": "HL-GITLAB-BACKUP-DB",
+          "to": "HL-GITLAB-BACKUP-NAS",
+          "points": [
+            [
+              916,
+              191
+            ],
+            [
+              1107,
+              191
+            ]
+          ],
+          "label": [
+            1011,
+            176
+          ]
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-DB-LIVE",
+          "from": "HL-GITLAB-BACKUP-DB-DISK",
+          "to": "HL-GITLAB-BACKUP-LIVE-PROVIDER",
+          "points": [
+            [
+              269,
+              191
+            ],
+            [
+              141,
+              191
+            ],
+            [
+              141,
+              677
+            ]
+          ],
+          "label": [
+            117,
+            174
+          ]
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-KV-COPY",
+          "from": "HL-GITLAB-BACKUP-KV-JOB",
+          "to": "HL-GITLAB-BACKUP-KV-DISK",
+          "points": [
+            [
+              563,
+              375
+            ],
+            [
+              506,
+              375
+            ]
+          ],
+          "label": [
+            535,
+            360
+          ]
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-KV-SNAPSHOT",
+          "from": "HL-GITLAB-BACKUP-KV",
+          "to": "HL-GITLAB-BACKUP-NAS",
+          "points": [
+            [
+              916,
+              375
+            ],
+            [
+              1107,
+              375
+            ]
+          ],
+          "label": [
+            1011,
+            360
+          ]
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-KV-LIVE",
+          "from": "HL-GITLAB-BACKUP-KV-DISK",
+          "to": "HL-GITLAB-BACKUP-LIVE-PROVIDER",
+          "points": [
+            [
+              269,
+              375
+            ],
+            [
+              172,
+              375
+            ],
+            [
+              172,
+              677
+            ]
+          ],
+          "label": [
+            117,
+            358
+          ]
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-REPO-COPY",
+          "from": "HL-GITLAB-BACKUP-REPO-JOB",
+          "to": "HL-GITLAB-BACKUP-REPO-DISK",
+          "points": [
+            [
+              563,
+              559
+            ],
+            [
+              506,
+              559
+            ]
+          ],
+          "label": [
+            535,
+            544
+          ]
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-REPO-SNAPSHOT",
+          "from": "HL-GITLAB-BACKUP-REPO",
+          "to": "HL-GITLAB-BACKUP-NAS",
+          "points": [
+            [
+              916,
+              559
+            ],
+            [
+              1107,
+              559
+            ]
+          ],
+          "label": [
+            1011,
+            544
+          ]
+        },
+        {
+          "element": "HL-GITLAB-BACKUP-REPO-LIVE",
+          "from": "HL-GITLAB-BACKUP-REPO-DISK",
+          "to": "HL-GITLAB-BACKUP-LIVE-PROVIDER",
+          "points": [
+            [
+              269,
+              559
+            ],
+            [
+              203,
+              559
+            ],
+            [
+              203,
+              677
+            ]
+          ],
+          "label": [
+            117,
+            542
+          ]
+        }
+      ]
+    }
+  ]
+}

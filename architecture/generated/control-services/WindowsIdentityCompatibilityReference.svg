@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1490 468" role="img" aria-labelledby="title" data-view-id="windows-identity-compatibility-options">
+<title id="title">Identity | Optional Windows compatibility</title>
+<metadata>renderer=skyview-svg-12; source-sha256=f97e6e84dd75bf3960018517c6eba4027260f91537972932029d67a92280328d; view-sha256=8952e37234eb3a5ded5ef51fccdc20a7c6627021d8e61d7364757706a8e40dc0</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1490" height="468" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="windows-options" data-boundary-kind="group" data-parent=""><title>Layout annotation: Optional Windows compatibility · select one mode if needed</title>
+<rect x="485" y="53" width="470" height="342" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="720" y="76" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Optional Windows compatibility · select one mode if needed</text></g>
+<g data-model="HL-WINDOWS-KERBEROS-OPTION" data-parent="windows-options"><title>WindowsIdentityCompatibilityReference::Windows identity compatibility comparison::Kerberos service interoperability</title>
+<g transform="translate(530 117)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 98" width="380" height="98"><title>WindowsIdentityCompatibilityReference::Windows identity compatibility comparison::Kerberos service interoperability</title><rect class="diagram-card-paper" x=".75" y=".75" width="378.5" height="96.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H375.5 A3 3 0 0 1 378.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="378.5" height="96.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Kerberos service interoperability</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: KerberosServiceCompatibility[0..1]</text><path d="M1 59 H379" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Qualify access to the exact Kerberos-enabled service under the</text></svg></g></g>
+<g data-model="HL-WINDOWS-DOMAIN-OPTION" data-parent="windows-options"><title>WindowsIdentityCompatibilityReference::Windows identity compatibility comparison::Samba AD extension</title>
+<g transform="translate(530 267)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 98" width="380" height="98"><title>WindowsIdentityCompatibilityReference::Windows identity compatibility comparison::Samba AD extension</title><rect class="diagram-card-paper" x=".75" y=".75" width="378.5" height="96.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H375.5 A3 3 0 0 1 378.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="378.5" height="96.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Samba AD extension</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: WindowsDomainExtension[0..1]</text><path d="M1 59 H379" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">A project integration path for selected domain join, domain</text></svg></g></g>
+<g data-model="HL-WINDOWS-CLIENT-SCOPE" data-parent=""><title>WindowsIdentityCompatibilityReference::Windows identity compatibility comparison::Windows clients in scope</title>
+<g transform="translate(45 172)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 110" width="260" height="110"><title>WindowsIdentityCompatibilityReference::Windows identity compatibility comparison::Windows clients in scope</title><rect class="diagram-card-outline" x=".75" y=".75" width="258.5" height="108.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Windows clients in scope</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ExternalClients[0..1]</text></svg></g></g>
+<g data-model="HL-WINDOWS-PRIMARY-DIRECTORY" data-parent=""><title>WindowsIdentityCompatibilityReference::Windows identity compatibility comparison::Primary FreeIPA directory authority</title>
+<g transform="translate(1138 170)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 305 110" width="305" height="110"><title>WindowsIdentityCompatibilityReference::Windows identity compatibility comparison::Primary FreeIPA directory authority</title><rect class="diagram-card-outline" x=".75" y=".75" width="303.5" height="108.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Primary FreeIPA directory authority</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: DirectoryAuthority</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-WINDOWS-CLIENT-SERVICE" data-kind="dependency" data-from="HL-WINDOWS-CLIENT-SCOPE" data-to="HL-WINDOWS-KERBEROS-OPTION"><title>WindowsIdentityCompatibilityReference::Windows identity compatibility comparison::Selected service access</title><polyline class="relationship-line" points="305,193 406,193 406,166 530,166 "/>
+<text x="425" y="146" class="relationship-label">Selected service access</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-WINDOWS-CLIENT-DOMAIN" data-kind="dependency" data-from="HL-WINDOWS-CLIENT-SCOPE" data-to="HL-WINDOWS-DOMAIN-OPTION"><title>WindowsIdentityCompatibilityReference::Windows identity compatibility comparison::Domain join, logon or Group Policy</title><polyline class="relationship-line" points="305,264 406,264 406,316 530,316 "/>
+<text x="374" y="335" class="relationship-label">Domain join, logon or Group Policy</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-WINDOWS-KERBEROS-AUTHORITY" data-kind="dependency" data-from="HL-WINDOWS-KERBEROS-OPTION" data-to="HL-WINDOWS-PRIMARY-DIRECTORY"><title>WindowsIdentityCompatibilityReference::Windows identity compatibility comparison::Uses primary Kerberos authority</title><polyline class="relationship-line" points="910,166 1037,166 1037,195 1138,195 "/>
+<text x="1040" y="145" class="relationship-label">Uses primary Kerberos authority</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-WINDOWS-DOMAIN-ALIGNMENT" data-kind="dependency" data-from="HL-WINDOWS-DOMAIN-OPTION" data-to="HL-WINDOWS-PRIMARY-DIRECTORY"><title>WindowsIdentityCompatibilityReference::Windows identity compatibility comparison::Identity alignment to qualify</title><polyline class="relationship-line" points="910,316 1037,316 1037,249 1138,249 "/>
+<text x="1040" y="338" class="relationship-label">Identity alignment to qualify</text></g>
+</svg>

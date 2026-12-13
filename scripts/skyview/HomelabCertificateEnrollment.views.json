@@ -1,0 +1,269 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "logging-certificate-enrollment",
+      "title": "Trust | Logging certificate enrollment",
+      "owner": ".",
+      "subject": "HL-LOG-ENROLL-REFERENCE",
+      "presentation": true,
+      "width": 2252,
+      "height": 700,
+      "nodes": [
+        {
+          "element": "HL-LOG-ENROLL-REFERENCE",
+          "x": 38,
+          "y": 48,
+          "width": 2176,
+          "height": 612,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-LOG-ENROLL-PRODUCER",
+          "x": 91,
+          "y": 350,
+          "width": 367,
+          "height": 216,
+          "compartments": {
+            "documentation": "show",
+            "ports": "show",
+            "attributes": "hide"
+          },
+          "parent": "HL-LOG-ENROLL-REFERENCE"
+        },
+        {
+          "element": "HL-LOG-ENROLL-CONTROLLER",
+          "x": 609,
+          "y": 322,
+          "width": 448,
+          "height": 244,
+          "compartments": {
+            "documentation": "show",
+            "ports": "show",
+            "attributes": "hide"
+          },
+          "parent": "HL-LOG-ENROLL-REFERENCE"
+        },
+        {
+          "element": "HL-LOG-ENROLL-ISSUER",
+          "x": 1214,
+          "y": 322,
+          "width": 389,
+          "height": 244,
+          "compartments": {
+            "documentation": "show",
+            "ports": "show",
+            "attributes": "hide"
+          },
+          "parent": "HL-LOG-ENROLL-REFERENCE"
+        },
+        {
+          "element": "HL-LOG-ENROLL-INDEPENDENT-RA",
+          "x": 1812,
+          "y": 351,
+          "width": 365,
+          "height": 155,
+          "compartments": {
+            "documentation": "show",
+            "ports": "show",
+            "attributes": "hide"
+          },
+          "parent": "HL-LOG-ENROLL-REFERENCE"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-LOG-ENROLL-PUBLIC-CSR",
+          "from": "HL-LOG-ENROLL-PRODUCER",
+          "to": "HL-LOG-ENROLL-CONTROLLER",
+          "points": [
+            [
+              458,
+              419.0
+            ],
+            [
+              507,
+              419.0
+            ],
+            [
+              507,
+              391.0
+            ],
+            [
+              609,
+              391.0
+            ]
+          ],
+          "label": [
+            536,
+            368
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-LOG-ENROLL-PUBLIC-INSTALL",
+          "from": "HL-LOG-ENROLL-CONTROLLER",
+          "to": "HL-LOG-ENROLL-PRODUCER",
+          "points": [
+            [
+              609,
+              447.0
+            ],
+            [
+              542,
+              447.0
+            ],
+            [
+              542,
+              433.0
+            ],
+            [
+              458,
+              433.0
+            ]
+          ],
+          "label": [
+            533,
+            598
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-LOG-ENROLL-SUBMIT-RESUME",
+          "from": "HL-LOG-ENROLL-CONTROLLER",
+          "to": "HL-LOG-ENROLL-ISSUER",
+          "points": [
+            [
+              1057,
+              405.0
+            ],
+            [
+              1135,
+              405.0
+            ],
+            [
+              1135,
+              406.0
+            ],
+            [
+              1214,
+              406.0
+            ]
+          ],
+          "label": [
+            1136,
+            295
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-LOG-ENROLL-WORKFLOW-IDENTITY",
+          "from": "HL-LOG-ENROLL-ISSUER",
+          "to": "HL-LOG-ENROLL-CONTROLLER",
+          "points": [
+            [
+              1214,
+              420.0
+            ],
+            [
+              1135,
+              420.0
+            ],
+            [
+              1135,
+              419.0
+            ],
+            [
+              1057,
+              419.0
+            ]
+          ],
+          "label": [
+            1136,
+            603
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-LOG-ENROLL-PUBLIC-RETURN",
+          "from": "HL-LOG-ENROLL-ISSUER",
+          "to": "HL-LOG-ENROLL-CONTROLLER",
+          "points": [
+            [
+              1214,
+              448.0
+            ],
+            [
+              1160,
+              448.0
+            ],
+            [
+              1160,
+              433.0
+            ],
+            [
+              1057,
+              433.0
+            ]
+          ],
+          "label": [
+            1164,
+            630
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-LOG-ENROLL-RA-APPROVAL",
+          "from": "HL-LOG-ENROLL-INDEPENDENT-RA",
+          "to": "HL-LOG-ENROLL-ISSUER",
+          "points": [
+            [
+              1812,
+              434.0
+            ],
+            [
+              1603,
+              434.0
+            ]
+          ],
+          "label": [
+            1707,
+            462
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-LOG-ENROLL-RA-REVIEW",
+          "from": "HL-LOG-ENROLL-ISSUER",
+          "to": "HL-LOG-ENROLL-INDEPENDENT-RA",
+          "points": [
+            [
+              1603,
+              420.0
+            ],
+            [
+              1812,
+              420.0
+            ]
+          ],
+          "label": [
+            1707,
+            401
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        }
+      ]
+    }
+  ]
+}

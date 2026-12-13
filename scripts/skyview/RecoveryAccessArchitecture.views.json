@@ -144,6 +144,397 @@
           ]
         }
       ]
+    },
+    {
+      "id": "offsite-recovery-path",
+      "title": "Recovery | Independent and offsite copies",
+      "owner": ".",
+      "subject": "HL-REC-ACCESS",
+      "presentation": true,
+      "width": 1295,
+      "height": 890,
+      "compartments": {
+        "documentation": "hide",
+        "attributes": "hide",
+        "ports": "show"
+      },
+      "boundaries": [
+        {
+          "id": "retained-copy-boundary",
+          "label": "Independent retained copies",
+          "kind": "group",
+          "x": 905,
+          "y": 33,
+          "width": 358,
+          "height": 480
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-REC-ACCESS-SERVICE",
+          "x": 396,
+          "y": 95,
+          "width": 308,
+          "height": 136
+        },
+        {
+          "element": "HL-REC-ACCESS-COPY",
+          "x": 926,
+          "y": 95,
+          "width": 316,
+          "height": 152,
+          "parent": "retained-copy-boundary"
+        },
+        {
+          "element": "HL-REC-ACCESS-OFFSITE",
+          "x": 926,
+          "y": 337,
+          "width": 316,
+          "height": 152,
+          "parent": "retained-copy-boundary"
+        },
+        {
+          "element": "HL-REC-ACCESS-OPERATOR",
+          "x": 34,
+          "y": 313,
+          "width": 238,
+          "height": 140
+        },
+        {
+          "element": "HL-REC-ACCESS-WRITER",
+          "x": 396,
+          "y": 312,
+          "width": 308,
+          "height": 193
+        },
+        {
+          "element": "HL-REC-ACCESS-TARGET",
+          "x": 396,
+          "y": 577,
+          "width": 308,
+          "height": 132
+        },
+        {
+          "element": "HL-REC-ACCESS-CUSTODY",
+          "x": 396,
+          "y": 725,
+          "width": 308,
+          "height": 130
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-REC-ACCESS-R1",
+          "from": "HL-REC-ACCESS-SERVICE",
+          "to": "HL-REC-ACCESS-COPY",
+          "points": [
+            [
+              704,
+              150
+            ],
+            [
+              926,
+              150
+            ]
+          ],
+          "label": [
+            814,
+            130
+          ],
+          "routeMoved": true
+        },
+        {
+          "element": "HL-REC-ACCESS-RETAIN-OFFSITE",
+          "from": "HL-REC-ACCESS-COPY",
+          "to": "HL-REC-ACCESS-OFFSITE",
+          "points": [
+            [
+              1082,
+              247
+            ],
+            [
+              1082,
+              337
+            ]
+          ],
+          "label": [
+            1161,
+            281
+          ],
+          "routeMoved": true
+        },
+        {
+          "element": "HL-REC-ACCESS-R2",
+          "from": "HL-REC-ACCESS-COPY",
+          "to": "HL-REC-ACCESS-WRITER",
+          "points": [
+            [
+              926,
+              197
+            ],
+            [
+              761,
+              197
+            ],
+            [
+              761,
+              352
+            ],
+            [
+              704,
+              352
+            ]
+          ],
+          "label": [
+            830,
+            230
+          ],
+          "routeMoved": true
+        },
+        {
+          "element": "HL-REC-ACCESS-USE-OFFSITE",
+          "from": "HL-REC-ACCESS-OFFSITE",
+          "to": "HL-REC-ACCESS-WRITER",
+          "points": [
+            [
+              926,
+              405
+            ],
+            [
+              704,
+              405
+            ]
+          ],
+          "label": [
+            812,
+            385
+          ],
+          "routeMoved": true,
+          "caption": "if required"
+        },
+        {
+          "element": "HL-REC-ACCESS-AUTHORIZE",
+          "from": "HL-REC-ACCESS-OPERATOR",
+          "to": "HL-REC-ACCESS-WRITER",
+          "points": [
+            [
+              272,
+              365
+            ],
+            [
+              396,
+              365
+            ]
+          ],
+          "label": [
+            334,
+            347
+          ],
+          "routeMoved": true
+        },
+        {
+          "element": "HL-REC-ACCESS-R3",
+          "from": "HL-REC-ACCESS-CUSTODY",
+          "to": "HL-REC-ACCESS-WRITER",
+          "points": [
+            [
+              396,
+              777
+            ],
+            [
+              306,
+              777
+            ],
+            [
+              306,
+              458
+            ],
+            [
+              396,
+              458
+            ]
+          ],
+          "label": [
+            306,
+            694
+          ],
+          "routeMoved": true
+        },
+        {
+          "element": "HL-REC-ACCESS-R4",
+          "from": "HL-REC-ACCESS-WRITER",
+          "to": "HL-REC-ACCESS-TARGET",
+          "points": [
+            [
+              548,
+              505
+            ],
+            [
+              548,
+              577
+            ]
+          ],
+          "label": [
+            611,
+            541
+          ],
+          "routeMoved": true
+        }
+      ]
+    },
+    {
+      "id": "complete-host-loss-recovery",
+      "title": "Recovery | Complete host loss",
+      "owner": ".",
+      "subject": "RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery",
+      "projection": "action-flow",
+      "presentation": true,
+      "width": 1220,
+      "height": 590,
+      "compartments": {
+        "documentation": "show"
+      },
+      "nodes": [
+        {
+          "element": "RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::1. Establish independent access",
+          "x": 40,
+          "y": 45,
+          "width": 530,
+          "height": 120
+        },
+        {
+          "element": "RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::2. Prepare a minimum foundation",
+          "x": 650,
+          "y": 45,
+          "width": 530,
+          "height": 120
+        },
+        {
+          "element": "RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::3. Restore bootstrap and original records",
+          "x": 650,
+          "y": 223,
+          "width": 530,
+          "height": 120
+        },
+        {
+          "element": "RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::4. Restore the early prerequisites",
+          "x": 40,
+          "y": 223,
+          "width": 530,
+          "height": 120
+        },
+        {
+          "element": "RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::5. Recover selected services and data",
+          "x": 40,
+          "y": 401,
+          "width": 530,
+          "height": 120
+        },
+        {
+          "element": "RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::6. Resume and prove the next recovery point",
+          "x": 650,
+          "y": 401,
+          "width": 530,
+          "height": 120
+        }
+      ],
+      "edges": [
+        {
+          "element": "RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::accessThenFoundation",
+          "from": "RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::1. Establish independent access",
+          "to": "RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::2. Prepare a minimum foundation",
+          "points": [
+            [
+              570,
+              105
+            ],
+            [
+              650,
+              105
+            ]
+          ],
+          "label": [
+            610,
+            32
+          ]
+        },
+        {
+          "element": "RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::foundationThenBootstrap",
+          "from": "RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::2. Prepare a minimum foundation",
+          "to": "RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::3. Restore bootstrap and original records",
+          "points": [
+            [
+              915,
+              165
+            ],
+            [
+              915,
+              223
+            ]
+          ],
+          "label": [
+            935,
+            197
+          ]
+        },
+        {
+          "element": "RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::bootstrapThenPrerequisites",
+          "from": "RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::3. Restore bootstrap and original records",
+          "to": "RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::4. Restore the early prerequisites",
+          "points": [
+            [
+              650,
+              283
+            ],
+            [
+              570,
+              283
+            ]
+          ],
+          "label": [
+            610,
+            210
+          ]
+        },
+        {
+          "element": "RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::prerequisitesThenServices",
+          "from": "RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::4. Restore the early prerequisites",
+          "to": "RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::5. Recover selected services and data",
+          "points": [
+            [
+              305,
+              343
+            ],
+            [
+              305,
+              401
+            ]
+          ],
+          "label": [
+            325,
+            375
+          ]
+        },
+        {
+          "element": "RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::servicesThenResume",
+          "from": "RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::5. Recover selected services and data",
+          "to": "RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::6. Resume and prove the next recovery point",
+          "points": [
+            [
+              570,
+              461
+            ],
+            [
+              650,
+              461
+            ]
+          ],
+          "label": [
+            610,
+            388
+          ]
+        }
+      ]
     }
   ]
 }

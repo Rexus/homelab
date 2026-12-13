@@ -1,12 +1,22 @@
 # Proxmox VMID naming convention
 
-[T C NN: tier, category and instance, with category zero reserved in every guest allocation group](vmid-convention.svg)
+![T C NN: tier, category and instance, with category zero reserved in every guest allocation group](vmid-convention.svg)
 
 VMIDs group guests by tier or allocation purpose, category and instance. The reference
 uses **`T C NN`**. Tier 0 omits its leading zero and uses the same categories as the other guest groups.
 This is an allocation convention; ownership, networks and access policy remain separate.
 The [editable SVG](vmid-convention.svg) is the quick reference; the tables below provide searchable detail.
 [Rendering and visual checks](../08-reference/diagrams/vmid-convention-render.md).
+
+[![New guest and template VMIDs, cluster reservation and retained IDs](../../architecture/generated/change-management/HomelabVmidAllocationReference.svg)](../../architecture/generated/change-management/HomelabVmidAllocationReference.svg)
+
+**Design view:** Compute a new guest ID as `1000 × T + 100 × C + NN`. Category zero
+stays reserved. Groups 3 and 4 retain Tier 2 ownership. Categories 7–9 keep the
+Other / Reserved classification and require an owner’s decision for any allocation.
+New templates use the Tier 0 `9xxx` catalog. Both paths need a cluster-wide reservation
+check. Existing and adopted IDs keep their state, and a cutover has its own approval.
+In SkyView, open [HomelabVmidAllocationReference.sysml](../../architecture/models/change-management/HomelabVmidAllocationReference.sysml)
+and select **Shared platform | VMID allocation and retained identity**.
 
 ## Contents
 

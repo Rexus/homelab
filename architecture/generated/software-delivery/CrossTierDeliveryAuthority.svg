@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1600 723" role="img" aria-labelledby="title" data-view-id="delivery-cross-tier-authority">
+<title id="title">Delivery | Independent reconciliation and release scope</title>
+<metadata>renderer=skyview-svg-12; source-sha256=70b7a02a1bc72f7249f5f95d2e63bac0e0d486d58d9bc7c5507cf79277a1bb38; view-sha256=3c2991fc779889c04515742fc60535e62c9eeb328537df38aeaba8e64cda4f27</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1600" height="723" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="tier-2" data-boundary-kind="tier" data-parent=""><title>Layout annotation: Tier 2 · Separately authorized application scope</title>
+<rect x="28" y="26" width="1544" height="116" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="800" y="49" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 2 · Separately authorized application scope</text></g>
+<g data-model="HL-DELIVERY-CROSS-TIER-LAB" data-parent="tier-2"><title>HomelabDeliveryReferenceConfigurations::Delivery authority across tiers::Lab KaaS</title>
+<g transform="translate(1315 65)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 227 52" width="227" height="52"><title>HomelabDeliveryReferenceConfigurations::Delivery authority across tiers::Lab KaaS</title><rect class="diagram-card-outline" x=".75" y=".75" width="225.5" height="50.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Lab KaaS</text></svg></g></g>
+<g data-boundary="tier-1" data-boundary-kind="tier" data-parent=""><title>Layout annotation: Tier 1 · Release coordination and service reconciliation</title>
+<rect x="28" y="163" width="1544" height="346" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="800" y="186" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 1 · Release coordination and service reconciliation</text></g>
+<g data-model="HL-DELIVERY-CROSS-TIER-COORDINATOR" data-parent="tier-1"><title>HomelabDeliveryReferenceConfigurations::Delivery authority across tiers::Spinnaker coordinator</title>
+<g transform="translate(58 230)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 74" width="232" height="74"><title>HomelabDeliveryReferenceConfigurations::Delivery authority across tiers::Spinnaker coordinator</title><rect class="diagram-card-outline" x=".75" y=".75" width="230.5" height="72.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Spinnaker coordinator</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ReleaseOrchestration</text></svg></g></g>
+<g data-model="HL-DELIVERY-CROSS-TIER-PROMOTION" data-parent="tier-1"><title>HomelabDeliveryReferenceConfigurations::Delivery authority across tiers::Promotion authority</title>
+<g transform="translate(424 230)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 218 74" width="218" height="74"><title>HomelabDeliveryReferenceConfigurations::Delivery authority across tiers::Promotion authority</title><rect class="diagram-card-outline" x=".75" y=".75" width="216.5" height="72.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Promotion authority</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: IsolatedApplicationPublisher</text></svg></g></g>
+<g data-model="HL-DELIVERY-CROSS-TIER-APPLICATION" data-parent="tier-1"><title>HomelabDeliveryReferenceConfigurations::Delivery authority across tiers::Accepted Tier 1 app revision</title>
+<g transform="translate(797 230)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 74" width="232" height="74"><title>HomelabDeliveryReferenceConfigurations::Delivery authority across tiers::Accepted Tier 1 app revision</title><rect class="diagram-card-outline" x=".75" y=".75" width="230.5" height="72.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Accepted Tier 1 app revision</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ApplicationDefinitionSource</text></svg></g></g>
+<g data-model="HL-DELIVERY-CROSS-TIER-PLATFORM" data-parent="tier-1"><title>HomelabDeliveryReferenceConfigurations::Delivery authority across tiers::Approved Tier 1 platform pin</title>
+<g transform="translate(797 403)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 74" width="232" height="74"><title>HomelabDeliveryReferenceConfigurations::Delivery authority across tiers::Approved Tier 1 platform pin</title><rect class="diagram-card-outline" x=".75" y=".75" width="230.5" height="72.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved Tier 1 platform pin</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: PinnedDefinitionSource</text></svg></g></g>
+<g data-model="HL-DELIVERY-CROSS-TIER-SERVICES-FLUX" data-parent="tier-1"><title>HomelabDeliveryReferenceConfigurations::Delivery authority across tiers::Tier 1 Flux</title>
+<g transform="translate(367 353)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 227 74" width="227" height="74"><title>HomelabDeliveryReferenceConfigurations::Delivery authority across tiers::Tier 1 Flux</title><rect class="diagram-card-outline" x=".75" y=".75" width="225.5" height="72.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Tier 1 Flux</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: DesiredStateReconciliation</text></svg></g></g>
+<g data-model="HL-DELIVERY-CROSS-TIER-SERVICES" data-parent="tier-1"><title>HomelabDeliveryReferenceConfigurations::Delivery authority across tiers::Services KaaS</title>
+<g transform="translate(1315 353)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 227 74" width="227" height="74"><title>HomelabDeliveryReferenceConfigurations::Delivery authority across tiers::Services KaaS</title><rect class="diagram-card-outline" x=".75" y=".75" width="225.5" height="72.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Services KaaS</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: KubernetesService</text></svg></g></g>
+<g data-boundary="tier-0" data-boundary-kind="tier" data-parent=""><title>Layout annotation: Tier 0 · Independent Control reconciliation</title>
+<rect x="28" y="531" width="1544" height="164" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="800" y="554" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 0 · Independent Control reconciliation</text></g>
+<g data-model="HL-DELIVERY-CROSS-TIER-CONTROL-SOURCE" data-parent="tier-0"><title>HomelabDeliveryReferenceConfigurations::Delivery authority across tiers::Approved Control commit</title>
+<g transform="translate(58 592)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 265 74" width="265" height="74"><title>HomelabDeliveryReferenceConfigurations::Delivery authority across tiers::Approved Control commit</title><rect class="diagram-card-outline" x=".75" y=".75" width="263.5" height="72.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved Control commit</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: PinnedGitRepository</text></svg></g></g>
+<g data-model="HL-DELIVERY-CROSS-TIER-CONTROL-FLUX" data-parent="tier-0"><title>HomelabDeliveryReferenceConfigurations::Delivery authority across tiers::Independent Control Flux</title>
+<g transform="translate(585 592)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 227 74" width="227" height="74"><title>HomelabDeliveryReferenceConfigurations::Delivery authority across tiers::Independent Control Flux</title><rect class="diagram-card-outline" x=".75" y=".75" width="225.5" height="72.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independent Control Flux</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ControlPlatformAddon</text></svg></g></g>
+<g data-model="HL-DELIVERY-CROSS-TIER-CONTROL" data-parent="tier-0"><title>HomelabDeliveryReferenceConfigurations::Delivery authority across tiers::Control KaaS</title>
+<g transform="translate(1315 592)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 227 74" width="227" height="74"><title>HomelabDeliveryReferenceConfigurations::Delivery authority across tiers::Control KaaS</title><rect class="diagram-card-outline" x=".75" y=".75" width="225.5" height="72.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Control KaaS</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: KubernetesService</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-CROSS-TIER-REQUEST" data-kind="dependency" data-from="HL-DELIVERY-CROSS-TIER-COORDINATOR" data-to="HL-DELIVERY-CROSS-TIER-PROMOTION"><title>HomelabDeliveryReferenceConfigurations::Delivery authority across tiers::Requests promotion</title><polyline class="relationship-line" points="290,266 424,266 "/>
+<text x="357" y="251" class="relationship-label">Requests promotion</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-CROSS-TIER-ADVANCE-APP" data-kind="dependency" data-from="HL-DELIVERY-CROSS-TIER-PROMOTION" data-to="HL-DELIVERY-CROSS-TIER-APPLICATION"><title>HomelabDeliveryReferenceConfigurations::Delivery authority across tiers::Advances approved commit</title><polyline class="relationship-line" points="642,266 797,266 "/>
+<text x="720" y="251" class="relationship-label">Advances approved commit</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-CROSS-TIER-READ-APP" data-kind="dependency" data-from="HL-DELIVERY-CROSS-TIER-SERVICES-FLUX" data-to="HL-DELIVERY-CROSS-TIER-APPLICATION"><title>HomelabDeliveryReferenceConfigurations::Delivery authority across tiers::Reads accepted app revision</title><polyline class="relationship-line" points="594,381 744,381 744,286 797,286 "/>
+<text x="667" y="370" class="relationship-label">Reads accepted app revision</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-CROSS-TIER-READ-PLATFORM" data-kind="dependency" data-from="HL-DELIVERY-CROSS-TIER-SERVICES-FLUX" data-to="HL-DELIVERY-CROSS-TIER-PLATFORM"><title>HomelabDeliveryReferenceConfigurations::Delivery authority across tiers::Reads approved platform pin</title><polyline class="relationship-line" points="594,408 699,408 699,444 797,444 "/>
+<text x="690" y="464" class="relationship-label">Reads approved platform pin</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-CROSS-TIER-RECONCILE-SERVICES" data-kind="dependency" data-from="HL-DELIVERY-CROSS-TIER-SERVICES-FLUX" data-to="HL-DELIVERY-CROSS-TIER-SERVICES"><title>HomelabDeliveryReferenceConfigurations::Delivery authority across tiers::Reconciles approved Tier 1 scope</title><polyline class="relationship-line" points="476,353 476,330 1428,330 1428,353 "/>
+<text x="1102" y="316" class="relationship-label">Reconciles approved Tier 1 scope</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-CROSS-TIER-READ-CONTROL" data-kind="dependency" data-from="HL-DELIVERY-CROSS-TIER-CONTROL-FLUX" data-to="HL-DELIVERY-CROSS-TIER-CONTROL-SOURCE"><title>HomelabDeliveryReferenceConfigurations::Delivery authority across tiers::Observes the approved Control commit</title><polyline class="relationship-line" points="585,629 323,629 "/>
+<text x="452" y="614" class="relationship-label">Observes the approved Control commit</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-CROSS-TIER-RECONCILE-CONTROL" data-kind="dependency" data-from="HL-DELIVERY-CROSS-TIER-CONTROL-FLUX" data-to="HL-DELIVERY-CROSS-TIER-CONTROL"><title>HomelabDeliveryReferenceConfigurations::Delivery authority across tiers::Reconciles approved Control scope</title><polyline class="relationship-line" points="812,629 1315,629 "/>
+<text x="1065" y="614" class="relationship-label">Reconciles approved Control scope</text></g>
+</svg>

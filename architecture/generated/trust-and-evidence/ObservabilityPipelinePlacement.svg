@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1600 775" role="img" aria-labelledby="title" data-view-id="observability-pipeline-placement">
+<title id="title">Observability | Signal pipelines and queue placement</title>
+<metadata>renderer=skyview-svg-12; source-sha256=34a26bafd6e2710ecac2d61007ab0536bc65ca7adb605ef0d3d7a0f406cd9fe8; view-sha256=165fad69dbb38e94aad937be54c7f1da0a04d288a4ab2dc7b1a8fc57b3c4659c</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1600" height="775" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="services" data-boundary-kind="group" data-parent=""><title>Layout annotation: Tier 1  |  Services KaaS</title>
+<rect x="385" y="36" width="1186" height="704" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="978" y="59" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 1  |  Services KaaS</text></g>
+<g data-model="HL-OBS-SIGNALS-GATEWAY" data-parent="services"><title>ObservabilityProductArchitecture::Approved observability signal paths::otel-gateway</title>
+<g transform="translate(427 304)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 161" width="420" height="161"><title>ObservabilityProductArchitecture::Approved observability signal paths::otel-gateway</title><rect class="diagram-card-paper" x=".75" y=".75" width="418.5" height="159.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H415.5 A3 3 0 0 1 418.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="418.5" height="159.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">otel-gateway</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: HomelabCapabilityArchitecture::CentralTelemetryIngest</text></svg></g></g>
+<g data-model="HL-OBS-SIGNALS-GATEWAY-REPLICAS" data-parent="HL-OBS-SIGNALS-GATEWAY"><title>ObservabilityProductArchitecture::Approved observability signal paths::otel-gateway::Collector replicas</title>
+<g transform="translate(448 380)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 377 62" width="377" height="62"><title>ObservabilityProductArchitecture::Approved observability signal paths::otel-gateway::Collector replicas</title><rect class="diagram-card-outline" x=".75" y=".75" width="375.5" height="60.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Collector replicas</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: GatewayReplica[2..*]</text></svg></g></g>
+<g data-model="HL-OBS-SIGNALS-GATEWAY-CLAIMS" data-parent="services"><title>ObservabilityProductArchitecture::Approved observability signal paths::Separate queue PVCs</title>
+<g transform="translate(452 552)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 62" width="370" height="62"><title>ObservabilityProductArchitecture::Approved observability signal paths::Separate queue PVCs</title><rect class="diagram-card-outline" x=".75" y=".75" width="368.5" height="60.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Separate queue PVCs</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: GatewayQueueClaim[2..*]</text></svg></g></g>
+<g data-model="HL-OBS-SIGNALS-METRICS1" data-parent="services"><title>ObservabilityProductArchitecture::Approved observability signal paths::metrics-1</title>
+<g transform="translate(1040 127)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 205 62" width="205" height="62"><title>ObservabilityProductArchitecture::Approved observability signal paths::metrics-1</title><rect class="diagram-card-outline" x=".75" y=".75" width="203.5" height="60.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">metrics-1</text></svg></g></g>
+<g data-model="HL-OBS-SIGNALS-METRICS2" data-parent="services"><title>ObservabilityProductArchitecture::Approved observability signal paths::metrics-2</title>
+<g transform="translate(1320 127)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 221 62" width="221" height="62"><title>ObservabilityProductArchitecture::Approved observability signal paths::metrics-2</title><rect class="diagram-card-outline" x=".75" y=".75" width="219.5" height="60.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">metrics-2</text></svg></g></g>
+<g data-model="HL-OBS-SIGNALS-PREP" data-parent="services"><title>ObservabilityProductArchitecture::Approved observability signal paths::data-prepper</title>
+<g transform="translate(1133 327)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 407 138" width="407" height="138"><title>ObservabilityProductArchitecture::Approved observability signal paths::data-prepper</title><rect class="diagram-card-paper" x=".75" y=".75" width="405.5" height="136.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H402.5 A3 3 0 0 1 405.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="405.5" height="136.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">data-prepper</text></svg></g></g>
+<g data-model="HL-OBS-SIGNALS-PREP-REPLICAS" data-parent="HL-OBS-SIGNALS-PREP"><title>ObservabilityProductArchitecture::Approved observability signal paths::data-prepper::Processor replicas</title>
+<g transform="translate(1154 382)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 365 62" width="365" height="62"><title>ObservabilityProductArchitecture::Approved observability signal paths::data-prepper::Processor replicas</title><rect class="diagram-card-outline" x=".75" y=".75" width="363.5" height="60.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Processor replicas</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: DataPrepperReplica[2..*]</text></svg></g></g>
+<g data-model="HL-OBS-SIGNALS-SEARCH" data-parent="services"><title>ObservabilityProductArchitecture::Approved observability signal paths::opensearch</title>
+<g transform="translate(1133 574)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 407 138" width="407" height="138"><title>ObservabilityProductArchitecture::Approved observability signal paths::opensearch</title><rect class="diagram-card-paper" x=".75" y=".75" width="405.5" height="136.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H402.5 A3 3 0 0 1 405.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="405.5" height="136.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">opensearch</text></svg></g></g>
+<g data-model="HL-OBS-SIGNALS-SEARCH-MEMBERS" data-parent="HL-OBS-SIGNALS-SEARCH"><title>ObservabilityProductArchitecture::Approved observability signal paths::opensearch::Search members</title>
+<g transform="translate(1154 629)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 365 62" width="365" height="62"><title>ObservabilityProductArchitecture::Approved observability signal paths::opensearch::Search members</title><rect class="diagram-card-outline" x=".75" y=".75" width="363.5" height="60.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Search members</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: OpenSearchMember[3..*]</text></svg></g></g>
+<g data-model="HL-OBS-SIGNALS-PRODUCERS" data-parent=""><title>ObservabilityProductArchitecture::Approved observability signal paths::Approved producers</title>
+<g transform="translate(24 308)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 185 61" width="185" height="61"><title>ObservabilityProductArchitecture::Approved observability signal paths::Approved producers</title><rect class="diagram-card-outline" x=".75" y=".75" width="183.5" height="59.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved producers</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OBS-SIGNALS-R1" data-kind="flow" data-from="HL-OBS-SIGNALS-PRODUCERS" data-to="HL-OBS-SIGNALS-GATEWAY"><title>ObservabilityProductArchitecture::Approved observability signal paths::Scoped OTLP / mTLS</title><polyline class="relationship-line" points="209,339 221,339 221,343 427,343 "/>
+<path class="relationship-label-leader" d="M327 343 L327 300"/>
+<text x="327" y="295" class="relationship-label">Scoped OTLP / mTLS · Approved producers.selectedSignalsOut.payload · otel-gateway.selectedSignalsIn.payload</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OBS-SIGNALS-R3" data-kind="flow" data-from="HL-OBS-SIGNALS-GATEWAY" data-to="HL-OBS-SIGNALS-METRICS1"><title>ObservabilityProductArchitecture::Approved observability signal paths::Metrics / verified TLS</title><polyline class="relationship-line" points="648,304 648,105 1142,105 1142,127 "/>
+<text x="938" y="92" class="relationship-label">Metrics / verified TLS · otel-gateway.metricSamplesOut.payload · metrics-1.metricSamplesIn.payload</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OBS-SIGNALS-R4" data-kind="flow" data-from="HL-OBS-SIGNALS-GATEWAY" data-to="HL-OBS-SIGNALS-METRICS2"><title>ObservabilityProductArchitecture::Approved observability signal paths::Second write / verified TLS</title><polyline class="relationship-line" points="786,304 786,241 1431,241 1431,189 "/>
+<text x="1115" y="226" class="relationship-label">Second write / verified TLS · otel-gateway.metricSamplesOut.payload · metrics-2.metricSamplesIn.payload</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OBS-SIGNALS-R5" data-kind="flow" data-from="HL-OBS-SIGNALS-GATEWAY" data-to="HL-OBS-SIGNALS-PREP"><title>ObservabilityProductArchitecture::Approved observability signal paths::Logs/traces / verified TLS</title><polyline class="relationship-line" points="847,402 859,402 859,320 1260,320 1260,327 "/>
+<path class="relationship-label-leader" d="M1173 320 L1173 285"/>
+<text x="1173" y="280" class="relationship-label">Logs/traces / verified TLS · otel-gateway.logAndTraceRecordsOut.payload · data-prepper.logAndTraceRecordsIn.payload</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OBS-SIGNALS-R6" data-kind="flow" data-from="HL-OBS-SIGNALS-PREP" data-to="HL-OBS-SIGNALS-SEARCH"><title>ObservabilityProductArchitecture::Approved observability signal paths::Indexing / verified TLS</title><polyline class="relationship-line" points="1502,465 1502,536 1180,536 1180,574 "/>
+<text x="1174" y="521" class="relationship-label">Indexing / verified TLS · data-prepper.logAndTraceRecordsOut.payload · opensearch.logAndTraceRecordsIn.payload</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OBS-SIGNALS-GATEWAY-QUEUE" data-kind="dependency" data-from="HL-OBS-SIGNALS-GATEWAY-REPLICAS" data-to="HL-OBS-SIGNALS-GATEWAY-CLAIMS"><title>ObservabilityProductArchitecture::Approved observability signal paths::One claim per replica</title><polyline class="relationship-line" points="635,442 635,552 "/>
+<text x="555" y="513" class="relationship-label">One claim per replica</text></g>
+</svg>

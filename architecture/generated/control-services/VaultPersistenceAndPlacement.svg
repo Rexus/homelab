@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1500 842" role="img" aria-labelledby="title" data-view-id="vault-persistence-and-placement">
+<title id="title">Vault | Claims, CSI and proposed physical placement</title>
+<metadata>renderer=skyview-svg-12; source-sha256=c4ea193ecd15848aa05b255386ad4978742b6a5c4a6b6a53fe2e3264909b2539; view-sha256=aba22bfbae74ca1db1c5a663c62a9e5233ae3a8b30baabee9d856dec8a6c975e</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1500" height="842" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="vault-reference" data-boundary-kind="group" data-parent=""><title>Layout annotation: Tier 0 · Vault reference and block class</title>
+<rect x="22" y="38" width="1455" height="345" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="749.5" y="61" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 0 · Vault reference and block class</text></g>
+<g data-model="HL-PRODUCT-VAULT-RAFT" data-parent="vault-reference"><title>ControlServicesProductArchitecture::secretService</title>
+<g transform="translate(45 80)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 254" width="460" height="254"><title>ControlServicesProductArchitecture::secretService</title><rect class="diagram-card-paper" x=".75" y=".75" width="458.5" height="252.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 45.25 V3 A3 3 0 0 1 3 0 H455.5 A3 3 0 0 1 458.5 3 V45.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="458.5" height="252.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="12" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="29" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">secretService</text><text x="12" y="44" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ThreeHostBaseline::VaultTopology</text></svg></g></g>
+<g data-model="HL-VAULT-MEMBER-A" data-parent="HL-PRODUCT-VAULT-RAFT"><title>ControlServicesProductArchitecture::secretService::memberA</title>
+<g transform="translate(63 130)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 424 174" width="424" height="174"><title>ControlServicesProductArchitecture::secretService::memberA</title><rect class="diagram-card-paper" x=".75" y=".75" width="422.5" height="172.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H419.5 A3 3 0 0 1 422.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="422.5" height="172.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">memberA</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VaultMember</text></svg></g></g>
+<g data-model="HL-VAULT-VOLUME-A" data-parent="HL-VAULT-MEMBER-A"><title>ControlServicesProductArchitecture::secretService::memberA::dataVolume</title>
+<g transform="translate(77 201)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 188 74" width="188" height="74"><title>ControlServicesProductArchitecture::secretService::memberA::dataVolume</title><rect class="diagram-card-outline" x=".75" y=".75" width="186.5" height="72.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">dataVolume</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VaultRaftDataClaim</text></svg></g></g>
+<g data-model="HL-VAULT-AUDIT-VOLUME-A" data-parent="HL-VAULT-MEMBER-A"><title>ControlServicesProductArchitecture::secretService::memberA::auditVolume</title>
+<g transform="translate(285 201)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 188 74" width="188" height="74"><title>ControlServicesProductArchitecture::secretService::memberA::auditVolume</title><rect class="diagram-card-outline" x=".75" y=".75" width="186.5" height="72.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">auditVolume</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VaultLocalAuditClaim</text></svg></g></g>
+<g data-model="HL-CONTROL-PLATFORM-BLOCK-CLASS" data-parent="vault-reference"><title>ControlPlatformProductArchitecture::Basic Control platform reference::Control platform add-ons::Selected block StorageClass</title>
+<g transform="translate(665 99)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 231 66" width="231" height="66"><title>ControlPlatformProductArchitecture::Basic Control platform reference::Control platform add-ons::Selected block StorageClass</title><rect class="diagram-card-outline" x=".75" y=".75" width="229.5" height="64.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Selected block StorageClass</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: QualifiedBlockStorageClass</text></svg></g></g>
+<g data-model="HL-CONTROL-PLATFORM-BLOCK-OPTIONS" data-parent="vault-reference"><title>ControlPlatformProductArchitecture::Basic Control platform reference::Block CSI ownership choice</title>
+<g transform="translate(1055 94)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 398 182" width="398" height="182"><title>ControlPlatformProductArchitecture::Basic Control platform reference::Block CSI ownership choice</title><rect class="diagram-card-paper" x=".75" y=".75" width="396.5" height="180.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H393.5 A3 3 0 0 1 396.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="396.5" height="180.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Block CSI ownership choice</text></svg></g></g>
+<g data-model="HL-CONTROL-PLATFORM-EXTERNAL-CSI" data-parent="HL-CONTROL-PLATFORM-BLOCK-OPTIONS"><title>ControlPlatformProductArchitecture::Basic Control platform reference::Block CSI ownership choice::Accept external block CSI</title>
+<g transform="translate(1077 147)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 354 48" width="354" height="48"><title>ControlPlatformProductArchitecture::Basic Control platform reference::Block CSI ownership choice::Accept external block CSI</title><rect class="diagram-card-outline" x=".75" y=".75" width="352.5" height="46.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Accept external block CSI</text></svg></g></g>
+<g data-model="HL-CONTROL-PLATFORM-RBD-CSI" data-parent="HL-CONTROL-PLATFORM-BLOCK-OPTIONS"><title>ControlPlatformProductArchitecture::Basic Control platform reference::Block CSI ownership choice::Install Ceph RBD CSI</title>
+<g transform="translate(1077 211)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 354 48" width="354" height="48"><title>ControlPlatformProductArchitecture::Basic Control platform reference::Block CSI ownership choice::Install Ceph RBD CSI</title><rect class="diagram-card-outline" x=".75" y=".75" width="352.5" height="46.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Install Ceph RBD CSI</text></svg></g></g>
+<g data-model="HL-CONTROL-PLATFORM-RBD-POOL" data-parent="vault-reference"><title>ControlPlatformProductArchitecture::Basic Control platform reference::Existing Ceph RBD pool</title>
+<g transform="translate(1128 309)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 251 57" width="251" height="57"><title>ControlPlatformProductArchitecture::Basic Control platform reference::Existing Ceph RBD pool</title><rect class="diagram-card-outline" x=".75" y=".75" width="249.5" height="55.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Existing Ceph RBD pool</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ExistingRbdPool[0..1]</text></svg></g></g>
+<g data-boundary="proposed-ceph" data-boundary-kind="group" data-parent=""><title>Layout annotation: Tier 0 · Proposed three-host Raft backing</title>
+<rect x="22" y="397" width="1455" height="430" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="749.5" y="420" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 0 · Proposed three-host Raft backing</text></g>
+<g data-boundary="physical-slot-a" data-boundary-kind="group" data-parent="proposed-ceph"><title>Layout annotation: Physical slot A · Declared allocations</title>
+<rect x="146" y="512" width="269" height="296" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="280.5" y="535" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Physical slot A · Declared allocations</text></g>
+<g data-boundary="physical-slot-a-ceph" data-boundary-kind="group" data-parent="physical-slot-a"><title>Layout annotation: Ceph MON and OSD services</title>
+<rect x="158" y="548" width="246" height="75" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="281" y="571" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Ceph MON and OSD services</text></g>
+<g data-model="HL-CEPH-HOST-A" data-parent="physical-slot-a-ceph"><title>ThreeHostBaseline::CephTopology::hostA</title>
+<g transform="translate(171 574)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 219 46" width="219" height="46"><title>ThreeHostBaseline::CephTopology::hostA</title><rect class="diagram-card-outline" x=".75" y=".75" width="217.5" height="44.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="12" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="29" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">hostA</text><text x="12" y="44" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text></svg></g></g>
+<g data-boundary="physical-slot-a-runtime" data-boundary-kind="group" data-parent="physical-slot-a"><title>Layout annotation: Proxmox runtime</title>
+<rect x="158" y="629" width="246" height="75" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="281" y="652" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Proxmox runtime</text></g>
+<g data-model="HL-PROXMOX-HOST-A" data-parent="physical-slot-a-runtime"><title>ThreeHostBaseline::ProxmoxTopology::hostA</title>
+<g transform="translate(171 655)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 219 46" width="219" height="46"><title>ThreeHostBaseline::ProxmoxTopology::hostA</title><rect class="diagram-card-outline" x=".75" y=".75" width="217.5" height="44.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="12" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="29" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">hostA</text><text x="12" y="44" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text></svg></g></g>
+<g data-boundary="physical-slot-a-equipment" data-boundary-kind="group" data-parent="physical-slot-a"><title>Layout annotation: Physical server</title>
+<rect x="158" y="710" width="246" height="75" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="281" y="733" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Physical server</text></g>
+<g data-model="HL-HOST-A" data-parent="physical-slot-a-equipment"><title>ThreeHostBaseline::PhysicalTopology::hostA</title>
+<g transform="translate(171 736)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 219 46" width="219" height="46"><title>ThreeHostBaseline::PhysicalTopology::hostA</title><rect class="diagram-card-outline" x=".75" y=".75" width="217.5" height="44.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="12" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="29" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">hostA</text><text x="12" y="44" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><rect class="diagram-card-port" data-diagram-port="PlatformLogicalArchitecture::ServerEquipment::attachment" x="1" y="20.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="PlatformLogicalArchitecture::ServerEquipment::attachment" x="213" y="20.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-boundary="physical-slot-b" data-boundary-kind="group" data-parent="proposed-ceph"><title>Layout annotation: Physical slot B · Declared allocations</title>
+<rect x="611" y="512" width="269" height="296" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="745.5" y="535" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Physical slot B · Declared allocations</text></g>
+<g data-boundary="physical-slot-b-ceph" data-boundary-kind="group" data-parent="physical-slot-b"><title>Layout annotation: Ceph MON and OSD services</title>
+<rect x="623" y="548" width="246" height="75" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="746" y="571" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Ceph MON and OSD services</text></g>
+<g data-model="HL-CEPH-HOST-B" data-parent="physical-slot-b-ceph"><title>ThreeHostBaseline::CephTopology::hostB</title>
+<g transform="translate(636 574)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 219 46" width="219" height="46"><title>ThreeHostBaseline::CephTopology::hostB</title><rect class="diagram-card-outline" x=".75" y=".75" width="217.5" height="44.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="12" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="29" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">hostB</text><text x="12" y="44" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text></svg></g></g>
+<g data-boundary="physical-slot-b-runtime" data-boundary-kind="group" data-parent="physical-slot-b"><title>Layout annotation: Proxmox runtime</title>
+<rect x="623" y="629" width="246" height="75" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="746" y="652" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Proxmox runtime</text></g>
+<g data-model="HL-PROXMOX-HOST-B" data-parent="physical-slot-b-runtime"><title>ThreeHostBaseline::ProxmoxTopology::hostB</title>
+<g transform="translate(636 655)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 219 46" width="219" height="46"><title>ThreeHostBaseline::ProxmoxTopology::hostB</title><rect class="diagram-card-outline" x=".75" y=".75" width="217.5" height="44.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="12" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="29" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">hostB</text><text x="12" y="44" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text></svg></g></g>
+<g data-boundary="physical-slot-b-equipment" data-boundary-kind="group" data-parent="physical-slot-b"><title>Layout annotation: Physical server</title>
+<rect x="623" y="710" width="246" height="75" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="746" y="733" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Physical server</text></g>
+<g data-model="HL-HOST-B" data-parent="physical-slot-b-equipment"><title>ThreeHostBaseline::PhysicalTopology::hostB</title>
+<g transform="translate(636 736)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 219 46" width="219" height="46"><title>ThreeHostBaseline::PhysicalTopology::hostB</title><rect class="diagram-card-outline" x=".75" y=".75" width="217.5" height="44.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="12" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="29" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">hostB</text><text x="12" y="44" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><rect class="diagram-card-port" data-diagram-port="PlatformLogicalArchitecture::ServerEquipment::attachment" x="1" y="20.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="PlatformLogicalArchitecture::ServerEquipment::attachment" x="213" y="20.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-boundary="physical-slot-c" data-boundary-kind="group" data-parent="proposed-ceph"><title>Layout annotation: Physical slot C · Declared allocations</title>
+<rect x="1076" y="512" width="269" height="296" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1210.5" y="535" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Physical slot C · Declared allocations</text></g>
+<g data-boundary="physical-slot-c-ceph" data-boundary-kind="group" data-parent="physical-slot-c"><title>Layout annotation: Ceph MON and OSD services</title>
+<rect x="1088" y="548" width="246" height="75" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1211" y="571" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Ceph MON and OSD services</text></g>
+<g data-model="HL-CEPH-HOST-C" data-parent="physical-slot-c-ceph"><title>ThreeHostBaseline::CephTopology::hostC</title>
+<g transform="translate(1101 574)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 219 46" width="219" height="46"><title>ThreeHostBaseline::CephTopology::hostC</title><rect class="diagram-card-outline" x=".75" y=".75" width="217.5" height="44.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="12" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="29" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">hostC</text><text x="12" y="44" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text></svg></g></g>
+<g data-boundary="physical-slot-c-runtime" data-boundary-kind="group" data-parent="physical-slot-c"><title>Layout annotation: Proxmox runtime</title>
+<rect x="1088" y="629" width="246" height="75" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1211" y="652" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Proxmox runtime</text></g>
+<g data-model="HL-PROXMOX-HOST-C" data-parent="physical-slot-c-runtime"><title>ThreeHostBaseline::ProxmoxTopology::hostC</title>
+<g transform="translate(1101 655)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 219 46" width="219" height="46"><title>ThreeHostBaseline::ProxmoxTopology::hostC</title><rect class="diagram-card-outline" x=".75" y=".75" width="217.5" height="44.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="12" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="29" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">hostC</text><text x="12" y="44" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text></svg></g></g>
+<g data-boundary="physical-slot-c-equipment" data-boundary-kind="group" data-parent="physical-slot-c"><title>Layout annotation: Physical server</title>
+<rect x="1088" y="710" width="246" height="75" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1211" y="733" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Physical server</text></g>
+<g data-model="HL-HOST-C" data-parent="physical-slot-c-equipment"><title>ThreeHostBaseline::PhysicalTopology::hostC</title>
+<g transform="translate(1101 736)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 219 46" width="219" height="46"><title>ThreeHostBaseline::PhysicalTopology::hostC</title><rect class="diagram-card-outline" x=".75" y=".75" width="217.5" height="44.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="12" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="29" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">hostC</text><text x="12" y="44" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><rect class="diagram-card-port" data-diagram-port="PlatformLogicalArchitecture::ServerEquipment::attachment" x="1" y="20.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="PlatformLogicalArchitecture::ServerEquipment::attachment" x="213" y="20.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-PRODUCT-CEPH" data-parent="proposed-ceph"><title>PlatformProductArchitecture::replicatedBlock</title>
+<g transform="translate(45 443)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 314 54" width="314" height="54"><title>PlatformProductArchitecture::replicatedBlock</title><rect class="diagram-card-outline" x=".75" y=".75" width="312.5" height="52.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">replicatedBlock</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VAULT-CLAIMS-CLASS" data-kind="dependency" data-from="HL-PRODUCT-VAULT-RAFT" data-to="HL-CONTROL-PLATFORM-BLOCK-CLASS"><title>ControlPlatformProductArchitecture::Both claims use the same qualified class</title><polyline class="relationship-line" points="505,131 665,131 "/>
+<text x="580" y="112" class="relationship-label">Both claims use the same qualified class</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CONTROL-PLATFORM-STORAGE-OWNER" data-kind="dependency" data-from="HL-CONTROL-PLATFORM-BLOCK-CLASS" data-to="HL-CONTROL-PLATFORM-BLOCK-OPTIONS"><title>ControlPlatformProductArchitecture::Basic Control platform reference::Uses one qualified ownership profile</title><polyline class="relationship-line" points="896,131 1055,131 "/>
+<text x="975" y="112" class="relationship-label">Uses one qualified ownership profile</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CONTROL-PLATFORM-RBD-BACKING" data-kind="dependency" data-from="HL-CONTROL-PLATFORM-RBD-CSI" data-to="HL-CONTROL-PLATFORM-RBD-POOL"><title>ControlPlatformProductArchitecture::Basic Control platform reference::Optional driver uses existing pool</title><polyline class="relationship-line" points="1254,259 1254,309 "/>
+<text x="1240" y="286" class="relationship-label">Optional driver uses existing pool</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VAULT-PROPOSED-RAFT-BACKING-A" data-kind="dependency" data-from="HL-VAULT-VOLUME-A" data-to="HL-PRODUCT-CEPH"><title>ControlServicesProductArchitecture::Proposed Raft data backing</title><polyline class="relationship-line" points="173,275 173,443 "/>
+<text x="167" y="368" class="relationship-label">Proposed Raft data backing</text></g>
+</svg>

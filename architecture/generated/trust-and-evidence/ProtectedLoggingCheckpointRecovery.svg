@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1550 545" role="img" aria-labelledby="title" data-view-id="protected-checkpoint-recovery">
+<title id="title">Protected logging | Original custody and checkpoint recovery</title>
+<metadata>renderer=skyview-svg-12; source-sha256=c0da6ab647a190e06790b4b9049275e9752c4764039a4cc4f3da8c61f2dc6127; view-sha256=61fb93895050a3791f5f548c577ff280dfb429fbfdbec6a9a457c83f71581385</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1550" height="545" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="originals" data-boundary-kind="group" data-parent=""><title>Layout annotation: Tier 0 · Receiver original state</title>
+<rect x="26" y="53" width="294" height="245" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="173" y="76" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 0 · Receiver original state</text></g>
+<g data-model="HL-OPS-LOG-HOST" data-parent="originals"><title>IndependentOperationsProductArchitecture::Protected logging reference path::log-1 (syslog-ng)</title>
+<g transform="translate(50 105)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 242 64" width="242" height="64"><title>IndependentOperationsProductArchitecture::Protected logging reference path::log-1 (syslog-ng)</title><rect class="diagram-card-outline" x=".75" y=".75" width="240.5" height="62.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">log-1 (syslog-ng)</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SyslogNgReceiver</text><rect class="diagram-card-port" data-diagram-port="IndependentOperationsProductArchitecture::Protected logging reference path::log-1 (syslog-ng)::enrolledEvidenceIn" x="1" y="20.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="IndependentOperationsProductArchitecture::Protected logging reference path::log-1 (syslog-ng)::enrolledEvidenceIn" x="236" y="20.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="IndependentOperationsProductArchitecture::Protected logging reference path::log-1 (syslog-ng)::originalEvidenceRecordOut" x="1" y="38.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="IndependentOperationsProductArchitecture::Protected logging reference path::log-1 (syslog-ng)::originalEvidenceRecordOut" x="236" y="38.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-OPS-LOG-DISK" data-parent="originals"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Local log storage</title>
+<g transform="translate(50 218)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 242 64" width="242" height="64"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Local log storage</title><rect class="diagram-card-outline" x=".75" y=".75" width="240.5" height="62.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Local log storage</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProtectedLogDataDisk</text><rect class="diagram-card-port" data-diagram-port="IndependentOperationsProductArchitecture::Protected logging reference path::Local log storage::originalEvidenceRecordIn" x="1" y="20.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="IndependentOperationsProductArchitecture::Protected logging reference path::Local log storage::originalEvidenceRecordIn" x="236" y="20.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="IndependentOperationsProductArchitecture::Protected logging reference path::Local log storage::completedCheckpointOut" x="1" y="38.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="IndependentOperationsProductArchitecture::Protected logging reference path::Local log storage::completedCheckpointOut" x="236" y="38.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-boundary="archive" data-boundary-kind="group" data-parent=""><title>Layout annotation: NAS · Completed checkpoint copies</title>
+<rect x="446" y="53" width="276" height="245" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="584" y="76" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">NAS · Completed checkpoint copies</text></g>
+<g data-model="HL-OPS-LOG-NAS" data-parent="archive"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Qualified NAS archive</title>
+<g transform="translate(470 218)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 64" width="224" height="64"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Qualified NAS archive</title><rect class="diagram-card-outline" x=".75" y=".75" width="222.5" height="62.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Qualified NAS archive</text><rect class="diagram-card-port" data-diagram-port="IndependentOperationsProductArchitecture::Protected logging reference path::Qualified NAS archive::completedCheckpointIn" x="1" y="20.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="IndependentOperationsProductArchitecture::Protected logging reference path::Qualified NAS archive::completedCheckpointIn" x="218" y="20.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="IndependentOperationsProductArchitecture::Protected logging reference path::Qualified NAS archive::completedCheckpointOut" x="1" y="38.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="IndependentOperationsProductArchitecture::Protected logging reference path::Qualified NAS archive::completedCheckpointOut" x="218" y="38.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-boundary="backup" data-boundary-kind="group" data-parent=""><title>Layout annotation: Independent recovery · Read-only pull and encrypted repository</title>
+<rect x="846" y="53" width="679" height="245" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1185.5" y="76" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Independent recovery · Read-only pull and encrypted repository</text></g>
+<g data-model="HL-OPS-LOG-RECOVERY-HOST" data-parent="backup"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Independent recovery host / rec-1</title>
+<g transform="translate(862 120)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 313 166" width="313" height="166"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Independent recovery host / rec-1</title><rect class="diagram-card-paper" x=".75" y=".75" width="311.5" height="164.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 33.25 V3 A3 3 0 0 1 3 0 H308.5 A3 3 0 0 1 311.5 3 V33.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="311.5" height="164.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="12" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="29" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independent recovery host / rec-1</text></svg></g></g>
+<g data-model="HL-OPS-LOG-RECOVERY-OS" data-parent="HL-OPS-LOG-RECOVERY-HOST"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Independent recovery host / rec-1::Recovery guest OS</title>
+<g transform="translate(873 163)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 291 110" width="291" height="110"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Independent recovery host / rec-1::Recovery guest OS</title><rect class="diagram-card-paper" x=".75" y=".75" width="289.5" height="108.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H286.5 A3 3 0 0 1 289.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="289.5" height="108.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Recovery guest OS</text></svg></g></g>
+<g data-model="HL-OPS-LOG-RESTIC" data-parent="HL-OPS-LOG-RECOVERY-OS"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Independent recovery host / rec-1::Recovery guest OS::Checkpoint verifier and restic</title>
+<g transform="translate(884 216)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 46" width="270" height="46"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Independent recovery host / rec-1::Recovery guest OS::Checkpoint verifier and restic</title><rect class="diagram-card-outline" x=".75" y=".75" width="268.5" height="44.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="12" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="29" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Checkpoint verifier and restic</text><text x="12" y="44" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: CheckpointVerifierAndRestic</text><rect class="diagram-card-port" data-diagram-port="IndependentOperationsProductArchitecture::CheckpointVerifierAndRestic::verifiedCheckpointIn" x="1" y="14.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="IndependentOperationsProductArchitecture::CheckpointVerifierAndRestic::verifiedCheckpointIn" x="264" y="14.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="IndependentOperationsProductArchitecture::CheckpointVerifierAndRestic::encryptedBackupOut" x="1" y="26.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="IndependentOperationsProductArchitecture::CheckpointVerifierAndRestic::encryptedBackupOut" x="264" y="26.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-OPS-LOG-BACKUP-REPO" data-parent="backup"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Independent encrypted restic repository</title>
+<g transform="translate(1293 214)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 218 69" width="218" height="69"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Independent encrypted restic repository</title><rect class="diagram-card-outline" x=".75" y=".75" width="216.5" height="67.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independent encrypted</text><text x="12" y="56" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">restic repository</text><rect class="diagram-card-port" data-diagram-port="IndependentOperationsProductArchitecture::Protected logging reference path::Independent encrypted restic repository::encryptedBackupIn" x="1" y="32" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="IndependentOperationsProductArchitecture::Protected logging reference path::Independent encrypted restic repository::encryptedBackupIn" x="212" y="32" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-boundary="receipt" data-boundary-kind="group" data-parent=""><title>Layout annotation: Separate requirement · No receipt supplied by this retention profile</title>
+<rect x="26" y="345" width="1499" height="167" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="775.5" y="368" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Separate requirement · No receipt supplied by this retention profile</text></g>
+<g data-model="HL-OPS-LOG" data-parent="receipt"><title>IndependentOperationsProductArchitecture::Protected logging reference path</title>
+<g transform="translate(50 411)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 70" width="320" height="70"><title>IndependentOperationsProductArchitecture::Protected logging reference path</title><rect class="diagram-card-outline" x=".75" y=".75" width="318.5" height="68.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Protected logging reference path</text></svg></g></g>
+<g data-model="HL-REQ-CONTROL-AUDIT-RECEIPT" data-parent="receipt"><title>HomelabRecoveryRequirements::controlAuditReceipt</title>
+<g transform="translate(1107 411)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 305 70" width="305" height="70"><title>HomelabRecoveryRequirements::controlAuditReceipt</title><rect class="diagram-card-outline" x=".75" y=".75" width="303.5" height="68.5" rx="3" fill="#e8e4f3" stroke="#7a6089" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«requirement»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">controlAuditReceipt</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::ExtendedRequirement</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPS-LOG-R2" data-kind="flow" data-from="HL-OPS-LOG-HOST" data-to="HL-OPS-LOG-DISK"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Original records</title><polyline class="relationship-line" points="292,146 299,146 299,241 292,241 "/>
+<path class="relationship-label-leader" d="M299 185.5 L283 185.5"/>
+<text x="226" y="189" class="relationship-label">Original records</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPS-LOG-R3" data-kind="flow" data-from="HL-OPS-LOG-DISK" data-to="HL-OPS-LOG-NAS"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Completed checkpoint copy</title><polyline class="relationship-line" points="292,259 300,259 300,241 470,241 "/>
+<text x="380" y="234" class="relationship-label">Completed checkpoint copy</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPS-LOG-CHECKPOINT-RECOVERY" data-kind="flow" data-from="HL-OPS-LOG-NAS" data-to="HL-OPS-LOG-RECOVERY-HOST"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Read-only pull of verified checkpoints</title><polyline class="relationship-line" points="694,259 702,259 702,240 862,240 "/>
+<text x="777" y="221" class="relationship-label">Read-only pull of verified checkpoints · Independent recovery host / rec-1.Recovery guest OS.Checkpoint verifier and restic.verifiedCheckpointIn.payload</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPS-LOG-ENCRYPTED-BACKUP" data-kind="flow" data-from="HL-OPS-LOG-RECOVERY-HOST" data-to="HL-OPS-LOG-BACKUP-REPO"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Encrypted checkpoint backup</title><polyline class="relationship-line" points="1175,240 1285,240 1285,248.5 1293,248.5 "/>
+<text x="1234" y="222" class="relationship-label">Encrypted checkpoint backup · Independent recovery host / rec-1.Recovery guest OS.Checkpoint verifier and restic.encryptedBackupOut.payload</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPS-LOG-RECEIPT-BOUNDARY" data-kind="dependency" data-from="HL-OPS-LOG" data-to="HL-REQ-CONTROL-AUDIT-RECEIPT"><title>IndependentOperationsProductArchitecture::Separate Control acknowledgment obligation</title><polyline class="relationship-line" points="370,447 1107,447 "/>
+<text x="736" y="423" class="relationship-label">Separate Control acknowledgment obligation</text></g>
+</svg>

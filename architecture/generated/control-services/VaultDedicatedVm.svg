@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1720 910" role="img" aria-labelledby="title" data-view-id="vault-dedicated-vm-runtime">
+<title id="title">Vault | Dedicated VM runtime</title>
+<metadata>renderer=skyview-svg-12; source-sha256=e64127e8719231549faa7c6555c66b9105e552d389feafd470cad3236b73117f; view-sha256=895231fd67febedf4ca86c0d663bd10f14f60cd85b7a4b77fecfc798b3f0ac9f</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1720" height="910" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="tier0" data-boundary-kind="group" data-parent=""><title>Layout annotation: Tier 0 · dedicated Vault reference</title>
+<rect x="335" y="57" width="959" height="796" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="814.5" y="80" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 0 · dedicated Vault reference</text></g>
+<g data-model="HL-VAULT-SERVER-VM-NETWORK" data-parent="tier0"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::Cryptographic services network</title>
+<g transform="translate(376 131)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 282 114" width="282" height="114"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::Cryptographic services network</title><rect class="diagram-card-paper" x=".75" y=".75" width="280.5" height="112.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H277.5 A3 3 0 0 1 280.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="280.5" height="112.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Cryptographic services network</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: GuestNetworkSegment</text><path d="M1 59 H281" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">inputKey : String[0..1]</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">protectionZone : NetworkProtectionZone</text><rect class="diagram-card-port" data-diagram-port="VaultServerDeploymentProfiles::Dedicated Vault VM::Cryptographic services network::guests" x="1" y="54.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="VaultServerDeploymentProfiles::Dedicated Vault VM::Cryptographic services network::guests" x="276" y="54.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-VAULT-SERVER-VM-GUEST" data-parent="tier0"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::vault-1</title>
+<g transform="translate(690 94)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 570" width="560" height="570"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::vault-1</title><rect class="diagram-card-paper" x=".75" y=".75" width="558.5" height="568.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H555.5 A3 3 0 0 1 558.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="558.5" height="568.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">vault-1</text></svg></g></g>
+<g data-model="HL-VAULT-SERVER-VM-OS" data-parent="HL-VAULT-SERVER-VM-GUEST"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::vault-1::Linux guest OS</title>
+<g transform="translate(715 147)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 256" width="510" height="256"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::vault-1::Linux guest OS</title><rect class="diagram-card-paper" x=".75" y=".75" width="508.5" height="254.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H505.5 A3 3 0 0 1 508.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="508.5" height="254.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Linux guest OS</text></svg></g></g>
+<g data-model="HL-VAULT-SERVER-VM-PRODUCT" data-parent="HL-VAULT-SERVER-VM-OS"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::vault-1::Linux guest OS::HashiCorp Vault</title>
+<g transform="translate(744 202)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 452 174" width="452" height="174"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::vault-1::Linux guest OS::HashiCorp Vault</title><rect class="diagram-card-paper" x=".75" y=".75" width="450.5" height="172.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 57.25 V3 A3 3 0 0 1 3 0 H447.5 A3 3 0 0 1 450.5 3 V57.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="450.5" height="172.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">HashiCorp Vault</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VaultServerSoftware</text></svg></g></g>
+<g data-model="HL-VAULT-SERVER-VM-TLS-API" data-parent="HL-VAULT-SERVER-VM-PRODUCT"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::vault-1::Linux guest OS::HashiCorp Vault::Vault TLS API</title>
+<g transform="translate(796 264)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 86" width="360" height="86"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::vault-1::Linux guest OS::HashiCorp Vault::Vault TLS API</title><rect class="diagram-card-paper" x=".75" y=".75" width="358.5" height="84.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H355.5 A3 3 0 0 1 358.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="358.5" height="84.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Vault TLS API</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VaultTlsListener</text><path d="M1 59 H359" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><rect class="diagram-card-port" data-diagram-port="VaultServerDeploymentProfiles::VaultTlsListener::peerIdentity" x="1" y="40.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="VaultServerDeploymentProfiles::VaultTlsListener::peerIdentity" x="354" y="40.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-VAULT-SERVER-VM-NIC" data-parent="HL-VAULT-SERVER-VM-GUEST"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::vault-1::VirtIO NIC</title>
+<g transform="translate(721 418)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 282 66" width="282" height="66"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::vault-1::VirtIO NIC</title><rect class="diagram-card-outline" x=".75" y=".75" width="280.5" height="64.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">VirtIO NIC</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProxmoxVirtualNic</text><rect class="diagram-card-port" data-diagram-port="VaultServerDeploymentProfiles::Dedicated Vault VM::vault-1::VirtIO NIC::attachment" x="1" y="30.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="VaultServerDeploymentProfiles::Dedicated Vault VM::vault-1::VirtIO NIC::attachment" x="276" y="30.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-VAULT-SERVER-VM-DISK" data-parent="HL-VAULT-SERVER-VM-GUEST"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::vault-1::scsi0 system disk</title>
+<g transform="translate(715 507)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 132" width="510" height="132"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::vault-1::scsi0 system disk</title><rect class="diagram-card-paper" x=".75" y=".75" width="508.5" height="130.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H505.5 A3 3 0 0 1 508.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="508.5" height="130.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">scsi0 system disk</text></svg></g></g>
+<g data-model="HL-VAULT-SERVER-VM-RAFT" data-parent="HL-VAULT-SERVER-VM-DISK"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::vault-1::scsi0 system disk::Local integrated Raft data</title>
+<g transform="translate(744 563)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 452 52" width="452" height="52"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::vault-1::scsi0 system disk::Local integrated Raft data</title><rect class="diagram-card-outline" x=".75" y=".75" width="450.5" height="50.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Local integrated Raft data</text></svg></g></g>
+<g data-model="HL-VAULT-SERVER-VM-PROXMOX" data-parent="tier0"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::Proxmox virtual execution</title>
+<g transform="translate(376 719)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 354 100" width="354" height="100"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::Proxmox virtual execution</title><rect class="diagram-card-paper" x=".75" y=".75" width="352.5" height="98.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H349.5 A3 3 0 0 1 352.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="352.5" height="98.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Proxmox virtual execution</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProxmoxVirtualization</text><path d="M1 59 H353" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">hostCount : ScalarValues::Integer =…</text></svg></g></g>
+<g data-model="HL-VAULT-SERVER-VM-LOCAL-STORAGE" data-parent="tier0"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::Proxmox local guest disks</title>
+<g transform="translate(880 719)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 100" width="370" height="100"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::Proxmox local guest disks</title><rect class="diagram-card-outline" x=".75" y=".75" width="368.5" height="98.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Proxmox local guest disks</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: LocalGuestDiskService</text></svg></g></g>
+<g data-boundary="recovery" data-boundary-kind="group" data-parent=""><title>Layout annotation: Independent custody and recovery</title>
+<rect x="1354" y="57" width="346" height="553" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1527" y="80" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Independent custody and recovery</text></g>
+<g data-model="HL-VAULT-SERVER-VM-CUSTODY" data-parent="recovery"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::Independent unseal custody</title>
+<g transform="translate(1382 136)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 98" width="290" height="98"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::Independent unseal custody</title><rect class="diagram-card-paper" x=".75" y=".75" width="288.5" height="96.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H285.5 A3 3 0 0 1 288.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="288.5" height="96.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independent unseal custody</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: RecoveryCustody</text><path d="M1 59 H289" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none" data-diagram-port="HomelabLogicalArchitecture::RecoveryCustody::signedPublicObjects">signedPublicObjects :…</text><rect class="diagram-card-port" data-diagram-port="HomelabLogicalArchitecture::RecoveryCustody::signedPublicObjects" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabLogicalArchitecture::RecoveryCustody::signedPublicObjects" x="284" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-VAULT-SERVER-VM-BACKUP" data-parent="recovery"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::Independent recovery copy</title>
+<g transform="translate(1382 439)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 105" width="290" height="105"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::Independent recovery copy</title><rect class="diagram-card-paper" x=".75" y=".75" width="288.5" height="103.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H285.5 A3 3 0 0 1 288.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="288.5" height="103.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independent recovery copy</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: BackupRecovery</text><path d="M1 59 H289" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none" data-diagram-port="HomelabTrustAndEvidenceContracts::CompatibleRecoveryService::checkpoints">checkpoints : EvidenceCheckpointInput</text><rect class="diagram-card-port" data-diagram-port="HomelabTrustAndEvidenceContracts::CompatibleRecoveryService::checkpoints" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabTrustAndEvidenceContracts::CompatibleRecoveryService::checkpoints" x="284" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-VAULT-SERVER-VM-OPERATOR" data-parent=""><title>VaultServerDeploymentProfiles::Dedicated Vault VM::Authorized operators</title>
+<g transform="translate(26 275)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 126" width="245" height="126"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::Authorized operators</title><rect class="diagram-card-paper" x=".75" y=".75" width="243.5" height="124.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H240.5 A3 3 0 0 1 243.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="243.5" height="124.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Authorized operators</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: Administrator</text><path d="M1 59 H244" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none" data-diagram-port="VaultServerDeploymentProfiles::Dedicated Vault VM::Authorized operators::peerIdentity">peerIdentity : ClientTlsIdentity</text><rect class="diagram-card-port" data-diagram-port="VaultServerDeploymentProfiles::Dedicated Vault VM::Authorized operators::peerIdentity" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="VaultServerDeploymentProfiles::Dedicated Vault VM::Authorized operators::peerIdentity" x="239" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VAULT-SERVER-VM-BOOTSTRAP" data-kind="dependency" data-from="HL-VAULT-SERVER-VM-OPERATOR" data-to="HL-VAULT-SERVER-VM-TLS-API"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::Authorized TLS bootstrap and manual unseal</title><polyline class="relationship-line" points="271,347 305,347 305,323 796,323 "/>
+<text x="487" y="350" class="relationship-label">Authorized TLS bootstrap and manual unseal</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VAULT-SERVER-VM-ATTACHMENT" data-kind="connection" data-from="HL-VAULT-SERVER-VM-GUEST" data-to="HL-VAULT-SERVER-VM-NETWORK"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::Guest network attachment</title><polyline class="relationship-line" points="690,379 678,379 678,188 658,188 "/>
+<path class="relationship-label-leader" d="M678 379 L521.0710382513661 462"/>
+<text x="505" y="474" class="relationship-label">Guest network attachment · vault-1.VirtIO NIC.attachment</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VAULT-SERVER-VM-RAFT-BACKING" data-kind="dependency" data-from="HL-VAULT-SERVER-VM-PRODUCT" data-to="HL-VAULT-SERVER-VM-RAFT"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::Persists local Raft state</title><polyline class="relationship-line" points="1165,376 1165,563 "/>
+<text x="1088" y="491" class="relationship-label">Persists local Raft state</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VAULT-SERVER-VM-PLACEMENT" data-kind="allocation" data-from="HL-VAULT-SERVER-VM-GUEST" data-to="HL-VAULT-SERVER-VM-PROXMOX"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::_allocation_2f9d759c462c178d</title><polyline class="relationship-line" points="723,664 723,678 556,678 556,719 "/>
+<text x="570" y="700" class="relationship-label">«allocate» HL-VAULT-SERVER-VM-PLACEMENT</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VAULT-SERVER-VM-DISK-BACKING" data-kind="dependency" data-from="HL-VAULT-SERVER-VM-DISK" data-to="HL-VAULT-SERVER-VM-LOCAL-STORAGE"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::Uses local guest disk provider</title><polyline class="relationship-line" points="1091,639 1091,719 "/>
+<text x="950" y="688" class="relationship-label">Uses local guest disk provider</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VAULT-SERVER-VM-RESTORE" data-kind="dependency" data-from="HL-VAULT-SERVER-VM-PRODUCT" data-to="HL-VAULT-SERVER-VM-BACKUP"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::Requires independent recovery</title><polyline class="relationship-line" points="1196,248 1524,248 1524,439 "/>
+<text x="1504" y="383" class="relationship-label">Requires independent recovery</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VAULT-SERVER-VM-UNSEAL-CUSTODY" data-kind="dependency" data-from="HL-VAULT-SERVER-VM-OPERATOR" data-to="HL-VAULT-SERVER-VM-CUSTODY"><title>VaultServerDeploymentProfiles::Dedicated Vault VM::Manual unseal requires custodied shares</title><polyline class="relationship-line" points="148,275 148,35 1524,35 1524,136 "/>
+<text x="832" y="25" class="relationship-label">Manual unseal requires custodied shares</text></g>
+</svg>

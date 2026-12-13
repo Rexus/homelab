@@ -16,6 +16,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+          fetch-depth: 0
 
       - name: Check guide figures
         run: python3 scripts/skyview/check_guide_figures.py
@@ -35,17 +36,17 @@ jobs:
           adapter="$tools/SkyViewValidator.java"
           curl --fail --silent --show-error --location --retry 3 --proto '=https' \
             --output "$archive" \
-            https://github.com/Rexus/SkyView/releases/download/v0.9.0/skyview-v0.9.0-linux-amd64.tar.gz
+            https://github.com/Rexus/SkyView/releases/download/v0.14.0/skyview-v0.14.0-linux-amd64.tar.gz
           curl --fail --silent --show-error --location --retry 3 --proto '=https' \
             --output "$adapter" \
-            https://raw.githubusercontent.com/Rexus/SkyView/4e362c6193861f718708cecd30b8d4bfd583b672/internal/standards/SkyViewValidator.java
+            https://raw.githubusercontent.com/Rexus/SkyView/33bbad69c8b4f99f173f9a9e8347a8b8a91f805a/internal/standards/SkyViewValidator.java
           printf '%s  %s\n' \
-            dadfbfd6a965b83e8ad3c30cb1bf78dadf5022a20cf4bb8db12895abb05eb9fc "$archive" \
-            210c447e2d8583c37129e6aaaa933fe9393336fde9b62ce5960b5bf643991f7c "$adapter" \
+            e1de72fad897c07aa47e1e6e016fe9a328627e22dc046e2b5e9a37d6104cb56a "$archive" \
+            938a4f73a6515ca22b55f651f041b14cfcca5755f89666c263a9aec207567d04 "$adapter" \
             | sha256sum --check
           tar --extract --gzip --file "$archive" --directory "$tools" \
-            skyview-v0.9.0-linux-amd64/skyview
-          skyview="$tools/skyview-v0.9.0-linux-amd64/skyview"
+            skyview-v0.14.0-linux-amd64/skyview
+          skyview="$tools/skyview-v0.14.0-linux-amd64/skyview"
           standards="$tools/sysml-2026-04"
           "$skyview" standards-setup -toolchain "$standards"
           printf 'SKYVIEW_BIN=%s\nSKYVIEW_SYSML_HOME=%s\nSKYVIEW_NATIVE_ADAPTER=%s\n' \
@@ -53,3 +54,12 @@ jobs:
 
       - name: Check native model and generated views
         run: python3 scripts/skyview/workflow.py publish --check
+
+      - name: Check guest NIC and boot-disk inputs
+        run: |
+          python3 -m venv "$RUNNER_TEMP/homelab-model-binding"
+          binding_python="$RUNNER_TEMP/homelab-model-binding/bin/python"
+          "$binding_python" -m pip install 'python-hcl2==8.2.0'
+          "$binding_python" scripts/skyview/check_edge_disk_binding.py
+          "$binding_python" scripts/skyview/check_edge_disk_binding.py --profile infrastructure-runner
+          "$binding_python" -m unittest discover -s tests -p test_guest_iac_bindings.py

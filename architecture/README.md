@@ -11,12 +11,8 @@ and a live site inventory.
 
 [![Homelab system overall](generated/HomelabSystemOverall.svg)](generated/HomelabSystemOverall.svg)
 
-*Figure: Tier 2, Tier 1 and Tier 0 owners sit above the physical hosts. Software Intake supplies
-lower tiers through controlled interfaces. Offline custody sits outside the connected runtimes.*
-In SkyView, open [HomelabLogicalArchitecture.sysml](models/HomelabLogicalArchitecture.sysml)
-and select **Homelab | System overall — to-be logical foundation**.
-
-Software supply
+The overall view shows type-level roles, Tier 2 above Tier 1 above Tier 0, with hardware below and independent
+custody on the right. Software Intake supplies lower tiers through controlled interfaces. Supply
 does not establish an operational Tier 0 dependency or grant connectivity. KaaS roles are Lab,
 Services and Control; their presence here does not assert three deployed clusters.
 Focused native files refine the existing overall identities. Context and Overall select the
@@ -35,6 +31,10 @@ a proposal, and the intended topology and durability contracts are not evidence 
 Dashed custody dependencies describe authorized offline procedures, not an online
 root service. The [legacy comparison](../docs/engineering/legacy-migration.md#system-overall-review)
 records the additional gaps recovered during review.
+In SkyView, open [HomelabLogicalArchitecture.sysml](models/HomelabLogicalArchitecture.sysml)
+and select **Homelab | System overall — to-be logical foundation**.
+Use the [connected review paths](../docs/engineering/connected-architecture.md#from-system-overall)
+to follow any overview card to its owning model and focused views.
 
 ## Contents
 
@@ -45,6 +45,43 @@ records the additional gaps recovered during review.
 - [Implementation references](#implementation-references)
 
 ## Read and change the model
+
+<a id="original-m055"></a>
+
+### Software Intake model navigation reference
+
+```mermaid
+%%{init: {"theme":"base","flowchart":{"nodeSpacing":18,"rankSpacing":24,"padding":12},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
+flowchart TB
+  System["Homelab architecture"]
+  Context["Context, actors and guardrails"]
+  Capabilities["Capability designs"]
+  Intake["Software intake<br/>Connected SysML model"]
+  Others["Other capabilities<br/>Existing documented views"]
+  UseCases["Use Cases<br/>Actors, goals and scenarios"]
+  Requirements["Requirements<br/>Essential guardrails"]
+  Functions["Functions<br/>Inputs, outputs and behavior"]
+  Design["Software intake design<br/>Contracts, realization and resource views"]
+  Providers["Shared platform contracts<br/>Virtualization, storage and networking"]
+  Hardware["Backing equipment and physical links<br/>Documented context; site placement separate"]
+  Test["Test<br/>Criteria, checks and evidence"]
+  System --> Context
+  Context --> Capabilities
+  Capabilities --> Intake
+  Capabilities --> Others
+  Intake --> UseCases
+  UseCases --> Functions
+  UseCases --> Requirements
+  Functions --> Design
+  Requirements --> Design
+  Design --> Test
+  Design -. requires resources .-> Providers
+  Providers -. backed by .-> Hardware
+  UseCases -. validates goals .-> Test
+  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
+```
+
+*Figure: Follow intake from goals and requirements through behavior, design, providers and verification. The system project and subsystem links below locate the current model structure.*
 
 Open the [system context](generated/HomelabSystemContext.svg) for the boundary and external roles,
 then [System Overall](generated/HomelabSystemOverall.svg). Use
@@ -70,7 +107,7 @@ the owning files and saved views. Review the [controlled proxy pair](generated/s
 before deploying Stage 1. Follow [Trust and cryptography](../docs/08-reference/capabilities/08-cryptography/README.md#focused-trust-views)
 for the HSM client, USB provider and offline CA views.
 Use the [historical figure register](../docs/engineering/legacy-migration.md#november-27-figure-coverage)
-to trace supporting references to their current native views and procedure guides.
+to trace historical figures and find its remaining model or view work.
 Use the prepared project bundle described in the
 [publication guide](../docs/engineering/publication.md). Exported edits are proposals against their
 source revision; reconcile them into Git before regenerating. No automatic bidirectional semantic
@@ -82,7 +119,9 @@ native validation, configuration screening, publication and the live snapshot se
 
 ## Follow a responsibility
 
-Use these focused views from System Overall. Each opens the portable SVG for the same saved SkyView selection.
+Use the [card-by-card review map](../docs/engineering/connected-architecture.md#from-system-overall)
+to move from a System Overall usage through its role, scenario, requirements, solution, backing
+resources and verification. These common starting points open the portable SVG for the saved SkyView view.
 
 | System Overall area | Focused design views |
 | --- | --- |
@@ -104,7 +143,7 @@ The [historical figure register](../docs/engineering/legacy-migration.md#novembe
 | Independent operations and Control recovery | [Capability roles](models/HomelabCapabilityArchitecture.sysml), [trust and evidence](models/trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml), [Control write coverage](models/resilience/HomelabControlWriteCoverage.sysml), [recovery requirements](models/resilience/HomelabRecoveryRequirements.sysml) |
 
 The [saved-view list](../docs/04-development/skyview.md) locates the focused identity, access, delivery, observability and recovery views in the same project.
-The [figure register](../docs/engineering/legacy-migration.md#november-27-figure-coverage) maps each historical figure to its current view, native contract or guide.
+The [historical figure register](../docs/engineering/legacy-migration.md#november-27-figure-coverage) maps each historical figure to its current view, native contract or guide.
 
 ## Baseline scope
 
@@ -114,7 +153,7 @@ The [figure register](../docs/engineering/legacy-migration.md#november-27-figure
 | Authorized capacity, maintenance and release | [Change scenarios](models/change-management/HomelabChangeUseCases.sysml), [functions](models/change-management/HomelabChangeFunctionalArchitecture.sysml), [assessments](models/change-management/HomelabChangeVerification.sysml) | Guarded exact-operation handoffs, denied-write state preservation, scoped writer and independent intent recovery captured; deployed enforcement and runtime assessments remain unqualified |
 | Public trust objects, protected evidence and recovery sets | [Contracts](models/trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml), [assessments](models/trust-and-evidence/HomelabTrustAndEvidenceVerification.sysml) | Typed publication/copy/checkpoint boundaries and role-specific runtime allocations captured; endpoint freshness, original protection, dataset compatibility and site independence need their own evidence |
 | Maintenance, foundation bootstrap, host loss and recovery | [System specification](models/HomelabSystemSpecification.sysml), [recovery requirements](models/resilience/HomelabRecoveryRequirements.sysml) | Accepted scenarios and obligations captured; commissioned-service coverage, surviving capacity and site acceptance remain open |
-| Intake use cases and behavior | [Scenarios](models/software-intake/SoftwareIntakeUseCases.sysml), [functional architecture](models/software-intake/SoftwareIntakeFunctionalArchitecture.sysml) | HTTP/CONNECT and bootstrap-clone intent; no executed simulation or fresh runtime result |
+| Intake use cases and behavior | [Retrieval goals and proxy checks](generated/software-intake/SoftwareIntakeUseCaseCoverage.svg), [Scenarios](models/software-intake/SoftwareIntakeUseCases.sysml), [functional architecture](models/software-intake/SoftwareIntakeFunctionalArchitecture.sysml) | HTTP/CONNECT and bootstrap-clone intent; no executed simulation or fresh runtime result |
 | Intake boundary and guardrails | [Logical intake](models/software-intake/SoftwareIntakeLogicalArchitecture.sysml), [requirements](models/software-intake/SoftwareIntakeRequirements.sysml) | Independent egress and retained recovery supply still need site bindings |
 | Tiered roles and capability responsibilities | [Overall logical model](models/HomelabLogicalArchitecture.sysml), [capabilities](models/HomelabCapabilityArchitecture.sysml) | KaaS authority, inventory/IPAM, Identity/Trust and custody responsibilities captured; product and site coverage remain bounded |
 | Shared providers, equipment and member placement | [Logical platform](models/platform/PlatformLogicalArchitecture.sysml), [product selection](models/platform/PlatformProductArchitecture.sysml) | Accepted three-host placement is distinct from repository-observed local disks/attachments; physical inventory, enforcement and failure qualification remain open |

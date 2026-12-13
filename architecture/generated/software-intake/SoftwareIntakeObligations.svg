@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1100 605" role="img" aria-labelledby="title" data-view-id="software-intake-obligations">
+<title id="title">Software Intake | Roles and obligations</title>
+<metadata>renderer=skyview-svg-12; source-sha256=84cd7d2a667e8b1f75401eb32c36e4b959d338e27ee2c33a5015350ef16ba270; view-sha256=7c457dcf529cfeb9859bd2a6b8848d66e7827aa469ff2bedf50e0f68b79964e3</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1100" height="605" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-model="HL-INTAKE-OBLIGATION-PROXY" data-parent=""><title>SoftwareIntakeRequirements::Policy proxy</title>
+<g transform="translate(35 45)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 98" width="280" height="98"><title>SoftwareIntakeRequirements::Policy proxy</title><rect class="diagram-card-outline" x=".75" y=".75" width="278.5" height="96.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Policy proxy</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">SoftwareIntakeLogicalArchitecture::Poli…</text></svg></g></g>
+<g data-model="HL-INTAKE-OBLIGATION-CLIENT" data-parent=""><title>SoftwareIntakeRequirements::Update client</title>
+<g transform="translate(35 182)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 98" width="280" height="98"><title>SoftwareIntakeRequirements::Update client</title><rect class="diagram-card-outline" x=".75" y=".75" width="278.5" height="96.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Update client</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">SoftwareIntakeLogicalArchitecture::Upda…</text></svg></g></g>
+<g data-model="HL-INTAKE-OBLIGATION-CACHE" data-parent=""><title>SoftwareIntakeRequirements::Disposable cache</title>
+<g transform="translate(35 319)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 98" width="280" height="98"><title>SoftwareIntakeRequirements::Disposable cache</title><rect class="diagram-card-outline" x=".75" y=".75" width="278.5" height="96.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Disposable cache</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">SoftwareIntakeLogicalArchitecture::Disp…</text></svg></g></g>
+<g data-model="HL-INTAKE-OBLIGATION-NETWORK" data-parent=""><title>SoftwareIntakeRequirements::Network enforcement</title>
+<g transform="translate(35 479)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 98" width="280" height="98"><title>SoftwareIntakeRequirements::Network enforcement</title><rect class="diagram-card-outline" x=".75" y=".75" width="278.5" height="96.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Network enforcement</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">PlatformLogicalArchitecture::NetworkPol…</text></svg></g></g>
+<g data-model="HL-REQ-INTAKE-ADMISSION" data-parent=""><title>SoftwareIntakeRequirements::admittedRequests</title>
+<g transform="translate(757 45)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 305 98" width="305" height="98"><title>SoftwareIntakeRequirements::admittedRequests</title><rect class="diagram-card-outline" x=".75" y=".75" width="303.5" height="96.5" rx="3" fill="#e8e4f3" stroke="#7a6089" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«requirement»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">admittedRequests</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::ExtendedRequirement</text></svg></g></g>
+<g data-model="HL-REQ-INTAKE-INTEGRITY" data-parent=""><title>SoftwareIntakeRequirements::consumerVerification</title>
+<g transform="translate(757 157)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 305 98" width="305" height="98"><title>SoftwareIntakeRequirements::consumerVerification</title><rect class="diagram-card-outline" x=".75" y=".75" width="303.5" height="96.5" rx="3" fill="#e8e4f3" stroke="#7a6089" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«requirement»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">consumerVerification</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::ExtendedRequirement</text></svg></g></g>
+<g data-model="HL-REQ-INTAKE-RECOVERY" data-parent=""><title>SoftwareIntakeRequirements::independentRecovery</title>
+<g transform="translate(757 319)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 305 98" width="305" height="98"><title>SoftwareIntakeRequirements::independentRecovery</title><rect class="diagram-card-outline" x=".75" y=".75" width="303.5" height="96.5" rx="3" fill="#e8e4f3" stroke="#7a6089" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«requirement»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">independentRecovery</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::ExtendedRequirement</text></svg></g></g>
+<g data-model="HL-REQ-INTAKE-NOBYPASS" data-parent=""><title>SoftwareIntakeRequirements::noBypass</title>
+<g transform="translate(757 479)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 305 98" width="305" height="98"><title>SoftwareIntakeRequirements::noBypass</title><rect class="diagram-card-outline" x=".75" y=".75" width="303.5" height="96.5" rx="3" fill="#e8e4f3" stroke="#7a6089" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«requirement»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">noBypass</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::ExtendedRequirement</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-INTAKE-PROXY-OBLIGATION" data-kind="dependency" data-from="HL-INTAKE-OBLIGATION-PROXY" data-to="HL-REQ-INTAKE-ADMISSION"><title>SoftwareIntakeRequirements::Admit before cache or source</title><polyline class="relationship-line" points="315,94 757,94 "/>
+<text x="545" y="80" class="relationship-label">Admit before cache or source</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-INTAKE-CLIENT-OBLIGATION" data-kind="dependency" data-from="HL-INTAKE-OBLIGATION-CLIENT" data-to="HL-REQ-INTAKE-INTEGRITY"><title>SoftwareIntakeRequirements::Verify source and publisher</title><polyline class="relationship-line" points="315,206 757,206 "/>
+<text x="545" y="192" class="relationship-label">Verify source and publisher</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-INTAKE-CACHE-OBLIGATION" data-kind="dependency" data-from="HL-INTAKE-OBLIGATION-CACHE" data-to="HL-REQ-INTAKE-RECOVERY"><title>SoftwareIntakeRequirements::Recover without cached data</title><polyline class="relationship-line" points="315,368 757,368 "/>
+<text x="535" y="354" class="relationship-label">Recover without cached data</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-INTAKE-EGRESS-OBLIGATION" data-kind="dependency" data-from="HL-INTAKE-OBLIGATION-CLIENT" data-to="HL-REQ-INTAKE-NOBYPASS"><title>SoftwareIntakeRequirements::Use approved egress</title><polyline class="relationship-line" points="315,247 651,247 651,508 757,508 "/>
+<text x="470" y="235" class="relationship-label">Use approved egress</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-INTAKE-ENFORCEMENT-RESPONSIBILITY" data-kind="dependency" data-from="HL-INTAKE-OBLIGATION-NETWORK" data-to="HL-REQ-INTAKE-NOBYPASS"><title>SoftwareIntakeRequirements::Independent enforcement responsibility</title><polyline class="relationship-line" points="315,545 757,545 "/>
+<text x="525" y="531" class="relationship-label">Independent enforcement responsibility</text></g>
+</svg>

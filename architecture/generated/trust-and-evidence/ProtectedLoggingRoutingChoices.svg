@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1647 575" role="img" aria-labelledby="title" data-view-id="protected-logging-routing">
+<title id="title">Protected logging | Receiver and routing choices</title>
+<metadata>renderer=skyview-svg-12; source-sha256=c0da6ab647a190e06790b4b9049275e9752c4764039a4cc4f3da8c61f2dc6127; view-sha256=81f9ceee4c6d27aec7d02fd7dcf7102ea5b65b231f46f25c5379aceb774fd496</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1647" height="575" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="reference" data-boundary-kind="group" data-parent=""><title>Layout annotation: Single target reference</title>
+<rect x="238" y="41" width="1383" height="173" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="929.5" y="64" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Single target reference</text></g>
+<g data-model="HL-OPS-LOG-PRODUCERS" data-parent="reference"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Enrolled sources</title>
+<g transform="translate(272 110)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 231 58" width="231" height="58"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Enrolled sources</title><rect class="diagram-card-outline" x=".75" y=".75" width="229.5" height="56.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Enrolled sources</text><rect class="diagram-card-port" data-diagram-port="IndependentOperationsProductArchitecture::Protected logging reference path::Enrolled sources::enrolledEvidenceOut" x="1" y="26.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="IndependentOperationsProductArchitecture::Protected logging reference path::Enrolled sources::enrolledEvidenceOut" x="225" y="26.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-OPS-LOG-DEFAULT-ALIAS" data-parent="reference"><title>IndependentOperationsProductArchitecture::Protected logging reference path::logs service alias</title>
+<g transform="translate(718 110)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 58" width="256" height="58"><title>IndependentOperationsProductArchitecture::Protected logging reference path::logs service alias</title><rect class="diagram-card-outline" x=".75" y=".75" width="254.5" height="56.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">logs service alias</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SingleTargetLogsAlias</text></svg></g></g>
+<g data-model="HL-OPS-LOG-VM" data-parent="reference"><title>IndependentOperationsProductArchitecture::Protected logging reference path::log-1</title>
+<g transform="translate(1237 110)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332 58" width="332" height="58"><title>IndependentOperationsProductArchitecture::Protected logging reference path::log-1</title><rect class="diagram-card-outline" x=".75" y=".75" width="330.5" height="56.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">log-1</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProtectedLogReceiverVm</text></svg></g></g>
+<g data-boundary="optional-route" data-boundary-kind="group" data-parent=""><title>Layout annotation: Optional integrations · Select and qualify one route</title>
+<rect x="238" y="237" width="735" height="308" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="605.5" y="260" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Optional integrations · Select and qualify one route</text></g>
+<g data-model="HL-OPS-LOG-OPTIONAL-ROUTING" data-parent="optional-route"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Unselected redundant routing</title>
+<g transform="translate(267 282)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 666 233" width="666" height="233"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Unselected redundant routing</title><rect class="diagram-card-paper" x=".75" y=".75" width="664.5" height="231.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H661.5 A3 3 0 0 1 664.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="664.5" height="231.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Unselected redundant routing</text></svg></g></g>
+<g data-model="HL-OPS-LOG-SENDER-ROUTING" data-parent="HL-OPS-LOG-OPTIONAL-ROUTING"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Unselected redundant routing::Sender failover or dual submission</title>
+<g transform="translate(296 338)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 575 61" width="575" height="61"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Unselected redundant routing::Sender failover or dual submission</title><rect class="diagram-card-outline" x=".75" y=".75" width="573.5" height="59.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Sender failover or dual submission</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SenderBasedLogRouting[0..1]</text></svg></g></g>
+<g data-model="HL-OPS-LOG-SHARED-VIP" data-parent="HL-OPS-LOG-OPTIONAL-ROUTING"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Unselected redundant routing::Shared logging VIP</title>
+<g transform="translate(296 419)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 575 61" width="575" height="61"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Unselected redundant routing::Shared logging VIP</title><rect class="diagram-card-outline" x=".75" y=".75" width="573.5" height="59.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Shared logging VIP</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SharedLogsVipRouting[0..1]</text></svg></g></g>
+<g data-boundary="optional-host" data-boundary-kind="group" data-parent=""><title>Layout annotation: Separate host, keys and disks if selected</title>
+<rect x="1179" y="428" width="442" height="117" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1400" y="451" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Separate host, keys and disks if selected</text></g>
+<g data-model="HL-OPS-LOG-OPTIONAL-VM" data-parent="optional-host"><title>IndependentOperationsProductArchitecture::Protected logging reference path::log-2 / optional</title>
+<g transform="translate(1237 464)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332 58" width="332" height="58"><title>IndependentOperationsProductArchitecture::Protected logging reference path::log-2 / optional</title><rect class="diagram-card-outline" x=".75" y=".75" width="330.5" height="56.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">log-2 / optional</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProtectedLogReceiverVm[0..1]</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPS-LOG-PRODUCER-TARGET" data-kind="dependency" data-from="HL-OPS-LOG-PRODUCERS" data-to="HL-OPS-LOG-DEFAULT-ALIAS"><title>IndependentOperationsProductArchitecture::Protected logging reference path::One sender target</title><polyline class="relationship-line" points="503,139 718,139 "/>
+<text x="609" y="122" class="relationship-label">One sender target</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPS-LOG-ALIAS-TARGET" data-kind="dependency" data-from="HL-OPS-LOG-DEFAULT-ALIAS" data-to="HL-OPS-LOG-VM"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Default CNAME target</title><polyline class="relationship-line" points="974,139 1237,139 "/>
+<text x="1102" y="120" class="relationship-label">Default CNAME target</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPS-LOG-SENDER-PRIMARY" data-kind="dependency" data-from="HL-OPS-LOG-SENDER-ROUTING" data-to="HL-OPS-LOG-VM"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Direct primary endpoint</title><polyline class="relationship-line" points="871,349 1025,349 1025,197 1298,197 1298,168 "/>
+<text x="1162" y="182" class="relationship-label">Direct primary endpoint</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPS-LOG-SENDER-SECONDARY" data-kind="dependency" data-from="HL-OPS-LOG-SENDER-ROUTING" data-to="HL-OPS-LOG-OPTIONAL-VM"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Future alternate or second copy</title><polyline class="relationship-line" points="871,392 1147,392 1147,476 1237,476 "/>
+<text x="1013" y="376" class="relationship-label">Future alternate or second copy</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPS-LOG-VIP-PRIMARY" data-kind="dependency" data-from="HL-OPS-LOG-SHARED-VIP" data-to="HL-OPS-LOG-VM"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Future active receiver</title><polyline class="relationship-line" points="871,440 1105,440 1105,223 1462,223 1462,168 "/>
+<text x="1313" y="212" class="relationship-label">Future active receiver</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPS-LOG-VIP-SECONDARY" data-kind="dependency" data-from="HL-OPS-LOG-SHARED-VIP" data-to="HL-OPS-LOG-OPTIONAL-VM"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Future standby receiver</title><polyline class="relationship-line" points="871,474 1024,474 1024,518 1237,518 "/>
+<text x="1126" y="503" class="relationship-label">Future standby receiver</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPS-LOG-SENDER-INGRESS-OPTION" data-kind="dependency" data-from="HL-OPS-LOG-PRODUCERS" data-to="HL-OPS-LOG-SENDER-ROUTING"><title>IndependentOperationsProductArchitecture::Protected logging reference path::Direct TLS peers if selected</title><polyline class="relationship-line" points="272,154 125,154 125,367 296,367 "/>
+<text x="124" y="319" class="relationship-label">Direct TLS peers if selected</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPS-LOG-VIP-INGRESS-OPTION" data-kind="dependency" data-from="HL-OPS-LOG-PRODUCERS" data-to="HL-OPS-LOG-SHARED-VIP"><title>IndependentOperationsProductArchitecture::Protected logging reference path::logs VIP A record if selected</title><polyline class="relationship-line" points="272,124 53,124 53,449 296,449 "/>
+<text x="110" y="413" class="relationship-label">logs VIP A record if selected</text></g>
+</svg>

@@ -11,6 +11,16 @@ authority and resource ownership; VM and cluster boundaries identify runtime
 placement. Physical host, storage and network failure domains are selected
 separately. Offline custody remains Tier 0-owned but outside the connected platform.
 
+![Integrated reference platform placement](../diagrams/reference-platform-placement.svg)
+
+*Figure 1 - Edge and application runtimes sit above shared platform services.
+Tier 0 separates the control cluster, operations VMs, directory and issuer by their actual network
+attachments, with directory and issuer authority on the right. Offline custody remains below connected
+services. Vertical placement identifies ownership, while foundational authorities sit to the right.*
+
+<details>
+<summary>SkyView design view</summary>
+
 [![Selected three-host placement](../../../architecture/generated/HomelabThreeHostPlacement.svg)](../../../architecture/generated/HomelabThreeHostPlacement.svg)
 
 *Figure: The accepted three-host design places a member of each KaaS role on each Proxmox host.
@@ -18,18 +28,10 @@ It shows the selected Control stateful members and volumes, and the proposed Cep
 In SkyView, open [HomelabPlacementViews.sysml](../../../architecture/models/views/HomelabPlacementViews.sysml)
 and select **Homelab | Three-host placement — proposed solution**.
 
-[Integrated network and service placement](../diagrams/reference-platform-placement.svg) expands
-the Proxmox and network reference beyond the selected three-host slice.
+</details>
 
-In the integrated reference, edge and application runtimes use shared services. Tier 0 separates
-the control cluster, operations VMs, directory and issuer by their network attachments. Offline
-custody stays outside the connected platform.
-
-Use [System Overall](../../../architecture/generated/HomelabSystemOverall.svg) for the shared
-responsibilities. The [linked subsystem views](../../../architecture/README.md#follow-a-responsibility)
-expand the individual native roles.
-
-## Reusable configuration
+<details>
+<summary>SkyView design view</summary>
 
 [![Reusable host, KaaS and Ceph configuration](../../../architecture/generated/HomelabConfigurationDesign.svg)](../../../architecture/generated/HomelabConfigurationDesign.svg)
 
@@ -38,10 +40,32 @@ placement from the reusable eligibility predicates. Use this view when evaluatin
 In SkyView, open [PlatformConfiguration.sysml](../../../architecture/models/platform/PlatformConfiguration.sysml)
 and select **Homelab | Reusable configuration design**.
 
+</details>
+
+<a id="reusable-configuration"></a>
+
+
+Use [System Overall](../../../architecture/generated/HomelabSystemOverall.svg) for the shared
+responsibilities and [Three-host placement](../../../architecture/generated/HomelabThreeHostPlacement.svg)
+for the selected hosts, cluster members and proposed Control storage. The [linked subsystem views](../../../architecture/README.md#follow-a-responsibility)
+expand the individual native roles. This reference figure keeps the wider Proxmox and network placement.
+
+Follow the Tier 0 placements through their focused views.
+
+- The [Control applications](../../../architecture/generated/control-services/ControlApplicationReference.svg)
+  share the Control KaaS role. The [network attachment view](../../../architecture/generated/platform/PlatformReferenceNetworkAttachments.svg)
+  shows its nodes attached to `control_cluster`.
+- The [dedicated FreeIPA guests](../../../architecture/generated/control-services/IdentityGuestRealization.svg)
+  attach to the directory authority network (`identity`). The [OpenXPKI issuer guest](../../../architecture/generated/trust/HomelabIssuerProductArchitecture.svg)
+  attaches to `cryptography`.
+- The [protected infrastructure runner](../../../architecture/generated/software-delivery/ProtectedInfrastructureRunner.svg),
+  [protected logging receiver](../../../architecture/generated/trust-and-evidence/ProtectedLoggingReceiverRealization.svg)
+  and [independent monitor](../../../architecture/generated/trust-and-evidence/IndependentMonitoringPlacement.svg)
+  have separate reference guests on `management`.
+
 ## Table of contents
 
 - [Service placement](#service-placement)
-- [Reusable configuration](#reusable-configuration)
 - [Connected functions](#connected-functions)
 - [Access and automation](#access-and-automation)
 - [Certificate trust](#certificate-trust)

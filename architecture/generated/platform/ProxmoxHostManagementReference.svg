@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1080 354" role="img" aria-labelledby="title" data-view-id="proxmox-host-management-ssh">
+<title id="title">Shared platform | Direct Proxmox host management</title>
+<metadata>renderer=skyview-svg-12; source-sha256=a0c762a2f0a44c9e431a137764e79044eead70dd72f080e39ca16654f25ca21b; view-sha256=fff79a522ba116856bb05f734acc19b0b6708baedec36e4c94609af1d57d616b</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1080" height="354" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="tier-0" data-boundary-kind="group" data-parent=""><title>Layout annotation: Tier 0 · Existing host management</title>
+<rect x="20" y="22" width="1040" height="310" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="540" y="45" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 0 · Existing host management</text></g>
+<g data-boundary="execution-host" data-boundary-kind="group" data-parent="tier-0"><title>Layout annotation: Execution host</title>
+<rect x="45" y="66" width="377" height="242" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="233.5" y="89" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Execution host</text></g>
+<g data-model="HL-PROXMOX-HOST-MGMT-CLIENT" data-parent="execution-host"><title>ProxmoxHostManagementReference::Tier 0 Proxmox host management::boot-1 or approved Linux · Ansible / SSH</title>
+<g transform="translate(63 107)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 81" width="340" height="81"><title>ProxmoxHostManagementReference::Tier 0 Proxmox host management::boot-1 or approved Linux · Ansible / SSH</title><rect class="diagram-card-outline" x=".75" y=".75" width="338.5" height="79.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">boot-1 or approved Linux · Ansible / SSH</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ManagementComputer</text><rect class="diagram-card-port" data-diagram-port="ProxmoxHostManagementReference::Tier 0 Proxmox host management::boot-1 or approved Linux · Ansible / SSH::hostSsh" x="1" y="38" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="ProxmoxHostManagementReference::Tier 0 Proxmox host management::boot-1 or approved Linux · Ansible / SSH::hostSsh" x="334" y="38" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-PROXMOX-HOST-MGMT-INPUTS" data-parent="execution-host"><title>ProxmoxHostManagementReference::Tier 0 Proxmox host management::Tier 0 inventory · Config and SSH identity</title>
+<g transform="translate(63 226)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 58" width="340" height="58"><title>ProxmoxHostManagementReference::Tier 0 Proxmox host management::Tier 0 inventory · Config and SSH identity</title><rect class="diagram-card-outline" x=".75" y=".75" width="338.5" height="56.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Tier 0 inventory · Config and SSH identity</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: LocalHostManagementInputs</text></svg></g></g>
+<g data-boundary="installed-hosts" data-boundary-kind="group" data-parent="tier-0"><title>Layout annotation: Installed Proxmox hosts</title>
+<rect x="676" y="66" width="354" height="242" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="853" y="89" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Installed Proxmox hosts</text></g>
+<g data-model="HL-PROXMOX-HOST-MGMT-TARGET" data-parent="installed-hosts"><title>ProxmoxHostManagementReference::Tier 0 Proxmox host management::hypervisors · Selected installed host</title>
+<g transform="translate(693 107)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 318 81" width="318" height="81"><title>ProxmoxHostManagementReference::Tier 0 Proxmox host management::hypervisors · Selected installed host</title><rect class="diagram-card-outline" x=".75" y=".75" width="316.5" height="79.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">hypervisors · Selected installed host</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProxmoxHostRuntime</text><rect class="diagram-card-port" data-diagram-port="ProxmoxHostManagementReference::Tier 0 Proxmox host management::hypervisors · Selected installed host::hostSsh" x="1" y="38" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="ProxmoxHostManagementReference::Tier 0 Proxmox host management::hypervisors · Selected installed host::hostSsh" x="312" y="38" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-PROXMOX-HOST-MGMT-CONSOLE" data-parent="installed-hosts"><title>ProxmoxHostManagementReference::Tier 0 Proxmox host management::Independent host console</title>
+<g transform="translate(693 226)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 318 58" width="318" height="58"><title>ProxmoxHostManagementReference::Tier 0 Proxmox host management::Independent host console</title><rect class="diagram-card-outline" x=".75" y=".75" width="316.5" height="56.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independent host console</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ExistingHostConsole</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PROXMOX-HOST-MGMT-SESSION" data-kind="connection" data-from="HL-PROXMOX-HOST-MGMT-CLIENT" data-to="HL-PROXMOX-HOST-MGMT-TARGET"><title>ProxmoxHostManagementReference::Tier 0 Proxmox host management::Authenticated SSH / remote Python</title><polyline class="relationship-line" points="403,147.5 693,147.5 "/>
+<path class="relationship-label-leader" d="M548 147.5 L548 135"/>
+<text x="548" y="130" class="relationship-label">Authenticated SSH / remote Python</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PROXMOX-HOST-MGMT-USES-INPUTS" data-kind="dependency" data-from="HL-PROXMOX-HOST-MGMT-CLIENT" data-to="HL-PROXMOX-HOST-MGMT-INPUTS"><title>ProxmoxHostManagementReference::Tier 0 Proxmox host management::Scoped inventory and local key</title><polyline class="relationship-line" points="124,188 124,226 "/>
+<path class="relationship-label-leader" d="M124 204.5 L148.5 204.5"/>
+<text x="250" y="208" class="relationship-label">Scoped inventory and local key</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PROXMOX-HOST-MGMT-USES-CONSOLE" data-kind="dependency" data-from="HL-PROXMOX-HOST-MGMT-CONSOLE" data-to="HL-PROXMOX-HOST-MGMT-TARGET"><title>ProxmoxHostManagementReference::Tier 0 Proxmox host management::Enroll public key · read host fingerprint</title><polyline class="relationship-line" points="746,226 746,188 "/>
+<text x="879" y="208" class="relationship-label">Enroll public key · read host fingerprint</text></g>
+</svg>

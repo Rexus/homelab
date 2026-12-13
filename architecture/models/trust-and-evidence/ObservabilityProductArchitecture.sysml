@@ -18,11 +18,23 @@ package ObservabilityProductArchitecture {
     port def WorkloadSignalsInput { in item payload : WorkloadSignals; }
     port def WorkloadSignalsOutput { out item payload : WorkloadSignals; }
 
+    part def GatewayQueueClaim {
+        doc /* StatefulSet PVC for the file-backed sending queues of one gateway replica.
+            Actual claim name, StorageClass and size come from the deployment inputs. */
+    }
+    part def GatewayReplica {
+        ref part queueClaim[1] : GatewayQueueClaim;
+    }
+    part def DataPrepperReplica;
+    part def OpenSearchMember;
+
     part <'HL-OBS-SIGNALS'> 'Approved observability signal paths' {
-        doc /* Sources: stage-08-observability README and the observability_platform collector-
-            config and defaults. Central runtime belongs to Services KaaS. Metrics go to both write
-            endpoints. Tier 0 protected originals retain separate custody and a separately approved
-            projection. */
+        doc /* Selected Services KaaS reference from Stage 08 and the observability_platform
+            role. Metrics go to both write endpoints. Tier 0 originals retain separate custody
+            and a separately approved projection. */
+        doc Binding /* The preflight gates reference capacity floors and odd search membership.
+            The effective IaC counts, claim template, storage inputs and TLS material remain
+            owned by the role configuration. No deployed count or site acceptance is inferred. */
         part <'HL-OBS-SIGNALS-PRODUCERS'> 'Approved producers' {
             doc /* Tier-owned selected metrics, logs and traces. Producer authentication is scoped. */
             port selectedSignalsOut : SelectedSignalsOutput;
@@ -35,15 +47,20 @@ package ObservabilityProductArchitecture {
         }
         ref part <'HL-OBS-SIGNALS-GATEWAY'> 'otel-gateway' : HomelabCapabilityArchitecture::CentralTelemetryIngest =
             HomelabLogicalArchitecture::context.homelab.'Operations and recovery'.'Operational telemetry'.Ingestion {
-            doc /* Two collector replicas with separate queues. Mutual TLS authenticates named
-                producers. */
+            doc /* Mutual TLS authenticates named producers. The reference keeps a file-backed
+                sending queue for each StatefulSet replica. */
+            part <'HL-OBS-SIGNALS-GATEWAY-REPLICAS'> 'Collector replicas'[2..*] : GatewayReplica;
             port selectedSignalsIn : SelectedSignalsInput;
             port approvedProjectionIn : ApprovedProjectionInput;
             port metricSamplesOut : MetricSamplesOutput;
             port logAndTraceRecordsOut : LogAndTraceRecordsOutput;
         }
+        part <'HL-OBS-SIGNALS-GATEWAY-CLAIMS'> 'Separate queue PVCs'[2..*] : GatewayQueueClaim;
+        dependency <'HL-OBS-SIGNALS-GATEWAY-QUEUE'> 'One claim per replica'
+            from 'otel-gateway'::'Collector replicas' to 'Separate queue PVCs';
         part <'HL-OBS-SIGNALS-PREP'> 'data-prepper' {
-            doc /* Two replicas accept the admitted logs and traces over verified TLS. */
+            doc /* Accepts admitted logs and traces over verified TLS. */
+            part <'HL-OBS-SIGNALS-PREP-REPLICAS'> 'Processor replicas'[2..*] : DataPrepperReplica;
             port logAndTraceRecordsIn : LogAndTraceRecordsInput;
             port logAndTraceRecordsOut : LogAndTraceRecordsOutput;
         }
@@ -56,7 +73,8 @@ package ObservabilityProductArchitecture {
             port metricSamplesIn : MetricSamplesInput;
         }
         part <'HL-OBS-SIGNALS-SEARCH'> 'opensearch' {
-            doc /* Three search members. Each member has separate persistent storage. */
+            doc /* Each member has separate persistent storage. The role rejects even counts. */
+            part <'HL-OBS-SIGNALS-SEARCH-MEMBERS'> 'Search members'[3..*] : OpenSearchMember;
             port logAndTraceRecordsIn : LogAndTraceRecordsInput;
         }
         flow <'HL-OBS-SIGNALS-R1'> 'Scoped OTLP / mTLS'
@@ -65,19 +83,35 @@ package ObservabilityProductArchitecture {
         flow <'HL-OBS-SIGNALS-R2'> 'Authorized evidence projection'
             from 'Approved protected copy'.approvedProjectionOut.payload
             to 'otel-gateway'.approvedProjectionIn.payload;
-        flow <'HL-OBS-SIGNALS-R3'> 'Metrics write'
+        flow <'HL-OBS-SIGNALS-R3'> 'Metrics / verified TLS'
             from 'otel-gateway'.metricSamplesOut.payload
             to 'metrics-1'.metricSamplesIn.payload;
-        flow <'HL-OBS-SIGNALS-R4'> 'Second metrics write'
+        flow <'HL-OBS-SIGNALS-R4'> 'Second write / verified TLS'
             from 'otel-gateway'.metricSamplesOut.payload
             to 'metrics-2'.metricSamplesIn.payload;
-        flow <'HL-OBS-SIGNALS-R5'> 'Logs and traces / TLS'
+        flow <'HL-OBS-SIGNALS-R5'> 'Logs/traces / verified TLS'
             from 'otel-gateway'.logAndTraceRecordsOut.payload
             to 'data-prepper'.logAndTraceRecordsIn.payload;
-        flow <'HL-OBS-SIGNALS-R6'> 'Indexed logs and traces'
+        flow <'HL-OBS-SIGNALS-R6'> 'Indexing / verified TLS'
             from 'data-prepper'.logAndTraceRecordsOut.payload
             to 'opensearch'.logAndTraceRecordsIn.payload;
     }
+
+    verification def <'HL-VC-KAAS-SIGNAL-PATHS'> assessKubernetesSignalPaths {
+        subject paths : Parts::Part = 'Approved observability signal paths';
+        objective { doc /* Check one separately bound persistent queue claim per gateway replica,
+            both metrics writes, source-scoped OTLP and verified TLS through the central
+            processing and search path. Confirm reference floors and odd search membership. */ }
+        doc Method /* Planned. Inspect the selected role inputs and pinned chart render. Reuse
+            tests/test_tier_observability_platform.py for dual exporters, native StatefulSet
+            claim templates, gateway mounts and CA-verified indexing. Check effective Pods,
+            bound PVC identities and failure-domain placement at the site. With approved test
+            signals, compare both metric stores and the scoped search index, reject a wrong
+            source identity or backend CA, then exercise queue retention and replay after a
+            temporary backend outage. No deployed outcome is recorded here. */
+    }
+    dependency <'HL-OBS-KAAS-VERIFY-SIGNAL-PATHS'> 'Adds signal path qualification'
+        from ObservabilityDeploymentProfiles::assessServicesKaasObservability to assessKubernetesSignalPaths;
 
     part <'HL-OBS-READ'> 'Observability reader authorization' {
         doc /* Sources: stage-08-observability query contract and observability_platform defaults.
@@ -143,50 +177,151 @@ package ObservabilityProductArchitecture {
             from 'netdata-metrics' to 'netdata-1';
     }
 
-    part <'HL-OBS-LAB'> 'Lab scoped telemetry export' {
-        doc /* Sources: stage-10-lab-environments step-5b and the workload Collector deployment. The
-            example identities are lab-demo and lab-app. Queue volumes are per replica. App logs and
-            traces, and infrastructure metrics, need independently approved producer identities. */
-        part <'HL-OBS-LAB-APP'> 'lab-app' {
-            doc /* Application example in lab-demo. Exports only enrolled signals. */
-            port workloadSignalsOut : WorkloadSignalsOutput;
-        }
-        part <'HL-OBS-LAB-SVC'> 'otel-agent Service' {
-            doc /* Namespace-local OTLP/gRPC entry point. */
-            port workloadSignalsIn : WorkloadSignalsInput;
-            port workloadSignalsOut : WorkloadSignalsOutput;
-        }
-        part <'HL-OBS-LAB-AGENT0'> 'otel-agent-0' {
-            doc /* Collector replica with its own persistent queue. */
-            port workloadSignalsIn : WorkloadSignalsInput;
-            port workloadSignalsOut : WorkloadSignalsOutput;
-        }
-        part <'HL-OBS-LAB-AGENT1'> 'otel-agent-1' {
-            doc /* Collector replica with its own persistent queue. */
-            port workloadSignalsIn : WorkloadSignalsInput;
-            port workloadSignalsOut : WorkloadSignalsOutput;
-        }
-        ref part <'HL-OBS-LAB-GATEWAY'> 'otel-gateway' : HomelabCapabilityArchitecture::CentralTelemetryIngest =
-            'Approved observability signal paths'.'otel-gateway' {
-            doc /* Tier 1 enforces scoped producer credentials. */
-            port workloadSignalsIn : WorkloadSignalsInput;
-        }
-        flow <'HL-OBS-LAB-R1'> 'Namespace OTLP/gRPC'
-            from 'lab-app'.workloadSignalsOut.payload
-            to 'otel-agent Service'.workloadSignalsIn.payload;
-        flow <'HL-OBS-LAB-R2'> 'Collector target 0'
-            from 'otel-agent Service'.workloadSignalsOut.payload
-            to 'otel-agent-0'.workloadSignalsIn.payload;
-        flow <'HL-OBS-LAB-R3'> 'Collector target 1'
-            from 'otel-agent Service'.workloadSignalsOut.payload
-            to 'otel-agent-1'.workloadSignalsIn.payload;
-        flow <'HL-OBS-LAB-R4'> 'Replica 0 scoped mTLS'
-            from 'otel-agent-0'.workloadSignalsOut.payload
-            to 'otel-gateway'.workloadSignalsIn.payload;
-        flow <'HL-OBS-LAB-R5'> 'Replica 1 scoped mTLS'
-            from 'otel-agent-1'.workloadSignalsOut.payload
-            to 'otel-gateway'.workloadSignalsIn.payload;
+    part def LabTelemetryPlacement;
+    part def CollectorQueueClaim;
+    part def CollectorClientSecret;
+
+    action def CollectorRoutingDecision {
+        in attribute connectionAdmitted : ScalarValues::Boolean;
+        in attribute selectedBackendCount : ScalarValues::Integer;
+        in attribute selectedBackendsEligible : ScalarValues::Boolean;
+        out attribute conforms : ScalarValues::Boolean =
+            if (connectionAdmitted) ? (selectedBackendCount == 1 and selectedBackendsEligible)
+            else selectedBackendCount == 0;
+        doc /* Specify the permitted outcome of one new connection-routing decision. A new connection can select another
+            eligible backend. This does not describe exactly-once delivery or durable acknowledgement. */
     }
+
+    part <'HL-OBS-LAB'> 'Lab scoped telemetry export' : LabTelemetryPlacement {
+        doc /* Selected Stage 10 example for the existing Lab and Services KaaS runtimes.
+            Stage 10 Step 5b, the workload_telemetry input example and role own namespace,
+            endpoint, storage class and policy input values. This is not a commissioned inventory. */
+
+        part <'HL-OBS-LAB-NAMESPACE'> 'lab-demo' {
+            doc /* Existing application namespace in the selected Stage 10 example. The
+                workload_telemetry recipe adds a collector, policies and selected references. */
+            ref part <'HL-OBS-LAB-APP'> 'lab-app' : Parts::Part =
+                HomelabAccessProductArchitecture::'Private lab application reference'.'lab-app Deployment' {
+                doc /* SDK instrumentation prerequisite. The application owns instrumentation and
+                    emits only enrolled operational signals. */
+                port workloadSignalsOut : WorkloadSignalsOutput;
+            }
+            ref part <'HL-OBS-LAB-NAMESPACE-CONTROLS'> 'Namespace controls' : Parts::Part =
+                HomelabAccessProductArchitecture::'Private lab application reference'.'Namespace controls';
+            part <'HL-OBS-LAB-SVC'> 'otel-agent Service' {
+                doc /* Namespace-local OTLP/gRPC entry point. The two target paths are alternatives
+                    for a new connection. An admitted submission uses the eligible replica
+                    selected for its connection and that replica's queue. */
+                perform action <'HL-FN-LAB-TELEMETRY-TARGET'> routeCollectorConnection : CollectorRoutingDecision;
+                port workloadSignalsIn : WorkloadSignalsInput;
+                port workloadSignalsOut : WorkloadSignalsOutput;
+            }
+            part <'HL-OBS-LAB-STATEFULSET'> 'otel-agent / StatefulSet' {
+                doc /* The selected chart recipe sets StatefulSet mode and the two example ordinals.
+                    The StatefulSet controls the Pod lifecycle. It creates a distinct claim for each ordinal. */
+            }
+            part <'HL-OBS-LAB-AGENT0'> 'otel-agent-0' {
+                port workloadSignalsIn : WorkloadSignalsInput;
+                port workloadSignalsOut : WorkloadSignalsOutput;
+            }
+            part <'HL-OBS-LAB-AGENT1'> 'otel-agent-1' {
+                port workloadSignalsIn : WorkloadSignalsInput;
+                port workloadSignalsOut : WorkloadSignalsOutput;
+            }
+            part <'HL-OBS-LAB-QUEUE0'> 'queue PVC · otel-agent-0' : CollectorQueueClaim;
+            part <'HL-OBS-LAB-QUEUE1'> 'queue PVC · otel-agent-1' : CollectorQueueClaim;
+            part <'HL-OBS-LAB-METRICS-SECRET'> 'otel-agent-metrics-client' : CollectorClientSecret;
+            part <'HL-OBS-LAB-APPLICATION-SECRET'> 'otel-agent-application-client' : CollectorClientSecret;
+
+            dependency <'HL-OBS-LAB-CONTROLLER0'> 'StatefulSet manages Pod 0'
+                from 'otel-agent-0' to 'otel-agent / StatefulSet';
+            dependency <'HL-OBS-LAB-CONTROLLER1'> 'StatefulSet manages Pod 1'
+                from 'otel-agent-1' to 'otel-agent / StatefulSet';
+            dependency <'HL-OBS-LAB-STORAGE0'> 'Mounts queue 0'
+                from 'otel-agent-0' to 'queue PVC · otel-agent-0';
+            dependency <'HL-OBS-LAB-STORAGE1'> 'Mounts queue 1'
+                from 'otel-agent-1' to 'queue PVC · otel-agent-1';
+            dependency <'HL-OBS-LAB-METRICS-CREDENTIAL'> 'Exporter mounts metrics credentials'
+                from 'otel-agent / StatefulSet' to 'otel-agent-metrics-client';
+            dependency <'HL-OBS-LAB-APPLICATION-CREDENTIAL'> 'Exporter mounts application credentials'
+                from 'otel-agent / StatefulSet' to 'otel-agent-application-client';
+
+            ref part <'HL-OBS-LAB-GATEWAY'> 'otel-gateway' : HomelabCapabilityArchitecture::CentralTelemetryIngest =
+                'Approved observability signal paths'.'otel-gateway' {
+                doc /* Reference to existing private Tier 1 ingress, outside the Lab runtime. Metrics and
+                    application listeners have separately scoped producer credentials. */
+                port workloadSignalsIn : WorkloadSignalsInput;
+                port 'Metrics TLS endpoint' : MetricSamplesInput;
+                port 'Application TLS endpoint' : LogAndTraceRecordsInput;
+            }
+            flow <'HL-OBS-LAB-R1'> 'Namespace OTLP/gRPC'
+                from 'lab-app'.workloadSignalsOut.payload
+                to 'otel-agent Service'.workloadSignalsIn.payload;
+            flow <'HL-OBS-LAB-R2'> 'Collector target 0'
+                from 'otel-agent Service'.workloadSignalsOut.payload
+                to 'otel-agent-0'.workloadSignalsIn.payload;
+            flow <'HL-OBS-LAB-R3'> 'Collector target 1'
+                from 'otel-agent Service'.workloadSignalsOut.payload
+                to 'otel-agent-1'.workloadSignalsIn.payload;
+            flow <'HL-OBS-LAB-R4'> 'Replica 0 scoped mTLS'
+                from 'otel-agent-0'.workloadSignalsOut.payload
+                to 'otel-gateway'.workloadSignalsIn.payload;
+            flow <'HL-OBS-LAB-R5'> 'Replica 1 scoped mTLS'
+                from 'otel-agent-1'.workloadSignalsOut.payload
+                to 'otel-gateway'.workloadSignalsIn.payload;
+        }
+
+        satisfy scopedWorkloadHandoff;
+        allocation <'HL-ALLOC-LAB-TELEMETRY-NAMESPACE'> allocate
+            'lab-demo' to HomelabLogicalArchitecture::context.homelab.'Lab KaaS';
+        dependency <'HL-OBS-LAB-SERVICES-RUNTIME'> 'Uses existing Services KaaS ingestion'
+            from 'lab-demo'::'otel-gateway' to ObservabilityDeploymentProfiles::'Services KaaS observability';
+        dependency <'HL-OBS-LAB-LOCAL-NETWORK-POLICY'> 'Requires namespace network enforcement'
+            from 'lab-demo'::'otel-agent Service' to 'lab-demo'::'Namespace controls';
+        dependency <'HL-OBS-LAB-METRICS-LISTENER'> 'Requires the selected metrics intake'
+            from 'lab-demo'::'otel-agent / StatefulSet' to 'lab-demo'::'otel-gateway'::'Metrics TLS endpoint';
+        dependency <'HL-OBS-LAB-APPLICATION-LISTENER'> 'Requires the selected application intake'
+            from 'lab-demo'::'otel-agent / StatefulSet' to 'lab-demo'::'otel-gateway'::'Application TLS endpoint';
+        dependency <'HL-OBS-LAB-TLS-CHECK'> 'Verify the private gateway peer'
+            from 'lab-demo'::'otel-agent / StatefulSet' to HomelabRuntimeTrust::runtimeTrust::verifyServicePeer;
+    }
+
+    requirement <'HL-REQ-LAB-TELEMETRY-HANDOFF'> scopedWorkloadHandoff : SYSMOD::ExtendedRequirement {
+        subject placement : LabTelemetryPlacement;
+        require constraint {
+            doc /* The namespace Service shall select one eligible Collector replica per admitted connection.
+                The selected Collector shall buffer accepted signals in its own persistent queue and export
+                metrics and application signals over their separately authenticated Tier 1 paths.
+                A reconnect can select a different eligible Collector. */
+        }
+        doc Provenance /* Stage 10 Step 5b expected outcome, rollout and verification sections.
+            The scoped path transports operational signals. Protected security evidence keeps its
+            independently accepted Tier 0 route. */
+    }
+    dependency <'HL-OBS-LAB-ENVIRONMENT-SCENARIO'> 'Operational diagnostics for the selected Lab environment'
+        from 'Lab scoped telemetry export' to HomelabLabEnvironmentSpecification::useIsolatedLab;
+    dependency <'HL-OBS-LAB-TARGET-CONTRACT'> 'One eligible backend per admitted Service connection'
+        from 'Lab scoped telemetry export'::'lab-demo'::'otel-agent Service'::routeCollectorConnection
+        to scopedWorkloadHandoff;
+
+    verification def <'HL-VC-LAB-TELEMETRY-HANDOFF'> assessScopedWorkloadHandoff {
+        subject placement : LabTelemetryPlacement = 'Lab scoped telemetry export';
+        objective { verify scopedWorkloadHandoff; }
+        doc Method /* Planned. Inspect the pinned rendered chart and policies for the namespace
+            Service, its selected replicas, their distinct bound claims and per-signal credential
+            references. On an isolated commissioned profile, use a uniquely correlated emission
+            with retry disabled for that observation. Follow the selected connection and queue.
+            Exercise both eligible targets on separate connections,
+            then deny a cross-namespace source or an ineligible target. Disable the selected
+            gateway, inspect per-replica queue buffering, restore the gateway and observe accepted
+            exports. Try wrong-scope credentials for each listener. Repeat any separately accepted
+            reconnect behavior under its own criterion. A gateway response is not proof of
+            destination retention. No execution result is recorded. */
+    }
+    dependency <'HL-OBS-LAB-ACCEPTANCE-PROFILE'> 'Qualifies the referenced Tier 1 gateway profile'
+        from assessScopedWorkloadHandoff to ObservabilityDeploymentProfiles::assessServicesKaasObservability;
+    dependency <'HL-OBS-LAB-EVIDENCE-AUTHORITY'> 'Keeps protected originals on the separate accepted route'
+        from assessScopedWorkloadHandoff to HomelabTrustAndEvidenceVerification::assessEvidenceAuthority;
 
     part <'HL-OBS-TIER0'> 'Approved Tier 0 telemetry exports' {
         doc /* Sources: stage-08-observability steps 13 and 14b. The reference metric bridge and

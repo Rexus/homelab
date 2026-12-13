@@ -9,19 +9,30 @@ The [native network-admission requirement](../../../../architecture/models/platf
 for UniFi rules. This setup example describes zone membership; the procedure applies a
 new-connection permission only after approving the exact source, destination and listener.
 
+
+[![Independent control and separate client and Proxmox commissioning paths](../../../../architecture/generated/platform/FoundationNetworkCommissioning.svg)](../../../../architecture/generated/platform/FoundationNetworkCommissioning.svg)
+
+**Design view:** *Figure: A privileged local workstation uses independent gateway control. Tier 0 prepares separate paths for ordinary wired clients, optional access points and explicitly tagged Proxmox uplinks. Proxmox retains host management. The site can select UniFi or a qualified equivalent.*
+In SkyView, open [FoundationNetworkCommissioning.sysml](../../../../architecture/models/platform/networking/FoundationNetworkCommissioning.sysml)
+and select **Foundation network | Commissioning paths**.
+
 <a id="reference-unifi-zone-firewall"></a>
 
-| Scope | Named elements |
-| --- | --- |
-| Ungrouped | Local privileged · workstation<br>Gateway / independent · Network application<br>Adopted switch · Optional APs<br>Proxmox management · Guest trunks<br>Separate ordinary-client · networks |
+```mermaid
+%%{init: {"theme":"base","flowchart":{"nodeSpacing":20,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":4,"bottom":12}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
+flowchart TB
+  Admin["Local privileged<br/>workstation"] --> Controller["Gateway / independent<br/>Network application"]
+  Controller --> Switch["Adopted switch<br/>Optional APs"]
+  Switch --> Hosts["Proxmox management<br/>Guest trunks"]
+  Switch --> Clients["Separate ordinary-client<br/>networks"]
+  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
+  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
+  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
+  class Admin,Clients actor
+  class Controller,Switch,Hosts control
+```
 
-| From | Relationship | To |
-| --- | --- | --- |
-| Local privileged · workstation | → | Gateway / independent · Network application |
-| Gateway / independent · Network application | → | Adopted switch · Optional APs |
-| Adopted switch · Optional APs | → | Proxmox management · Guest trunks<br>Separate ordinary-client · networks |
-
-**Manual:** **Reference 1. Network commissioning path.** Controller adoption precedes switch-port and
+**Manual:** **Figure 1: Network commissioning path.** Controller adoption precedes switch-port and
 VLAN/firewall configuration, establishing the host and client attachments used below.
 The [network inputs](../../../../shared/config/platform.tfvars) are references consumed by guest IaC,
 not a UniFi controller or switch installer. Ordinary clients remain Tier 2 / Edge;
@@ -90,6 +101,12 @@ Follow the commissioning path in [Figure 1](#figure-1-network-commissioning-path
 Native traffic on an intentional client access port is not the same as an accidental
 native VLAN on a server trunk. Do not copy a tagged-only server profile onto the
 only current controller or workstation path without a tested cutover.
+
+[![Foundation commissioning and verification sequence](../../../../architecture/generated/platform/FoundationNetworkCommissioningOrder.svg)](../../../../architecture/generated/platform/FoundationNetworkCommissioningOrder.svg)
+
+**Design view:** *Figure: Establish gateway control, prepare managed devices, and then prepare the networks and ports. Assign zones and scope the rules before verifying and retaining evidence.*
+In SkyView, open [FoundationNetworkCommissioning.sysml](../../../../architecture/models/platform/networking/FoundationNetworkCommissioning.sysml)
+and select **Foundation network | Commissioning and verification order**.
 
 <a id="map-the-architecture"></a>
 

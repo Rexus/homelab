@@ -54,6 +54,16 @@ and pinned repository identity before every write; failed mounts cannot fall bac
 4. Leave media disabled without that authorized view. Accepting transport alone does not
    establish complete NetBox recovery.
 
+<a id="figure-netbox-paired-recovery"></a>
+
+[![NetBox database and media sources, separately retained points, and isolated paired restore](../../../../architecture/generated/control-services/NetBoxPairedRecovery.svg)](../../../../architecture/generated/control-services/NetBoxPairedRecovery.svg)
+
+*NetBox uses separate database block storage and shared RWX media. The recovery plan names
+an accepted database set and a compatible media snapshot. Verify the isolated database and restored
+media together before authorizing application cutover.*
+In SkyView, open [ControlApplicationsReference.sysml](../../../../architecture/models/control-services/ControlApplicationsReference.sysml)
+and select **Control | NetBox database and media recovery**.
+
 <a id="commission-snapshot-authentication"></a>
 
 ## How to authorize scheduled Vault snapshots?

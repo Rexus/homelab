@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1730 782" role="img" aria-labelledby="title" data-view-id="lab-runtime-profiles">
+<title id="title">Lab | Independent workload deployment roots</title>
+<metadata>renderer=skyview-svg-12; source-sha256=1c22c74b27f4e0609cbbf28f57e8d32d844e7476754dc88c10b8e6dcdfd92586; view-sha256=0121a32de199bbf145aa4bcb8048352ffec300a4c6a570e6db403d5f64050edd</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1730" height="782" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="tier2" data-boundary-kind="group" data-parent=""><title>Layout annotation: Tier 2  |  Retains capacity, deployment inputs and each root’s state</title>
+<rect x="24" y="63" width="1680" height="531" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="864" y="86" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 2  |  Retains capacity, deployment inputs and each root’s state</text></g>
+<g data-model="HL-LAB-DIRECT-GUESTS" data-parent="tier2"><title>HomelabLabEnvironmentSpecification::LabDeploymentReference::Linux VM and LXC root</title>
+<g transform="translate(56 120)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 586 445" width="586" height="445"><title>HomelabLabEnvironmentSpecification::LabDeploymentReference::Linux VM and LXC root</title><rect class="diagram-card-paper" x=".75" y=".75" width="584.5" height="443.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H581.5 A3 3 0 0 1 584.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="584.5" height="443.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Linux VM and LXC root</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">[0..1]</text></svg></g></g>
+<g data-model="HL-LAB-DIRECT-STATE" data-parent="HL-LAB-DIRECT-GUESTS"><title>HomelabLabEnvironmentSpecification::LabDeploymentReference::Linux VM and LXC root::Original Linux guest root state</title>
+<g transform="translate(83 199)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 80" width="245" height="80"><title>HomelabLabEnvironmentSpecification::LabDeploymentReference::Linux VM and LXC root::Original Linux guest root state</title><rect class="diagram-card-outline" x=".75" y=".75" width="243.5" height="78.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Original Linux guest root</text><text x="12" y="56" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">state</text><text x="12" y="71" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: OriginalLabRootState</text></svg></g></g>
+<g data-model="HL-LAB-VM-EXAMPLE" data-parent="HL-LAB-DIRECT-GUESTS"><title>HomelabLabEnvironmentSpecification::LabDeploymentReference::Linux VM and LXC root::lab-1 · Linux VM</title>
+<g transform="translate(350 301)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 228 88" width="228" height="88"><title>HomelabLabEnvironmentSpecification::LabDeploymentReference::Linux VM and LXC root::lab-1 · Linux VM</title><rect class="diagram-card-outline" x=".75" y=".75" width="226.5" height="86.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">lab-1 · Linux VM</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">PlatformProductArchitecture::Li…</text></svg></g></g>
+<g data-model="HL-LAB-LXC-EXAMPLE" data-parent="HL-LAB-DIRECT-GUESTS"><title>HomelabLabEnvironmentSpecification::LabDeploymentReference::Linux VM and LXC root::util-1 · Proxmox LXC</title>
+<g transform="translate(350 434)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 228 88" width="228" height="88"><title>HomelabLabEnvironmentSpecification::LabDeploymentReference::Linux VM and LXC root::util-1 · Proxmox LXC</title><rect class="diagram-card-paper" x=".75" y=".75" width="226.5" height="86.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H223.5 A3 3 0 0 1 226.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="226.5" height="86.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">util-1 · Proxmox LXC</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: LabProxmoxLxcGuest[0..1]</text><path d="M1 59 H227" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text></svg></g></g>
+<g data-model="HL-LAB-EXAMPLE-APPLICATION-NET" data-parent="tier2"><title>HomelabLabEnvironmentSpecification::LabDeploymentReference::Linux VM and LXC root::Application services example network</title>
+<g transform="translate(669 355)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 103" width="210" height="103"><title>HomelabLabEnvironmentSpecification::LabDeploymentReference::Linux VM and LXC root::Application services example network</title><rect class="diagram-card-outline" x=".75" y=".75" width="208.5" height="101.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Application services</text><text x="12" y="56" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">example network</text><text x="12" y="71" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="86" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">PlatformNetworkArchitecture:…</text><rect class="diagram-card-port" data-diagram-port="HomelabLabEnvironmentSpecification::LabDeploymentReference::Linux VM and LXC root::Application services example network::guests" x="1" y="49" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabLabEnvironmentSpecification::LabDeploymentReference::Linux VM and LXC root::Application services example network::guests" x="204" y="49" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-LAB-TALOS-ROOT" data-parent="tier2"><title>HomelabLabEnvironmentSpecification::LabDeploymentReference::Talos Kubernetes root</title>
+<g transform="translate(904 120)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 538 445" width="538" height="445"><title>HomelabLabEnvironmentSpecification::LabDeploymentReference::Talos Kubernetes root</title><rect class="diagram-card-paper" x=".75" y=".75" width="536.5" height="443.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H533.5 A3 3 0 0 1 536.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="536.5" height="443.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Talos Kubernetes root</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">[0..1]</text></svg></g></g>
+<g data-model="HL-LAB-TALOS-STATE" data-parent="HL-LAB-TALOS-ROOT"><title>HomelabLabEnvironmentSpecification::LabDeploymentReference::Talos Kubernetes root::Original Talos root state</title>
+<g transform="translate(933 199)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 80" width="248" height="80"><title>HomelabLabEnvironmentSpecification::LabDeploymentReference::Talos Kubernetes root::Original Talos root state</title><rect class="diagram-card-outline" x=".75" y=".75" width="246.5" height="78.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Original Talos root state</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: OriginalLabRootState</text></svg></g></g>
+<g data-model="HL-LAB-RUNTIME-KAAS" data-parent="HL-LAB-TALOS-ROOT"><title>HomelabLabEnvironmentSpecification::LabDeploymentReference::Talos Kubernetes root::Lab KaaS</title>
+<g transform="translate(930 353)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 155 105" width="155" height="105"><title>HomelabLabEnvironmentSpecification::LabDeploymentReference::Talos Kubernetes root::Lab KaaS</title><rect class="diagram-card-paper" x=".75" y=".75" width="153.5" height="103.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 73.25 V3 A3 3 0 0 1 3 0 H150.5 A3 3 0 0 1 153.5 3 V73.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="153.5" height="103.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Lab KaaS</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">HomelabLogicalArchi…</text><path d="M1 74 H154" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="88" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="102" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">controlPlaneMemberCou…</text><rect class="diagram-card-port" data-diagram-port="HomelabLogicalArchitecture::KubernetesService::api" x="1" y="50" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabLogicalArchitecture::KubernetesService::api" x="149" y="50" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-LAB-RUNTIME-TALOS" data-parent="HL-LAB-TALOS-ROOT"><title>HomelabLabEnvironmentSpecification::LabDeploymentReference::Talos Kubernetes root::Existing Lab Talos reference runtime</title>
+<g transform="translate(1129 353)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 231 105" width="231" height="105"><title>HomelabLabEnvironmentSpecification::LabDeploymentReference::Talos Kubernetes root::Existing Lab Talos reference runtime</title><rect class="diagram-card-outline" x=".75" y=".75" width="229.5" height="103.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Existing Lab Talos</text><text x="12" y="56" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">reference runtime</text><text x="12" y="71" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="86" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">TalosKaasMemberRealization::Talo…</text></svg></g></g>
+<g data-model="HL-LAB-RUNTIME-WORKLOAD-NET" data-parent="tier2"><title>HomelabLabEnvironmentSpecification::LabDeploymentReference::Talos Kubernetes root::Lab workload network</title>
+<g transform="translate(1481 353)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 198 105" width="198" height="105"><title>HomelabLabEnvironmentSpecification::LabDeploymentReference::Talos Kubernetes root::Lab workload network</title><rect class="diagram-card-paper" x=".75" y=".75" width="196.5" height="103.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 73.25 V3 A3 3 0 0 1 3 0 H193.5 A3 3 0 0 1 196.5 3 V73.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="196.5" height="103.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Lab workload network</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">PlatformNetworkArchitectur…</text><path d="M1 74 H197" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="88" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="102" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">inputKey : String[0..1]</text><rect class="diagram-card-port" data-diagram-port="PlatformNetworkArchitecture::GuestNetworkSegment::guests" x="1" y="50" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="PlatformNetworkArchitecture::GuestNetworkSegment::guests" x="192" y="50" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-boundary="tier0" data-boundary-kind="group" data-parent=""><title>Layout annotation: Tier 0  |  Authorized execution</title>
+<rect x="34" y="638" width="1660" height="112" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="864" y="661" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 0  |  Authorized execution</text></g>
+<g data-model="HL-LAB-RUNTIME-TIER0" data-parent="tier0"><title>HomelabLabEnvironmentSpecification::LabDeploymentReference::Tier 0 infrastructure control</title>
+<g transform="translate(728 674)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 64" width="288" height="64"><title>HomelabLabEnvironmentSpecification::LabDeploymentReference::Tier 0 infrastructure control</title><rect class="diagram-card-outline" x=".75" y=".75" width="286.5" height="62.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Tier 0 infrastructure control</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-LAB-VM-EXAMPLE-LINK" data-kind="connection" data-from="HL-LAB-VM-EXAMPLE" data-to="HL-LAB-EXAMPLE-APPLICATION-NET"><title>HomelabLabEnvironmentSpecification::LabDeploymentReference::Linux VM and LXC root::VM NIC to the example network</title><polyline class="relationship-line" points="578,345 623,345 623,406.5 669,406.5 "/>
+<text x="463" y="293" class="relationship-label">VM NIC to the example network · lab-1 · Linux VM.VirtIO NIC.attachment</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-LAB-LXC-EXAMPLE-LINK" data-kind="connection" data-from="HL-LAB-LXC-EXAMPLE" data-to="HL-LAB-EXAMPLE-APPLICATION-NET"><title>HomelabLabEnvironmentSpecification::LabDeploymentReference::Linux VM and LXC root::LXC eth0 to the example network</title><polyline class="relationship-line" points="578,477 662,477 662,406.5 669,406.5 "/>
+<path class="relationship-label-leader" d="M578 477 L478.8943089430894 530"/>
+<text x="463" y="542" class="relationship-label">LXC eth0 to the example network · util-1 · Proxmox LXC.eth0.attachment</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-LAB-KAAS-TALOS-REALIZATION" data-kind="dependency" data-from="HL-LAB-RUNTIME-KAAS" data-to="HL-LAB-RUNTIME-TALOS"><title>HomelabLabEnvironmentSpecification::LabDeploymentReference::Talos Kubernetes root::Uses existing Talos guest realization</title><polyline class="relationship-line" points="1085,403 1129,403 "/>
+<text x="1107" y="333" class="relationship-label">Uses existing Talos guest realization</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-LAB-KAAS-EXAMPLE-NET" data-kind="dependency" data-from="HL-LAB-RUNTIME-TALOS" data-to="HL-LAB-RUNTIME-WORKLOAD-NET"><title>HomelabLabEnvironmentSpecification::LabDeploymentReference::Talos Kubernetes root::Existing isolated workload attachment</title><polyline class="relationship-line" points="1360,403 1481,403 "/>
+<text x="1416" y="333" class="relationship-label">Existing isolated workload attachment</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-LAB-DIRECT-AUTHORITY" data-kind="dependency" data-from="HL-LAB-DIRECT-GUESTS" data-to="HL-LAB-RUNTIME-TIER0"><title>HomelabLabEnvironmentSpecification::LabDeploymentReference::Uses protected execution</title><polyline class="relationship-line" points="338,565 338,705 728,705 "/>
+<text x="522" y="685" class="relationship-label">Uses protected execution</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-LAB-TALOS-AUTHORITY" data-kind="dependency" data-from="HL-LAB-TALOS-ROOT" data-to="HL-LAB-RUNTIME-TIER0"><title>HomelabLabEnvironmentSpecification::LabDeploymentReference::Uses protected operator execution</title><polyline class="relationship-line" points="1198,565 1198,705 1016,705 "/>
+<text x="1189" y="685" class="relationship-label">Uses protected operator execution</text></g>
+</svg>

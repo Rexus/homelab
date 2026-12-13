@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1460 728" role="img" aria-labelledby="title" data-view-id="published-tls-qualification">
+<title id="title">Public edge | Qualify both TLS hops and signature paths</title>
+<metadata>renderer=skyview-svg-12; source-sha256=e0631589de6d20c202edeaa2de4eaa9b7ef4702f549921382508d88a81c5fddc; view-sha256=f5cf5f28e5f04fcb623890e269c19ffb17bd8c136daf5fbaad015e48005e8a9d</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1460" height="728" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="listener" data-boundary-kind="group" data-parent=""><title>Layout annotation: Hop A · client to public listener</title>
+<rect x="28" y="45" width="1400" height="302" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="728" y="68" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Hop A · client to public listener</text></g>
+<g data-model="HL-TLS-MIGRATION-CLIENT" data-parent="listener"><title>PublishedTlsQualification::Published TLS qualification scope::Published service client</title>
+<g transform="translate(72 114)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 75" width="250" height="75"><title>PublishedTlsQualification::Published TLS qualification scope::Published service client</title><rect class="diagram-card-outline" x=".75" y=".75" width="248.5" height="73.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Published service client</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ExternalClients</text></svg></g></g>
+<g data-model="HL-TLS-MIGRATION-FRONTEND" data-parent="listener"><title>PublishedTlsQualification::Published TLS qualification scope::Hop A · client to edge</title>
+<g transform="translate(509 92)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 305 128" width="305" height="128"><title>PublishedTlsQualification::Published TLS qualification scope::Hop A · client to edge</title><rect class="diagram-card-paper" x=".75" y=".75" width="303.5" height="126.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H300.5 A3 3 0 0 1 303.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="303.5" height="126.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Hop A · client to edge</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: TlsHopQualification</text><path d="M1 59 H304" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">negotiatedGroup : String</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">tlsVersion : String</text><text x="12" y="115" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">fallbackPolicyAccepted : Boolean</text></svg></g></g>
+<g data-model="HL-TLS-MIGRATION-LISTENER" data-parent="listener"><title>PublishedTlsQualification::Published TLS qualification scope::Public listener VIP</title>
+<g transform="translate(1115 114)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 254 75" width="254" height="75"><title>PublishedTlsQualification::Published TLS qualification scope::Public listener VIP</title><rect class="diagram-card-outline" x=".75" y=".75" width="252.5" height="73.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Public listener VIP</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: EdgeListenerVip</text><rect class="diagram-card-port" data-diagram-port="HomelabAccessProductArchitecture::EdgeListenerVip::frontend" x="1" y="24.166666666666668" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabAccessProductArchitecture::EdgeListenerVip::frontend" x="248" y="24.166666666666668" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabAccessProductArchitecture::EdgeListenerVip::activeMember" x="1" y="45.833333333333336" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabAccessProductArchitecture::EdgeListenerVip::activeMember" x="248" y="45.833333333333336" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-TLS-MIGRATION-EDGE-CHAIN" data-parent="listener"><title>PublishedTlsQualification::Published TLS qualification scope::Public listener certificate chain</title>
+<g transform="translate(1090 225)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 303 107" width="303" height="107"><title>PublishedTlsQualification::Published TLS qualification scope::Public listener certificate chain</title><rect class="diagram-card-paper" x=".75" y=".75" width="301.5" height="105.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H298.5 A3 3 0 0 1 301.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="301.5" height="105.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Public listener certificate chain</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: CertificateSignatureQualification</text><path d="M1 59 H302" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">chainProfileAccepted : Boolean</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">chainIdentity : String</text></svg></g></g>
+<g data-boundary="origin" data-boundary-kind="group" data-parent=""><title>Layout annotation: Hop B · active edge member to approved origin</title>
+<rect x="28" y="389" width="1400" height="302" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="728" y="412" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Hop B · active edge member to approved origin</text></g>
+<g data-model="HL-TLS-MIGRATION-EDGE" data-parent="origin"><title>PublishedTlsQualification::Published TLS qualification scope::Selected edge member</title>
+<g transform="translate(72 458)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 75" width="250" height="75"><title>PublishedTlsQualification::Published TLS qualification scope::Selected edge member</title><rect class="diagram-card-outline" x=".75" y=".75" width="248.5" height="73.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Selected edge member</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ReferenceEdgeMember</text><rect class="diagram-card-port" data-diagram-port="HomelabAccessProductArchitecture::ReferenceEdgeMember::listen" x="1" y="24.166666666666668" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabAccessProductArchitecture::ReferenceEdgeMember::listen" x="244" y="24.166666666666668" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabAccessProductArchitecture::ReferenceEdgeMember::origin" x="1" y="45.833333333333336" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabAccessProductArchitecture::ReferenceEdgeMember::origin" x="244" y="45.833333333333336" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-TLS-MIGRATION-BACKEND" data-parent="origin"><title>PublishedTlsQualification::Published TLS qualification scope::Hop B · edge to origin</title>
+<g transform="translate(509 436)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 305 128" width="305" height="128"><title>PublishedTlsQualification::Published TLS qualification scope::Hop B · edge to origin</title><rect class="diagram-card-paper" x=".75" y=".75" width="303.5" height="126.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H300.5 A3 3 0 0 1 303.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="303.5" height="126.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Hop B · edge to origin</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: TlsHopQualification</text><path d="M1 59 H304" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">negotiatedGroup : String</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">tlsVersion : String</text><text x="12" y="115" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">fallbackPolicyAccepted : Boolean</text></svg></g></g>
+<g data-model="HL-TLS-MIGRATION-ORIGIN" data-parent="origin"><title>PublishedTlsQualification::Published TLS qualification scope::Approved origin</title>
+<g transform="translate(1115 458)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 254 75" width="254" height="75"><title>PublishedTlsQualification::Published TLS qualification scope::Approved origin</title><rect class="diagram-card-outline" x=".75" y=".75" width="252.5" height="73.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved origin</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ApplicationService[0..1]</text></svg></g></g>
+<g data-model="HL-TLS-MIGRATION-ORIGIN-CHAIN" data-parent="origin"><title>PublishedTlsQualification::Published TLS qualification scope::Origin certificate chain</title>
+<g transform="translate(1090 569)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 303 107" width="303" height="107"><title>PublishedTlsQualification::Published TLS qualification scope::Origin certificate chain</title><rect class="diagram-card-paper" x=".75" y=".75" width="301.5" height="105.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H298.5 A3 3 0 0 1 301.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="301.5" height="105.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Origin certificate chain</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: CertificateSignatureQualification</text><path d="M1 59 H302" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">chainProfileAccepted : Boolean</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">chainIdentity : String</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TLS-MIGRATION-FRONTEND-CLIENT" data-kind="dependency" data-from="HL-TLS-MIGRATION-FRONTEND" data-to="HL-TLS-MIGRATION-CLIENT"><title>PublishedTlsQualification::Published TLS qualification scope::Observe exact client</title><polyline class="relationship-line" points="509,151 322,151 "/>
+<text x="414" y="131" class="relationship-label">Observe exact client</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TLS-MIGRATION-FRONTEND-LISTENER" data-kind="dependency" data-from="HL-TLS-MIGRATION-FRONTEND" data-to="HL-TLS-MIGRATION-LISTENER"><title>PublishedTlsQualification::Published TLS qualification scope::Observe the selected listener path</title><polyline class="relationship-line" points="814,151 1115,151 "/>
+<text x="965" y="131" class="relationship-label">Observe the selected listener path</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TLS-MIGRATION-BACKEND-CLIENT" data-kind="dependency" data-from="HL-TLS-MIGRATION-BACKEND" data-to="HL-TLS-MIGRATION-EDGE"><title>PublishedTlsQualification::Published TLS qualification scope::Observe active member</title><polyline class="relationship-line" points="509,496 322,496 "/>
+<text x="415" y="478" class="relationship-label">Observe active member</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TLS-MIGRATION-BACKEND-SERVER" data-kind="dependency" data-from="HL-TLS-MIGRATION-BACKEND" data-to="HL-TLS-MIGRATION-ORIGIN"><title>PublishedTlsQualification::Published TLS qualification scope::Observe the approved origin</title><polyline class="relationship-line" points="814,496 1115,496 "/>
+<text x="965" y="478" class="relationship-label">Observe the approved origin</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TLS-MIGRATION-FRONTEND-AUTH" data-kind="dependency" data-from="HL-TLS-MIGRATION-EDGE-CHAIN" data-to="HL-TLS-MIGRATION-LISTENER"><title>PublishedTlsQualification::Published TLS qualification scope::Qualify the listener chain separately</title><polyline class="relationship-line" points="1241,225 1241,189 "/>
+<text x="1117" y="208" class="relationship-label">Qualify the listener chain separately</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TLS-MIGRATION-BACKEND-AUTH" data-kind="dependency" data-from="HL-TLS-MIGRATION-ORIGIN-CHAIN" data-to="HL-TLS-MIGRATION-ORIGIN"><title>PublishedTlsQualification::Published TLS qualification scope::Qualify the origin chain separately</title><polyline class="relationship-line" points="1241,569 1241,533 "/>
+<text x="1117" y="551" class="relationship-label">Qualify the origin chain separately</text></g>
+</svg>

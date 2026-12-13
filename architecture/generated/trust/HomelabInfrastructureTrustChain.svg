@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1660 441" role="img" aria-labelledby="title" data-view-id="infrastructure-trust-chain">
+<title id="title">Trust | Infrastructure PKI chain evidence</title>
+<metadata>renderer=skyview-svg-12; source-sha256=808344a909f62e8314cee782284af91c62467a2816bd89a8b48a7ed63f212473; view-sha256=affa88b1a3ee56c2a2530f252c923bc28a0f90e0079201fd7a8033dc8aeae2dd</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1660" height="441" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="peer-verification" data-boundary-kind="group" data-parent=""><title>Layout annotation: Relying party and observed service identity</title>
+<rect x="25" y="34" width="632" height="366" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="341" y="57" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Relying party and observed service identity</text></g>
+<g data-model="HL-INFRASTRUCTURE-TRUST-CLIENT" data-parent="peer-verification"><title>HomelabInfrastructureTrustChain::infrastructureTrustChain::Relying party</title>
+<g transform="translate(49 91)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 225 82" width="225" height="82"><title>HomelabInfrastructureTrustChain::infrastructureTrustChain::Relying party</title><rect class="diagram-card-outline" x=".75" y=".75" width="223.5" height="80.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Relying party</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">HomelabLogicalArchitecture::Ext…</text></svg></g></g>
+<g data-model="HL-INFRASTRUCTURE-TRUST-PEER" data-parent="peer-verification"><title>HomelabInfrastructureTrustChain::infrastructureTrustChain::Exact TLS peer finding</title>
+<g transform="translate(49 262)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 225 91" width="225" height="91"><title>HomelabInfrastructureTrustChain::infrastructureTrustChain::Exact TLS peer finding</title><rect class="diagram-card-outline" x=".75" y=".75" width="223.5" height="89.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Exact TLS peer finding</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: TlsPeerFinding[0..1]</text></svg></g></g>
+<g data-model="HL-INFRASTRUCTURE-TRUST-OBS" data-parent="peer-verification"><title>HomelabInfrastructureTrustChain::infrastructureTrustChain::Independent trust observations</title>
+<g transform="translate(388 91)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 82" width="245" height="82"><title>HomelabInfrastructureTrustChain::infrastructureTrustChain::Independent trust observations</title><rect class="diagram-card-outline" x=".75" y=".75" width="243.5" height="80.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independent trust</text><text x="12" y="56" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">observations</text><text x="12" y="71" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text></svg></g></g>
+<g data-model="HL-INFRASTRUCTURE-TRUST-LEAF" data-parent="peer-verification"><title>HomelabInfrastructureTrustChain::infrastructureTrustChain::Delivered leaf and chain</title>
+<g transform="translate(388 262)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 91" width="245" height="91"><title>HomelabInfrastructureTrustChain::infrastructureTrustChain::Delivered leaf and chain</title><rect class="diagram-card-outline" x=".75" y=".75" width="243.5" height="89.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Delivered leaf and chain</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: IssuedCertificate[0..1]</text></svg></g></g>
+<g data-boundary="tier0-public-authority" data-boundary-kind="tier" data-parent=""><title>Layout annotation: Tier 0 · Issuing authority and public objects</title>
+<rect x="697" y="34" width="281" height="366" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="837.5" y="57" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 0 · Issuing authority and public objects</text></g>
+<g data-model="HL-INFRASTRUCTURE-TRUST-PUBLICATION" data-parent="tier0-public-authority"><title>HomelabInfrastructureTrustChain::infrastructureTrustChain::Public trust objects</title>
+<g transform="translate(722 91)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 231 82" width="231" height="82"><title>HomelabInfrastructureTrustChain::infrastructureTrustChain::Public trust objects</title><rect class="diagram-card-outline" x=".75" y=".75" width="229.5" height="80.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Public trust objects</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">HomelabTrustAndEvidenceContracts…</text></svg></g></g>
+<g data-model="HL-INFRASTRUCTURE-TRUST-ISSUER" data-parent="tier0-public-authority"><title>HomelabInfrastructureTrustChain::infrastructureTrustChain::OpenXPKI issuing authority</title>
+<g transform="translate(722 262)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 231 91" width="231" height="91"><title>HomelabInfrastructureTrustChain::infrastructureTrustChain::OpenXPKI issuing authority</title><rect class="diagram-card-outline" x=".75" y=".75" width="229.5" height="89.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">OpenXPKI issuing authority</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">HomelabCapabilityArchitecture::C…</text></svg></g></g>
+<g data-boundary="independent-custody" data-boundary-kind="group" data-parent=""><title>Layout annotation: Independent offline custody</title>
+<rect x="1364" y="192" width="265" height="208" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1496.5" y="215" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Independent offline custody</text></g>
+<g data-model="HL-INFRASTRUCTURE-TRUST-OFFLINE" data-parent="independent-custody"><title>HomelabInfrastructureTrustChain::infrastructureTrustChain::Offline root custody</title>
+<g transform="translate(1384 262)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 225 91" width="225" height="91"><title>HomelabInfrastructureTrustChain::infrastructureTrustChain::Offline root custody</title><rect class="diagram-card-outline" x=".75" y=".75" width="223.5" height="89.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Offline root custody</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">HomelabLogicalArchitecture::Rec…</text></svg></g></g>
+<g data-model="HL-INFRASTRUCTURE-TRUST-RETURN" data-parent=""><title>HomelabInfrastructureTrustChain::infrastructureTrustChain::Accepted public subordinate and root</title>
+<g transform="translate(1040 262)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 239 91" width="239" height="91"><title>HomelabInfrastructureTrustChain::infrastructureTrustChain::Accepted public subordinate and root</title><rect class="diagram-card-outline" x=".75" y=".75" width="237.5" height="89.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Accepted public subordinate</text><text x="12" y="56" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">and root</text><text x="12" y="71" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: PublicCeremonyReturn[0..1]</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-INFRASTRUCTURE-TRUST-PEER-EVIDENCE" data-kind="dependency" data-from="HL-INFRASTRUCTURE-TRUST-PEER" data-to="HL-INFRASTRUCTURE-TRUST-CLIENT"><title>HomelabInfrastructureTrustChain::infrastructureTrustChain::Client verifier</title><polyline class="relationship-line" points="161,262 161,173 "/>
+<path class="relationship-label-leader" d="M161 215.5 L159 215.5"/>
+<text x="107" y="219" class="relationship-label">Client verifier</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-INFRASTRUCTURE-TRUST-EXACT-PEER" data-kind="dependency" data-from="HL-INFRASTRUCTURE-TRUST-PEER" data-to="HL-INFRASTRUCTURE-TRUST-LEAF"><title>HomelabInfrastructureTrustChain::infrastructureTrustChain::Installed leaf for this session</title><polyline class="relationship-line" points="274,306 388,306 "/>
+<path class="relationship-label-leader" d="M329 306 L329 366"/>
+<text x="329" y="378" class="relationship-label">Installed leaf for this session</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-INFRASTRUCTURE-TRUST-EXACT-ISSUANCE" data-kind="dependency" data-from="HL-INFRASTRUCTURE-TRUST-LEAF" data-to="HL-INFRASTRUCTURE-TRUST-ISSUER"><title>HomelabInfrastructureTrustChain::infrastructureTrustChain::Exact enrollment result</title><polyline class="relationship-line" points="633,306 722,306 "/>
+<path class="relationship-label-leader" d="M677 306 L677 248"/>
+<text x="677" y="243" class="relationship-label">Exact enrollment result</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-INFRASTRUCTURE-TRUST-ISSUER-EVIDENCE" data-kind="dependency" data-from="HL-INFRASTRUCTURE-TRUST-ISSUER" data-to="HL-INFRASTRUCTURE-TRUST-RETURN"><title>HomelabInfrastructureTrustChain::infrastructureTrustChain::Authorized returned chain</title><polyline class="relationship-line" points="953,306 1040,306 "/>
+<path class="relationship-label-leader" d="M995 306 L995 248"/>
+<text x="995" y="243" class="relationship-label">Authorized returned chain</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-INFRASTRUCTURE-TRUST-OFFLINE-EVIDENCE" data-kind="dependency" data-from="HL-INFRASTRUCTURE-TRUST-RETURN" data-to="HL-INFRASTRUCTURE-TRUST-OFFLINE"><title>HomelabInfrastructureTrustChain::infrastructureTrustChain::Approved ceremony return</title><polyline class="relationship-line" points="1279,306 1384,306 "/>
+<path class="relationship-label-leader" d="M1331 306 L1331 248"/>
+<text x="1331" y="243" class="relationship-label">Approved ceremony return</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-INFRASTRUCTURE-TRUST-PUBLIC-EVIDENCE" data-kind="dependency" data-from="HL-INFRASTRUCTURE-TRUST-OBS" data-to="HL-INFRASTRUCTURE-TRUST-PUBLICATION"><title>HomelabInfrastructureTrustChain::infrastructureTrustChain::Verify public certificate and status material</title><polyline class="relationship-line" points="633,130 722,130 "/>
+<path class="relationship-label-leader" d="M679 130 L679 197"/>
+<text x="679" y="209" class="relationship-label">Verify public certificate and status material</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-INFRASTRUCTURE-TRUST-OBSERVED-PEER" data-kind="dependency" data-from="HL-INFRASTRUCTURE-TRUST-OBS" data-to="HL-INFRASTRUCTURE-TRUST-PEER"><title>HomelabInfrastructureTrustChain::infrastructureTrustChain::Independently qualified peer evidence</title><polyline class="relationship-line" points="388,142 321,142 321,233 235,233 235,262 "/>
+<path class="relationship-label-leader" d="M388 142 L437.963963963964 189"/>
+<text x="447" y="201" class="relationship-label">Independently qualified peer evidence</text></g>
+</svg>

@@ -63,20 +63,77 @@ acceptance. Runtime enforcement requires the planned assessments.
 
 ## Current verification gates
 
-The current guides display all 36 published SkyView views in their owning reader paths. Each caption
-links the rendering SysML file and names the saved view. The earlier inline diagrams have been
-reconciled to published views, ordered interactions, implementation tables and linked references.
-The pull-request workflow runs the guide check and the pinned native publication freshness check.
-These checks validate design and documentation provenance. Site recovery and commissioning retain
-their separate verification gates.
+The reader guides retain their reference diagrams alongside the published SkyView views. A SkyView
+caption links the rendering SysML file and names the saved view. The figure register identifies
+the native model or view and records the remaining visual coverage. A published view requires a
+separate comparison with its reader figure before substitution.
+
+The pull-request workflow checks visible figure retention and runs the pinned native publication
+freshness check. Site recovery and commissioning retain their separate verification gates.
+
+### Current native and figure verification
+
+The pinned official SkyView v0.14.0 publisher validated 90 native sources with zero project or library
+findings and generated 132 SVGs. The separate publication freshness check passed. The Kubernetes
+workload views show declared namespace scopes, controller ownership and endpoint dependencies,
+with links to selected runtime placement. The Secrets view connects scoped retrieval, independent audit
+and authorized recovery. The CloudNativePG role render matched both selected instance counts.
+The five-instance override was rejected. Helm and site readback remain separate evidence. The PostgreSQL
+containment view exposes the two named databases and their existing instance collections.
+The Tier 1 promotion view shows the scoped client Job and separate write authority.
+Eight native CNPG probes on the preceding 127-view baseline passed for class selection and claim-readback agreement.
+Actual backing, endpoint readiness and Pod placement require site qualification. The selected
+three-host configuration passed. Eight synthetic assessments exercised 98 cases across trust,
+boot protection, storage, HA, Control audit receipts, Vault Transit startup, VMID format, and
+software issuer public identity. Site qualification and the planned loss and recovery trials
+remain open. The preceding 125-view candidate passed an additional 11 synthetic affinity, fenced restart
+readback and complete-host-loss recovery predicate checks. Eight private API gateway
+predicate cases also passed. Live gateway failure and authorized access still need site evidence.
+
+The complete-host-loss view follows the manual recovery milestones and reuses the established
+custody, replacement foundation, service and writer roles. The initial directory placement reuses the same guests and host runtimes as the post-fence case.
+The model also restores function and
+message-level traces, selected release and certificate gates, and backed verification criteria
+from the retained guidance. The guide gate checked captions for all selected views, all 174 original figure
+placements and all 13 System Overall navigation paths. Documentation links resolved.
+The review package preserves all 127 previously accepted layouts. The private API backing view
+traces the example gateway VMs, network and VIP recovery to separate physical hosts. Native updates
+carry the approved-writer and evidence paths, optional trust scopes, the offline maintenance gate
+and the Lab and Services starter member mappings. Site acceptance remains open. The
+[publication manifest](../../architecture/generated/manifest.json) records the source inputs,
+tool provenance, layouts and synthetic assessment scope.
+
+### Bootstrap, build and enrollment verification
+
+The pinned SkyView v0.13.0 publisher validated 68 native sources with zero project or library
+findings and generated 81 SVGs. The selected three-host configuration and the synthetic
+trust-chain, boot protection, Ceph backing and 26-case Proxmox HA assessments passed.
+The guide gate checked 129 captions, retained all 174 original figure placements and followed
+all 13 System Overall review paths. The documentation link check passed. The review bundle
+preserves the 78 earlier saved layouts. The [manifest](../../architecture/generated/manifest.json)
+records the native and rendering inputs and the assessment scope.
+
+The bootstrap realization distinguishes the guest-owned `scsi0` copied from its approved
+template from the separately attached `scsi1` used by the selected data-mount path. The current
+publication also adds the focused runner and protected logging certificate enrollment views.
+Site commissioning, durable acknowledgement and recovery under a real lost host still need
+their planned operational evidence.
+
+### Earlier guide restoration gate
+
+The guide restoration retains 174 visible figure placements. The pinned SkyView v0.13.0 publisher
+validated 53 native files with zero project or library findings and generated 41 SVGs. Five focused
+views accompany their existing guide figures for visual review. The previous 36 views retain their
+saved coordinates and selections. The [manifest](../../architecture/generated/manifest.json) records
+the exact rendering inputs. Native sequence and chart exports remain open in the
+[SkyView handover](skyview-backlog-handover.md#diagrams-that-require-additional-renderer-support).
 
 ### Previous figure migration gate
 
-The completed November 27 figure review reconciles 176 source artifacts, including 131 inline Mermaid
-figures. The final pass closes the 77 open register entries and adds 19 focused native views.
-The [figure register](legacy-migration.md#november-27-figure-coverage) records superseding views,
-behavior and the reason each retained companion is still needed. Deployment labels and boundaries
-describe the selected reference designs and are traced to their native sources and IaC.
+The initial November 27 inventory reconciled 176 source artifacts, including 131 inline Mermaid
+figures, and added 19 focused native views. The [figure register](legacy-migration.md#november-27-figure-coverage)
+records related views and where the reader still needs the original figure. Deployment labels and
+boundaries describe selected reference designs and are traced to their native sources and IaC.
 
 The pinned pilot validated 50 native sources with zero project or library findings. The selected
 three-host check passed all nine predicates and bounded placement checks. The manifest covers 36

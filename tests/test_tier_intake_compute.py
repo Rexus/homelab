@@ -1,6 +1,7 @@
 """Tier 1 owns optional software-intake compute, inventory and state."""
 
 import json
+from ipaddress import ip_network
 import os
 from pathlib import Path
 import re
@@ -8,15 +9,57 @@ import shutil
 import subprocess
 import unittest
 
+import hcl2
 import yaml
 
 from tier_repo_test_support import TierRepositoryTestCase, UPSTREAM
 
 
 DEPLOYMENT = Path("terraform/deployments/intake")
+PRODUCT_MODEL = Path("architecture/models/software-intake/SoftwareIntakeProductArchitecture.sysml")
+COMMON_INPUTS = Path("terraform/common.tfvars.example")
 
 
 class IntakeCompute(TierRepositoryTestCase):
+    def load_hcl(self, path):
+        return hcl2.loads(path.read_text(encoding="utf-8"),
+            serialization_options=hcl2.SerializationOptions(
+                strip_string_quotes=True, with_comments=False))
+
+    def reference_disks(self, owner):
+        example = owner / DEPLOYMENT / "terraform.tfvars.example"
+        values = self.load_hcl(example)
+        guest = values["vm_instances"]["intake-1"]
+        selected = guest["extra_disks"]
+        self.assertEqual(len(selected), 1)
+        data_disk, = selected
+        self.assertEqual(data_disk["interface"], "scsi1")
+        self.assertEqual((guest["storage_class"], data_disk["storage_class"]), ("local", "local"))
+        disks = {"scsi0": guest["disk_size_gb"], "scsi1": data_disk["size_gb"]}
+        for interface, size_gib in disks.items():
+            self.assertTrue(type(size_gib) is int and size_gib >= 1, (example, interface, size_gib))
+        return disks
+
+    def test_reference_disk_bindings_accept_source_inputs(self):
+        self.generate()
+        model = (UPSTREAM / PRODUCT_MODEL).read_text(encoding="utf-8")
+        self.assertIn("attribute requestedSizeGiB : Integer;", model)
+        self.assertIn("assert constraint { requestedSizeGiB >= 1 }", model)
+        for interface, stable_id, selector in (
+            ("scsi0", "HL-VERIFIED-PUBLICATION-OS", 'vm_instances["intake-1"].disk_size_gb'),
+            ("scsi1", "HL-VERIFIED-PUBLICATION-DATA",
+             'vm_instances["intake-1"].extra_disks[interface == "scsi1"].size_gb'),
+        ):
+            binding = re.findall(
+                rf"part <'{stable_id}'> '{interface} [^']+'[^{{}}]*\{{([^{{}}]*)\}}", model,
+            )
+            self.assertEqual(len(binding), 1, stable_id)
+            self.assertIn(selector, binding[0])
+            self.assertIn(f"Proxmox {interface}.size", binding[0])
+            self.assertNotRegex(binding[0], r"requestedSizeGiB\s*=\s*\d+")
+        self.assertEqual(self.reference_disks(UPSTREAM / "tier-1"),
+                         self.reference_disks(self.root / "verify-tier-1"))
+
     def test_source_and_generated_setup_keep_inventory_catalog_and_disks_tier_local(self):
         self.generate()
         sizes = json.loads((UPSTREAM / "shared/config/guest-sizes.json").read_text())
@@ -28,11 +71,10 @@ class IntakeCompute(TierRepositoryTestCase):
                 self.assertEqual(set(groups["software_intake"]["hosts"]), {"intake-1"})
                 self.assertIn("software_intake", groups["guests"]["children"])
                 inputs = yaml.safe_load((owner / "ansible/group_vars/intake.yml.example").read_text())
-                self.assertEqual(inputs["platform_host_ips"], {"intake-1": "10.30.31.40"})
+                self.assertEqual(set(inputs["platform_host_ips"]), {"intake-1"})
                 root = owner / DEPLOYMENT
                 example = (root / "terraform.tfvars.example").read_text()
                 for pattern in (r'vm_id\s*=\s*1321\b', r'size\s*=\s*"small-mem"',
-                                r'disk_size_gb\s*=\s*40\b', r'size_gb\s*=\s*200\b',
                                 r'interface\s*=\s*"scsi1"', r'network_zone_key\s*=\s*"delivery_edge"'):
                     self.assertRegex(example, pattern)
                 self.assertNotRegex(example, r'(?m)^\s*template_vm_id\s*=')
@@ -89,6 +131,7 @@ class IntakeCompute(TierRepositoryTestCase):
     def test_native_mocked_source_vm_uses_catalog_network_and_data_disk(self):
         source = self.parent / "source"
         shutil.copytree(UPSTREAM / "tier-1" / DEPLOYMENT, source / "tier-1" / DEPLOYMENT)
+        shutil.copy2(UPSTREAM / "tier-1" / COMMON_INPUTS, source / "tier-1" / COMMON_INPUTS)
         for module in ("vm", "lxc", "environment_guests"):
             shutil.copytree(UPSTREAM / "tier-1/terraform/modules" / module,
                             source / "tier-1/terraform/modules" / module)
@@ -103,12 +146,17 @@ class IntakeCompute(TierRepositoryTestCase):
 
     def check_native_vm(self, owner):
         root = owner / DEPLOYMENT
+        reference_disks = self.reference_disks(owner)
+        reference_network = self.load_hcl(owner / COMMON_INPUTS)["network_zones"]["delivery_edge"]
         fixtures = root / "tests"
         fixtures.mkdir()
         inventory = root / "hosts.fixture.yml"
         inventory.write_bytes((UPSTREAM / "tier-1/ansible/inventory/hosts.yml.example").read_bytes())
         ips = root / "ips.fixture.yml"
         ips.write_bytes((UPSTREAM / "tier-1/ansible/group_vars/intake.yml.example").read_bytes())
+        prefix = ip_network(reference_network["cidr_ipv4"]).prefixlen
+        host_ip = yaml.safe_load(ips.read_text())["platform_host_ips"]["intake-1"]
+        reference_address = f"{host_ip}/{prefix}"
         inputs = {
             "proxmox_api_url": "https://pve.example.invalid:8006/",
             "proxmox_api_token_id": "fixture@pve!provision",
@@ -124,9 +172,7 @@ class IntakeCompute(TierRepositoryTestCase):
             "proxmox_storage_classes": {"local": {"vm_disk": "fixture-zfs", "cloud_init_drive": "fixture-init"}},
             "ansible_inventory_path": str(inventory),
             "ansible_group_vars_paths": [str(ips)],
-            "network_zones": {"delivery_edge": {"bridge": "vmbr0", "vlan_id": 321,
-                                                  "cidr_ipv4": "10.30.31.0/24",
-                                                  "gateway_ipv4": "10.30.31.1"}},
+            "network_zones": {"delivery_edge": reference_network},
         }
         variables = root / "intake.fixture.tfvars.json"
         variables.write_text(json.dumps(inputs))
@@ -154,7 +200,7 @@ run "explicit_overrides" {
         vm_id = 1321
         size = "small-mem"
         storage_class = "local"
-        disk_size_gb = 40
+        disk_size_gb = STARTER_BOOT_DISK
         network_zone_key = "delivery_edge"
         full_clone = false
         firmware = {
@@ -167,12 +213,13 @@ run "explicit_overrides" {
         nic_firewall = false
         started = false
         stop_on_destroy = true
-        extra_disks = [{interface = "scsi1", size_gb = 200, storage_class = "local"}]
+        extra_disks = [{interface = "scsi1", size_gb = STARTER_DATA_DISK, storage_class = "local"}]
       }
     }
   }
 }
-''')
+'''.replace("STARTER_BOOT_DISK", str(reference_disks["scsi0"]))
+   .replace("STARTER_DATA_DISK", str(reference_disks["scsi1"])))
         environment = dict(os.environ, TF_DATA_DIR=str(root / "terraform-data"))
         initialized = subprocess.run(["terraform", f"-chdir={root}", "init", "-backend=false",
                                        "-input=false", "-lockfile=readonly", "-no-color"],
@@ -190,10 +237,10 @@ run "explicit_overrides" {
         self.assertEqual(tested.returncode, 0, diagnostics)
         states = [event["test_state"] for event in events if event.get("type") == "test_state"]
         self.assertEqual(len(states), 2, diagnostics)
-        self.check_guest_state(states[0], override=False)
-        self.check_guest_state(states[1], override=True)
+        self.check_guest_state(states[0], reference_disks, reference_network, reference_address, override=False)
+        self.check_guest_state(states[1], reference_disks, reference_network, reference_address, override=True)
 
-    def check_guest_state(self, state, override):
+    def check_guest_state(self, state, reference_disks, reference_network, reference_address, override):
         resources = []
 
         def collect(module):
@@ -222,31 +269,31 @@ run "explicit_overrides" {
         self.assertEqual(vm["started"], not override)
         if override:
             self.assertTrue(vm["stop_on_destroy"])
-        self.assertEqual({disk["interface"]: disk["size"] for disk in vm["disk"]},
-                         {"scsi0": 40, "scsi1": 200})
+        self.assertEqual({disk["interface"]: disk["size"] for disk in vm["disk"]}, reference_disks)
         self.assertTrue(all(disk["datastore_id"] == "fixture-zfs" for disk in vm["disk"]))
         self.assertTrue(all(disk["iothread"] == (not override) for disk in vm["disk"]))
         self.assertEqual((vm["network_device"][0]["bridge"], vm["network_device"][0]["vlan_id"]),
-                         ("vmbr0", 321))
+                         (reference_network["bridge"], reference_network["vlan_id"]))
         self.assertEqual(vm["network_device"][0]["firewall"], not override)
         self.assertEqual(vm["initialization"][0]["datastore_id"],
                          "fixture-override-init" if override else "fixture-init")
         self.assertEqual(vm["initialization"][0]["user_account"][0]["username"], "automation")
         network = vm["initialization"][0]["ip_config"][0]["ipv4"][0]
-        self.assertEqual(network["address"], "10.30.31.40/24")
-        self.assertEqual(network["gateway"], "10.30.31.1")
+        self.assertEqual(network["address"], reference_address)
+        self.assertEqual(network["gateway"], reference_network["gateway_ipv4"])
         if not override:
             self.check_starter_diagram(vm)
 
     def check_starter_diagram(self, vm):
         guide = UPSTREAM / "docs/03-deployment/stage-02-trust/step-15b-verified-intake.md"
-        reference = guide.read_text(encoding='utf-8').split('<a id="reference-3-deploy-the-vm-and-service"></a>', 1)[1]
-        placement = next(line for line in reference.splitlines()
-                         if line.startswith('| Tier 1 › Delivery Edge Network') and vm['name'] in line)
-        for disk in vm['disk']:
-            self.assertIn(f"{disk['interface']} /", placement)
-        self.assertIn('/srv/intake', placement)
-        self.assertNotRegex(placement, r'\b\d+\s*(?:GB|GiB)\b')
+        diagrams = re.findall(r"```mermaid\n(.*?)\n```", guide.read_text(), re.DOTALL)
+        identity = f'VM["{vm["name"]}<br/>'
+        drawings = [diagram for diagram in diagrams if identity in diagram and "scsi0" in diagram]
+        self.assertEqual(len(drawings), 1, "A provisioning view must map the resolved starter VM and disks")
+        for disk in vm["disk"]:
+            self.assertIn(f"{disk['interface']} /", drawings[0])
+        self.assertIn("/srv/intake", drawings[0])
+        self.assertNotRegex(drawings[0], r"\b\d+\s*(?:GB|GiB)\b")
 
 
 if __name__ == "__main__":

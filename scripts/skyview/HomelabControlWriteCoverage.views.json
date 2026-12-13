@@ -105,6 +105,446 @@
         }
       ],
       "edges": []
+    },
+    {
+      "id": "control-acknowledged-state-backing",
+      "title": "Control | State backing for API, directory and issuer",
+      "owner": ".",
+      "subject": "HL-CONTROL-WRITE-COVERAGE-PACKAGE",
+      "presentation": true,
+      "compartments": {
+        "attributes": "hide",
+        "documentation": "hide",
+        "ports": "hide"
+      },
+      "width": 1420,
+      "height": 1016,
+      "boundaries": [
+        {
+          "id": "cluster",
+          "kind": "group",
+          "label": "Control KaaS API · proposed durability",
+          "x": 20,
+          "y": 41,
+          "width": 1380,
+          "height": 331
+        },
+        {
+          "id": "directory",
+          "kind": "group",
+          "label": "FreeIPA directory and DNS · durability design open",
+          "x": 20,
+          "y": 394,
+          "width": 1380,
+          "height": 297
+        },
+        {
+          "id": "issuer",
+          "kind": "group",
+          "label": "OpenXPKI issuer · durability design open",
+          "x": 20,
+          "y": 710,
+          "width": 1380,
+          "height": 289
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-WRITES-CLUSTER",
+          "x": 52,
+          "y": 157,
+          "width": 277,
+          "height": 121,
+          "parent": "cluster"
+        },
+        {
+          "element": "HL-WRITES-BACKING-ETCD-1",
+          "x": 590,
+          "y": 86,
+          "width": 260,
+          "height": 66,
+          "parent": "cluster"
+        },
+        {
+          "element": "HL-WRITES-BACKING-ETCD-2",
+          "x": 590,
+          "y": 185,
+          "width": 260,
+          "height": 66,
+          "parent": "cluster"
+        },
+        {
+          "element": "HL-WRITES-BACKING-ETCD-3",
+          "x": 590,
+          "y": 269,
+          "width": 260,
+          "height": 66,
+          "parent": "cluster"
+        },
+        {
+          "element": "HL-WRITES-BACKING-ETCD-STORE",
+          "x": 1080,
+          "y": 164,
+          "width": 285,
+          "height": 100,
+          "parent": "cluster"
+        },
+        {
+          "element": "HL-WRITES-DIRECTORY",
+          "x": 52,
+          "y": 515,
+          "width": 277,
+          "height": 114,
+          "parent": "directory"
+        },
+        {
+          "element": "HL-WRITES-BACKING-LDAP-1",
+          "x": 550,
+          "y": 442,
+          "width": 280,
+          "height": 79,
+          "parent": "directory"
+        },
+        {
+          "element": "HL-WRITES-BACKING-LDAP-2",
+          "x": 550,
+          "y": 573,
+          "width": 280,
+          "height": 79,
+          "parent": "directory"
+        },
+        {
+          "element": "HL-WRITES-BACKING-LDAP-1-STORE",
+          "x": 1080,
+          "y": 442,
+          "width": 285,
+          "height": 79,
+          "parent": "directory"
+        },
+        {
+          "element": "HL-WRITES-BACKING-LDAP-2-STORE",
+          "x": 1080,
+          "y": 573,
+          "width": 285,
+          "height": 79,
+          "parent": "directory"
+        },
+        {
+          "element": "HL-WRITES-ISSUER",
+          "x": 52,
+          "y": 813,
+          "width": 277,
+          "height": 113,
+          "parent": "issuer"
+        },
+        {
+          "element": "HL-WRITES-BACKING-ISSUER-RUNTIME",
+          "x": 550,
+          "y": 826,
+          "width": 280,
+          "height": 86,
+          "parent": "issuer"
+        },
+        {
+          "element": "HL-WRITES-BACKING-ISSUER-DB",
+          "x": 1080,
+          "y": 757,
+          "width": 285,
+          "height": 83,
+          "parent": "issuer"
+        },
+        {
+          "element": "HL-WRITES-BACKING-ISSUER-DISK",
+          "x": 1080,
+          "y": 890,
+          "width": 285,
+          "height": 83,
+          "parent": "issuer"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-WRITES-CHECK-ETCD-1",
+          "from": "HL-WRITES-CLUSTER",
+          "to": "HL-WRITES-BACKING-ETCD-1",
+          "points": [
+            [
+              329,
+              188
+            ],
+            [
+              403,
+              188
+            ],
+            [
+              403,
+              119
+            ],
+            [
+              590,
+              119
+            ]
+          ],
+          "label": [
+            501,
+            107
+          ]
+        },
+        {
+          "element": "HL-WRITES-CHECK-ETCD-2",
+          "from": "HL-WRITES-CLUSTER",
+          "to": "HL-WRITES-BACKING-ETCD-2",
+          "points": [
+            [
+              329,
+              218
+            ],
+            [
+              590,
+              218
+            ]
+          ],
+          "label": [
+            459,
+            206
+          ]
+        },
+        {
+          "element": "HL-WRITES-CHECK-ETCD-3",
+          "from": "HL-WRITES-CLUSTER",
+          "to": "HL-WRITES-BACKING-ETCD-3",
+          "points": [
+            [
+              329,
+              248
+            ],
+            [
+              403,
+              248
+            ],
+            [
+              403,
+              302
+            ],
+            [
+              590,
+              302
+            ]
+          ],
+          "label": [
+            501,
+            290
+          ]
+        },
+        {
+          "element": "HL-WRITES-CHECK-ETCD-STORE",
+          "from": "HL-WRITES-CLUSTER",
+          "to": "HL-WRITES-BACKING-ETCD-STORE",
+          "points": [
+            [
+              204,
+              278
+            ],
+            [
+              204,
+              353
+            ],
+            [
+              1240,
+              353
+            ],
+            [
+              1240,
+              264
+            ]
+          ],
+          "label": [
+            983,
+            341
+          ]
+        },
+        {
+          "element": "HL-WRITES-CHECK-LDAP-1",
+          "from": "HL-WRITES-DIRECTORY",
+          "to": "HL-WRITES-BACKING-LDAP-1",
+          "points": [
+            [
+              329,
+              548
+            ],
+            [
+              400,
+              548
+            ],
+            [
+              400,
+              482
+            ],
+            [
+              550,
+              482
+            ]
+          ],
+          "label": [
+            472,
+            470
+          ]
+        },
+        {
+          "element": "HL-WRITES-CHECK-LDAP-2",
+          "from": "HL-WRITES-DIRECTORY",
+          "to": "HL-WRITES-BACKING-LDAP-2",
+          "points": [
+            [
+              329,
+              598
+            ],
+            [
+              400,
+              598
+            ],
+            [
+              400,
+              613
+            ],
+            [
+              550,
+              613
+            ]
+          ],
+          "label": [
+            476,
+            632
+          ]
+        },
+        {
+          "element": "HL-WRITES-CHECK-LDAP-1-STORE",
+          "from": "HL-WRITES-DIRECTORY",
+          "to": "HL-WRITES-BACKING-LDAP-1-STORE",
+          "points": [
+            [
+              185,
+              515
+            ],
+            [
+              185,
+              428
+            ],
+            [
+              1220,
+              428
+            ],
+            [
+              1220,
+              442
+            ]
+          ],
+          "label": [
+            990,
+            416
+          ]
+        },
+        {
+          "element": "HL-WRITES-CHECK-LDAP-2-STORE",
+          "from": "HL-WRITES-DIRECTORY",
+          "to": "HL-WRITES-BACKING-LDAP-2-STORE",
+          "points": [
+            [
+              185,
+              629
+            ],
+            [
+              185,
+              673
+            ],
+            [
+              1220,
+              673
+            ],
+            [
+              1220,
+              652
+            ]
+          ],
+          "label": [
+            986,
+            662
+          ]
+        },
+        {
+          "element": "HL-WRITES-CHECK-ISSUER-RUNTIME",
+          "from": "HL-WRITES-ISSUER",
+          "to": "HL-WRITES-BACKING-ISSUER-RUNTIME",
+          "points": [
+            [
+              329,
+              869
+            ],
+            [
+              550,
+              869
+            ]
+          ],
+          "label": [
+            438,
+            857
+          ]
+        },
+        {
+          "element": "HL-WRITES-CHECK-ISSUER-DB",
+          "from": "HL-WRITES-ISSUER",
+          "to": "HL-WRITES-BACKING-ISSUER-DB",
+          "points": [
+            [
+              185,
+              813
+            ],
+            [
+              185,
+              746
+            ],
+            [
+              1220,
+              746
+            ],
+            [
+              1220,
+              757
+            ]
+          ],
+          "label": [
+            979,
+            735
+          ]
+        },
+        {
+          "element": "HL-WRITES-CHECK-ISSUER-DISK",
+          "from": "HL-WRITES-ISSUER",
+          "to": "HL-WRITES-BACKING-ISSUER-DISK",
+          "points": [
+            [
+              185,
+              926
+            ],
+            [
+              185,
+              981
+            ],
+            [
+              1220,
+              981
+            ],
+            [
+              1220,
+              973
+            ]
+          ],
+          "label": [
+            980,
+            970
+          ]
+        }
+      ]
     }
   ]
 }

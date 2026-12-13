@@ -1,0 +1,575 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "protected-log-producer-scope",
+      "title": "Protected logging | Authenticated producers and readers",
+      "owner": ".",
+      "subject": "HL-LOG-PRODUCER-REFERENCE",
+      "presentation": true,
+      "width": 1340,
+      "height": 550,
+      "boundaries": [
+        {
+          "id": "tier0",
+          "label": "Tier 0 · Protected evidence intake",
+          "kind": "tier",
+          "x": 315,
+          "y": 45,
+          "width": 1000,
+          "height": 485
+        },
+        {
+          "id": "infrastructure",
+          "label": "Infrastructure producer roles",
+          "kind": "group",
+          "x": 337,
+          "y": 102,
+          "width": 262,
+          "height": 385,
+          "parent": "tier0"
+        },
+        {
+          "id": "management",
+          "label": "Management network · management",
+          "kind": "group",
+          "x": 635,
+          "y": 102,
+          "width": 653,
+          "height": 385,
+          "parent": "tier0"
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-LOG-PRODUCER-OTHER",
+          "x": 35,
+          "y": 122,
+          "width": 250,
+          "height": 69
+        },
+        {
+          "element": "HL-LOG-PRODUCER-READER",
+          "x": 35,
+          "y": 414,
+          "width": 250,
+          "height": 64
+        },
+        {
+          "element": "HL-LOG-PRODUCER-PROXMOX",
+          "x": 358,
+          "y": 176,
+          "width": 220,
+          "height": 65,
+          "parent": "infrastructure"
+        },
+        {
+          "element": "HL-LOG-PRODUCER-DEVICES",
+          "x": 358,
+          "y": 350,
+          "width": 220,
+          "height": 69,
+          "parent": "infrastructure"
+        },
+        {
+          "element": "HL-LOG-PRODUCER-INTAKE",
+          "x": 664,
+          "y": 245,
+          "width": 240,
+          "height": 76,
+          "parent": "management"
+        },
+        {
+          "element": "HL-LOG-PRODUCER-ORIGINALS",
+          "x": 1003,
+          "y": 245,
+          "width": 252,
+          "height": 76,
+          "parent": "management"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-LOG-PRODUCER-HOST-TLS",
+          "from": "HL-LOG-PRODUCER-PROXMOX",
+          "to": "HL-LOG-PRODUCER-INTAKE",
+          "points": [
+            [
+              578,
+              202
+            ],
+            [
+              609,
+              202
+            ],
+            [
+              609,
+              286
+            ],
+            [
+              664,
+              286
+            ]
+          ],
+          "label": [
+            478,
+            263
+          ]
+        },
+        {
+          "element": "HL-LOG-PRODUCER-DEVICE-TLS",
+          "from": "HL-LOG-PRODUCER-DEVICES",
+          "to": "HL-LOG-PRODUCER-INTAKE",
+          "points": [
+            [
+              578,
+              387
+            ],
+            [
+              619,
+              387
+            ],
+            [
+              619,
+              309
+            ],
+            [
+              664,
+              309
+            ]
+          ],
+          "label": [
+            481,
+            333
+          ]
+        },
+        {
+          "element": "HL-LOG-PRODUCER-OTHER-TLS",
+          "from": "HL-LOG-PRODUCER-OTHER",
+          "to": "HL-LOG-PRODUCER-INTAKE",
+          "points": [
+            [
+              285,
+              155
+            ],
+            [
+              642,
+              155
+            ],
+            [
+              642,
+              263
+            ],
+            [
+              664,
+              263
+            ]
+          ],
+          "label": [
+            456,
+            144
+          ]
+        },
+        {
+          "element": "HL-LOG-PRODUCER-RETAIN",
+          "from": "HL-LOG-PRODUCER-INTAKE",
+          "to": "HL-LOG-PRODUCER-ORIGINALS",
+          "points": [
+            [
+              904,
+              274
+            ],
+            [
+              1003,
+              274
+            ]
+          ],
+          "label": [
+            954,
+            223
+          ]
+        },
+        {
+          "element": "HL-LOG-PRODUCER-READ-SCOPE",
+          "from": "HL-LOG-PRODUCER-READER",
+          "to": "HL-LOG-PRODUCER-ORIGINALS",
+          "points": [
+            [
+              285,
+              445
+            ],
+            [
+              952,
+              445
+            ],
+            [
+              952,
+              299
+            ],
+            [
+              1003,
+              299
+            ]
+          ],
+          "label": [
+            842,
+            432
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protected-control-node-collection",
+      "title": "Protected logging | Control node collectors",
+      "owner": ".",
+      "subject": "HL-LOG-CONTROL-NODE-COLLECTION",
+      "presentation": true,
+      "width": 1560,
+      "height": 885,
+      "boundaries": [
+        {
+          "id": "tier0",
+          "label": "Tier 0 · Protected collection",
+          "kind": "tier",
+          "x": 28,
+          "y": 35,
+          "width": 1500,
+          "height": 821
+        },
+        {
+          "id": "control",
+          "label": "Control cluster network · control_cluster",
+          "kind": "group",
+          "x": 53,
+          "y": 83,
+          "width": 1079,
+          "height": 747,
+          "parent": "tier0"
+        },
+        {
+          "id": "namespace",
+          "label": "Control KaaS · Fluent Bit releases in cluster-security-logging",
+          "kind": "group",
+          "x": 76,
+          "y": 134,
+          "width": 1031,
+          "height": 652,
+          "parent": "control"
+        },
+        {
+          "id": "management",
+          "label": "Management network · management",
+          "kind": "group",
+          "x": 1170,
+          "y": 83,
+          "width": 333,
+          "height": 747,
+          "parent": "tier0"
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-LOG-CONTROL-INTAKE",
+          "x": 1202,
+          "y": 415,
+          "width": 271,
+          "height": 96,
+          "parent": "management"
+        },
+        {
+          "element": "HL-LOG-CONTROL-NODE-1",
+          "x": 97,
+          "y": 171,
+          "width": 985,
+          "height": 172,
+          "parent": "namespace"
+        },
+        {
+          "element": "HL-LOG-CONTROL-INPUTS-1",
+          "x": 122,
+          "y": 235,
+          "width": 234,
+          "height": 63,
+          "parent": "HL-LOG-CONTROL-NODE-1"
+        },
+        {
+          "element": "HL-LOG-CONTROL-AGENT-1",
+          "x": 472,
+          "y": 235,
+          "width": 256,
+          "height": 63,
+          "parent": "HL-LOG-CONTROL-NODE-1"
+        },
+        {
+          "element": "HL-LOG-CONTROL-QUEUE-1",
+          "x": 847,
+          "y": 235,
+          "width": 208,
+          "height": 63,
+          "parent": "HL-LOG-CONTROL-NODE-1"
+        },
+        {
+          "element": "HL-LOG-CONTROL-NODE-2",
+          "x": 97,
+          "y": 367,
+          "width": 985,
+          "height": 172,
+          "parent": "namespace"
+        },
+        {
+          "element": "HL-LOG-CONTROL-INPUTS-2",
+          "x": 122,
+          "y": 431,
+          "width": 234,
+          "height": 63,
+          "parent": "HL-LOG-CONTROL-NODE-2"
+        },
+        {
+          "element": "HL-LOG-CONTROL-AGENT-2",
+          "x": 472,
+          "y": 431,
+          "width": 256,
+          "height": 63,
+          "parent": "HL-LOG-CONTROL-NODE-2"
+        },
+        {
+          "element": "HL-LOG-CONTROL-QUEUE-2",
+          "x": 847,
+          "y": 431,
+          "width": 208,
+          "height": 63,
+          "parent": "HL-LOG-CONTROL-NODE-2"
+        },
+        {
+          "element": "HL-LOG-CONTROL-NODE-3",
+          "x": 97,
+          "y": 563,
+          "width": 985,
+          "height": 172,
+          "parent": "namespace"
+        },
+        {
+          "element": "HL-LOG-CONTROL-INPUTS-3",
+          "x": 122,
+          "y": 627,
+          "width": 234,
+          "height": 63,
+          "parent": "HL-LOG-CONTROL-NODE-3"
+        },
+        {
+          "element": "HL-LOG-CONTROL-AGENT-3",
+          "x": 472,
+          "y": 627,
+          "width": 256,
+          "height": 63,
+          "parent": "HL-LOG-CONTROL-NODE-3"
+        },
+        {
+          "element": "HL-LOG-CONTROL-QUEUE-3",
+          "x": 847,
+          "y": 627,
+          "width": 208,
+          "height": 63,
+          "parent": "HL-LOG-CONTROL-NODE-3"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-LOG-CONTROL-READ-1",
+          "from": "HL-LOG-CONTROL-INPUTS-1",
+          "to": "HL-LOG-CONTROL-AGENT-1",
+          "points": [
+            [
+              356,
+              266
+            ],
+            [
+              472,
+              266
+            ]
+          ],
+          "label": [
+            414,
+            254
+          ]
+        },
+        {
+          "element": "HL-LOG-CONTROL-STATE-1",
+          "from": "HL-LOG-CONTROL-AGENT-1",
+          "to": "HL-LOG-CONTROL-QUEUE-1",
+          "points": [
+            [
+              728,
+              266
+            ],
+            [
+              847,
+              266
+            ]
+          ],
+          "label": [
+            788,
+            254
+          ]
+        },
+        {
+          "element": "HL-LOG-CONTROL-TLS-1",
+          "from": "HL-LOG-CONTROL-NODE-1",
+          "to": "HL-LOG-CONTROL-INTAKE",
+          "points": [
+            [
+              1082,
+              319
+            ],
+            [
+              1138,
+              319
+            ],
+            [
+              1138,
+              448
+            ],
+            [
+              1202,
+              448
+            ]
+          ],
+          "label": [
+            1022,
+            315
+          ]
+        },
+        {
+          "element": "HL-LOG-CONTROL-READ-2",
+          "from": "HL-LOG-CONTROL-INPUTS-2",
+          "to": "HL-LOG-CONTROL-AGENT-2",
+          "points": [
+            [
+              356,
+              462
+            ],
+            [
+              472,
+              462
+            ]
+          ],
+          "label": [
+            414,
+            450
+          ]
+        },
+        {
+          "element": "HL-LOG-CONTROL-STATE-2",
+          "from": "HL-LOG-CONTROL-AGENT-2",
+          "to": "HL-LOG-CONTROL-QUEUE-2",
+          "points": [
+            [
+              728,
+              462
+            ],
+            [
+              847,
+              462
+            ]
+          ],
+          "label": [
+            788,
+            450
+          ]
+        },
+        {
+          "element": "HL-LOG-CONTROL-TLS-2",
+          "from": "HL-LOG-CONTROL-NODE-2",
+          "to": "HL-LOG-CONTROL-INTAKE",
+          "points": [
+            [
+              1082,
+              515
+            ],
+            [
+              1150,
+              515
+            ],
+            [
+              1150,
+              474
+            ],
+            [
+              1202,
+              474
+            ]
+          ],
+          "label": [
+            1022,
+            511
+          ]
+        },
+        {
+          "element": "HL-LOG-CONTROL-READ-3",
+          "from": "HL-LOG-CONTROL-INPUTS-3",
+          "to": "HL-LOG-CONTROL-AGENT-3",
+          "points": [
+            [
+              356,
+              658
+            ],
+            [
+              472,
+              658
+            ]
+          ],
+          "label": [
+            414,
+            646
+          ]
+        },
+        {
+          "element": "HL-LOG-CONTROL-STATE-3",
+          "from": "HL-LOG-CONTROL-AGENT-3",
+          "to": "HL-LOG-CONTROL-QUEUE-3",
+          "points": [
+            [
+              728,
+              658
+            ],
+            [
+              847,
+              658
+            ]
+          ],
+          "label": [
+            788,
+            646
+          ]
+        },
+        {
+          "element": "HL-LOG-CONTROL-TLS-3",
+          "from": "HL-LOG-CONTROL-NODE-3",
+          "to": "HL-LOG-CONTROL-INTAKE",
+          "points": [
+            [
+              1082,
+              711
+            ],
+            [
+              1163,
+              711
+            ],
+            [
+              1163,
+              499
+            ],
+            [
+              1202,
+              499
+            ]
+          ],
+          "label": [
+            1022,
+            707
+          ]
+        }
+      ]
+    }
+  ]
+}

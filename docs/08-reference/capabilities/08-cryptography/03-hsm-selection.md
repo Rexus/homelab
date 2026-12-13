@@ -26,17 +26,36 @@ dependencies. Application-state backups accompany the selected key-recovery meth
 
 ### A: Software
 
+
 <a id="reference-a-software"></a>
 
-| Scope | Named elements |
-| --- | --- |
-| Tier 0 › Authorized service runtime | Issuer / signing service<br>Software key store · or software provider |
-| Tier 0 | Offline recovery custody · Independently held backups · Not an online root CA |
-
-| From | Relationship | To |
-| --- | --- | --- |
-| Issuer / signing service | Key operation → | Software key store · or software provider |
-| Offline recovery custody · Independently held backups · Not an online root CA | Authorized restore ⇢ | Authorized service runtime |
+```mermaid
+%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":20,"padding":10,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
+flowchart TB
+  subgraph T0["Tier 0"]
+    direction TB
+    subgraph Runtime["Authorized service runtime"]
+      direction LR
+      Service["Issuer / signing service"]
+      Provider["Software key store<br/>or software provider"]
+      Service -->|Key operation| Provider
+    end
+    Recovery["Offline recovery custody<br/>Independently held backups<br/>Not an online root CA"]
+    Runtime ~~~ Recovery
+    Recovery -. Authorized restore .-> Runtime
+  end
+  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
+  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
+  classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
+  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
+  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
+  classDef custody fill:#fff2d1,stroke:#926820,color:#584013
+  class T0 tier0
+  class Runtime runtime
+  class Service control
+  class Provider data
+  class Recovery custody
+```
 *Figure: The signing service uses a software key provider, with independent offline custody for recovery.*
 
 Key custody shares the host's compromise boundary. This arrangement has one
@@ -44,20 +63,50 @@ application/provider path; recovery from host loss uses independently retained
 key and application backups. Software interface rehearsal does not establish
 hardware isolation. [1]
 
+[![OpenXPKI software signing profiles with the original token disk and independent recovery](../../../../architecture/generated/trust/SoftwareIssuerKeyRealization.svg)](../../../../architecture/generated/trust/SoftwareIssuerKeyRealization.svg)
+
+**Design view:** When Stage 2 selects the SoftHSM2 profile for ca-1, OpenXPKI uses
+the local provider on Debian and retains its original signing token on the separate
+scsi1 data disk. Recovery needs the stopped full-VM archive and independently held
+PINs. The encrypted PEM profile keeps its own original key and recovery path.
+In SkyView, open [SoftwareIssuerKeyRealization.sysml](../../../../architecture/models/trust/SoftwareIssuerKeyRealization.sysml)
+and select **Trust | Software issuer key custody**.
+The [issuer placement view](../../../../architecture/generated/trust/HomelabIssuerProductArchitecture.svg) shows the actual VM, OS and disk containment.
+
 ### B: Single USB
+
 
 <a id="reference-b-single-usb"></a>
 
-| Scope | Named elements |
-| --- | --- |
-| Tier 0 › Single local USB path › Authorized service host | Issuer / signing service |
-| Tier 0 › Single local USB path | Single local USB HSM |
-| Tier 0 | Offline recovery custody · Independently held backups · Not an online root CA |
-
-| From | Relationship | To |
-| --- | --- | --- |
-| Authorized service host | Local key operation → | Single local USB HSM |
-| Offline recovery custody · Independently held backups · Not an online root CA | Authorized restore ⇢ | Single local USB path |
+```mermaid
+%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":20,"padding":10,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
+flowchart TB
+  subgraph T0["Tier 0"]
+    direction TB
+    subgraph Connected["Single local USB path"]
+      direction LR
+      subgraph Host["Authorized service host"]
+        Service["Issuer / signing service"]
+      end
+      Provider["Single local USB HSM"]
+      Host -->|Local key operation| Provider
+    end
+    Recovery["Offline recovery custody<br/>Independently held backups<br/>Not an online root CA"]
+    Connected ~~~ Recovery
+    Recovery -. Authorized restore .-> Connected
+  end
+  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
+  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
+  classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
+  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
+  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
+  classDef custody fill:#fff2d1,stroke:#926820,color:#584013
+  class T0 tier0
+  class Connected group
+  class Host runtime
+  class Service control
+  class Provider,Recovery custody
+```
 *Figure: The signing service uses one local USB HSM, with independent offline custody for recovery.*
 
 The local token supplies the key-custody boundary; the host still owns application
@@ -65,21 +114,58 @@ state and permitted requests. Host or device loss interrupts this single path.
 Recovery depends on the selected device's supported backup policy and retained
 application state, not on the presence of a replacement device alone. [2][3]
 
+[![The existing issuer uses one mapped physical USB token and independent recovery](../../../../architecture/generated/trust/LocalUsbIssuerRealization.svg)](../../../../architecture/generated/trust/LocalUsbIssuerRealization.svg)
+
+**Design view:** When Stage 2 selects the single USB profile, OpenXPKI uses the local
+PKCS#11 provider inside ca-1. Proxmox connects the one approved physical USB token on
+the selected node. Independent custody preserves both the original device key recovery
+material and the issuer's application state. Losing the node or device interrupts this path
+until recovery is complete.
+In SkyView, open [LocalUsbIssuerRealization.sysml](../../../../architecture/models/trust/LocalUsbIssuerRealization.sysml)
+and select **Trust | Single local USB issuer**.
+
 ### C: Replicated USB gateways
+
 
 <a id="reference-c-replicated-usb-gateways"></a>
 
-| Scope | Named elements |
-| --- | --- |
-| Tier 0 › Provider members / qualified application failover › Provider host A | Private authenticated · endpoint<br>Local USB HSM |
-| Tier 0 › Provider members / qualified application failover › Additional provider hosts | Private authenticated · endpoint per host<br>One local USB HSM · per host |
-| Tier 0 | Offline backup custody · Key and wrapping material |
-
-| From | Relationship | To |
-| --- | --- | --- |
-| Private authenticated · endpoint | Local operations → | Local USB HSM |
-| Private authenticated · endpoint per host | Local operations → | One local USB HSM · per host |
-| Offline backup custody · Key and wrapping material | Authorized key restore ⇢ | Provider members / qualified application failover |
+```mermaid
+%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":20,"padding":10,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
+flowchart TB
+  subgraph T0["Tier 0"]
+    direction TB
+    subgraph Providers["Provider members / qualified application failover"]
+      direction TB
+      subgraph HostA["Provider host A"]
+        direction LR
+        GatewayA{{"Private authenticated<br/>endpoint"}}
+        TokenA["Local USB HSM"]
+        GatewayA -->|Local operations| TokenA
+      end
+      subgraph HostB["Additional provider hosts"]
+        direction LR
+        GatewayB{{"Private authenticated<br/>endpoint per host"}}
+        TokenB["One local USB HSM<br/>per host"]
+        GatewayB -->|Local operations| TokenB
+      end
+      HostA ~~~ HostB
+    end
+    Recovery["Offline backup custody<br/>Key and wrapping material"]
+    Providers ~~~ Recovery
+    Recovery -. Authorized key restore .-> Providers
+  end
+  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
+  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
+  classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
+  classDef replicas fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
+  classDef traffic fill:#d8cbb9,stroke:#83715a,color:#352a1e
+  classDef custody fill:#fff2d1,stroke:#926820,color:#584013
+  class T0 tier0
+  class Providers replicas
+  class HostA,HostB runtime
+  class GatewayA,GatewayB traffic
+  class TokenA,TokenB,Recovery custody
+```
 *Figure: Each provider host uses its own USB HSM. Dashed transfers come from independent offline
 custody; the devices do not replicate keys or application state through this arrangement.*
 
@@ -93,21 +179,62 @@ policy-enforcing signing API. Separate frontend VMs or Tier 1/2 runtimes are not
 prerequisites for device access. Keep replicated keys within one qualified device
 family unless cross-vendor transfer and recovery have been separately verified.
 
+[![Restricted USB provider endpoints with separate original-key recovery dependencies](../../../../architecture/generated/trust/HomelabHsmRecovery.svg)](../../../../architecture/generated/trust/HomelabHsmRecovery.svg)
+
+**Design view:** The reference gives an authorized application separate pinned sessions
+to hsm-1 and hsm-2. Each provider uses its own locally attached token on its selected
+Proxmox host. Independent custody retains original-key and wrapping material. Use of an
+alternate endpoint depends on qualification of the exact consumer, accepted key and
+surviving capacity.
+In SkyView, open [HomelabHsmAccess.sysml](../../../../architecture/models/trust/HomelabHsmAccess.sysml)
+and select **Trust | USB provider members and recovery**.
+
 ### D: Network HSM
+
+Follow the [optional issuer-to-partition view](05-network-hsm.md#components-and-boundaries) for the existing issuer and the private appliance boundary.
+
 
 <a id="reference-d-network-hsm"></a>
 
-| Scope | Named elements |
-| --- | --- |
-| Tier 0 › Authorized online key path › Authorized service runtime | Issuer / signing service<br>Vendor client |
-| Tier 0 › Authorized online key path › HSM Partitions | Selected HSM partition<br>Optional vendor HA member |
-| Tier 0 | Offline recovery custody · Backups and domain material |
-
-| From | Relationship | To |
-| --- | --- | --- |
-| Issuer / signing service | Key operation → | Vendor client |
-| Authorized service runtime | Vendor client access → | HSM Partitions |
-| Offline recovery custody · Backups and domain material | Authorized restore ⇢ | Authorized online key path |
+```mermaid
+%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":20,"padding":10,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
+flowchart TB
+  subgraph T0["Tier 0"]
+    direction TB
+    subgraph Connected["Authorized online key path"]
+      direction LR
+      subgraph Runtime["Authorized service runtime"]
+        direction TB
+        Service["Issuer / signing service"]
+        Client["Vendor client"]
+        Service -->|Key operation| Client
+      end
+      subgraph Appliances["HSM Partitions"]
+        direction TB
+        PartitionA["Selected HSM partition"]
+        PartitionB["Optional vendor HA member"]
+        PartitionA ~~~ PartitionB
+      end
+      Runtime -->|Vendor client access| Appliances
+    end
+    Recovery["Offline recovery custody<br/>Backups and domain material"]
+    Connected ~~~ Recovery
+    Recovery -. Authorized restore .-> Connected
+  end
+  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
+  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
+  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
+  classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
+  classDef replicas fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
+  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
+  classDef custody fill:#fff2d1,stroke:#926820,color:#584013
+  class T0 tier0
+  class Connected group
+  class Runtime runtime
+  class Appliances replicas
+  class Service,Client control
+  class PartitionA,PartitionB,Recovery custody
+```
 *Figure: The signing service accesses selected network HSM partitions through a vendor client; an additional
 HA member is optional and recovery custody is separate.*
 

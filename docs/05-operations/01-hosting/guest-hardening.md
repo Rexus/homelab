@@ -8,13 +8,22 @@ For new Rocky/Alma and Debian VMs, start with the tested vendor Secure Boot prof
 through the owning VM inputs. Talos uses its signed ISO/installer path. Existing VMs use the
 explicit maintenance procedure before changing boot hardware or introducing a new key dependency.
 
-[Boot integrity, service identity and key protection](../../08-reference/diagrams/boot-integrity-key-protection.svg)
+![Boot integrity, service identity and key protection](../../08-reference/diagrams/boot-integrity-key-protection.svg)
 
-The selected controls protect different parts of an installation. Verify signed startup,
+*Figure: The selected controls protect different parts of an installation. Verify signed startup,
 service access and each enrolled key consumer separately; retain recovery outside their failure domain.
 The [architecture view](../../08-reference/capabilities/04-hosting/01-runtime.md#figure-boot-integrity) explains
 the relationships. A vTPM remains controlled by the hypervisor; HSM integration and TPM disk unlock
-are selected capabilities, not consequences of enabling Secure Boot.
+are selected capabilities, not consequences of enabling Secure Boot.*
+
+[![Boot integrity, service trust, enrolled storage unlock and independent custody](../../../architecture/generated/trust/HomelabBootIntegrityAndKeyProtection.svg)](../../../architecture/generated/trust/HomelabBootIntegrityAndKeyProtection.svg)
+
+*Figure: With signed boot selected, each host or guest admits only its own approved boot chain.
+Dashed arrows point to prerequisites. A selected encrypted volume uses its machine's enrolled TPM
+policy. The service presents its TLS peer evidence to the client. The OpenXPKI ceremony card shows
+the same issuing authority receiving public signed objects via the authorized custodian.*
+In SkyView, open [HomelabLogicalArchitecture.sysml](../../../architecture/models/HomelabLogicalArchitecture.sysml)
+and select **Trust | Boot integrity, service trust and protected keys**.
 
 **Work from:** the owning tier's original inputs/state and the selected host or guest console.
 **Before a change:** independent console access, approved artifacts, a maintenance window and a

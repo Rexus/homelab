@@ -7,9 +7,9 @@ handoff for the selected failure contract.
 
 The [retained logging reference path](../../../architecture/generated/trust-and-evidence/ProtectedLoggingReferencePath.svg) covers the single receiver. This procedure compares the separate integration and acceptance choices for log-2, sender routing and a shared endpoint.
 
-[Independent receiver hosts and separate disks; alternate routing needs integration](../../08-reference/diagrams/logging-receivers.svg)
+![Independent receiver hosts and separate disks; alternate routing needs integration](../../08-reference/diagrams/logging-receivers.svg)
 
-**IaC:** **Reference 1. Independent receivers.** Tier 0 [optional VM definition](../../../tier-0/terraform/deployments/syslog/terraform.tfvars.example),
+**IaC:** **Figure 1: Independent receivers.** Tier 0 [optional VM definition](../../../tier-0/terraform/deployments/syslog/terraform.tfvars.example),
 [inventory](../../../tier-0/ansible/inventory/hosts.yml.example) and
 [IP map](../../../tier-0/ansible/group_vars/syslog.yml.example).
 Both receivers use the same [receiver recipe](../../../tier-0/ansible/playbooks/deployment/foundation-logging.yml);
@@ -78,13 +78,22 @@ Keep the current single-target configuration until the selected routing IaC is i
 | **3a: sender failover or dual submission** | Keep separate A records for `log-1` and `log-2`; configure both endpoints and their verified certificate names in the sender integration | Producers switch to the alternate or send independent copies; a shared VIP is unnecessary |
 | **3b: shared VIP** | Keep the machine A records; replace the `logs` CNAME with an A record for the accepted VIP | Producers retain `logs`; the VIP selects the active receiver |
 
+[![Single-target log forwarding and optional second receiver and routing choices](../../../architecture/generated/trust-and-evidence/ProtectedLoggingRoutingChoices.svg)](../../../architecture/generated/trust-and-evidence/ProtectedLoggingRoutingChoices.svg)
+
+**Design view.** *Figure. The supplied sender uses the `logs` CNAME for the primary receiver.
+With a separately qualified sender integration, producers can use direct TLS peers. With a
+separately qualified VIP, producers retain `logs` and its DNS record identifies the VIP.
+The optional second receiver has separate keys and retained originals.*
+In SkyView, open [IndependentOperationsProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/IndependentOperationsProductArchitecture.sysml)
+and select **Protected logging | Receiver and routing choices**.
+
 ### 3a. Sender-based redundancy
 
 <a id="figure-2-sender-routing"></a>
 
-[Future sender failover or dual submission to separate receiver endpoints](../../08-reference/diagrams/logging-sender-routing.svg)
+![Future sender failover or dual submission to separate receiver endpoints](../../08-reference/diagrams/logging-sender-routing.svg)
 
-**Integration:** **Reference 2. Sender routing.** Dashed paths require project-owned sender automation;
+**Integration:** **Figure 2: Sender routing.** Dashed paths require project-owned sender automation;
 the [current sender](../../../shared/ansible/roles/log_forwarder/templates/sender.conf.j2) installs one destination.
 The [receiver inputs](../../../tier-0/ansible/group_vars/syslog.yml.example) retain separate machine identities.
 
@@ -98,9 +107,9 @@ No DNS record alone distributes or retries events. Continue at Step 4 after qual
 
 <a id="figure-3-shared-endpoint"></a>
 
-[Future shared VIP keeps the logs service name while selecting a receiver](../../08-reference/diagrams/logging-shared-endpoint.svg)
+![Future shared VIP keeps the logs service name while selecting a receiver](../../08-reference/diagrams/logging-shared-endpoint.svg)
 
-**Integration:** **Reference 3. Shared service endpoint.** The VIP and dashed routing paths are not
+**Integration:** **Figure 3: Shared service endpoint.** The VIP and dashed routing paths are not
 installed by the [receiver recipe](../../../tier-0/ansible/playbooks/deployment/foundation-logging.yml).
 Producers retain the service name in the [single-target sender](../../../shared/ansible/roles/log_forwarder/templates/sender.conf.j2).
 

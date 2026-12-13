@@ -320,6 +320,1121 @@
           ]
         }
       ]
+    },
+    {
+      "id": "protected-logging-receiver",
+      "title": "Protected logging | Receiver guest realization",
+      "owner": ".",
+      "subject": "HL-OPS-LOG",
+      "presentation": true,
+      "width": 1510,
+      "height": 705,
+      "boundaries": [
+        {
+          "id": "receiver",
+          "label": "Tier 0 · Receiver independent of Control KaaS",
+          "kind": "group",
+          "x": 306,
+          "y": 44,
+          "width": 1180,
+          "height": 639
+        },
+        {
+          "id": "providers",
+          "label": "Proxmox provider inputs · Actual host and datastore are site selections",
+          "kind": "group",
+          "x": 331,
+          "y": 499,
+          "width": 1131,
+          "height": 161,
+          "parent": "receiver"
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-OPS-LOG-PRODUCERS",
+          "x": 29,
+          "y": 104,
+          "width": 173,
+          "height": 60
+        },
+        {
+          "element": "HL-OPS-LOG-DEFAULT-ALIAS",
+          "x": 29,
+          "y": 237,
+          "width": 173,
+          "height": 60
+        },
+        {
+          "element": "HL-OPS-LOG-VM",
+          "x": 332,
+          "y": 92,
+          "width": 765,
+          "height": 369,
+          "parent": "receiver"
+        },
+        {
+          "element": "HL-OPS-LOG-OS",
+          "x": 360,
+          "y": 152,
+          "width": 404,
+          "height": 144,
+          "parent": "HL-OPS-LOG-VM"
+        },
+        {
+          "element": "HL-OPS-LOG-SYSLOG-NG",
+          "x": 383,
+          "y": 210,
+          "width": 351,
+          "height": 53,
+          "parent": "HL-OPS-LOG-OS"
+        },
+        {
+          "element": "HL-OPS-LOG-NIC",
+          "x": 832,
+          "y": 185,
+          "width": 241,
+          "height": 53,
+          "parent": "HL-OPS-LOG-VM"
+        },
+        {
+          "element": "HL-OPS-LOG-BOOT-DISK",
+          "x": 364,
+          "y": 350,
+          "width": 230,
+          "height": 66,
+          "parent": "HL-OPS-LOG-VM"
+        },
+        {
+          "element": "HL-OPS-LOG-RECORDS-DISK",
+          "x": 766,
+          "y": 350,
+          "width": 307,
+          "height": 66,
+          "parent": "HL-OPS-LOG-VM"
+        },
+        {
+          "element": "HL-OPS-LOG-NETWORK",
+          "x": 1204,
+          "y": 185,
+          "width": 244,
+          "height": 53,
+          "parent": "receiver"
+        },
+        {
+          "element": "HL-OPS-LOG-TEMPLATE",
+          "x": 1204,
+          "y": 354,
+          "width": 244,
+          "height": 62,
+          "parent": "receiver"
+        },
+        {
+          "element": "HL-OPS-LOG-HOSTING",
+          "x": 382,
+          "y": 551,
+          "width": 245,
+          "height": 60,
+          "parent": "providers"
+        },
+        {
+          "element": "HL-OPS-LOG-LOCAL-STORAGE",
+          "x": 810,
+          "y": 551,
+          "width": 270,
+          "height": 60,
+          "parent": "providers"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-OPS-LOG-PRODUCER-TARGET",
+          "from": "HL-OPS-LOG-PRODUCERS",
+          "to": "HL-OPS-LOG-DEFAULT-ALIAS",
+          "points": [
+            [
+              115,
+              164
+            ],
+            [
+              115,
+              237
+            ]
+          ],
+          "label": [
+            123,
+            194
+          ]
+        },
+        {
+          "element": "HL-OPS-LOG-ALIAS-TARGET",
+          "from": "HL-OPS-LOG-DEFAULT-ALIAS",
+          "to": "HL-OPS-LOG-VM",
+          "points": [
+            [
+              202,
+              267
+            ],
+            [
+              332,
+              267
+            ]
+          ],
+          "label": [
+            265,
+            253
+          ]
+        },
+        {
+          "element": "HL-OPS-LOG-MANAGEMENT-ADMISSION",
+          "from": "HL-OPS-LOG-NIC",
+          "to": "HL-OPS-LOG-NETWORK",
+          "points": [
+            [
+              1073,
+              212
+            ],
+            [
+              1204,
+              212
+            ]
+          ],
+          "label": [
+            1138,
+            193
+          ]
+        },
+        {
+          "element": "HL-OPS-LOG-TEMPLATE-CLONE",
+          "from": "HL-OPS-LOG-OS",
+          "to": "HL-OPS-LOG-TEMPLATE",
+          "points": [
+            [
+              764,
+              268
+            ],
+            [
+              1141,
+              268
+            ],
+            [
+              1141,
+              382
+            ],
+            [
+              1204,
+              382
+            ]
+          ],
+          "label": [
+            953,
+            254
+          ]
+        },
+        {
+          "element": "HL-OPS-LOG-VM-HOSTING",
+          "from": "HL-OPS-LOG-VM",
+          "to": "HL-OPS-LOG-HOSTING",
+          "points": [
+            [
+              504,
+              461
+            ],
+            [
+              504,
+              551
+            ]
+          ],
+          "label": [
+            497,
+            523
+          ]
+        },
+        {
+          "element": "HL-OPS-LOG-BOOT-BACKING",
+          "from": "HL-OPS-LOG-BOOT-DISK",
+          "to": "HL-OPS-LOG-LOCAL-STORAGE",
+          "points": [
+            [
+              580,
+              416
+            ],
+            [
+              580,
+              467
+            ],
+            [
+              813,
+              467
+            ],
+            [
+              813,
+              551
+            ]
+          ],
+          "label": [
+            704,
+            453
+          ]
+        },
+        {
+          "element": "HL-OPS-LOG-DATA-BACKING",
+          "from": "HL-OPS-LOG-RECORDS-DISK",
+          "to": "HL-OPS-LOG-LOCAL-STORAGE",
+          "points": [
+            [
+              920,
+              416
+            ],
+            [
+              920,
+              551
+            ]
+          ],
+          "label": [
+            920,
+            489
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protected-logging-routing",
+      "title": "Protected logging | Receiver and routing choices",
+      "owner": ".",
+      "subject": "HL-OPS-LOG",
+      "presentation": true,
+      "width": 1647,
+      "height": 575,
+      "boundaries": [
+        {
+          "id": "reference",
+          "label": "Single target reference",
+          "kind": "group",
+          "x": 238,
+          "y": 41,
+          "width": 1383,
+          "height": 173
+        },
+        {
+          "id": "optional-route",
+          "label": "Optional integrations · Select and qualify one route",
+          "kind": "group",
+          "x": 238,
+          "y": 237,
+          "width": 735,
+          "height": 308
+        },
+        {
+          "id": "optional-host",
+          "label": "Separate host, keys and disks if selected",
+          "kind": "group",
+          "x": 1179,
+          "y": 428,
+          "width": 442,
+          "height": 117
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-OPS-LOG-PRODUCERS",
+          "x": 272,
+          "y": 110,
+          "width": 231,
+          "height": 58,
+          "parent": "reference"
+        },
+        {
+          "element": "HL-OPS-LOG-DEFAULT-ALIAS",
+          "x": 718,
+          "y": 110,
+          "width": 256,
+          "height": 58,
+          "parent": "reference"
+        },
+        {
+          "element": "HL-OPS-LOG-VM",
+          "x": 1237,
+          "y": 110,
+          "width": 332,
+          "height": 58,
+          "parent": "reference"
+        },
+        {
+          "element": "HL-OPS-LOG-OPTIONAL-ROUTING",
+          "x": 267,
+          "y": 282,
+          "width": 666,
+          "height": 233,
+          "parent": "optional-route"
+        },
+        {
+          "element": "HL-OPS-LOG-SENDER-ROUTING",
+          "x": 296,
+          "y": 338,
+          "width": 575,
+          "height": 61,
+          "parent": "HL-OPS-LOG-OPTIONAL-ROUTING"
+        },
+        {
+          "element": "HL-OPS-LOG-SHARED-VIP",
+          "x": 296,
+          "y": 419,
+          "width": 575,
+          "height": 61,
+          "parent": "HL-OPS-LOG-OPTIONAL-ROUTING"
+        },
+        {
+          "element": "HL-OPS-LOG-OPTIONAL-VM",
+          "x": 1237,
+          "y": 464,
+          "width": 332,
+          "height": 58,
+          "parent": "optional-host"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-OPS-LOG-PRODUCER-TARGET",
+          "from": "HL-OPS-LOG-PRODUCERS",
+          "to": "HL-OPS-LOG-DEFAULT-ALIAS",
+          "points": [
+            [
+              503,
+              139
+            ],
+            [
+              718,
+              139
+            ]
+          ],
+          "label": [
+            609,
+            122
+          ]
+        },
+        {
+          "element": "HL-OPS-LOG-ALIAS-TARGET",
+          "from": "HL-OPS-LOG-DEFAULT-ALIAS",
+          "to": "HL-OPS-LOG-VM",
+          "points": [
+            [
+              974,
+              139
+            ],
+            [
+              1237,
+              139
+            ]
+          ],
+          "label": [
+            1102,
+            120
+          ]
+        },
+        {
+          "element": "HL-OPS-LOG-SENDER-PRIMARY",
+          "from": "HL-OPS-LOG-SENDER-ROUTING",
+          "to": "HL-OPS-LOG-VM",
+          "points": [
+            [
+              871,
+              349
+            ],
+            [
+              1025,
+              349
+            ],
+            [
+              1025,
+              197
+            ],
+            [
+              1298,
+              197
+            ],
+            [
+              1298,
+              168
+            ]
+          ],
+          "label": [
+            1162,
+            182
+          ]
+        },
+        {
+          "element": "HL-OPS-LOG-SENDER-SECONDARY",
+          "from": "HL-OPS-LOG-SENDER-ROUTING",
+          "to": "HL-OPS-LOG-OPTIONAL-VM",
+          "points": [
+            [
+              871,
+              392
+            ],
+            [
+              1147,
+              392
+            ],
+            [
+              1147,
+              476
+            ],
+            [
+              1237,
+              476
+            ]
+          ],
+          "label": [
+            1013,
+            376
+          ]
+        },
+        {
+          "element": "HL-OPS-LOG-VIP-PRIMARY",
+          "from": "HL-OPS-LOG-SHARED-VIP",
+          "to": "HL-OPS-LOG-VM",
+          "points": [
+            [
+              871,
+              440
+            ],
+            [
+              1105,
+              440
+            ],
+            [
+              1105,
+              223
+            ],
+            [
+              1462,
+              223
+            ],
+            [
+              1462,
+              168
+            ]
+          ],
+          "label": [
+            1313,
+            212
+          ],
+          "routeMoved": true
+        },
+        {
+          "element": "HL-OPS-LOG-VIP-SECONDARY",
+          "from": "HL-OPS-LOG-SHARED-VIP",
+          "to": "HL-OPS-LOG-OPTIONAL-VM",
+          "points": [
+            [
+              871,
+              474
+            ],
+            [
+              1024,
+              474
+            ],
+            [
+              1024,
+              518
+            ],
+            [
+              1237,
+              518
+            ]
+          ],
+          "label": [
+            1126,
+            503
+          ]
+        },
+        {
+          "element": "HL-OPS-LOG-SENDER-INGRESS-OPTION",
+          "from": "HL-OPS-LOG-PRODUCERS",
+          "to": "HL-OPS-LOG-SENDER-ROUTING",
+          "points": [
+            [
+              272,
+              154
+            ],
+            [
+              125,
+              154
+            ],
+            [
+              125,
+              367
+            ],
+            [
+              296,
+              367
+            ]
+          ],
+          "label": [
+            124,
+            319
+          ],
+          "routeMoved": true
+        },
+        {
+          "element": "HL-OPS-LOG-VIP-INGRESS-OPTION",
+          "from": "HL-OPS-LOG-PRODUCERS",
+          "to": "HL-OPS-LOG-SHARED-VIP",
+          "points": [
+            [
+              272,
+              124
+            ],
+            [
+              53,
+              124
+            ],
+            [
+              53,
+              449
+            ],
+            [
+              296,
+              449
+            ]
+          ],
+          "label": [
+            110,
+            413
+          ],
+          "routeMoved": true
+        }
+      ]
+    },
+    {
+      "id": "protected-checkpoint-recovery",
+      "title": "Protected logging | Original custody and checkpoint recovery",
+      "owner": ".",
+      "subject": "HL-OPS-LOG",
+      "presentation": true,
+      "width": 1550,
+      "height": 545,
+      "boundaries": [
+        {
+          "id": "originals",
+          "label": "Tier 0 · Receiver original state",
+          "kind": "group",
+          "x": 26,
+          "y": 53,
+          "width": 294,
+          "height": 245
+        },
+        {
+          "id": "archive",
+          "label": "NAS · Completed checkpoint copies",
+          "kind": "group",
+          "x": 446,
+          "y": 53,
+          "width": 276,
+          "height": 245
+        },
+        {
+          "id": "backup",
+          "label": "Independent recovery · Read-only pull and encrypted repository",
+          "kind": "group",
+          "x": 846,
+          "y": 53,
+          "width": 679,
+          "height": 245
+        },
+        {
+          "id": "receipt",
+          "label": "Separate requirement · No receipt supplied by this retention profile",
+          "kind": "group",
+          "x": 26,
+          "y": 345,
+          "width": 1499,
+          "height": 167
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-OPS-LOG-HOST",
+          "x": 50,
+          "y": 105,
+          "width": 242,
+          "height": 64,
+          "parent": "originals"
+        },
+        {
+          "element": "HL-OPS-LOG-DISK",
+          "x": 50,
+          "y": 218,
+          "width": 242,
+          "height": 64,
+          "parent": "originals"
+        },
+        {
+          "element": "HL-OPS-LOG-NAS",
+          "x": 470,
+          "y": 218,
+          "width": 224,
+          "height": 64,
+          "parent": "archive"
+        },
+        {
+          "element": "HL-OPS-LOG-RECOVERY-HOST",
+          "x": 862,
+          "y": 120,
+          "width": 313,
+          "height": 166,
+          "parent": "backup"
+        },
+        {
+          "element": "HL-OPS-LOG-RECOVERY-OS",
+          "x": 873,
+          "y": 163,
+          "width": 291,
+          "height": 110,
+          "parent": "HL-OPS-LOG-RECOVERY-HOST"
+        },
+        {
+          "element": "HL-OPS-LOG-RESTIC",
+          "x": 884,
+          "y": 216,
+          "width": 270,
+          "height": 46,
+          "parent": "HL-OPS-LOG-RECOVERY-OS"
+        },
+        {
+          "element": "HL-OPS-LOG-BACKUP-REPO",
+          "x": 1293,
+          "y": 214,
+          "width": 218,
+          "height": 69,
+          "parent": "backup"
+        },
+        {
+          "element": "HL-OPS-LOG",
+          "x": 50,
+          "y": 411,
+          "width": 320,
+          "height": 70,
+          "parent": "receipt"
+        },
+        {
+          "element": "HL-REQ-CONTROL-AUDIT-RECEIPT",
+          "x": 1107,
+          "y": 411,
+          "width": 305,
+          "height": 70,
+          "parent": "receipt"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-OPS-LOG-R2",
+          "from": "HL-OPS-LOG-HOST",
+          "to": "HL-OPS-LOG-DISK",
+          "points": [
+            [
+              171,
+              169
+            ],
+            [
+              171,
+              218
+            ]
+          ],
+          "label": [
+            226,
+            189
+          ]
+        },
+        {
+          "element": "HL-OPS-LOG-R3",
+          "from": "HL-OPS-LOG-DISK",
+          "to": "HL-OPS-LOG-NAS",
+          "points": [
+            [
+              292,
+              251
+            ],
+            [
+              470,
+              251
+            ]
+          ],
+          "label": [
+            380,
+            234
+          ]
+        },
+        {
+          "element": "HL-OPS-LOG-CHECKPOINT-RECOVERY",
+          "from": "HL-OPS-LOG-NAS",
+          "to": "HL-OPS-LOG-RECOVERY-HOST",
+          "points": [
+            [
+              694,
+              240
+            ],
+            [
+              862,
+              240
+            ]
+          ],
+          "label": [
+            777,
+            221
+          ]
+        },
+        {
+          "element": "HL-OPS-LOG-ENCRYPTED-BACKUP",
+          "from": "HL-OPS-LOG-RECOVERY-HOST",
+          "to": "HL-OPS-LOG-BACKUP-REPO",
+          "points": [
+            [
+              1175,
+              240
+            ],
+            [
+              1293,
+              240
+            ]
+          ],
+          "label": [
+            1234,
+            222
+          ]
+        },
+        {
+          "element": "HL-OPS-LOG-RECEIPT-BOUNDARY",
+          "from": "HL-OPS-LOG",
+          "to": "HL-REQ-CONTROL-AUDIT-RECEIPT",
+          "points": [
+            [
+              370,
+              447
+            ],
+            [
+              1107,
+              447
+            ]
+          ],
+          "label": [
+            736,
+            423
+          ]
+        }
+      ]
+    },
+    {
+      "id": "independent-monitoring-placement",
+      "title": "Independent monitoring | Guest and network placement",
+      "owner": ".",
+      "subject": "HL-OPS-MONITOR-PLACEMENT",
+      "presentation": true,
+      "width": 1440,
+      "height": 832,
+      "boundaries": [
+        {
+          "id": "tier0",
+          "label": "Tier 0 · Independent monitoring placement",
+          "kind": "tier",
+          "x": 22,
+          "y": 32,
+          "width": 1395,
+          "height": 575
+        },
+        {
+          "id": "control-cluster",
+          "label": "Control network · control_cluster",
+          "kind": "group",
+          "x": 45,
+          "y": 84,
+          "width": 264,
+          "height": 262,
+          "parent": "tier0"
+        },
+        {
+          "id": "existing-host",
+          "label": "Existing host alternative",
+          "kind": "group",
+          "x": 45,
+          "y": 373,
+          "width": 264,
+          "height": 207,
+          "parent": "tier0"
+        },
+        {
+          "id": "management",
+          "label": "Host management · management",
+          "kind": "group",
+          "x": 337,
+          "y": 84,
+          "width": 1056,
+          "height": 496,
+          "parent": "tier0"
+        },
+        {
+          "id": "protected-intake",
+          "label": "Protected intake",
+          "kind": "group",
+          "x": 1116,
+          "y": 323,
+          "width": 263,
+          "height": 138,
+          "parent": "management"
+        },
+        {
+          "id": "providers",
+          "label": "Site-selected VM inputs",
+          "kind": "group",
+          "x": 337,
+          "y": 650,
+          "width": 1056,
+          "height": 157
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-NET-REFERENCE-CONTROL",
+          "x": 66,
+          "y": 136,
+          "width": 222,
+          "height": 64,
+          "parent": "control-cluster"
+        },
+        {
+          "element": "HL-NET-CONTROL-CLUSTER",
+          "x": 66,
+          "y": 267,
+          "width": 222,
+          "height": 58,
+          "parent": "control-cluster"
+        },
+        {
+          "element": "HL-OPS-MONITOR-EXISTING",
+          "x": 66,
+          "y": 447,
+          "width": 222,
+          "height": 91,
+          "parent": "existing-host"
+        },
+        {
+          "element": "HL-OPS-MONITOR-VM",
+          "x": 358,
+          "y": 132,
+          "width": 606,
+          "height": 416,
+          "parent": "management"
+        },
+        {
+          "element": "HL-OPS-MONITOR-OS",
+          "x": 379,
+          "y": 198,
+          "width": 427,
+          "height": 166,
+          "parent": "HL-OPS-MONITOR-VM"
+        },
+        {
+          "element": "HL-OPS-MONITOR-NETDATA",
+          "x": 393,
+          "y": 271,
+          "width": 192,
+          "height": 63,
+          "parent": "HL-OPS-MONITOR-OS"
+        },
+        {
+          "element": "HL-OPS-MONITOR-TIMER",
+          "x": 597,
+          "y": 271,
+          "width": 195,
+          "height": 75,
+          "parent": "HL-OPS-MONITOR-OS"
+        },
+        {
+          "element": "HL-OPS-MONITOR-NIC",
+          "x": 817,
+          "y": 202,
+          "width": 137,
+          "height": 72,
+          "parent": "HL-OPS-MONITOR-VM"
+        },
+        {
+          "element": "HL-OPS-MONITOR-BOOT-DISK",
+          "x": 395,
+          "y": 441,
+          "width": 320,
+          "height": 65,
+          "parent": "HL-OPS-MONITOR-VM"
+        },
+        {
+          "element": "HL-OPS-MONITOR-MGMT",
+          "x": 1136,
+          "y": 202,
+          "width": 230,
+          "height": 60,
+          "parent": "management"
+        },
+        {
+          "element": "HL-OPS-LOG-VM",
+          "x": 1136,
+          "y": 380,
+          "width": 230,
+          "height": 60,
+          "parent": "protected-intake"
+        },
+        {
+          "element": "HL-OPS-MONITOR-PROXMOX",
+          "x": 366,
+          "y": 696,
+          "width": 237,
+          "height": 66,
+          "parent": "providers"
+        },
+        {
+          "element": "HL-OPS-MONITOR-STORAGE",
+          "x": 643,
+          "y": 696,
+          "width": 248,
+          "height": 66,
+          "parent": "providers"
+        },
+        {
+          "element": "HL-OPS-MONITOR-TEMPLATE",
+          "x": 1055,
+          "y": 696,
+          "width": 313,
+          "height": 66,
+          "parent": "providers"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-NET-REFERENCE-CONTROL-ATTACHMENT",
+          "from": "HL-NET-REFERENCE-CONTROL",
+          "to": "HL-NET-CONTROL-CLUSTER",
+          "points": [
+            [
+              104,
+              200
+            ],
+            [
+              104,
+              267
+            ]
+          ],
+          "label": [
+            192,
+            235
+          ]
+        },
+        {
+          "element": "HL-OPS-MONITOR-MGMT-ADMISSION",
+          "from": "HL-OPS-MONITOR-NIC",
+          "to": "HL-OPS-MONITOR-MGMT",
+          "points": [
+            [
+              954,
+              232
+            ],
+            [
+              1136,
+              232
+            ]
+          ],
+          "label": [
+            1050,
+            213
+          ]
+        },
+        {
+          "element": "HL-OPS-MONITOR-LOCAL-HISTORY",
+          "from": "HL-OPS-MONITOR-NETDATA",
+          "to": "HL-OPS-MONITOR-BOOT-DISK",
+          "points": [
+            [
+              495,
+              334
+            ],
+            [
+              495,
+              441
+            ]
+          ],
+          "label": [
+            605,
+            397
+          ]
+        },
+        {
+          "element": "HL-OPS-MONITOR-HOSTING",
+          "from": "HL-OPS-MONITOR-VM",
+          "to": "HL-OPS-MONITOR-PROXMOX",
+          "points": [
+            [
+              413,
+              548
+            ],
+            [
+              413,
+              696
+            ]
+          ],
+          "label": [
+            500,
+            627
+          ]
+        },
+        {
+          "element": "HL-OPS-MONITOR-LOCAL-BACKING",
+          "from": "HL-OPS-MONITOR-BOOT-DISK",
+          "to": "HL-OPS-MONITOR-STORAGE",
+          "points": [
+            [
+              692,
+              506
+            ],
+            [
+              692,
+              589
+            ],
+            [
+              767,
+              589
+            ],
+            [
+              767,
+              696
+            ]
+          ],
+          "label": [
+            848,
+            627
+          ]
+        },
+        {
+          "element": "HL-OPS-MONITOR-TEMPLATE-CHOICE",
+          "from": "HL-OPS-MONITOR-OS",
+          "to": "HL-OPS-MONITOR-TEMPLATE",
+          "points": [
+            [
+              806,
+              352
+            ],
+            [
+              1093,
+              352
+            ],
+            [
+              1093,
+              696
+            ]
+          ],
+          "label": [
+            1190,
+            536
+          ]
+        }
+      ]
     }
   ]
 }

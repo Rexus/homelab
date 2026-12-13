@@ -5,6 +5,19 @@ Each tier owns its producers; Tier 0 owns protected evidence.
 
 <a id="figure-protected-logging-operations"></a>
 
+![Protected logging from TLS intake to NAS archive, independent backup and offline custody](../../08-reference/diagrams/protected-logging.svg)
+
+**IaC / Manual:** *Figure: The NAS-retention path reads left to right: receiver, archive and
+independent backup. The recovery host requests the NAS read-only; its encrypted repository stays
+outside the source NAS failure domain. Offline tools and keys sit below connected services.
+The dashed arrow is a manual restore. [Health checks](#figure-logging-health) have their own view.*
+[Editable figure](../../08-reference/diagrams/protected-logging.svg).
+Tier 0 producers, including the receiver OS, use the same authenticated intake.
+The producer aggregate retains each source's tier ownership; the outer box scopes the retention service.
+
+<details>
+<summary>SkyView design view</summary>
+
 [![Protected evidence on log-1 and completed checkpoints on the qualified NAS](../../../architecture/generated/trust-and-evidence/ProtectedLoggingReferencePath.svg)](../../../architecture/generated/trust-and-evidence/ProtectedLoggingReferencePath.svg)
 
 **IaC / Manual:** *Figure: Enrolled sources submit authenticated records to log-1. Completed checkpoints move
@@ -12,20 +25,8 @@ asynchronously to the qualified NAS.*
 In SkyView, open [IndependentOperationsProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/IndependentOperationsProductArchitecture.sysml)
 and select **Protected logging | Retained reference path**.
 
-<details>
-<summary>Independent backup, manual restore and offline custody reference</summary>
-
-[Protected logging from TLS intake to NAS archive, independent backup and offline custody](../../08-reference/diagrams/protected-logging.svg)
-
-**IaC / Manual:** The NAS-retention path reads left to right: receiver, archive and
-independent backup. The recovery host requests the NAS read-only; its encrypted repository stays
-outside the source NAS failure domain. Offline tools and keys sit below connected services.
-The dashed arrow is a manual restore. [Health checks](#figure-logging-health) have their own view.
-[Editable figure](../../08-reference/diagrams/protected-logging.svg).
-Tier 0 producers, including the receiver OS, use the same authenticated intake.
-The producer aggregate retains each source's tier ownership; the outer box scopes the retention service.
-
 </details>
+
 
 **Design:** [security logging](../../08-reference/capabilities/11-operations/01-protected-logging.md)
 and [evidence, telemetry and recovery](../../../architecture/generated/trust-and-evidence/HomelabLoggingAndTelemetry.svg).
@@ -69,21 +70,39 @@ retain their separate selection and acceptance contracts.
 
 <a id="figure-logging-health"></a>
 
+
 <a id="reference-how-is-logging-health-checked"></a>
 
-1. **Checkpoint job → NAS archive** — Publish completed checkpoint
-1. **Checkpoint job → External watchdog** — Checkpoint success ping
-1. **Independent backup job → NAS archive** — Read and verify checkpoint with read-only access
-1. **NAS archive ⇢ Independent backup job** — Selected committed files
-1. **Independent backup job → Independent backup job** — Encrypted restic backup and repository check
-1. **Independent backup job → External watchdog** — Backup success ping
-1. **Note for Checkpoint job and External watchdog** — Independent schedules<br>Pings do not certify NAS snapshots
+```mermaid
+sequenceDiagram
+  participant Archive as Checkpoint job
+  participant Backup as Independent backup job
+  participant NAS as NAS archive
+  participant Watchdog as External watchdog
+  Archive->>NAS: Publish completed checkpoint
+  Archive->>Watchdog: Checkpoint success ping
+  Backup->>NAS: Read and verify checkpoint with read-only access
+  NAS-->>Backup: Selected committed files
+  Backup->>Backup: Encrypted restic backup and repository check
+  Backup->>Watchdog: Backup success ping
+  Note over Archive,Watchdog: Independent schedules<br/>Pings do not certify NAS snapshots
+```
 
-**IaC / Integration:** A successful checkpoint and backup send separate health pings.
-The backup validates its source and repository before reporting success.
+**IaC / Integration:** *Figure: A successful checkpoint and backup send separate health pings.
+The backup validates its source and repository before reporting success.*
 The [checkpoint writer](../../../tier-0/ansible/roles/logging_archive/files/logging_checkpoint.py),
 [health check](../../../tier-0/ansible/roles/logging_archive/files/logging_health.py) and
 [backup job](../../../tier-0/ansible/roles/logging_backup/templates/backup.sh.j2) own these interactions.
+
+[![Separate protected logging checkpoint and backup health paths](../../../architecture/generated/trust-and-evidence/ProtectedLoggingJobHealth.svg)](../../../architecture/generated/trust-and-evidence/ProtectedLoggingJobHealth.svg)
+
+**Design view:** The receiver publishes a completed checkpoint; the later health checks
+can suppress its success ping without discarding the checkpoint. A separate recovery host
+verifies the read-only source, creates the encrypted backup and checks the repository
+before reporting its own success. An external watchdog tracks the two deadlines.
+NAS snapshots, restored evidence and Control write acknowledgments have separate checks.
+In SkyView, open [ProtectedLoggingJobHealth.sysml](../../../architecture/models/trust-and-evidence/ProtectedLoggingJobHealth.sysml)
+and select **Protected logging | Checkpoint and backup health**.
 
 1. On the receiver, inspect the dedicated service and archive timer; the OS logger is separate:
 
@@ -242,6 +261,12 @@ A recent ping does not prove HA or independent recoverability.
 Never clear data, queues, cursors or original authority material to force a retry.
 
 <a id="nas-backup-restoration"></a>
+
+[![Local protected originals, asynchronous NAS checkpoints, and independent restic recovery](../../../architecture/generated/trust-and-evidence/ProtectedLoggingCheckpointRecovery.svg)](../../../architecture/generated/trust-and-evidence/ProtectedLoggingCheckpointRecovery.svg)
+
+**Design view:** *Figure: Log-1 retains the originals. The qualified NAS receives completed asynchronous checkpoints, and the independent restic receiver pulls those copies. The separate Control receipt requirement applies before audit-required write success.*
+In SkyView, open [IndependentOperationsProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/IndependentOperationsProductArchitecture.sysml)
+and select **Protected logging | Original custody and checkpoint recovery**.
 
 ## How is an independent NAS backup restored?
 

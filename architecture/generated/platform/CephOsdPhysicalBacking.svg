@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1485 865" role="img" aria-labelledby="title" data-view-id="ceph-osd-physical-backing">
+<title id="title">Shared Platform | Ceph OSD backing and physical media</title>
+<metadata>renderer=skyview-svg-12; source-sha256=c8164544b9e7bdca1ba2bceda855819156617c7cea65b5f9f4e6bb70ca3f9f84; view-sha256=df1eeb50c2d517878ae8a162c95cbc9b9c98a41f6347ddc9f7cbf1eb28da26cc</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1485" height="865" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="proposed-ceph" data-boundary-kind="tier" data-parent=""><title>Layout annotation: Tier 0 · Proposed replicated block service and its reusable Ceph host</title>
+<rect x="22" y="42" width="1441" height="235" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="742.5" y="65" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 0 · Proposed replicated block service and its reusable Ceph host</text></g>
+<g data-model="HL-PRODUCT-CEPH" data-parent="proposed-ceph"><title>PlatformProductArchitecture::replicatedBlock</title>
+<g transform="translate(70 131)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 369 63" width="369" height="63"><title>PlatformProductArchitecture::replicatedBlock</title><rect class="diagram-card-outline" x=".75" y=".75" width="367.5" height="61.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">replicatedBlock</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ThreeHostBaseline::CephTopology</text></svg></g></g>
+<g data-model="HL-CEPH-HOST-SERVICES-TYPE" data-parent="proposed-ceph"><title>PlatformProductArchitecture::CephHostServices</title>
+<g transform="translate(531 86)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 867 171" width="867" height="171"><title>PlatformProductArchitecture::CephHostServices</title><rect class="diagram-card-paper" x=".75" y=".75" width="865.5" height="169.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H862.5 A3 3 0 0 1 865.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="865.5" height="169.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part def»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">CephHostServices</text></svg></g></g>
+<g data-model="HL-CEPH-HOST-OSD-COLLECTION" data-parent="HL-CEPH-HOST-SERVICES-TYPE"><title>PlatformProductArchitecture::CephHostServices::objectStorageDaemons</title>
+<g transform="translate(559 156)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 389 75" width="389" height="75"><title>PlatformProductArchitecture::CephHostServices::objectStorageDaemons</title><rect class="diagram-card-outline" x=".75" y=".75" width="387.5" height="73.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">objectStorageDaemons</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: CephObjectStorageService[osdCount]</text></svg></g></g>
+<g data-model="HL-CEPH-HOST-DATA-TIER" data-parent="HL-CEPH-HOST-SERVICES-TYPE"><title>PlatformProductArchitecture::CephHostServices::dataTier</title>
+<g transform="translate(975 156)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 389 75" width="389" height="75"><title>PlatformProductArchitecture::CephHostServices::dataTier</title><rect class="diagram-card-outline" x=".75" y=".75" width="387.5" height="73.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">dataTier</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: CephHostDataTier</text></svg></g></g>
+<g data-boundary="osd-roles" data-boundary-kind="group" data-parent=""><title>Layout annotation: OSD · Required data and optional separate metadata</title>
+<rect x="22" y="306" width="481" height="349" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="262.5" y="329" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">OSD · Required data and optional separate metadata</text></g>
+<g data-boundary="crush-class" data-boundary-kind="group" data-parent="osd-roles"><title>Layout annotation: CRUSH class · Observed or configured Ceph metadata</title>
+<rect x="42" y="580" width="442" height="53" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="263" y="603" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">CRUSH class · Observed or configured Ceph metadata</text></g>
+<g data-model="HL-CEPH-OSD-TYPE" data-parent="osd-roles"><title>PlatformProductArchitecture::CephObjectStorageService</title>
+<g transform="translate(42 346)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 442 217" width="442" height="217"><title>PlatformProductArchitecture::CephObjectStorageService</title><rect class="diagram-card-paper" x=".75" y=".75" width="440.5" height="215.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H437.5 A3 3 0 0 1 440.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="440.5" height="215.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part def»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">CephObjectStorageService</text></svg></g></g>
+<g data-model="HL-CEPH-OSD-DATA-EXTENT" data-parent="HL-CEPH-OSD-TYPE"><title>PlatformProductArchitecture::CephObjectStorageService::dataExtent</title>
+<g transform="translate(61 411)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 403 64" width="403" height="64"><title>PlatformProductArchitecture::CephObjectStorageService::dataExtent</title><rect class="diagram-card-outline" x=".75" y=".75" width="401.5" height="62.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">dataExtent</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: CephBlockExtent[1]</text></svg></g></g>
+<g data-model="HL-CEPH-OSD-DB-EXTENT" data-parent="HL-CEPH-OSD-TYPE"><title>PlatformProductArchitecture::CephObjectStorageService::separateDbExtent</title>
+<g transform="translate(61 487)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 64" width="192" height="64"><title>PlatformProductArchitecture::CephObjectStorageService::separateDbExtent</title><rect class="diagram-card-outline" x=".75" y=".75" width="190.5" height="62.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">separateDbExtent</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: CephBlockExtent[0..1]</text></svg></g></g>
+<g data-model="HL-CEPH-OSD-WAL-EXTENT" data-parent="HL-CEPH-OSD-TYPE"><title>PlatformProductArchitecture::CephObjectStorageService::separateWalExtent</title>
+<g transform="translate(271 487)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 193 64" width="193" height="64"><title>PlatformProductArchitecture::CephObjectStorageService::separateWalExtent</title><rect class="diagram-card-outline" x=".75" y=".75" width="191.5" height="62.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">separateWalExtent</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: CephBlockExtent[0..1]</text></svg></g></g>
+<g data-boundary="host-tier" data-boundary-kind="group" data-parent=""><title>Layout annotation: Owning host data tier · OSD extents are selected here</title>
+<rect x="521" y="306" width="446" height="349" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="744" y="329" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Owning host data tier · OSD extents are selected here</text></g>
+<g data-model="HL-CEPH-HOST-DATA-TIER-TYPE" data-parent="host-tier"><title>PlatformProductArchitecture::CephHostDataTier</title>
+<g transform="translate(542 346)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 405 287" width="405" height="287"><title>PlatformProductArchitecture::CephHostDataTier</title><rect class="diagram-card-paper" x=".75" y=".75" width="403.5" height="285.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H400.5 A3 3 0 0 1 403.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="403.5" height="285.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part def»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">CephHostDataTier</text></svg></g></g>
+<g data-model="HL-CEPH-HOST-TIER-EXTENTS" data-parent="HL-CEPH-HOST-DATA-TIER-TYPE"><title>PlatformProductArchitecture::CephHostDataTier::configuredExtents</title>
+<g transform="translate(563 416)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 363 64" width="363" height="64"><title>PlatformProductArchitecture::CephHostDataTier::configuredExtents</title><rect class="diagram-card-outline" x=".75" y=".75" width="361.5" height="62.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">configuredExtents</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: CephBlockExtent[0..*]</text></svg></g></g>
+<g data-model="HL-CEPH-HOST-TIER-MEDIA" data-parent="HL-CEPH-HOST-DATA-TIER-TYPE"><title>PlatformProductArchitecture::CephHostDataTier::physicalDevices</title>
+<g transform="translate(563 541)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 363 64" width="363" height="64"><title>PlatformProductArchitecture::CephHostDataTier::physicalDevices</title><rect class="diagram-card-outline" x=".75" y=".75" width="361.5" height="62.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">physicalDevices</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: CephPhysicalStorageDevice[0..*]</text></svg></g></g>
+<g data-boundary="extent-backing" data-boundary-kind="group" data-parent=""><title>Layout annotation: Block extent · Physical backing belongs to this host</title>
+<rect x="985" y="306" width="421" height="349" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1195.5" y="329" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Block extent · Physical backing belongs to this host</text></g>
+<g data-model="HL-CEPH-BLOCK-EXTENT-TYPE" data-parent="extent-backing"><title>PlatformProductArchitecture::CephBlockExtent</title>
+<g transform="translate(1007 346)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 378 287" width="378" height="287"><title>PlatformProductArchitecture::CephBlockExtent</title><rect class="diagram-card-paper" x=".75" y=".75" width="376.5" height="285.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H373.5 A3 3 0 0 1 376.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="376.5" height="285.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part def»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">CephBlockExtent</text></svg></g></g>
+<g data-model="HL-CEPH-EXTENT-PHYSICAL-BACKING" data-parent="HL-CEPH-BLOCK-EXTENT-TYPE"><title>PlatformProductArchitecture::CephBlockExtent::physicalBacking</title>
+<g transform="translate(1028 416)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 64" width="336" height="64"><title>PlatformProductArchitecture::CephBlockExtent::physicalBacking</title><rect class="diagram-card-outline" x=".75" y=".75" width="334.5" height="62.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">physicalBacking</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: CephPhysicalStorageDevice[1..*]</text></svg></g></g>
+<g data-boundary="equipment" data-boundary-kind="group" data-parent=""><title>Layout annotation: Physical equipment · Device identities and placement remain open</title>
+<rect x="22" y="688" width="1441" height="150" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="742.5" y="711" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Physical equipment · Device identities and placement remain open</text></g>
+<g data-model="HL-CEPH-PHYSICAL-STORAGE-DEVICE-TYPE" data-parent="equipment"><title>PlatformProductArchitecture::CephPhysicalStorageDevice</title>
+<g transform="translate(366 748)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 333 65" width="333" height="65"><title>PlatformProductArchitecture::CephPhysicalStorageDevice</title><rect class="diagram-card-outline" x=".75" y=".75" width="331.5" height="63.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part def»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">CephPhysicalStorageDevice</text></svg></g></g>
+<g data-model="HL-EQUIPMENT-STORAGE" data-parent="equipment"><title>PlatformLogicalArchitecture::EquipmentPlatform::Storage devices</title>
+<g transform="translate(772 748)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 65" width="310" height="65"><title>PlatformLogicalArchitecture::EquipmentPlatform::Storage devices</title><rect class="diagram-card-outline" x=".75" y=".75" width="308.5" height="63.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Storage devices</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: StorageEquipment</text></svg></g></g>
+</svg>

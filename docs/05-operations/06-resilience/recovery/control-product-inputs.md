@@ -267,6 +267,10 @@ It restores only the selected media subtree, verifies bytes/known-file identity 
 plan/PVC binding. The workflow restores the database through its separate product entry and verifies
 the paired application before cutover. CSI-backed replacement media PVCs use this same native file path.
 
+See the [NetBox paired recovery figure](../backups/control-applications.md#figure-netbox-paired-recovery)
+for the separate sources and isolated targets. A media Job completion supplies only the media
+outcome. Use the paired database and authenticated application checks for cutover acceptance.
+
 ## 5. Approve and run the completed plan
 
 1. Review the source package, artifact locks, original private files, product inputs and custody-file

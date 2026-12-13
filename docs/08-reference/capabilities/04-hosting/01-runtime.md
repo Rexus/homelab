@@ -23,11 +23,11 @@ dedicated VM or in a Kubernetes cluster whose nodes are VMs. The hosting layer
 does not change the service's authority classification or transfer its resource
 definitions and state to another tier.
 
-[Guest ownership on a common hosting foundation](../../diagrams/hosting-runtime-placement.svg)
+![Guest ownership on a common hosting foundation](../../diagrams/hosting-runtime-placement.svg)
 
-Dedicated VMs and cluster-node VMs occupy the same hosting foundation. Kubernetes workloads
+*Figure: Dedicated VMs and cluster-node VMs occupy the same hosting foundation. Kubernetes workloads
 remain inside their node-VM runtime. Tier rows identify workload ownership; the hosts
-to their right supply shared physical capacity under Tier 0 operation, not one pool per row.
+to their right supply shared physical capacity under Tier 0 operation, not one pool per row.*
 
 The VM boundary is the first hosting layer; the cluster inside node VMs is the
 second. The [cluster roots](../../../../tier-0/terraform/deployments/kubernetes/main.tf)
@@ -95,21 +95,41 @@ through a separate ceremony.* [Native runtime trust model](../../../../architect
 In SkyView, open [HomelabRuntimeTrust.sysml](../../../../architecture/models/service-access/HomelabRuntimeTrust.sysml)
 and select **Trust | Service certificates and client peer verification**.
 
-The layered figure below shows how boot, storage and recovery controls complement service trust.
+The original layered figure below keeps the boot, storage and recovery controls in context.
 The [boot integrity and recovery model](../../../../architecture/models/platform/PlatformBootIntegrity.sysml)
 owns signed-boot admission, optional TPM-enrolled volume unlock and the planned restore checks.
 
 <a id="figure-boot-integrity"></a>
 
-[Boot integrity, authenticated services and protected key custody](../../diagrams/boot-integrity-key-protection.svg)
+![Boot integrity, authenticated services and protected key custody](../../diagrams/boot-integrity-key-protection.svg)
 
-Conceptual security layers. Read the boot checks and service dependencies left to right.
+*Figure: Conceptual security layers. Read the boot checks and service dependencies left to right.
 Each host and guest has its own boot chain. Service identity and authorization protect runtime use;
 an enrolled TPM policy protects storage keys, while a selected HSM protects the issuer's signing key.
-Offline root trust enters through a ceremony; the dashed link is not a network connection.
+Offline root trust enters through a ceremony; the dashed link is not a network connection.*
 
 Enrollment is a certificate-lifecycle operation, not a lookup on every client request.
 [Editable figure and render record](../../diagrams/boot-protection-render.md).
+
+[![Boot integrity, service trust, enrolled storage unlock and independent custody](../../../../architecture/generated/trust/HomelabBootIntegrityAndKeyProtection.svg)](../../../../architecture/generated/trust/HomelabBootIntegrityAndKeyProtection.svg)
+
+*Figure: With signed boot selected, each host or guest admits only its own approved boot chain.
+Dashed arrows point to prerequisites. A selected encrypted volume uses its machine's enrolled TPM
+policy. The service presents its TLS peer evidence to the client. The OpenXPKI ceremony card shows
+the same issuing authority receiving public signed objects via the authorized custodian.*
+In SkyView, open [HomelabLogicalArchitecture.sysml](../../../../architecture/models/HomelabLogicalArchitecture.sysml)
+and select **Trust | Boot integrity, service trust and protected keys**.
+
+The [Talos guest realization](../../../../architecture/generated/platform/ControlKaasTalosVmRealization.svg)
+shows the VM's EFI state, system disk and vTPM. The [issuer placement](../../../../architecture/generated/trust/HomelabIssuerProductArchitecture.svg)
+shows how OpenXPKI uses the selected signing provider. The [offline custody view](../../../../architecture/generated/trust/OrcaOriginalStateCustody.svg)
+shows where the ceremony's original state is retained.
+
+Follow the recovery path for the affected layer. [Preserve boot identity and recover](../../../05-operations/01-hosting/guest-hardening.md#boot-recovery)
+covers the boot chain and enrolled volume. The issuer guide covers [renewal](../../../05-operations/03-cryptography/certificate-authority.md#how-is-a-service-certificate-renewed)
+and [revocation and CRL publication](../../../05-operations/03-cryptography/certificate-authority.md#how-is-a-certificate-revoked-and-its-crl-published).
+The [issuer recovery acceptance checks](../../../05-operations/03-cryptography/issuer-recovery.md#accept-recovery)
+cover the restored authority and a client trust check before service resumes.
 
 These are complementary controls, not one automatic chain. Signed boot checks the selected boot
 components; it does not validate every application or data file. Where the storage profile enrolls
@@ -136,6 +156,14 @@ replacement operation admits changes. The [commissioning guide](../../../05-oper
 owns implementation, actual guest proof and recovery acceptance. Application-key custody remains
 in the [cryptography design](../08-cryptography/README.md).
 
+[![Infrastructure public CA trust chain and TLS peer evidence](../../../../architecture/generated/trust/HomelabInfrastructureTrustChain.svg)](../../../../architecture/generated/trust/HomelabInfrastructureTrustChain.svg)
+
+*Figure: An approved offline public root and subordinate result anchors the selected infrastructure
+issuer and published chain. The service presents its own leaf and the client verifies that peer.
+Boot admission, guest key release and offline custody have separate evidence and failure boundaries.*
+In SkyView, open [HomelabInfrastructureTrustChain.sysml](../../../../architecture/models/trust/HomelabInfrastructureTrustChain.sysml)
+and select **Trust | Infrastructure PKI chain evidence**.
+
 ## Scaling and host capacity
 
 **Vertical scaling** gives an existing instance more CPU or RAM. **Horizontal scaling** adds instances
@@ -148,18 +176,30 @@ This illustrative allocation uses the repository's shared VM profiles. Each host
 16 GiB guest-memory budget**, after separately budgeting host OS, hypervisor and storage overhead.
 Read each row from allocated VMs on the left to unallocated capacity on the right.
 
+
 <a id="reference-how-vm-sizes-fill-a-host"></a>
 
-| Physical host | Example guest sizes | Unallocated reserve |
-| --- | --- | --- |
-| A | 1 large (4 of 8 units) | 4 of 8 units |
-| B | 2 medium (2 of 8 units each) | 4 of 8 units |
-| C | 1 medium and 2 small (2, 1 and 1 of 8 units) | 4 of 8 units |
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
+block-beta
+  columns 8
+  HostA["Physical host A / guest-memory budget"]:8
+  L["large"]:4 RA["Unallocated reserve<br/>Recovery / growth"]:4
+  HostB["Physical host B / guest-memory budget"]:8
+  M1["medium"]:2 M2["medium"]:2 RB["Unallocated reserve<br/>Recovery / growth"]:4
+  HostC["Physical host C / guest-memory budget"]:8
+  M3["medium"]:2 S1["small"]:1 S2["small"]:1 RC["Unallocated reserve<br/>Recovery / growth"]:4
+  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
+  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
+  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
+  class HostA,HostB,HostC boundary
+  class L,M1,M2,M3,S1,S2 services
+```
 
-VM rectangle widths represent configured RAM: one large, two medium, or one medium plus
+*Figure: VM rectangle widths represent configured RAM: one large, two medium, or one medium plus
 two small VMs occupy the same memory. Each host retains half its guest budget. These are illustrative packing
 patterns in an example pool, not deployed inventory or measured utilization; the picture shows no
-network routes, application replication or automatic capacity reservation.
+network routes, application replication or automatic capacity reservation.*
 
 | VM profile in the figure | vCPUs | Configured RAM |
 | --- | --- | --- |

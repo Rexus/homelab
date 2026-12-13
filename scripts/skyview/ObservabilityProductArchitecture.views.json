@@ -1015,6 +1015,652 @@
           ]
         }
       ]
+    },
+    {
+      "id": "log-and-trace-queries",
+      "title": "Observability | Log and trace queries",
+      "owner": ".",
+      "subject": "HL-OBS-READ",
+      "presentation": true,
+      "width": 750,
+      "height": 200,
+      "compartments": {
+        "documentation": "hide"
+      },
+      "nodes": [
+        {
+          "element": "HL-OBS-READ-DASH",
+          "x": 32,
+          "y": 70,
+          "width": 190,
+          "height": 68
+        },
+        {
+          "element": "HL-OBS-READ-SEARCH",
+          "x": 528,
+          "y": 70,
+          "width": 190,
+          "height": 68
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-OBS-READ-R5",
+          "from": "HL-OBS-READ-DASH",
+          "to": "HL-OBS-READ-SEARCH",
+          "points": [
+            [
+              222,
+              104
+            ],
+            [
+              528,
+              104
+            ]
+          ],
+          "label": [
+            375,
+            94
+          ]
+        }
+      ]
+    },
+    {
+      "id": "observability-pipeline-placement",
+      "title": "Observability | Signal pipelines and queue placement",
+      "owner": ".",
+      "subject": "HL-OBS-SIGNALS",
+      "presentation": true,
+      "width": 1600,
+      "height": 775,
+      "compartments": {
+        "attributes": "hide",
+        "documentation": "hide",
+        "ports": "hide"
+      },
+      "boundaries": [
+        {
+          "id": "services",
+          "label": "Tier 1  |  Services KaaS",
+          "kind": "group",
+          "x": 385,
+          "y": 36,
+          "width": 1186,
+          "height": 704
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-OBS-SIGNALS-PRODUCERS",
+          "x": 24,
+          "y": 308,
+          "width": 185,
+          "height": 61
+        },
+        {
+          "element": "HL-OBS-SIGNALS-GATEWAY",
+          "x": 427,
+          "y": 304,
+          "width": 420,
+          "height": 161,
+          "parent": "services"
+        },
+        {
+          "element": "HL-OBS-SIGNALS-GATEWAY-REPLICAS",
+          "x": 448,
+          "y": 380,
+          "width": 377,
+          "height": 62,
+          "parent": "HL-OBS-SIGNALS-GATEWAY"
+        },
+        {
+          "element": "HL-OBS-SIGNALS-GATEWAY-CLAIMS",
+          "x": 452,
+          "y": 552,
+          "width": 370,
+          "height": 62,
+          "parent": "services"
+        },
+        {
+          "element": "HL-OBS-SIGNALS-METRICS1",
+          "x": 1040,
+          "y": 127,
+          "width": 205,
+          "height": 62,
+          "parent": "services"
+        },
+        {
+          "element": "HL-OBS-SIGNALS-METRICS2",
+          "x": 1320,
+          "y": 127,
+          "width": 221,
+          "height": 62,
+          "parent": "services"
+        },
+        {
+          "element": "HL-OBS-SIGNALS-PREP",
+          "x": 1133,
+          "y": 327,
+          "width": 407,
+          "height": 138,
+          "parent": "services"
+        },
+        {
+          "element": "HL-OBS-SIGNALS-PREP-REPLICAS",
+          "x": 1154,
+          "y": 382,
+          "width": 365,
+          "height": 62,
+          "parent": "HL-OBS-SIGNALS-PREP"
+        },
+        {
+          "element": "HL-OBS-SIGNALS-SEARCH",
+          "x": 1133,
+          "y": 574,
+          "width": 407,
+          "height": 138,
+          "parent": "services"
+        },
+        {
+          "element": "HL-OBS-SIGNALS-SEARCH-MEMBERS",
+          "x": 1154,
+          "y": 629,
+          "width": 365,
+          "height": 62,
+          "parent": "HL-OBS-SIGNALS-SEARCH"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-OBS-SIGNALS-R1",
+          "from": "HL-OBS-SIGNALS-PRODUCERS",
+          "to": "HL-OBS-SIGNALS-GATEWAY",
+          "points": [
+            [
+              209,
+              339
+            ],
+            [
+              251,
+              339
+            ],
+            [
+              251,
+              309
+            ],
+            [
+              408,
+              309
+            ],
+            [
+              408,
+              343
+            ],
+            [
+              427,
+              343
+            ]
+          ],
+          "label": [
+            327,
+            295
+          ]
+        },
+        {
+          "element": "HL-OBS-SIGNALS-R3",
+          "from": "HL-OBS-SIGNALS-GATEWAY",
+          "to": "HL-OBS-SIGNALS-METRICS1",
+          "points": [
+            [
+              648,
+              304
+            ],
+            [
+              648,
+              105
+            ],
+            [
+              1142,
+              105
+            ],
+            [
+              1142,
+              127
+            ]
+          ],
+          "label": [
+            938,
+            92
+          ]
+        },
+        {
+          "element": "HL-OBS-SIGNALS-R4",
+          "from": "HL-OBS-SIGNALS-GATEWAY",
+          "to": "HL-OBS-SIGNALS-METRICS2",
+          "points": [
+            [
+              786,
+              304
+            ],
+            [
+              786,
+              241
+            ],
+            [
+              1431,
+              241
+            ],
+            [
+              1431,
+              189
+            ]
+          ],
+          "label": [
+            1115,
+            226
+          ]
+        },
+        {
+          "element": "HL-OBS-SIGNALS-R5",
+          "from": "HL-OBS-SIGNALS-GATEWAY",
+          "to": "HL-OBS-SIGNALS-PREP",
+          "points": [
+            [
+              847,
+              402
+            ],
+            [
+              920,
+              402
+            ],
+            [
+              920,
+              295
+            ],
+            [
+              1260,
+              295
+            ],
+            [
+              1260,
+              327
+            ]
+          ],
+          "label": [
+            1173,
+            280
+          ]
+        },
+        {
+          "element": "HL-OBS-SIGNALS-R6",
+          "from": "HL-OBS-SIGNALS-PREP",
+          "to": "HL-OBS-SIGNALS-SEARCH",
+          "points": [
+            [
+              1502,
+              465
+            ],
+            [
+              1502,
+              536
+            ],
+            [
+              1180,
+              536
+            ],
+            [
+              1180,
+              574
+            ]
+          ],
+          "label": [
+            1174,
+            521
+          ]
+        },
+        {
+          "element": "HL-OBS-SIGNALS-GATEWAY-QUEUE",
+          "from": "HL-OBS-SIGNALS-GATEWAY-REPLICAS",
+          "to": "HL-OBS-SIGNALS-GATEWAY-CLAIMS",
+          "points": [
+            [
+              635,
+              442
+            ],
+            [
+              635,
+              552
+            ]
+          ],
+          "label": [
+            555,
+            513
+          ]
+        }
+      ]
+    },
+    {
+      "id": "observability-workload-placement",
+      "title": "Lab | Workload telemetry placement",
+      "owner": ".",
+      "subject": "HL-OBS-LAB",
+      "presentation": true,
+      "width": 1620,
+      "height": 1025,
+      "boundaries": [
+        {
+          "id": "lab",
+          "label": "Tier 2 | Workload Cluster Network | Lab KaaS",
+          "kind": "group",
+          "x": 15,
+          "y": 45,
+          "width": 1590,
+          "height": 590
+        },
+        {
+          "id": "services",
+          "label": "Tier 1 | Application Network / application | Services KaaS",
+          "kind": "group",
+          "x": 15,
+          "y": 797,
+          "width": 1590,
+          "height": 212
+        },
+        {
+          "id": "collector-statefulset-replicas",
+          "label": "otel-agent / StatefulSet",
+          "kind": "group",
+          "parent": "HL-OBS-LAB-NAMESPACE",
+          "x": 922,
+          "y": 143,
+          "width": 261,
+          "height": 451
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-OBS-LAB-NAMESPACE",
+          "x": 40,
+          "y": 93,
+          "width": 1540,
+          "height": 515,
+          "parent": "lab",
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-OBS-LAB-APP",
+          "x": 65,
+          "y": 357,
+          "width": 250,
+          "height": 128,
+          "parent": "HL-OBS-LAB-NAMESPACE",
+          "compartments": {
+            "documentation": "show",
+            "ports": "hide"
+          }
+        },
+        {
+          "element": "HL-OBS-LAB-SVC",
+          "x": 458,
+          "y": 375,
+          "width": 253,
+          "height": 88,
+          "parent": "HL-OBS-LAB-NAMESPACE",
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide"
+          }
+        },
+        {
+          "element": "HL-OBS-LAB-AGENT0",
+          "x": 950,
+          "y": 223,
+          "width": 203,
+          "height": 86,
+          "parent": "collector-statefulset-replicas",
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide"
+          }
+        },
+        {
+          "element": "HL-OBS-LAB-AGENT1",
+          "x": 950,
+          "y": 475,
+          "width": 203,
+          "height": 86,
+          "parent": "collector-statefulset-replicas",
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide"
+          }
+        },
+        {
+          "element": "HL-OBS-LAB-QUEUE0",
+          "x": 1320,
+          "y": 221,
+          "width": 226,
+          "height": 87,
+          "parent": "HL-OBS-LAB-NAMESPACE",
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-OBS-LAB-QUEUE1",
+          "x": 1320,
+          "y": 473,
+          "width": 226,
+          "height": 87,
+          "parent": "HL-OBS-LAB-NAMESPACE",
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-OBS-LAB-GATEWAY",
+          "x": 1000,
+          "y": 821,
+          "width": 482,
+          "height": 167,
+          "parent": "services",
+          "compartments": {
+            "ports": "show",
+            "documentation": "hide"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-OBS-LAB-R1",
+          "from": "HL-OBS-LAB-APP",
+          "to": "HL-OBS-LAB-SVC",
+          "points": [
+            [
+              315,
+              391
+            ],
+            [
+              355,
+              391
+            ],
+            [
+              355,
+              360
+            ],
+            [
+              420,
+              360
+            ],
+            [
+              420,
+              395
+            ],
+            [
+              458,
+              395
+            ]
+          ],
+          "label": [
+            346,
+            346
+          ],
+          "routeMoved": true
+        },
+        {
+          "element": "HL-OBS-LAB-R2",
+          "from": "HL-OBS-LAB-SVC",
+          "to": "HL-OBS-LAB-AGENT0",
+          "points": [
+            [
+              711,
+              394
+            ],
+            [
+              799,
+              394
+            ],
+            [
+              799,
+              259
+            ],
+            [
+              950,
+              259
+            ]
+          ],
+          "label": [
+            713,
+            210
+          ]
+        },
+        {
+          "element": "HL-OBS-LAB-R3",
+          "from": "HL-OBS-LAB-SVC",
+          "to": "HL-OBS-LAB-AGENT1",
+          "points": [
+            [
+              711,
+              443
+            ],
+            [
+              799,
+              443
+            ],
+            [
+              799,
+              516
+            ],
+            [
+              950,
+              516
+            ]
+          ],
+          "label": [
+            635,
+            580
+          ]
+        },
+        {
+          "element": "HL-OBS-LAB-STORAGE0",
+          "from": "HL-OBS-LAB-AGENT0",
+          "to": "HL-OBS-LAB-QUEUE0",
+          "points": [
+            [
+              1153,
+              255
+            ],
+            [
+              1320,
+              255
+            ]
+          ],
+          "label": [
+            1235,
+            243
+          ]
+        },
+        {
+          "element": "HL-OBS-LAB-STORAGE1",
+          "from": "HL-OBS-LAB-AGENT1",
+          "to": "HL-OBS-LAB-QUEUE1",
+          "points": [
+            [
+              1153,
+              516
+            ],
+            [
+              1320,
+              516
+            ]
+          ],
+          "label": [
+            1235,
+            504
+          ]
+        },
+        {
+          "element": "HL-OBS-LAB-R4",
+          "from": "HL-OBS-LAB-AGENT0",
+          "to": "HL-OBS-LAB-GATEWAY",
+          "points": [
+            [
+              1153,
+              288
+            ],
+            [
+              1204,
+              288
+            ],
+            [
+              1204,
+              365
+            ],
+            [
+              1564,
+              365
+            ],
+            [
+              1564,
+              905
+            ],
+            [
+              1482,
+              905
+            ]
+          ],
+          "label": [
+            1377,
+            699
+          ],
+          "routeMoved": true
+        },
+        {
+          "element": "HL-OBS-LAB-R5",
+          "from": "HL-OBS-LAB-AGENT1",
+          "to": "HL-OBS-LAB-GATEWAY",
+          "points": [
+            [
+              975,
+              561
+            ],
+            [
+              975,
+              905
+            ],
+            [
+              1000,
+              905
+            ]
+          ],
+          "label": [
+            771,
+            741
+          ]
+        }
+      ]
     }
   ]
 }

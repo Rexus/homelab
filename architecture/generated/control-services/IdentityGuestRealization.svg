@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1510 1065" role="img" aria-labelledby="title" data-view-id="identity-guest-realization">
+<title id="title">Identity | Dedicated FreeIPA guests</title>
+<metadata>renderer=skyview-svg-12; source-sha256=f6120bb45112cfa9a5f6cb94cf9958ad2bbe4804f6a53b563961e47a8bd0f122; view-sha256=4fe8fbc9314a9b5863575f77346b43bbb23f04608049f7933ddcf698f9669ca4</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1510" height="1065" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-model="HL-IDM-DIRECTORY-AUTHORITY" data-parent=""><title>IdentityProductArchitecture::Identity deployment reference::Directory authority</title>
+<g transform="translate(38 472)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 246 108" width="246" height="108"><title>IdentityProductArchitecture::Identity deployment reference::Directory authority</title><rect class="diagram-card-outline" x=".75" y=".75" width="244.5" height="106.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Directory authority</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: DirectoryAuthority</text></svg></g></g>
+<g data-model="HL-IDENTITY-REFERENCE-PRIMARY" data-parent=""><title>IdentityProductArchitecture::Identity deployment reference::idm-1 · FreeIPA primary</title>
+<g transform="translate(392 55)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 568 388" width="568" height="388"><title>IdentityProductArchitecture::Identity deployment reference::idm-1 · FreeIPA primary</title><rect class="diagram-card-paper" x=".75" y=".75" width="566.5" height="386.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H563.5 A3 3 0 0 1 566.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="566.5" height="386.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">idm-1 · FreeIPA primary</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: FreeIpaMember</text></svg></g></g>
+<g data-model="HL-IDM-1-OS" data-parent="HL-IDENTITY-REFERENCE-PRIMARY"><title>IdentityProductArchitecture::Identity deployment reference::idm-1 · FreeIPA primary::EL guest OS</title>
+<g transform="translate(416 124)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 169" width="514" height="169"><title>IdentityProductArchitecture::Identity deployment reference::idm-1 · FreeIPA primary::EL guest OS</title><rect class="diagram-card-paper" x=".75" y=".75" width="512.5" height="167.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H509.5 A3 3 0 0 1 512.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="512.5" height="167.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">EL guest OS</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: DirectoryGuestOperatingSystem</text></svg></g></g>
+<g data-model="HL-IDM-1-FREEIPA" data-parent="HL-IDM-1-OS"><title>IdentityProductArchitecture::Identity deployment reference::idm-1 · FreeIPA primary::EL guest OS::FreeIPA</title>
+<g transform="translate(442 202)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 186 55" width="186" height="55"><title>IdentityProductArchitecture::Identity deployment reference::idm-1 · FreeIPA primary::EL guest OS::FreeIPA</title><rect class="diagram-card-outline" x=".75" y=".75" width="184.5" height="53.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">FreeIPA</text></svg></g></g>
+<g data-model="HL-IDM-1-GUEST-AGENT" data-parent="HL-IDM-1-OS"><title>IdentityProductArchitecture::Identity deployment reference::idm-1 · FreeIPA primary::EL guest OS::QEMU guest agent</title>
+<g transform="translate(664 202)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 55" width="230" height="55"><title>IdentityProductArchitecture::Identity deployment reference::idm-1 · FreeIPA primary::EL guest OS::QEMU guest agent</title><rect class="diagram-card-outline" x=".75" y=".75" width="228.5" height="53.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">QEMU guest agent</text></svg></g></g>
+<g data-model="HL-IDM-1-DISK" data-parent="HL-IDENTITY-REFERENCE-PRIMARY"><title>IdentityProductArchitecture::Identity deployment reference::idm-1 · FreeIPA primary::scsi0 · OS and directory state</title>
+<g transform="translate(418 348)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 214 72" width="214" height="72"><title>IdentityProductArchitecture::Identity deployment reference::idm-1 · FreeIPA primary::scsi0 · OS and directory state</title><rect class="diagram-card-outline" x=".75" y=".75" width="212.5" height="70.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">scsi0 · OS and directory</text><text x="12" y="56" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">state</text></svg></g></g>
+<g data-model="HL-IDM-1-VTPM" data-parent="HL-IDENTITY-REFERENCE-PRIMARY"><title>IdentityProductArchitecture::Identity deployment reference::idm-1 · FreeIPA primary::Guest vTPM state</title>
+<g transform="translate(639 348)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 72" width="132" height="72"><title>IdentityProductArchitecture::Identity deployment reference::idm-1 · FreeIPA primary::Guest vTPM state</title><rect class="diagram-card-outline" x=".75" y=".75" width="130.5" height="70.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Guest vTPM</text><text x="12" y="56" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">state</text></svg></g></g>
+<g data-model="HL-IDM-1-NIC" data-parent="HL-IDENTITY-REFERENCE-PRIMARY"><title>IdentityProductArchitecture::Identity deployment reference::idm-1 · FreeIPA primary::VirtIO NIC</title>
+<g transform="translate(784 348)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 149 72" width="149" height="72"><title>IdentityProductArchitecture::Identity deployment reference::idm-1 · FreeIPA primary::VirtIO NIC</title><rect class="diagram-card-outline" x=".75" y=".75" width="147.5" height="70.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">VirtIO NIC</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProxmoxVirtualNic</text></svg></g></g>
+<g data-model="HL-IDENTITY-REFERENCE-REPLICA" data-parent=""><title>IdentityProductArchitecture::Identity deployment reference::idm-2 · FreeIPA CA replica</title>
+<g transform="translate(392 616)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 568 388" width="568" height="388"><title>IdentityProductArchitecture::Identity deployment reference::idm-2 · FreeIPA CA replica</title><rect class="diagram-card-paper" x=".75" y=".75" width="566.5" height="386.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H563.5 A3 3 0 0 1 566.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="566.5" height="386.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">idm-2 · FreeIPA CA replica</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: FreeIpaMember</text></svg></g></g>
+<g data-model="HL-IDM-2-OS" data-parent="HL-IDENTITY-REFERENCE-REPLICA"><title>IdentityProductArchitecture::Identity deployment reference::idm-2 · FreeIPA CA replica::EL guest OS</title>
+<g transform="translate(416 685)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 169" width="514" height="169"><title>IdentityProductArchitecture::Identity deployment reference::idm-2 · FreeIPA CA replica::EL guest OS</title><rect class="diagram-card-paper" x=".75" y=".75" width="512.5" height="167.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H509.5 A3 3 0 0 1 512.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="512.5" height="167.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">EL guest OS</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: DirectoryGuestOperatingSystem</text></svg></g></g>
+<g data-model="HL-IDM-2-FREEIPA" data-parent="HL-IDM-2-OS"><title>IdentityProductArchitecture::Identity deployment reference::idm-2 · FreeIPA CA replica::EL guest OS::FreeIPA</title>
+<g transform="translate(442 763)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 186 55" width="186" height="55"><title>IdentityProductArchitecture::Identity deployment reference::idm-2 · FreeIPA CA replica::EL guest OS::FreeIPA</title><rect class="diagram-card-outline" x=".75" y=".75" width="184.5" height="53.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">FreeIPA</text></svg></g></g>
+<g data-model="HL-IDM-2-GUEST-AGENT" data-parent="HL-IDM-2-OS"><title>IdentityProductArchitecture::Identity deployment reference::idm-2 · FreeIPA CA replica::EL guest OS::QEMU guest agent</title>
+<g transform="translate(664 763)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 55" width="230" height="55"><title>IdentityProductArchitecture::Identity deployment reference::idm-2 · FreeIPA CA replica::EL guest OS::QEMU guest agent</title><rect class="diagram-card-outline" x=".75" y=".75" width="228.5" height="53.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">QEMU guest agent</text></svg></g></g>
+<g data-model="HL-IDM-2-DISK" data-parent="HL-IDENTITY-REFERENCE-REPLICA"><title>IdentityProductArchitecture::Identity deployment reference::idm-2 · FreeIPA CA replica::scsi0 · OS and directory state</title>
+<g transform="translate(418 909)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 214 72" width="214" height="72"><title>IdentityProductArchitecture::Identity deployment reference::idm-2 · FreeIPA CA replica::scsi0 · OS and directory state</title><rect class="diagram-card-outline" x=".75" y=".75" width="212.5" height="70.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">scsi0 · OS and directory</text><text x="12" y="56" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">state</text></svg></g></g>
+<g data-model="HL-IDM-2-VTPM" data-parent="HL-IDENTITY-REFERENCE-REPLICA"><title>IdentityProductArchitecture::Identity deployment reference::idm-2 · FreeIPA CA replica::Guest vTPM state</title>
+<g transform="translate(639 909)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 72" width="132" height="72"><title>IdentityProductArchitecture::Identity deployment reference::idm-2 · FreeIPA CA replica::Guest vTPM state</title><rect class="diagram-card-outline" x=".75" y=".75" width="130.5" height="70.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Guest vTPM</text><text x="12" y="56" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">state</text></svg></g></g>
+<g data-model="HL-IDM-2-NIC" data-parent="HL-IDENTITY-REFERENCE-REPLICA"><title>IdentityProductArchitecture::Identity deployment reference::idm-2 · FreeIPA CA replica::VirtIO NIC</title>
+<g transform="translate(784 909)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 149 72" width="149" height="72"><title>IdentityProductArchitecture::Identity deployment reference::idm-2 · FreeIPA CA replica::VirtIO NIC</title><rect class="diagram-card-outline" x=".75" y=".75" width="147.5" height="70.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">VirtIO NIC</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProxmoxVirtualNic</text></svg></g></g>
+<g data-model="HL-IDM-EL-TEMPLATE" data-parent=""><title>IdentityProductArchitecture::Identity deployment reference::Approved Enterprise Linux clone source</title>
+<g transform="translate(1140 119)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 85" width="330" height="85"><title>IdentityProductArchitecture::Identity deployment reference::Approved Enterprise Linux clone source</title><rect class="diagram-card-outline" x=".75" y=".75" width="328.5" height="83.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved Enterprise Linux clone source</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ApprovedLinuxGuestTemplate</text></svg></g></g>
+<g data-model="HL-IDM-IDENTITY-NETWORK" data-parent=""><title>IdentityProductArchitecture::Identity deployment reference::Directory authority network</title>
+<g transform="translate(1140 293)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 115" width="330" height="115"><title>IdentityProductArchitecture::Identity deployment reference::Directory authority network</title><rect class="diagram-card-outline" x=".75" y=".75" width="328.5" height="113.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Directory authority network</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: GuestNetworkSegment</text></svg></g></g>
+<g data-model="HL-IDM-VIRTUALIZATION" data-parent=""><title>IdentityProductArchitecture::Identity deployment reference::Proxmox virtual execution</title>
+<g transform="translate(1140 476)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 83" width="330" height="83"><title>IdentityProductArchitecture::Identity deployment reference::Proxmox virtual execution</title><rect class="diagram-card-outline" x=".75" y=".75" width="328.5" height="81.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Proxmox virtual execution</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProxmoxVirtualization</text></svg></g></g>
+<g data-model="HL-IDM-LOCAL-STORAGE" data-parent=""><title>IdentityProductArchitecture::Identity deployment reference::Proxmox local guest disks</title>
+<g transform="translate(1140 786)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 83" width="330" height="83"><title>IdentityProductArchitecture::Identity deployment reference::Proxmox local guest disks</title><rect class="diagram-card-outline" x=".75" y=".75" width="328.5" height="81.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Proxmox local guest disks</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: LocalGuestDiskService</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-IDENTITY-REFERENCE-PRIMARY-AUTHORITY" data-kind="allocation" data-from="HL-IDENTITY-REFERENCE-PRIMARY" data-to="HL-IDM-DIRECTORY-AUTHORITY"><title>IdentityProductArchitecture::Primary authority role</title><polyline class="relationship-line" points="392,394 334,394 334,505 284,505 "/>
+<text x="245" y="425" class="relationship-label">«allocate» Primary authority role</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-IDENTITY-REFERENCE-REPLICA-AUTHORITY" data-kind="allocation" data-from="HL-IDENTITY-REFERENCE-REPLICA" data-to="HL-IDM-DIRECTORY-AUTHORITY"><title>IdentityProductArchitecture::Replica authority role</title><polyline class="relationship-line" points="392,669 334,669 334,549 284,549 "/>
+<path class="relationship-label-leader" d="M284 549 L238.97076023391813 626"/>
+<text x="234" y="638" class="relationship-label">«allocate» Replica authority role</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-IDENTITY-REFERENCE-REPLICATION" data-kind="connection" data-from="HL-IDENTITY-REFERENCE-PRIMARY" data-to="HL-IDENTITY-REFERENCE-REPLICA"><title>IdentityProductArchitecture::Identity deployment reference::Directory and CA replication</title><polyline class="relationship-line" points="645,443 645,616 "/>
+<text x="765" y="528" class="relationship-label">Directory and CA replication · idm-1 · FreeIPA primary.replication · idm-2 · FreeIPA CA replica.replication</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-IDM-1-CLONE" data-kind="dependency" data-from="HL-IDM-1-OS" data-to="HL-IDM-EL-TEMPLATE"><title>IdentityProductArchitecture::Identity deployment reference::Primary uses approved EL image</title><polyline class="relationship-line" points="930,161 1140,161 "/>
+<path class="relationship-label-leader" d="M1036 161 L1036 143"/>
+<text x="1036" y="138" class="relationship-label">Primary uses approved EL image</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-IDM-1-NETWORK-ATTACHMENT" data-kind="connection" data-from="HL-IDENTITY-REFERENCE-PRIMARY" data-to="HL-IDM-IDENTITY-NETWORK"><title>IdentityProductArchitecture::Identity deployment reference::idm-1 attaches to Directory authority</title><polyline class="relationship-line" points="960,364 1140,364 "/>
+<path class="relationship-label-leader" d="M960 364 L794.9247311827957 326"/>
+<text x="758" y="321" class="relationship-label">idm-1 attaches to Directory authority · idm-1 · FreeIPA primary.VirtIO NIC.attachment · Directory authority network.guests</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-IDM-2-NETWORK-ATTACHMENT" data-kind="connection" data-from="HL-IDENTITY-REFERENCE-REPLICA" data-to="HL-IDM-IDENTITY-NETWORK"><title>IdentityProductArchitecture::Identity deployment reference::idm-2 attaches to Directory authority</title><polyline class="relationship-line" points="960,938 1108,938 1108,394 1140,394 "/>
+<path class="relationship-label-leader" d="M960 938 L826.7768595041323 886"/>
+<text x="805" y="881" class="relationship-label">idm-2 attaches to Directory authority · idm-2 · FreeIPA CA replica.VirtIO NIC.attachment · Directory authority network.guests</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-IDM-1-VIRTUAL-EXECUTION" data-kind="dependency" data-from="HL-IDENTITY-REFERENCE-PRIMARY" data-to="HL-IDM-VIRTUALIZATION"><title>IdentityProductArchitecture::Identity deployment reference::Primary uses Proxmox</title><polyline class="relationship-line" points="960,419 998,419 998,500 1140,500 "/>
+<path class="relationship-label-leader" d="M1050 500 L1050 482"/>
+<text x="1050" y="477" class="relationship-label">Primary uses Proxmox</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-IDM-2-VIRTUAL-EXECUTION" data-kind="dependency" data-from="HL-IDENTITY-REFERENCE-REPLICA" data-to="HL-IDM-VIRTUALIZATION"><title>IdentityProductArchitecture::Identity deployment reference::Replica uses Proxmox</title><polyline class="relationship-line" points="960,655 998,655 998,536 1140,536 "/>
+<path class="relationship-label-leader" d="M1048 536 L1048 555"/>
+<text x="1048" y="567" class="relationship-label">Replica uses Proxmox</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-IDM-1-DISK-BACKING" data-kind="dependency" data-from="HL-IDM-1-DISK" data-to="HL-IDM-LOCAL-STORAGE"><title>IdentityProductArchitecture::Identity deployment reference::Primary uses local disk</title><polyline class="relationship-line" points="530,420 530,587 1149,587 1149,786 "/>
+<path class="relationship-label-leader" d="M846 587 L846 496"/>
+<text x="846" y="491" class="relationship-label">Primary uses local disk</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-IDM-2-DISK-BACKING" data-kind="dependency" data-from="HL-IDM-2-DISK" data-to="HL-IDM-LOCAL-STORAGE"><title>IdentityProductArchitecture::Identity deployment reference::Replica uses local disk</title><polyline class="relationship-line" points="530,981 530,1027 1090,1027 1090,850 1140,850 "/>
+<path class="relationship-label-leader" d="M837 1027 L837 1020"/>
+<text x="837" y="1015" class="relationship-label">Replica uses local disk</text></g>
+</svg>

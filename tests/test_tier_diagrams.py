@@ -53,7 +53,8 @@ def diagrams(document):
 
 def figure_sources(document):
     return [match[1] if match[1] is not None else (document.parent / match[2]).read_text(encoding="utf-8")
-            for match in FIGURES.finditer(document.read_text(encoding="utf-8"))]
+            for match in FIGURES.finditer(document.read_text(encoding="utf-8"))
+            if match[1] is not None or not match[2].startswith(("https://", "http://"))]
 
 
 def luminance(colour):
@@ -354,7 +355,7 @@ class DiagramConventions(TierRepositoryTestCase):
                 if document.name == "vmid-convention.md":
                     continue
                 for picture in figure_sources(document):
-                    code = visible_labels(ET.fromstring(picture))
+                    code = visible_labels(ET.fromstring(picture)) if picture.lstrip().startswith("<") else picture
                     self.assertNotRegex(code, r"(?i)\b(?:vm[ _-]?id|guest[ _-]?id)\b", str(document))
                     self.assertNotRegex(code, r"(?i)\bvm:\d+\b", str(document))
                     self.assertNotRegex(code, r"\b\d+(?:\.\d+){3}(?:/\d+)?\b", str(document))

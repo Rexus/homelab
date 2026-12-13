@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1635 850" role="img" aria-labelledby="title" data-view-id="control-talos-vm-realization">
+<title id="title">Control KaaS | Signed Talos VM realization</title>
+<metadata>renderer=skyview-svg-12; source-sha256=f826452108d3de80709a97503a6713181dadc10f576cdd007992dd4da12a0e50; view-sha256=8ace24c95fe10854f2361559cbfa97324ed571fde2b26e0f73bc277970cf6390</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1635" height="850" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="signed-control-vm" data-boundary-kind="group" data-parent=""><title>Layout annotation: Control plane VM · signed Talos reference</title>
+<rect x="24" y="41" width="1034" height="786" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="541" y="64" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Control plane VM · signed Talos reference</text></g>
+<g data-model="HL-TALOS-VM-OS" data-parent="signed-control-vm"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::Talos OS</title>
+<g transform="translate(56 103)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 351 260" width="351" height="260"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::Talos OS</title><rect class="diagram-card-paper" x=".75" y=".75" width="349.5" height="258.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H346.5 A3 3 0 0 1 349.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="349.5" height="258.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Talos OS</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: TalosControlOperatingSystem</text></svg></g></g>
+<g data-model="HL-TALOS-VM-ETCD" data-parent="HL-TALOS-VM-OS"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::Talos OS::etcd voting member</title>
+<g transform="translate(77 188)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 302 70" width="302" height="70"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::Talos OS::etcd voting member</title><rect class="diagram-card-outline" x=".75" y=".75" width="300.5" height="68.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">etcd voting member</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: EtcdMemberRuntime</text></svg></g></g>
+<g data-model="HL-TALOS-VM-QEMU" data-parent="HL-TALOS-VM-OS"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::Talos OS::QEMU guest agent</title>
+<g transform="translate(77 267)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 302 70" width="302" height="70"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::Talos OS::QEMU guest agent</title><rect class="diagram-card-outline" x=".75" y=".75" width="300.5" height="68.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">QEMU guest agent</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: QemuGuestAgent</text></svg></g></g>
+<g data-model="HL-TALOS-VM-SCSI0" data-parent="signed-control-vm"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::scsi0 · system disk</title>
+<g transform="translate(566 104)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 463 258" width="463" height="258"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::scsi0 · system disk</title><rect class="diagram-card-paper" x=".75" y=".75" width="461.5" height="256.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H458.5 A3 3 0 0 1 461.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="461.5" height="256.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">scsi0 · system disk</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: TalosControlSystemDisk</text></svg></g></g>
+<g data-model="HL-TALOS-VM-STATE" data-parent="HL-TALOS-VM-SCSI0"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::scsi0 · system disk::STATE · machine configuration</title>
+<g transform="translate(592 184)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 408 69" width="408" height="69"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::scsi0 · system disk::STATE · machine configuration</title><rect class="diagram-card-outline" x=".75" y=".75" width="406.5" height="67.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">STATE · machine configuration</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: TalosSystemVolume</text></svg></g></g>
+<g data-model="HL-TALOS-VM-EPHEMERAL" data-parent="HL-TALOS-VM-SCSI0"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::scsi0 · system disk::EPHEMERAL · /var and etcd</title>
+<g transform="translate(592 263)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 408 69" width="408" height="69"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::scsi0 · system disk::EPHEMERAL · /var and etcd</title><rect class="diagram-card-outline" x=".75" y=".75" width="406.5" height="67.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">EPHEMERAL · /var and etcd</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: TalosSystemVolume</text></svg></g></g>
+<g data-model="HL-TALOS-VM-FIRMWARE" data-parent="signed-control-vm"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::OVMF firmware · Q35</title>
+<g transform="translate(56 419)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 84" width="352" height="84"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::OVMF firmware · Q35</title><rect class="diagram-card-outline" x=".75" y=".75" width="350.5" height="82.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">OVMF firmware · Q35</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: OvmfGuestFirmware</text></svg></g></g>
+<g data-model="HL-TALOS-VM-TRUST" data-parent="signed-control-vm"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::Guest firmware trust</title>
+<g transform="translate(56 551)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 73" width="352" height="73"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::Guest firmware trust</title><rect class="diagram-card-outline" x=".75" y=".75" width="350.5" height="71.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Guest firmware trust</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: EnrolledFirmwareTrust</text></svg></g></g>
+<g data-model="HL-TALOS-VM-EFI" data-parent="signed-control-vm"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::EFI variables disk · 4 MiB</title>
+<g transform="translate(566 387)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 463 72" width="463" height="72"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::EFI variables disk · 4 MiB</title><rect class="diagram-card-outline" x=".75" y=".75" width="461.5" height="70.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">EFI variables disk · 4 MiB</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: GuestFirmwareState</text></svg></g></g>
+<g data-model="HL-TALOS-VM-NIC" data-parent="signed-control-vm"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::VirtIO NIC</title>
+<g transform="translate(566 484)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 463 92" width="463" height="92"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::VirtIO NIC</title><rect class="diagram-card-paper" x=".75" y=".75" width="461.5" height="90.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H458.5 A3 3 0 0 1 461.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="461.5" height="90.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">VirtIO NIC</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProxmoxVirtualNic</text><path d="M1 59 H462" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none" data-diagram-port="ControlKaasTalosReference::SignedTalosControlPlaneVm::VirtIO NIC::attachment">attachment : GuestNetworkLink</text><rect class="diagram-card-port" data-diagram-port="ControlKaasTalosReference::SignedTalosControlPlaneVm::VirtIO NIC::attachment" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="ControlKaasTalosReference::SignedTalosControlPlaneVm::VirtIO NIC::attachment" x="457" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-TALOS-VM-NOCLOUD" data-parent="signed-control-vm"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::ide2 · NoCloud seed</title>
+<g transform="translate(566 616)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 463 72" width="463" height="72"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::ide2 · NoCloud seed</title><rect class="diagram-card-outline" x=".75" y=".75" width="461.5" height="70.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">ide2 · NoCloud seed</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VirtualGuestDisk</text></svg></g></g>
+<g data-model="HL-TALOS-VM-TPM" data-parent="signed-control-vm"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::vTPM 2.0</title>
+<g transform="translate(56 724)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 76" width="352" height="76"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::vTPM 2.0</title><rect class="diagram-card-outline" x=".75" y=".75" width="350.5" height="74.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">vTPM 2.0</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VirtualTpm</text></svg></g></g>
+<g data-model="HL-TALOS-VM-TPM-STATE" data-parent="signed-control-vm"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::vTPM state disk</title>
+<g transform="translate(566 724)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 463 76" width="463" height="76"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::vTPM state disk</title><rect class="diagram-card-outline" x=".75" y=".75" width="461.5" height="74.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">vTPM state disk</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VirtualGuestDisk</text></svg></g></g>
+<g data-model="HL-TALOS-VM-MEDIA" data-parent=""><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::Approved Talos ISO and installer</title>
+<g transform="translate(1256 74)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 351 91" width="351" height="91"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::Approved Talos ISO and installer</title><rect class="diagram-card-paper" x=".75" y=".75" width="349.5" height="89.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H346.5 A3 3 0 0 1 349.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="349.5" height="89.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved Talos ISO and installer</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SignedTalosNoCloudInputs</text><path d="M1 59 H350" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">mediaDatastore : String</text></svg></g></g>
+<g data-model="HL-TALOS-VM-DATASTORE" data-parent=""><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::Live datastore · shared</title>
+<g transform="translate(1256 321)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 351 371" width="351" height="371"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::Live datastore · shared</title><rect class="diagram-card-paper" x=".75" y=".75" width="349.5" height="369.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H346.5 A3 3 0 0 1 349.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="349.5" height="369.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Live datastore · shared</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProxmoxControlDatastore</text><path d="M1 59 H350" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">datastoreId : String</text></svg></g></g>
+<g data-model="HL-TALOS-VM-NETWORK" data-parent=""><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::Control cluster network</title>
+<g transform="translate(1256 727)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 351 93" width="351" height="93"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::Control cluster network</title><rect class="diagram-card-paper" x=".75" y=".75" width="349.5" height="91.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H346.5 A3 3 0 0 1 349.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="349.5" height="91.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Control cluster network</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: GuestNetworkSegment</text><path d="M1 59 H350" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none" data-diagram-port="ControlKaasTalosReference::SignedTalosControlPlaneVm::Control cluster network::guests">guests : GuestNetworkLink</text><rect class="diagram-card-port" data-diagram-port="ControlKaasTalosReference::SignedTalosControlPlaneVm::Control cluster network::guests" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="ControlKaasTalosReference::SignedTalosControlPlaneVm::Control cluster network::guests" x="345" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TALOS-VM-BOOT-DISK" data-kind="dependency" data-from="HL-TALOS-VM-OS" data-to="HL-TALOS-VM-SCSI0"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::Boots from installed disk</title><polyline class="relationship-line" points="407,153 566,153 "/>
+<text x="485" y="141" class="relationship-label">Boots from installed disk</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TALOS-VM-ETCD-BACKING" data-kind="dependency" data-from="HL-TALOS-VM-ETCD" data-to="HL-TALOS-VM-EPHEMERAL"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::Stores this member’s etcd data</title><polyline class="relationship-line" points="379,216 484,216 484,297 592,297 "/>
+<text x="487" y="286" class="relationship-label">Stores this member’s etcd data</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TALOS-VM-INSTALL" data-kind="dependency" data-from="HL-TALOS-VM-FIRMWARE" data-to="HL-TALOS-VM-MEDIA"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::Signed installation input</title><polyline class="relationship-line" points="408,474 1244,474 1244,123 1256,123 "/>
+<path class="relationship-label-leader" d="M1244 123 L917.3821138211382 70"/>
+<text x="865" y="65" class="relationship-label">Signed installation input</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TALOS-VM-FIRMWARE-KEYS" data-kind="dependency" data-from="HL-TALOS-VM-FIRMWARE" data-to="HL-TALOS-VM-TRUST"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::Enforces enrolled trust</title><polyline class="relationship-line" points="207,503 207,551 "/>
+<text x="300" y="531" class="relationship-label">Enforces enrolled trust</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TALOS-VM-EFI-BACKING" data-kind="dependency" data-from="HL-TALOS-VM-FIRMWARE" data-to="HL-TALOS-VM-EFI"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::Persists guest variables</title><polyline class="relationship-line" points="408,423 566,423 "/>
+<text x="486" y="411" class="relationship-label">Persists guest variables</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TALOS-VM-TPM-BACKING" data-kind="dependency" data-from="HL-TALOS-VM-TPM" data-to="HL-TALOS-VM-TPM-STATE"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::Persists unique TPM state</title><polyline class="relationship-line" points="408,764 566,764 "/>
+<text x="482" y="749" class="relationship-label">Persists unique TPM state</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TALOS-VM-UNLOCK" data-kind="dependency" data-from="HL-TALOS-VM-SCSI0" data-to="HL-TALOS-VM-TPM"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::Unlocks under enrolled policy</title><polyline class="relationship-line" points="566,349 519,349 519,704 237,704 237,724 "/>
+<text x="343" y="691" class="relationship-label">Unlocks under enrolled policy</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TALOS-VM-SEED" data-kind="dependency" data-from="HL-TALOS-VM-NIC" data-to="HL-TALOS-VM-NOCLOUD"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::Static networking only</title><polyline class="relationship-line" points="762,576 762,616 "/>
+<text x="855" y="600" class="relationship-label">Static networking only</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TALOS-VM-DISK-STORE" data-kind="dependency" data-from="HL-TALOS-VM-SCSI0" data-to="HL-TALOS-VM-DATASTORE"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::System disk backing</title><polyline class="relationship-line" points="1029,342 1256,342 "/>
+<text x="1133" y="328" class="relationship-label">System disk backing</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TALOS-VM-EFI-STORE" data-kind="dependency" data-from="HL-TALOS-VM-EFI" data-to="HL-TALOS-VM-DATASTORE"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::EFI disk backing</title><polyline class="relationship-line" points="1029,417 1256,417 "/>
+<text x="1133" y="402" class="relationship-label">EFI disk backing</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TALOS-VM-SEED-STORE" data-kind="dependency" data-from="HL-TALOS-VM-NOCLOUD" data-to="HL-TALOS-VM-DATASTORE"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::NoCloud drive backing</title><polyline class="relationship-line" points="1029,648 1256,648 "/>
+<text x="1133" y="633" class="relationship-label">NoCloud drive backing</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TALOS-VM-TPM-STORE" data-kind="dependency" data-from="HL-TALOS-VM-TPM-STATE" data-to="HL-TALOS-VM-DATASTORE"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::TPM state backing</title><polyline class="relationship-line" points="1029,758 1082,758 1082,670 1256,670 "/>
+<text x="1177" y="690" class="relationship-label">TPM state backing</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TALOS-VM-NETWORK-ATTACHMENT" data-kind="connection" data-from="HL-TALOS-VM-NIC" data-to="HL-TALOS-VM-NETWORK"><title>ControlKaasTalosReference::SignedTalosControlPlaneVm::Control network attachment</title><polyline class="relationship-line" points="1029,568 1104,568 1104,811 1256,811 "/>
+<text x="1179" y="766" class="relationship-label">Control network attachment</text></g>
+</svg>

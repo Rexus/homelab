@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1300 715" role="img" aria-labelledby="title" data-view-id="shared-platform-providers">
 <title id="title">Shared Platform | Guest providers and physical equipment</title>
-<metadata>renderer=skyview-svg-12; source-sha256=39dc2f1c179f493b709d7ad980d687f58f0a4fa75b983fb0ebf82c12e338980f; view-sha256=424dd6d7e44a7e0d02f298e50b19d047a1b4c42246ca8f6a33c83f14ba72ee69</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=127b04b3541bfe9a7c7d4cb58103048ef5d7ebfa0c97afc675a19cc3adf8cdba; view-sha256=424dd6d7e44a7e0d02f298e50b19d047a1b4c42246ca8f6a33c83f14ba72ee69</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;
@@ -29,16 +29,34 @@
   --relationship-label: #cdcec8;
 }
 
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
 .diagram-relationship .relationship-line {
   fill: none;
   stroke: var(--relationship-stroke, #627581);
   stroke-width: 1.5;
 }
-.diagram-relationship[data-kind="dependency"] .relationship-line {
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
   stroke-dasharray: 6 4;
   marker-end: var(--dependency-end);
 }
-.diagram-relationship[data-kind="flow"] .relationship-line {
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
   marker-end: var(--flow-end);
 }
 .diagram-relationship[data-kind="containment"] .relationship-line {
@@ -95,9 +113,9 @@
 <rect x="45" y="475" width="1210" height="200" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
 <text x="650" y="498" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Physical equipment · Reference attachment</text></g>
 <g data-model="HL-EQUIPMENT-SERVERS" data-parent="equipment"><title>PlatformLogicalArchitecture::EquipmentPlatform::Physical servers</title>
-<g transform="translate(80 530)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 255 110" width="255" height="110"><title>PlatformLogicalArchitecture::EquipmentPlatform::Physical servers</title><rect class="diagram-card-paper" x=".75" y=".75" width="253.5" height="108.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H250.5 A3 3 0 0 1 253.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="253.5" height="108.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Physical servers</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ServerEquipmentGroup</text><path d="M1 59 H254" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">hostCount : ScalarValues::Integer =…</text><rect class="diagram-card-port" x="1" y="52.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="249" y="52.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g transform="translate(80 530)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 255 110" width="255" height="110"><title>PlatformLogicalArchitecture::EquipmentPlatform::Physical servers</title><rect class="diagram-card-paper" x=".75" y=".75" width="253.5" height="108.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H250.5 A3 3 0 0 1 253.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="253.5" height="108.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Physical servers</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ServerEquipmentGroup</text><path d="M1 59 H254" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">hostCount : ScalarValues::Integer =…</text><rect class="diagram-card-port" data-diagram-port="PlatformLogicalArchitecture::ServerEquipmentGroup::attachment" x="1" y="52.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="PlatformLogicalArchitecture::ServerEquipmentGroup::attachment" x="249" y="52.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
 <g data-model="HL-EQUIPMENT-NETWORK" data-parent="equipment"><title>PlatformLogicalArchitecture::EquipmentPlatform::Network equipment</title>
-<g transform="translate(557 530)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 110" width="240" height="110"><title>PlatformLogicalArchitecture::EquipmentPlatform::Network equipment</title><rect class="diagram-card-paper" x=".75" y=".75" width="238.5" height="108.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H235.5 A3 3 0 0 1 238.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="238.5" height="108.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Network equipment</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: NetworkEquipment</text><path d="M1 59 H239" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attachment : PhysicalAttachment</text><rect class="diagram-card-port" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="234" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g transform="translate(557 530)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 110" width="240" height="110"><title>PlatformLogicalArchitecture::EquipmentPlatform::Network equipment</title><rect class="diagram-card-paper" x=".75" y=".75" width="238.5" height="108.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H235.5 A3 3 0 0 1 238.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="238.5" height="108.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Network equipment</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: NetworkEquipment</text><path d="M1 59 H239" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none" data-diagram-port="PlatformLogicalArchitecture::NetworkEquipment::attachment">attachment : PhysicalAttachment</text><rect class="diagram-card-port" data-diagram-port="PlatformLogicalArchitecture::NetworkEquipment::attachment" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="PlatformLogicalArchitecture::NetworkEquipment::attachment" x="234" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
 <g data-model="HL-EQUIPMENT-STORAGE" data-parent="equipment"><title>PlatformLogicalArchitecture::EquipmentPlatform::Storage devices</title>
 <g transform="translate(910 530)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 302 110" width="302" height="110"><title>PlatformLogicalArchitecture::EquipmentPlatform::Storage devices</title><rect class="diagram-card-outline" x=".75" y=".75" width="300.5" height="108.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Storage devices</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: StorageEquipment</text></svg></g></g>
 <g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-GUEST-STORAGE-PROVIDER" data-kind="dependency" data-from="HL-PLATFORM-STORAGE" data-to="HL-PLATFORM-HOSTING"><title>PlatformLogicalArchitecture::PlatformServices::Consumes virtual storage provision</title><polyline class="relationship-line" points="335,170 557,170 "/>

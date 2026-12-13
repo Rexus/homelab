@@ -6,21 +6,49 @@ not a numbered capability stage.
 
 <a id="figure-foundation-ready"></a>
 
+
 <a id="reference-foundation-and-prerequisites"></a>
 
-| Scope | Named elements |
-| --- | --- |
-| Ungrouped | Privileged · workstation · Console / recovery |
-| Tier 0 › Management Network / management › Execution Host | Git / Terraform · Ansible / SSH<br>Repositories / artifacts · Local inputs / state |
-| Tier 0 › Management Network / management | Proxmox API · VM storage · Approved templates |
-| Tier 0 | Independent recovery inputs · Bootstrap backup / state / keys |
+```mermaid
+%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":20,"padding":10,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
+flowchart LR
+  Admin["Privileged<br/>workstation<br/>Console / recovery"]
+  subgraph T0["Tier 0"]
+    direction TB
+    subgraph Connected["Management Network / management"]
+      direction LR
+      subgraph Execute["Execution Host"]
+        direction TB
+        Tools["Git / Terraform<br/>Ansible / SSH"]
+        Workspace[("Repositories / artifacts<br/>Local inputs / state")]
+        Tools ~~~ Workspace
+      end
+      Hosts["Proxmox API<br/>VM storage<br/>Approved templates"]
+      Tools -->|Verified HTTPS<br/>Scoped API access| Hosts
+    end
+    Recovery["Independent recovery inputs<br/>Bootstrap backup / state / keys"]
+    Connected ~~~ Recovery
+  end
+  Admin -->|Authorized SSH| Tools
+  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
+  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
+  classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
+  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
+  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
+  classDef custody fill:#fff2d1,stroke:#926820,color:#584013
+  class Hosts control
+  class Execute runtime
+  classDef zoneControl fill:#c9e0d5,stroke:#397366,color:#173f36
+  class Admin actor
+  class Workspace data
+  class Recovery custody
+  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
+  class T0 tier0
+  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
+  class Connected network
+```
 
-| From | Relationship | To |
-| --- | --- | --- |
-| Git / Terraform · Ansible / SSH | Verified HTTPS · Scoped API access → | Proxmox API · VM storage · Approved templates |
-| Privileged · workstation · Console / recovery | Authorized SSH → | Git / Terraform · Ansible / SSH |
-
-**Workflow:** **Reference 1. Foundation ready for IaC.** The [bootstrap steps](bootstrap/README.md)
+**Workflow:** **Figure 1: Foundation ready for IaC.** The [bootstrap steps](bootstrap/README.md)
 prepare the execution host; [template publication](../../../tier-0/terraform/deployments/templates/main.tf)
 manages the accepted catalog after the first manual template. The figure groups logical control
 interfaces, not physical hosting: the execution host may be `boot-1` or an accepted Linux host.
@@ -28,6 +56,14 @@ The reference uses the [management network](../../../tier-0/terraform/common.tfv
 an accepted external execution host instead needs its approved route to the same API.
 The workstation arrow reaches only the authorized execution-host SSH interface. Recovery inputs
 are separately retained and qualified; the preparation path does not install a backup service.
+
+[![Foundation execution host, authorized management connections and separate recovery inputs](../../../architecture/generated/deployment/HomelabFoundationReference.svg)](../../../architecture/generated/deployment/HomelabFoundationReference.svg)
+
+**Workflow:** *Figure: The privileged workstation opens an authorized SSH session with the execution host.
+The host manages repositories, artifacts, and state. Verified HTTPS reaches the scoped Proxmox API.
+Independent recovery inputs stay outside the connected management network.*
+In SkyView, open [HomelabFoundationReference.sysml](../../../architecture/models/deployment/HomelabFoundationReference.sysml)
+and select **Foundation ready for IaC | Execution and recovery**.
 
 For planned teardown and a new installation, use [resource retirement](../../05-operations/01-hosting/provisioning.md).
 For an existing environment lost to failure, use [backup recovery](../../05-operations/06-resilience/README.md) with its original state.

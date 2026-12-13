@@ -111,6 +111,12 @@ or change `detail`; inspect `internal/views/node_glyph.go:savedNativeNode` and t
 resulting card. The fields change serialized metadata but are not consumed by drawing.
 Likewise, an edge caption does not replace/supplement the native label.
 
+**v0.13.0 follow-up:** A saved `edges[].caption` now appears after the native relationship name.
+For example, set the caption to `Scoped queries` on a dependency named `Scoped index query` and
+render the saved view. The label becomes `Scoped index query · Scoped queries`. A display-only
+label that replaces the visible edge text while preserving the native relationship name and ID
+is still unavailable. This is the remaining caption scope of this issue.
+
 **Acceptance:** Either implement and document these fields or explicitly reject/report
 unsupported settings; never silently accept an ineffective edit. Preserve native
 identity/tooltips and port geometry. Make label/caption presentation distinct from
@@ -124,6 +130,10 @@ compartment-visibility/properties backlog item. Do not create another generic
 frames; size native cards to the supported content. No fabricated SVG captions.
 
 ## 5. Offline rendering has no complete-project input
+
+**Resolved in v0.13.0.** `render -project-dir` resolves sibling model files in an offline snapshot.
+The [project-aware publication path](publication.md#publish-and-check) uses this for the Intake
+view. The original observation below describes the earlier renderer.
 
 **Finding:** `render -h` exposes `-in` for one source. There is no `-project-dir`.
 The `-url/-project/-name` flags belong to import/export operations; they do not make
@@ -1065,15 +1075,210 @@ This is concrete downstream evidence for the existing `QuotedFlowBindingProbe.sy
 
 Reproduced with the CLI pinned by Homelab. Current live application and official release comparisons remain open.
 
-### Native sequence views
+### Route a native feature-chain connector to its selected nested part
 
-Attach to the existing native sequence graphics roadmap in SkyView's viewer design.
-Open **Examples → Inspection drone**. In Code or Grid, inspect the native
-`Mission::nominalSequence` messages, typed payloads, endpoints and successions.
-Try to open, save and export that sequence from the interactive view. The example's
-independent preview does not exercise a native saved SVG sequence. Expected support includes
-ordered lifelines, message direction and an export tied to the same semantic identities.
-The Homelab guides keep the historical sequence companions while their supported behavior lives in SysML.
+**Reproduced:** SkyView v0.13.0 (`8384bfcdf27756af7f285c1143a7efdf57e1aa6f`) offline renderer. The model uses a native connector to a port of an explicitly owned subpart. Selecting the subpart as the diagram endpoint rejects the view because the renderer anchors the connector at the first part in the feature chain. Track the endpoint projection separately and cross-reference [#118](https://github.com/Rexus/SkyView/issues/118) for selection identity and [#106](https://github.com/Rexus/SkyView/issues/106) for qualified resolution. Those closed issues do not specify direct drawing from the selected nested port.
+
+Save `nested-endpoint.sysml`:
+
+```sysml
+package NestedEndpoint {
+    port def Link;
+    part <'ROOT'> root {
+        part <'SHELL'> shell {
+            part <'LEAF'> leaf { port p : Link; }
+        }
+        part <'RECEIVER'> receiver { port p : Link; }
+        connection <'WIRE'> wire connect shell.leaf.p to receiver.p;
+    }
+}
+```
+
+Save `nested-endpoint.views.json`:
+
+```json
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "nested-port", "title": "Nested port attachment", "owner": ".",
+      "subject": "ROOT", "presentation": true, "width": 640, "height": 240,
+      "nodes": [
+        {"element": "LEAF", "x": 35, "y": 70, "width": 185, "height": 100},
+        {"element": "RECEIVER", "x": 415, "y": 70, "width": 185, "height": 100}
+      ],
+      "edges": [
+        {"element": "WIRE", "from": "LEAF", "to": "RECEIVER",
+         "points": [[220, 120], [415, 120]], "label": [318, 100]}
+      ]
+    }
+  ]
+}
+```
+
+Run:
+
+```bash
+skyview render -in nested-endpoint.sysml -views nested-endpoint.views.json -view nested-port -out nested-endpoint.svg
+```
+
+**Actual:** `edge WIRE endpoints differ from native model`. Choosing the ancestor `SHELL` as the route node can render the semantic relationship as a summarized outer boundary. The spelling `shell::leaf.p` also renders, but replacing the dotted feature chain with that spelling is rejected when the official SysML Pilot checks featuring types in the project.
+
+**Expected:** A focused view may route `WIRE` directly to the selected `LEAF.p`. An overview may still route the relationship from `SHELL` when the selected leaf is hidden. Preserve relation IDs and the underlying feature chain in both projections.
+
+**Homelab effect:** The cache guest view shows a native VirtIO NIC and an explicit connection to External edge, but the official renderer starts the line at the VM frame. The label retains the native NIC path. This preserves semantics while the nested-port projection is improved.
+
+### Follow a part to its curated view in another file
+
+**Add to [#77, Semantic model refactoring and engineering navigation](https://github.com/Rexus/SkyView/issues/77).**
+Coordinate the view-selection aspect with [#51](https://github.com/Rexus/SkyView/issues/51).
+[#118](https://github.com/Rexus/SkyView/issues/118) is the prerequisite for resolving contextual
+and cross-file identities in a saved view. This report concerns opening a saved view as a destination.
+
+**Observed on the shared development workbench, which displays v0.13.0 Unofficial.** In a
+repo-root project, double-clicking Software Intake in System Overall opened the correct usage under
+`HomelabLogicalArchitecture.sysml` in the automatic Model diagram. The saved logical Intake view lives
+with the reusable Intake type in a different file and was absent from the opened file's diagram picker.
+The saved overview itself remains correctly compact.
+
+**Standalone reproduction.** Create these files in one disposable project.
+
+```sysml
+package SupplyDesign {
+    part def <'DEMO-SUPPLY-TYPE'> SupplyService {
+        part <'DEMO-PROXY'> proxy;
+        part <'DEMO-CACHE'> cache;
+    }
+}
+```
+
+```sysml
+package SystemDesign {
+    part def <'DEMO-SYSTEM'> System {
+        part <'DEMO-SUPPLY'> supply : SupplyDesign::SupplyService;
+    }
+}
+```
+
+1. In `SystemDesign.sysml`, save an overview whose subject is `DEMO-SYSTEM` and show only the
+   `DEMO-SUPPLY` card. In `SupplyDesign.sysml`, save a detail view whose subject is `DEMO-SUPPLY-TYPE`
+   and show proxy and cache. Keep each file's saved view under its existing owner.
+2. From the saved overview, open the supply card's detail. Observe the active file, scope and
+   diagram ID. Check whether the focused saved view can be selected without finding the other file
+   in the tree. Include the common case of an intermediate specialization between usage and type.
+3. Expect the UI to offer the relevant cross-file curated view as a distinct destination, with
+   an intentional choice among multiple matches. Preserve the automatic view as another option.
+   Keep the usage, type and declared file identifiable, and preserve the route through a project
+   ZIP round trip. Opening a destination should leave both layouts and the native model unchanged.
+
+**Current Homelab route.** The repo follow-through map names the owning file and exact saved view.
+The overview shows the same usage while its internal roles remain in the focused model.
+
+### Diagrams that require additional renderer support
+
+Shared-view export was checked with official SkyView v0.13.0 at revision
+8384bfcdf27756af7f285c1143a7efdf57e1aa6f and the v0.14 review development build
+at revision a75b57da42e3a0740eaf8682a665c07d8874cc8c with a modified source state.
+Both builds exported model-backed structural views and native linear action flows.
+
+#### Native sequence diagrams for SysML interaction semantics
+
+This is a sequence projection request. The
+[public roadmap](https://github.com/Rexus/SkyView/blob/v0.13.0/docs/viewer-design.md#sequence-diagrams)
+lists sequence diagrams as planned. The closed
+[issue #113](https://github.com/Rexus/SkyView/issues/113) covers the related
+linear action-flow feature.
+
+Save this as MessageProbe.sysml in an empty scratch project.
+
+~~~sysml
+package MessageProbe {
+    item def Payload;
+    occurrence exchange {
+        part client {
+            event occurrence requestSent;
+            then event occurrence replyReceived;
+        }
+        part provider {
+            event occurrence requestReceived;
+            then event occurrence replySent;
+        }
+        message submit of Payload from client.requestSent to provider.requestReceived;
+        message acknowledge of Payload from provider.replySent to client.replyReceived;
+        succession order first submit then acknowledge;
+    }
+}
+~~~
+
+Save this as messages.views.json.
+
+~~~json
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "probe",
+      "title": "Native messages",
+      "owner": ".",
+      "subject": "MessageProbe::exchange",
+      "presentation": true,
+      "width": 608,
+      "height": 300,
+      "nodes": [
+        {"element": "MessageProbe::exchange::client::requestSent", "x": 52, "y": 85, "width": 148, "height": 52},
+        {"element": "MessageProbe::exchange::provider::requestReceived", "x": 400, "y": 85, "width": 148, "height": 52},
+        {"element": "MessageProbe::exchange::provider::replySent", "x": 400, "y": 195, "width": 148, "height": 52},
+        {"element": "MessageProbe::exchange::client::replyReceived", "x": 52, "y": 195, "width": 148, "height": 52}
+      ],
+      "edges": [
+        {"element": "MessageProbe::exchange::submit", "from": "MessageProbe::exchange::client::requestSent", "to": "MessageProbe::exchange::provider::requestReceived", "points": [[200,111],[400,111]], "label": [295,101]},
+        {"element": "MessageProbe::exchange::acknowledge", "from": "MessageProbe::exchange::provider::replySent", "to": "MessageProbe::exchange::client::replyReceived", "points": [[400,221],[200,221]], "label": [295,211]}
+      ]
+    }
+  ]
+}
+~~~
+
+~~~sh
+standards="$(mktemp -d)"
+skyview standards-setup -toolchain "$standards"
+skyview lint -project-dir . -toolchain "$standards"
+skyview render -in MessageProbe.sysml -views messages.views.json -view probe -out probe.svg
+~~~
+
+The native checker passes. Shared-view export reports
+`node kind "event occurrence" not supported by presentation renderer`.
+Adding `"projection":"sequence"` to the view reports `invalid projection for view probe`.
+Expected editor and offline SVG support for participant lifelines, the ordered event
+occurrences attached to them, and directed message labels. Add guard/alternative/loop
+regions where those exist in the source model, preserve harmless layout edits, and
+keep the SVG's element IDs traceable to those in the native model.
+
+#### Branching, merges and concurrent paths in native action-flow shared views
+
+Extend [issue #113](https://github.com/Rexus/SkyView/issues/113) with a follow-up.
+The [Shared Presentation documentation](https://github.com/Rexus/SkyView/blob/v0.13.0/docs/shared-presentation.md)
+defines the first projection as a linear chain. Start with its documented example.
+Add a native decision and two guarded outgoing successions, merge the paths and
+then terminate. Run the same documented offline render with `"projection":"action-flow"`.
+Expected model-connected decision, guard labels and merge. Add fork, join, and
+loop-back cases separately so the preview and offline export agree without
+flattening deployment or recovery alternatives.
+
+#### Model-backed quantitative charts in shared views
+
+The upstream public issue search returned no specific quantitative plot projection.
+[Issue #81](https://github.com/Rexus/SkyView/issues/81) covers calculations and is
+related to sourcing values.
+
+Create a SysML package and part definition with two literal Real attributes.
+Start with a saved structural or action-flow JSON view, set its subject to the part,
+and put `"projection":"xy-chart"` on the view. Run the same offline render as above.
+The supported projection choices both render their own views, while the proposed
+chart projection reports `invalid projection for view probe`. Expected plot support
+for SysML study or result values, axis units and scale, categorical labels or series
+legend, and export with model element IDs. The editor and offline SVG should use
+the same binding, with no second set of typed-in measurements.
 
 ## What already works
 

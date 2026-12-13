@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1480 767" role="img" aria-labelledby="title" data-view-id="observability-reader-paths">
 <title id="title">Observability | Authorized readers</title>
-<metadata>renderer=skyview-svg-12; source-sha256=0c3d7c109b662bd549db248fdd487d40250fdb3b129050edbb34ad145b8eb65b; view-sha256=4bbf3e4b9c868c2c2ea954006b3874463723662c3d8d207e298d78d715683e15</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=34a26bafd6e2710ecac2d61007ab0536bc65ca7adb605ef0d3d7a0f406cd9fe8; view-sha256=4bbf3e4b9c868c2c2ea954006b3874463723662c3d8d207e298d78d715683e15</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;
@@ -29,16 +29,34 @@
   --relationship-label: #cdcec8;
 }
 
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
 .diagram-relationship .relationship-line {
   fill: none;
   stroke: var(--relationship-stroke, #627581);
   stroke-width: 1.5;
 }
-.diagram-relationship[data-kind="dependency"] .relationship-line {
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
   stroke-dasharray: 6 4;
   marker-end: var(--dependency-end);
 }
-.diagram-relationship[data-kind="flow"] .relationship-line {
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
   marker-end: var(--flow-end);
 }
 .diagram-relationship[data-kind="containment"] .relationship-line {

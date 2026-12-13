@@ -9,6 +9,8 @@ separately; this option adds no `hsm-1/2` VMs or appliance installer.
 
 <a id="network-hsm-integration"></a>
 
+Follow the [optional issuer-to-partition view](../../08-reference/capabilities/08-cryptography/05-network-hsm.md#components-and-boundaries) for the OpenXPKI, client, appliance and administration boundaries.
+
 **Branch from:** [Step 1](README.md#step-1-prepare-issuer-and-key-custody), before production keys.
 **Change:** use an accepted network appliance and an explicitly selected native client on the issuer.
 **Return:** [action 10b](README.md#step-10-prepare-the-issuing-request) for runtime and original-key

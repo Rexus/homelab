@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1495 745" role="img" aria-labelledby="title" data-view-id="vault-audit-delivery-and-acceptance">
+<title id="title">Vault | Audit delivery and independent acceptance</title>
+<metadata>renderer=skyview-svg-12; source-sha256=c4ea193ecd15848aa05b255386ad4978742b6a5c4a6b6a53fe2e3264909b2539; view-sha256=5c1c5edf13b8b535f89f41e4bf2e9b902749dc66f6f147d7b7697f1224dc8d5b</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1495" height="745" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="configured-route" data-boundary-kind="group" data-parent=""><title>Layout annotation: Repository reference · Vault stdout to protected intake</title>
+<rect x="24" y="45" width="1447" height="159" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="747.5" y="68" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Repository reference · Vault stdout to protected intake</text></g>
+<g data-model="HL-CTRL-APPS-VAULT" data-parent="configured-route"><title>ControlApplicationsReference::Control application reference placement::Vault</title>
+<g transform="translate(55 102)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 235 65" width="235" height="65"><title>ControlApplicationsReference::Control application reference placement::Vault</title><rect class="diagram-card-outline" x=".75" y=".75" width="233.5" height="63.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Vault</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text></svg></g></g>
+<g data-model="HL-CTRL-APPS-LOG-FLUENT" data-parent="configured-route"><title>ControlApplicationsReference::Control application reference placement::Fluent Bit / cluster-security</title>
+<g transform="translate(614 102)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 65" width="272" height="65"><title>ControlApplicationsReference::Control application reference placement::Fluent Bit / cluster-security</title><rect class="diagram-card-outline" x=".75" y=".75" width="270.5" height="63.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Fluent Bit / cluster-security</text></svg></g></g>
+<g data-model="HL-CTRL-APPS-LOG" data-parent="configured-route"><title>ControlApplicationsReference::Control application reference placement::log-1 (syslog-ng)</title>
+<g transform="translate(1196 102)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 239 65" width="239" height="65"><title>ControlApplicationsReference::Control application reference placement::log-1 (syslog-ng)</title><rect class="diagram-card-outline" x=".75" y=".75" width="237.5" height="63.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">log-1 (syslog-ng)</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><rect class="diagram-card-port" data-diagram-port="HomelabTrustAndEvidenceContracts::ProtectedEvidenceArchive::submissions" x="1" y="11.666666666666666" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabTrustAndEvidenceContracts::ProtectedEvidenceArchive::submissions" x="233" y="11.666666666666666" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabTrustAndEvidenceContracts::ProtectedEvidenceArchive::durableSubmissions" x="1" y="20.833333333333332" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabTrustAndEvidenceContracts::ProtectedEvidenceArchive::durableSubmissions" x="233" y="20.833333333333332" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabTrustAndEvidenceContracts::ProtectedEvidenceArchive::durableReceipts" x="1" y="30" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabTrustAndEvidenceContracts::ProtectedEvidenceArchive::durableReceipts" x="233" y="30" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabTrustAndEvidenceContracts::ProtectedEvidenceArchive::approvedCopies" x="1" y="39.166666666666664" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabTrustAndEvidenceContracts::ProtectedEvidenceArchive::approvedCopies" x="233" y="39.166666666666664" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabTrustAndEvidenceContracts::ProtectedEvidenceArchive::acceptedCheckpoints" x="1" y="48.333333333333336" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabTrustAndEvidenceContracts::ProtectedEvidenceArchive::acceptedCheckpoints" x="233" y="48.333333333333336" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-boundary="member-audit" data-boundary-kind="group" data-parent=""><title>Layout annotation: Repository reference · Member A file audit claim</title>
+<rect x="24" y="223" width="583" height="135" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="315.5" y="246" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Repository reference · Member A file audit claim</text></g>
+<g data-model="HL-VAULT-AUDIT-VOLUME-A" data-parent="member-audit"><title>ControlServicesProductArchitecture::secretService::memberA::auditVolume</title>
+<g transform="translate(55 270)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 225 59" width="225" height="59"><title>ControlServicesProductArchitecture::secretService::memberA::auditVolume</title><rect class="diagram-card-outline" x=".75" y=".75" width="223.5" height="57.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">auditVolume</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VaultLocalAuditClaim</text></svg></g></g>
+<g data-boundary="acceptance" data-boundary-kind="group" data-parent=""><title>Layout annotation: Required design · No qualified Vault receipt integration yet</title>
+<rect x="24" y="375" width="1447" height="353" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="747.5" y="398" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Required design · No qualified Vault receipt integration yet</text></g>
+<g data-boundary="exchange" data-boundary-kind="group" data-parent="acceptance"><title>Layout annotation: Accepted independent receipt exchange</title>
+<rect x="42" y="523" width="1411" height="187" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="747.5" y="546" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Accepted independent receipt exchange</text></g>
+<g data-model="HL-EVIDENCE-ACKNOWLEDGING-SERVICE" data-parent="exchange"><title>HomelabTrustAndEvidenceContracts::Qualified audit receipt exchange::Acknowledging Control service</title>
+<g transform="translate(61 575)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 317 103" width="317" height="103"><title>HomelabTrustAndEvidenceContracts::Qualified audit receipt exchange::Acknowledging Control service</title><rect class="diagram-card-paper" x=".75" y=".75" width="315.5" height="101.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H312.5 A3 3 0 0 1 315.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="315.5" height="101.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Acknowledging Control service</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: EvidenceProducerContract</text><path d="M1 59 H316" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none" data-diagram-port="HomelabTrustAndEvidenceContracts::EvidenceProducerContract::submissions">submissions : DurableEvidenceSubmissionOutput</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none" data-diagram-port="HomelabTrustAndEvidenceContracts::EvidenceProducerContract::receipts">receipts : EvidenceReceiptInput</text><rect class="diagram-card-port" data-diagram-port="HomelabTrustAndEvidenceContracts::EvidenceProducerContract::submissions" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabTrustAndEvidenceContracts::EvidenceProducerContract::submissions" x="311" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabTrustAndEvidenceContracts::EvidenceProducerContract::receipts" x="1" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabTrustAndEvidenceContracts::EvidenceProducerContract::receipts" x="311" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-EVIDENCE-INDEPENDENT-INTAKE" data-parent="exchange"><title>HomelabTrustAndEvidenceContracts::Qualified audit receipt exchange::Independent protected intake</title>
+<g transform="translate(1112 575)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 321 103" width="321" height="103"><title>HomelabTrustAndEvidenceContracts::Qualified audit receipt exchange::Independent protected intake</title><rect class="diagram-card-paper" x=".75" y=".75" width="319.5" height="101.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H316.5 A3 3 0 0 1 319.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="319.5" height="101.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independent protected intake</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProtectedEvidenceArchive</text><path d="M1 59 H320" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none" data-diagram-port="HomelabTrustAndEvidenceContracts::ProtectedEvidenceArchive::submissions">submissions : EvidenceSubmissionInput</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none" data-diagram-port="HomelabTrustAndEvidenceContracts::ProtectedEvidenceArchive::durableSubmissions">durableSubmissions : DurableEvidenceSubmissionInput</text><rect class="diagram-card-port" data-diagram-port="HomelabTrustAndEvidenceContracts::ProtectedEvidenceArchive::submissions" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabTrustAndEvidenceContracts::ProtectedEvidenceArchive::submissions" x="315" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabTrustAndEvidenceContracts::ProtectedEvidenceArchive::durableSubmissions" x="1" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabTrustAndEvidenceContracts::ProtectedEvidenceArchive::durableSubmissions" x="315" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabTrustAndEvidenceContracts::ProtectedEvidenceArchive::durableReceipts" x="1" y="49" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabTrustAndEvidenceContracts::ProtectedEvidenceArchive::durableReceipts" x="315" y="49" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabTrustAndEvidenceContracts::ProtectedEvidenceArchive::approvedCopies" x="1" y="64.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabTrustAndEvidenceContracts::ProtectedEvidenceArchive::approvedCopies" x="315" y="64.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabTrustAndEvidenceContracts::ProtectedEvidenceArchive::acceptedCheckpoints" x="1" y="80" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabTrustAndEvidenceContracts::ProtectedEvidenceArchive::acceptedCheckpoints" x="315" y="80" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-PRODUCT-VAULT-RAFT" data-parent="acceptance"><title>ControlServicesProductArchitecture::secretService</title>
+<g transform="translate(55 431)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 68" width="230" height="68"><title>ControlServicesProductArchitecture::secretService</title><rect class="diagram-card-outline" x=".75" y=".75" width="228.5" height="66.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">secretService</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text></svg></g></g>
+<g data-model="HL-REQ-CONTROL-AUDIT-RECEIPT" data-parent="acceptance"><title>HomelabRecoveryRequirements::controlAuditReceipt</title>
+<g transform="translate(1196 431)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 239 68" width="239" height="68"><title>HomelabRecoveryRequirements::controlAuditReceipt</title><rect class="diagram-card-outline" x=".75" y=".75" width="237.5" height="66.5" rx="3" fill="#e8e4f3" stroke="#7a6089" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«requirement»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">controlAuditReceipt</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::ExtendedRequirement</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CTRL-APPS-VAULT-STDOUT" data-kind="dependency" data-from="HL-CTRL-APPS-VAULT" data-to="HL-CTRL-APPS-LOG-FLUENT"><title>ControlApplicationsReference::Control application reference placement::Container stdout audit</title><polyline class="relationship-line" points="290,135 614,135 "/>
+<text x="453" y="117" class="relationship-label">Container stdout audit</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CTRL-APPS-VAULT-FORWARD" data-kind="dependency" data-from="HL-CTRL-APPS-LOG-FLUENT" data-to="HL-CTRL-APPS-LOG"><title>ControlApplicationsReference::Control application reference placement::Forwards over mTLS</title><polyline class="relationship-line" points="886,135 1196,135 "/>
+<text x="1040" y="117" class="relationship-label">Forwards over mTLS</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VAULT-WRITE-AUDIT-GUARD" data-kind="dependency" data-from="HL-PRODUCT-VAULT-RAFT" data-to="HL-REQ-CONTROL-AUDIT-RECEIPT"><title>ControlServicesProductArchitecture::Audit-required persistent write acceptance</title><polyline class="relationship-line" points="285,462 1196,462 "/>
+<text x="740" y="441" class="relationship-label">Audit-required persistent write acceptance</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-EVIDENCE-TERMINAL-SUBMISSION" data-kind="flow" data-from="HL-EVIDENCE-ACKNOWLEDGING-SERVICE" data-to="HL-EVIDENCE-INDEPENDENT-INTAKE"><title>HomelabTrustAndEvidenceContracts::Qualified audit receipt exchange::Committed terminal outcome</title><polyline class="relationship-line" points="378,659 386,659 386,673 1112,673 "/>
+<text x="747" y="583" class="relationship-label">Committed terminal outcome</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-EVIDENCE-CORRELATED-RECEIPT" data-kind="flow" data-from="HL-EVIDENCE-INDEPENDENT-INTAKE" data-to="HL-EVIDENCE-ACKNOWLEDGING-SERVICE"><title>HomelabTrustAndEvidenceContracts::Qualified audit receipt exchange::Matching durable receipt</title><polyline class="relationship-line" points="1112,626.5 1100,626.5 1100,568 49,568 49,673 61,673 "/>
+<path class="relationship-label-leader" d="M747 568 L747 661"/>
+<text x="747" y="673" class="relationship-label">Matching durable receipt</text></g>
+</svg>

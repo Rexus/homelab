@@ -113,4 +113,55 @@ package SoftwareIntakeVerificationCases {
         SoftwareIntakeUseCases::retrieveAndVerify::httpsAllowed;
     dependency <'HL-VC-TLS-SCENARIO'> from clientSourceTls to
         SoftwareIntakeUseCases::retrieveAndVerify::httpsUntrustedSource;
+
+    dependency <'HL-INTAKE-SQUID-DENIAL-CHECK'> 'Bounded source and rendered Squid policy check'
+        from deniedHttpAndConnect to SoftwareIntakeProductArchitecture::SquidProxy;
+    dependency <'HL-INTAKE-SQUID-RELAY-CHECK'> 'Planned admitted relay check on selected Squid'
+        from connectRelay to SoftwareIntakeProductArchitecture::SquidProxy;
+
+    verification def <'HL-VC-BOOTSTRAP-HTTPS-CHECKOUT'> assessBootstrapRepositoryCheckout {
+        subject computer : HomelabLogicalArchitecture::ManagementComputer =
+            HomelabFoundationReference::'Foundation bootstrap reference'.'Git / Terraform · Ansible / SSH';
+        objective {
+            doc /* Assess the operator's Git checkout through the selected HTTPS Intake path.
+                A successful fetch or checkout does not approve the software for execution. */
+        }
+        doc Method /* Planned demonstration and inspection. Take the checkout command from
+            Foundation bootstrap Step 8 and qualify the effective route after Stage 1 Steps
+            10–13. Use a new disposable workspace on the authorized bootstrap execution host.
+            Initial scoped direct acquisition, SSH and offline bundle paths are separate. */
+        doc Setup /* In the owning Tier 0 environment, identify the accepted bootstrap host
+            and automation account, effective shell proxy and bypass inputs, allowed HTTPS
+            repository route, approved source and its reviewed ref/revision. Obtain the expected
+            object identity from the accepted review record before retrieval. Site endpoints,
+            refs and trust inputs remain with their current owners. Missing accepted inputs
+            leave the corresponding check pending. */
+        doc Action /* Clone in the disposable workspace. Record actual CONNECT routing and
+            client authentication of the source certificate and hostname. Read the resulting
+            repository origin, selected ref and checked-out commit and compare them to the
+            independent approval inputs. Exercise denial, transport failure and untrusted
+            source TLS only in authorized isolated conditions. Do not initialize a collection
+            or use the retrieved kit during the exercise. */
+        doc Acceptance /* Record transport and checkout separately. The authorized checkout
+            produces the reviewed commit through the accepted repository source and route.
+            Denial, transport failure or failed peer authentication produces no accepted
+            checkout. A source, ref or revision mismatch leaves the retrieved tree unaccepted.
+            Evidence of CONNECT or valid TLS alone establishes no ref, revision or signer
+            approval. Where the accepted policy requires a Git signature, retain proof of
+            the selected object and signer with the independently approved trust inputs. */
+        doc OpenDecision /* The current bootstrap guide does not select a signed Git commit
+            or tag policy, signer authority, trust material or cryptographic verification
+            procedure. Record the approved policy with the bootstrap owner before claiming
+            signer assurance. No checkout or site result is recorded here. */
+    }
+
+    dependency <'HL-BOOTSTRAP-HTTPS-CHECKOUT-GOAL'> 'Assesses the operator checkout from the managed host'
+        from assessBootstrapRepositoryCheckout to SoftwareIntakeUseCases::cloneRepositoryOverHttps;
+    dependency <'HL-BOOTSTRAP-HTTPS-CHECKOUT-RELAY'> 'Separately checks the selected CONNECT relay'
+        from assessBootstrapRepositoryCheckout to connectRelay;
+    dependency <'HL-BOOTSTRAP-HTTPS-CHECKOUT-TLS'> 'Separately checks client source authentication'
+        from assessBootstrapRepositoryCheckout to clientSourceTls;
+    dependency <'HL-BOOTSTRAP-HTTPS-CHECKOUT-PROVENANCE'> 'Records the accepted source and actual revision'
+        from assessBootstrapRepositoryCheckout
+        to HomelabFoundationReference::'Bootstrap execution host realization'::'Versioned tool and image provenance';
 }

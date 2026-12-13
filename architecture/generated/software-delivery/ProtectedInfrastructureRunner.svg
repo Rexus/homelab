@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1500 1060" role="img" aria-labelledby="title" data-view-id="protected-infrastructure-runner">
+<title id="title">Development | Protected infrastructure runner and recovery</title>
+<metadata>renderer=skyview-svg-12; source-sha256=70b7a02a1bc72f7249f5f95d2e63bac0e0d486d58d9bc7c5507cf79277a1bb38; view-sha256=d3fac4ad3d171afbb2adf6bbc90c8a31b3eedc543373ac3beb2d427d0ad56673</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1500" height="1060" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-model="HL-DELIVERY-REFERENCE-CI-RUNNER" data-parent=""><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::iac-1 / trusted runner option</title>
+<g transform="translate(422 120)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 681" width="620" height="681"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::iac-1 / trusted runner option</title><rect class="diagram-card-paper" x=".75" y=".75" width="618.5" height="679.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H615.5 A3 3 0 0 1 618.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="618.5" height="679.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">iac-1 / trusted runner option</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: InfrastructureRunnerVm</text></svg></g></g>
+<g data-model="HL-IAC-RUNNER-OS" data-parent="HL-DELIVERY-REFERENCE-CI-RUNNER"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::iac-1 / trusted runner option::Enterprise Linux guest OS</title>
+<g transform="translate(445 196)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 572 260" width="572" height="260"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::iac-1 / trusted runner option::Enterprise Linux guest OS</title><rect class="diagram-card-paper" x=".75" y=".75" width="570.5" height="258.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H567.5 A3 3 0 0 1 570.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="570.5" height="258.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Enterprise Linux guest OS</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: InfrastructureRunnerLinuxOs</text></svg></g></g>
+<g data-model="HL-IAC-RUNNER-SERVICE" data-parent="HL-IAC-RUNNER-OS"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::iac-1 / trusted runner option::Enterprise Linux guest OS::GitLab Runner</title>
+<g transform="translate(470 291)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 223 100" width="223" height="100"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::iac-1 / trusted runner option::Enterprise Linux guest OS::GitLab Runner</title><rect class="diagram-card-outline" x=".75" y=".75" width="221.5" height="98.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">GitLab Runner</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProtectedInfrastructureRunner</text></svg></g></g>
+<g data-model="HL-IAC-RUNNER-WORKSPACE" data-parent="HL-IAC-RUNNER-OS"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::iac-1 / trusted runner option::Enterprise Linux guest OS::/srv/iac protected workspace</title>
+<g transform="translate(740 291)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 246 100" width="246" height="100"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::iac-1 / trusted runner option::Enterprise Linux guest OS::/srv/iac protected workspace</title><rect class="diagram-card-outline" x=".75" y=".75" width="244.5" height="98.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">/srv/iac protected workspace</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: LocalExecutionWorkspace</text></svg></g></g>
+<g data-model="HL-IAC-RUNNER-NIC" data-parent="HL-DELIVERY-REFERENCE-CI-RUNNER"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::iac-1 / trusted runner option::VirtIO NIC</title>
+<g transform="translate(470 527)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 222 90" width="222" height="90"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::iac-1 / trusted runner option::VirtIO NIC</title><rect class="diagram-card-outline" x=".75" y=".75" width="220.5" height="88.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">VirtIO NIC</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProxmoxVirtualNic</text></svg></g></g>
+<g data-model="HL-IAC-RUNNER-DISK" data-parent="HL-DELIVERY-REFERENCE-CI-RUNNER"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::iac-1 / trusted runner option::scsi0 system and workspace disk</title>
+<g transform="translate(740 527)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 111" width="252" height="111"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::iac-1 / trusted runner option::scsi0 system and workspace disk</title><rect class="diagram-card-outline" x=".75" y=".75" width="250.5" height="109.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">scsi0 system and workspace</text><text x="12" y="56" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">disk</text><text x="12" y="71" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: InfrastructureRunnerSystemDisk</text></svg></g></g>
+<g data-model="HL-IAC-RUNNER-VTPM" data-parent="HL-DELIVERY-REFERENCE-CI-RUNNER"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::iac-1 / trusted runner option::Fresh guest vTPM</title>
+<g transform="translate(470 680)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 222 79" width="222" height="79"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::iac-1 / trusted runner option::Fresh guest vTPM</title><rect class="diagram-card-outline" x=".75" y=".75" width="220.5" height="77.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Fresh guest vTPM</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VirtualTpm</text></svg></g></g>
+<g data-model="HL-DELIVERY-REFERENCE-CI-GITLAB" data-parent=""><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::GitLab CE</title>
+<g transform="translate(40 175)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 100" width="280" height="100"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::GitLab CE</title><rect class="diagram-card-outline" x=".75" y=".75" width="278.5" height="98.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">GitLab CE</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">HomelabCapabilityArchitecture::SourceRe…</text></svg></g></g>
+<g data-model="HL-DELIVERY-REFERENCE-CI-VAULT" data-parent=""><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::Vault</title>
+<g transform="translate(1158 313)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 104" width="310" height="104"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::Vault</title><rect class="diagram-card-paper" x=".75" y=".75" width="308.5" height="102.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 73.25 V3 A3 3 0 0 1 3 0 H305.5 A3 3 0 0 1 308.5 3 V73.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="308.5" height="102.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Vault</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">HomelabCapabilityArchitecture::SecretService</text><path d="M1 74 H309" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="88" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="102" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">memberCount : ScalarValues::Integer</text></svg></g></g>
+<g data-model="HL-IAC-RUNNER-MANAGEMENT" data-parent=""><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::iac-1 / trusted runner option::Host management network</title>
+<g transform="translate(40 509)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 102" width="280" height="102"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::iac-1 / trusted runner option::Host management network</title><rect class="diagram-card-outline" x=".75" y=".75" width="278.5" height="100.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Host management network</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: GuestNetworkSegment</text></svg></g></g>
+<g data-model="HL-IAC-RUNNER-TEMPLATE" data-parent=""><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::Approved Enterprise Linux clone source</title>
+<g transform="translate(1158 103)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 90" width="310" height="90"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::Approved Enterprise Linux clone source</title><rect class="diagram-card-outline" x=".75" y=".75" width="308.5" height="88.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved Enterprise Linux clone source</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ApprovedLinuxGuestTemplate</text></svg></g></g>
+<g data-model="HL-IAC-RUNNER-HOSTING" data-parent=""><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::Proxmox virtual execution</title>
+<g transform="translate(1158 550)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 97" width="310" height="97"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::Proxmox virtual execution</title><rect class="diagram-card-outline" x=".75" y=".75" width="308.5" height="95.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Proxmox virtual execution</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProxmoxVirtualization</text></svg></g></g>
+<g data-model="HL-IAC-RUNNER-STORAGE" data-parent=""><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::Proxmox local guest disks</title>
+<g transform="translate(1158 710)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 97" width="310" height="97"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::Proxmox local guest disks</title><rect class="diagram-card-outline" x=".75" y=".75" width="308.5" height="95.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Proxmox local guest disks</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: LocalGuestDiskService</text></svg></g></g>
+<g data-model="HL-DELIVERY-REFERENCE-CI-BOOTSTRAP" data-parent=""><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::Recovery workstation</title>
+<g transform="translate(348 905)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 401 108" width="401" height="108"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::Recovery workstation</title><rect class="diagram-card-outline" x=".75" y=".75" width="399.5" height="106.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Recovery workstation</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: PlatformLogicalArchitecture::BootstrapExecutionHost</text></svg></g></g>
+<g data-model="HL-IAC-RUNNER-RETAINED-INPUTS" data-parent=""><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::Independent Tier 0 recovery inputs</title>
+<g transform="translate(908 905)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 349 108" width="349" height="108"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::Independent Tier 0 recovery inputs</title><rect class="diagram-card-outline" x=".75" y=".75" width="347.5" height="106.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independent Tier 0 recovery inputs</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: RetainedRecoveryInputs</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-REFERENCE-CI-REL-PROTECTED-SOURCE" data-kind="dependency" data-from="HL-DELIVERY-REFERENCE-CI-RUNNER" data-to="HL-DELIVERY-REFERENCE-CI-GITLAB"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::Reads approved project/ref</title><polyline class="relationship-line" points="422,240 320,240 "/>
+<path class="relationship-label-leader" d="M373 240 L373 280"/>
+<text x="373" y="292" class="relationship-label">Reads approved project/ref</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DELIVERY-REFERENCE-CI-REL-TRUSTED-SECRETS" data-kind="dependency" data-from="HL-DELIVERY-REFERENCE-CI-RUNNER" data-to="HL-DELIVERY-REFERENCE-CI-VAULT"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::Receives scoped credentials</title><polyline class="relationship-line" points="1042,369 1158,369 "/>
+<path class="relationship-label-leader" d="M1105 369 L1105 305"/>
+<text x="1105" y="300" class="relationship-label">Receives scoped credentials</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-IAC-RUNNER-MANAGEMENT-ATTACHMENT" data-kind="connection" data-from="HL-IAC-RUNNER-NIC" data-to="HL-IAC-RUNNER-MANAGEMENT"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::iac-1 / trusted runner option::Attached to host management</title><polyline class="relationship-line" points="470,553 320,553 "/>
+<path class="relationship-label-leader" d="M320 553 L314.51776649746193 643"/>
+<text x="314" y="655" class="relationship-label">Attached to host management · VirtIO NIC.attachment · Host management network.guests</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-IAC-RUNNER-CLONE" data-kind="dependency" data-from="HL-IAC-RUNNER-OS" data-to="HL-IAC-RUNNER-TEMPLATE"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::Uses approved EL image</title><polyline class="relationship-line" points="1017,243 1082,243 1082,149 1158,149 "/>
+<text x="1122" y="223" class="relationship-label">Uses approved EL image</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-IAC-RUNNER-VIRTUAL-EXECUTION" data-kind="dependency" data-from="HL-DELIVERY-REFERENCE-CI-RUNNER" data-to="HL-IAC-RUNNER-HOSTING"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::Uses Proxmox virtual execution</title><polyline class="relationship-line" points="1042,580 1158,580 "/>
+<path class="relationship-label-leader" d="M1097 580 L1097 528"/>
+<text x="1097" y="523" class="relationship-label">Uses Proxmox virtual execution</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-IAC-RUNNER-LOCAL-DISK" data-kind="dependency" data-from="HL-IAC-RUNNER-DISK" data-to="HL-IAC-RUNNER-STORAGE"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::Uses local disk backing</title><polyline class="relationship-line" points="992,615 1079,615 1079,752 1158,752 "/>
+<text x="1131" y="677" class="relationship-label">Uses local disk backing</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-IAC-RUNNER-ORIGINAL-STATE" data-kind="dependency" data-from="HL-IAC-RUNNER-SERVICE" data-to="HL-IAC-RUNNER-WORKSPACE"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::Uses accepted original inputs and state</title><polyline class="relationship-line" points="693,344 740,344 "/>
+<path class="relationship-label-leader" d="M718 344 L718 271"/>
+<text x="718" y="266" class="relationship-label">Uses accepted original inputs and state</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-IAC-RUNNER-WORKSPACE-DISK" data-kind="dependency" data-from="HL-IAC-RUNNER-WORKSPACE" data-to="HL-IAC-RUNNER-DISK"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::Lives on the starter guest filesystem</title><polyline class="relationship-line" points="866,391 866,527 "/>
+<text x="890" y="490" class="relationship-label">Lives on the starter guest filesystem</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-IAC-RUNNER-INDEPENDENT-RECOVERY" data-kind="dependency" data-from="HL-DELIVERY-REFERENCE-CI-BOOTSTRAP" data-to="HL-IAC-RUNNER-RETAINED-INPUTS"><title>HomelabDeliveryReferenceConfigurations::Build execution boundaries::Uses independently retained inputs</title><polyline class="relationship-line" points="749,958 908,958 "/>
+<path class="relationship-label-leader" d="M831 958 L831 885"/>
+<text x="831" y="880" class="relationship-label">Uses independently retained inputs</text></g>
+</svg>

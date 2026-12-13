@@ -3,13 +3,12 @@
 The [SysML v2 architecture foundation](../../../architecture/README.md) owns current modeled design intent.
 These retained chapters describe the existing deployment kit, implementation choices and alternatives.
 They are supporting references, not a second authoritative architecture or a live-site inventory.
-The embedded SkyView figures link to their native sources and name the saved views. Supporting
-deployment references describe the exact commands, product choices and options.
+Their capability figures are implementation-owned illustrations unless listed in the generated-view manifest.
 
 [![Current Homelab system overall](../../../architecture/generated/HomelabSystemOverall.svg)](../../../architecture/generated/HomelabSystemOverall.svg)
 
-*Figure: Tier-owned runtimes consume common execution, storage and network services. Controlled software
-supply and independent offline custody cross separate boundaries.*
+*Figure: Model-derived logical design view. The baseline is deliberately bounded; this chapter's existing
+implementation detail is not evidence that every capability has been modeled or deployed.*
 In SkyView, open [HomelabLogicalArchitecture.sysml](../../../architecture/models/HomelabLogicalArchitecture.sysml)
 and select **Homelab | System overall — to-be logical foundation**.
 
@@ -44,6 +43,64 @@ Then follow the selected capability. Installation commands live in
 <a id="technical-domains"></a>
 <a id="subsystem-design"></a>
 <a id="capability-guides"></a>
+
+<a id="original-m054"></a>
+
+## Capability placement by tier and network
+
+```mermaid
+%%{init: {"theme":"base","flowchart":{"nodeSpacing":18,"rankSpacing":24,"padding":12},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
+flowchart TB
+  subgraph T2["Tier 2"]
+    direction LR
+    Edge["Edge / DMZ<br/>Public entry / software intake<br/>Clients on a separate subnet"]
+    Workloads["Application / Services<br/>Applications / development / labs"]
+    Edge ~~~ Workloads
+  end
+  subgraph T1["Tier 1"]
+    direction LR
+    Publication["Edge / DMZ<br/>External runners / mirrors"]
+    Delivery["Application / Services<br/>Source / builds / artifacts<br/>Delivery / workload management"]
+    Analytics["Application / Services<br/>Observability / investigation"]
+    Publication ~~~ Delivery ~~~ Analytics
+  end
+  subgraph T0["Tier 0"]
+    direction TB
+    subgraph Control["Control Services"]
+      direction LR
+      Infrastructure["Hosting / networks<br/>Storage / lifecycle<br/>Inventory"]
+      Consumers["Identity provider<br/>SSO / secrets"]
+      Evidence["Protected logging<br/>Independent health"]
+      Authority["Directory authority<br/>Certificate issuance"]
+      Consumers ~~~ Evidence ~~~ Authority ~~~ Infrastructure
+    end
+    Offline["Offline root and recovery custody<br/>Outside connected runtimes"]
+    Control ~~~ Offline
+  end
+  T2 ~~~ T1 ~~~ T0
+  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
+  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
+  classDef edge fill:#fce8ec,stroke:#9b4d67,color:#502638
+  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
+  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
+  classDef custody fill:#fff2d1,stroke:#926820,color:#584013
+  class Offline custody
+  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
+  class T0 tier0
+  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
+  class T1 tier1
+  classDef tier2 fill:#f2f2f2,stroke:#a6a6a6,color:#404040
+  class T2 tier2
+  classDef zoneEdge fill:#fff0f3,stroke:#9b4d67,color:#502638
+  class Edge,Publication zoneEdge
+  classDef zoneServices fill:#e1eaf6,stroke:#4d719b,color:#203a5b
+  class Workloads,Delivery,Analytics zoneServices
+  classDef zoneControl fill:#c9e0d5,stroke:#397366,color:#173f36
+  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
+  class Control group
+```
+
+*Figure: The view groups capabilities by responsibility and network purpose. It locates client networks, edge and workload roles, shared services, Control and separately held custody.*
 
 ## Capabilities
 

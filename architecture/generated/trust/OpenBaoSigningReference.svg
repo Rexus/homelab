@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1875 1027" role="img" aria-labelledby="title" data-view-id="independent-openbao-signing">
+<title id="title">Trust | Independent OpenBao signing</title>
+<metadata>renderer=skyview-svg-12; source-sha256=0f9b9bd95d438ef4d963b3a3af29865c7d4d1058483b9db64b14bf9705a607b9; view-sha256=6b45993c87ed8cc73bd57e51cadf9b93c317baff396b6a823e3fa70821b57a31</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1875" height="1027" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="tier-0" data-boundary-kind="group" data-parent=""><title>Layout annotation: Tier 0 · Independent signing service</title>
+<rect x="300" y="54" width="1547" height="709" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1073.5" y="77" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 0 · Independent signing service</text></g>
+<g data-boundary="cryptography" data-boundary-kind="group" data-parent="tier-0"><title>Layout annotation: Cryptographic services network</title>
+<rect x="645" y="91" width="780" height="657" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1035" y="114" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Cryptographic services network</text></g>
+<g data-model="HL-OPENBAO-REFERENCE" data-parent="cryptography"><title>OpenBaoSigningReference::Independent OpenBao signing reference</title>
+<g transform="translate(666 126)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 739 550" width="739" height="550"><title>OpenBaoSigningReference::Independent OpenBao signing reference</title><rect class="diagram-card-paper" x=".75" y=".75" width="737.5" height="548.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 33.25 V3 A3 3 0 0 1 3 0 H734.5 A3 3 0 0 1 737.5 3 V33.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="737.5" height="548.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="12" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="29" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independent OpenBao signing reference</text></svg></g></g>
+<g data-model="HL-OPENBAO-AUTHORITY" data-parent="HL-OPENBAO-REFERENCE"><title>OpenBaoSigningReference::Independent OpenBao signing reference::OpenBao signing API</title>
+<g transform="translate(1020 169)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 283 63" width="283" height="63"><title>OpenBaoSigningReference::Independent OpenBao signing reference::OpenBao signing API</title><rect class="diagram-card-outline" x=".75" y=".75" width="281.5" height="61.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">OpenBao signing API</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: OpenBaoSigningAuthority</text></svg></g></g>
+<g data-model="HL-OPENBAO-BAO-1" data-parent="HL-OPENBAO-REFERENCE"><title>OpenBaoSigningReference::Independent OpenBao signing reference::bao-1</title>
+<g transform="translate(735 288)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 100" width="500" height="100"><title>OpenBaoSigningReference::Independent OpenBao signing reference::bao-1</title><rect class="diagram-card-paper" x=".75" y=".75" width="498.5" height="98.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 33.25 V3 A3 3 0 0 1 3 0 H495.5 A3 3 0 0 1 498.5 3 V33.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="498.5" height="98.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="12" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="29" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">bao-1</text></svg><svg width="500" height="100" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="14" y="63" font-size="12">OpenBao + PKCS#11 client</text></svg></g></g>
+<g data-model="HL-OPENBAO-RAFT-1" data-parent="HL-OPENBAO-BAO-1"><title>OpenBaoSigningReference::Independent OpenBao signing reference::bao-1::localRaft</title>
+<g transform="translate(985 330)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 235 50" width="235" height="50"><title>OpenBaoSigningReference::Independent OpenBao signing reference::bao-1::localRaft</title><rect class="diagram-card-outline" x=".75" y=".75" width="233.5" height="48.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">localRaft</text></svg></g></g>
+<g data-model="HL-OPENBAO-BAO-2" data-parent="HL-OPENBAO-REFERENCE"><title>OpenBaoSigningReference::Independent OpenBao signing reference::bao-2</title>
+<g transform="translate(735 422)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 100" width="500" height="100"><title>OpenBaoSigningReference::Independent OpenBao signing reference::bao-2</title><rect class="diagram-card-paper" x=".75" y=".75" width="498.5" height="98.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 33.25 V3 A3 3 0 0 1 3 0 H495.5 A3 3 0 0 1 498.5 3 V33.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="498.5" height="98.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="12" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="29" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">bao-2</text></svg><svg width="500" height="100" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="14" y="63" font-size="12">OpenBao + PKCS#11 client</text></svg></g></g>
+<g data-model="HL-OPENBAO-RAFT-2" data-parent="HL-OPENBAO-BAO-2"><title>OpenBaoSigningReference::Independent OpenBao signing reference::bao-2::localRaft</title>
+<g transform="translate(985 464)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 235 50" width="235" height="50"><title>OpenBaoSigningReference::Independent OpenBao signing reference::bao-2::localRaft</title><rect class="diagram-card-outline" x=".75" y=".75" width="233.5" height="48.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">localRaft</text></svg></g></g>
+<g data-model="HL-OPENBAO-BAO-3" data-parent="HL-OPENBAO-REFERENCE"><title>OpenBaoSigningReference::Independent OpenBao signing reference::bao-3</title>
+<g transform="translate(735 556)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 100" width="500" height="100"><title>OpenBaoSigningReference::Independent OpenBao signing reference::bao-3</title><rect class="diagram-card-paper" x=".75" y=".75" width="498.5" height="98.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 33.25 V3 A3 3 0 0 1 3 0 H495.5 A3 3 0 0 1 498.5 3 V33.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="498.5" height="98.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="12" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="29" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">bao-3</text></svg><svg width="500" height="100" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="14" y="63" font-size="12">OpenBao + PKCS#11 client</text></svg></g></g>
+<g data-model="HL-OPENBAO-RAFT-3" data-parent="HL-OPENBAO-BAO-3"><title>OpenBaoSigningReference::Independent OpenBao signing reference::bao-3::localRaft</title>
+<g transform="translate(985 598)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 235 50" width="235" height="50"><title>OpenBaoSigningReference::Independent OpenBao signing reference::bao-3::localRaft</title><rect class="diagram-card-outline" x=".75" y=".75" width="233.5" height="48.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">localRaft</text></svg></g></g>
+<g data-model="HL-OPENBAO-NETWORK" data-parent="cryptography"><title>OpenBaoSigningReference::Independent OpenBao signing reference::Cryptographic services</title>
+<g transform="translate(1170 690)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 52" width="230" height="52"><title>OpenBaoSigningReference::Independent OpenBao signing reference::Cryptographic services</title><rect class="diagram-card-outline" x=".75" y=".75" width="228.5" height="50.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Cryptographic services</text></svg></g></g>
+<g data-model="HL-OPENBAO-ENDPOINT" data-parent="tier-0"><title>OpenBaoSigningReference::Independent OpenBao signing reference::Existing private signing endpoint</title>
+<g transform="translate(334 162)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" width="240" height="100"><title>OpenBaoSigningReference::Independent OpenBao signing reference::Existing private signing endpoint</title><rect class="diagram-card-outline" x=".75" y=".75" width="238.5" height="98.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Existing private signing</text><text x="12" y="56" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">endpoint</text><text x="12" y="71" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: PrivateSigningEndpoint</text></svg><svg width="240" height="100" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="12" y="85" font-size="12">Source identity preserved</text></svg></g></g>
+<g data-model="HL-OPENBAO-HSM-DOMAIN" data-parent="tier-0"><title>OpenBaoSigningReference::Independent OpenBao signing reference::Qualified HSM key domain</title>
+<g transform="translate(1510 167)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 314 92" width="314" height="92"><title>OpenBaoSigningReference::Independent OpenBao signing reference::Qualified HSM key domain</title><rect class="diagram-card-outline" x=".75" y=".75" width="312.5" height="90.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Qualified HSM key domain</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: OpenBaoExternalKeyDomain</text></svg><svg width="314" height="92" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="12" y="75" font-size="12">Approved local or remote provider</text></svg></g></g>
+<g data-boundary="physical-backing" data-boundary-kind="group" data-parent=""><title>Layout annotation: Proxmox execution and local storage backing</title>
+<rect x="300" y="791" width="1152" height="150" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="876" y="814" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Proxmox execution and local storage backing</text></g>
+<g data-model="HL-OPENBAO-PROXMOX" data-parent="physical-backing"><title>OpenBaoSigningReference::Independent OpenBao signing reference::Proxmox execution</title>
+<g transform="translate(681 836)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 74" width="245" height="74"><title>OpenBaoSigningReference::Independent OpenBao signing reference::Proxmox execution</title><rect class="diagram-card-outline" x=".75" y=".75" width="243.5" height="72.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Proxmox execution</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProxmoxVirtualization</text></svg></g></g>
+<g data-model="HL-OPENBAO-LOCAL-DISKS" data-parent="physical-backing"><title>OpenBaoSigningReference::Independent OpenBao signing reference::Proxmox local guest disks</title>
+<g transform="translate(1008 836)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 285 74" width="285" height="74"><title>OpenBaoSigningReference::Independent OpenBao signing reference::Proxmox local guest disks</title><rect class="diagram-card-outline" x=".75" y=".75" width="283.5" height="72.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Proxmox local guest disks</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: LocalGuestDiskService</text></svg></g></g>
+<g data-boundary="independent-recovery" data-boundary-kind="group" data-parent=""><title>Layout annotation: Independent recovery custody</title>
+<rect x="1480" y="791" width="367" height="222" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1663.5" y="814" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Independent recovery custody</text></g>
+<g data-model="HL-OPENBAO-SNAPSHOT-REPOSITORY" data-parent="independent-recovery"><title>OpenBaoSigningReference::Independent OpenBao signing reference::Independent signing snapshots</title>
+<g transform="translate(1510 836)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 314 65" width="314" height="65"><title>OpenBaoSigningReference::Independent OpenBao signing reference::Independent signing snapshots</title><rect class="diagram-card-outline" x=".75" y=".75" width="312.5" height="63.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independent signing snapshots</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: IndependentOpenBaoSnapshotRepository</text></svg></g></g>
+<g data-model="HL-OPENBAO-OFFLINE-CUSTODY" data-parent="independent-recovery"><title>OpenBaoSigningReference::Independent OpenBao signing reference::Offline original HSM key custody</title>
+<g transform="translate(1510 932)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 314 65" width="314" height="65"><title>OpenBaoSigningReference::Independent OpenBao signing reference::Offline original HSM key custody</title><rect class="diagram-card-outline" x=".75" y=".75" width="312.5" height="63.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Offline original HSM key custody</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: RecoveryCustody</text></svg></g></g>
+<g data-model="HL-OPENBAO-CLIENTS" data-parent=""><title>OpenBaoSigningReference::Independent OpenBao signing reference::Authorized callers</title>
+<g transform="translate(30 178)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 60" width="220" height="60"><title>OpenBaoSigningReference::Independent OpenBao signing reference::Authorized callers</title><rect class="diagram-card-outline" x=".75" y=".75" width="218.5" height="58.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Authorized callers</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: OpenBaoSigningClient</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPENBAO-ROUTE-1" data-kind="connection" data-from="HL-OPENBAO-ENDPOINT" data-to="HL-OPENBAO-BAO-1"><title>OpenBaoSigningReference::Independent OpenBao signing reference::Eligible API member 1</title><polyline class="relationship-line" points="574,188 638,188 638,313 735,313 "/>
+<text x="560" y="274" class="relationship-label">Eligible API member 1 · Existing private signing endpoint.selectedMember · bao-1.linux.openBao.api</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPENBAO-NIC-1" data-kind="connection" data-from="HL-OPENBAO-BAO-1" data-to="HL-OPENBAO-NETWORK"><title>OpenBaoSigningReference::Independent OpenBao signing reference::bao-1 attachment to cryptography</title><polyline class="relationship-line" points="1235,323 1350,323 1350,690 "/>
+<text x="1177" y="274" class="relationship-label">bao-1 attachment to cryptography · bao-1.nic.attachment · Cryptographic services.guests</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPENBAO-ROUTE-2" data-kind="connection" data-from="HL-OPENBAO-ENDPOINT" data-to="HL-OPENBAO-BAO-2"><title>OpenBaoSigningReference::Independent OpenBao signing reference::Eligible API member 2</title><polyline class="relationship-line" points="574,208 618,208 618,447 735,447 "/>
+<text x="560" y="408" class="relationship-label">Eligible API member 2 · Existing private signing endpoint.selectedMember · bao-2.linux.openBao.api</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPENBAO-NIC-2" data-kind="connection" data-from="HL-OPENBAO-BAO-2" data-to="HL-OPENBAO-NETWORK"><title>OpenBaoSigningReference::Independent OpenBao signing reference::bao-2 attachment to cryptography</title><polyline class="relationship-line" points="1235,457 1325,457 1325,690 "/>
+<text x="1177" y="408" class="relationship-label">bao-2 attachment to cryptography · bao-2.nic.attachment · Cryptographic services.guests</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPENBAO-ROUTE-3" data-kind="connection" data-from="HL-OPENBAO-ENDPOINT" data-to="HL-OPENBAO-BAO-3"><title>OpenBaoSigningReference::Independent OpenBao signing reference::Eligible API member 3</title><polyline class="relationship-line" points="574,228 598,228 598,581 735,581 "/>
+<text x="560" y="542" class="relationship-label">Eligible API member 3 · Existing private signing endpoint.selectedMember · bao-3.linux.openBao.api</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPENBAO-NIC-3" data-kind="connection" data-from="HL-OPENBAO-BAO-3" data-to="HL-OPENBAO-NETWORK"><title>OpenBaoSigningReference::Independent OpenBao signing reference::bao-3 attachment to cryptography</title><polyline class="relationship-line" points="1235,591 1300,591 1300,690 "/>
+<text x="1177" y="542" class="relationship-label">bao-3 attachment to cryptography · bao-3.nic.attachment · Cryptographic services.guests</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPENBAO-API-HTTPS" data-kind="connection" data-from="HL-OPENBAO-CLIENTS" data-to="HL-OPENBAO-ENDPOINT"><title>OpenBaoSigningReference::Independent OpenBao signing reference::Verified TLS and scoped access</title><polyline class="relationship-line" points="250,208 334,208 "/>
+<text x="300" y="149" class="relationship-label">Verified TLS and scoped access · Authorized callers.api · Existing private signing endpoint.clients</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPENBAO-KEY-CALLS" data-kind="dependency" data-from="HL-OPENBAO-AUTHORITY" data-to="HL-OPENBAO-HSM-DOMAIN"><title>OpenBaoSigningReference::Independent OpenBao signing reference::Uses approved PKCS#11 provider</title><polyline class="relationship-line" points="1303,193 1510,193 "/>
+<text x="1406" y="174" class="relationship-label">Uses approved PKCS#11 provider</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPENBAO-SNAPSHOT-CUSTODY" data-kind="dependency" data-from="HL-OPENBAO-AUTHORITY" data-to="HL-OPENBAO-SNAPSHOT-REPOSITORY"><title>OpenBaoSigningReference::Independent OpenBao signing reference::Preserve original signing state</title><polyline class="relationship-line" points="1303,218 1456,218 1456,871 1510,871 "/>
+<text x="1544" y="568" class="relationship-label">Preserve original signing state</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPENBAO-KEY-CUSTODY" data-kind="dependency" data-from="HL-OPENBAO-HSM-DOMAIN" data-to="HL-OPENBAO-OFFLINE-CUSTODY"><title>OpenBaoSigningReference::Independent OpenBao signing reference::Vendor-native original key recovery</title><polyline class="relationship-line" points="1824,223 1837,223 1837,965 1824,965 "/>
+<text x="1699" y="920" class="relationship-label">Vendor-native original key recovery</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPENBAO-PROXMOX-BACKING" data-kind="dependency" data-from="HL-OPENBAO-REFERENCE" data-to="HL-OPENBAO-PROXMOX"><title>OpenBaoSigningReference::Uses selected Proxmox execution</title><polyline class="relationship-line" points="804,676 804,836 "/>
+<text x="800" y="781" class="relationship-label">Uses selected Proxmox execution</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPENBAO-DISK-BACKING" data-kind="dependency" data-from="HL-OPENBAO-REFERENCE" data-to="HL-OPENBAO-LOCAL-DISKS"><title>OpenBaoSigningReference::Each member uses local guest backing</title><polyline class="relationship-line" points="1150,676 1150,836 "/>
+<text x="1141" y="781" class="relationship-label">Each member uses local guest backing</text></g>
+</svg>

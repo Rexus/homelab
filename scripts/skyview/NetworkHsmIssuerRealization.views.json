@@ -1,0 +1,272 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "network-hsm-issuer-alternative",
+      "title": "Trust | Optional network HSM issuer path",
+      "owner": ".",
+      "subject": "HL-NETWORK-HSM-REFERENCE",
+      "presentation": true,
+      "width": 1835,
+      "height": 730,
+      "boundaries": [
+        {
+          "id": "tier0",
+          "label": "Tier 0 · optional network HSM integration",
+          "kind": "tier",
+          "x": 22,
+          "y": 32,
+          "width": 1418,
+          "height": 666
+        },
+        {
+          "id": "issuer-runtime",
+          "label": "Existing issuer runtime",
+          "kind": "group",
+          "x": 40,
+          "y": 199,
+          "width": 754,
+          "height": 365,
+          "parent": "tier0"
+        },
+        {
+          "id": "appliance-scope",
+          "label": "Private provider boundary",
+          "kind": "group",
+          "x": 1014,
+          "y": 199,
+          "width": 396,
+          "height": 365,
+          "parent": "tier0"
+        },
+        {
+          "id": "recovery",
+          "label": "Offline custody",
+          "kind": "group",
+          "x": 1515,
+          "y": 544,
+          "width": 286,
+          "height": 165
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-NETWORK-HSM-KEY-ROLE",
+          "x": 120,
+          "y": 83,
+          "width": 327,
+          "height": 80,
+          "parent": "tier0"
+        },
+        {
+          "element": "HL-NETWORK-HSM-ISSUER",
+          "x": 72,
+          "y": 284,
+          "width": 233,
+          "height": 94,
+          "parent": "issuer-runtime"
+        },
+        {
+          "element": "HL-NETWORK-HSM-CLIENT",
+          "x": 487,
+          "y": 284,
+          "width": 269,
+          "height": 94,
+          "parent": "issuer-runtime"
+        },
+        {
+          "element": "HL-NETWORK-HSM-RUNTIME",
+          "x": 463,
+          "y": 467,
+          "width": 290,
+          "height": 78,
+          "parent": "issuer-runtime"
+        },
+        {
+          "element": "HL-NETWORK-HSM-APPLIANCE",
+          "x": 1047,
+          "y": 249,
+          "width": 333,
+          "height": 160,
+          "parent": "appliance-scope"
+        },
+        {
+          "element": "HL-NETWORK-HSM-PARTITION",
+          "x": 1067,
+          "y": 312,
+          "width": 292,
+          "height": 75,
+          "parent": "HL-NETWORK-HSM-APPLIANCE"
+        },
+        {
+          "element": "HL-NETWORK-HSM-HA-OPTION",
+          "x": 1089,
+          "y": 460,
+          "width": 281,
+          "height": 81,
+          "parent": "appliance-scope"
+        },
+        {
+          "element": "HL-NETWORK-HSM-ADMIN",
+          "x": 880,
+          "y": 610,
+          "width": 361,
+          "height": 69,
+          "parent": "tier0"
+        },
+        {
+          "element": "HL-NETWORK-HSM-CUSTODY",
+          "x": 1531,
+          "y": 602,
+          "width": 256,
+          "height": 91,
+          "parent": "recovery"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-NETWORK-HSM-ISSUER-SESSION",
+          "from": "HL-NETWORK-HSM-ISSUER",
+          "to": "HL-NETWORK-HSM-CLIENT",
+          "points": [
+            [
+              305,
+              331
+            ],
+            [
+              487,
+              331
+            ]
+          ],
+          "label": [
+            398,
+            306
+          ]
+        },
+        {
+          "element": "HL-NETWORK-HSM-PARTITION-SESSION",
+          "from": "HL-NETWORK-HSM-CLIENT",
+          "to": "HL-NETWORK-HSM-APPLIANCE",
+          "points": [
+            [
+              756,
+              345
+            ],
+            [
+              824,
+              345
+            ],
+            [
+              824,
+              247
+            ],
+            [
+              1007,
+              247
+            ],
+            [
+              1007,
+              332
+            ],
+            [
+              1047,
+              332
+            ]
+          ],
+          "label": [
+            896,
+            240
+          ]
+        },
+        {
+          "element": "HL-NETWORK-HSM-CLIENT-PLACEMENT",
+          "from": "HL-NETWORK-HSM-CLIENT",
+          "to": "HL-NETWORK-HSM-RUNTIME",
+          "points": [
+            [
+              613,
+              378
+            ],
+            [
+              613,
+              467
+            ]
+          ],
+          "label": [
+            660,
+            427
+          ]
+        },
+        {
+          "element": "HL-NETWORK-HSM-PROVIDER-OPTION",
+          "from": "HL-NETWORK-HSM-KEY-ROLE",
+          "to": "HL-NETWORK-HSM-PARTITION",
+          "points": [
+            [
+              447,
+              123
+            ],
+            [
+              1240,
+              123
+            ],
+            [
+              1240,
+              312
+            ]
+          ],
+          "label": [
+            876,
+            109
+          ]
+        },
+        {
+          "element": "HL-NETWORK-HSM-ENROLLMENT",
+          "from": "HL-NETWORK-HSM-APPLIANCE",
+          "to": "HL-NETWORK-HSM-ADMIN",
+          "points": [
+            [
+              1047,
+              368
+            ],
+            [
+              986,
+              368
+            ],
+            [
+              986,
+              610
+            ]
+          ],
+          "label": [
+            905,
+            521
+          ]
+        },
+        {
+          "element": "HL-NETWORK-HSM-ORIGINAL-RECOVERY",
+          "from": "HL-NETWORK-HSM-PARTITION",
+          "to": "HL-NETWORK-HSM-CUSTODY",
+          "points": [
+            [
+              1359,
+              349
+            ],
+            [
+              1568,
+              349
+            ],
+            [
+              1568,
+              602
+            ]
+          ],
+          "label": [
+            1602,
+            398
+          ]
+        }
+      ]
+    }
+  ]
+}

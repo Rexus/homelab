@@ -1,0 +1,44 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "vault-transit-unseal-alternative",
+      "title": "Vault | Independent Transit unseal alternative",
+      "owner": ".",
+      "subject": "HL-TRANSIT-REFERENCE",
+      "presentation": true,
+      "width": 1430,
+      "height": 648,
+      "boundaries": [
+        {"id": "consumer", "label": "Control · proposed startup with Transit", "kind": "group",
+         "x": 28, "y": 45, "width": 821, "height": 474},
+        {"id": "provider", "label": "Independent provider and recovery", "kind": "group",
+         "x": 1025, "y": 45, "width": 379, "height": 566}
+      ],
+      "nodes": [
+        {"element": "HL-TRANSIT-CONTROL-SERVICE", "x": 67, "y": 278, "width": 239, "height": 97, "parent": "consumer"},
+        {"element": "HL-TRANSIT-SEALED-MEMBER", "x": 498, "y": 245, "width": 294, "height": 153, "parent": "consumer"},
+        {"element": "HL-TRANSIT-PROVIDER", "x": 1067, "y": 245, "width": 286, "height": 150, "parent": "provider"},
+        {"element": "HL-TRANSIT-TRUST", "x": 335, "y": 109, "width": 221, "height": 82, "parent": "consumer"},
+        {"element": "HL-TRANSIT-CREDENTIAL", "x": 588, "y": 109, "width": 223, "height": 82, "parent": "consumer"},
+        {"element": "HL-TRANSIT-RECOVERY", "x": 1067, "y": 477, "width": 286, "height": 94, "parent": "provider"}
+      ],
+      "edges": [
+        {"element": "HL-TRANSIT-STARTUP-SCOPE", "from": "HL-TRANSIT-SEALED-MEMBER", "to": "HL-TRANSIT-CONTROL-SERVICE",
+         "points": [[498, 318], [306, 318]], "label": [401, 297]},
+        {"element": "HL-TRANSIT-TRUST-USE", "from": "HL-TRANSIT-SEALED-MEMBER", "to": "HL-TRANSIT-TRUST",
+         "points": [[517, 245], [517, 191]], "label": [439, 214]},
+        {"element": "HL-TRANSIT-CREDENTIAL-USE", "from": "HL-TRANSIT-SEALED-MEMBER", "to": "HL-TRANSIT-CREDENTIAL",
+         "points": [[690, 245], [690, 191]], "label": [742, 214]},
+        {"element": "HL-TRANSIT-PROVIDER-RECOVERY", "from": "HL-TRANSIT-PROVIDER", "to": "HL-TRANSIT-RECOVERY",
+         "points": [[1201, 395], [1201, 477]], "label": [1283, 433]},
+        {"element": "HL-TRANSIT-SERVICE-RECOVERY", "from": "HL-TRANSIT-CONTROL-SERVICE", "to": "HL-TRANSIT-RECOVERY",
+         "points": [[190, 375], [190, 535], [1067, 535]], "label": [610, 557]},
+        {"element": "HL-TRANSIT-UNWRAP-REQUEST", "from": "HL-TRANSIT-SEALED-MEMBER", "to": "HL-TRANSIT-PROVIDER",
+         "points": [[792, 322], [1067, 322]], "label": [929, 301]},
+        {"element": "HL-TRANSIT-UNWRAP-RESULT", "from": "HL-TRANSIT-PROVIDER", "to": "HL-TRANSIT-SEALED-MEMBER",
+         "points": [[1067, 349], [792, 349]], "label": [929, 373]}
+      ]
+    }
+  ]
+}

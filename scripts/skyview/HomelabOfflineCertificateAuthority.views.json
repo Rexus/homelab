@@ -256,6 +256,341 @@
           ]
         }
       ]
+    },
+    {
+      "id": "orca-original-state-custody",
+      "title": "Trust | ORCA original-state custody",
+      "owner": ".",
+      "subject": "HL-CA-CEREMONY-ROOT",
+      "presentation": true,
+      "width": 1960,
+      "height": 956,
+      "nodes": [
+        {
+          "element": "HL-CA-CEREMONY-ROOT",
+          "x": 32,
+          "y": 135,
+          "width": 320,
+          "height": 104,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-ORCA-CUSTODY-DESIGN",
+          "x": 407,
+          "y": 84,
+          "width": 1515,
+          "height": 843,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-ORCA-CUSTODY-UNLOCK-AUTHORITY",
+          "x": 460,
+          "y": 210,
+          "width": 320,
+          "height": 112,
+          "compartments": {
+            "documentation": "show",
+            "ports": "hide",
+            "attributes": "hide"
+          },
+          "parent": "HL-ORCA-CUSTODY-DESIGN"
+        },
+        {
+          "element": "HL-ORCA-CUSTODY-SIGN-AUTHORITY",
+          "x": 460,
+          "y": 416,
+          "width": 320,
+          "height": 112,
+          "compartments": {
+            "documentation": "show",
+            "ports": "hide",
+            "attributes": "hide"
+          },
+          "parent": "HL-ORCA-CUSTODY-DESIGN"
+        },
+        {
+          "element": "HL-ORCA-CUSTODY-RESTORE-AUTHORITY",
+          "x": 460,
+          "y": 656,
+          "width": 320,
+          "height": 112,
+          "compartments": {
+            "documentation": "show",
+            "ports": "hide",
+            "attributes": "hide"
+          },
+          "parent": "HL-ORCA-CUSTODY-DESIGN"
+        },
+        {
+          "element": "HL-ORCA-CUSTODY-CONSOLE",
+          "x": 914,
+          "y": 210,
+          "width": 345,
+          "height": 99,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          },
+          "parent": "HL-ORCA-CUSTODY-DESIGN"
+        },
+        {
+          "element": "HL-ORCA-CUSTODY-SIGNER",
+          "x": 914,
+          "y": 416,
+          "width": 345,
+          "height": 99,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          },
+          "parent": "HL-ORCA-CUSTODY-DESIGN"
+        },
+        {
+          "element": "HL-ORCA-CUSTODY-RESTORE",
+          "x": 914,
+          "y": 648,
+          "width": 345,
+          "height": 127,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "show",
+            "attributes": "hide"
+          },
+          "parent": "HL-ORCA-CUSTODY-DESIGN"
+        },
+        {
+          "element": "HL-ORCA-CUSTODY-WORKING",
+          "x": 1457,
+          "y": 179,
+          "width": 410,
+          "height": 377,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          },
+          "parent": "HL-ORCA-CUSTODY-DESIGN"
+        },
+        {
+          "element": "HL-ORCA-CUSTODY-ROOT-KEY",
+          "x": 1492,
+          "y": 418,
+          "width": 335,
+          "height": 112,
+          "compartments": {
+            "documentation": "show",
+            "ports": "hide",
+            "attributes": "hide"
+          },
+          "parent": "HL-ORCA-CUSTODY-WORKING"
+        },
+        {
+          "element": "HL-ORCA-CUSTODY-BACKUP",
+          "x": 1457,
+          "y": 648,
+          "width": 410,
+          "height": 127,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "show",
+            "attributes": "hide"
+          },
+          "parent": "HL-ORCA-CUSTODY-DESIGN"
+        },
+        {
+          "element": "HL-ORCA-CUSTODY-RECOVERED",
+          "x": 955,
+          "y": 826,
+          "width": 337,
+          "height": 75,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          },
+          "parent": "HL-ORCA-CUSTODY-DESIGN"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-ORCA-CUSTODY-DETAIL",
+          "from": "HL-CA-CEREMONY-ROOT",
+          "to": "HL-ORCA-CUSTODY-DESIGN",
+          "points": [
+            [
+              352,
+              185
+            ],
+            [
+              407,
+              185
+            ]
+          ],
+          "label": [
+            207,
+            264
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-ORCA-USES-DISK-AUTHORITY",
+          "from": "HL-ORCA-CUSTODY-CONSOLE",
+          "to": "HL-ORCA-CUSTODY-UNLOCK-AUTHORITY",
+          "points": [
+            [
+              914,
+              257
+            ],
+            [
+              780,
+              257
+            ]
+          ],
+          "label": [
+            846,
+            193
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-ORCA-OPENS-WORKING-VOLUME",
+          "from": "HL-ORCA-CUSTODY-CONSOLE",
+          "to": "HL-ORCA-CUSTODY-WORKING",
+          "points": [
+            [
+              1259,
+              257
+            ],
+            [
+              1457,
+              257
+            ]
+          ],
+          "label": [
+            1357,
+            239
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-ORCA-USES-ROOT-AUTHORITY",
+          "from": "HL-ORCA-CUSTODY-SIGNER",
+          "to": "HL-ORCA-CUSTODY-SIGN-AUTHORITY",
+          "points": [
+            [
+              914,
+              465
+            ],
+            [
+              780,
+              465
+            ]
+          ],
+          "label": [
+            849,
+            398
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-ORCA-USES-ORIGINAL-ROOT-KEY",
+          "from": "HL-ORCA-CUSTODY-SIGNER",
+          "to": "HL-ORCA-CUSTODY-ROOT-KEY",
+          "points": [
+            [
+              1259,
+              464
+            ],
+            [
+              1492,
+              464
+            ]
+          ],
+          "label": [
+            1377,
+            399
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-ORCA-USES-RECOVERY-AUTHORITY",
+          "from": "HL-ORCA-CUSTODY-RESTORE",
+          "to": "HL-ORCA-CUSTODY-RESTORE-AUTHORITY",
+          "points": [
+            [
+              914,
+              711
+            ],
+            [
+              780,
+              711
+            ]
+          ],
+          "label": [
+            842,
+            628
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-ORCA-IMPORTS-COMPLETE-ARCHIVE",
+          "from": "HL-ORCA-CUSTODY-BACKUP",
+          "to": "HL-ORCA-CUSTODY-RESTORE",
+          "points": [
+            [
+              1457,
+              723
+            ],
+            [
+              1259,
+              723
+            ]
+          ],
+          "label": [
+            1357,
+            628
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-ORCA-RESTORES-ON-SEPARATE-VOLUME",
+          "from": "HL-ORCA-CUSTODY-RESTORE",
+          "to": "HL-ORCA-CUSTODY-RECOVERED",
+          "points": [
+            [
+              1080,
+              775
+            ],
+            [
+              1080,
+              826
+            ]
+          ],
+          "label": [
+            1280,
+            796
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        }
+      ]
     }
   ]
 }

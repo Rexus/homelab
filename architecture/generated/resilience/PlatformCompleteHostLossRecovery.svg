@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1220 590" role="img" aria-labelledby="title" data-view-id="complete-host-loss-recovery">
+<title id="title">Recovery | Complete host loss</title>
+<metadata>renderer=skyview-svg-12; source-sha256=1f3bbb6e3f206dacc4c52df40b2653e177e1abaf535a696fc5bbbf69461a375c; view-sha256=6abab26a711b2a07243ae4d39f290e00f9bf4d858955af17e892ebcb8146f0ae</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1220" height="590" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-model="RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::1. Establish independent access" data-parent=""><title>RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::1. Establish independent access</title>
+<g transform="translate(40 45)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 120" width="530" height="120"><title>RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::1. Establish independent access</title><rect class="diagram-card-paper" x=".75" y=".75" width="528.5" height="118.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H525.5 A3 3 0 0 1 528.5 3 V43.25 Z" fill="#f1e3e3"/><rect class="diagram-card-outline" x=".75" y=".75" width="528.5" height="118.5" rx="3" fill="none" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">1. Establish independent access</text><path d="M1 44 H529" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Fence former hosts and writers. Qualify retained sets, keys and credentials without</text><text x="12" y="86" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">original platform or hosted services. Preserve surviving evidence.</text></svg></g></g>
+<g data-model="RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::2. Prepare a minimum foundation" data-parent=""><title>RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::2. Prepare a minimum foundation</title>
+<g transform="translate(650 45)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 120" width="530" height="120"><title>RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::2. Prepare a minimum foundation</title><rect class="diagram-card-paper" x=".75" y=".75" width="528.5" height="118.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H525.5 A3 3 0 0 1 528.5 3 V43.25 Z" fill="#f1e3e3"/><rect class="diagram-card-outline" x=".75" y=".75" width="528.5" height="118.5" rx="3" fill="none" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">2. Prepare a minimum foundation</text><path d="M1 44 H529" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Prepare recovery host, network and storage. Confirm backup access and recorded</text><text x="12" y="86" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attachments. Protect surviving media and establish safe cluster membership.</text></svg></g></g>
+<g data-model="RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::3. Restore bootstrap and original records" data-parent=""><title>RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::3. Restore bootstrap and original records</title>
+<g transform="translate(650 223)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 120" width="530" height="120"><title>RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::3. Restore bootstrap and original records</title><rect class="diagram-card-paper" x=".75" y=".75" width="528.5" height="118.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H525.5 A3 3 0 0 1 528.5 3 V43.25 Z" fill="#f1e3e3"/><rect class="diagram-card-outline" x=".75" y=".75" width="528.5" height="118.5" rx="3" fill="none" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">3. Restore bootstrap and original records</text><path d="M1 44 H529" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Recover every required disk and the coherent original inputs and state, or use an</text><text x="12" y="86" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">authorized alternate executor. Reverify Proxmox CA and API access.</text></svg></g></g>
+<g data-model="RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::4. Restore the early prerequisites" data-parent=""><title>RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::4. Restore the early prerequisites</title>
+<g transform="translate(40 223)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 120" width="530" height="120"><title>RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::4. Restore the early prerequisites</title><rect class="diagram-card-paper" x=".75" y=".75" width="528.5" height="118.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H525.5 A3 3 0 0 1 528.5 3 V43.25 Z" fill="#f1e3e3"/><rect class="diagram-card-outline" x=".75" y=".75" width="528.5" height="118.5" rx="3" fill="none" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">4. Restore the early prerequisites</text><path d="M1 44 H529" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Use independent approved software supply. Restore protected records, reader keys and</text><text x="12" y="86" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">original CA/HSM identities and state under existing custody.</text></svg></g></g>
+<g data-model="RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::5. Recover selected services and data" data-parent=""><title>RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::5. Recover selected services and data</title>
+<g transform="translate(40 401)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 120" width="530" height="120"><title>RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::5. Recover selected services and data</title><rect class="diagram-card-paper" x=".75" y=".75" width="528.5" height="118.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H525.5 A3 3 0 0 1 528.5 3 V58.25 Z" fill="#f1e3e3"/><rect class="diagram-card-outline" x=".75" y=".75" width="528.5" height="118.5" rx="3" fill="none" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">5. Recover selected services and data</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: RestoreSelectedTierScopes</text><path d="M1 59 H529" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Qualify Tier 0, Tier 1, then Tier 2 as applicable. Preserve original identities and</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">recover native product data separately from IaC.</text></svg></g></g>
+<g data-model="RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::6. Resume and prove the next recovery point" data-parent=""><title>RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::6. Resume and prove the next recovery point</title>
+<g transform="translate(650 401)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 120" width="530" height="120"><title>RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::6. Resume and prove the next recovery point</title><rect class="diagram-card-paper" x=".75" y=".75" width="528.5" height="118.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H525.5 A3 3 0 0 1 528.5 3 V43.25 Z" fill="#f1e3e3"/><rect class="diagram-card-outline" x=".75" y=".75" width="528.5" height="118.5" rx="3" fill="none" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">6. Resume and prove the next recovery point</text><path d="M1 44 H529" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Compare original state and proposed changes. Resume one approved writer per scope,</text><text x="12" y="86" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">verify operation and prove a new backup with an isolated restore.</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::accessThenFoundation" data-kind="succession" data-from="RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::1. Establish independent access" data-to="RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::2. Prepare a minimum foundation"><title>RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::accessThenFoundation</title><polyline class="relationship-line" points="570,105 650,105 "/>
+<text x="610" y="32" class="relationship-label">accessThenFoundation</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::foundationThenBootstrap" data-kind="succession" data-from="RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::2. Prepare a minimum foundation" data-to="RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::3. Restore bootstrap and original records"><title>RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::foundationThenBootstrap</title><polyline class="relationship-line" points="915,165 915,223 "/>
+<text x="935" y="197" class="relationship-label">foundationThenBootstrap</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::bootstrapThenPrerequisites" data-kind="succession" data-from="RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::3. Restore bootstrap and original records" data-to="RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::4. Restore the early prerequisites"><title>RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::bootstrapThenPrerequisites</title><polyline class="relationship-line" points="650,283 570,283 "/>
+<text x="610" y="210" class="relationship-label">bootstrapThenPrerequisites</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::prerequisitesThenServices" data-kind="succession" data-from="RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::4. Restore the early prerequisites" data-to="RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::5. Recover selected services and data"><title>RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::prerequisitesThenServices</title><polyline class="relationship-line" points="305,343 305,401 "/>
+<text x="325" y="375" class="relationship-label">prerequisitesThenServices</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::servicesThenResume" data-kind="succession" data-from="RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::5. Recover selected services and data" data-to="RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::6. Resume and prove the next recovery point"><title>RecoveryAccessArchitecture::QualifyCompleteHostLossRecovery::servicesThenResume</title><polyline class="relationship-line" points="570,461 650,461 "/>
+<text x="610" y="388" class="relationship-label">servicesThenResume</text></g>
+</svg>

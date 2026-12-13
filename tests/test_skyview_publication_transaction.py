@@ -52,6 +52,11 @@ class PublicationTransaction(unittest.TestCase):
         (self.root / "docs/guide.md").write_text("Working tree guide")
         (self.root / "private.local").write_text("Untracked fixture")
         self.workflow = load_workflow()
+        for relative in self.workflow.REVIEW_READER_FILES:
+            reader_asset = self.root / relative
+            reader_asset.parent.mkdir(parents=True, exist_ok=True)
+            reader_asset.write_bytes(relative.encode())
+        (self.root / "docs/local-notes.md").write_text("Untracked local notes")
         models = self.root / 'architecture/models'
         here = self.root / 'scripts/skyview'
         here.mkdir(parents=True)
@@ -92,6 +97,10 @@ class PublicationTransaction(unittest.TestCase):
             'license': {'localPath': license_path.relative_to(self.root).as_posix(),
                         'sha256': hashlib.sha256(license_path.read_bytes()).hexdigest()}}))
         work = self.root / '.tmp/skyview'
+        (self.root / "tests/fixtures/ControlAuditReceiptProbe.sysml").write_text("package ReceiptFixture;\n")
+        (self.root / "tests/fixtures/VaultTransitStartupProbe.sysml").write_text("package TransitFixture;\n")
+        (self.root / "tests/fixtures/VmidAllocationFormatProbe.sysml").write_text("package VmidFixture;\n")
+        (self.root / "tests/fixtures/SoftwareIssuerIdentityProbe.sysml").write_text("package IssuerFixture;\n")
         output = self.root / 'architecture/generated'
         work.mkdir(parents=True)
         output.mkdir(parents=True)
@@ -142,6 +151,14 @@ class PublicationTransaction(unittest.TestCase):
 
         with patch.object(self.workflow, 'validate', side_effect=validate), \
              patch.object(self.workflow, 'assess_selected', return_value={'status': assessment}), \
+             patch.object(self.workflow, 'assess_trust_chain', return_value={'status': 'passed'}), \
+             patch.object(self.workflow, 'assess_boot_protection', return_value={'status': 'passed'}), \
+             patch.object(self.workflow, 'assess_ceph_host_media', return_value={'status': 'passed'}), \
+             patch.object(self.workflow, 'assess_proxmox_ha', return_value={'status': 'passed'}), \
+             patch.object(self.workflow, 'assess_control_audit_receipt', return_value={'status': 'passed'}), \
+             patch.object(self.workflow, 'assess_vault_transit_startup', return_value={'status': 'passed'}), \
+             patch.object(self.workflow, 'assess_vmid_allocation_format', return_value={'status': 'passed'}), \
+             patch.object(self.workflow, 'assess_software_issuer_identity', return_value={'status': 'passed'}), \
              patch.object(self.workflow, 'invoke', side_effect=render) as invocation, \
              patch('sys.stdout', new=io.StringIO()):
             self.workflow.publish(self.args)
@@ -149,6 +166,20 @@ class PublicationTransaction(unittest.TestCase):
 
     def assert_prior_publication_unchanged(self):
         self.assertEqual({path: path.read_bytes() for path in self.published_before}, self.published_before)
+
+    def test_svg_with_matched_ids_and_wrong_parent_fails_containment(self):
+        view = {"id": "scoped", "nodes": [{"element": "cluster"},
+                                          {"element": "namespace", "parent": "cluster"},
+                                          {"element": "pod", "parent": "namespace"}],
+                "edges": []}
+        svg = (b'<svg data-view-id="scoped"><g data-model="cluster"/>'
+               b'<g data-model="namespace" data-parent="cluster"/>'
+               b'<g data-model="pod" data-parent="namespace"/></svg>')
+        self.workflow.verify_membership(svg, view)
+        misplaced = svg.replace(b'data-model="pod" data-parent="namespace"',
+                                b'data-model="pod" data-parent="cluster"')
+        with self.assertRaisesRegex(RuntimeError, r"data-model containment differs.+scoped"):
+            self.workflow.verify_membership(misplaced, view)
 
     def test_persistent_source_change_during_render_refuses_all_publication_writes(self):
         changed = b'package ChangedDuringRendering;\n'
@@ -185,6 +216,11 @@ class PublicationTransaction(unittest.TestCase):
         relative = self.render_source.relative_to(self.root).as_posix()
         self.assertEqual(manifest['sources'][relative], hashlib.sha256(original).hexdigest())
         self.assertEqual(manifest['configurationAssessment']['status'], 'passed')
+        self.assertEqual(manifest['proxmoxHaAssessment']['status'], 'passed')
+        self.assertEqual(manifest['controlAuditReceiptAssessment']['status'], 'passed')
+        self.assertEqual(manifest['vaultTransitStartupAssessment']['status'], 'passed')
+        self.assertEqual(manifest['vmidAllocationFormatAssessment']['status'], 'passed')
+        self.assertEqual(manifest['softwareIssuerIdentityAssessment']['status'], 'passed')
         self.assertNotIn('scripts/skyview/skyview.palette.json', manifest['presentation'])
         with ZipFile(self.bundle) as bundle:
             self.assertEqual(bundle.read(relative), original)
@@ -211,6 +247,9 @@ class PublicationTransaction(unittest.TestCase):
                 self.assertEqual(bundle.read(sidecar.as_posix()), layout)
                 self.assertEqual(bundle.read(output.as_posix()), (self.root / output).read_bytes())
             self.assertNotIn("private.local", bundle.namelist())
+            self.assertNotIn("docs/local-notes.md", bundle.namelist())
+            for relative in self.workflow.REVIEW_READER_FILES:
+                self.assertEqual(bundle.read(relative), relative.encode())
             self.assertNotIn("models/HomelabProject.sysml", bundle.namelist())
             self.assertNotIn('.skyview.palette.json', bundle.namelist())
             self.assertNotIn('skyview.palette.json', bundle.namelist())

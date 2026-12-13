@@ -1,0 +1,645 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "services-promotion-workload-ownership",
+      "title": "Services KaaS | Promotion workload ownership",
+      "owner": ".",
+      "subject": "HL-K8S-SERVICES-WORKLOADS",
+      "presentation": true,
+      "width": 1450,
+      "height": 980,
+      "compartments": {
+        "documentation": "hide"
+      },
+      "nodes": [
+        {
+          "element": "HL-K8S-SERVICES-WORKLOADS",
+          "x": 25,
+          "y": 55,
+          "width": 1400,
+          "height": 900
+        },
+        {
+          "element": "HL-K8S-SERVICES-NS-SPINNAKER",
+          "x": 52,
+          "y": 140,
+          "width": 1346,
+          "height": 290,
+          "parent": "HL-K8S-SERVICES-WORKLOADS"
+        },
+        {
+          "element": "HL-K8S-SERVICES-ORCA",
+          "x": 81,
+          "y": 219,
+          "width": 364,
+          "height": 84,
+          "parent": "HL-K8S-SERVICES-NS-SPINNAKER",
+          "labels": [
+            {
+              "text": "Deployment/orca",
+              "x": 13,
+              "y": 65,
+              "size": 13
+            }
+          ]
+        },
+        {
+          "element": "HL-K8S-SERVICES-ORCA-REPLICASETS",
+          "x": 517,
+          "y": 219,
+          "width": 366,
+          "height": 84,
+          "parent": "HL-K8S-SERVICES-NS-SPINNAKER",
+          "labels": [
+            {
+              "text": "Owner · Deployment/orca",
+              "x": 13,
+              "y": 65,
+              "size": 13
+            }
+          ]
+        },
+        {
+          "element": "HL-K8S-SERVICES-ORCA-PODS",
+          "x": 957,
+          "y": 219,
+          "width": 407,
+          "height": 84,
+          "parent": "HL-K8S-SERVICES-NS-SPINNAKER",
+          "labels": [
+            {
+              "text": "Owner · one Orca ReplicaSet",
+              "x": 13,
+              "y": 65,
+              "size": 13
+            }
+          ]
+        },
+        {
+          "element": "HL-K8S-SERVICES-CLOUDDRIVER-DEPLOYMENT",
+          "x": 81,
+          "y": 330,
+          "width": 364,
+          "height": 84,
+          "parent": "HL-K8S-SERVICES-NS-SPINNAKER",
+          "labels": [
+            {
+              "text": "Deployment/clouddriver",
+              "x": 13,
+              "y": 65,
+              "size": 13
+            }
+          ]
+        },
+        {
+          "element": "HL-K8S-SERVICES-CLOUDDRIVER-REPLICASETS",
+          "x": 517,
+          "y": 330,
+          "width": 366,
+          "height": 84,
+          "parent": "HL-K8S-SERVICES-NS-SPINNAKER",
+          "labels": [
+            {
+              "text": "Owner · Deployment/clouddriver",
+              "x": 13,
+              "y": 65,
+              "size": 13
+            }
+          ]
+        },
+        {
+          "element": "HL-K8S-SERVICES-CLOUDDRIVER-PODS",
+          "x": 957,
+          "y": 330,
+          "width": 407,
+          "height": 84,
+          "parent": "HL-K8S-SERVICES-NS-SPINNAKER",
+          "labels": [
+            {
+              "text": "Owner · one Clouddriver ReplicaSet",
+              "x": 13,
+              "y": 65,
+              "size": 13
+            }
+          ]
+        },
+        {
+          "element": "HL-K8S-SERVICES-NS-PROMOTION",
+          "x": 52,
+          "y": 451,
+          "width": 1346,
+          "height": 202,
+          "parent": "HL-K8S-SERVICES-WORKLOADS"
+        },
+        {
+          "element": "HL-K8S-SERVICES-PROMOTION-PREVIEW-JOBS",
+          "x": 81,
+          "y": 538,
+          "width": 302,
+          "height": 96,
+          "parent": "HL-K8S-SERVICES-NS-PROMOTION",
+          "labels": [
+            {
+              "text": "generateName · delivery-preview-",
+              "x": 13,
+              "y": 77,
+              "size": 13
+            }
+          ]
+        },
+        {
+          "element": "HL-K8S-SERVICES-PROMOTION-WORKER-PODS",
+          "x": 415,
+          "y": 538,
+          "width": 302,
+          "height": 96,
+          "parent": "HL-K8S-SERVICES-NS-PROMOTION",
+          "labels": [
+            {
+              "text": "Owner · one preview Job",
+              "x": 13,
+              "y": 77,
+              "size": 13
+            }
+          ]
+        },
+        {
+          "element": "HL-K8S-SERVICES-PROMOTION-EXECUTE-JOBS",
+          "x": 730,
+          "y": 538,
+          "width": 302,
+          "height": 96,
+          "parent": "HL-K8S-SERVICES-NS-PROMOTION",
+          "labels": [
+            {
+              "text": "generateName · delivery-execute-",
+              "x": 13,
+              "y": 77,
+              "size": 13
+            }
+          ]
+        },
+        {
+          "element": "HL-K8S-SERVICES-PROMOTION-EXECUTE-WORKER-PODS",
+          "x": 1063,
+          "y": 538,
+          "width": 301,
+          "height": 96,
+          "parent": "HL-K8S-SERVICES-NS-PROMOTION",
+          "labels": [
+            {
+              "text": "Owner · one execution Job",
+              "x": 13,
+              "y": 77,
+              "size": 13
+            }
+          ]
+        },
+        {
+          "element": "HL-K8S-SERVICES-NS-PROMOTION-AUTHORITY",
+          "x": 52,
+          "y": 677,
+          "width": 1346,
+          "height": 250,
+          "parent": "HL-K8S-SERVICES-WORKLOADS"
+        },
+        {
+          "element": "HL-K8S-SERVICES-PROMOTION-AUTHORITY-DEPLOYMENT",
+          "x": 81,
+          "y": 774,
+          "width": 364,
+          "height": 97,
+          "parent": "HL-K8S-SERVICES-NS-PROMOTION-AUTHORITY",
+          "labels": [
+            {
+              "text": "Strategy · Recreate",
+              "x": 13,
+              "y": 78,
+              "size": 13
+            }
+          ]
+        },
+        {
+          "element": "HL-K8S-SERVICES-PROMOTION-AUTHORITY-REPLICASETS",
+          "x": 517,
+          "y": 774,
+          "width": 366,
+          "height": 97,
+          "parent": "HL-K8S-SERVICES-NS-PROMOTION-AUTHORITY",
+          "labels": [
+            {
+              "text": "Owner · authority Deployment",
+              "x": 13,
+              "y": 78,
+              "size": 13
+            }
+          ]
+        },
+        {
+          "element": "HL-K8S-SERVICES-PROMOTION-AUTHORITY-PODS",
+          "x": 957,
+          "y": 774,
+          "width": 407,
+          "height": 97,
+          "parent": "HL-K8S-SERVICES-NS-PROMOTION-AUTHORITY",
+          "labels": [
+            {
+              "text": "Owner · one authority ReplicaSet",
+              "x": 13,
+              "y": 78,
+              "size": 13
+            }
+          ]
+        }
+      ],
+      "edges": []
+    },
+    {
+      "id": "services-promotion-network-dependencies",
+      "title": "Services KaaS | Promotion network dependencies",
+      "owner": ".",
+      "subject": "HL-K8S-SERVICES-WORKLOADS",
+      "presentation": true,
+      "width": 1770,
+      "height": 1085,
+      "compartments": {
+        "documentation": "hide"
+      },
+      "nodes": [
+        {
+          "element": "HL-K8S-SERVICES-WORKLOADS",
+          "x": 24,
+          "y": 56,
+          "width": 1724,
+          "height": 1000
+        },
+        {
+          "element": "HL-K8S-SERVICES-NS-SPINNAKER",
+          "x": 54,
+          "y": 132,
+          "width": 1174,
+          "height": 278,
+          "parent": "HL-K8S-SERVICES-WORKLOADS"
+        },
+        {
+          "element": "HL-K8S-SERVICES-NS-DEFAULT",
+          "x": 1260,
+          "y": 132,
+          "width": 454,
+          "height": 278,
+          "parent": "HL-K8S-SERVICES-WORKLOADS"
+        },
+        {
+          "element": "HL-K8S-SERVICES-ORCA-PODS",
+          "x": 78,
+          "y": 225,
+          "width": 265,
+          "height": 115,
+          "parent": "HL-K8S-SERVICES-NS-SPINNAKER"
+        },
+        {
+          "element": "HL-K8S-SERVICES-CLOUDDRIVER-SERVICE",
+          "x": 462,
+          "y": 225,
+          "width": 291,
+          "height": 115,
+          "parent": "HL-K8S-SERVICES-NS-SPINNAKER",
+          "labels": [
+            {
+              "text": "http://clouddriver:7002",
+              "x": 13,
+              "y": 96,
+              "size": 13
+            }
+          ]
+        },
+        {
+          "element": "HL-K8S-SERVICES-CLOUDDRIVER-PODS",
+          "x": 870,
+          "y": 225,
+          "width": 327,
+          "height": 115,
+          "parent": "HL-K8S-SERVICES-NS-SPINNAKER",
+          "labels": [
+            {
+              "text": "Scoped delivery-promotion account",
+              "x": 13,
+              "y": 96,
+              "size": 13
+            }
+          ]
+        },
+        {
+          "element": "HL-K8S-SERVICES-KUBERNETES-API",
+          "x": 1290,
+          "y": 225,
+          "width": 391,
+          "height": 115,
+          "parent": "HL-K8S-SERVICES-NS-DEFAULT",
+          "labels": [
+            {
+              "text": "https://kubernetes.default.svc",
+              "x": 13,
+              "y": 96,
+              "size": 13
+            }
+          ]
+        },
+        {
+          "element": "HL-K8S-SERVICES-NS-KUBE-SYSTEM",
+          "x": 985,
+          "y": 416,
+          "width": 480,
+          "height": 174,
+          "parent": "HL-K8S-SERVICES-WORKLOADS"
+        },
+        {
+          "element": "HL-K8S-SERVICES-CLUSTER-DNS",
+          "x": 1010,
+          "y": 481,
+          "width": 428,
+          "height": 96,
+          "parent": "HL-K8S-SERVICES-NS-KUBE-SYSTEM"
+        },
+        {
+          "element": "HL-K8S-SERVICES-NS-PROMOTION",
+          "x": 54,
+          "y": 607,
+          "width": 481,
+          "height": 421,
+          "parent": "HL-K8S-SERVICES-WORKLOADS"
+        },
+        {
+          "element": "HL-K8S-SERVICES-PROMOTION-WORKER-PODS",
+          "x": 82,
+          "y": 690,
+          "width": 397,
+          "height": 115,
+          "parent": "HL-K8S-SERVICES-NS-PROMOTION",
+          "labels": [
+            {
+              "text": "POST /preview",
+              "x": 13,
+              "y": 96,
+              "size": 13
+            }
+          ]
+        },
+        {
+          "element": "HL-K8S-SERVICES-PROMOTION-EXECUTE-WORKER-PODS",
+          "x": 82,
+          "y": 868,
+          "width": 397,
+          "height": 115,
+          "parent": "HL-K8S-SERVICES-NS-PROMOTION",
+          "labels": [
+            {
+              "text": "POST /execute",
+              "x": 13,
+              "y": 96,
+              "size": 13
+            }
+          ]
+        },
+        {
+          "element": "HL-K8S-SERVICES-NS-PROMOTION-AUTHORITY",
+          "x": 595,
+          "y": 607,
+          "width": 1119,
+          "height": 421,
+          "parent": "HL-K8S-SERVICES-WORKLOADS"
+        },
+        {
+          "element": "HL-K8S-SERVICES-PROMOTION-AUTHORITY-SERVICE",
+          "x": 630,
+          "y": 721,
+          "width": 428,
+          "height": 125,
+          "parent": "HL-K8S-SERVICES-NS-PROMOTION-AUTHORITY",
+          "labels": [
+            {
+              "text": "HTTPS · TCP 8443",
+              "x": 13,
+              "y": 106,
+              "size": 13
+            }
+          ]
+        },
+        {
+          "element": "HL-K8S-SERVICES-PROMOTION-AUTHORITY-PODS",
+          "x": 1200,
+          "y": 721,
+          "width": 442,
+          "height": 125,
+          "parent": "HL-K8S-SERVICES-NS-PROMOTION-AUTHORITY",
+          "labels": [
+            {
+              "text": "Separate TokenReview API identity",
+              "x": 13,
+              "y": 106,
+              "size": 13
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-K8S-SERVICES-ORCA-CLOUDDRIVER",
+          "from": "HL-K8S-SERVICES-ORCA-PODS",
+          "to": "HL-K8S-SERVICES-CLOUDDRIVER-SERVICE",
+          "points": [
+            [
+              343,
+              274
+            ],
+            [
+              462,
+              274
+            ]
+          ],
+          "label": [
+            402,
+            205
+          ]
+        },
+        {
+          "element": "HL-K8S-SERVICES-CLOUDDRIVER-SELECTOR",
+          "from": "HL-K8S-SERVICES-CLOUDDRIVER-SERVICE",
+          "to": "HL-K8S-SERVICES-CLOUDDRIVER-PODS",
+          "points": [
+            [
+              753,
+              274
+            ],
+            [
+              870,
+              274
+            ]
+          ],
+          "label": [
+            811,
+            205
+          ]
+        },
+        {
+          "element": "HL-K8S-SERVICES-CLOUDDRIVER-KUBERNETES-API",
+          "from": "HL-K8S-SERVICES-CLOUDDRIVER-PODS",
+          "to": "HL-K8S-SERVICES-KUBERNETES-API",
+          "points": [
+            [
+              1197,
+              274
+            ],
+            [
+              1290,
+              274
+            ]
+          ],
+          "label": [
+            1243,
+            363
+          ]
+        },
+        {
+          "element": "HL-K8S-SERVICES-CLOUDDRIVER-CLUSTER-DNS",
+          "from": "HL-K8S-SERVICES-CLOUDDRIVER-PODS",
+          "to": "HL-K8S-SERVICES-CLUSTER-DNS",
+          "points": [
+            [
+              1060,
+              340
+            ],
+            [
+              1060,
+              481
+            ]
+          ],
+          "label": [
+            891,
+            453
+          ]
+        },
+        {
+          "element": "HL-K8S-SERVICES-PROMOTION-PREVIEW-DNS",
+          "from": "HL-K8S-SERVICES-PROMOTION-WORKER-PODS",
+          "to": "HL-K8S-SERVICES-CLUSTER-DNS",
+          "points": [
+            [
+              450,
+              690
+            ],
+            [
+              450,
+              517
+            ],
+            [
+              1010,
+              517
+            ]
+          ],
+          "label": [
+            730,
+            504
+          ]
+        },
+        {
+          "element": "HL-K8S-SERVICES-PROMOTION-WORKER-SERVICE",
+          "from": "HL-K8S-SERVICES-PROMOTION-WORKER-PODS",
+          "to": "HL-K8S-SERVICES-PROMOTION-AUTHORITY-SERVICE",
+          "points": [
+            [
+              479,
+              757
+            ],
+            [
+              630,
+              757
+            ]
+          ],
+          "label": [
+            553,
+            674
+          ]
+        },
+        {
+          "element": "HL-K8S-SERVICES-PROMOTION-EXECUTE-SERVICE",
+          "from": "HL-K8S-SERVICES-PROMOTION-EXECUTE-WORKER-PODS",
+          "to": "HL-K8S-SERVICES-PROMOTION-AUTHORITY-SERVICE",
+          "points": [
+            [
+              479,
+              919
+            ],
+            [
+              761,
+              919
+            ],
+            [
+              761,
+              846
+            ]
+          ],
+          "label": [
+            620,
+            902
+          ]
+        },
+        {
+          "element": "HL-K8S-SERVICES-PROMOTION-AUTHORITY-SELECTOR",
+          "from": "HL-K8S-SERVICES-PROMOTION-AUTHORITY-SERVICE",
+          "to": "HL-K8S-SERVICES-PROMOTION-AUTHORITY-PODS",
+          "points": [
+            [
+              1058,
+              783
+            ],
+            [
+              1200,
+              783
+            ]
+          ],
+          "label": [
+            1125,
+            697
+          ]
+        },
+        {
+          "element": "HL-K8S-SERVICES-PROMOTION-TOKENREVIEW",
+          "from": "HL-K8S-SERVICES-PROMOTION-AUTHORITY-PODS",
+          "to": "HL-K8S-SERVICES-KUBERNETES-API",
+          "points": [
+            [
+              1570,
+              721
+            ],
+            [
+              1570,
+              672
+            ],
+            [
+              1680,
+              672
+            ],
+            [
+              1680,
+              435
+            ],
+            [
+              1605,
+              435
+            ],
+            [
+              1605,
+              340
+            ]
+          ],
+          "label": [
+            1500,
+            592
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "proxmox-host-management-ssh",
+      "title": "Shared platform | Direct Proxmox host management",
+      "owner": ".",
+      "subject": "HL-PROXMOX-HOST-MGMT",
+      "presentation": true,
+      "width": 1080,
+      "height": 354,
+      "boundaries": [
+        {
+          "id": "tier-0",
+          "label": "Tier 0 · Existing host management",
+          "kind": "group",
+          "x": 20,
+          "y": 22,
+          "width": 1040,
+          "height": 310
+        },
+        {
+          "id": "execution-host",
+          "label": "Execution host",
+          "kind": "group",
+          "x": 45,
+          "y": 66,
+          "width": 377,
+          "height": 242,
+          "parent": "tier-0"
+        },
+        {
+          "id": "installed-hosts",
+          "label": "Installed Proxmox hosts",
+          "kind": "group",
+          "x": 676,
+          "y": 66,
+          "width": 354,
+          "height": 242,
+          "parent": "tier-0"
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-PROXMOX-HOST-MGMT-CLIENT",
+          "x": 63,
+          "y": 107,
+          "width": 340,
+          "height": 81,
+          "parent": "execution-host"
+        },
+        {
+          "element": "HL-PROXMOX-HOST-MGMT-INPUTS",
+          "x": 63,
+          "y": 226,
+          "width": 340,
+          "height": 58,
+          "parent": "execution-host"
+        },
+        {
+          "element": "HL-PROXMOX-HOST-MGMT-TARGET",
+          "x": 693,
+          "y": 107,
+          "width": 318,
+          "height": 81,
+          "parent": "installed-hosts"
+        },
+        {
+          "element": "HL-PROXMOX-HOST-MGMT-CONSOLE",
+          "x": 693,
+          "y": 226,
+          "width": 318,
+          "height": 58,
+          "parent": "installed-hosts"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-PROXMOX-HOST-MGMT-SESSION",
+          "from": "HL-PROXMOX-HOST-MGMT-CLIENT",
+          "to": "HL-PROXMOX-HOST-MGMT-TARGET",
+          "points": [
+            [
+              403,
+              147.5
+            ],
+            [
+              693,
+              147.5
+            ]
+          ],
+          "label": [
+            548,
+            130
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PROXMOX-HOST-MGMT-USES-INPUTS",
+          "from": "HL-PROXMOX-HOST-MGMT-CLIENT",
+          "to": "HL-PROXMOX-HOST-MGMT-INPUTS",
+          "points": [
+            [
+              124,
+              188
+            ],
+            [
+              124,
+              226
+            ]
+          ],
+          "label": [
+            250,
+            208
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PROXMOX-HOST-MGMT-USES-CONSOLE",
+          "from": "HL-PROXMOX-HOST-MGMT-CONSOLE",
+          "to": "HL-PROXMOX-HOST-MGMT-TARGET",
+          "points": [
+            [
+              746,
+              226
+            ],
+            [
+              746,
+              188
+            ]
+          ],
+          "label": [
+            879,
+            208
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        }
+      ]
+    }
+  ]
+}

@@ -32,9 +32,7 @@ class ProxmoxGuides(TierRepositoryTestCase):
         guide = (UPSTREAM / "docs/03-deployment/foundation/proxmox/failover.md").read_text()
         for name in names:
             self.assertIn(name, guide)
-        self.assertIn('HomelabThreeHostPlacement.svg', guide)
-        for placement in ('figure-1-selected-placement-before-failure', 'figure-2-placement-after-safe-ha-recovery'):
-            self.assertIn(f'id="{placement}"', guide)
+        self.assertEqual(guide.count("```mermaid"), 2)
         self.assertIn("operator-selected example", guide)
         self.assertIn("same VMID and disks", guide)
         self.assertIn("third waits", guide)

@@ -12,31 +12,50 @@ FreeIPA on dedicated VMs; the accepted Tier 0 Kubernetes platform hosts the iden
 [![Identity Reference Deployment](../../../architecture/generated/control-services/IdentityReferenceDeployment.svg)](../../../architecture/generated/control-services/IdentityReferenceDeployment.svg)
 
 **Design view:** FreeIPA directory members support the Control KaaS sign-in path.
-The deployment figure below identifies the existing issuer on its own network.
+The deployment figure below identifies the existing issuer on its own network. [SysML source](../../../architecture/models/control-services/IdentityProductArchitecture.sysml).
 In SkyView, open [IdentityProductArchitecture.sysml](../../../architecture/models/control-services/IdentityProductArchitecture.sysml)
 and select **Identity Reference Deployment**.
 
-<details>
-<summary>Directory deployment with the separate ca-1 issuer and selected networks</summary>
 
 <a id="reference-expected-outcome-directory-authority"></a>
 
-| Scope | Named elements |
-| --- | --- |
-| Tier 0 › Identity Network / identity › Directory Services | idm-1 · FreeIPA primary<br>idm-2 · FreeIPA replica |
-| Tier 0 › Cryptography Network / cryptography | ca-1 · Existing issuer / unchanged |
+```mermaid
+%%{init: {"theme":"base","flowchart":{"nodeSpacing":12,"rankSpacing":2,"padding":8,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
+flowchart TB
+  subgraph T0["Tier 0"]
+    direction LR
+    subgraph Identity["Identity Network / identity"]
+      direction TB
+      subgraph DirectoryPair["Directory Services"]
+        direction TB
+        Primary["idm-1<br/>FreeIPA primary"]
+        Replica["idm-2<br/>FreeIPA replica"]
+        Primary <-->|Replication| Replica
+      end
+    end
+    subgraph Crypto["Cryptography Network / cryptography"]
+      ExistingCA["ca-1<br/>Existing issuer / unchanged"]
+    end
+    Identity ~~~ Crypto
+  end
+  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
+  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
+  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
+  classDef replicas fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
+  class Primary,Replica,ExistingCA control
+  class DirectoryPair replicas
+  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
+  class T0 tier0
+  classDef zoneControl fill:#c9e0d5,stroke:#397366,color:#173f36
+  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
+  class Identity,Crypto network
+```
 
-| From | Relationship | To |
-| --- | --- | --- |
-| idm-1 · FreeIPA primary | Replication ↔ | idm-2 · FreeIPA replica |
-
-**IaC:** The dedicated FreeIPA primary and CA replica share directory authority outside Kubernetes; the
-existing issuer stays in place.
+**IaC:** *Figure: The dedicated FreeIPA primary and CA replica share directory authority outside Kubernetes; the
+existing issuer stays in place.*
 Tier 0 [foundation inputs](../../../tier-0/terraform/deployments/foundation/terraform.tfvars.example) and
 [directory recipe](../../../tier-0/ansible/playbooks/deployment/identity-freeipa.yml).
 Directory VMs may already be allocated by Stage 2; retain the existing CA and all state.
-
-</details>
 
 **Prerequisites:** accepted [Kubernetes platform](../stage-04-kubernetes/README.md),
 approved compute/templates, certificate trust, software supply and independent credentials.
@@ -128,6 +147,12 @@ bash scripts/deploy.sh foundation --terraform-only
 Review the complete foundation plan, preserving `ca-1`, then enter `yes`. Preview adds `--plan-only`;
 approved unattended provisioning adds `--auto-approve`. **Expected:** selected pair exists with the approved
 OS and placement, without realm installation or changes to the existing issuer.
+
+[![idm-1 and idm-2 with separate guest OS disks, vTPM state and the Directory network](../../../architecture/generated/control-services/IdentityGuestRealization.svg)](../../../architecture/generated/control-services/IdentityGuestRealization.svg)
+
+**Design view:** *Figure: The Enterprise Linux FreeIPA primary and CA replica each own an OS disk and vTPM. Both attach to the same Directory authority network and use Proxmox and local disk providers. Verify the approved template, physical placement and datastore when commissioning.*
+In SkyView, open [HomelabLogicalArchitecture.sysml](../../../architecture/models/HomelabLogicalArchitecture.sysml)
+and select **Identity | Dedicated FreeIPA guests**.
 
 ## Step 4: Connect the new directory hosts to protected logging
 
@@ -232,18 +257,11 @@ bootstrap dependencies. A passing daemon/API check alone is not CA replication a
 
 <a id="figure-identity-federation"></a>
 
-The [Identity Reference Deployment above](#figure-directory-pair) also traces the
-Keycloak ingress and database path. The federation realization adds the installed
-listener, replica counts and custody detail.
+![Identity ingress, directory failover, IdP storage and offline custody](../../08-reference/diagrams/identity-operations.svg)
 
-<details>
-<summary>Federation realization with ingress, replica counts, storage and offline custody</summary>
-
-[Identity ingress, directory failover, IdP storage and offline custody](../../08-reference/diagrams/identity-operations.svg)
-
-**IaC:** Traefik routes HTTPS through `keycloak-http` to the IdP pods. State sits below the
+**IaC:** *Figure: Traefik routes HTTPS through `keycloak-http` to the IdP pods. State sits below the
 IdP in its namespace. Keycloak tries the primary directory member, then its replica on connection
-failure. Independent offline custody sits below connected services.
+failure. Independent offline custody sits below connected services.*
 [Editable figure](../../08-reference/diagrams/identity-operations.svg).
 Tier 0 [control-application recipe](../../../tier-0/ansible/playbooks/deployment/control-applications.yml),
 [product role](../../../tier-0/ansible/roles/control_applications) and
@@ -252,8 +270,6 @@ The directory comes from the [FreeIPA recipe](../../../tier-0/ansible/playbooks/
 CNPG and Traefik are accepted cluster prerequisites. The selected backup process supplies the offline
 recovery set. The [backup realization](../../05-operations/06-resilience/backups/postgresql.md) shows
 the file jobs and destinations. Object/WAL backups also require the Barman plugin.
-
-</details>
 
 Run from **`<prefix>-tier-0/`**, retaining Stage 4's existing kubeconfig:
 

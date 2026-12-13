@@ -15,17 +15,53 @@ TLS, authentication, scoped search policy, frontend integration and Tier 1 Netda
 
 ## Expected outcome: dedicated signal hosts
 
+
 <a id="reference-expected-outcome-dedicated-signal-hosts"></a>
 
-| Scope | Named elements |
-| --- | --- |
-| Tier 1 › Observability Network / observability › Guest Placement › Guests on pve01 | otel-1 · Netdata parent<br>metric-1 · Netdata child<br>search-1 · Netdata child |
-| Tier 1 › Observability Network / observability › Guest Placement › Guests on pve02 | otel-2 · Netdata parent<br>metric-2 · Netdata child<br>search-2 · Netdata child |
-| Tier 1 › Observability Network / observability › Guest Placement › Guests on pve03 | search-3 · Netdata child |
+```mermaid
+%%{init: {"theme":"base","flowchart":{"nodeSpacing":20,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
+flowchart TB
+  subgraph T1["Tier 1"]
+    subgraph ObservabilityNetwork["Observability Network / observability"]
+      subgraph PVE["Guest Placement"]
+        direction LR
+        subgraph A["Guests on pve01"]
+          direction TB
+          O1["otel-1<br/>Netdata parent"]
+          M1["metric-1<br/>Netdata child"]
+          S1["search-1<br/>Netdata child"]
+          O1 ~~~ M1 ~~~ S1
+        end
+        subgraph B["Guests on pve02"]
+          direction TB
+          O2["otel-2<br/>Netdata parent"]
+          M2["metric-2<br/>Netdata child"]
+          S2["search-2<br/>Netdata child"]
+          O2 ~~~ M2 ~~~ S2
+        end
+        subgraph C["Guests on pve03"]
+          S3["search-3<br/>Netdata child"]
+        end
+        A ~~~ B ~~~ C
+      end
+    end
+  end
+  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
+  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
+  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
+  class O1,O2,M1,M2,S1,S2,S3 services
+  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
+  class PVE,A,B,C group
+  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
+  class T1 tier1
+  classDef zoneServices fill:#e1eaf6,stroke:#4d719b,color:#203a5b
+  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
+  class ObservabilityNetwork network
+```
 
-**IaC:** Seven guests spread gateways, metric stores and search members across the configured Proxmox hosts.
+**IaC:** *Figure: Seven guests spread gateways, metric stores and search members across the configured Proxmox hosts.
 Netdata parents and children share these guests. The dotted groups show initial VM placement on
-Tier 0-operated hosts; ongoing anti-affinity requires separate configuration and acceptance.
+Tier 0-operated hosts; ongoing anti-affinity requires separate configuration and acceptance.*
 Tier 1's [VM inputs](../../../tier-1/terraform/deployments/observability/terraform.tfvars.example),
 [inventory](../../../tier-1/ansible/inventory/hosts.yml.example) and
 [service inputs](../../../tier-1/ansible/group_vars/observability.yml.example) own these guests.
@@ -38,6 +74,16 @@ own diagnostics and selected metric export on these same guests.
 Scope: the configured VM alternative, with local disks on the illustrated initial hosts;
 the figure shows initial placement and Netdata roles, not live deployment or accepted availability.
 Other co-located native products are listed below; no new diagnostic VMs are added.
+
+[![Seven optional observability guests and their configured initial Proxmox hosts](../../../architecture/generated/trust-and-evidence/ObservabilityInitialPlacementReference.svg)](../../../architecture/generated/trust-and-evidence/ObservabilityInitialPlacementReference.svg)
+
+**Design view:** Each of the first two starter hosts receives one gateway, one metrics
+guest and one search guest. `pve03` receives the third search guest. The Tier 1 guests
+use the observability network and their own local disks on the Tier 0-operated platform.
+The [VM runtime and diagnostics view](../../../architecture/generated/trust-and-evidence/ObservabilityDedicatedVms.svg)
+shows the Netdata parents and children on these same guests.
+In SkyView, open [ObservabilityInitialPlacementReference.sysml](../../../architecture/models/trust-and-evidence/ObservabilityInitialPlacementReference.sysml)
+and select **Observability | Dedicated VM initial placement**.
 
 The supported guest platforms
 are AlmaLinux, Rocky Linux and RHEL **10** x86_64, with EL9 compatibility using the same package/config
@@ -60,6 +106,7 @@ Existing network policy must admit the selected interfaces below.
 ## Step 1: Configure the hosts
 
 Use the [dedicated-host figure](#figure-observability-vms) to check the selected guest keys and initial placement.
+For guest services, disks and signal routes, see the [dedicated VM model views](../../05-operations/06-resilience/observability.md#figure-observability-vm-operations).
 
 | Runtime | Hosts | Installed services |
 | --- | --- | --- |

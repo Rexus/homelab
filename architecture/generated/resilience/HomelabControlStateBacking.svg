@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1420 1016" role="img" aria-labelledby="title" data-view-id="control-acknowledged-state-backing">
+<title id="title">Control | State backing for API, directory and issuer</title>
+<metadata>renderer=skyview-svg-12; source-sha256=b1831e8c041a276d5f2a6713887879dc3ff4f8e25d8a22950173f1af78bcb6b3; view-sha256=7d6b90bfd316e5d98f501d4e632d90d7cc35797738d102ed471334a20e9e5961</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1420" height="1016" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="cluster" data-boundary-kind="group" data-parent=""><title>Layout annotation: Control KaaS API · proposed durability</title>
+<rect x="20" y="41" width="1380" height="331" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="710" y="64" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Control KaaS API · proposed durability</text></g>
+<g data-model="HL-WRITES-CLUSTER" data-parent="cluster"><title>HomelabControlWriteCoverage::Control KaaS API state</title>
+<g transform="translate(52 157)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 277 121" width="277" height="121"><title>HomelabControlWriteCoverage::Control KaaS API state</title><rect class="diagram-card-outline" x=".75" y=".75" width="275.5" height="119.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Control KaaS API state</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: DatasetWriteCoverage</text></svg></g></g>
+<g data-model="HL-WRITES-BACKING-ETCD-1" data-parent="cluster"><title>HomelabControlWriteCoverage::Control KaaS API state::k8ctl-1 etcd voter</title>
+<g transform="translate(590 86)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 66" width="260" height="66"><title>HomelabControlWriteCoverage::Control KaaS API state::k8ctl-1 etcd voter</title><rect class="diagram-card-outline" x=".75" y=".75" width="258.5" height="64.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">k8ctl-1 etcd voter</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: EtcdMemberRuntime</text></svg></g></g>
+<g data-model="HL-WRITES-BACKING-ETCD-2" data-parent="cluster"><title>HomelabControlWriteCoverage::Control KaaS API state::k8ctl-2 etcd voter</title>
+<g transform="translate(590 185)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 66" width="260" height="66"><title>HomelabControlWriteCoverage::Control KaaS API state::k8ctl-2 etcd voter</title><rect class="diagram-card-outline" x=".75" y=".75" width="258.5" height="64.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">k8ctl-2 etcd voter</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: EtcdMemberRuntime</text></svg></g></g>
+<g data-model="HL-WRITES-BACKING-ETCD-3" data-parent="cluster"><title>HomelabControlWriteCoverage::Control KaaS API state::k8ctl-3 etcd voter</title>
+<g transform="translate(590 269)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 66" width="260" height="66"><title>HomelabControlWriteCoverage::Control KaaS API state::k8ctl-3 etcd voter</title><rect class="diagram-card-outline" x=".75" y=".75" width="258.5" height="64.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">k8ctl-3 etcd voter</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: EtcdMemberRuntime</text></svg></g></g>
+<g data-model="HL-WRITES-BACKING-ETCD-STORE" data-parent="cluster"><title>HomelabControlWriteCoverage::Control KaaS API state::Starter datastore · shared</title>
+<g transform="translate(1080 164)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 285 100" width="285" height="100"><title>HomelabControlWriteCoverage::Control KaaS API state::Starter datastore · shared</title><rect class="diagram-card-outline" x=".75" y=".75" width="283.5" height="98.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Starter datastore · shared</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProxmoxControlDatastore</text></svg></g></g>
+<g data-boundary="directory" data-boundary-kind="group" data-parent=""><title>Layout annotation: FreeIPA directory and DNS · durability design open</title>
+<rect x="20" y="394" width="1380" height="297" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="710" y="417" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">FreeIPA directory and DNS · durability design open</text></g>
+<g data-model="HL-WRITES-DIRECTORY" data-parent="directory"><title>HomelabControlWriteCoverage::FreeIPA directory and DNS</title>
+<g transform="translate(52 515)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 277 114" width="277" height="114"><title>HomelabControlWriteCoverage::FreeIPA directory and DNS</title><rect class="diagram-card-outline" x=".75" y=".75" width="275.5" height="112.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">FreeIPA directory and DNS</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: DatasetWriteCoverage</text></svg></g></g>
+<g data-model="HL-WRITES-BACKING-LDAP-1" data-parent="directory"><title>HomelabControlWriteCoverage::FreeIPA directory and DNS::idm-1 FreeIPA runtime</title>
+<g transform="translate(550 442)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 79" width="280" height="79"><title>HomelabControlWriteCoverage::FreeIPA directory and DNS::idm-1 FreeIPA runtime</title><rect class="diagram-card-outline" x=".75" y=".75" width="278.5" height="77.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">idm-1 FreeIPA runtime</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: FreeIpaDirectoryRuntime</text></svg></g></g>
+<g data-model="HL-WRITES-BACKING-LDAP-2" data-parent="directory"><title>HomelabControlWriteCoverage::FreeIPA directory and DNS::idm-2 FreeIPA runtime</title>
+<g transform="translate(550 573)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 79" width="280" height="79"><title>HomelabControlWriteCoverage::FreeIPA directory and DNS::idm-2 FreeIPA runtime</title><rect class="diagram-card-outline" x=".75" y=".75" width="278.5" height="77.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">idm-2 FreeIPA runtime</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: FreeIpaDirectoryRuntime</text></svg></g></g>
+<g data-model="HL-WRITES-BACKING-LDAP-1-STORE" data-parent="directory"><title>HomelabControlWriteCoverage::FreeIPA directory and DNS::idm-1 directory state · scsi0</title>
+<g transform="translate(1080 442)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 285 79" width="285" height="79"><title>HomelabControlWriteCoverage::FreeIPA directory and DNS::idm-1 directory state · scsi0</title><rect class="diagram-card-outline" x=".75" y=".75" width="283.5" height="77.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">idm-1 directory state · scsi0</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VirtualGuestDisk</text></svg></g></g>
+<g data-model="HL-WRITES-BACKING-LDAP-2-STORE" data-parent="directory"><title>HomelabControlWriteCoverage::FreeIPA directory and DNS::idm-2 directory state · scsi0</title>
+<g transform="translate(1080 573)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 285 79" width="285" height="79"><title>HomelabControlWriteCoverage::FreeIPA directory and DNS::idm-2 directory state · scsi0</title><rect class="diagram-card-outline" x=".75" y=".75" width="283.5" height="77.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">idm-2 directory state · scsi0</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VirtualGuestDisk</text></svg></g></g>
+<g data-boundary="issuer" data-boundary-kind="group" data-parent=""><title>Layout annotation: OpenXPKI issuer · durability design open</title>
+<rect x="20" y="710" width="1380" height="289" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="710" y="733" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">OpenXPKI issuer · durability design open</text></g>
+<g data-model="HL-WRITES-ISSUER" data-parent="issuer"><title>HomelabControlWriteCoverage::OpenXPKI issuer state</title>
+<g transform="translate(52 813)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 277 113" width="277" height="113"><title>HomelabControlWriteCoverage::OpenXPKI issuer state</title><rect class="diagram-card-outline" x=".75" y=".75" width="275.5" height="111.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">OpenXPKI issuer state</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: DatasetWriteCoverage</text></svg></g></g>
+<g data-model="HL-WRITES-BACKING-ISSUER-RUNTIME" data-parent="issuer"><title>HomelabControlWriteCoverage::OpenXPKI issuer state::ca-1 OpenXPKI</title>
+<g transform="translate(550 826)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 86" width="280" height="86"><title>HomelabControlWriteCoverage::OpenXPKI issuer state::ca-1 OpenXPKI</title><rect class="diagram-card-outline" x=".75" y=".75" width="278.5" height="84.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">ca-1 OpenXPKI</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: OpenXPKIIssuer</text></svg></g></g>
+<g data-model="HL-WRITES-BACKING-ISSUER-DB" data-parent="issuer"><title>HomelabControlWriteCoverage::OpenXPKI issuer state::ca-1 MariaDB</title>
+<g transform="translate(1080 757)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 285 83" width="285" height="83"><title>HomelabControlWriteCoverage::OpenXPKI issuer state::ca-1 MariaDB</title><rect class="diagram-card-outline" x=".75" y=".75" width="283.5" height="81.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">ca-1 MariaDB</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: IssuerDatabase</text></svg></g></g>
+<g data-model="HL-WRITES-BACKING-ISSUER-DISK" data-parent="issuer"><title>HomelabControlWriteCoverage::OpenXPKI issuer state::ca-1 issuer data · scsi1</title>
+<g transform="translate(1080 890)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 285 83" width="285" height="83"><title>HomelabControlWriteCoverage::OpenXPKI issuer state::ca-1 issuer data · scsi1</title><rect class="diagram-card-outline" x=".75" y=".75" width="283.5" height="81.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">ca-1 issuer data · scsi1</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VirtualGuestDisk</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-WRITES-CHECK-ETCD-1" data-kind="dependency" data-from="HL-WRITES-CLUSTER" data-to="HL-WRITES-BACKING-ETCD-1"><title>HomelabControlWriteCoverage::Observe first voter</title><polyline class="relationship-line" points="329,188 403,188 403,119 590,119 "/>
+<text x="501" y="107" class="relationship-label">Observe first voter</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-WRITES-CHECK-ETCD-2" data-kind="dependency" data-from="HL-WRITES-CLUSTER" data-to="HL-WRITES-BACKING-ETCD-2"><title>HomelabControlWriteCoverage::Observe second voter</title><polyline class="relationship-line" points="329,218 590,218 "/>
+<text x="459" y="206" class="relationship-label">Observe second voter</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-WRITES-CHECK-ETCD-3" data-kind="dependency" data-from="HL-WRITES-CLUSTER" data-to="HL-WRITES-BACKING-ETCD-3"><title>HomelabControlWriteCoverage::Observe third voter</title><polyline class="relationship-line" points="329,248 403,248 403,302 590,302 "/>
+<text x="501" y="290" class="relationship-label">Observe third voter</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-WRITES-CHECK-ETCD-STORE" data-kind="dependency" data-from="HL-WRITES-CLUSTER" data-to="HL-WRITES-BACKING-ETCD-STORE"><title>HomelabControlWriteCoverage::Check starter datastore</title><polyline class="relationship-line" points="204,278 204,353 1240,353 1240,264 "/>
+<text x="983" y="341" class="relationship-label">Check starter datastore</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-WRITES-CHECK-LDAP-1" data-kind="dependency" data-from="HL-WRITES-DIRECTORY" data-to="HL-WRITES-BACKING-LDAP-1"><title>HomelabControlWriteCoverage::Observe primary writes</title><polyline class="relationship-line" points="329,548 400,548 400,482 550,482 "/>
+<text x="472" y="470" class="relationship-label">Observe primary writes</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-WRITES-CHECK-LDAP-2" data-kind="dependency" data-from="HL-WRITES-DIRECTORY" data-to="HL-WRITES-BACKING-LDAP-2"><title>HomelabControlWriteCoverage::Observe replica service</title><polyline class="relationship-line" points="329,598 400,598 400,613 550,613 "/>
+<text x="476" y="632" class="relationship-label">Observe replica service</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-WRITES-CHECK-LDAP-1-STORE" data-kind="dependency" data-from="HL-WRITES-DIRECTORY" data-to="HL-WRITES-BACKING-LDAP-1-STORE"><title>HomelabControlWriteCoverage::Check primary state disk</title><polyline class="relationship-line" points="185,515 185,428 1220,428 1220,442 "/>
+<text x="990" y="416" class="relationship-label">Check primary state disk</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-WRITES-CHECK-LDAP-2-STORE" data-kind="dependency" data-from="HL-WRITES-DIRECTORY" data-to="HL-WRITES-BACKING-LDAP-2-STORE"><title>HomelabControlWriteCoverage::Check replica state disk</title><polyline class="relationship-line" points="185,629 185,673 1220,673 1220,652 "/>
+<text x="986" y="662" class="relationship-label">Check replica state disk</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-WRITES-CHECK-ISSUER-RUNTIME" data-kind="dependency" data-from="HL-WRITES-ISSUER" data-to="HL-WRITES-BACKING-ISSUER-RUNTIME"><title>HomelabControlWriteCoverage::Observe issuer operations</title><polyline class="relationship-line" points="329,869 550,869 "/>
+<text x="438" y="857" class="relationship-label">Observe issuer operations</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-WRITES-CHECK-ISSUER-DB" data-kind="dependency" data-from="HL-WRITES-ISSUER" data-to="HL-WRITES-BACKING-ISSUER-DB"><title>HomelabControlWriteCoverage::Compare database history</title><polyline class="relationship-line" points="185,813 185,746 1220,746 1220,757 "/>
+<text x="979" y="735" class="relationship-label">Compare database history</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-WRITES-CHECK-ISSUER-DISK" data-kind="dependency" data-from="HL-WRITES-ISSUER" data-to="HL-WRITES-BACKING-ISSUER-DISK"><title>HomelabControlWriteCoverage::Check issuer data disk</title><polyline class="relationship-line" points="185,926 185,981 1220,981 1220,973 "/>
+<text x="980" y="970" class="relationship-label">Check issuer data disk</text></g>
+</svg>

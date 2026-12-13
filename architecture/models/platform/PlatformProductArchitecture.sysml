@@ -14,12 +14,123 @@ package PlatformProductArchitecture {
         doc /* Virtual NIC attached to the selected host bridge and VLAN. The configured
             firewall flag and attachment do not establish the external enforcement policy. */
     }
+    part def <'HL-TAGGED-GUEST-ATTACHMENT-TYPE'> TaggedBridgeGuestAttachment specializes ProxmoxGuestAttachment {
+        ref part <'HL-TAGGED-GUEST-BRIDGE'> bridge : ProxmoxHostNetworkRealization::VlanAwareBridge;
+        doc /* The NIC selects a VLAN-aware bridge and has a guest VLAN tag. The implementation
+            provides the bridge, tag and any IPv4 settings. */
+    }
+    part def <'HL-PROXMOX-SDN-VNET-TYPE'> ProxmoxSdnVNet {
+        ref part <'HL-SDN-VNET-SEGMENT'> network : PlatformNetworkArchitecture::GuestNetworkSegment;
+        port guestAttachment : PlatformNetworkArchitecture::GuestNetworkLink;
+        connection <'HL-SDN-VNET-NETWORK'> 'Presents the shared network'
+            connect guestAttachment to network.guests;
+        doc /* A prepared Proxmox VNet presents a guest network. The selected VLAN-backed VNet
+            applies its own tagging. Foundation Step 1c prepares it, and guest Terraform
+            consumes the existing VNet by its ID. */
+    }
+    part def <'HL-PROXMOX-SDN-ZONE-TYPE'> ProxmoxSdnZone {
+        attribute protectionAlignment[0..1] : HomelabNetworkPolicy::NetworkProtectionZone;
+        part <'HL-PROXMOX-SDN-VNETS'> vnets[0..*] : ProxmoxSdnVNet;
+        assert constraint <'HL-SDN-REFERENCE-ZONE-ALIGNMENT'> {
+            if SequenceFunctions::size(protectionAlignment) == 1 ?
+                vnets->ControlFunctions::forAll {
+                    in vnet : ProxmoxSdnVNet;
+                    vnet.network.protectionZone == protectionAlignment
+                }
+            else true
+        }
+        doc /* Proxmox groups VNets for deployment and permissions. When a protection
+            alignment is selected, member VNets present networks in that logical zone.
+            A consolidated guest group leaves alignment unset and still uses explicit
+            network policy and gateway enforcement. */
+    }
+    part def <'HL-PROXMOX-REFERENCE-SDN-GROUPS'> ProxmoxProtectionAlignedSdnGroups {
+        part <'HL-PROXMOX-REFERENCE-SDN-DMZ'> 'Edge / DMZ' : ProxmoxSdnZone {
+            attribute :>> protectionAlignment = HomelabNetworkPolicy::NetworkProtectionZone::dmz;
+        }
+        part <'HL-PROXMOX-REFERENCE-SDN-SERVICES'> Services : ProxmoxSdnZone {
+            attribute :>> protectionAlignment = HomelabNetworkPolicy::NetworkProtectionZone::services;
+        }
+        part <'HL-PROXMOX-REFERENCE-SDN-CONTROL'> Control : ProxmoxSdnZone {
+            attribute :>> protectionAlignment = HomelabNetworkPolicy::NetworkProtectionZone::control;
+        }
+        doc /* The three-group Foundation reference. Deployment owns resource identifiers
+            and chooses which networks use a prepared VNet. Host management, quorum and
+            Ceph transport remain separate Fabric paths. A single guest group is also supported. */
+    }
+    part def <'HL-SDN-GUEST-ATTACHMENT-TYPE'> PreparedSdnGuestAttachment specializes ProxmoxGuestAttachment {
+        ref part <'HL-SDN-ATTACHMENT-VNET'> vnet : ProxmoxSdnVNet;
+        doc /* The NIC selects the prepared VNet ID as its bridge. Tagging is owned by the VNet,
+            so the NIC has no additional guest VLAN tag. IPv4 inputs may resolve via SDN lookup. */
+    }
+    variation part <'HL-GUEST-ATTACHMENT-VARIANTS'> guestAttachmentProfile[0..1] : ProxmoxGuestAttachment {
+        variant part <'HL-GUEST-ATTACHMENT-TAGGED'> 'Tagged bridge' : TaggedBridgeGuestAttachment;
+        variant part <'HL-GUEST-ATTACHMENT-SDN'> 'Prepared SDN VNet' : PreparedSdnGuestAttachment;
+    }
+    item def ApprovedLinuxOsImageContent {
+        doc /* The operating system contents carried by an approved boot image. The approved
+            source contents are separate from the operating system running in a guest. */
+    }
+    item def ApprovedLinuxBootImage {
+        item osContent : ApprovedLinuxOsImageContent;
+        doc /* Approved source filesystem and its qualified image contents. Each cloned
+            guest owns its resulting disk, installed service state and machine identity. */
+    }
+    item def LinuxCloneDeviceDefaults {
+        doc /* Initial virtual-device profile for a reusable Linux clone source. Exact
+            defaults depend on the accepted template. Deployment inputs select the resulting
+            guest's network, capacity, storage and initialization independently. */
+    }
+    item def ApprovedLinuxGuestTemplate {
+        item bootImage : ApprovedLinuxBootImage;
+        item deviceDefaults : LinuxCloneDeviceDefaults;
+        doc /* The authorized Tier 0 clone source selected through the shared catalog. A clone
+            has its own running operating system, disks, and guest identity. The source template's
+            host does not determine the placement of the clone. */
+    }
+    part def ProxmoxVirtualNic {
+        port attachment : PlatformNetworkArchitecture::GuestNetworkLink;
+        doc /* Guest-side VirtIO device. The selected bridge and VLAN or prepared VNet are
+            properties of its deployment attachment. This does not grant network access. */
+    }
+    part def VirtualGuestDisk;
+    item def QemuGuestAgentPackage {
+        doc /* Software package carried by a selected approved image for Proxmox/QEMU
+            integration. The running guest agent and provider channel have separate lifecycles
+            and qualification. */
+    }
+    part def QemuGuestAgent {
+        doc /* Guest-side integration for selected Proxmox/QEMU profiles. The host-side channel
+            and the agent inside the approved guest image are separately qualified. */
+    }
+    part def LinuxGuestOperatingSystem {
+        doc /* Reusable Linux OS shape. Guest management implementation is selected by the
+            hosting product and approved guest profile. */
+    }
+    part def ProxmoxLinuxGuestOperatingSystem specializes LinuxGuestOperatingSystem {
+        part 'QEMU guest agent'[0..1] : QemuGuestAgent;
+        doc /* Proxmox supports a guest OS with or without this integration. Select and check
+            the in-image package when the profile enables the Proxmox QEMU channel. */
+    }
+    part def LinuxVirtualGuest {
+        part nic : ProxmoxVirtualNic;
+        part bootDisk : VirtualGuestDisk;
+        part linux : LinuxGuestOperatingSystem;
+        doc /* Reusable Linux VM structure with this solution's Proxmox NIC. The owning tier
+            supplies the approved clone
+            source and separately selects resource placement and datastore. */
+    }
+
     part def ProxmoxVirtualization {
+        doc /* Supplies the selected execution provider. Terraform's qemu_agent selects the
+            VM-side communication channel. A configured channel does not install the package
+            or establish that the agent is operating. */
         ref part configuration : PlatformConfiguration::PlatformConfiguration;
         attribute hostCount : ScalarValues::Integer = configuration.hostCount;
         part hosts[hostCount] : ProxmoxHostRuntime;
         part <'HL-PRODUCT-GUEST-DISK'> 'Local guest disks' : LocalGuestDiskService;
         part <'HL-PRODUCT-GUEST-NETWORK'> 'Guest attachment' : ProxmoxGuestAttachment;
+        part <'HL-PROXMOX-SDN-ZONES'> sdnZones[0..*] : ProxmoxSdnZone;
     }
     part <'HL-PRODUCT-PROXMOX'> virtualization : ThreeHostBaseline::ProxmoxTopology;
     part def ProxmoxHostRuntime {
@@ -53,11 +164,57 @@ package PlatformProductArchitecture {
         HomelabLogicalArchitecture::context.homelab.'Control KaaS'.memberC to virtualization.hostC;
 
     part def CephMonitor;
-    part def CephObjectStorageService;
-    part def CephHostServices {
+
+    part def <'HL-CEPH-PHYSICAL-STORAGE-DEVICE-TYPE'> CephPhysicalStorageDevice
+        specializes PlatformLogicalArchitecture::StorageEquipment {
+        doc /* A tangible backing role. Actual media identifiers and common infrastructure
+            come from accepted site records. A CRUSH device class does not identify this hardware. */
+    }
+    part def <'HL-CEPH-BLOCK-EXTENT-TYPE'> CephBlockExtent {
+        ref part <'HL-CEPH-EXTENT-PHYSICAL-BACKING'> physicalBacking[1..*] : CephPhysicalStorageDevice;
+        doc /* A host-local block device, partition or managed volume used as an OSD extent.
+            Extents can share physical backing. An extent reference alone cannot establish
+            independence from another extent or a client volume. */
+    }
+    calc def <'HL-CALC-CEPH-HOST-MEDIA-SCOPE'> hostMediaInScope {
+        in part physicalDevices[0..*] : CephPhysicalStorageDevice;
+        in part configuredExtents[0..*] : CephBlockExtent;
+        return valid : ScalarValues::Boolean = configuredExtents->ControlFunctions::forAll {
+            in extent : CephBlockExtent;
+            SequenceFunctions::includes(physicalDevices, extent.physicalBacking)
+        };
+    }
+    part def <'HL-CEPH-HOST-DATA-TIER-TYPE'> CephHostDataTier {
+        ref part <'HL-CEPH-HOST-TIER-MEDIA'> physicalDevices[0..*] : CephPhysicalStorageDevice;
+        part <'HL-CEPH-HOST-TIER-EXTENTS'> configuredExtents[0..*] : CephBlockExtent;
+        assert constraint <'HL-CEPH-HOST-TIER-MEDIA-SCOPE'> {
+            hostMediaInScope(physicalDevices, configuredExtents)
+        }
+        doc /* The owning host supplies extent allocations from its own physical backing set.
+            Actual device/extent bindings and capacity are inputs. Do not infer the device count
+            from the number of OSDs or use media names as a host-failure-domain proof. */
+    }
+    part def <'HL-CEPH-OSD-TYPE'> CephObjectStorageService {
+        ref part hostDataTier : CephHostDataTier;
+        ref part <'HL-CEPH-OSD-DATA-EXTENT'> dataExtent[1] : CephBlockExtent
+            subsets hostDataTier.configuredExtents;
+        ref part <'HL-CEPH-OSD-DB-EXTENT'> separateDbExtent[0..1] : CephBlockExtent
+            subsets hostDataTier.configuredExtents;
+        ref part <'HL-CEPH-OSD-WAL-EXTENT'> separateWalExtent[0..1] : CephBlockExtent
+            subsets hostDataTier.configuredExtents;
+        attribute <'HL-CEPH-OSD-CRUSH-CLASS'> crushDeviceClass[0..1] : ScalarValues::String;
+        doc /* Required block data and separately selected BlueStore DB/WAL extent roles.
+            Leaving an optional extent unselected permits co-location under the accepted
+            BlueStore configuration. CRUSH class is Ceph placement metadata, including site
+            classes, and is separate from the extent-to-medium binding. No client PVC is
+            assigned to a fixed OSD. Source: Ceph Squid BlueStore and CRUSH references. */
+    }
+    part def <'HL-CEPH-HOST-SERVICES-TYPE'> CephHostServices {
         ref part monitors[0..*] : CephMonitor;
         attribute osdCount : ScalarValues::Integer;
-        part objectStorageDaemons[osdCount] : CephObjectStorageService;
+        part <'HL-CEPH-HOST-DATA-TIER'> dataTier : CephHostDataTier;
+        part <'HL-CEPH-HOST-OSD-COLLECTION'> objectStorageDaemons[osdCount] : CephObjectStorageService;
+        bind objectStorageDaemons.hostDataTier = dataTier;
         assert constraint { osdCount >= 1 }
         doc /* Storage-host role with a configurable OSD population. Monitor references
             are separate from daemon/disk counts. A configuration may select heterogeneous

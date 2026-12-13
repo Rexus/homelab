@@ -15,23 +15,55 @@ Run repository scripts from this root; paths below are repository-relative.
 
 ## Expected outcome: dedicated source-control VM
 
+The [GitLab placement view](../../../architecture/generated/software-delivery/GitLabReferencePlacement.svg) identifies this VM as a source-control placement option. The procedure below covers its local dependencies.
+
+
 <a id="reference-expected-outcome-dedicated-source-control-vm"></a>
 
-| Scope | Named elements |
-| --- | --- |
-| Ungrouped | Existing approved service clients |
-| Tier 1 › Application Network / application › git-1 / dedicated VM | GitLab / Podman<br>Repository / database · Configuration data |
+```mermaid
+%%{init: {"theme":"base","flowchart":{"nodeSpacing":20,"rankSpacing":24,"padding":12,"subGraphTitleMargin":{"top":4,"bottom":18}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
+flowchart LR
+  Clients["Existing approved service clients"]
+  subgraph T1["Tier 1"]
+    subgraph Network["Application Network / application"]
+      subgraph VM["git-1 / dedicated VM"]
+        direction TB
+        App["GitLab / Podman"]
+        Data[("Repository / database<br/>Configuration data")]
+        App --> Data
+      end
+    end
+  end
+  Clients -->|Configured HTTPS / SSH| App
+  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
+  classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
+  classDef services fill:#e7f0fc,stroke:#4d719b,color:#203a5b
+  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
+  classDef actor fill:#edf0f3,stroke:#697682,color:#293642
+  class VM,App services
+  class Data data
+  class Clients actor
+  classDef tier1 fill:#e0e0e0,stroke:#8c8c8c,color:#363636
+  class T1 tier1
+  classDef zoneServices fill:#e1eaf6,stroke:#4d719b,color:#203a5b
+  classDef network fill:#f4eded,stroke:#9b7378,color:#50383d
+  class Network network
+```
 
-| From | Relationship | To |
-| --- | --- | --- |
-| GitLab / Podman | → | Repository / database · Configuration data |
-| Existing approved service clients | Configured HTTPS / SSH → | GitLab / Podman |
-
-**IaC:** One GitLab container and its persistent data live on the dedicated service VM. General runners and
-registry services have separate installation paths.
+**IaC:** *Figure: One GitLab container and its persistent data live on the dedicated service VM. General runners and
+registry services have separate installation paths.*
 Tier 1 [VM inputs](../../../tier-1/terraform/deployments/development/terraform.tfvars.example)
 and [source-control recipe](../../../tier-1/ansible/playbooks/deployment/source-control-vm.yml).
 This creates one service VM; runners, registry alternatives and public edge are separate deployments.
+
+[![Standalone GitLab in Podman with approved client interfaces and persistent state](../../../architecture/generated/software-delivery/GitLabStandaloneVm.svg)](../../../architecture/generated/software-delivery/GitLabStandaloneVm.svg)
+
+**Design view:** *Figure: The Tier 1 `git-1` VM runs GitLab CE in Podman on the Application services network. Approved clients use private HTTPS or its separate Git SSH interface. Configuration, logs, and live repository and database data use separate bind mounts. The starter keeps these on the OS disk. The optional data disk needs a qualified device and filesystem identity.*
+In SkyView, open [GitLabStandaloneVmRealization.sysml](../../../architecture/models/software-delivery/GitLabStandaloneVmRealization.sysml)
+and select **Standalone GitLab VM | Service and live data**.
+
+<details>
+<summary>SkyView design view</summary>
 
 [![Comparison of standalone GitLab and the clustered GitLab reference deployment](../../../architecture/generated/software-delivery/GitLabReferencePlacement.svg)](../../../architecture/generated/software-delivery/GitLabReferencePlacement.svg)
 
@@ -39,6 +71,9 @@ This creates one service VM; runners, registry alternatives and public edge are 
 Redis and PostgreSQL VMs serve the clustered profile.*
 In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
 and select **Development | GitLab and external data services**.
+
+</details>
+
 
 ## Table of contents
 

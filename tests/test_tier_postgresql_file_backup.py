@@ -129,13 +129,18 @@ class PostgreSQLFileContracts(unittest.TestCase):
         self.assertIn('cmp /tmp/expected-source "$root/.postgresql-backup-source"', script)
 
     def test_prepare_phase_does_not_require_a_guessed_system_identifier(self):
-        for tier, prefix, name in [(0, 'control_applications', 'control_applications'),
-                                   (1, 'observability', 'observability_platform')]:
+        for tier, prefix, name, entries in (
+            (0, 'control_applications', 'control_applications', ('main.yml',)),
+            (1, 'observability', 'observability_platform', ('flux.yml', 'legacy.yml')),
+        ):
             role = ROOT / f'tier-{tier}/ansible/roles/{name}'
-            main = yaml.safe_load((role / 'tasks/main.yml').read_text())
-            backup = next(t for t in main if t.get('ansible.builtin.include_tasks') == 'database-files.yml' or
-                          t.get('ansible.builtin.include_role', {}).get('name') == 'postgresql_file_backup')
-            self.assertIn(prefix + "_backup_files_phase == 'backup'", backup['when'])
+            for entry in entries:
+                with self.subTest(role=name, entry=entry):
+                    tasks = yaml.safe_load((role / 'tasks' / entry).read_text())
+                    backup = next(t for t in tasks
+                                  if t.get('ansible.builtin.include_tasks') == 'database-files.yml'
+                                  or t.get('ansible.builtin.include_role', {}).get('name') == 'postgresql_file_backup')
+                    self.assertIn(prefix + "_backup_files_phase == 'backup'", backup['when'])
             prep = (role / 'tasks/database-prepare.yml').read_text()
             self.assertIn('status.systemID', prep)
             self.assertNotIn('marker:', prep)

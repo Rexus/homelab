@@ -3,9 +3,26 @@
 SysML owns accepted intent; IaC and configuration own realization; checks own observed evidence.
 A binding connects those owners without generating expected design from the implementation.
 
+[Reference certificate profile qualification](../../architecture/models/trust/HomelabCertificateEnrollment.sysml)
+ties `HL-ENROLL-SELECTED-CRYPTO-PROFILE` to enrollment acceptance. Compare the effective
+issuer realm and public certificates with the [reference policy and source owners](../08-reference/capabilities/08-cryptography/02-algorithm-selection.md#apply-the-baseline).
+The CSR signature, the subject keys and the certificate signature profiles are separate readbacks.
+
+[Post-rejoin placement qualification](../../architecture/models/resilience/PlatformAvailabilityScenarios.sysml)
+combines installed-version checks and actual Proxmox resource, affinity and CRS readback.
+The [hosting operation](../05-operations/01-hosting/proxmox-ha.md#scheduling) owns the exact
+procedure and the selected operating configuration owns its values.
+
 ## Contents
 
 - [Initial bindings](#initial-bindings)
+- [Verify the selected Control KaaS topology](#verify-the-selected-control-kaas-topology)
+- [Verify rendered Control database counts](#verify-rendered-control-database-counts)
+- [Check the NetBox workload and network paths](#check-the-netbox-workload-and-network-paths)
+- [Ceph device backing and protected execution](#ceph-device-backing-and-protected-execution)
+- [Edge boot disk](#edge-boot-disk)
+- [Product backups and independent recovery](#product-backups-and-independent-recovery)
+- [Independent monitor, dedicated telemetry and offline custody](#independent-monitor-dedicated-telemetry-and-offline-custody)
 - [Baseline contract](#baseline-contract)
 - [Change review](#change-review)
 
@@ -25,6 +42,8 @@ A binding connects those owners without generating expected design from the impl
 | `HL-PRODUCT-VAULT-RAFT` | [Control Vault values](../../tier-0/ansible/roles/control_applications/templates/vault-values.yml.j2), [seal guards](../../tier-0/ansible/roles/control_applications/tasks/vault-seal.yml) | Existing Raft and three-replica defaults with selectable seal inputs; dedicated member volumes, physical separation, flush/quorum behavior and independent unseal still require qualification; no seal migration is selected |
 | `HL-MANAGEMENT`, `HL-UC-FOUNDATION`, `HL-VC-FOUNDATION` | [Bootstrap](../03-deployment/foundation/bootstrap/README.md), [offline alternative](../03-deployment/foundation/bootstrap/step-3e-bootstrap-offline.md), [host-security health](../../shared/ansible/roles/host_security/tasks/health.yml) | Procedure and time-client check owners; independently usable DNS/time, retained inputs, access and accepted handoff still require site qualification |
 | `HL-NETWORK-ENFORCEMENT` | [Endpoint policy](../08-reference/capabilities/05-networking/01-firewall-policy.md), [foundation acceptance](../03-deployment/foundation/network/firewall.md), [host policy](../../shared/ansible/roles/host_security/tasks/main.yml) | Scoped enforcement responsibility; no claim that guest attachment, host configuration or proxy ACLs establish complete gateway/workload/no-bypass coverage |
+| `HL-NET-COMMISSIONING-REFERENCE`, `HL-VC-FOUNDATION-NETWORK-COMMISSIONING` | [Foundation network commissioning](../03-deployment/foundation/network/unifi.md), [platform network inputs](../../shared/config/platform.tfvars) | The operator owns gateway and switch commissioning. Guest infrastructure consumes prepared networks. Verify the retained management path, port roles and network admission at the site. |
+| `HL-VMID-CUTOVER`, `HL-VC-VMID-CUTOVER` | [Full-clone runbook](../05-operations/01-hosting/change-vmid.md), [attached disk choices](../05-operations/01-hosting/vmid-data-disks.md) | The original and replacement use one selected host. Verify copying, NIC settings, boot, intact state and approved ownership before starting or resuming the relevant operation. Physical assignments and downtime remain site evidence. |
 | `HL-REQ-NETWORK-ADMISSION` | [Firewall rules and tests](../08-reference/capabilities/05-networking/01-firewall-policy.md), [foundation rollout](../03-deployment/foundation/network/firewall.md) | Actual zone paths, listeners, enforcement points, address families and negative observations are selected and checked for the commissioned site |
 | `HL-UC-LAB-ENVIRONMENT` | [Stage 10](../03-deployment/stage-10-lab-environments/README.md), [Tier 2 lab root](../../tier-2/terraform/deployments/lab), [workload-cluster root](../../tier-2/terraform/deployments/kubernetes) | Existing distinct operator paths. Allocator scope, tenant isolation, protected execution and retirement remain to be qualified for a chosen runtime |
 | `HL-DIRECTORY`, `HL-IDP` | [Identity deployment](../03-deployment/stage-05-identity/README.md), [control applications](../../tier-0/ansible/roles/control_applications/tasks/main.yml) | Separate directory/provider responsibilities and source owners; per-site authorization, TLS and member-loss acceptance remain open |
@@ -35,17 +54,21 @@ A binding connects those owners without generating expected design from the impl
 | `HL-OFFLINE-CA-CEREMONY`, `HL-VC-OFFLINE-CA-CEREMONY` | [Offline root procedure](../03-deployment/stage-02-trust/procedures/offline-root.md#sign-a-subordinate), [external directory CA](../08-reference/capabilities/08-cryptography/01-certificate-authority.md#trust-hierarchy), [offline-root fixtures](../../tests/test_tier_offline_root.py) | The selected issuer's CSR, approval, returned chain and original trust anchor have separate checks. Root and issuer private keys retain their separate owners |
 | `HL-RUNTIME-TRUST`, `HL-VC-TLS-SERVICE-PEER` | [Hosting runtime trust](../08-reference/capabilities/04-hosting/01-runtime.md#figure-runtime-service-trust), [CA acceptance evidence](../05-operations/03-cryptography/certificate-authority.md#acceptance-evidence), [Control application health tasks](../../tier-0/ansible/roles/control_applications/tasks/health.yml) | Follow an issued leaf into the selected TLS endpoint and its scoped peer check. Application health observations cover the configured probes. Correlation, refused peers and pending/refused enrollment require the native case's evidence |
 | `HL-SOURCE-REVIEW`, `HL-RECONCILIATION` | [Development platform](../../tier-1/ansible/roles/development_platform/tasks/main.yml), [delivery platform](../../tier-1/ansible/roles/delivery_platform/tasks/main.yml) | Implementation owners for recovered logical delivery responsibilities; commissioning and writer-authority acceptance remain site work |
+| `HL-GITLAB-VM-REFERENCE`, `HL-VC-GITLAB-STANDALONE-VM` | [VM inputs](../../tier-1/terraform/deployments/development/terraform.tfvars.example), [GitLab role entry point](../../tier-1/ansible/playbooks/deployment/source-control-vm.yml) | Tier 1 owns the selected standalone VM and service. Check the client interfaces, qualified bind mounts and an isolated matching-image restore. |
 | `HL-ARTIFACT-REGISTRY` | [Artifact supply design](../08-reference/capabilities/10-delivery/01-artifact-supply.md), [Harbor installer](../../tier-1/ansible/roles/delivery_platform/tasks/harbor.yml) | Registry custody and scoped retrieval are separate from release approval. The repository has a single-instance Harbor installer. Site qualification and distribution acceleration remain open |
 | `HL-DELIVERY-SOURCE-BOUNDARIES`, `HL-FN-ASSESS-RELEASE` | [D-041](../07-decisions/README.md#d-041), [promotion authority](../../tier-1/scripts/promotion_authority.py), [Flux observation](../../tier-1/scripts/promotion_flux.py) | The accepted application revision, observed target and its service probes are separate from publication. Site source and writer separation require actual credential and policy checks |
+| `HL-FN-SELECT-PROMOTION-WRITE`, `HL-FN-OBSERVE-PROMOTION-WRITE`, `HL-VC-SELECTED-APPLICATION-PROMOTION` | [Selected approval](../08-reference/spinnaker-approval.md), [client admission](../../tier-1/ansible/roles/delivery_promotion/templates/resources.yml.j2), [judgment and ticket](../../tier-1/scripts/promotion_authority.py), [branch fencing](../../tier-1/scripts/promotion_git.py), [isolated fixtures](../../tests/test_tier_delivery_promotions.py) | The isolated publisher checks the actual active execution and judgment, reconstructs the exact candidate, and atomically compares the accepted branch base. An exact-candidate retry observes the existing write. Commissioned identity and target convergence are separate checks. |
 | `HL-UC-CERTIFICATE-ENROLLMENT`, `HL-UC-SCOPED-SECRET-ACCESS` | [Certificate authority](../08-reference/capabilities/08-cryptography/01-certificate-authority.md), [secret consumption](../08-reference/capabilities/08-cryptography/08-secrets.md), [issuer](../../tier-0/ansible/roles/openxpki/tasks/main.yml) | Configured clients, enrollment policy, scoped access and verified refusal paths remain implementation and site checks |
 | `HL-PROTECTED-LOGGING`, `HL-RECOVERY`, `HL-INDEPENDENT-HEALTH`, `HL-TELEMETRY` | [Receiver](../../tier-0/ansible/roles/syslog_ng/tasks/main.yml), [independent backup](../../tier-0/ansible/roles/logging_backup/tasks/main.yml), [health](../../tier-0/ansible/roles/infrastructure_monitoring/tasks/main.yml), [telemetry](../../tier-1/ansible/roles/observability_platform/tasks/main.yml) | Source-backed responsibilities; protected originals, approved copies, failure independence and clean-target recovery require their own acceptance |
 | `HL-HEALTH-HEARTBEAT` | [Independent monitoring](../03-deployment/stage-06-secrets/procedures/independent-monitoring.md), [heartbeat role](../../tier-0/ansible/roles/infrastructure_monitoring/tasks/heartbeat.yml) | Qualify the observer, notification route and acknowledgment owner for target failures and detector loss |
 | `HL-REQ-CONTROL-AUDIT-RECEIPT` | [Logging pipeline](../08-reference/logging-pipeline.md#commit-and-failure-boundaries), [Vault audit configuration](../../tier-0/ansible/roles/control_applications/tasks/vault.yml) | The existing transport-release and asynchronous checkpoint path lacks a producer-visible durable receipt. Each applicable API needs a qualified terminal outcome, protected intake receipt and gate on its actual success response. The repository's local Vault audit configuration does not establish that gate. |
-| `HL-ALLOC-TELEMETRY-INGEST-SERVICES`, `HL-ALLOC-TELEMETRY-ANALYSIS-SERVICES` | [Observability design](../08-reference/capabilities/11-operations/03-observability.md), [Tier 1 observability role](../../tier-1/ansible/roles/observability_platform/tasks/main.yml) | Services KaaS hosts central ingestion and analysis. Tier-local collection and independent Tier 0 logging and health keep their own boundaries |
+| `HL-ALLOC-TELEMETRY-INGEST-SERVICES`, `HL-ALLOC-TELEMETRY-ANALYSIS-SERVICES` | [Observability design](../08-reference/capabilities/11-operations/03-observability.md), [Tier 1 observability role](../../tier-1/ansible/roles/observability_platform/tasks/main.yml) | The normal Services KaaS profile hosts central ingestion and analysis. The dedicated VM alternative realizes the same responsibilities when selected. Both profiles preserve tier-local collection and independent Tier 0 logging and health |
+| `HL-OBS-SIGNALS`, `HL-VC-KAAS-SIGNAL-PATHS` | [Stage 08 pipeline view](../03-deployment/stage-08-observability/README.md#figure-signal-pipelines), [gateway chart values](../../tier-1/ansible/roles/observability_platform/templates/collector-values.yml.j2), [collector pipelines](../../tier-1/ansible/roles/observability_platform/templates/collector-config.yml.j2), [Data Prepper pipelines](../../tier-1/ansible/roles/observability_platform/templates/prepper-pipelines.yml.j2), [configuration and native chart fixtures](../../tests/test_tier_observability_platform.py) | IaC selects effective replica counts, storage and TLS material. Commissioned queues, scoped delivery, failure behavior and replay remain open. |
 | `HL-INVENTORY` | [Integrated reference](../08-reference/capabilities/03-reference-platform.md), [control applications](../../tier-0/ansible/roles/control_applications/tasks/main.yml) | Repository-observed inventory/IPAM authority in Tier 0; records are not live discovery, firewall configuration or an independent recovery copy |
 | `HL-UC-CAPACITY`, `HL-UC-PLATFORM-BASELINE`, `HL-UC-NODE-MAINTENANCE` | [Provisioning authority](../08-reference/capabilities/04-hosting/02-provisioning.md), [cluster authority](../08-reference/capabilities/04-hosting/03-kubernetes.md), [Tier 1 node root](../../tier-1/terraform/deployments/kubernetes/machines.tf) | Source-backed change responsibilities plus accepted consumer sizing and protected-baseline boundaries. Existing combined VM/Talos roots are operator paths, not a qualified delegated interface; capacity-policy enforcement and restricted credentials remain implementation work |
 | `HL-UC-RELEASE`, `HL-REQ-CHANGE-AUTHORITY`, `HL-REQ-CHANGE-STATE` | [Controller responsibilities](../08-reference/capabilities/10-delivery/02-controllers.md), [approval binding](../08-reference/capabilities/10-delivery/04-approval-controls.md) | Exact-content/target/base/identity authorization, single writer and accepted-state custody are design contracts; the reference procedure does not prove commissioned enforcement or an executed denial/recovery test |
 | `HL-TRUST-PUBLICATION` | [Public trust publication](../08-reference/capabilities/08-cryptography/01-certificate-authority.md#revocation-and-publication-availability), [issuer role](../../tier-0/ansible/roles/openxpki/tasks/main.yml) | Separate issuance and signed-public-object availability/freshness responsibilities; no new CA, qualified public endpoint or runtime result is inferred |
+| `HL-ISSUER-ROUTINE-CA-PUBLICATION`, `HL-ISSUER-ROUTINE-CRL-PUBLICATION` | [Native workflow selection](../../tier-0/ansible/roles/openxpki/tasks/token.yml), [public write configuration](../../tier-0/ansible/roles/openxpki_bundle/templates/publishing.yaml.j2), [Apache reader configuration](../../tier-0/ansible/roles/openxpki/templates/apache.conf.j2), [public trust assessment](../../architecture/models/trust-and-evidence/HomelabTrustAndEvidenceVerification.sysml) | Configured same-host supply to the existing publication role. Actual workflow completion, expected bytes, stable retrieval, reader enforcement, freshness and any independent publication availability require site evidence. |
 
 These are external navigation bindings, not another semantic inventory. Native allocations own the
 function/logical/product mappings. The preserved `HL-PRODUCT-SQUID` is a generic selected-product role;
@@ -90,6 +113,179 @@ separately through [check_configurations.py](../../scripts/skyview/check_configu
 JSON supplies examples and expected outcomes, not another policy model. Current run status belongs
 in [verification](verification.md#configuration-screening), not an inferred pass from example IaC or
 the generated configuration view.
+
+## Verify the selected Control KaaS topology
+
+The [selected native configuration](../../architecture/models/configurations/ThreeHostBaseline.sysml)
+supplies the Control voter count, quorum, one-host failure budget and voter distribution across
+physical slots. The Tier 0 Terraform root supplies the resource keys, VMIDs and concrete site settings.
+Apply the comparison to the full final resource set from the saved plan. A plan with no changes can
+satisfy the design. A count of three by itself leaves open whether the voters share a failure domain.
+
+The owning Tier 0 workflow uses `bash scripts/kubernetes-cluster.sh plan` and
+`bash scripts/kubernetes-cluster.sh export-plan` to prepare a protected, saved plan review. From
+the Homelab source checkout, run the [read-only topology check](../../scripts/skyview/check_control_plan.py):
+
+```bash
+python3 scripts/skyview/check_control_plan.py \
+  --selection architecture/generated/manifest.json \
+  --terraform-plan path/to/tier-0/secrets/talos/plan.json \
+  --host-slots path/to/control-host-slots.json
+```
+
+The private host mapping contains `hosts`, an array in native slot order. Each row has the verified
+Proxmox `nodeName` and independently established `physicalHostId`. The checker joins the full
+planned Proxmox and Talos populations by resource key, validates each required identity and role,
+compares the Control voter distribution with the native vector, and evaluates the minimum quorum
+after losing any one host. It reports planned VM creates, replacements and deletes separately from
+that end-state result. Keep the saved binary plan and its JSON private. The JSON can contain secrets.
+[Terraform plan JSON format](https://developer.hashicorp.com/terraform/internals/json-format)
+
+For a deployed site, add `--observation path/to/control-observation.json` and
+`--max-observation-age` with the approved age in seconds. Supply `planSHA256`, `clusterName`, and a
+timezone-aware `observedAt`. Include `proxmoxGuests` from current provider inventory with `name`,
+`vmId`, `nodeName`, `resourceType`, and `template`, and `talosVotingMembers` from observed etcd
+membership joined to those guest identities. Record only non-template QEMU VMs for the expected
+guests and only confirmed voters. Preserve the acquisition provenance with the private evidence.
+An observation can then show which voters exist and how they are spread across the current physical
+hosts. A controlled host-loss rehearsal separately qualifies availability and acknowledged writes.
+
+## Verify rendered Control database counts
+
+The selected [Control product model](../../architecture/models/control-services/ControlServicesProductArchitecture.sysml)
+supplies the member counts for `HL-PRODUCT-IDP-DB` (Keycloak) and `HL-PRODUCT-INVENTORY-DB` (NetBox).
+The [Stage 6 Control Applications procedure](../03-deployment/stage-06-secrets/procedures/control-applications.md#render-and-apply)
+links to the owning render steps for each product. Use the `keycloak-before.yml` and `netbox-before.yml`
+generated from the same intended Tier 0 configuration. The role writes them under the private
+`control_applications_output` directory, which defaults to `secrets/control-applications/`.
+
+From the Homelab source checkout, use the [database count check](../../scripts/skyview/check_control_database_counts.py)
+with PyYAML available and paths to the actual render outputs.
+
+```bash
+python3 scripts/skyview/check_control_database_counts.py \
+  --selection architecture/generated/manifest.json \
+  --manifest path/to/tier-0/secrets/control-applications/keycloak-before.yml \
+             path/to/tier-0/secrets/control-applications/netbox-before.yml
+```
+
+The checker verifies the current model source hashes and native tool pins, then joins each namespaced
+CloudNativePG `Cluster` to its modeled database. Each rendered `spec.instances` must match that database's
+selected members. Keep the rendered manifests private. The result covers the rendered desired state.
+Site evidence separately records live members, placement, readiness and recovery of acknowledged writes.
+
+## Check the NetBox workload and network paths
+
+The [selected Control workload model](../../architecture/models/control-services/kubernetes/ControlWorkloadArchitecture.sysml)
+links NetBox to its namespaces, cache Pods, Service DNS, private ingress and the cluster's platform providers.
+Run the [role render contracts](../../tests/test_tier_control_applications.py) to compare the authored
+cache Service and StatefulSet selectors, TLS port and data mount, and the declared ingress and CNPG writer inputs.
+The Helm chart publishes the web Deployment and Service. Compare the selected manifest with the private
+ingress using the same namespace, backend port and the web Pod selector. Keep the chart render status separate.
+
+The Ingress consumes `control_applications_hosts.netbox` and the selected private ingress class and TLS secret.
+The site's private DNS and routing must reach Traefik. Same-namespace client settings use `netbox-cache`
+and `netbox-db-rw`. The role renders the headless cache Service and CNPG Cluster. The CNPG operator
+reconciles the writer Service. Read back DNS, TLS, ready endpoints and the actual current writer separately.
+
+Check effective Talos machine configurations where the selected Cilium values use the local KubePrism
+endpoint. This is Kubernetes management traffic. The NetBox workload's TLS database/cache requests and
+the private client HTTPS ingress have separate acceptance paths.
+
+## Ceph device backing and protected execution
+
+- The [Ceph product model](../../architecture/models/platform/PlatformProductArchitecture.sysml)
+  owns the OSD extent and media roles. The checked-in
+  [RBD CSI profile](../../shared/ansible/roles/cluster_platform/templates/ceph-rbd.yml.j2)
+  consumes an existing pool. Use selected site inventory, OSD-to-device mappings, CRUSH rule and
+  [failure capacity qualification](../03-deployment/foundation/proxmox/step-1b-cluster-ha.md#make-guests-movable)
+  as independent evidence for the host, device and remaining-capacity assignments.
+  The native publication gate exercises multi-device extents, shared media, and refusal of a
+  foreign backing device using the model’s own host-membership rule.
+- The [protected runner model](../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+  binds the runner's storage, management network, original workspace and scoped secret interface.
+  The [Tier 0 runner starter](../../tier-0/terraform/deployments/infrastructure-runner/terraform.tfvars.example)
+  supplies the `scsi0` capacity and the NIC's `network_zone_key`. The
+  [Tier 0 network inputs](../../tier-0/terraform/common.tfvars.example) own the bridge or VNet ID,
+  guest tag, IPv4 CIDR and gateway. The reference selects a tagged bridge. In the SDN alternative,
+  the prepared VNet presents the network and its tag belongs to the VNet. An SDN-managed address
+  profile may supply the subnet and gateway through the provider lookup.
+  The [guest binding check](../../scripts/skyview/check_edge_disk_binding.py) reads the actual
+  inputs and checks the Proxmox NIC and disk arguments. Its source comparisons cover checked-in
+  inputs and isolated alternatives. Site qualification uses the resolved plan and network records.
+  The [handover role](../../tier-0/ansible/roles/infrastructure_runner/tasks/handover.yml)
+  owns transfer of the original workspace. The
+  [credential procedure](../03-deployment/stage-09-development/procedures/vault-ci.md)
+  supplies the approved project and policy inputs. Site acceptance includes the authorized operation,
+  a rejected out-of-scope operation, one state writer and a verified independent recovery.
+
+## Edge boot disk
+
+The [edge guest model](../../architecture/models/service-access/HomelabAccessProductArchitecture.sysml)
+identifies `HL-EDGE-GUEST-OS-DISK` and its deployment input. Tier 2 owns the selected size in
+`vm_instances[*].disk_size_gb` in the
+[Edge starter](../../tier-2/terraform/deployments/edge/terraform.tfvars.example).
+The [environment module](../../tier-2/terraform/modules/environment_guests/main.tf) carries it into the
+[Edge VM call](../../tier-2/terraform/deployments/edge/main.tf), and the
+[VM module](../../tier-2/terraform/modules/vm/main.tf) supplies the size of `scsi0`.
+
+The [guest binding check](../../scripts/skyview/check_edge_disk_binding.py) checks that the
+starter supplies a valid provider size and that it reaches the named disk argument. A specific site
+uses its resolved plan and the provisioned disk when accepting live capacity. Any workload or
+approved template minimum needs a separately owned criterion.
+
+## Product backups and independent recovery
+
+- `HL-REC-ACCESS-OFFSITE` supplies the additional retained copy for the selected failure boundary.
+  The [recovery design](../08-reference/capabilities/11-operations/04-backup-recovery.md) owns
+  independence, version compatibility and custody. The
+  [recovery-set checks](../05-operations/06-resilience/backups/recovery-set.md) require the complete
+  selected set and independently accessible recovery material. Provisioning and actual recovery
+  rely on the site's approved transport and evidence.
+- The [GitLab component model](../../architecture/models/software-delivery/GitLabDataBackupRealization.sysml)
+  references the existing PostgreSQL, Redis and Gitaly instances. The
+  [Tier 1 backup inputs](../../tier-1/ansible/group_vars/development_data.yml.example) own destination,
+  schedule and approved settings. The
+  [backup job](../../tier-1/ansible/roles/development_data/templates/backup.sh.j2) checks selected
+  repository identity, quiesces one live component, creates its encrypted snapshot, requests
+  restart and verifies the repository. The independently owned NAS export belongs to the optional
+  filesystem mode. Restore evidence must cover the selected component and compatible application set.
+- `HL-KEYCLOAK-FILES` connects `HL-CTRL-APPS-KEYDB` to the Tier 0
+  [files backup inputs](../../tier-0/ansible/group_vars/control_applications.yml.example) and
+  [shared job and claim bindings](../../shared/ansible/roles/postgresql_file_backup/templates/resources.yml.j2).
+  The live database selects its own qualified block class. The backup job mounts the backup-only
+  NFS claim and verifies the completed file set. The
+  [file restore inputs](../05-operations/06-resilience/recovery/cnpg-files.md) specify the exact
+  completed set, source image, read-only claim, fresh staging and verified target. Actual recovery
+  requires observations of original identities, compatible records, elapsed time and writer handoff.
+
+## Independent monitor, dedicated telemetry and offline custody
+
+| Model concern | Implementation and evidence owners |
+| --- | --- |
+| Managed independent monitor | [Tier 0 foundation inputs](../../tier-0/terraform/deployments/foundation/terraform.tfvars.example) select the optional managed VM. The [monitoring role](../../tier-0/ansible/roles/infrastructure_monitoring) owns Netdata and its bounded history. The [guide](../03-deployment/stage-06-secrets/procedures/independent-monitoring.md) distinguishes an approved existing host and site failure domains. |
+| Dedicated observability VM reference | [Tier 1 VM inputs](../../tier-1/terraform/deployments/observability/terraform.tfvars.example) own the seven guest selectors and their storage/network inputs. The [service role](../../tier-1/ansible/roles/observability_vm) realizes scoping, dual metrics destinations, search, frontends and Netdata. [Existing fixtures](../../tests/test_tier_observability_vm.py) check local source/rendered configuration, while the planned native case still needs commissioned behavior and recovery evidence. |
+| ORCA original-state custody | The [ceremony deployment](../../tier-0/terraform/deployments/ceremony) owns the optional local ISO guest and physical media passthrough. The [offline wrapper](../../tier-0/scripts/offline-root.sh), [volume guide](../03-deployment/stage-02-trust/procedures/orca-disk-unlock.md) and [restore procedure](../05-operations/03-cryptography/offline-root.md#restore-and-test-a-copy) own the distinct local unlock, signing and archival recovery paths. Site device and original-key evidence stay with the custodian. |
+
+## Bootstrap, general Podman execution, enrollment and HA
+
+The [bootstrap guest model](../../architecture/models/deployment/HomelabFoundationReference.sysml)
+binds a manually created guest and its approved existing-host alternative to the same execution
+role. The [procedure](../03-deployment/foundation/bootstrap/README.md#figure-1-bootstrap-execution-host)
+owns the guest inputs, retained files and independent access. Tier 0 deployment roots run from
+this workspace without owning its VM.
+
+The [general Podman runner model](../../architecture/models/software-delivery/PodmanRunnerVmRealization.sysml)
+binds `runner-1` to the Tier 1 guest root and tagged Delivery edge attachment. The
+[runner procedure](../03-deployment/stage-09-development/step-14b-podman-runner.md)
+owns registration, scope and output checks. The [logging enrollment model](../../architecture/models/trust/HomelabCertificateEnrollment.sysml)
+binds its producer path to the [Stage 3 enrollment procedure](../03-deployment/stage-03-logging/README.md#figure-4-logging-enrollment)
+and the [logging PKI role](../../tier-0/ansible/roles/logging_pki/tasks/main.yml).
+
+[Proxmox HA behavior](../../architecture/models/resilience/ProxmoxHaBehavior.sysml) uses live
+enrollment, resource ownership, retry settings and protection readback as inputs. The
+[operations guide](../05-operations/01-hosting/proxmox-ha.md) identifies selected IaC inputs and
+controller evidence. The synthetic predicate probe does not set site values.
 
 ## Baseline contract
 

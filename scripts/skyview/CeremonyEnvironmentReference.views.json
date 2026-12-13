@@ -1,0 +1,54 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "ceremony-environment-reference",
+      "title": "Trust | Ceremony environment and custody",
+      "owner": ".",
+      "subject": "HL-CEREMONY-ENVIRONMENT",
+      "presentation": true,
+      "width": 1790,
+      "height": 777,
+      "boundaries": [
+        {"id": "connected", "label": "Tier 0 · connected public preparation", "kind": "group", "x": 24, "y": 69, "width": 930, "height": 544},
+        {"id": "administration", "label": "Local device administration · optional cadm-1 VM", "kind": "group", "x": 999, "y": 64, "width": 759, "height": 177},
+        {"id": "offline", "label": "Offline root custody · physical or optional orca-1 VM", "kind": "group", "x": 998, "y": 404, "width": 760, "height": 335}
+      ],
+      "nodes": [
+        {"element": "HL-CEREMONY-ENV-BOOTSTRAP", "x": 48, "y": 176, "width": 205, "height": 106, "parent": "connected"},
+        {"element": "HL-CEREMONY-ENV-BUILDER", "x": 342, "y": 176, "width": 262, "height": 106, "parent": "connected"},
+        {"element": "HL-CEREMONY-ENV-ACCEPT-IMAGE", "x": 709, "y": 176, "width": 228, "height": 106, "parent": "connected"},
+        {"element": "HL-CEREMONY-ENV-MGMT-NET", "x": 335, "y": 406, "width": 260, "height": 102, "parent": "connected"},
+        {"element": "HL-CEREMONY-ENV-ADMIN", "x": 1023, "y": 133, "width": 251, "height": 101, "parent": "administration"},
+        {"element": "HL-CEREMONY-ENV-USB-TOKEN", "x": 1418, "y": 133, "width": 306, "height": 88, "parent": "administration"},
+        {"element": "HL-CEREMONY-ENV-DEVICE-CUSTODY", "x": 1418, "y": 280, "width": 306, "height": 80},
+        {"element": "HL-CEREMONY-ENV-ORCA", "x": 1020, "y": 474, "width": 244, "height": 122, "parent": "offline"},
+        {"element": "HL-CEREMONY-ENV-WORKING", "x": 1467, "y": 443, "width": 261, "height": 75, "parent": "offline"},
+        {"element": "HL-CEREMONY-ENV-TRANSFER", "x": 1467, "y": 543, "width": 261, "height": 75, "parent": "offline"},
+        {"element": "HL-CEREMONY-ENV-ROOT-BACKUP", "x": 1467, "y": 643, "width": 261, "height": 75, "parent": "offline"}
+      ],
+      "edges": [
+        {"element": "HL-CEREMONY-ENV-PROVISION", "from": "HL-CEREMONY-ENV-BUILDER", "to": "HL-CEREMONY-ENV-BOOTSTRAP",
+         "points": [[342, 229], [253, 229]], "label": [299, 151]},
+        {"element": "HL-CEREMONY-ENV-REVIEW", "from": "HL-CEREMONY-ENV-BUILDER", "to": "HL-CEREMONY-ENV-ACCEPT-IMAGE",
+         "points": [[604, 229], [709, 229]], "label": [653, 152]},
+        {"element": "HL-CEREMONY-ENV-ATTACHMENT", "from": "HL-CEREMONY-ENV-BUILDER", "to": "HL-CEREMONY-ENV-MGMT-NET",
+         "points": [[466, 282], [466, 406]], "label": [616, 353]},
+        {"element": "HL-CEREMONY-ENV-ADMIN-IMAGE", "from": "HL-CEREMONY-ENV-ACCEPT-IMAGE", "to": "HL-CEREMONY-ENV-ADMIN",
+         "points": [[937, 204], [976, 204], [976, 186], [1023, 186]], "label": [997, 113]},
+        {"element": "HL-CEREMONY-ENV-ORCA-IMAGE", "from": "HL-CEREMONY-ENV-ACCEPT-IMAGE", "to": "HL-CEREMONY-ENV-ORCA",
+         "points": [[937, 248], [976, 248], [976, 530], [1020, 530]], "label": [793, 532]},
+        {"element": "HL-CEREMONY-ENV-HSM-ATTACHMENT", "from": "HL-CEREMONY-ENV-ADMIN", "to": "HL-CEREMONY-ENV-USB-TOKEN",
+         "points": [[1274, 179], [1418, 179]], "label": [1350, 111]},
+        {"element": "HL-CEREMONY-ENV-HSM-RECOVERY", "from": "HL-CEREMONY-ENV-USB-TOKEN", "to": "HL-CEREMONY-ENV-DEVICE-CUSTODY",
+         "points": [[1481, 221], [1481, 280]], "label": [1604, 262]},
+        {"element": "HL-CEREMONY-ENV-ORCA-WORKING", "from": "HL-CEREMONY-ENV-ORCA", "to": "HL-CEREMONY-ENV-WORKING",
+         "points": [[1264, 501], [1319, 501], [1319, 478], [1467, 478]], "label": [1380, 455]},
+        {"element": "HL-CEREMONY-ENV-ORCA-TRANSFER", "from": "HL-CEREMONY-ENV-ORCA", "to": "HL-CEREMONY-ENV-TRANSFER",
+         "points": [[1264, 533], [1304, 533], [1304, 578], [1467, 578]], "label": [1384, 550]},
+        {"element": "HL-CEREMONY-ENV-ORCA-BACKUP", "from": "HL-CEREMONY-ENV-ORCA", "to": "HL-CEREMONY-ENV-ROOT-BACKUP",
+         "points": [[1264, 566], [1287, 566], [1287, 678], [1467, 678]], "label": [1379, 652]}
+      ]
+    }
+  ]
+}

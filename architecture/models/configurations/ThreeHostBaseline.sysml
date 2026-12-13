@@ -87,11 +87,11 @@ package ThreeHostBaseline {
                 :>> ThreeMemberKaas::memberC;
         }
         part 'Control KaaS' : ThreeMemberKaas :>> HomelabLogicalArchitecture::Homelab::'Control KaaS' {
-            part <'HL-CONTROL-MEMBER-A'> memberA : HomelabLogicalArchitecture::ClusterControlPlaneMember
+            part <'HL-CONTROL-MEMBER-A'> memberA : ControlKaasTalosReference::StarterSignedControlMemberA
                 :>> ThreeMemberKaas::memberA;
-            part <'HL-CONTROL-MEMBER-B'> memberB : HomelabLogicalArchitecture::ClusterControlPlaneMember
+            part <'HL-CONTROL-MEMBER-B'> memberB : ControlKaasTalosReference::StarterSignedControlMemberB
                 :>> ThreeMemberKaas::memberB;
-            part <'HL-CONTROL-MEMBER-C'> memberC : HomelabLogicalArchitecture::ClusterControlPlaneMember
+            part <'HL-CONTROL-MEMBER-C'> memberC : ControlKaasTalosReference::StarterSignedControlMemberC
                 :>> ThreeMemberKaas::memberC;
         }
         part Hardware : HomelabLogicalArchitecture::HardwarePlatform :>> HomelabLogicalArchitecture::Homelab::Hardware {

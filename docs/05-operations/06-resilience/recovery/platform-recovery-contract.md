@@ -9,6 +9,31 @@ when validating restored state. Keep the sequence for the operator's recovery or
 
 <a id="figure-automated-platform-recovery"></a>
 
+The model-derived [authorized restore inputs](../../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg) show scoped writer and compatible-copy dependencies. The sequence below retains the approval and retry order.
+
+
+<a id="reference-run-an-accepted-platform-recovery-plan"></a>
+
+```mermaid
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px","lineColor":"#627581","edgeLabelBackground":"#f8fafc"},"flowchart":{"nodeSpacing":16,"rankSpacing":16,"padding":10}}}%%
+flowchart LR
+  Custody["Accepted custody<br/>Revisions / keys<br/>Artifact locks"] --> Clean["Clean IaC<br/>Templates / Talos<br/>Paused Flux"]
+  Clean --> Restore["Native recovery<br/>Data / execution fences<br/>Content checks"]
+  Restore --> Operate["Controlled resumption<br/>Git ownership<br/>Services / NICs"]
+  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
+  classDef custody fill:#fff2d1,stroke:#926820,color:#584013
+  classDef action fill:#fcebdc,stroke:#a16c43,color:#5b3921
+  class Custody custody
+  class Clean,Restore,Operate action
+```
+
+*Figure. The accepted-plan automation reconstructs clean clusters on surviving Proxmox, restores
+selected native datasets and verifies normal service before network cutover. The separate
+[complete-host-loss procedure](platform.md) establishes the host and bootstrap foundation.*
+
+<details>
+<summary>SkyView design view</summary>
+
 [![The approved tier writer restores the isolated target using the accepted recovery set](../../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg)](../../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg)
 
 *Figure: The approved writer receives the retained recovery set and independently custodied inputs
@@ -16,23 +41,18 @@ before initiating the isolated restore.*
 In SkyView, open [RecoveryAccessArchitecture.sysml](../../../../architecture/models/resilience/RecoveryAccessArchitecture.sysml)
 and select **Recovery | Authorized restore inputs**.
 
-The workflow below covers the approval and retry order.
+[![The accepted plan, isolated restore, approved tier writer, and checks that gate production networking](../../../../architecture/generated/resilience/PlatformRecoveryCutover.svg)](../../../../architecture/generated/resilience/PlatformRecoveryCutover.svg)
 
-<a id="reference-run-an-accepted-platform-recovery-plan"></a>
+**Design view.** The recovery runner checks the exact plan and prepares four separate
+recovery fences. The selected cluster verifies restored products using current native Job
+identities and resumes only its approved Git and Flux scope. The runner reconnects selected
+Proxmox interfaces only after operating health and repeated content and access checks pass.
+It then restores the selected guests’ original HA supervision and records the cutover.
+In SkyView, open [PlatformRecoveryCutover.sysml](../../../../architecture/models/resilience/PlatformRecoveryCutover.sysml)
+and select **Recovery | Verified restore and controlled cutover**.
 
-| Scope | Named elements |
-| --- | --- |
-| Ungrouped | Accepted custody · Revisions / keys · Artifact locks<br>Clean IaC · Templates / Talos · Paused Flux<br>Native recovery · Data / execution fences · Content checks<br>Controlled resumption · Git ownership · Services / NICs |
+</details>
 
-| From | Relationship | To |
-| --- | --- | --- |
-| Accepted custody · Revisions / keys · Artifact locks | → | Clean IaC · Templates / Talos · Paused Flux |
-| Clean IaC · Templates / Talos · Paused Flux | → | Native recovery · Data / execution fences · Content checks |
-| Native recovery · Data / execution fences · Content checks | → | Controlled resumption · Git ownership · Services / NICs |
-
-*Figure. The accepted-plan automation reconstructs clean clusters on surviving Proxmox, restores
-selected native datasets and verifies normal service before network cutover. The separate
-[complete-host-loss procedure](platform.md) establishes the host and bootstrap foundation.*
 
 ## Contents
 

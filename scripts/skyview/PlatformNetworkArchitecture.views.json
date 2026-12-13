@@ -1,0 +1,435 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "platform-reference-network-plan",
+      "title": "Shared Platform | Reference networks by protection zone",
+      "owner": ".",
+      "subject": "HL-PRODUCT-NETWORK-PLAN",
+      "presentation": true,
+      "width": 1250,
+      "height": 652,
+      "boundaries": [
+        {
+          "id": "dmz",
+          "label": "DMZ · Edge layer",
+          "kind": "group",
+          "x": 25,
+          "y": 55,
+          "width": 280,
+          "height": 565
+        },
+        {
+          "id": "services",
+          "label": "Services · Application layer",
+          "kind": "group",
+          "x": 332,
+          "y": 55,
+          "width": 280,
+          "height": 565
+        },
+        {
+          "id": "control",
+          "label": "Control · Privileged guest services",
+          "kind": "group",
+          "x": 639,
+          "y": 55,
+          "width": 280,
+          "height": 565
+        },
+        {
+          "id": "fabric",
+          "label": "Fabric · Host management and transport",
+          "kind": "group",
+          "x": 946,
+          "y": 55,
+          "width": 280,
+          "height": 565
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-NET-EXTERNAL-EDGE",
+          "x": 42,
+          "y": 103,
+          "width": 246,
+          "height": 78,
+          "parent": "dmz"
+        },
+        {
+          "element": "HL-NET-DELIVERY-EDGE",
+          "x": 42,
+          "y": 203,
+          "width": 246,
+          "height": 78,
+          "parent": "dmz"
+        },
+        {
+          "element": "HL-NET-ORDINARY-CLIENTS",
+          "x": 42,
+          "y": 303,
+          "width": 246,
+          "height": 78,
+          "parent": "dmz"
+        },
+        {
+          "element": "HL-NET-APPLICATION-ACCESS",
+          "x": 349,
+          "y": 103,
+          "width": 246,
+          "height": 78,
+          "parent": "services"
+        },
+        {
+          "element": "HL-NET-APPLICATION-SERVICES",
+          "x": 349,
+          "y": 203,
+          "width": 246,
+          "height": 78,
+          "parent": "services"
+        },
+        {
+          "element": "HL-NET-OBSERVABILITY",
+          "x": 349,
+          "y": 303,
+          "width": 246,
+          "height": 78,
+          "parent": "services"
+        },
+        {
+          "element": "HL-NET-LAB",
+          "x": 349,
+          "y": 403,
+          "width": 246,
+          "height": 78,
+          "parent": "services"
+        },
+        {
+          "element": "HL-NET-DIRECTORY",
+          "x": 656,
+          "y": 103,
+          "width": 246,
+          "height": 78,
+          "parent": "control"
+        },
+        {
+          "element": "HL-NET-CONTROL-CLUSTER",
+          "x": 656,
+          "y": 203,
+          "width": 246,
+          "height": 78,
+          "parent": "control"
+        },
+        {
+          "element": "HL-NET-VM-ADMINISTRATION",
+          "x": 656,
+          "y": 303,
+          "width": 246,
+          "height": 78,
+          "parent": "control"
+        },
+        {
+          "element": "HL-NET-CRYPTOGRAPHY",
+          "x": 656,
+          "y": 403,
+          "width": 246,
+          "height": 78,
+          "parent": "control"
+        },
+        {
+          "element": "HL-NET-BACKUP-ARCHIVE",
+          "x": 656,
+          "y": 503,
+          "width": 246,
+          "height": 78,
+          "parent": "control"
+        },
+        {
+          "element": "HL-NET-HOST-MANAGEMENT",
+          "x": 963,
+          "y": 103,
+          "width": 246,
+          "height": 78,
+          "parent": "fabric"
+        },
+        {
+          "element": "HL-NET-BMC",
+          "x": 963,
+          "y": 203,
+          "width": 246,
+          "height": 78,
+          "parent": "fabric"
+        },
+        {
+          "element": "HL-NET-COROSYNC",
+          "x": 963,
+          "y": 303,
+          "width": 246,
+          "height": 78,
+          "parent": "fabric"
+        },
+        {
+          "element": "HL-NET-CEPH-CLIENT",
+          "x": 963,
+          "y": 403,
+          "width": 246,
+          "height": 78,
+          "parent": "fabric"
+        },
+        {
+          "element": "HL-NET-CEPH-REPLICATION",
+          "x": 963,
+          "y": 503,
+          "width": 246,
+          "height": 78,
+          "parent": "fabric"
+        }
+      ],
+      "edges": []
+    },
+    {
+      "id": "platform-reference-attachments",
+      "title": "Shared Platform | Selected network attachments across tiers",
+      "owner": ".",
+      "subject": "HL-PRODUCT-NETWORK-PLAN",
+      "presentation": true,
+      "width": 1390,
+      "height": 638,
+      "boundaries": [
+        {
+          "id": "tier2",
+          "label": "Tier 2 · Reference deployments",
+          "kind": "tier",
+          "x": 30,
+          "y": 45,
+          "width": 326,
+          "height": 192
+        },
+        {
+          "id": "tier1",
+          "label": "Tier 1 · Reference deployments",
+          "kind": "tier",
+          "x": 30,
+          "y": 250,
+          "width": 326,
+          "height": 226
+        },
+        {
+          "id": "tier0",
+          "label": "Tier 0 · Reference deployment",
+          "kind": "tier",
+          "x": 30,
+          "y": 488,
+          "width": 326,
+          "height": 115
+        },
+        {
+          "id": "dmz",
+          "label": "DMZ · Edge layer",
+          "kind": "group",
+          "x": 618,
+          "y": 135,
+          "width": 224,
+          "height": 230
+        },
+        {
+          "id": "services",
+          "label": "Services · Application layer",
+          "kind": "group",
+          "x": 866,
+          "y": 45,
+          "width": 224,
+          "height": 431
+        },
+        {
+          "id": "control",
+          "label": "Control · Privileged guest services",
+          "kind": "group",
+          "x": 1115,
+          "y": 488,
+          "width": 245,
+          "height": 115
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-NET-REFERENCE-CACHE-PAIR",
+          "x": 48,
+          "y": 169,
+          "width": 287,
+          "height": 60,
+          "parent": "tier2"
+        },
+        {
+          "element": "HL-NET-EXTERNAL-EDGE",
+          "x": 633,
+          "y": 169,
+          "width": 194,
+          "height": 60,
+          "parent": "dmz"
+        },
+        {
+          "element": "HL-NET-REFERENCE-LAB",
+          "x": 48,
+          "y": 86,
+          "width": 287,
+          "height": 60,
+          "parent": "tier2"
+        },
+        {
+          "element": "HL-NET-LAB",
+          "x": 881,
+          "y": 86,
+          "width": 194,
+          "height": 60,
+          "parent": "services"
+        },
+        {
+          "element": "HL-NET-REFERENCE-RUNNER",
+          "x": 48,
+          "y": 287,
+          "width": 287,
+          "height": 60,
+          "parent": "tier1"
+        },
+        {
+          "element": "HL-NET-DELIVERY-EDGE",
+          "x": 633,
+          "y": 287,
+          "width": 194,
+          "height": 60,
+          "parent": "dmz"
+        },
+        {
+          "element": "HL-NET-REFERENCE-SERVICES",
+          "x": 48,
+          "y": 399,
+          "width": 287,
+          "height": 60,
+          "parent": "tier1"
+        },
+        {
+          "element": "HL-NET-APPLICATION-SERVICES",
+          "x": 881,
+          "y": 399,
+          "width": 194,
+          "height": 60,
+          "parent": "services"
+        },
+        {
+          "element": "HL-NET-REFERENCE-CONTROL",
+          "x": 48,
+          "y": 525,
+          "width": 287,
+          "height": 60,
+          "parent": "tier0"
+        },
+        {
+          "element": "HL-NET-CONTROL-CLUSTER",
+          "x": 1130,
+          "y": 525,
+          "width": 215,
+          "height": 60,
+          "parent": "control"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-NET-REFERENCE-CACHE-ATTACHMENT",
+          "from": "HL-NET-REFERENCE-CACHE-PAIR",
+          "to": "HL-NET-EXTERNAL-EDGE",
+          "points": [
+            [
+              335,
+              199
+            ],
+            [
+              633,
+              199
+            ]
+          ],
+          "label": [
+            484,
+            177
+          ]
+        },
+        {
+          "element": "HL-NET-REFERENCE-LAB-ATTACHMENT",
+          "from": "HL-NET-REFERENCE-LAB",
+          "to": "HL-NET-LAB",
+          "points": [
+            [
+              335,
+              116
+            ],
+            [
+              881,
+              116
+            ]
+          ],
+          "label": [
+            608,
+            94
+          ]
+        },
+        {
+          "element": "HL-NET-REFERENCE-RUNNER-ATTACHMENT",
+          "from": "HL-NET-REFERENCE-RUNNER",
+          "to": "HL-NET-DELIVERY-EDGE",
+          "points": [
+            [
+              335,
+              317
+            ],
+            [
+              633,
+              317
+            ]
+          ],
+          "label": [
+            484,
+            295
+          ]
+        },
+        {
+          "element": "HL-NET-REFERENCE-SERVICES-ATTACHMENT",
+          "from": "HL-NET-REFERENCE-SERVICES",
+          "to": "HL-NET-APPLICATION-SERVICES",
+          "points": [
+            [
+              335,
+              429
+            ],
+            [
+              881,
+              429
+            ]
+          ],
+          "label": [
+            608,
+            407
+          ]
+        },
+        {
+          "element": "HL-NET-REFERENCE-CONTROL-ATTACHMENT",
+          "from": "HL-NET-REFERENCE-CONTROL",
+          "to": "HL-NET-CONTROL-CLUSTER",
+          "points": [
+            [
+              335,
+              555
+            ],
+            [
+              1130,
+              555
+            ]
+          ],
+          "label": [
+            732,
+            533
+          ]
+        }
+      ]
+    }
+  ]
+}

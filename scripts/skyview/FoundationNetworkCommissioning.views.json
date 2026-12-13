@@ -1,0 +1,66 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "foundation-network-commissioning-path",
+      "title": "Foundation network | Commissioning paths",
+      "owner": ".",
+      "subject": "HL-NET-COMMISSIONING-REFERENCE",
+      "presentation": true,
+      "width": 1470,
+      "height": 570,
+      "boundaries": [
+        {"id": "tier0-network", "label": "Tier 0 · Administration and physical attachments", "kind": "tier", "x": 349, "y": 40, "width": 1097, "height": 505},
+        {"id": "ordinary-clients", "label": "Tier 2 / Edge · Ordinary clients", "kind": "group", "x": 28, "y": 385, "width": 289, "height": 128}
+      ],
+      "nodes": [
+        {"element": "HL-NET-COMMISSIONING-WORKSTATION", "x": 48, "y": 145, "width": 260, "height": 66},
+        {"element": "HL-NET-COMMISSIONING-GATEWAY", "x": 374, "y": 95, "width": 535, "height": 166, "parent": "tier0-network"},
+        {"element": "HL-NET-COMMISSIONING-UNIFI", "x": 395, "y": 165, "width": 225, "height": 65, "parent": "HL-NET-COMMISSIONING-GATEWAY"},
+        {"element": "HL-NET-COMMISSIONING-EQUIVALENT", "x": 637, "y": 165, "width": 248, "height": 65, "parent": "HL-NET-COMMISSIONING-GATEWAY"},
+        {"element": "HL-NET-COMMISSIONING-SWITCH", "x": 1107, "y": 152, "width": 310, "height": 66, "parent": "tier0-network"},
+        {"element": "HL-NET-COMMISSIONING-CLIENT-PORT", "x": 369, "y": 324, "width": 217, "height": 64, "parent": "tier0-network"},
+        {"element": "HL-NET-COMMISSIONING-AP-PORT", "x": 615, "y": 324, "width": 215, "height": 64, "parent": "tier0-network"},
+        {"element": "HL-NET-COMMISSIONING-HOST-TRUNK", "x": 1068, "y": 310, "width": 238, "height": 72, "parent": "tier0-network"},
+        {"element": "HL-NET-COMMISSIONING-CLIENT-LAN", "x": 53, "y": 432, "width": 238, "height": 62, "parent": "ordinary-clients"},
+        {"element": "HL-NET-COMMISSIONING-HOST-MGMT", "x": 926, "y": 444, "width": 226, "height": 63, "parent": "tier0-network"},
+        {"element": "HL-NET-COMMISSIONING-GUEST-ATTACHMENT", "x": 1170, "y": 444, "width": 244, "height": 63, "parent": "tier0-network"}
+      ],
+      "edges": [
+        {"element": "HL-NET-COMMISSIONING-LOCAL-ACCESS", "from": "HL-NET-COMMISSIONING-WORKSTATION", "to": "HL-NET-COMMISSIONING-GATEWAY", "points": [[308, 177], [374, 177]], "label": [262, 133]},
+        {"element": "HL-NET-COMMISSIONING-DEVICE-SETUP", "from": "HL-NET-COMMISSIONING-SWITCH", "to": "HL-NET-COMMISSIONING-GATEWAY", "points": [[1107, 185], [909, 185]], "label": [1008, 166]},
+        {"element": "HL-NET-COMMISSIONING-CLIENT-SWITCH", "from": "HL-NET-COMMISSIONING-CLIENT-PORT", "to": "HL-NET-COMMISSIONING-SWITCH", "points": [[477, 324], [477, 274], [1133, 274], [1133, 218]], "label": [580, 294]},
+        {"element": "HL-NET-COMMISSIONING-AP-SWITCH", "from": "HL-NET-COMMISSIONING-AP-PORT", "to": "HL-NET-COMMISSIONING-SWITCH", "points": [[725, 324], [725, 302], [1200, 302], [1200, 218]], "label": [946, 291]},
+        {"element": "HL-NET-COMMISSIONING-TRUNK-SWITCH", "from": "HL-NET-COMMISSIONING-HOST-TRUNK", "to": "HL-NET-COMMISSIONING-SWITCH", "points": [[1270, 310], [1270, 218]], "label": [1352, 272]},
+        {"element": "HL-NET-COMMISSIONING-CLIENT-NATIVE", "from": "HL-NET-COMMISSIONING-CLIENT-PORT", "to": "HL-NET-COMMISSIONING-CLIENT-LAN", "points": [[369, 361], [331, 361], [331, 449], [291, 449]], "label": [248, 422]},
+        {"element": "HL-NET-COMMISSIONING-WLAN-CHOICE", "from": "HL-NET-COMMISSIONING-AP-PORT", "to": "HL-NET-COMMISSIONING-CLIENT-LAN", "points": [[650, 388], [650, 480], [291, 480]], "label": [530, 465]},
+        {"element": "HL-NET-COMMISSIONING-MGMT-PATH", "from": "HL-NET-COMMISSIONING-HOST-TRUNK", "to": "HL-NET-COMMISSIONING-HOST-MGMT", "points": [[1130, 382], [1130, 417], [1038, 417], [1038, 444]], "label": [1028, 402]},
+        {"element": "HL-NET-COMMISSIONING-GUEST-PATH", "from": "HL-NET-COMMISSIONING-GUEST-ATTACHMENT", "to": "HL-NET-COMMISSIONING-HOST-TRUNK", "points": [[1283, 444], [1283, 417], [1246, 417], [1246, 382]], "label": [1338, 402]}
+      ]
+    },
+    {
+      "id": "foundation-network-commissioning-order",
+      "title": "Foundation network | Commissioning and verification order",
+      "owner": ".",
+      "subject": "FoundationNetworkCommissioning::CommissionFoundationNetwork",
+      "projection": "action-flow",
+      "presentation": true,
+      "width": 1090,
+      "height": 382,
+      "compartments": {"documentation": "show"},
+      "nodes": [
+        {"element": "FoundationNetworkCommissioning::CommissionFoundationNetwork::Establish gateway control", "x": 28, "y": 30, "width": 239, "height": 122},
+        {"element": "FoundationNetworkCommissioning::CommissionFoundationNetwork::Prepare managed devices", "x": 423, "y": 30, "width": 239, "height": 122},
+        {"element": "FoundationNetworkCommissioning::CommissionFoundationNetwork::Prepare networks and ports", "x": 818, "y": 30, "width": 239, "height": 122},
+        {"element": "FoundationNetworkCommissioning::CommissionFoundationNetwork::Assign zones and scope rules", "x": 818, "y": 225, "width": 239, "height": 122},
+        {"element": "FoundationNetworkCommissioning::CommissionFoundationNetwork::Verify and retain evidence", "x": 423, "y": 225, "width": 239, "height": 122}
+      ],
+      "edges": [
+        {"element": "FoundationNetworkCommissioning::CommissionFoundationNetwork::establishThenDevices", "from": "FoundationNetworkCommissioning::CommissionFoundationNetwork::Establish gateway control", "to": "FoundationNetworkCommissioning::CommissionFoundationNetwork::Prepare managed devices", "points": [[267, 91], [423, 91]], "label": [345, 74]},
+        {"element": "FoundationNetworkCommissioning::CommissionFoundationNetwork::devicesThenPorts", "from": "FoundationNetworkCommissioning::CommissionFoundationNetwork::Prepare managed devices", "to": "FoundationNetworkCommissioning::CommissionFoundationNetwork::Prepare networks and ports", "points": [[662, 91], [818, 91]], "label": [740, 74]},
+        {"element": "FoundationNetworkCommissioning::CommissionFoundationNetwork::portsThenPolicy", "from": "FoundationNetworkCommissioning::CommissionFoundationNetwork::Prepare networks and ports", "to": "FoundationNetworkCommissioning::CommissionFoundationNetwork::Assign zones and scope rules", "points": [[937, 152], [937, 225]], "label": [1015, 188]},
+        {"element": "FoundationNetworkCommissioning::CommissionFoundationNetwork::policyThenVerify", "from": "FoundationNetworkCommissioning::CommissionFoundationNetwork::Assign zones and scope rules", "to": "FoundationNetworkCommissioning::CommissionFoundationNetwork::Verify and retain evidence", "points": [[818, 286], [662, 286]], "label": [740, 269]}
+      ]
+    }
+  ]
+}

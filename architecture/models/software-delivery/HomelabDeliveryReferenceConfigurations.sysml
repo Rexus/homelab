@@ -1,10 +1,34 @@
 package HomelabDeliveryReferenceConfigurations {
+    private import HomelabLogicalArchitecture::KubernetesService;
+    private import HomelabCapabilityArchitecture::ReleaseOrchestration;
+    private import HomelabDeliveryIntegration::ApplicationDefinitionSource;
+    private import HomelabDeliveryIntegration::PinnedDefinitionSource;
+    private import HomelabCapabilityArchitecture::DesiredStateReconciliation;
+    private import ControlPlatformProductArchitecture::PinnedGitRepository;
+    private import ControlPlatformProductArchitecture::ControlPlatformAddon;
+    private import HomelabFoundationReference::LocalExecutionWorkspace;
+    private import PlatformBootIntegrity::VirtualTpm;
+    private import PlatformLogicalArchitecture::RetainedRecoveryInputs;
+    private import PlatformNetworkArchitecture::GuestNetworkLink;
+    private import PlatformNetworkArchitecture::GuestNetworkSegment;
+    private import PlatformProductArchitecture::ApprovedLinuxGuestTemplate;
+    private import PlatformProductArchitecture::LocalGuestDiskService;
+    private import PlatformProductArchitecture::ProxmoxVirtualization;
+    private import PlatformProductArchitecture::ProxmoxVirtualNic;
+
     doc /* Product-reference arrangements for software delivery and development. These views bind
         existing delivery roles and source contracts to named components where a guide or IaC defines
         the arrangement. Each context states its selection or scope. The arrangement does not establish
         the deployment inventory or report verification results. */
     part def IsolatedApplicationPublisher {
         doc /* The restricted release writer for the separate Tier 1 application project. */
+    }
+    part def SecretlessPromotionClientJob {
+        doc /* The selected Spinnaker Run Job account runs the promotion client in its restricted
+            namespace. Admission requires its designated service account and disallows Secret
+            volume sources and environment imports. The client presents a projected audience-
+            bound identity to the authority over verified HTTPS. Application Git and signing
+            credentials belong to the separate promotion authority. */
     }
     part def SourceClient {
         doc /* A client with scoped GitLab repository access. */
@@ -18,6 +42,34 @@ package HomelabDeliveryReferenceConfigurations {
     part def EphemeralBuildJob {
         doc /* An isolated and disposable general CI job execution. */
     }
+    port def ProtectedRunnerCredentialClient {
+        out item request : HomelabSecretAccess::SecretAccessRequest;
+        in item outcome : HomelabSecretAccess::SecretAccessOutcome;
+    }
+    port def ProtectedRunnerCredentialEndpoint {
+        in item request : HomelabSecretAccess::SecretAccessRequest;
+        out item outcome : HomelabSecretAccess::SecretAccessOutcome;
+    }
+    part def ProtectedInfrastructureRunner {
+        port scopedCredentials : ProtectedRunnerCredentialClient;
+        doc /* One serialized trusted shell executor on a protected Tier 0 VM. The protected
+            project and accepted control-plane administrators supply executable job definitions. */
+    }
+    part def InfrastructureRunnerLinuxOs specializes PlatformProductArchitecture::LinuxGuestOperatingSystem {
+        part runner : ProtectedInfrastructureRunner;
+        item workspace : LocalExecutionWorkspace;
+    }
+    part def InfrastructureRunnerVm specializes PlatformProductArchitecture::LinuxVirtualGuest,
+        PlatformLogicalArchitecture::InfrastructureControl {
+        part linux : InfrastructureRunnerLinuxOs :>> PlatformProductArchitecture::LinuxVirtualGuest::linux;
+    }
+    part def InfrastructureRunnerSystemDisk specializes PlatformProductArchitecture::VirtualGuestDisk {
+    }
+    item def InfrastructureRunnerBootBoundary specializes PlatformBootIntegrity::GuestBootBoundary {
+        ref part guest : InfrastructureRunnerVm;
+        ref part guestTpm[0..1] : VirtualTpm;
+    }
+
     part def DeliveryOperatorClient {
         doc /* An approved client of the private delivery application interface. */
     }
@@ -97,6 +149,7 @@ package HomelabDeliveryReferenceConfigurations {
                 privileged change. Tier 1 bootstrap or recovery can proceed from independent inputs
                 without Spinnaker. */
         }
+        part <'HL-DELIVERY-PROMOTION-CLIENT'> 'Secretless promotion Job' : SecretlessPromotionClientJob;
         part <'HL-DELIVERY-REFERENCE-FLUX-PROMOTION'> 'Promotion authority' : IsolatedApplicationPublisher {
             doc /* A separately credentialed writer accepts an exact authorized application change,
                 publishes the protected revision and observes reconciliation. This role has no write
@@ -110,7 +163,58 @@ package HomelabDeliveryReferenceConfigurations {
         dependency <'HL-DELIVERY-REFERENCE-FLUX-REL-PLATFORM-SOURCE'> 'Reads platform pin' from 'Tier 1 Flux' to 'tier1-platform';
         dependency <'HL-DELIVERY-REFERENCE-FLUX-REL-APPLICATION-SOURCE'> 'Reads accepted revision' from 'Tier 1 Flux' to 'tier1-applications';
         dependency <'HL-DELIVERY-REFERENCE-FLUX-REL-PROPOSAL'> 'Requests promotion' from 'Spinnaker' to 'Promotion authority';
+        dependency <'HL-DELIVERY-PROMOTION-CLIENT-JOB'> 'Runs a scoped promotion client Job'
+            from 'Spinnaker' to 'Secretless promotion Job';
+        dependency <'HL-DELIVERY-PROMOTION-CLIENT-AUTH'> 'Calls the authority over verified HTTPS'
+            from 'Secretless promotion Job' to 'Promotion authority';
         dependency <'HL-DELIVERY-REFERENCE-FLUX-REL-ACCEPTED-PUBLICATION'> 'Advances approved application revision' from 'Promotion authority' to 'tier1-applications';
+    }
+
+    part <'HL-DELIVERY-CROSS-TIER'> 'Delivery authority across tiers' {
+        doc /* The selected Tier 1 reference keeps promotion authority, approved revision
+            and application runtime ownership separate. Control reads and reconciles its own
+            independently approved source. The Tier 2 runtime is a separate scope. Any
+            integration depends on an individually approved scope and a single writer;
+            the Tier 1 reference grants no Tier 2 runtime write authority.
+            Source: docs/08-reference/capabilities/10-delivery/02-controllers.md,
+            docs/08-reference/tier-1-delivery.md and the Stage 4 Control platform model. */
+        ref part <'HL-DELIVERY-CROSS-TIER-LAB'> 'Lab KaaS'
+            : KubernetesService = HomelabLogicalArchitecture::context.homelab.'Lab KaaS';
+        ref part <'HL-DELIVERY-CROSS-TIER-COORDINATOR'> 'Spinnaker coordinator'
+            : ReleaseOrchestration = 'Tier 1 delivery authority'.'Spinnaker';
+        ref part <'HL-DELIVERY-CROSS-TIER-PROMOTION'> 'Promotion authority'
+            : IsolatedApplicationPublisher = 'Tier 1 delivery authority'.'Promotion authority';
+        ref item <'HL-DELIVERY-CROSS-TIER-APPLICATION'> 'Accepted Tier 1 app revision'
+            : ApplicationDefinitionSource = 'Tier 1 delivery authority'.'tier1-applications';
+        ref item <'HL-DELIVERY-CROSS-TIER-PLATFORM'> 'Approved Tier 1 platform pin'
+            : PinnedDefinitionSource = 'Tier 1 delivery authority'.'tier1-platform';
+        ref part <'HL-DELIVERY-CROSS-TIER-SERVICES-FLUX'> 'Tier 1 Flux'
+            : DesiredStateReconciliation = 'Tier 1 delivery authority'.'Tier 1 Flux';
+        ref part <'HL-DELIVERY-CROSS-TIER-SERVICES'> 'Services KaaS'
+            : KubernetesService = HomelabLogicalArchitecture::context.homelab.'Services KaaS';
+        ref item <'HL-DELIVERY-CROSS-TIER-CONTROL-SOURCE'> 'Approved Control commit'
+            : PinnedGitRepository =
+                ControlPlatformProductArchitecture::'Basic Control platform reference'.'Control platform add-ons'.'GitRepository / approved commit';
+        ref part <'HL-DELIVERY-CROSS-TIER-CONTROL-FLUX'> 'Independent Control Flux'
+            : ControlPlatformAddon =
+                ControlPlatformProductArchitecture::'Basic Control platform reference'.'Control platform add-ons'.'Flux controllers';
+        ref part <'HL-DELIVERY-CROSS-TIER-CONTROL'> 'Control KaaS'
+            : KubernetesService = HomelabLogicalArchitecture::context.homelab.'Control KaaS';
+
+        dependency <'HL-DELIVERY-CROSS-TIER-REQUEST'> 'Requests promotion'
+            from 'Spinnaker coordinator' to 'Promotion authority';
+        dependency <'HL-DELIVERY-CROSS-TIER-ADVANCE-APP'> 'Advances approved commit'
+            from 'Promotion authority' to 'Accepted Tier 1 app revision';
+        dependency <'HL-DELIVERY-CROSS-TIER-READ-APP'> 'Reads accepted app revision'
+            from 'Tier 1 Flux' to 'Accepted Tier 1 app revision';
+        dependency <'HL-DELIVERY-CROSS-TIER-READ-PLATFORM'> 'Reads approved platform pin'
+            from 'Tier 1 Flux' to 'Approved Tier 1 platform pin';
+        dependency <'HL-DELIVERY-CROSS-TIER-RECONCILE-SERVICES'> 'Reconciles approved Tier 1 scope'
+            from 'Tier 1 Flux' to 'Services KaaS';
+        dependency <'HL-DELIVERY-CROSS-TIER-READ-CONTROL'> 'Observes the approved Control commit'
+            from 'Independent Control Flux' to 'Approved Control commit';
+        dependency <'HL-DELIVERY-CROSS-TIER-RECONCILE-CONTROL'> 'Reconciles approved Control scope'
+            from 'Independent Control Flux' to 'Control KaaS';
     }
 
     part <'HL-DELIVERY-REFERENCE-GITLAB'> 'GitLab reference placement' {
@@ -187,19 +291,103 @@ package HomelabDeliveryReferenceConfigurations {
             doc /* Receives OCI candidates over scoped HTTPS. Candidate publication is not target
                 release acceptance. */
         }
-        part <'HL-DELIVERY-REFERENCE-CI-RUNNER'> 'iac-1 / trusted runner option' : PlatformLogicalArchitecture::InfrastructureControl {
-            doc /* Tier 0 protected execution owns its original state and uses scoped authenticated
-                secret access. Selecting this profile means explicitly trusting the relevant GitLab
-                control plane. */
+        part <'HL-DELIVERY-REFERENCE-CI-RUNNER'> 'iac-1 / trusted runner option' : InfrastructureRunnerVm {
+            part <'HL-IAC-RUNNER-OS'> 'Enterprise Linux guest OS' : InfrastructureRunnerLinuxOs
+                :>> InfrastructureRunnerVm::linux {
+                part <'HL-IAC-RUNNER-SERVICE'> 'GitLab Runner' : ProtectedInfrastructureRunner
+                    :>> InfrastructureRunnerLinuxOs::runner {
+                    port scopedCredentials : ProtectedRunnerCredentialClient
+                        :>> ProtectedInfrastructureRunner::scopedCredentials;
+                }
+                item <'HL-IAC-RUNNER-WORKSPACE'> '/srv/iac protected workspace'
+                    : LocalExecutionWorkspace :>> InfrastructureRunnerLinuxOs::workspace {
+                    doc /* The role creates an empty private workspace on the guest filesystem.
+                        A verified stopped-writer handover supplies the original inputs, lineage
+                        and resource bindings before authorized activation of the runner. */
+                }
+            }
+            part <'HL-IAC-RUNNER-NIC'> 'VirtIO NIC' : ProxmoxVirtualNic
+                :>> PlatformProductArchitecture::LinuxVirtualGuest::nic {
+                port attachment : GuestNetworkLink
+                    :>> ProxmoxVirtualNic::attachment;
+            }
+            part <'HL-IAC-RUNNER-DISK'> 'scsi0 system and workspace disk' : InfrastructureRunnerSystemDisk
+                :>> PlatformProductArchitecture::LinuxVirtualGuest::bootDisk {
+                doc Configuration /* Size comes from vm_instances["iac-1"].disk_size_gb in
+                    the Tier 0 infrastructure-runner deployment inputs, in provider GiB. */
+            }
+            part <'HL-IAC-RUNNER-VTPM'> 'Fresh guest vTPM' : VirtualTpm {
+                ref item :>> machine = 'Build execution boundaries'::'Boot boundary for iac-1';
+            }
+            ref part <'HL-IAC-RUNNER-MANAGEMENT'> 'Host management network'
+                : GuestNetworkSegment =
+                    PlatformNetworkArchitecture::'Platform network plan'.'Host management' {
+                port guests : GuestNetworkLink
+                    :>> GuestNetworkSegment::guests;
+            }
+            connection <'HL-IAC-RUNNER-MANAGEMENT-ATTACHMENT'> 'Attached to host management'
+                connect 'VirtIO NIC'.attachment to 'Host management network'.guests;
+            doc /* Optional direct trusted CI reference. The Terraform example uses a medium
+                local-storage VM with VMID 611 and the management network input. Tier 0 Ansible
+                installs the EL packages and starts only the separately accepted runner. The
+                project, transitive GitLab administrators and Vault policy require explicit
+                acceptance. Placement outside Kubernetes does not remove normal GitLab and Vault
+                dependencies. An exact guest image, host, datastore, commissioned network and
+                boot enforcement remain subject to site selection and evidence.
+                Source: tier-0/terraform/deployments/infrastructure-runner/terraform.tfvars.example,
+                tier-0/ansible/roles/infrastructure_runner and Stage 9 infrastructure-runner guide. */
         }
-        part <'HL-DELIVERY-REFERENCE-CI-VAULT'> 'Vault' : HomelabCapabilityArchitecture::SecretService {
-            doc /* Provides scoped secret access for the exact authorized infrastructure execution
-                profile. */
+        item <'HL-IAC-RUNNER-BOOT-BOUNDARY'> 'Boot boundary for iac-1' : InfrastructureRunnerBootBoundary {
+            ref part :>> guest = 'Build execution boundaries'::'iac-1 / trusted runner option';
+            ref part :>> guestTpm = 'Build execution boundaries'::'iac-1 / trusted runner option'.'Fresh guest vTPM';
+            ref part :>> execution = HomelabLogicalArchitecture::context.homelab.'Shared platform'.Hosting;
+            doc /* The fresh reference chooses guest TPM state with an approved TPM-free clone
+                source. Boot enforcement or encrypted storage needs its own qualified profile. */
+        }
+        item <'HL-IAC-RUNNER-TEMPLATE'> 'Approved Enterprise Linux clone source'
+            : ApprovedLinuxGuestTemplate;
+        ref part <'HL-IAC-RUNNER-HOSTING'> 'Proxmox virtual execution' : ProxmoxVirtualization =
+            PlatformProductArchitecture::virtualization;
+        ref part <'HL-IAC-RUNNER-STORAGE'> 'Proxmox local guest disks' : LocalGuestDiskService =
+            PlatformProductArchitecture::virtualization.'Local guest disks';
+        ref part <'HL-DELIVERY-REFERENCE-CI-VAULT'> 'Vault' : HomelabCapabilityArchitecture::SecretService =
+            HomelabLogicalArchitecture::context.homelab.Trust.Secrets {
+            port runnerCredentials : ProtectedRunnerCredentialEndpoint;
+            doc /* The reference scoped JWT policy admits only the accepted protected
+                project and verified job scope. The service returns an opaque outcome. */
         }
         part <'HL-DELIVERY-REFERENCE-CI-BOOTSTRAP'> 'Recovery workstation' : PlatformLogicalArchitecture::BootstrapExecutionHost {
             doc /* Independently retained credentials and recovery inputs enable authorized Tier 0
                 recovery without GitLab or this optional runner. */
         }
+        ref item <'HL-IAC-RUNNER-RETAINED-INPUTS'> 'Independent Tier 0 recovery inputs'
+            : RetainedRecoveryInputs =
+                HomelabFoundationReference::'Foundation bootstrap reference'.'Independent recovery inputs · Bootstrap backup / state / keys';
+        dependency <'HL-IAC-RUNNER-INDEPENDENT-RECOVERY'> 'Uses independently retained inputs'
+            from 'Recovery workstation' to 'Independent Tier 0 recovery inputs';
+        dependency <'HL-IAC-RUNNER-RECOVERY-CONTRACT'> 'Uses authorized recovery path'
+            from 'Recovery workstation' to RecoveryAccessArchitecture::'Authorized recovery path';
+        connection <'HL-IAC-RUNNER-VAULT-INTERFACE'> 'Scoped Vault HTTPS'
+            connect 'iac-1 / trusted runner option'.'Enterprise Linux guest OS'.'GitLab Runner'.scopedCredentials
+                to Vault.runnerCredentials;
+        dependency <'HL-IAC-RUNNER-CLONE'> 'Uses approved EL image'
+            from 'iac-1 / trusted runner option'::'Enterprise Linux guest OS' to 'Approved Enterprise Linux clone source';
+        dependency <'HL-IAC-RUNNER-CLONED-BOOT-DISK'> 'Copies boot contents from the approved template'
+            from 'iac-1 / trusted runner option'::'scsi0 system and workspace disk'
+            to 'Approved Enterprise Linux clone source';
+        dependency <'HL-IAC-RUNNER-VIRTUAL-EXECUTION'> 'Uses Proxmox virtual execution'
+            from 'iac-1 / trusted runner option' to 'Proxmox virtual execution';
+        dependency <'HL-IAC-RUNNER-BOOT-DISK'> 'Boots from'
+            from 'iac-1 / trusted runner option'::'Enterprise Linux guest OS'
+            to 'iac-1 / trusted runner option'::'scsi0 system and workspace disk';
+        dependency <'HL-IAC-RUNNER-LOCAL-DISK'> 'Uses local disk backing'
+            from 'iac-1 / trusted runner option'::'scsi0 system and workspace disk' to 'Proxmox local guest disks';
+        dependency <'HL-IAC-RUNNER-WORKSPACE-DISK'> 'Lives on the starter guest filesystem'
+            from 'iac-1 / trusted runner option'::'Enterprise Linux guest OS'::'/srv/iac protected workspace'
+            to 'iac-1 / trusted runner option'::'scsi0 system and workspace disk';
+        dependency <'HL-IAC-RUNNER-ORIGINAL-STATE'> 'Uses accepted original inputs and state'
+            from 'iac-1 / trusted runner option'::'Enterprise Linux guest OS'::'GitLab Runner'
+            to 'iac-1 / trusted runner option'::'Enterprise Linux guest OS'::'/srv/iac protected workspace';
         dependency <'HL-DELIVERY-REFERENCE-CI-REL-MANAGES-JOBS'> 'Creates bounded job pods' from 'gitlab-runner manager' to 'ci-jobs / job pods';
         dependency <'HL-DELIVERY-REFERENCE-CI-REL-SOURCE-POLL'> 'Polls GitLab over HTTPS' from 'gitlab-runner manager' to 'GitLab CE';
         dependency <'HL-DELIVERY-REFERENCE-CI-REL-REGISTRY-OPTION'> 'Publishes OCI candidates' from 'runner-1 / Podman option' to 'Artifact registry';
@@ -216,7 +404,7 @@ package HomelabDeliveryReferenceConfigurations {
         part <'HL-DELIVERY-REFERENCE-SPINNAKER-CLIENT'> 'Approved clients' : DeliveryOperatorClient {
             doc /* Operators use the private HTTPS application endpoint with protected identity. */
         }
-        ref part <'HL-DELIVERY-REFERENCE-SPINNAKER-SPINNAKER'> 'Spinnaker services' : HomelabCapabilityArchitecture::ReleaseOrchestration = HomelabLogicalArchitecture::context.homelab.'Software Delivery'.Release {
+        ref part <'HL-DELIVERY-REFERENCE-SPINNAKER-SPINNAKER'> 'Spinnaker services' : ReleaseOrchestration = HomelabLogicalArchitecture::context.homelab.'Software Delivery'.Release {
             doc /* Tier 1 application services retain separate runtime and control responsibilities.
                 The native starter profile uses eight deployments and seven Envoy sidecars. */
         }

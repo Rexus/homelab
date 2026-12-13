@@ -6,18 +6,47 @@ partitions through the vendor's supported client and transport.
 
 ## Components and boundaries
 
+
 <a id="reference-components-and-boundaries"></a>
 
-| Scope | Named elements |
-| --- | --- |
-| Tier 0 › Authorized online key path › Authorized service runtime | Issuer / signing service<br>Vendor client / partition identity |
-| Tier 0 › Authorized online key path › HSM Partitions | Private appliance · Selected HSM partition<br>Optional vendor HA member |
-| Tier 0 | Offline recovery custody / separate administration · Approved backups, wrapping and domain material |
-
-| From | Relationship | To |
-| --- | --- | --- |
-| Issuer / signing service | Key operation → | Vendor client / partition identity |
-| Authorized service runtime | Vendor client access → | HSM Partitions |
+```mermaid
+%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":20,"padding":10,"subGraphTitleMargin":{"top":4,"bottom":12}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
+flowchart TB
+  subgraph T0["Tier 0"]
+    direction TB
+    subgraph Connected["Authorized online key path"]
+      direction LR
+      subgraph Runtime["Authorized service runtime"]
+        direction TB
+        Consumers["Issuer / signing service"]
+        Client["Vendor client /<br/>partition identity"]
+        Consumers -->|Key operation| Client
+      end
+      subgraph Appliances["HSM Partitions"]
+        direction TB
+        H1["Private appliance<br/>Selected HSM partition"]
+        H2["Optional vendor HA member"]
+        H1 ~~~ H2
+      end
+      Runtime -->|Vendor client access| Appliances
+    end
+    Admin["Offline recovery custody / separate administration<br/>Approved backups, wrapping and domain material"]
+    Connected ~~~ Admin
+  end
+  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
+  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
+  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
+  classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
+  classDef replicas fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
+  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
+  classDef custody fill:#fff2d1,stroke:#926820,color:#584013
+  class T0 tier0
+  class Connected group
+  class Runtime runtime
+  class Appliances replicas
+  class Consumers,Client control
+  class H1,H2,Admin custody
+```
 *Figure: A service uses a vendor client to reach its authorized partition on the right.
 An optional HA member belongs to the selected vendor model; offline recovery remains separate.*
 
@@ -26,6 +55,15 @@ approved key operation; its configured client authenticates to the selected part
 Network reachability permits a connection, while client and partition policy determine
 which keys and operations it may use. Administration and recovery use separately
 controlled authority rather than the application's ordinary credentials.
+
+[![Optional network HSM issuer path, separate administration and offline recovery](../../../../architecture/generated/trust/NetworkHsmIssuerRealization.svg)](../../../../architecture/generated/trust/NetworkHsmIssuerRealization.svg)
+
+**Design view:** If selected, the existing OpenXPKI issuer uses an enrolled vendor PKCS#11
+client to reach its authorized partition on a private appliance. Routine key access,
+appliance administration and independent offline recovery have separate authority.
+Any vendor HA members require qualification on the selected product.
+In SkyView, open [NetworkHsmIssuerRealization.sysml](../../../../architecture/models/trust/NetworkHsmIssuerRealization.sysml)
+and select **Trust | Optional network HSM issuer path**.
 
 ## Contents
 

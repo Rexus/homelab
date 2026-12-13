@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1475 741" role="img" aria-labelledby="title" data-view-id="verified-publication-guest-realization">
+<title id="title">Verified Publication | Intake guest and platform backing</title>
+<metadata>renderer=skyview-svg-12; source-sha256=99c129e43dcb6d3337344b834e3a0478942e29ec79722a1be9c1010bb9df858d; view-sha256=9e70d164f12bd5952fccaf23f2b0c9fe186ce53148efa15f746e1e68803aae2d</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1475" height="741" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="verified-publication-guest" data-boundary-kind="group" data-parent=""><title>Layout annotation: Tier 1 · intake-1 guest</title>
+<rect x="307" y="28" width="809" height="553" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="711.5" y="51" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 1 · intake-1 guest</text></g>
+<g data-model="HL-VERIFIED-PUBLICATION-GUEST" data-parent="verified-publication-guest"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1</title>
+<g transform="translate(554 75)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 284 138" width="284" height="138"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1</title><rect class="diagram-card-paper" x=".75" y=".75" width="282.5" height="136.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H279.5 A3 3 0 0 1 282.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="282.5" height="136.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">intake-1</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: LinuxVirtualGuest</text><path d="M1 59 H283" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">fullClone : Boolean = true</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">qemuChannelEnabled : Boolean = true</text></svg></g></g>
+<g data-model="HL-VERIFIED-PUBLICATION-LINUX" data-parent="verified-publication-guest"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::Linux guest OS</title>
+<g transform="translate(350 261)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 257 84" width="257" height="84"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::Linux guest OS</title><rect class="diagram-card-outline" x=".75" y=".75" width="255.5" height="82.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Linux guest OS</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProxmoxLinuxGuestOperatingSystem</text></svg></g></g>
+<g data-model="HL-VERIFIED-PUBLICATION-MOUNT" data-parent="verified-publication-guest"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::Linux guest OS::XFS · /srv/intake</title>
+<g transform="translate(821 252)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 125" width="245" height="125"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::Linux guest OS::XFS · /srv/intake</title><rect class="diagram-card-paper" x=".75" y=".75" width="243.5" height="123.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H240.5 A3 3 0 0 1 243.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="243.5" height="123.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">XFS · /srv/intake</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: PublicationFilesystem</text><path d="M1 59 H244" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">filesystemType = &#34;xfs&#34;</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">mountPath = &#34;/srv/intake&#34;</text><text x="12" y="115" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">filesystemUuid : String[0..1]</text></svg></g></g>
+<g data-model="HL-VERIFIED-PUBLICATION-NIC" data-parent="verified-publication-guest"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::VirtIO NIC</title>
+<g transform="translate(331 449)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 104" width="210" height="104"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::VirtIO NIC</title><rect class="diagram-card-paper" x=".75" y=".75" width="208.5" height="102.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H205.5 A3 3 0 0 1 208.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="208.5" height="102.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">VirtIO NIC</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProxmoxVirtualNic</text><path d="M1 59 H209" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none" data-diagram-port="SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::VirtIO NIC::attachment">attachment : GuestNetworkLink</text><rect class="diagram-card-port" data-diagram-port="SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::VirtIO NIC::attachment" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::VirtIO NIC::attachment" x="204" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-VERIFIED-PUBLICATION-OS" data-parent="verified-publication-guest"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::scsi0 · OS disk</title>
+<g transform="translate(571 449)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 201 111" width="201" height="111"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::scsi0 · OS disk</title><rect class="diagram-card-paper" x=".75" y=".75" width="199.5" height="109.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H196.5 A3 3 0 0 1 199.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="199.5" height="109.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">scsi0 · OS disk</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: PublicationDisk</text><path d="M1 59 H200" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">requestedSizeGiB : Integer</text></svg></g></g>
+<g data-model="HL-VERIFIED-PUBLICATION-DATA" data-parent="verified-publication-guest"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::scsi1 · /srv/intake</title>
+<g transform="translate(814 449)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 253 111" width="253" height="111"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::scsi1 · /srv/intake</title><rect class="diagram-card-paper" x=".75" y=".75" width="251.5" height="109.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H248.5 A3 3 0 0 1 251.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="251.5" height="109.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">scsi1 · /srv/intake</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: PublicationDisk</text><path d="M1 59 H252" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">requestedSizeGiB : Integer</text></svg></g></g>
+<g data-model="HL-VERIFIED-PUBLICATION-NETWORK" data-parent=""><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::Delivery edge</title>
+<g transform="translate(25 448)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 242 103" width="242" height="103"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::Delivery edge</title><rect class="diagram-card-paper" x=".75" y=".75" width="240.5" height="101.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H237.5 A3 3 0 0 1 240.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="240.5" height="101.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Delivery edge</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: GuestNetworkSegment</text><path d="M1 59 H241" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">inputKey : String[0..1]</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">protectionZone : NetworkProtectionZone</text><rect class="diagram-card-port" data-diagram-port="SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::Delivery edge::guests" x="1" y="49" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::Delivery edge::guests" x="236" y="49" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-VERIFIED-PUBLICATION-TEMPLATE" data-parent=""><title>SoftwareIntakeProductArchitecture::Verified publication reference::Approved Linux clone source</title>
+<g transform="translate(1164 76)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 276 84" width="276" height="84"><title>SoftwareIntakeProductArchitecture::Verified publication reference::Approved Linux clone source</title><rect class="diagram-card-outline" x=".75" y=".75" width="274.5" height="82.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved Linux clone source</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ApprovedLinuxGuestTemplate</text></svg></g></g>
+<g data-model="HL-VERIFIED-PUBLICATION-BOOT-IMAGE" data-parent=""><title>SoftwareIntakeProductArchitecture::Verified publication reference::Approved Linux clone source::Approved boot image</title>
+<g transform="translate(1164 267)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 276 84" width="276" height="84"><title>SoftwareIntakeProductArchitecture::Verified publication reference::Approved Linux clone source::Approved boot image</title><rect class="diagram-card-outline" x=".75" y=".75" width="274.5" height="82.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved boot image</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ApprovedLinuxBootImage</text></svg></g></g>
+<g data-model="HL-VERIFIED-PUBLICATION-LOCAL" data-parent=""><title>SoftwareIntakeProductArchitecture::Verified publication reference::Local guest-disk provider</title>
+<g transform="translate(1164 447)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 276 94" width="276" height="94"><title>SoftwareIntakeProductArchitecture::Verified publication reference::Local guest-disk provider</title><rect class="diagram-card-outline" x=".75" y=".75" width="274.5" height="92.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Local guest-disk provider</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: LocalGuestDiskService</text></svg></g></g>
+<g data-model="HL-VERIFIED-PUBLICATION-PROXMOX" data-parent=""><title>SoftwareIntakeProductArchitecture::Verified publication reference::Proxmox virtual execution</title>
+<g transform="translate(571 638)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 318 81" width="318" height="81"><title>SoftwareIntakeProductArchitecture::Verified publication reference::Proxmox virtual execution</title><rect class="diagram-card-outline" x=".75" y=".75" width="316.5" height="79.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Proxmox virtual execution</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProxmoxVirtualization</text></svg></g></g>
+<g data-model="HL-VERIFIED-PUBLICATION-HOST" data-parent=""><title>SoftwareIntakeProductArchitecture::Verified publication reference::Selected Proxmox host</title>
+<g transform="translate(1164 638)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 276 81" width="276" height="81"><title>SoftwareIntakeProductArchitecture::Verified publication reference::Selected Proxmox host</title><rect class="diagram-card-outline" x=".75" y=".75" width="274.5" height="79.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Selected Proxmox host</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProxmoxHostRuntime[0..1]</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VERIFIED-PUBLICATION-CLONE-SOURCE" data-kind="dependency" data-from="HL-VERIFIED-PUBLICATION-GUEST" data-to="HL-VERIFIED-PUBLICATION-TEMPLATE"><title>SoftwareIntakeProductArchitecture::Verified publication reference::Provisioned as a full clone</title><polyline class="relationship-line" points="838,117 1164,117 "/>
+<text x="991" y="104" class="relationship-label">Provisioned as a full clone</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VERIFIED-PUBLICATION-CLONE-IMAGE" data-kind="dependency" data-from="HL-VERIFIED-PUBLICATION-OS" data-to="HL-VERIFIED-PUBLICATION-BOOT-IMAGE"><title>SoftwareIntakeProductArchitecture::Verified publication reference::Provisioned from approved source image</title><polyline class="relationship-line" points="772,472 785,472 785,402 1114,402 1114,315 1164,315 "/>
+<text x="970" y="395" class="relationship-label">Provisioned from approved source image</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VERIFIED-PUBLICATION-BOOT" data-kind="dependency" data-from="HL-VERIFIED-PUBLICATION-LINUX" data-to="HL-VERIFIED-PUBLICATION-OS"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::Boots from</title><polyline class="relationship-line" points="607,307 664,307 664,449 "/>
+<text x="664" y="369" class="relationship-label">Boots from</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VERIFIED-PUBLICATION-MOUNT-DISK" data-kind="dependency" data-from="HL-VERIFIED-PUBLICATION-MOUNT" data-to="HL-VERIFIED-PUBLICATION-DATA"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::Mounts the qualified scsi1 filesystem</title><polyline class="relationship-line" points="940,377 940,449 "/>
+<text x="951" y="416" class="relationship-label">Mounts the qualified scsi1 filesystem</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VERIFIED-PUBLICATION-NIC-LINK" data-kind="connection" data-from="HL-VERIFIED-PUBLICATION-NIC" data-to="HL-VERIFIED-PUBLICATION-NETWORK"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::One guest network attachment</title><polyline class="relationship-line" points="331,533 323,533 323,499.5 267,499.5 "/>
+<text x="291" y="419" class="relationship-label">One guest network attachment</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VERIFIED-PUBLICATION-SCSI0-STORE" data-kind="dependency" data-from="HL-VERIFIED-PUBLICATION-OS" data-to="HL-VERIFIED-PUBLICATION-LOCAL"><title>SoftwareIntakeProductArchitecture::Verified publication reference::Boot disk backing</title><polyline class="relationship-line" points="671,560 671,567 1152,567 1152,498 1164,498 "/>
+<path class="relationship-label-leader" d="M970 567 L970 592"/>
+<text x="970" y="604" class="relationship-label">Boot disk backing</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VERIFIED-PUBLICATION-SCSI1-STORE" data-kind="dependency" data-from="HL-VERIFIED-PUBLICATION-DATA" data-to="HL-VERIFIED-PUBLICATION-LOCAL"><title>SoftwareIntakeProductArchitecture::Verified publication reference::Data disk backing</title><polyline class="relationship-line" points="1067,485 1079,485 1079,440 1302,440 1302,447 "/>
+<path class="relationship-label-leader" d="M1117 440 L1117 433"/>
+<text x="1117" y="428" class="relationship-label">Data disk backing</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VERIFIED-PUBLICATION-EXECUTION" data-kind="dependency" data-from="HL-VERIFIED-PUBLICATION-GUEST" data-to="HL-VERIFIED-PUBLICATION-PROXMOX"><title>SoftwareIntakeProductArchitecture::Verified publication reference::Runs on the shared execution provider</title><polyline class="relationship-line" points="696,213 696,352 559,352 559,674 571,674 "/>
+<text x="457" y="625" class="relationship-label">Runs on the shared execution provider</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VERIFIED-PUBLICATION-HOST-CHOICE" data-kind="dependency" data-from="HL-VERIFIED-PUBLICATION-HOST" data-to="HL-VERIFIED-PUBLICATION-PROXMOX"><title>SoftwareIntakeProductArchitecture::Verified publication reference::Site-selected eligible runtime host</title><polyline class="relationship-line" points="1164,674 889,674 "/>
+<text x="1027" y="659" class="relationship-label">Site-selected eligible runtime host</text></g>
+</svg>

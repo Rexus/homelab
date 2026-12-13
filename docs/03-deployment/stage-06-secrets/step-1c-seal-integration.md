@@ -30,6 +30,8 @@ initialize that provider. Choose the seal before the first Vault initialization.
 
 ## Step 1: Choose the provider
 
+Follow the [independent Transit startup view](../../08-reference/capabilities/08-cryptography/06-vault-seal.md#transit-dependency) for the S2 dependency and recovery boundary.
+
 | Choice | Existing interface supplied by its custodian | IaC configuration |
 | --- | --- | --- |
 | S1: Shamir, default | Independent share custodians | Leave seal type `shamir`; perform the protected initialization/unseal ceremony |

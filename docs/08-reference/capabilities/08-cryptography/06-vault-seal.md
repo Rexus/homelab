@@ -16,17 +16,35 @@ The selected runtime can be the Tier 0 cluster or a dedicated secret-service hos
 The initial S1 reference keeps startup under custodian control without an online
 seal-provider dependency.
 
+
 <a id="reference-seal-placement"></a>
 
-| Scope | Named elements |
-| --- | --- |
-| Tier 0 › Secret Service | Secret service<br>Persistent · service state |
-| Ungrouped | Offline recovery custody · Independently held Shamir shares · and recovery records |
-
-| From | Relationship | To |
-| --- | --- | --- |
-| Secret service | Persist → | Persistent · service state |
-| Offline recovery custody · Independently held Shamir shares · and recovery records | Authorized unseal / recovery ⇢ | Secret Service |
+```mermaid
+%%{init: {"theme":"base","flowchart":{"nodeSpacing":16,"rankSpacing":20,"padding":10,"subGraphTitleMargin":{"top":4,"bottom":12}},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
+flowchart TB
+  subgraph T0["Tier 0"]
+    direction TB
+    subgraph Runtime["Secret Service"]
+      direction LR
+      B["Secret service"]
+      Data[("Persistent<br/>service state")]
+      B -->|Persist| Data
+    end
+  end
+  Custody["Offline recovery custody<br/>Independently held Shamir shares<br/>and recovery records"]
+  Custody -. Authorized unseal / recovery .-> Runtime
+  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
+  classDef tier0 fill:#c8c8c8,stroke:#707070,color:#262626
+  classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
+  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
+  classDef data fill:#eeeafa,stroke:#78639b,color:#42325d
+  classDef custody fill:#fff2d1,stroke:#926820,color:#584013
+  class T0 tier0
+  class Runtime runtime
+  class B control
+  class Data data
+  class Custody custody
+```
 *Figure: S1 retains persistent service state and separately held unseal shares. The upward dashed
 link supplies the secret service's unseal or recovery material, not an online provider connection.*
 
@@ -76,15 +94,32 @@ S2 moves routine unseal to an independent service A. The main service B uses a
 scoped credential and verified provider connection; B's ordinary secret consumers
 do not acquire that credential or direct authority over A.
 
+
 <a id="reference-transit-dependency"></a>
 
-1. **Independent Transit A → Independent Transit A** — Start and recover independently of B
-1. **Main secret service B → Main secret service B** — Load persistent state in sealed condition
-1. **Main secret service B → Independent Transit A** — Authorized seal operation over verified TLS
-1. **Independent Transit A ⇢ Main secret service B** — Operation result or explicit failure
-1. **Main secret service B → Main secret service B** — Unseal only after successful completion
+```mermaid
+sequenceDiagram
+  participant B as Main secret service B
+  participant A as Independent Transit A
+  rect rgba(57, 115, 102, 0.12)
+  A->>A: Start and recover independently of B
+  B->>B: Load persistent state in sealed condition
+  B->>A: Authorized seal operation over verified TLS
+  A-->>B: Operation result or explicit failure
+  B->>B: Unseal only after successful completion
+  end
+```
 *Figure: Under S2, B's startup request travels to A on the right and its result returns to B.
 A must already be usable through an independent startup and recovery path.*
+
+[![Starting Vault and independent Transit provider](../../../../architecture/generated/control-services/VaultTransitUnsealRealization.svg)](../../../../architecture/generated/control-services/VaultTransitUnsealRealization.svg)
+
+**Design view:** Under S2, the restarting Vault depends on an independently recoverable provider.
+It verifies the provider identity and uses a credential scoped to the named key. It unseals
+only after the matching operation succeeds. Recovery keeps the original provider key and the
+consumer's original state available separately.
+In SkyView, open [VaultTransitUnsealRealization.sysml](../../../../architecture/models/control-services/VaultTransitUnsealRealization.sysml)
+and select **Vault | Independent Transit unseal alternative**.
 
 A has a narrowly scoped purpose, audit and independent recovery. B's restart
 depends on A under S2, so A cannot depend on B's secrets or unavailable hosted platform.

@@ -1,0 +1,374 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "directory-initial-placement",
+      "title": "Availability | Illustrative directory placement before failure",
+      "owner": ".",
+      "subject": "HL-HA-DIRECTORY-INITIAL",
+      "presentation": true,
+      "width": 1100,
+      "height": 349,
+      "compartments": {
+        "documentation": "hide",
+        "ports": "hide",
+        "attributes": "hide"
+      },
+      "boundaries": [
+        {
+          "id": "initial-host-a",
+          "kind": "group",
+          "label": "Physical host slot A",
+          "x": 30,
+          "y": 32,
+          "width": 330,
+          "height": 286
+        },
+        {
+          "id": "initial-host-b",
+          "kind": "group",
+          "label": "Physical host slot B",
+          "x": 385,
+          "y": 32,
+          "width": 330,
+          "height": 286
+        },
+        {
+          "id": "initial-host-c",
+          "kind": "group",
+          "label": "Physical host slot C",
+          "x": 740,
+          "y": 32,
+          "width": 330,
+          "height": 286
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-HA-DIRECTORY-INITIAL-HOST-A",
+          "parent": "initial-host-a",
+          "x": 47,
+          "y": 84,
+          "width": 296,
+          "height": 73
+        },
+        {
+          "element": "HL-HA-DIRECTORY-INITIAL-IDM-1",
+          "parent": "initial-host-a",
+          "x": 47,
+          "y": 227,
+          "width": 296,
+          "height": 61
+        },
+        {
+          "element": "HL-HA-DIRECTORY-INITIAL-HOST-B",
+          "parent": "initial-host-b",
+          "x": 402,
+          "y": 84,
+          "width": 296,
+          "height": 73
+        },
+        {
+          "element": "HL-HA-DIRECTORY-INITIAL-IDM-2",
+          "parent": "initial-host-b",
+          "x": 402,
+          "y": 227,
+          "width": 296,
+          "height": 61
+        },
+        {
+          "element": "HL-HA-DIRECTORY-INITIAL-HOST-C",
+          "parent": "initial-host-c",
+          "x": 757,
+          "y": 84,
+          "width": 296,
+          "height": 73
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-HA-DIRECTORY-INITIAL-PRIMARY",
+          "from": "HL-HA-DIRECTORY-INITIAL-IDM-1",
+          "to": "HL-HA-DIRECTORY-INITIAL-HOST-A",
+          "points": [
+            [
+              142,
+              227
+            ],
+            [
+              142,
+              157
+            ]
+          ],
+          "label": [
+            238,
+            192
+          ]
+        },
+        {
+          "element": "HL-HA-DIRECTORY-INITIAL-REPLICA",
+          "from": "HL-HA-DIRECTORY-INITIAL-IDM-2",
+          "to": "HL-HA-DIRECTORY-INITIAL-HOST-B",
+          "points": [
+            [
+              497,
+              227
+            ],
+            [
+              497,
+              157
+            ]
+          ],
+          "label": [
+            593,
+            192
+          ]
+        }
+      ]
+    },
+    {
+      "id": "directory-post-fence-placement",
+      "title": "Availability | Illustrative directory placement after fencing",
+      "owner": ".",
+      "subject": "HL-HA-DIRECTORY-POST-FENCE",
+      "presentation": true,
+      "width": 1100,
+      "height": 411,
+      "compartments": {
+        "documentation": "hide",
+        "ports": "hide",
+        "attributes": "hide"
+      },
+      "boundaries": [
+        {
+          "id": "directory-guests",
+          "kind": "tier",
+          "label": "Tier 0 · Original directory guests in the illustrative scenario",
+          "x": 28,
+          "y": 26,
+          "width": 1044,
+          "height": 130
+        },
+        {
+          "id": "host-runtime",
+          "kind": "group",
+          "label": "Proxmox runtimes · Physical host failure domains",
+          "x": 28,
+          "y": 237,
+          "width": 1044,
+          "height": 145
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-HA-DIRECTORY-HOST-A",
+          "parent": "host-runtime",
+          "x": 54,
+          "y": 286,
+          "width": 291,
+          "height": 62
+        },
+        {
+          "element": "HL-HA-DIRECTORY-HOST-B",
+          "parent": "host-runtime",
+          "x": 403,
+          "y": 286,
+          "width": 291,
+          "height": 62
+        },
+        {
+          "element": "HL-HA-DIRECTORY-HOST-C",
+          "parent": "host-runtime",
+          "x": 752,
+          "y": 286,
+          "width": 291,
+          "height": 62
+        },
+        {
+          "element": "HL-HA-DIRECTORY-IDM-2",
+          "parent": "directory-guests",
+          "x": 403,
+          "y": 74,
+          "width": 291,
+          "height": 62
+        },
+        {
+          "element": "HL-HA-DIRECTORY-IDM-1",
+          "parent": "directory-guests",
+          "x": 752,
+          "y": 74,
+          "width": 291,
+          "height": 62
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-HA-DIRECTORY-SURVIVES",
+          "from": "HL-HA-DIRECTORY-IDM-2",
+          "to": "HL-HA-DIRECTORY-HOST-B",
+          "points": [
+            [
+              548,
+              136
+            ],
+            [
+              548,
+              286
+            ]
+          ],
+          "label": [
+            632,
+            202
+          ]
+        },
+        {
+          "element": "HL-HA-DIRECTORY-RESTARTS",
+          "from": "HL-HA-DIRECTORY-IDM-1",
+          "to": "HL-HA-DIRECTORY-HOST-C",
+          "points": [
+            [
+              897,
+              136
+            ],
+            [
+              897,
+              286
+            ]
+          ],
+          "label": [
+            978,
+            202
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cluster-ha-maintenance-acceptance",
+      "title": "Availability | Qualified HA maintenance path",
+      "owner": ".",
+      "subject": "ProxmoxHaBehavior::QualifyClusterHaMaintenancePath",
+      "projection": "action-flow",
+      "presentation": true,
+      "width": 1438,
+      "height": 246,
+      "compartments": {
+        "documentation": "show"
+      },
+      "nodes": [
+        {
+          "element": "ProxmoxHaBehavior::QualifyClusterHaMaintenancePath::Request disarm",
+          "x": 29,
+          "y": 45,
+          "width": 236,
+          "height": 145
+        },
+        {
+          "element": "ProxmoxHaBehavior::QualifyClusterHaMaintenancePath::Confirm disarm and release",
+          "x": 315,
+          "y": 45,
+          "width": 236,
+          "height": 145
+        },
+        {
+          "element": "ProxmoxHaBehavior::QualifyClusterHaMaintenancePath::Complete authorized work",
+          "x": 601,
+          "y": 45,
+          "width": 236,
+          "height": 145
+        },
+        {
+          "element": "ProxmoxHaBehavior::QualifyClusterHaMaintenancePath::Verify health and request arm",
+          "x": 887,
+          "y": 45,
+          "width": 236,
+          "height": 145
+        },
+        {
+          "element": "ProxmoxHaBehavior::QualifyClusterHaMaintenancePath::Verify armed protection",
+          "x": 1173,
+          "y": 45,
+          "width": 236,
+          "height": 145
+        }
+      ],
+      "edges": [
+        {
+          "element": "ProxmoxHaBehavior::QualifyClusterHaMaintenancePath::requestThenEntry",
+          "from": "ProxmoxHaBehavior::QualifyClusterHaMaintenancePath::Request disarm",
+          "to": "ProxmoxHaBehavior::QualifyClusterHaMaintenancePath::Confirm disarm and release",
+          "points": [
+            [
+              265,
+              117
+            ],
+            [
+              315,
+              117
+            ]
+          ],
+          "label": [
+            290,
+            32
+          ]
+        },
+        {
+          "element": "ProxmoxHaBehavior::QualifyClusterHaMaintenancePath::entryThenWork",
+          "from": "ProxmoxHaBehavior::QualifyClusterHaMaintenancePath::Confirm disarm and release",
+          "to": "ProxmoxHaBehavior::QualifyClusterHaMaintenancePath::Complete authorized work",
+          "points": [
+            [
+              551,
+              117
+            ],
+            [
+              601,
+              117
+            ]
+          ],
+          "label": [
+            576,
+            32
+          ]
+        },
+        {
+          "element": "ProxmoxHaBehavior::QualifyClusterHaMaintenancePath::workThenRearm",
+          "from": "ProxmoxHaBehavior::QualifyClusterHaMaintenancePath::Complete authorized work",
+          "to": "ProxmoxHaBehavior::QualifyClusterHaMaintenancePath::Verify health and request arm",
+          "points": [
+            [
+              837,
+              117
+            ],
+            [
+              887,
+              117
+            ]
+          ],
+          "label": [
+            862,
+            32
+          ]
+        },
+        {
+          "element": "ProxmoxHaBehavior::QualifyClusterHaMaintenancePath::rearmThenReadback",
+          "from": "ProxmoxHaBehavior::QualifyClusterHaMaintenancePath::Verify health and request arm",
+          "to": "ProxmoxHaBehavior::QualifyClusterHaMaintenancePath::Verify armed protection",
+          "points": [
+            [
+              1123,
+              117
+            ],
+            [
+              1173,
+              117
+            ]
+          ],
+          "label": [
+            1148,
+            32
+          ]
+        }
+      ]
+    }
+  ]
+}

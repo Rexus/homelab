@@ -205,15 +205,55 @@ package HomelabChangeFunctionalArchitecture {
         doc /* Apply applicable authenticity, integrity, publication and quarantine gates.
             Neither source review nor successful publication selects an authorized target release. */
     }
+    item def ReconciliationPrerequisiteFinding {
+        attribute revision : ScalarValues::String;
+        attribute scopeIdentity : ScalarValues::String;
+        attribute activeWriterIdentity : ScalarValues::String;
+        attribute scopedAuthorityAndPolicyVerified : ScalarValues::Boolean;
+        attribute declaredDependenciesReady : ScalarValues::Boolean;
+        attribute compatibleRestoreRequired : ScalarValues::Boolean;
+        attribute acceptedCompatibleRestoreObserved : ScalarValues::Boolean;
+        attribute intentionalPause : ScalarValues::Boolean;
+        doc /* Observed for the requested reconciliation scope, revision and existing writer.
+            The scope owner verifies complete prerequisite and lifecycle evidence. A caller
+            claim or controller health alone supplies no restore or readiness finding. */
+    }
     action def ReconcileAcceptedState {
         in item acceptedState : AcceptedState;
         out item outcome : ChangeOutcome;
         bind outcome.resultingState = acceptedState;
-        doc /* The one scoped ongoing writer reads accepted state and corrects drift. Gate consumers
-            on actual prerequisite readiness and compatible restored data; readiness is not release
-            authorization. Preserve intentional maintenance pauses and unrelated scopes. Source loss
-            retains accepted state, not permission to delete or select another release. Tier 0 has
-            its own independent protected reconciliation/recovery path, not Tier 1 credentials. */
+        action observePrerequisites {
+            out item readiness[0..1] : ReconciliationPrerequisiteFinding;
+            doc /* Read current desired state, declared dependency readiness, applicable restore
+                acceptance, restricted writer and deliberate pause before touching the consumer. */
+        }
+        attribute readyToApply : ScalarValues::Boolean =
+            if SequenceFunctions::size(observePrerequisites.readiness) == 1 ?
+                (observePrerequisites.readiness.scopedAuthorityAndPolicyVerified and
+                 observePrerequisites.readiness.declaredDependenciesReady and
+                 observePrerequisites.readiness.revision == acceptedState.revision and
+                 observePrerequisites.readiness.scopeIdentity == acceptedState.scopeIdentity and
+                 observePrerequisites.readiness.activeWriterIdentity == acceptedState.resourceWriterIdentity and
+                 not observePrerequisites.readiness.intentionalPause and
+                 (not observePrerequisites.readiness.compatibleRestoreRequired or
+                  observePrerequisites.readiness.acceptedCompatibleRestoreObserved)) else false;
+        action applyOrCorrectDrift {
+            doc /* The existing scoped writer may apply only the accepted revision. A separate
+                outcome check observes the actual target and service compatibility. */
+        }
+        action holdDependentConsumer {
+            doc /* Keep accepted intent and the existing scoped writer. Do not initialize empty
+                replacement data, apply a dependent change or resume paused targets. Reobserve
+                the prerequisites on a later authorized reconciliation attempt. */
+        }
+        first start;
+        then observePrerequisites;
+        then decide;
+        if readyToApply then applyOrCorrectDrift;
+        else holdDependentConsumer;
+        doc /* Observe readiness under the owning tier's accepted contract. Readiness does not
+            grant release authority. Source loss retains accepted state. Tier 0 uses its own
+            independent protected reconciliation and credential scope. */
     }
     action def CheckRetainedChangeInputs {
         in item retainedState : AcceptedState;

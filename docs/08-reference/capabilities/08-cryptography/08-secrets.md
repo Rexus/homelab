@@ -7,24 +7,39 @@ service or its login path is unavailable.
 
 <a id="figure-secrets-context"></a>
 
+![Secret access and independent recovery](../../diagrams/secrets-context.svg)
+
+The [SysML secret access contract](../../../../architecture/models/trust/HomelabSecretAccess.sysml) covers request authorization and denial. The model-derived [authorized restore inputs](../../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg) show independent input custody and the approved recovery writer.
+
+<details>
+<summary>SkyView design view</summary>
+
 [![Approved recovery writer, isolated restore target and separately held recovery inputs](../../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg)](../../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg)
 
 *Figure: Authorized recovery requires a qualified independent copy, an isolated destination, the approved writer and separately held inputs.*
 In SkyView, open [RecoveryAccessArchitecture.sysml](../../../../architecture/models/resilience/RecoveryAccessArchitecture.sysml)
 and select **Recovery | Authorized restore inputs**.
 
-<details>
-<summary>Secret access, independent audit and startup or recovery custody</summary>
-
-[Secret access and independent recovery](../../diagrams/secrets-context.svg)
-
-The [secret access contract](../../../../architecture/models/trust/HomelabSecretAccess.sysml) covers
-request authorization and denial.
-
 </details>
+
 
 *Figure: Consumers enter from the left of the policy-controlled secret runtime. Audit events flow to independent
 protected logging on the right; offline custody below the connected services supports authorized recovery.*
+
+<details>
+<summary>SkyView design view</summary>
+
+[![Scoped secret access, selected Vault state, protected audit and independent recovery inputs](../../../../architecture/generated/trust/ScopedSecretAccessAndRecovery.svg)](../../../../architecture/generated/trust/ScopedSecretAccessAndRecovery.svg)
+
+**Design view.** *Figure. A scoped consumer retrieves credentials after trust and policy checks. The native
+action also models denial and access audit. The Control KaaS Vault design keeps Raft state on per-member data
+claims, with one member shown here. Configured stdout audit is forwarded to the independent protected receiver.
+Audit-required persistent writes wait for a separate durable receipt. The approved recovery writer combines a
+compatible retained copy with independent custody inputs for isolated restore.*
+In SkyView, open [HomelabSecretAccess.sysml](../../../../architecture/models/trust/HomelabSecretAccess.sysml)
+and select **Trust | Scoped secret access and independent recovery**.
+
+</details>
 
 **Architecture:** the [Secrets deployment](../../../03-deployment/stage-06-secrets/README.md) realizes the runtime;
 [protected logging](../11-operations/01-protected-logging.md) owns audit retention.

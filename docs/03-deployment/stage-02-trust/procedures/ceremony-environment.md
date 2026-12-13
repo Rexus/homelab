@@ -5,12 +5,17 @@ administration or offline root work. Keep those sessions separate from bootstrap
 
 <a id="figure-ceremony-environments"></a>
 
-[Public image preparation, device administration and separate offline root custody](../../../08-reference/diagrams/ceremony-environment.svg)
+[![Ceremony image preparation, local administration and offline root custody](../../../../architecture/generated/trust/CeremonyEnvironmentReference.svg)](../../../../architecture/generated/trust/CeremonyEnvironmentReference.svg)
 
-**IaC / Ceremony:** `boot-1` provisions the connected `cbuild-1` builder. Its public live image supplies an
+**Design view:** `boot-1` provisions the connected public image builder. The reviewed ISO and its build records supply the tools for separate local HSM administration and offline ORCA sessions. The HSM and its independent recovery material remain separate from ORCA's encrypted working volume, public transfer medium and encrypted backup. In SkyView, open [CeremonyEnvironmentReference.sysml](../../../../architecture/models/trust/ceremony/CeremonyEnvironmentReference.sysml) and select **Trust | Ceremony environment and custody**.
+
+
+![Public image preparation, device administration and separate offline root custody](../../../08-reference/diagrams/ceremony-environment.svg)
+
+**IaC / Ceremony:** *Figure 1: `boot-1` provisions the connected `cbuild-1` builder. Its public live image supplies an
 on-demand `cadm-1` administration session and a separate ORCA session. Dashed links carry approved
 tools or controlled media transfers. ORCA's working, transfer and backup media are separate physical
-devices. The image contains no signing state or private credentials. [Builder inputs](../../../../tier-0/terraform/deployments/ceremony-build/terraform.tfvars.example).
+devices. The image contains no signing state or private credentials.* [Builder inputs](../../../../tier-0/terraform/deployments/ceremony-build/terraform.tfvars.example).
 
 **IaC:** Tier 0 [builder inputs](../../../../tier-0/terraform/deployments/ceremony-build/terraform.tfvars.example),
 [image inputs](../../../../tier-0/ansible/group_vars/ceremony_build.yml.example) and optional
@@ -30,11 +35,11 @@ can remain Rocky/AlmaLinux.
 
 ## Understand the live image
 
-[A disposable live session reopens the same retained signing state](../../../08-reference/diagrams/ceremony-live-cycle.svg)
+![A disposable live session reopens the same retained signing state](../../../08-reference/diagrams/ceremony-live-cycle.svg)
 
-**Workflow:** The accepted ISO supplies an operating system and tools. A fresh session uses
+**Workflow:** *Figure 2: The accepted ISO supplies an operating system and tools. A fresh session uses
 retained state, then shuts down; its RAM/writable overlay is discarded. The encrypted working disk,
-HSM keys and independent backups remain. [Editable figures and rendering](../../../08-reference/diagrams/trust-render.md).
+HSM keys and independent backups remain. [Editable figures and rendering](../../../08-reference/diagrams/trust-render.md).*
 
 | Component | What it does | What survives shutdown |
 | --- | --- | --- |
@@ -59,11 +64,17 @@ The root private key stays in custody; public certificates and signed CRLs are r
 
 ### Which credentials unlock what?
 
-[Disk unlock, root signing authorization and independent backup recovery](../../../08-reference/diagrams/orca-key-custody.svg)
+[![Separate custody for volume unlock, original encrypted root key and original-state recovery](../../../../architecture/generated/trust/OrcaOriginalStateCustody.svg)](../../../../architecture/generated/trust/OrcaOriginalStateCustody.svg)
 
-**Manual:** Unlocking the working disk, using the encrypted root key and restoring
+**Design view:** *Figure: The local credentials open the LUKS2 working volume. clca/OpenSSL then needs the separate root-key passphrase. A private age identity is held separately from the retained archive and opens it only in isolated recovery. The recovery copy retains the original encrypted PEM and still requires its root-key passphrase. A public age recipient can be included in the kit.*
+In SkyView, open [HomelabOfflineCertificateAuthority.sysml](../../../../architecture/models/trust/HomelabOfflineCertificateAuthority.sysml)
+and select **Trust | ORCA original-state custody**.
+
+![Disk unlock, root signing authorization and independent backup recovery](../../../08-reference/diagrams/orca-key-custody.svg)
+
+**Manual:** *Figure 3: Unlocking the working disk, using the encrypted root key and restoring
 an age-encrypted backup are separate operations. The public backup recipient may be in the image;
-the recovery identity and unlock secrets stay with independent custodians. [Unlock and recovery](orca-disk-unlock.md).
+the recovery identity and unlock secrets stay with independent custodians.* [Unlock and recovery](orca-disk-unlock.md).
 
 | Material | Current use | Keep it |
 | --- | --- | --- |

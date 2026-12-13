@@ -200,6 +200,8 @@ def copy_documentation(writer, prefix, upstream):
               "08-reference/diagrams/usb-key-service-context.svg",
               "08-reference/diagrams/signal-pipelines.svg",
               "08-reference/diagrams/kubernetes-platform.svg",
+              "08-reference/diagrams/legacy-model/SoftwareIntakeLogicalDesign.svg",
+              "08-reference/diagrams/legacy-model/SoftwareIntakeSolutionDesign.svg",
               "08-reference/diagrams/vmid-cutover.svg")
     # Reference model bundles are generated-manual assets, separate from project-owned models.
     model_assets = sorted(path for area in ("architecture", "third-party")

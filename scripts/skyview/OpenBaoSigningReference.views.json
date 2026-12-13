@@ -1,0 +1,504 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "independent-openbao-signing",
+      "title": "Trust | Independent OpenBao signing",
+      "owner": ".",
+      "subject": "HL-OPENBAO-REFERENCE",
+      "presentation": true,
+      "compartments": {
+        "attributes": "hide",
+        "documentation": "hide",
+        "ports": "hide"
+      },
+      "width": 1875,
+      "height": 1027,
+      "boundaries": [
+        {
+          "id": "tier-0",
+          "label": "Tier 0 · Independent signing service",
+          "kind": "group",
+          "x": 300,
+          "y": 54,
+          "width": 1547,
+          "height": 709
+        },
+        {
+          "id": "cryptography",
+          "label": "Cryptographic services network",
+          "kind": "group",
+          "x": 645,
+          "y": 91,
+          "width": 780,
+          "height": 657,
+          "parent": "tier-0"
+        },
+        {
+          "id": "physical-backing",
+          "label": "Proxmox execution and local storage backing",
+          "kind": "group",
+          "x": 300,
+          "y": 791,
+          "width": 1152,
+          "height": 150
+        },
+        {
+          "id": "independent-recovery",
+          "label": "Independent recovery custody",
+          "kind": "group",
+          "x": 1480,
+          "y": 791,
+          "width": 367,
+          "height": 222
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-OPENBAO-CLIENTS",
+          "x": 30,
+          "y": 178,
+          "width": 220,
+          "height": 60
+        },
+        {
+          "element": "HL-OPENBAO-ENDPOINT",
+          "x": 334,
+          "y": 162,
+          "width": 240,
+          "height": 100,
+          "parent": "tier-0",
+          "labels": [
+            {
+              "x": 12,
+              "y": 85,
+              "text": "Source identity preserved"
+            }
+          ]
+        },
+        {
+          "element": "HL-OPENBAO-REFERENCE",
+          "x": 666,
+          "y": 126,
+          "width": 739,
+          "height": 550,
+          "parent": "cryptography"
+        },
+        {
+          "element": "HL-OPENBAO-AUTHORITY",
+          "x": 1020,
+          "y": 169,
+          "width": 283,
+          "height": 63,
+          "parent": "HL-OPENBAO-REFERENCE"
+        },
+        {
+          "element": "HL-OPENBAO-NETWORK",
+          "x": 1170,
+          "y": 690,
+          "width": 230,
+          "height": 52,
+          "parent": "cryptography"
+        },
+        {
+          "element": "HL-OPENBAO-HSM-DOMAIN",
+          "x": 1510,
+          "y": 167,
+          "width": 314,
+          "height": 92,
+          "parent": "tier-0",
+          "labels": [
+            {
+              "x": 12,
+              "y": 75,
+              "text": "Approved local or remote provider"
+            }
+          ]
+        },
+        {
+          "element": "HL-OPENBAO-BAO-1",
+          "x": 735,
+          "y": 288,
+          "width": 500,
+          "height": 100,
+          "parent": "HL-OPENBAO-REFERENCE",
+          "labels": [
+            {
+              "x": 14,
+              "y": 63,
+              "text": "OpenBao + PKCS#11 client"
+            }
+          ]
+        },
+        {
+          "element": "HL-OPENBAO-RAFT-1",
+          "x": 985,
+          "y": 330,
+          "width": 235,
+          "height": 50,
+          "parent": "HL-OPENBAO-BAO-1"
+        },
+        {
+          "element": "HL-OPENBAO-BAO-2",
+          "x": 735,
+          "y": 422,
+          "width": 500,
+          "height": 100,
+          "parent": "HL-OPENBAO-REFERENCE",
+          "labels": [
+            {
+              "x": 14,
+              "y": 63,
+              "text": "OpenBao + PKCS#11 client"
+            }
+          ]
+        },
+        {
+          "element": "HL-OPENBAO-RAFT-2",
+          "x": 985,
+          "y": 464,
+          "width": 235,
+          "height": 50,
+          "parent": "HL-OPENBAO-BAO-2"
+        },
+        {
+          "element": "HL-OPENBAO-BAO-3",
+          "x": 735,
+          "y": 556,
+          "width": 500,
+          "height": 100,
+          "parent": "HL-OPENBAO-REFERENCE",
+          "labels": [
+            {
+              "x": 14,
+              "y": 63,
+              "text": "OpenBao + PKCS#11 client"
+            }
+          ]
+        },
+        {
+          "element": "HL-OPENBAO-RAFT-3",
+          "x": 985,
+          "y": 598,
+          "width": 235,
+          "height": 50,
+          "parent": "HL-OPENBAO-BAO-3"
+        },
+        {
+          "element": "HL-OPENBAO-PROXMOX",
+          "x": 681,
+          "y": 836,
+          "width": 245,
+          "height": 74,
+          "parent": "physical-backing"
+        },
+        {
+          "element": "HL-OPENBAO-LOCAL-DISKS",
+          "x": 1008,
+          "y": 836,
+          "width": 285,
+          "height": 74,
+          "parent": "physical-backing"
+        },
+        {
+          "element": "HL-OPENBAO-SNAPSHOT-REPOSITORY",
+          "x": 1510,
+          "y": 836,
+          "width": 314,
+          "height": 65,
+          "parent": "independent-recovery"
+        },
+        {
+          "element": "HL-OPENBAO-OFFLINE-CUSTODY",
+          "x": 1510,
+          "y": 932,
+          "width": 314,
+          "height": 65,
+          "parent": "independent-recovery"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-OPENBAO-ROUTE-1",
+          "from": "HL-OPENBAO-ENDPOINT",
+          "to": "HL-OPENBAO-BAO-1",
+          "points": [
+            [
+              574,
+              188
+            ],
+            [
+              638,
+              188
+            ],
+            [
+              638,
+              313
+            ],
+            [
+              735,
+              313
+            ]
+          ],
+          "label": [
+            560,
+            274
+          ]
+        },
+        {
+          "element": "HL-OPENBAO-NIC-1",
+          "from": "HL-OPENBAO-BAO-1",
+          "to": "HL-OPENBAO-NETWORK",
+          "points": [
+            [
+              1235,
+              323
+            ],
+            [
+              1350,
+              323
+            ],
+            [
+              1350,
+              690
+            ]
+          ],
+          "label": [
+            1177,
+            274
+          ]
+        },
+        {
+          "element": "HL-OPENBAO-ROUTE-2",
+          "from": "HL-OPENBAO-ENDPOINT",
+          "to": "HL-OPENBAO-BAO-2",
+          "points": [
+            [
+              574,
+              208
+            ],
+            [
+              618,
+              208
+            ],
+            [
+              618,
+              447
+            ],
+            [
+              735,
+              447
+            ]
+          ],
+          "label": [
+            560,
+            408
+          ]
+        },
+        {
+          "element": "HL-OPENBAO-NIC-2",
+          "from": "HL-OPENBAO-BAO-2",
+          "to": "HL-OPENBAO-NETWORK",
+          "points": [
+            [
+              1235,
+              457
+            ],
+            [
+              1325,
+              457
+            ],
+            [
+              1325,
+              690
+            ]
+          ],
+          "label": [
+            1177,
+            408
+          ]
+        },
+        {
+          "element": "HL-OPENBAO-ROUTE-3",
+          "from": "HL-OPENBAO-ENDPOINT",
+          "to": "HL-OPENBAO-BAO-3",
+          "points": [
+            [
+              574,
+              228
+            ],
+            [
+              598,
+              228
+            ],
+            [
+              598,
+              581
+            ],
+            [
+              735,
+              581
+            ]
+          ],
+          "label": [
+            560,
+            542
+          ]
+        },
+        {
+          "element": "HL-OPENBAO-NIC-3",
+          "from": "HL-OPENBAO-BAO-3",
+          "to": "HL-OPENBAO-NETWORK",
+          "points": [
+            [
+              1235,
+              591
+            ],
+            [
+              1300,
+              591
+            ],
+            [
+              1300,
+              690
+            ]
+          ],
+          "label": [
+            1177,
+            542
+          ]
+        },
+        {
+          "element": "HL-OPENBAO-API-HTTPS",
+          "from": "HL-OPENBAO-CLIENTS",
+          "to": "HL-OPENBAO-ENDPOINT",
+          "points": [
+            [
+              250,
+              208
+            ],
+            [
+              334,
+              208
+            ]
+          ],
+          "label": [
+            300,
+            149
+          ]
+        },
+        {
+          "element": "HL-OPENBAO-KEY-CALLS",
+          "from": "HL-OPENBAO-AUTHORITY",
+          "to": "HL-OPENBAO-HSM-DOMAIN",
+          "points": [
+            [
+              1303,
+              193
+            ],
+            [
+              1510,
+              193
+            ]
+          ],
+          "label": [
+            1406,
+            174
+          ]
+        },
+        {
+          "element": "HL-OPENBAO-SNAPSHOT-CUSTODY",
+          "from": "HL-OPENBAO-AUTHORITY",
+          "to": "HL-OPENBAO-SNAPSHOT-REPOSITORY",
+          "points": [
+            [
+              1303,
+              218
+            ],
+            [
+              1456,
+              218
+            ],
+            [
+              1456,
+              871
+            ],
+            [
+              1510,
+              871
+            ]
+          ],
+          "label": [
+            1544,
+            568
+          ]
+        },
+        {
+          "element": "HL-OPENBAO-KEY-CUSTODY",
+          "from": "HL-OPENBAO-HSM-DOMAIN",
+          "to": "HL-OPENBAO-OFFLINE-CUSTODY",
+          "points": [
+            [
+              1824,
+              223
+            ],
+            [
+              1837,
+              223
+            ],
+            [
+              1837,
+              965
+            ],
+            [
+              1824,
+              965
+            ]
+          ],
+          "label": [
+            1699,
+            920
+          ]
+        },
+        {
+          "element": "HL-OPENBAO-PROXMOX-BACKING",
+          "from": "HL-OPENBAO-REFERENCE",
+          "to": "HL-OPENBAO-PROXMOX",
+          "points": [
+            [
+              804,
+              676
+            ],
+            [
+              804,
+              836
+            ]
+          ],
+          "label": [
+            800,
+            781
+          ]
+        },
+        {
+          "element": "HL-OPENBAO-DISK-BACKING",
+          "from": "HL-OPENBAO-REFERENCE",
+          "to": "HL-OPENBAO-LOCAL-DISKS",
+          "points": [
+            [
+              1150,
+              676
+            ],
+            [
+              1150,
+              836
+            ]
+          ],
+          "label": [
+            1141,
+            781
+          ]
+        }
+      ]
+    }
+  ]
+}

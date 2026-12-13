@@ -1237,6 +1237,860 @@
           ]
         }
       ]
+    },
+    {
+      "id": "protected-infrastructure-runner",
+      "title": "Development | Protected infrastructure runner and recovery",
+      "owner": ".",
+      "subject": "HL-DELIVERY-REFERENCE-CI-RUNNER",
+      "presentation": true,
+      "width": 1500,
+      "height": 1060,
+      "nodes": [
+        {
+          "element": "HL-DELIVERY-REFERENCE-CI-RUNNER",
+          "x": 422,
+          "y": 120,
+          "width": 620,
+          "height": 681,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-IAC-RUNNER-OS",
+          "parent": "HL-DELIVERY-REFERENCE-CI-RUNNER",
+          "x": 445,
+          "y": 196,
+          "width": 572,
+          "height": 260,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-IAC-RUNNER-SERVICE",
+          "parent": "HL-IAC-RUNNER-OS",
+          "x": 470,
+          "y": 291,
+          "width": 223,
+          "height": 100,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide"
+          }
+        },
+        {
+          "element": "HL-IAC-RUNNER-WORKSPACE",
+          "parent": "HL-IAC-RUNNER-OS",
+          "x": 740,
+          "y": 291,
+          "width": 246,
+          "height": 100,
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-IAC-RUNNER-NIC",
+          "parent": "HL-DELIVERY-REFERENCE-CI-RUNNER",
+          "x": 470,
+          "y": 527,
+          "width": 222,
+          "height": 90,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide"
+          }
+        },
+        {
+          "element": "HL-IAC-RUNNER-DISK",
+          "parent": "HL-DELIVERY-REFERENCE-CI-RUNNER",
+          "x": 740,
+          "y": 527,
+          "width": 252,
+          "height": 111,
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-IAC-RUNNER-VTPM",
+          "parent": "HL-DELIVERY-REFERENCE-CI-RUNNER",
+          "x": 470,
+          "y": 680,
+          "width": 222,
+          "height": 79,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-CI-GITLAB",
+          "x": 40,
+          "y": 175,
+          "width": 280,
+          "height": 100,
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-CI-VAULT",
+          "x": 1158,
+          "y": 313,
+          "width": 310,
+          "height": 104,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide"
+          }
+        },
+        {
+          "element": "HL-IAC-RUNNER-MANAGEMENT",
+          "x": 40,
+          "y": 509,
+          "width": 280,
+          "height": 102,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-IAC-RUNNER-TEMPLATE",
+          "x": 1158,
+          "y": 103,
+          "width": 310,
+          "height": 90,
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-IAC-RUNNER-HOSTING",
+          "x": 1158,
+          "y": 550,
+          "width": 310,
+          "height": 97,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-IAC-RUNNER-STORAGE",
+          "x": 1158,
+          "y": 710,
+          "width": 310,
+          "height": 97,
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-CI-BOOTSTRAP",
+          "x": 348,
+          "y": 905,
+          "width": 401,
+          "height": 108,
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-IAC-RUNNER-RETAINED-INPUTS",
+          "x": 908,
+          "y": 905,
+          "width": 349,
+          "height": 108,
+          "compartments": {
+            "documentation": "hide"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-DELIVERY-REFERENCE-CI-REL-PROTECTED-SOURCE",
+          "from": "HL-DELIVERY-REFERENCE-CI-RUNNER",
+          "to": "HL-DELIVERY-REFERENCE-CI-GITLAB",
+          "points": [
+            [
+              422,
+              240
+            ],
+            [
+              320,
+              240
+            ]
+          ],
+          "label": [
+            373,
+            292
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-CI-REL-TRUSTED-SECRETS",
+          "from": "HL-DELIVERY-REFERENCE-CI-RUNNER",
+          "to": "HL-DELIVERY-REFERENCE-CI-VAULT",
+          "points": [
+            [
+              1042,
+              369
+            ],
+            [
+              1158,
+              369
+            ]
+          ],
+          "label": [
+            1105,
+            300
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-IAC-RUNNER-MANAGEMENT-ATTACHMENT",
+          "from": "HL-IAC-RUNNER-NIC",
+          "to": "HL-IAC-RUNNER-MANAGEMENT",
+          "points": [
+            [
+              470,
+              553
+            ],
+            [
+              320,
+              553
+            ]
+          ],
+          "label": [
+            314,
+            655
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-IAC-RUNNER-CLONE",
+          "from": "HL-IAC-RUNNER-OS",
+          "to": "HL-IAC-RUNNER-TEMPLATE",
+          "points": [
+            [
+              1017,
+              243
+            ],
+            [
+              1082,
+              243
+            ],
+            [
+              1082,
+              149
+            ],
+            [
+              1158,
+              149
+            ]
+          ],
+          "label": [
+            1122,
+            223
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-IAC-RUNNER-VIRTUAL-EXECUTION",
+          "from": "HL-DELIVERY-REFERENCE-CI-RUNNER",
+          "to": "HL-IAC-RUNNER-HOSTING",
+          "points": [
+            [
+              1042,
+              580
+            ],
+            [
+              1158,
+              580
+            ]
+          ],
+          "label": [
+            1097,
+            523
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-IAC-RUNNER-LOCAL-DISK",
+          "from": "HL-IAC-RUNNER-DISK",
+          "to": "HL-IAC-RUNNER-STORAGE",
+          "points": [
+            [
+              992,
+              615
+            ],
+            [
+              1079,
+              615
+            ],
+            [
+              1079,
+              752
+            ],
+            [
+              1158,
+              752
+            ]
+          ],
+          "label": [
+            1131,
+            677
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-IAC-RUNNER-ORIGINAL-STATE",
+          "from": "HL-IAC-RUNNER-SERVICE",
+          "to": "HL-IAC-RUNNER-WORKSPACE",
+          "points": [
+            [
+              693,
+              344
+            ],
+            [
+              740,
+              344
+            ]
+          ],
+          "label": [
+            718,
+            266
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-IAC-RUNNER-WORKSPACE-DISK",
+          "from": "HL-IAC-RUNNER-WORKSPACE",
+          "to": "HL-IAC-RUNNER-DISK",
+          "points": [
+            [
+              866,
+              391
+            ],
+            [
+              866,
+              527
+            ]
+          ],
+          "label": [
+            890,
+            490
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-IAC-RUNNER-INDEPENDENT-RECOVERY",
+          "from": "HL-DELIVERY-REFERENCE-CI-BOOTSTRAP",
+          "to": "HL-IAC-RUNNER-RETAINED-INPUTS",
+          "points": [
+            [
+              749,
+              958
+            ],
+            [
+              908,
+              958
+            ]
+          ],
+          "label": [
+            831,
+            880
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        }
+      ]
+    },
+    {
+      "id": "delivery-cross-tier-authority",
+      "title": "Delivery | Independent reconciliation and release scope",
+      "owner": ".",
+      "subject": "HL-DELIVERY-CROSS-TIER",
+      "presentation": true,
+      "width": 1600,
+      "height": 723,
+      "compartments": {
+        "documentation": "hide",
+        "ports": "hide",
+        "attributes": "hide"
+      },
+      "boundaries": [
+        {
+          "id": "tier-2",
+          "kind": "tier",
+          "label": "Tier 2 · Separately authorized application scope",
+          "x": 28,
+          "y": 26,
+          "width": 1544,
+          "height": 116
+        },
+        {
+          "id": "tier-1",
+          "kind": "tier",
+          "label": "Tier 1 · Release coordination and service reconciliation",
+          "x": 28,
+          "y": 163,
+          "width": 1544,
+          "height": 346
+        },
+        {
+          "id": "tier-0",
+          "kind": "tier",
+          "label": "Tier 0 · Independent Control reconciliation",
+          "x": 28,
+          "y": 531,
+          "width": 1544,
+          "height": 164
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-DELIVERY-CROSS-TIER-LAB",
+          "parent": "tier-2",
+          "x": 1315,
+          "y": 65,
+          "width": 227,
+          "height": 52
+        },
+        {
+          "element": "HL-DELIVERY-CROSS-TIER-COORDINATOR",
+          "parent": "tier-1",
+          "x": 58,
+          "y": 230,
+          "width": 232,
+          "height": 74
+        },
+        {
+          "element": "HL-DELIVERY-CROSS-TIER-PROMOTION",
+          "parent": "tier-1",
+          "x": 424,
+          "y": 230,
+          "width": 218,
+          "height": 74
+        },
+        {
+          "element": "HL-DELIVERY-CROSS-TIER-APPLICATION",
+          "parent": "tier-1",
+          "x": 797,
+          "y": 230,
+          "width": 232,
+          "height": 74
+        },
+        {
+          "element": "HL-DELIVERY-CROSS-TIER-PLATFORM",
+          "parent": "tier-1",
+          "x": 797,
+          "y": 403,
+          "width": 232,
+          "height": 74
+        },
+        {
+          "element": "HL-DELIVERY-CROSS-TIER-SERVICES-FLUX",
+          "parent": "tier-1",
+          "x": 367,
+          "y": 353,
+          "width": 227,
+          "height": 74
+        },
+        {
+          "element": "HL-DELIVERY-CROSS-TIER-SERVICES",
+          "parent": "tier-1",
+          "x": 1315,
+          "y": 353,
+          "width": 227,
+          "height": 74
+        },
+        {
+          "element": "HL-DELIVERY-CROSS-TIER-CONTROL-SOURCE",
+          "parent": "tier-0",
+          "x": 58,
+          "y": 592,
+          "width": 265,
+          "height": 74
+        },
+        {
+          "element": "HL-DELIVERY-CROSS-TIER-CONTROL-FLUX",
+          "parent": "tier-0",
+          "x": 585,
+          "y": 592,
+          "width": 227,
+          "height": 74
+        },
+        {
+          "element": "HL-DELIVERY-CROSS-TIER-CONTROL",
+          "parent": "tier-0",
+          "x": 1315,
+          "y": 592,
+          "width": 227,
+          "height": 74
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-DELIVERY-CROSS-TIER-REQUEST",
+          "from": "HL-DELIVERY-CROSS-TIER-COORDINATOR",
+          "to": "HL-DELIVERY-CROSS-TIER-PROMOTION",
+          "points": [
+            [
+              290,
+              266
+            ],
+            [
+              424,
+              266
+            ]
+          ],
+          "label": [
+            357,
+            251
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-CROSS-TIER-ADVANCE-APP",
+          "from": "HL-DELIVERY-CROSS-TIER-PROMOTION",
+          "to": "HL-DELIVERY-CROSS-TIER-APPLICATION",
+          "points": [
+            [
+              642,
+              266
+            ],
+            [
+              797,
+              266
+            ]
+          ],
+          "label": [
+            720,
+            251
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-CROSS-TIER-READ-APP",
+          "from": "HL-DELIVERY-CROSS-TIER-SERVICES-FLUX",
+          "to": "HL-DELIVERY-CROSS-TIER-APPLICATION",
+          "points": [
+            [
+              594,
+              381
+            ],
+            [
+              744,
+              381
+            ],
+            [
+              744,
+              286
+            ],
+            [
+              797,
+              286
+            ]
+          ],
+          "label": [
+            667,
+            370
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-CROSS-TIER-READ-PLATFORM",
+          "from": "HL-DELIVERY-CROSS-TIER-SERVICES-FLUX",
+          "to": "HL-DELIVERY-CROSS-TIER-PLATFORM",
+          "points": [
+            [
+              594,
+              408
+            ],
+            [
+              699,
+              408
+            ],
+            [
+              699,
+              444
+            ],
+            [
+              797,
+              444
+            ]
+          ],
+          "label": [
+            690,
+            464
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-CROSS-TIER-RECONCILE-SERVICES",
+          "from": "HL-DELIVERY-CROSS-TIER-SERVICES-FLUX",
+          "to": "HL-DELIVERY-CROSS-TIER-SERVICES",
+          "points": [
+            [
+              476,
+              353
+            ],
+            [
+              476,
+              330
+            ],
+            [
+              1428,
+              330
+            ],
+            [
+              1428,
+              353
+            ]
+          ],
+          "label": [
+            1102,
+            316
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-CROSS-TIER-READ-CONTROL",
+          "from": "HL-DELIVERY-CROSS-TIER-CONTROL-FLUX",
+          "to": "HL-DELIVERY-CROSS-TIER-CONTROL-SOURCE",
+          "points": [
+            [
+              585,
+              629
+            ],
+            [
+              323,
+              629
+            ]
+          ],
+          "label": [
+            452,
+            614
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-CROSS-TIER-RECONCILE-CONTROL",
+          "from": "HL-DELIVERY-CROSS-TIER-CONTROL-FLUX",
+          "to": "HL-DELIVERY-CROSS-TIER-CONTROL",
+          "points": [
+            [
+              812,
+              629
+            ],
+            [
+              1315,
+              629
+            ]
+          ],
+          "label": [
+            1065,
+            614
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delivery-promotion-boundary",
+      "title": "Tier 1 Delivery | Promotion credential boundary",
+      "owner": ".",
+      "subject": "HL-DELIVERY-REFERENCE-FLUX",
+      "presentation": true,
+      "width": 1600,
+      "height": 650,
+      "boundaries": [
+        {
+          "id": "services",
+          "label": "Tier 1 Services KaaS  |  Selected promotion path",
+          "kind": "group",
+          "x": 30,
+          "y": 63,
+          "width": 1203,
+          "height": 545
+        },
+        {
+          "id": "client-namespace",
+          "label": "delivery-promotion",
+          "kind": "group",
+          "x": 336,
+          "y": 175,
+          "width": 320,
+          "height": 215,
+          "parent": "services"
+        },
+        {
+          "id": "authority-namespace",
+          "label": "delivery-promotion-authority",
+          "kind": "group",
+          "x": 699,
+          "y": 175,
+          "width": 330,
+          "height": 215,
+          "parent": "services"
+        },
+        {
+          "id": "git",
+          "label": "Separate application Git project",
+          "kind": "group",
+          "x": 1269,
+          "y": 230,
+          "width": 308,
+          "height": 221
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-DELIVERY-REFERENCE-FLUX-SPINNAKER",
+          "x": 58,
+          "y": 247,
+          "width": 240,
+          "height": 126,
+          "parent": "services"
+        },
+        {
+          "element": "HL-DELIVERY-PROMOTION-CLIENT",
+          "x": 356,
+          "y": 247,
+          "width": 279,
+          "height": 126,
+          "parent": "client-namespace"
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-FLUX-PROMOTION",
+          "x": 724,
+          "y": 247,
+          "width": 280,
+          "height": 126,
+          "parent": "authority-namespace"
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-FLUX-APPLICATIONS",
+          "x": 1291,
+          "y": 291,
+          "width": 264,
+          "height": 111,
+          "parent": "git"
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-FLUX-FLUX",
+          "x": 744,
+          "y": 465,
+          "width": 260,
+          "height": 116,
+          "parent": "services"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-DELIVERY-PROMOTION-CLIENT-JOB",
+          "from": "HL-DELIVERY-REFERENCE-FLUX-SPINNAKER",
+          "to": "HL-DELIVERY-PROMOTION-CLIENT",
+          "points": [
+            [
+              298,
+              302
+            ],
+            [
+              356,
+              302
+            ]
+          ],
+          "label": [
+            226,
+            224
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-PROMOTION-CLIENT-AUTH",
+          "from": "HL-DELIVERY-PROMOTION-CLIENT",
+          "to": "HL-DELIVERY-REFERENCE-FLUX-PROMOTION",
+          "points": [
+            [
+              635,
+              302
+            ],
+            [
+              724,
+              302
+            ]
+          ],
+          "label": [
+            677,
+            228
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-FLUX-REL-ACCEPTED-PUBLICATION",
+          "from": "HL-DELIVERY-REFERENCE-FLUX-PROMOTION",
+          "to": "HL-DELIVERY-REFERENCE-FLUX-APPLICATIONS",
+          "points": [
+            [
+              1004,
+              302
+            ],
+            [
+              1197,
+              302
+            ],
+            [
+              1197,
+              323
+            ],
+            [
+              1291,
+              323
+            ]
+          ],
+          "label": [
+            1134,
+            277
+          ]
+        },
+        {
+          "element": "HL-DELIVERY-REFERENCE-FLUX-REL-APPLICATION-SOURCE",
+          "from": "HL-DELIVERY-REFERENCE-FLUX-FLUX",
+          "to": "HL-DELIVERY-REFERENCE-FLUX-APPLICATIONS",
+          "points": [
+            [
+              1004,
+              520
+            ],
+            [
+              1146,
+              520
+            ],
+            [
+              1146,
+              366
+            ],
+            [
+              1291,
+              366
+            ]
+          ],
+          "label": [
+            1135,
+            493
+          ]
+        }
+      ]
     }
   ]
 }

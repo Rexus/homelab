@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1510 730" role="img" aria-labelledby="title" data-view-id="keycloak-files-backup">
+<title id="title">Control | Keycloak database file backup</title>
+<metadata>renderer=skyview-svg-12; source-sha256=3c7e7714f582913395aef111620f093f9da670a0bd2a0d3bc52ee47eb6c052e8; view-sha256=064775463c0079b0bac1d17eae3a0d58e3d4974c3754bba1c728119d009243eb</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1510" height="730" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="running-control" data-boundary-kind="group" data-parent=""><title>Layout annotation: Control KaaS · Keycloak namespace</title>
+<rect x="40" y="52" width="1425" height="480" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="752.5" y="75" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Control KaaS · Keycloak namespace</text></g>
+<g data-model="HL-KEYCLOAK-FILES" data-parent="running-control"><title>ControlApplicationsReference::Keycloak database file-mode backup</title>
+<g transform="translate(83 108)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 710 365" width="710" height="365"><title>ControlApplicationsReference::Keycloak database file-mode backup</title><rect class="diagram-card-paper" x=".75" y=".75" width="708.5" height="363.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H705.5 A3 3 0 0 1 708.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="708.5" height="363.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Keycloak database file-mode backup</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">[0..1]</text></svg></g></g>
+<g data-model="HL-KEYCLOAK-FILES-JOB" data-parent="HL-KEYCLOAK-FILES"><title>ControlApplicationsReference::Keycloak database file-mode backup::PostgreSQL backup Jobs</title>
+<g transform="translate(117 219)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 279 101" width="279" height="101"><title>ControlApplicationsReference::Keycloak database file-mode backup::PostgreSQL backup Jobs</title><rect class="diagram-card-outline" x=".75" y=".75" width="277.5" height="99.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">PostgreSQL backup Jobs</text></svg></g></g>
+<g data-model="HL-KEYCLOAK-FILES-BACKUP-CLAIM" data-parent="HL-KEYCLOAK-FILES"><title>ControlApplicationsReference::Keycloak database file-mode backup::Backup-only NFS PVC</title>
+<g transform="translate(465 339)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 286 90" width="286" height="90"><title>ControlApplicationsReference::Keycloak database file-mode backup::Backup-only NFS PVC</title><rect class="diagram-card-outline" x=".75" y=".75" width="284.5" height="88.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Backup-only NFS PVC</text></svg></g></g>
+<g data-model="HL-CTRL-APPS-KEYDB" data-parent="running-control"><title>ControlApplicationsReference::Control application reference placement::keycloak-db (PostgreSQL)</title>
+<g transform="translate(1051 220)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 102" width="340" height="102"><title>ControlApplicationsReference::Control application reference placement::keycloak-db (PostgreSQL)</title><rect class="diagram-card-outline" x=".75" y=".75" width="338.5" height="100.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">keycloak-db (PostgreSQL)</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ThreeHostBaseline::PostgreSQLTopology</text></svg></g></g>
+<g data-model="HL-KEYCLOAK-FILES-LIVE-BLOCK" data-parent="running-control"><title>ControlApplicationsReference::Keycloak database file-mode backup::Selected live block StorageClass</title>
+<g transform="translate(1051 396)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 82" width="340" height="82"><title>ControlApplicationsReference::Keycloak database file-mode backup::Selected live block StorageClass</title><rect class="diagram-card-outline" x=".75" y=".75" width="338.5" height="80.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Selected live block StorageClass</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: QualifiedBlockStorageClass</text></svg></g></g>
+<g data-model="HL-KEYCLOAK-FILES-NAS" data-parent=""><title>ControlApplicationsReference::Keycloak database file-mode backup::Independent NAS backup file area</title>
+<g transform="translate(465 606)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 89" width="352" height="89"><title>ControlApplicationsReference::Keycloak database file-mode backup::Independent NAS backup file area</title><rect class="diagram-card-outline" x=".75" y=".75" width="350.5" height="87.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independent NAS backup file area</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: PostgreSqlNasBackupArea</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-KEYCLOAK-FILES-BACKUP-SOURCE" data-kind="dependency" data-from="HL-KEYCLOAK-FILES-JOB" data-to="HL-CTRL-APPS-KEYDB"><title>ControlApplicationsReference::Requests a physical base backup over mTLS</title><polyline class="relationship-line" points="396,266 1051,266 "/>
+<path class="relationship-label-leader" d="M860 266 L860 252"/>
+<text x="860" y="247" class="relationship-label">Requests a physical base backup over mTLS</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-KEYCLOAK-FILES-COMPLETE-SET" data-kind="flow" data-from="HL-KEYCLOAK-FILES-JOB" data-to="HL-KEYCLOAK-FILES-BACKUP-CLAIM"><title>ControlApplicationsReference::Keycloak database file-mode backup::Publishes verified complete file set</title><polyline class="relationship-line" points="359,320 359,381 465,381 "/>
+<text x="232" y="368" class="relationship-label">Publishes verified complete file set · PostgreSQL backup Jobs.verifiedFiles.sets · Backup-only NFS PVC.verifiedFiles.sets</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-KEYCLOAK-FILES-NAS-BACKING" data-kind="dependency" data-from="HL-KEYCLOAK-FILES-BACKUP-CLAIM" data-to="HL-KEYCLOAK-FILES-NAS"><title>ControlApplicationsReference::Keycloak database file-mode backup::Uses commissioned NAS export</title><polyline class="relationship-line" points="600,429 600,606 "/>
+<path class="relationship-label-leader" d="M600 566.5 L626.5 566.5"/>
+<text x="731" y="570" class="relationship-label">Uses commissioned NAS export</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-KEYCLOAK-FILES-LIVE-DISK" data-kind="dependency" data-from="HL-CTRL-APPS-KEYDB" data-to="HL-KEYCLOAK-FILES-LIVE-BLOCK"><title>ControlApplicationsReference::Live database claims use qualified block storage</title><polyline class="relationship-line" points="1203,322 1203,396 "/>
+<text x="1224" y="359" class="relationship-label">Live database claims use qualified block storage</text></g>
+</svg>

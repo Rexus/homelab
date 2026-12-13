@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1950 949" role="img" aria-labelledby="title" data-view-id="keycloak-files-recovery">
+<title id="title">Control | Keycloak database file recovery</title>
+<metadata>renderer=skyview-svg-12; source-sha256=3c7e7714f582913395aef111620f093f9da670a0bd2a0d3bc52ee47eb6c052e8; view-sha256=6272227a7a3fc639f8400dbee10c21325d3a04edba73d3dc4251d72d18d83bde</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1950" height="949" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-model="HL-KEYCLOAK-FILES-RECOVERY" data-parent=""><title>ControlApplicationsReference::Isolated Keycloak backup endpoint recovery</title>
+<g transform="translate(385 154)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1045 644" width="1045" height="644"><title>ControlApplicationsReference::Isolated Keycloak backup endpoint recovery</title><rect class="diagram-card-paper" x=".75" y=".75" width="1043.5" height="642.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H1040.5 A3 3 0 0 1 1043.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="1043.5" height="642.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Isolated Keycloak backup endpoint recovery</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">[0..1]</text></svg></g></g>
+<g data-model="HL-KEYCLOAK-RECOVERY-SELECTED-SET" data-parent="HL-KEYCLOAK-FILES-RECOVERY"><title>ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Operator-selected completed set</title>
+<g transform="translate(453 230)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 339 94" width="339" height="94"><title>ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Operator-selected completed set</title><rect class="diagram-card-outline" x=".75" y=".75" width="337.5" height="92.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Operator-selected completed set</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VerifiedPostgreSqlPhysicalFileSet[1]</text></svg></g></g>
+<g data-model="HL-KEYCLOAK-RECOVERY-READ-ONLY" data-parent="HL-KEYCLOAK-FILES-RECOVERY"><title>ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Read-only recovery NAS claim</title>
+<g transform="translate(453 430)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 339 97" width="339" height="97"><title>ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Read-only recovery NAS claim</title><rect class="diagram-card-outline" x=".75" y=".75" width="337.5" height="95.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Read-only recovery NAS claim</text></svg></g></g>
+<g data-model="HL-KEYCLOAK-RECOVERY-SOURCE" data-parent="HL-KEYCLOAK-FILES-RECOVERY"><title>ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Temporary PostgreSQL Job</title>
+<g transform="translate(1041 428)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 362 100" width="362" height="100"><title>ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Temporary PostgreSQL Job</title><rect class="diagram-card-paper" x=".75" y=".75" width="360.5" height="98.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H357.5 A3 3 0 0 1 360.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="360.5" height="98.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Temporary PostgreSQL Job</text><path d="M1 44 H361" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none" data-diagram-port="ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Temporary PostgreSQL Job::recoverySource">recoverySource : PostgreSqlFilesServer</text><rect class="diagram-card-port" data-diagram-port="ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Temporary PostgreSQL Job::recoverySource" x="1" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Temporary PostgreSQL Job::recoverySource" x="356" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-KEYCLOAK-RECOVERY-STAGE" data-parent="HL-KEYCLOAK-FILES-RECOVERY"><title>ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Fresh staging block claim</title>
+<g transform="translate(1041 657)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 362 95" width="362" height="95"><title>ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Fresh staging block claim</title><rect class="diagram-card-outline" x=".75" y=".75" width="360.5" height="93.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Fresh staging block claim</text></svg></g></g>
+<g data-model="HL-KEYCLOAK-RECOVERY-TARGET" data-parent="HL-KEYCLOAK-FILES-RECOVERY"><title>ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Fresh isolated CloudNativePG cluster</title>
+<g transform="translate(1041 228)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 362 102" width="362" height="102"><title>ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Fresh isolated CloudNativePG cluster</title><rect class="diagram-card-paper" x=".75" y=".75" width="360.5" height="100.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H357.5 A3 3 0 0 1 360.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="360.5" height="100.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Fresh isolated CloudNativePG cluster</text><path d="M1 44 H361" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none" data-diagram-port="ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Fresh isolated CloudNativePG cluster::bootstrapSource">bootstrapSource : PostgreSqlFilesClient</text><rect class="diagram-card-port" data-diagram-port="ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Fresh isolated CloudNativePG cluster::bootstrapSource" x="1" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Fresh isolated CloudNativePG cluster::bootstrapSource" x="356" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-KEYCLOAK-RECOVERY-NAS" data-parent=""><title>ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Original NAS backup file area</title>
+<g transform="translate(37 428)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 101" width="296" height="101"><title>ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Original NAS backup file area</title><rect class="diagram-card-outline" x=".75" y=".75" width="294.5" height="99.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Original NAS backup file area</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: PostgreSqlNasBackupArea</text></svg></g></g>
+<g data-model="HL-KEYCLOAK-RECOVERY-BLOCK" data-parent=""><title>ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Qualified recovery block StorageClass</title>
+<g transform="translate(1537 670)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 328 97" width="328" height="97"><title>ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Qualified recovery block StorageClass</title><rect class="diagram-card-outline" x=".75" y=".75" width="326.5" height="95.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Qualified recovery block StorageClass</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: QualifiedBlockStorageClass</text></svg></g></g>
+<g data-model="HL-KEYCLOAK-RECOVERY-SECRETS" data-parent=""><title>ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Independently retained application and TLS inputs</title>
+<g transform="translate(1537 213)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 124" width="380" height="124"><title>ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Independently retained application and TLS inputs</title><rect class="diagram-card-outline" x=".75" y=".75" width="378.5" height="122.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independently retained application and TLS</text><text x="12" y="56" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">inputs</text><text x="12" y="71" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: HomelabTrustAndEvidenceContracts::RecoveryMaterial</text></svg></g></g>
+<g data-model="HL-REC-ACCESS" data-parent=""><title>RecoveryAccessArchitecture::Authorized recovery path</title>
+<g transform="translate(37 679)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 227" width="296" height="227"><title>RecoveryAccessArchitecture::Authorized recovery path</title><rect class="diagram-card-paper" x=".75" y=".75" width="294.5" height="225.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H291.5 A3 3 0 0 1 294.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="294.5" height="225.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Authorized recovery path</text></svg></g></g>
+<g data-model="HL-REC-ACCESS-WRITER" data-parent="HL-REC-ACCESS"><title>RecoveryAccessArchitecture::Authorized recovery path::Approved tier writer</title>
+<g transform="translate(58 749)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 130" width="252" height="130"><title>RecoveryAccessArchitecture::Authorized recovery path::Approved tier writer</title><rect class="diagram-card-paper" x=".75" y=".75" width="250.5" height="128.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H247.5 A3 3 0 0 1 250.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="250.5" height="128.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved tier writer</text><path d="M1 44 H251" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Tier 0, Tier 1 or Tier 2 restores its</text><text x="12" y="86" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">authorized scope, with evidence of a…</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-KEYCLOAK-RECOVERY-NAS-IMPORT" data-kind="dependency" data-from="HL-KEYCLOAK-RECOVERY-READ-ONLY" data-to="HL-KEYCLOAK-RECOVERY-NAS"><title>ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Imports accepted file area read-only</title><polyline class="relationship-line" points="502,527 502,590 178,590 178,529 "/>
+<path class="relationship-label-leader" d="M342 590 L342 576"/>
+<text x="342" y="571" class="relationship-label">Imports accepted file area read-only</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-KEYCLOAK-RECOVERY-SET-READ" data-kind="dependency" data-from="HL-KEYCLOAK-RECOVERY-SOURCE" data-to="HL-KEYCLOAK-RECOVERY-READ-ONLY"><title>ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Verifies and copies the selected complete set</title><polyline class="relationship-line" points="1041,491 792,491 "/>
+<path class="relationship-label-leader" d="M915 491 L915 475"/>
+<text x="915" y="470" class="relationship-label">Verifies and copies the selected complete set</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-KEYCLOAK-RECOVERY-VERIFY-SET" data-kind="dependency" data-from="HL-KEYCLOAK-RECOVERY-SOURCE" data-to="HL-KEYCLOAK-RECOVERY-SELECTED-SET"><title>ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Verifies the operator-selected file set</title><polyline class="relationship-line" points="1041,444 950,444 950,280 792,280 "/>
+<path class="relationship-label-leader" d="M911 280 L911 261"/>
+<text x="911" y="256" class="relationship-label">Verifies the operator-selected file set</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-KEYCLOAK-RECOVERY-STAGING" data-kind="dependency" data-from="HL-KEYCLOAK-RECOVERY-SOURCE" data-to="HL-KEYCLOAK-RECOVERY-STAGE"><title>ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Starts only from new block staging</title><polyline class="relationship-line" points="1192,528 1192,657 "/>
+<path class="relationship-label-leader" d="M1192 584.5 L1183 584.5"/>
+<text x="1065" y="588" class="relationship-label">Starts only from new block staging</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-KEYCLOAK-RECOVERY-STAGE-BLOCK" data-kind="dependency" data-from="HL-KEYCLOAK-RECOVERY-STAGE" data-to="HL-KEYCLOAK-RECOVERY-BLOCK"><title>ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Uses clean recovery block storage</title><polyline class="relationship-line" points="1403,699 1537,699 "/>
+<path class="relationship-label-leader" d="M1445 699 L1445 777"/>
+<text x="1445" y="789" class="relationship-label">Uses clean recovery block storage</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-KEYCLOAK-RECOVERY-CLONE" data-kind="connection" data-from="HL-KEYCLOAK-RECOVERY-TARGET" data-to="HL-KEYCLOAK-RECOVERY-SOURCE"><title>ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Private verified PostgreSQL bootstrap</title><polyline class="relationship-line" points="1403,297 1412,297 1412,497 1403,497 "/>
+<text x="1429" y="386" class="relationship-label">Private verified PostgreSQL bootstrap</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-KEYCLOAK-RECOVERY-TARGET-BLOCK" data-kind="dependency" data-from="HL-KEYCLOAK-RECOVERY-TARGET" data-to="HL-KEYCLOAK-RECOVERY-BLOCK"><title>ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Uses new database block claims</title><polyline class="relationship-line" points="1398,330 1398,366 1484,366 1484,636 1717,636 1717,670 "/>
+<text x="1534" y="589" class="relationship-label">Uses new database block claims</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-KEYCLOAK-RECOVERY-TRUST" data-kind="dependency" data-from="HL-KEYCLOAK-RECOVERY-TARGET" data-to="HL-KEYCLOAK-RECOVERY-SECRETS"><title>ControlApplicationsReference::Isolated Keycloak backup endpoint recovery::Uses independently retained identity and trust</title><polyline class="relationship-line" points="1403,276 1537,276 "/>
+<path class="relationship-label-leader" d="M1537 276 L1675.4692737430169 195"/>
+<text x="1690" y="190" class="relationship-label">Uses independently retained identity and trust</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-KEYCLOAK-RECOVERY-CUSTODY" data-kind="dependency" data-from="HL-KEYCLOAK-FILES-RECOVERY" data-to="HL-REC-ACCESS"><title>ControlApplicationsReference::Uses authorized recovery access contract</title><polyline class="relationship-line" points="385,731 333,731 "/>
+<path class="relationship-label-leader" d="M333 731 L182.10179640718562 656"/>
+<text x="165" y="651" class="relationship-label">Uses authorized recovery access contract</text></g>
+</svg>

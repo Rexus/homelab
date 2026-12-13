@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1960 956" role="img" aria-labelledby="title" data-view-id="orca-original-state-custody">
+<title id="title">Trust | ORCA original-state custody</title>
+<metadata>renderer=skyview-svg-12; source-sha256=a61af60335a1d6e8158945d8244571dd98c2d8c97fc2e6f119a78b4093cb5816; view-sha256=07b79c86b630ba1f9a719830bd5a3fb1034fcd7328995915814d42e2965eda8c</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1960" height="956" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-model="HL-CA-CEREMONY-ROOT" data-parent=""><title>HomelabOfflineCertificateAuthority::ceremony::Offline root CA (ORCA)</title>
+<g transform="translate(32 135)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 104" width="320" height="104"><title>HomelabOfflineCertificateAuthority::ceremony::Offline root CA (ORCA)</title><rect class="diagram-card-outline" x=".75" y=".75" width="318.5" height="102.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Offline root CA (ORCA)</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: RecoveryCustody</text></svg></g></g>
+<g data-model="HL-ORCA-CUSTODY-DESIGN" data-parent=""><title>HomelabOfflineCertificateAuthority::ORCA original-state custody</title>
+<g transform="translate(407 84)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1515 843" width="1515" height="843"><title>HomelabOfflineCertificateAuthority::ORCA original-state custody</title><rect class="diagram-card-paper" x=".75" y=".75" width="1513.5" height="841.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H1510.5 A3 3 0 0 1 1513.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="1513.5" height="841.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">ORCA original-state custody</text></svg></g></g>
+<g data-model="HL-ORCA-CUSTODY-UNLOCK-AUTHORITY" data-parent="HL-ORCA-CUSTODY-DESIGN"><title>HomelabOfflineCertificateAuthority::ORCA original-state custody::Working volume unlock authority</title>
+<g transform="translate(460 210)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 112" width="320" height="112"><title>HomelabOfflineCertificateAuthority::ORCA original-state custody::Working volume unlock authority</title><rect class="diagram-card-paper" x=".75" y=".75" width="318.5" height="110.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H315.5 A3 3 0 0 1 318.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="318.5" height="110.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Working volume unlock authority</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: WorkingVolumeUnlockAuthority</text><path d="M1 59 H319" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">LUKS2 passphrase or optional FIDO2 key with PIN and</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">touch. Passphrase fallback remains available.</text></svg></g></g>
+<g data-model="HL-ORCA-CUSTODY-SIGN-AUTHORITY" data-parent="HL-ORCA-CUSTODY-DESIGN"><title>HomelabOfflineCertificateAuthority::ORCA original-state custody::Separate root-key authority</title>
+<g transform="translate(460 416)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 112" width="320" height="112"><title>HomelabOfflineCertificateAuthority::ORCA original-state custody::Separate root-key authority</title><rect class="diagram-card-paper" x=".75" y=".75" width="318.5" height="110.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H315.5 A3 3 0 0 1 318.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="318.5" height="110.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Separate root-key authority</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: RootSigningKeyAuthority</text><path d="M1 59 H319" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Separate root PEM passphrase at the local</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">clca/OpenSSL prompt.</text></svg></g></g>
+<g data-model="HL-ORCA-CUSTODY-RESTORE-AUTHORITY" data-parent="HL-ORCA-CUSTODY-DESIGN"><title>HomelabOfflineCertificateAuthority::ORCA original-state custody::Independent archive recovery authority</title>
+<g transform="translate(460 656)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 112" width="320" height="112"><title>HomelabOfflineCertificateAuthority::ORCA original-state custody::Independent archive recovery authority</title><rect class="diagram-card-paper" x=".75" y=".75" width="318.5" height="110.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H315.5 A3 3 0 0 1 318.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="318.5" height="110.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independent archive recovery authority</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ArchiveRecoveryAuthority</text><path d="M1 59 H319" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Private age identity held separately from the</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">archive and working volume.</text></svg></g></g>
+<g data-model="HL-ORCA-CUSTODY-CONSOLE" data-parent="HL-ORCA-CUSTODY-DESIGN"><title>HomelabOfflineCertificateAuthority::ORCA original-state custody::Local ceremony console</title>
+<g transform="translate(914 210)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 345 99" width="345" height="99"><title>HomelabOfflineCertificateAuthority::ORCA original-state custody::Local ceremony console</title><rect class="diagram-card-outline" x=".75" y=".75" width="343.5" height="97.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Local ceremony console</text></svg></g></g>
+<g data-model="HL-ORCA-CUSTODY-SIGNER" data-parent="HL-ORCA-CUSTODY-DESIGN"><title>HomelabOfflineCertificateAuthority::ORCA original-state custody::Local root signing tools</title>
+<g transform="translate(914 416)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 345 99" width="345" height="99"><title>HomelabOfflineCertificateAuthority::ORCA original-state custody::Local root signing tools</title><rect class="diagram-card-outline" x=".75" y=".75" width="343.5" height="97.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Local root signing tools</text></svg></g></g>
+<g data-model="HL-ORCA-CUSTODY-RESTORE" data-parent="HL-ORCA-CUSTODY-DESIGN"><title>HomelabOfflineCertificateAuthority::ORCA original-state custody::Isolated offline restore workspace</title>
+<g transform="translate(914 648)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 345 127" width="345" height="127"><title>HomelabOfflineCertificateAuthority::ORCA original-state custody::Isolated offline restore workspace</title><rect class="diagram-card-paper" x=".75" y=".75" width="343.5" height="125.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H340.5 A3 3 0 0 1 343.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="343.5" height="125.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Isolated offline restore workspace</text><path d="M1 44 H344" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none" data-diagram-port="HomelabOfflineCertificateAuthority::ORCA original-state custody::Isolated offline restore workspace::archiveInput">archiveInput : RetainedCaArchiveInput</text><rect class="diagram-card-port" data-diagram-port="HomelabOfflineCertificateAuthority::ORCA original-state custody::Isolated offline restore workspace::archiveInput" x="1" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabOfflineCertificateAuthority::ORCA original-state custody::Isolated offline restore workspace::archiveInput" x="339" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-ORCA-CUSTODY-WORKING" data-parent="HL-ORCA-CUSTODY-DESIGN"><title>HomelabOfflineCertificateAuthority::ORCA original-state custody::Encrypted working volume</title>
+<g transform="translate(1457 179)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 377" width="410" height="377"><title>HomelabOfflineCertificateAuthority::ORCA original-state custody::Encrypted working volume</title><rect class="diagram-card-paper" x=".75" y=".75" width="408.5" height="375.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H405.5 A3 3 0 0 1 408.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="408.5" height="375.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Encrypted working volume</text></svg></g></g>
+<g data-model="HL-ORCA-CUSTODY-ROOT-KEY" data-parent="HL-ORCA-CUSTODY-WORKING"><title>HomelabOfflineCertificateAuthority::ORCA original-state custody::Encrypted working volume::Original encrypted root key</title>
+<g transform="translate(1492 418)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 335 112" width="335" height="112"><title>HomelabOfflineCertificateAuthority::ORCA original-state custody::Encrypted working volume::Original encrypted root key</title><rect class="diagram-card-paper" x=".75" y=".75" width="333.5" height="110.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H330.5 A3 3 0 0 1 333.5 3 V43.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="333.5" height="110.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Original encrypted root key</text><path d="M1 44 H334" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Original encrypted PEM retained on the mounted working</text><text x="12" y="86" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">volume.</text></svg></g></g>
+<g data-model="HL-ORCA-CUSTODY-BACKUP" data-parent="HL-ORCA-CUSTODY-DESIGN"><title>HomelabOfflineCertificateAuthority::ORCA original-state custody::Independent backup media</title>
+<g transform="translate(1457 648)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 127" width="410" height="127"><title>HomelabOfflineCertificateAuthority::ORCA original-state custody::Independent backup media</title><rect class="diagram-card-paper" x=".75" y=".75" width="408.5" height="125.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H405.5 A3 3 0 0 1 408.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="408.5" height="125.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independent backup media</text><path d="M1 44 H409" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none" data-diagram-port="HomelabOfflineCertificateAuthority::ORCA original-state custody::Independent backup media::retained">retained : RetainedCaArchiveOutput</text><rect class="diagram-card-port" data-diagram-port="HomelabOfflineCertificateAuthority::ORCA original-state custody::Independent backup media::retained" x="1" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabOfflineCertificateAuthority::ORCA original-state custody::Independent backup media::retained" x="404" y="66.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-ORCA-CUSTODY-RECOVERED" data-parent="HL-ORCA-CUSTODY-DESIGN"><title>HomelabOfflineCertificateAuthority::ORCA original-state custody::Separate encrypted restore volume</title>
+<g transform="translate(955 826)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 337 75" width="337" height="75"><title>HomelabOfflineCertificateAuthority::ORCA original-state custody::Separate encrypted restore volume</title><rect class="diagram-card-outline" x=".75" y=".75" width="335.5" height="73.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Separate encrypted restore volume</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-ORCA-CUSTODY-DETAIL" data-kind="dependency" data-from="HL-CA-CEREMONY-ROOT" data-to="HL-ORCA-CUSTODY-DESIGN"><title>HomelabOfflineCertificateAuthority::Original state and recovery custody</title><polyline class="relationship-line" points="352,185 407,185 "/>
+<path class="relationship-label-leader" d="M352 185 L223.32450331125827 252"/>
+<text x="207" y="264" class="relationship-label">Original state and recovery custody</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-ORCA-USES-DISK-AUTHORITY" data-kind="dependency" data-from="HL-ORCA-CUSTODY-CONSOLE" data-to="HL-ORCA-CUSTODY-UNLOCK-AUTHORITY"><title>HomelabOfflineCertificateAuthority::ORCA original-state custody::Requires local unlock authority</title><polyline class="relationship-line" points="914,257 780,257 "/>
+<path class="relationship-label-leader" d="M846 257 L846 198"/>
+<text x="846" y="193" class="relationship-label">Requires local unlock authority</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-ORCA-OPENS-WORKING-VOLUME" data-kind="dependency" data-from="HL-ORCA-CUSTODY-CONSOLE" data-to="HL-ORCA-CUSTODY-WORKING"><title>HomelabOfflineCertificateAuthority::ORCA original-state custody::Opens original working volume</title><polyline class="relationship-line" points="1259,257 1457,257 "/>
+<path class="relationship-label-leader" d="M1357 257 L1357 244"/>
+<text x="1357" y="239" class="relationship-label">Opens original working volume</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-ORCA-USES-ROOT-AUTHORITY" data-kind="dependency" data-from="HL-ORCA-CUSTODY-SIGNER" data-to="HL-ORCA-CUSTODY-SIGN-AUTHORITY"><title>HomelabOfflineCertificateAuthority::ORCA original-state custody::Requires separate root-key authority</title><polyline class="relationship-line" points="914,465 780,465 "/>
+<path class="relationship-label-leader" d="M849 465 L849 403"/>
+<text x="849" y="398" class="relationship-label">Requires separate root-key authority</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-ORCA-USES-ORIGINAL-ROOT-KEY" data-kind="dependency" data-from="HL-ORCA-CUSTODY-SIGNER" data-to="HL-ORCA-CUSTODY-ROOT-KEY"><title>HomelabOfflineCertificateAuthority::ORCA original-state custody::Uses original encrypted root key</title><polyline class="relationship-line" points="1259,464 1492,464 "/>
+<path class="relationship-label-leader" d="M1377 464 L1377 404"/>
+<text x="1377" y="399" class="relationship-label">Uses original encrypted root key</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-ORCA-USES-RECOVERY-AUTHORITY" data-kind="dependency" data-from="HL-ORCA-CUSTODY-RESTORE" data-to="HL-ORCA-CUSTODY-RESTORE-AUTHORITY"><title>HomelabOfflineCertificateAuthority::ORCA original-state custody::Requires independent recovery authority</title><polyline class="relationship-line" points="914,711 780,711 "/>
+<path class="relationship-label-leader" d="M842 711 L842 633"/>
+<text x="842" y="628" class="relationship-label">Requires independent recovery authority</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-ORCA-IMPORTS-COMPLETE-ARCHIVE" data-kind="flow" data-from="HL-ORCA-CUSTODY-BACKUP" data-to="HL-ORCA-CUSTODY-RESTORE"><title>HomelabOfflineCertificateAuthority::ORCA original-state custody::Reads selected encrypted archive</title><polyline class="relationship-line" points="1457,717 1449,717 1449,723 1267,723 1267,717 1259,717 "/>
+<path class="relationship-label-leader" d="M1357 723 L1357 633"/>
+<text x="1357" y="628" class="relationship-label">Reads selected encrypted archive</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-ORCA-RESTORES-ON-SEPARATE-VOLUME" data-kind="dependency" data-from="HL-ORCA-CUSTODY-RESTORE" data-to="HL-ORCA-CUSTODY-RECOVERED"><title>HomelabOfflineCertificateAuthority::ORCA original-state custody::Restores to separate encrypted storage</title><polyline class="relationship-line" points="1080,775 1080,826 "/>
+<path class="relationship-label-leader" d="M1080 792.5 L1146 792.5"/>
+<text x="1280" y="796" class="relationship-label">Restores to separate encrypted storage</text></g>
+</svg>

@@ -1,0 +1,389 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "vmid-full-clone-cutover",
+      "title": "Platform | VMID full-clone cutover",
+      "owner": ".",
+      "subject": "HL-VMID-CUTOVER",
+      "presentation": true,
+      "width": 1820,
+      "height": 1070,
+      "nodes": [
+        {
+          "element": "HL-VMID-CUTOVER",
+          "x": 38,
+          "y": 64,
+          "width": 1740,
+          "height": 970,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-VMID-RECORDED-NICS",
+          "x": 696,
+          "y": 155,
+          "width": 375,
+          "height": 102,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          },
+          "parent": "HL-VMID-CUTOVER"
+        },
+        {
+          "element": "HL-VMID-PREBOOT-CHECKS",
+          "x": 1270,
+          "y": 148,
+          "width": 435,
+          "height": 115,
+          "compartments": {
+            "documentation": "show",
+            "ports": "hide",
+            "attributes": "hide"
+          },
+          "parent": "HL-VMID-CUTOVER"
+        },
+        {
+          "element": "HL-VMID-ORIGINAL-VM",
+          "x": 149,
+          "y": 344,
+          "width": 449,
+          "height": 326,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          },
+          "parent": "HL-VMID-CUTOVER"
+        },
+        {
+          "element": "HL-VMID-ORIGINAL-DISKS",
+          "x": 214,
+          "y": 523,
+          "width": 310,
+          "height": 92,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          },
+          "parent": "HL-VMID-ORIGINAL-VM"
+        },
+        {
+          "element": "HL-VMID-REPLACEMENT-VM",
+          "x": 1162,
+          "y": 344,
+          "width": 512,
+          "height": 326,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          },
+          "parent": "HL-VMID-CUTOVER"
+        },
+        {
+          "element": "HL-VMID-COPIED-DISKS",
+          "x": 1231,
+          "y": 523,
+          "width": 352,
+          "height": 92,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          },
+          "parent": "HL-VMID-REPLACEMENT-VM"
+        },
+        {
+          "element": "HL-VMID-BOOT-STATE",
+          "x": 697,
+          "y": 344,
+          "width": 365,
+          "height": 100,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          },
+          "parent": "HL-VMID-CUTOVER"
+        },
+        {
+          "element": "HL-VMID-OWNER-HANDOFF",
+          "x": 1180,
+          "y": 785,
+          "width": 480,
+          "height": 120,
+          "compartments": {
+            "documentation": "show",
+            "ports": "hide",
+            "attributes": "hide"
+          },
+          "parent": "HL-VMID-CUTOVER"
+        },
+        {
+          "element": "HL-VMID-ORIGINAL-HOST",
+          "x": 671,
+          "y": 746,
+          "width": 446,
+          "height": 118,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          },
+          "parent": "HL-VMID-CUTOVER"
+        },
+        {
+          "element": "HL-VMID-PHYSICAL-SERVER",
+          "x": 671,
+          "y": 924,
+          "width": 446,
+          "height": 82,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          },
+          "parent": "HL-VMID-CUTOVER"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-VMID-RECORD-ORIGINAL-NICS",
+          "from": "HL-VMID-RECORDED-NICS",
+          "to": "HL-VMID-ORIGINAL-VM",
+          "points": [
+            [
+              696,
+              196
+            ],
+            [
+              674,
+              196
+            ],
+            [
+              674,
+              307
+            ],
+            [
+              379,
+              307
+            ],
+            [
+              379,
+              344
+            ]
+          ],
+          "label": [
+            529,
+            284
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-VMID-REAPPLY-NICS",
+          "from": "HL-VMID-REPLACEMENT-VM",
+          "to": "HL-VMID-RECORDED-NICS",
+          "points": [
+            [
+              1190,
+              344
+            ],
+            [
+              1190,
+              294
+            ],
+            [
+              1103,
+              294
+            ],
+            [
+              1103,
+              212
+            ],
+            [
+              1071,
+              212
+            ]
+          ],
+          "label": [
+            1153,
+            281
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-VMID-USES-START-GATE",
+          "from": "HL-VMID-REPLACEMENT-VM",
+          "to": "HL-VMID-PREBOOT-CHECKS",
+          "points": [
+            [
+              1483,
+              344
+            ],
+            [
+              1483,
+              263
+            ]
+          ],
+          "label": [
+            1510,
+            303
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-VMID-COPY-DISKS",
+          "from": "HL-VMID-COPIED-DISKS",
+          "to": "HL-VMID-ORIGINAL-DISKS",
+          "points": [
+            [
+              1231,
+              567
+            ],
+            [
+              524,
+              567
+            ]
+          ],
+          "label": [
+            872,
+            539
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-VMID-PRESERVE-BOOT",
+          "from": "HL-VMID-REPLACEMENT-VM",
+          "to": "HL-VMID-BOOT-STATE",
+          "points": [
+            [
+              1162,
+              404
+            ],
+            [
+              1062,
+              404
+            ]
+          ],
+          "label": [
+            1012,
+            469
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-VMID-VERIFY-REPLACEMENT",
+          "from": "HL-VMID-OWNER-HANDOFF",
+          "to": "HL-VMID-REPLACEMENT-VM",
+          "points": [
+            [
+              1431,
+              785
+            ],
+            [
+              1431,
+              670
+            ]
+          ],
+          "label": [
+            1538,
+            732
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-VMID-ORIGINAL-HOSTING",
+          "from": "HL-VMID-ORIGINAL-VM",
+          "to": "HL-VMID-ORIGINAL-HOST",
+          "points": [
+            [
+              379,
+              670
+            ],
+            [
+              379,
+              712
+            ],
+            [
+              793,
+              712
+            ],
+            [
+              793,
+              746
+            ]
+          ],
+          "label": [
+            536,
+            691
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-VMID-REPLACEMENT-HOSTING",
+          "from": "HL-VMID-REPLACEMENT-VM",
+          "to": "HL-VMID-ORIGINAL-HOST",
+          "points": [
+            [
+              1256,
+              670
+            ],
+            [
+              1256,
+              710
+            ],
+            [
+              1030,
+              710
+            ],
+            [
+              1030,
+              746
+            ]
+          ],
+          "label": [
+            1198,
+            733
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-VMID-HOST-PHYSICAL-BACKING",
+          "from": "HL-VMID-ORIGINAL-HOST",
+          "to": "HL-VMID-PHYSICAL-SERVER",
+          "points": [
+            [
+              893,
+              864
+            ],
+            [
+              893,
+              924
+            ]
+          ],
+          "label": [
+            928,
+            898
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        }
+      ]
+    }
+  ]
+}

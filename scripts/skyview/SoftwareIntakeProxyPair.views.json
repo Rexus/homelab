@@ -72,20 +72,28 @@
           "parent": "cache-services"
         },
         {
+          "element": "HL-CACHE-1-OS",
+          "x": 713,
+          "y": 191,
+          "width": 176,
+          "height": 188,
+          "parent": "HL-PRODUCT-CACHE-1"
+        },
+        {
           "element": "HL-PRODUCT-SQUID-1",
           "x": 723,
-          "y": 211,
+          "y": 228,
           "width": 157,
-          "height": 107,
-          "parent": "HL-PRODUCT-CACHE-1"
+          "height": 90,
+          "parent": "HL-CACHE-1-OS"
         },
         {
           "element": "HL-PRODUCT-KEEPALIVED-1",
           "x": 723,
-          "y": 326,
+          "y": 329,
           "width": 157,
           "height": 47,
-          "parent": "HL-PRODUCT-CACHE-1"
+          "parent": "HL-CACHE-1-OS"
         },
         {
           "element": "HL-PRODUCT-CACHE-1-DISK",
@@ -112,20 +120,28 @@
           "parent": "cache-services"
         },
         {
+          "element": "HL-CACHE-2-OS",
+          "x": 713,
+          "y": 451,
+          "width": 176,
+          "height": 188,
+          "parent": "HL-PRODUCT-CACHE-2"
+        },
+        {
           "element": "HL-PRODUCT-SQUID-2",
           "x": 723,
-          "y": 471,
+          "y": 488,
           "width": 157,
-          "height": 107,
-          "parent": "HL-PRODUCT-CACHE-2"
+          "height": 90,
+          "parent": "HL-CACHE-2-OS"
         },
         {
           "element": "HL-PRODUCT-KEEPALIVED-2",
           "x": 723,
-          "y": 586,
+          "y": 589,
           "width": 157,
           "height": 47,
-          "parent": "HL-PRODUCT-CACHE-2"
+          "parent": "HL-CACHE-2-OS"
         },
         {
           "element": "HL-PRODUCT-CACHE-2-DISK",
@@ -316,11 +332,11 @@
         },
         {
           "element": "HL-PRODUCT-CACHE-IO-1",
-          "from": "HL-PRODUCT-SQUID-1",
+          "from": "HL-CACHE-1-OS",
           "to": "HL-PRODUCT-CACHE-1-DISK",
           "points": [
             [
-              880,
+              889,
               308
             ],
             [
@@ -337,11 +353,11 @@
         },
         {
           "element": "HL-PRODUCT-CACHE-IO-2",
-          "from": "HL-PRODUCT-SQUID-2",
+          "from": "HL-CACHE-2-OS",
           "to": "HL-PRODUCT-CACHE-2-DISK",
           "points": [
             [
-              880,
+              889,
               568
             ],
             [
@@ -630,6 +646,699 @@
           "label": [
             1235,
             873
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cache-guest-realization",
+      "title": "Stage 1 | Cache guest realization",
+      "owner": ".",
+      "subject": "HL-PRODUCT-CACHE-EXAMPLE",
+      "presentation": true,
+      "width": 1510,
+      "height": 756,
+      "nodes": [
+        {
+          "element": "HL-PRODUCT-CACHE-1",
+          "x": 25,
+          "y": 29,
+          "width": 860,
+          "height": 708
+        },
+        {
+          "element": "HL-CACHE-1-OS",
+          "x": 61,
+          "y": 110,
+          "width": 482,
+          "height": 548,
+          "parent": "HL-PRODUCT-CACHE-1"
+        },
+        {
+          "element": "HL-CACHE-1-NIC",
+          "x": 583,
+          "y": 135,
+          "width": 258,
+          "height": 91,
+          "parent": "HL-PRODUCT-CACHE-1"
+        },
+        {
+          "element": "HL-PRODUCT-CACHE-1-DISK",
+          "x": 583,
+          "y": 246,
+          "width": 258,
+          "height": 110,
+          "parent": "HL-PRODUCT-CACHE-1"
+        },
+        {
+          "element": "HL-CACHE-1-BOOT-DISK",
+          "x": 583,
+          "y": 405,
+          "width": 258,
+          "height": 100,
+          "parent": "HL-PRODUCT-CACHE-1"
+        },
+        {
+          "element": "HL-PRODUCT-SQUID-1",
+          "x": 86,
+          "y": 207,
+          "width": 358,
+          "height": 113,
+          "parent": "HL-CACHE-1-OS"
+        },
+        {
+          "element": "HL-PRODUCT-KEEPALIVED-1",
+          "x": 86,
+          "y": 371,
+          "width": 358,
+          "height": 76,
+          "parent": "HL-CACHE-1-OS"
+        },
+        {
+          "element": "HL-CACHE-1-AGENT",
+          "x": 86,
+          "y": 514,
+          "width": 358,
+          "height": 85,
+          "parent": "HL-CACHE-1-OS"
+        },
+        {
+          "element": "HL-CACHE-TEMPLATE",
+          "x": 1169,
+          "y": 39,
+          "width": 316,
+          "height": 78
+        },
+        {
+          "element": "HL-CACHE-EXTERNAL-EDGE",
+          "x": 1169,
+          "y": 137,
+          "width": 316,
+          "height": 93
+        },
+        {
+          "element": "HL-PRODUCT-CACHE-LISTENER",
+          "x": 988,
+          "y": 268,
+          "width": 215,
+          "height": 91
+        },
+        {
+          "element": "HL-CACHE-DATASTORE",
+          "x": 1169,
+          "y": 449,
+          "width": 316,
+          "height": 99
+        },
+        {
+          "element": "HL-CACHE-PROXMOX",
+          "x": 1169,
+          "y": 611,
+          "width": 316,
+          "height": 97
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-CACHE-1-CLONE-SOURCE",
+          "from": "HL-CACHE-1-OS",
+          "to": "HL-CACHE-TEMPLATE",
+          "points": [
+            [
+              303,
+              110
+            ],
+            [
+              303,
+              78
+            ],
+            [
+              1169,
+              78
+            ]
+          ],
+          "label": [
+            1018,
+            66
+          ]
+        },
+        {
+          "element": "HL-CACHE-1-EDGE-ATTACHMENT",
+          "from": "HL-PRODUCT-CACHE-1",
+          "to": "HL-CACHE-EXTERNAL-EDGE",
+          "points": [
+            [
+              885,
+              177
+            ],
+            [
+              1169,
+              177
+            ]
+          ],
+          "label": [
+            1003,
+            164
+          ]
+        },
+        {
+          "element": "HL-CACHE-VIP-EDGE",
+          "from": "HL-PRODUCT-CACHE-LISTENER",
+          "to": "HL-CACHE-EXTERNAL-EDGE",
+          "points": [
+            [
+              1095,
+              268
+            ],
+            [
+              1095,
+              210
+            ],
+            [
+              1169,
+              210
+            ]
+          ],
+          "label": [
+            1038,
+            203
+          ]
+        },
+        {
+          "element": "HL-PRODUCT-CACHE-IO-1",
+          "from": "HL-CACHE-1-OS",
+          "to": "HL-PRODUCT-CACHE-1-DISK",
+          "points": [
+            [
+              543,
+              283
+            ],
+            [
+              583,
+              283
+            ]
+          ],
+          "label": [
+            558,
+            270
+          ]
+        },
+        {
+          "element": "HL-CACHE-1-HEALTH",
+          "from": "HL-PRODUCT-KEEPALIVED-1",
+          "to": "HL-PRODUCT-SQUID-1",
+          "points": [
+            [
+              273,
+              371
+            ],
+            [
+              273,
+              320
+            ]
+          ],
+          "label": [
+            367,
+            344
+          ]
+        },
+        {
+          "element": "HL-CACHE-1-VIP-OWNERSHIP",
+          "from": "HL-PRODUCT-KEEPALIVED-1",
+          "to": "HL-PRODUCT-CACHE-LISTENER",
+          "points": [
+            [
+              444,
+              405
+            ],
+            [
+              552,
+              405
+            ],
+            [
+              552,
+              376
+            ],
+            [
+              928,
+              376
+            ],
+            [
+              928,
+              315
+            ],
+            [
+              988,
+              315
+            ]
+          ],
+          "label": [
+            741,
+            368
+          ]
+        },
+        {
+          "element": "HL-CACHE-1-BOOT",
+          "from": "HL-CACHE-1-OS",
+          "to": "HL-CACHE-1-BOOT-DISK",
+          "points": [
+            [
+              543,
+              464
+            ],
+            [
+              583,
+              464
+            ]
+          ],
+          "label": [
+            558,
+            451
+          ]
+        },
+        {
+          "element": "HL-CACHE-1-BOOT-STORAGE",
+          "from": "HL-CACHE-1-BOOT-DISK",
+          "to": "HL-CACHE-DATASTORE",
+          "points": [
+            [
+              841,
+              455
+            ],
+            [
+              899,
+              455
+            ],
+            [
+              899,
+              489
+            ],
+            [
+              1169,
+              489
+            ]
+          ],
+          "label": [
+            1037,
+            476
+          ]
+        },
+        {
+          "element": "HL-CACHE-1-STORAGE",
+          "from": "HL-PRODUCT-CACHE-1-DISK",
+          "to": "HL-CACHE-DATASTORE",
+          "points": [
+            [
+              841,
+              307
+            ],
+            [
+              907,
+              307
+            ],
+            [
+              907,
+              525
+            ],
+            [
+              1169,
+              525
+            ]
+          ],
+          "label": [
+            1036,
+            513
+          ]
+        },
+        {
+          "element": "HL-CACHE-1-HOSTING",
+          "from": "HL-PRODUCT-CACHE-1",
+          "to": "HL-CACHE-PROXMOX",
+          "points": [
+            [
+              885,
+              655
+            ],
+            [
+              1169,
+              655
+            ]
+          ],
+          "label": [
+            1006,
+            642
+          ]
+        },
+        {
+          "element": "HL-CACHE-1-GUEST-AGENT-CHANNEL",
+          "from": "HL-CACHE-1-AGENT",
+          "to": "HL-CACHE-PROXMOX",
+          "points": [
+            [
+              444,
+              566
+            ],
+            [
+              947,
+              566
+            ],
+            [
+              947,
+              633
+            ],
+            [
+              1169,
+              633
+            ]
+          ],
+          "label": [
+            776,
+            554
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verified-publication-guest-realization",
+      "title": "Verified Publication | Intake guest and platform backing",
+      "owner": ".",
+      "subject": "HL-VERIFIED-PUBLICATION-REFERENCE",
+      "presentation": true,
+      "width": 1475,
+      "height": 741,
+      "boundaries": [
+        {
+          "id": "verified-publication-guest",
+          "label": "Tier 1 · intake-1 guest",
+          "kind": "group",
+          "x": 307,
+          "y": 28,
+          "width": 809,
+          "height": 553
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-VERIFIED-PUBLICATION-GUEST",
+          "x": 554,
+          "y": 75,
+          "width": 284,
+          "height": 138,
+          "parent": "verified-publication-guest"
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-LINUX",
+          "x": 350,
+          "y": 261,
+          "width": 257,
+          "height": 84,
+          "parent": "verified-publication-guest"
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-MOUNT",
+          "x": 821,
+          "y": 252,
+          "width": 245,
+          "height": 125,
+          "parent": "verified-publication-guest"
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-NIC",
+          "x": 331,
+          "y": 449,
+          "width": 210,
+          "height": 104,
+          "parent": "verified-publication-guest"
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-OS",
+          "x": 571,
+          "y": 449,
+          "width": 201,
+          "height": 111,
+          "parent": "verified-publication-guest"
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-DATA",
+          "x": 814,
+          "y": 449,
+          "width": 253,
+          "height": 111,
+          "parent": "verified-publication-guest"
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-NETWORK",
+          "x": 25,
+          "y": 448,
+          "width": 242,
+          "height": 103
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-TEMPLATE",
+          "x": 1164,
+          "y": 76,
+          "width": 276,
+          "height": 84
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-BOOT-IMAGE",
+          "x": 1164,
+          "y": 267,
+          "width": 276,
+          "height": 84
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-LOCAL",
+          "x": 1164,
+          "y": 447,
+          "width": 276,
+          "height": 94
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-PROXMOX",
+          "x": 571,
+          "y": 638,
+          "width": 318,
+          "height": 81
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-HOST",
+          "x": 1164,
+          "y": 638,
+          "width": 276,
+          "height": 81
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-VERIFIED-PUBLICATION-CLONE-SOURCE",
+          "from": "HL-VERIFIED-PUBLICATION-GUEST",
+          "to": "HL-VERIFIED-PUBLICATION-TEMPLATE",
+          "points": [
+            [
+              838,
+              117
+            ],
+            [
+              1164,
+              117
+            ]
+          ],
+          "label": [
+            991,
+            104
+          ]
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-CLONE-IMAGE",
+          "from": "HL-VERIFIED-PUBLICATION-OS",
+          "to": "HL-VERIFIED-PUBLICATION-BOOT-IMAGE",
+          "points": [
+            [
+              772,
+              472
+            ],
+            [
+              785,
+              472
+            ],
+            [
+              785,
+              402
+            ],
+            [
+              1114,
+              402
+            ],
+            [
+              1114,
+              315
+            ],
+            [
+              1164,
+              315
+            ]
+          ],
+          "label": [
+            970,
+            395
+          ]
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-BOOT",
+          "from": "HL-VERIFIED-PUBLICATION-LINUX",
+          "to": "HL-VERIFIED-PUBLICATION-OS",
+          "points": [
+            [
+              607,
+              307
+            ],
+            [
+              664,
+              307
+            ],
+            [
+              664,
+              449
+            ]
+          ],
+          "label": [
+            664,
+            369
+          ]
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-MOUNT-DISK",
+          "from": "HL-VERIFIED-PUBLICATION-MOUNT",
+          "to": "HL-VERIFIED-PUBLICATION-DATA",
+          "points": [
+            [
+              940,
+              377
+            ],
+            [
+              940,
+              449
+            ]
+          ],
+          "label": [
+            951,
+            416
+          ]
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-NIC-LINK",
+          "from": "HL-VERIFIED-PUBLICATION-NIC",
+          "to": "HL-VERIFIED-PUBLICATION-NETWORK",
+          "points": [
+            [
+              331,
+              482
+            ],
+            [
+              267,
+              482
+            ]
+          ],
+          "label": [
+            291,
+            419
+          ]
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-SCSI0-STORE",
+          "from": "HL-VERIFIED-PUBLICATION-OS",
+          "to": "HL-VERIFIED-PUBLICATION-LOCAL",
+          "points": [
+            [
+              671,
+              560
+            ],
+            [
+              671,
+              611
+            ],
+            [
+              1137,
+              611
+            ],
+            [
+              1137,
+              498
+            ],
+            [
+              1164,
+              498
+            ]
+          ],
+          "label": [
+            970,
+            604
+          ]
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-SCSI1-STORE",
+          "from": "HL-VERIFIED-PUBLICATION-DATA",
+          "to": "HL-VERIFIED-PUBLICATION-LOCAL",
+          "points": [
+            [
+              1067,
+              485
+            ],
+            [
+              1164,
+              485
+            ]
+          ],
+          "label": [
+            1117,
+            428
+          ]
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-EXECUTION",
+          "from": "HL-VERIFIED-PUBLICATION-GUEST",
+          "to": "HL-VERIFIED-PUBLICATION-PROXMOX",
+          "points": [
+            [
+              554,
+              171
+            ],
+            [
+              553,
+              171
+            ],
+            [
+              553,
+              674
+            ],
+            [
+              571,
+              674
+            ]
+          ],
+          "label": [
+            457,
+            625
+          ]
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-HOST-CHOICE",
+          "from": "HL-VERIFIED-PUBLICATION-HOST",
+          "to": "HL-VERIFIED-PUBLICATION-PROXMOX",
+          "points": [
+            [
+              1164,
+              674
+            ],
+            [
+              889,
+              674
+            ]
+          ],
+          "label": [
+            1027,
+            659
           ]
         }
       ]

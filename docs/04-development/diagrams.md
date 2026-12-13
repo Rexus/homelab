@@ -21,14 +21,14 @@ lists the registered views, source of record and verification commands.
 
 Use the native behavior to trace participants, succession, payloads and authorization conditions.
 Keep exact commands, decision branches, retries and later operator checks in the owning procedure.
-If the renderer cannot display the required behavior faithfully, use numbered interactions in the
-procedure. Preserve message order, direction, guarded alternatives and failure outcomes.
+Keep the existing sequence diagram visible until the saved SkyView view preserves message order,
+direction, guarded alternatives and failure outcomes.
 
 ## Compact block composition
 
 Use a structural view for containment and allocation. Keep deployment order, resource sizing,
-option comparisons and measured data in their owning checklists or tables. Link editable reference
-illustrations if exact product or site-input detail helps beyond the scope of the published view.
+option comparisons and measured data visible in their owning guides. Use exact source inputs and
+recorded outputs. Keep the original illustration when the structural view covers a narrower question.
 
 ## Abstraction and implementation
 
@@ -49,9 +49,9 @@ readability at both regular and narrow guide widths. Retained editable SVGs use 
 
 ## Verification
 
-1. Run `python3 scripts/skyview/check_guide_figures.py`. It checks every inline SVG and its caption
-   against the manifest and saved selection. It also checks that readers can reach all published views
-   from the guides and that the guide bodies contain no Mermaid fences.
+1. Run `python3 scripts/skyview/check_guide_figures.py`. It checks the published SVG captions
+   against the manifest and saved selections, and checks that existing reader figures stay visible
+   in the same order until there is a reviewed replacement.
 2. Run the pinned native validation and `publish --check` from the
    [publication guide](../engineering/publication.md#publish-and-check). This regenerates every
    registered view and compares the SVGs and manifest byte for byte.

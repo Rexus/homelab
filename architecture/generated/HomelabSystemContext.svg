@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1200 900" role="img" aria-labelledby="title" data-view-id="system-context">
 <title id="title">Homelab | System context — to-be logical foundation</title>
-<metadata>renderer=skyview-svg-12; source-sha256=1fd9f2234097b6be5abfb67091326b3a8744d88b8d57f7bad52dd2ab19467fa1; view-sha256=6ab1d506afb3b7fdd60a375fb5c48e7ddfcb414a9b7931912530ca0dca7715c7</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=f6120bb45112cfa9a5f6cb94cf9958ad2bbe4804f6a53b563961e47a8bd0f122; view-sha256=6ab1d506afb3b7fdd60a375fb5c48e7ddfcb414a9b7931912530ca0dca7715c7</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;
@@ -29,16 +29,34 @@
   --relationship-label: #cdcec8;
 }
 
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
 .diagram-relationship .relationship-line {
   fill: none;
   stroke: var(--relationship-stroke, #627581);
   stroke-width: 1.5;
 }
-.diagram-relationship[data-kind="dependency"] .relationship-line {
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
   stroke-dasharray: 6 4;
   marker-end: var(--dependency-end);
 }
-.diagram-relationship[data-kind="flow"] .relationship-line {
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
   marker-end: var(--flow-end);
 }
 .diagram-relationship[data-kind="containment"] .relationship-line {

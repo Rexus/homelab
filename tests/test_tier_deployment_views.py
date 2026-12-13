@@ -4,23 +4,16 @@ import json
 import re
 import unittest
 import xml.etree.ElementTree as ET
-from pathlib import Path
 from urllib.parse import urlsplit
 
 import yaml
 
 from tier_repo_test_support import UPSTREAM
-from test_tier_diagrams import IDENTITY_SVG, LOGGING_SVG, SIGNAL_SVG
+from test_tier_diagrams import FIGURES, IDENTITY_SVG, LOGGING_SVG, SIGNAL_SVG, figure_sources
 
 
 DOCS = UPSTREAM / "docs"
-GENERATED = UPSTREAM / "architecture/generated"
-DIAGRAMS = DOCS / "08-reference/diagrams"
-SVG = "{http://www.w3.org/2000/svg}"
-EMBEDS = re.compile(r"\[!\[(?P<alt>[^\]\n]+)\]\((?P<path>[^()\n]+\.svg)\)\]\((?P=path)\)")
-IMAGE = re.compile(r"!\[[^\]\n]*\]\((?P<path>[^)\n]+\.svg)\)")
-SECTION = re.compile(r'(?m)^<a id="[^"]+"></a>[ \t]*$')
-PLACEMENT = re.compile(r"(?m)^\| Scope \| Named elements \|\n\|[^\n]*\|\n((?:\|[^\n]*\|\n)+)")
+FENCES = re.compile(r"```mermaid\n(.*?)```", re.DOTALL)
 LINKS = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 
 
@@ -33,63 +26,38 @@ def guest_names(groups):
     return {name for group in groups.values() for name in (group.get("hosts") or {})}
 
 
-def guide_section(text, anchor):
-    marker = f'<a id="{anchor}"></a>'
-    _, found, remainder = text.partition(marker)
-    if not found:
-        raise AssertionError(f"Missing guide section {anchor}")
-    next_section = SECTION.search(remainder)
-    return remainder if next_section is None else remainder[:next_section.start()]
+def after_figure(text, figure):
+    """Skip the outer link when an image also opens its full-size asset."""
+    remainder = text[figure.end():]
+    if figure[2] and text[figure.start() - 1:figure.start()] == "[":
+        remainder = re.sub(r"^\]\([^)]+\)", "", remainder, count=1)
+    return remainder.lstrip()
 
 
-def placement(section):
-    table = PLACEMENT.search(section)
-    if not table:
-        raise AssertionError("Missing selected deployment's scope table")
-    return table[1]
-
-
-def guest_occurrences(name, text):
-    return len(re.findall(rf"(?<![\w-]){re.escape(name)}(?![\w-])", text))
-
-
-def svg_labels(svg):
-    return "\n".join("".join(element.itertext()) for element in ET.parse(svg).getroot().iter(f"{SVG}text"))
-
-
-def manifest_views():
-    manifest = json.loads((GENERATED / "manifest.json").read_text(encoding="utf-8"))
-    return {entry["id"]: entry for entry in manifest["views"]}
+def mermaid_after_anchor(content, anchor):
+    start = content.index(f'<a id="{anchor}"></a>')
+    return FENCES.search(content, start)[1]
 
 
 class DeploymentViews(unittest.TestCase):
     def test_stage_one_and_operations_share_the_focused_proxy_pair_view(self):
+        historical_svg = "../../08-reference/diagrams/legacy-model/SoftwareIntakeSolutionDesign.svg"
+        relative_svg = "../../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg"
         for relative in (
             "03-deployment/stage-01-software-intake/README.md",
             "05-operations/02-software-intake/README.md",
         ):
             with self.subTest(page=relative):
-                self.assert_published_view(DOCS / relative, "controlled-proxy-pair", first=True)
-
-    def assert_published_view(self, document, view_id, *, first=False):
-        view = manifest_views()[view_id]
-        svg = GENERATED / view["output"]
-        embeds = list(EMBEDS.finditer(document.read_text(encoding="utf-8")))
-        paths = [(document.parent / embed["path"]).resolve() for embed in embeds]
-        if first:
-            self.assertTrue(paths, f"No clickable SkyView figure in {document}")
-            self.assertEqual(paths[0], svg.resolve(), str(document))
-        else:
-            self.assertIn(svg.resolve(), paths, str(document))
-        self.assertEqual(ET.parse(svg).getroot().get("data-view-id"), view_id)
-        return svg
-
-    def assert_reference_link(self, document, asset):
-        text = document.read_text(encoding="utf-8")
-        links = LINKS.findall(text)
-        self.assertIn(asset.resolve(), [(document.parent / link).resolve() for link in links], str(document))
-        self.assertNotIn(asset.resolve(), [(document.parent / embed["path"]).resolve()
-                                           for embed in IMAGE.finditer(text)], str(document))
+                page = (DOCS / relative).read_text(encoding="utf-8")
+                figures = list(FIGURES.finditer(page))
+                historical = [figure for figure in figures if figure[2] == historical_svg]
+                published = [figure for figure in figures if figure[2] == relative_svg]
+                self.assertEqual(len(historical), 1)
+                self.assertEqual(len(published), 1)
+                figure = published[0]
+                self.assertLess(historical[0].start(), figure.start())
+                self.assertEqual(page[figure.start() - 1:figure.start()], "[")
+                self.assertTrue(page[figure.end():].startswith(f"]({relative_svg})"))
 
     def test_proxy_pair_view_keeps_visible_guest_parts_and_request_layout(self):
         selection_file = UPSTREAM / "scripts/skyview/SoftwareIntakeProxyPair.views.json"
@@ -123,47 +91,51 @@ class DeploymentViews(unittest.TestCase):
             with self.subTest(guest=f"cache-{slot}"):
                 guest_id = f"HL-PRODUCT-CACHE-{slot}"
                 squid_id = f"HL-PRODUCT-SQUID-{slot}"
+                os_id = f"HL-CACHE-{slot}-OS"
                 volume_id = f"HL-PRODUCT-CACHE-{slot}-DISK"
                 self.assertLessEqual(vip["x"] + vip["width"], layout[guest_id]["x"])
                 self.assertIn(f"cache-{slot}", visible_label(rendered[guest_id]))
                 self.assertIn("Squid", visible_label(rendered[squid_id]))
                 self.assertIn("scsi1", visible_label(rendered[volume_id]))
                 self.assertIn("/var/spool/squid", visible_label(rendered[volume_id]))
-                for child in (squid_id, volume_id):
-                    self.assertEqual(layout[child]["parent"], guest_id)
-                    self.assertEqual(rendered[child].get("data-parent"), guest_id)
+                self.assertIn("Linux guest OS", visible_label(rendered[os_id]))
+                for child, parent in ((squid_id, os_id), (os_id, guest_id), (volume_id, guest_id)):
+                    self.assertEqual(layout[child]["parent"], parent)
+                    self.assertEqual(rendered[child].get("data-parent"), parent)
 
-                for label, parent_id in (("keepalived", guest_id), ("Cached content", volume_id)):
+                for label, parent_id in (("keepalived", os_id), ("Cached content", volume_id)):
                     matching = [identity for identity, node in rendered.items()
                                 if node.get("data-parent") == parent_id
                                 and label.casefold() in visible_label(node).casefold()]
                     self.assertEqual(len(matching), 1, f"{label} visible under {parent_id}")
                     self.assertEqual(layout[matching[0]]["parent"], parent_id)
 
-                cache_io = relationships[squid_id, volume_id]
+                cache_io = relationships[os_id, volume_id]
                 self.assertEqual(cache_io.get("data-kind"), "connection")
                 self.assertIn("Cache I/O", visible_label(cache_io))
 
-
-    def test_trust_guides_show_focused_views_and_keep_qualification_details(self):
+    def test_trust_guides_show_focused_views_and_keep_historical_details(self):
         cryptography = "08-reference/capabilities/08-cryptography"
         cases = (
-            ("03-deployment/stage-02-trust/procedures/pkcs11-remoting.md", "hsm-client-path",
-             "pkcs11-provider-placement.svg"),
-            (f"{cryptography}/04-usb-hsm.md", "usb-hsm-internals", "usb-key-service-context.svg"),
-            ("08-reference/capabilities/04-hosting/01-runtime.md", "runtime-service-trust",
-             "boot-integrity-key-protection.svg"),
+            ("03-deployment/stage-02-trust/procedures/pkcs11-remoting.md",
+             "HomelabHsmAccess.svg", "hsm-client-path", "pkcs11-provider-placement.svg"),
+            (f"{cryptography}/04-usb-hsm.md",
+             "HomelabUsbHsm.svg", "usb-hsm-internals", "usb-key-service-context.svg"),
+            (f"{cryptography}/01-certificate-authority.md",
+             "HomelabOfflineCertificateAuthority.svg", "offline-ca-ceremony", 'id="figure-root-signing-exchange"'),
+            ("08-reference/capabilities/04-hosting/01-runtime.md",
+             "HomelabRuntimeTrust.svg", "runtime-service-trust", "boot-integrity-key-protection.svg"),
         )
-        for guide, view_id, reference in cases:
+        for guide, svg_name, view_id, companion in cases:
             with self.subTest(guide=guide):
                 document = DOCS / guide
-                self.assert_published_view(document, view_id)
-                self.assert_reference_link(document, DIAGRAMS / reference)
-        certificate_authority = DOCS / f"{cryptography}/01-certificate-authority.md"
-        self.assert_published_view(certificate_authority, "offline-ca-ceremony")
-        exchange = guide_section(certificate_authority.read_text(encoding="utf-8"), "reference-what-leaves-the-offline-root")
-        self.assertIn("Private root key stays offline", exchange)
-        self.assertIn("Public certificates / signed CRLs", exchange)
+                text = document.read_text(encoding="utf-8")
+                targets = re.findall(r"\[!\[[^\]\n]+\]\(([^)]+)\)\]\(\1\)", text)
+                owner = "service-access" if view_id == "runtime-service-trust" else "trust"
+                expected = UPSTREAM / "architecture/generated" / owner / svg_name
+                self.assertIn(expected.resolve(), [(document.parent / target).resolve() for target in targets])
+                self.assertEqual(ET.parse(expected).getroot().get("data-view-id"), view_id)
+                self.assertIn(companion, text)
 
     def test_usb_hsm_offline_custody_is_outside_the_tier_boundary(self):
         sidecar = UPSTREAM / "scripts/skyview/HomelabUsbHsm.views.json"
@@ -185,21 +157,33 @@ class DeploymentViews(unittest.TestCase):
             self.assertEqual(edge.get("data-kind"), "dependency")
             self.assertEqual(edge.get("data-to"), node.get("data-model"))
 
-
-    def test_trust_reference_scopes_keep_custody_outside_connected_runtimes(self):
-        capability = DOCS / "08-reference/capabilities/08-cryptography"
-        cases = (
-            (capability / "01-certificate-authority.md", "Offline root CA"),
-            (capability / "06-vault-seal.md", "Offline recovery custody"),
-            (capability / "README.md", "Offline root / recovery custody"),
-            (DOCS / "03-deployment/stage-02-trust/step-1b-usb-hsm.md", "Offline recovery custody"),
-            (DOCS / "03-deployment/stage-06-secrets/step-11b-openbao.md", "Independent snapshots / original shares"),
-            (DOCS / "03-deployment/stage-06-secrets/step-1b-vault-vm.md", "Independent share and backup custody"),
-        )
-        for document, custody in cases:
-            with self.subTest(guide=document):
-                text = document.read_text(encoding="utf-8")
-                self.assertRegex(text, rf"(?m)^\| Ungrouped \|[^\n]*{re.escape(custody)}")
+    def test_trust_companion_mermaid_keeps_custody_outside_tier_zero(self):
+        capability = "08-reference/capabilities/08-cryptography"
+        figures = {
+            f"{capability}/01-certificate-authority.md": "Root",
+            f"{capability}/06-vault-seal.md": "Custody",
+            f"{capability}/README.md": "Root",
+            "03-deployment/stage-02-trust/step-1b-usb-hsm.md": "Custody",
+            "03-deployment/stage-06-secrets/step-11b-openbao.md": "Custody",
+            "03-deployment/stage-06-secrets/step-1b-vault-vm.md": "Recovery",
+        }
+        for relative, role in figures.items():
+            with self.subTest(guide=relative):
+                diagram = FENCES.search((DOCS / relative).read_text(encoding="utf-8")).group(1)
+                groups = []
+                declared = False
+                for line in diagram.splitlines():
+                    statement = line.strip()
+                    group = re.match(r"subgraph\s+(\w+)\[", statement)
+                    if group:
+                        groups.append(group[1])
+                    elif statement == "end":
+                        groups.pop()
+                    elif statement.startswith(role + "["):
+                        self.assertNotIn("T0", groups)
+                        declared = True
+                self.assertTrue(declared)
+                self.assertFalse(groups)
 
     def test_logging_layout_separates_intake_nas_backup_and_offline_custody(self):
         svg = ET.parse(LOGGING_SVG).getroot()
@@ -245,30 +229,45 @@ class DeploymentViews(unittest.TestCase):
             ('Copy', 'Kit'),
         })
         self.assertIn('manual', paths['Copy', 'Kit'].get('class').split())
-        document = DOCS / "05-operations/06-resilience/protected-logging.md"
-        self.assert_published_view(document, "protected-logging-reference-path", first=True)
-        self.assert_reference_link(document, LOGGING_SVG)
-        health = guide_section(document.read_text(encoding="utf-8"), "reference-how-is-logging-health-checked")
-        interactions = (
-            "**Checkpoint job → External watchdog** — Checkpoint success ping",
-            "**Independent backup job → NAS archive** — Read and verify checkpoint with read-only access",
-            "**Independent backup job → External watchdog** — Backup success ping",
-        )
-        for interaction in interactions:
+        self.assertEqual(figure_sources(DOCS / '05-operations/06-resilience/protected-logging.md')[0],
+                         LOGGING_SVG.read_text())
+        health = next(code for code in FENCES.findall((DOCS / '05-operations/06-resilience/protected-logging.md').read_text())
+                      if 'participant Watchdog as External watchdog' in code)
+        for interaction in ('Archive->>Watchdog: Checkpoint success ping',
+                            'Backup->>NAS: Read and verify checkpoint with read-only access',
+                            'Backup->>Watchdog: Backup success ping'):
             self.assertIn(interaction, health)
-        positions = [health.index(interaction) for interaction in interactions]
-        self.assertEqual(positions, sorted(positions))
-
 
     def test_identity_networks_namespace_and_incoming_rule_have_distinct_scopes(self):
-        text = (DOCS / "08-reference/capabilities/09-identity/README.md").read_text(encoding="utf-8")
-        labels = placement(text)
-        self.assertRegex(labels, r"(?m)^\| Ungrouped \|[^\n]*Incoming access rule")
-        self.assertRegex(labels, r"(?m)^\| Tier 0 › Identity Services › Tier 0 Kubernetes / control_cluster \|[^\n]*Ingress")
-        self.assertRegex(labels, r"(?m)^\| Tier 0 › Identity Services › Tier 0 Kubernetes / control_cluster › IdP Namespace \|[^\n]*IdP state")
-        self.assertRegex(labels, r"(?m)^\| Tier 0 › Identity Services › Identity Network / identity › Directory Services \|[^\n]*Directory primary")
-        self.assertIn("| Incoming access rule · Approved HTTPS sign-in | Governs HTTPS ⇢ | HTTPS sign-in · Ingress |", text)
-        self.assertNotIn("Identity service networks", labels)
+        cases = (
+            ("08-reference/capabilities/09-identity/README.md", 0),
+        )
+        for relative, index in cases:
+            code = FENCES.findall((DOCS / relative).read_text())[index]
+            stack, scopes = [], {}
+            for line in code.splitlines():
+                group = re.match(r'\s*subgraph (\w+)\[', line)
+                node = re.match(r'\s*(\w+)(?:\[|\{)', line)
+                if group:
+                    scopes[group[1]] = tuple(stack)
+                    stack.append(group[1])
+                elif line.strip() == 'end':
+                    stack.pop()
+                elif node:
+                    scopes[node[1]] = tuple(stack)
+            self.assertEqual(scopes['NetworkRule'], ())
+            self.assertIn('T0', scopes['Ingress'])
+            self.assertIn('Cluster', scopes['Ingress'])
+            self.assertIn('Cluster', scopes['IdPNamespace'])
+            self.assertIn('IdPNamespace', scopes['Data'])
+            self.assertNotIn('Cluster', scopes['Directory'])
+            self.assertIn('IdentityServices', scopes['Directory'])
+            self.assertIn('class IdentityServices deploymentGroup', code)
+            self.assertIn('class NetworkRule policy', code)
+            self.assertIn('NetworkRule -. Governs HTTPS .-> Ingress', code)
+            self.assertNotRegex(code, r'(?m)^\s*NetworkRule\s+(?:-->|<-->|--)')
+            self.assertRegex(code, r'(?m)^  class Ingress(?:,Service)? traffic$')
+            self.assertNotIn('Identity service networks', code)
 
     def test_identity_operations_storage_and_offline_custody_have_fixed_vertical_placement(self):
         svg = ET.parse(IDENTITY_SVG).getroot()
@@ -317,9 +316,8 @@ class DeploymentViews(unittest.TestCase):
         self.assertEqual(len(urls), 2)
         for source, target in (('Ingress', 'Service'), ('Service', 'IdP')):
             self.assertIsNotNone(svg.find(f".//svg:path[@data-from='{source}'][@data-to='{target}']", namespace))
-        document = DOCS / "03-deployment/stage-05-identity/README.md"
-        self.assert_reference_link(document, IDENTITY_SVG)
-        self.assert_published_view(document, "identity-reference-deployment")
+        self.assertIn(IDENTITY_SVG.read_text(),
+                      figure_sources(DOCS / '03-deployment/stage-05-identity/README.md'))
         offline_ids = {element.get('id') for element in nodes['Recovery'].iter() if element.get('id')}
         for path in svg.findall('.//svg:path[@data-from]', namespace):
             self.assertNotIn(path.get('data-from'), offline_ids)
@@ -331,194 +329,155 @@ class DeploymentViews(unittest.TestCase):
         values = (role / "templates/netbox-values.yml.j2").read_text()
         web = re.search(r"(?m)^replicaCount: (\d+)$", values)[1]
         worker = re.search(r"(?ms)^worker:\n.*?^  replicaCount: (\d+)$", values)[1]
-        document = DOCS / "03-deployment/stage-06-secrets/README.md"
-        self.assert_published_view(document, "control-application-reference", first=True)
-        reference = DIAGRAMS / "control-applications-placement.svg"
-        self.assert_reference_link(document, reference)
-        code = reference.read_text(encoding="utf-8")
+        code = figure_sources(DOCS / "03-deployment/stage-06-secrets/README.md")[0]
         self.assertIn(f"netbox web x{web} / worker x{worker}", code)
         self.assertIn(f'vault x{defaults["control_applications_vault_replicas"]}', code)
         self.assertIn(f'netbox-db x{defaults["control_applications_database_instances"]}', code)
         node = ET.fromstring(code).find(".//{http://www.w3.org/2000/svg}g[@id='Added']")
         self.assertEqual(node.get('class'), 'group')
 
+    @staticmethod
+    def visible_guest_labels(figure):
+        if figure.startswith('<svg'):
+            return '\n'.join(''.join(label.itertext()) for label in
+                             ET.fromstring(figure).iter('{http://www.w3.org/2000/svg}text'))
+        return '\n'.join(re.findall(r'\["([^"\n]+)"\]', figure))
 
-    def test_operating_references_account_for_owned_guest_names(self):
+    def test_operating_reference_aggregates_keep_the_owned_guest_names(self):
         cases = (
-            ("01-hosting/kubernetes-and-labs.md", "reference-kubernetes-and-lab-operations", "tier-0",
-             ("talos_control_plane", "cluster_endpoint")),
-            ("05-delivery.md", "reference-delivery-and-development-operations", "tier-1", ("development_data",)),
-            ("06-resilience/observability.md", "reference-how-are-dedicated-vms-reconciled", "tier-1", ("observability",)),
+            ("01-hosting/kubernetes-and-labs.md", 0, "tier-0", ("talos_control_plane", "cluster_endpoint")),
+            ("02-software-intake/verified-publication.md", 0, "tier-1", ("software_intake",)),
+            ("03-cryptography/README.md", 0, "tier-0", ("issuing_ca", "identity_primary", "identity_replicas")),
+            ("05-delivery.md", 0, "tier-1", ("development_data",)),
+            ("06-resilience/protected-logging.md", 0, "tier-0", ("foundation_logging",)),
+            ("06-resilience/observability.md", "figure-observability-vm-operations", "tier-1", ("observability",)),
         )
-        for relative, anchor, tier, selected in cases:
+        for relative, locator, tier, selected in cases:
             with self.subTest(page=relative):
-                document = DOCS / "05-operations" / relative
-                labels = placement(guide_section(document.read_text(encoding="utf-8"), anchor))
+                guide = DOCS / "05-operations" / relative
+                if isinstance(locator, str):
+                    code = mermaid_after_anchor(guide.read_text(encoding="utf-8"), locator)
+                else:
+                    code = figure_sources(guide)[locator]
+                guest_labels = self.visible_guest_labels(code)
                 groups = inventory_groups(tier)
-                for name in guest_names({group: groups[group] for group in selected}):
-                    self.assertEqual(guest_occurrences(name, labels), 1, name)
-
-        intake = DOCS / "05-operations/02-software-intake/verified-publication.md"
-        software = self.assert_published_view(intake, "verified-software-publication", first=True)
-        self.assertIn("intake-1", svg_labels(software))
-        logging = DOCS / "05-operations/06-resilience/protected-logging.md"
-        receiver = self.assert_published_view(logging, "protected-logging-reference-path", first=True)
-        self.assertIn("log-1", svg_labels(receiver))
-        crypto = DOCS / "05-operations/03-cryptography/README.md"
-        reference = DIAGRAMS / "cryptography-operations.svg"
-        self.assert_reference_link(crypto, reference)
-        groups = inventory_groups("tier-0")
-        for name in guest_names({group: groups[group] for group in ("issuing_ca", "identity_primary", "identity_replicas")}):
-            self.assertEqual(guest_occurrences(name, svg_labels(reference)), 1, name)
+                for name in guest_names({key: groups[key] for key in selected}):
+                    matches = re.findall(rf"(?<![\w-]){re.escape(name)}(?![\w-])", guest_labels)
+                    self.assertEqual(len(matches), 1, f"{relative}: one depicted guest or named aggregate: {name}")
 
     def test_identity_replica_views_match_the_product_defaults(self):
         defaults = yaml.safe_load((UPSTREAM /
             "tier-0/ansible/roles/control_applications/defaults/main.yml").read_text())
-        for relative in ("03-deployment/stage-05-identity/README.md", "05-operations/04-identity.md"):
-            self.assert_reference_link(DOCS / relative, IDENTITY_SVG)
-        labels = svg_labels(IDENTITY_SVG)
-        self.assertIn(f'PostgreSQL x{defaults["control_applications_database_instances"]}', labels)
-        self.assertIn("control_cluster", labels)
-        self.assertIn("Identity Network / identity", labels)
-        self.assertIn(f'IdP pods x{defaults["control_applications_keycloak_replicas"]}', labels)
+        guide = DOCS / '03-deployment/stage-05-identity/README.md'
+        self.assertIn('../../08-reference/diagrams/identity-operations.svg', guide.read_text())
+        stage = ' '.join(ET.parse(IDENTITY_SVG).getroot().itertext())
+        operation = ' '.join(ET.parse(IDENTITY_SVG).getroot().itertext())
+        for code in (stage, operation):
+            self.assertIn(f'PostgreSQL x{defaults["control_applications_database_instances"]}', code)
+            self.assertIn("control_cluster", code)
+            self.assertIn("Identity Network / identity", code)
+        self.assertIn(f'IdP pods x{defaults["control_applications_keycloak_replicas"]}', operation)
         ingress = (UPSTREAM /
-            "tier-0/ansible/roles/control_applications/templates/ingress.yml.j2").read_text(encoding="utf-8")
+            "tier-0/ansible/roles/control_applications/templates/ingress.yml.j2").read_text()
         self.assertIn("keycloak-http", ingress)
-        self.assertIn("keycloak-http", labels)
+        self.assertIn('keycloak-http', stage)
 
-
-    def test_operations_capability_entries_show_the_subject_before_tasks(self):
-        cases = (
-            ("01-hosting/kubernetes-and-labs.md", "private-kubernetes-api-endpoint"),
-            ("02-software-intake/README.md", "controlled-proxy-pair"),
-            ("02-software-intake/verified-publication.md", "verified-software-publication"),
-            ("03-cryptography/README.md", "offline-ca-ceremony"),
-            ("03-cryptography/certificate-authority.md", "offline-ca-ceremony"),
-            ("04-identity.md", "identity-reference-deployment"),
-            ("05-delivery.md", "delivery-flux-authority"),
-            ("06-resilience/README.md", "authorized-recovery-path"),
-            ("06-resilience/protected-logging.md", "protected-logging-reference-path"),
-            ("06-resilience/observability.md", "observability-reader-paths"),
-            ("06-resilience/recovery/platform.md", "authorized-recovery-path"),
+    def test_operations_capability_entries_open_with_the_deployed_view(self):
+        entries = (
+            "01-hosting/README.md", "01-hosting/kubernetes-and-labs.md",
+            "02-software-intake/README.md", "02-software-intake/verified-publication.md",
+            "03-cryptography/README.md", "03-cryptography/certificate-authority.md",
+            "04-identity.md", "05-delivery.md", "06-resilience/README.md",
+            "06-resilience/protected-logging.md", "06-resilience/observability.md",
+            "06-resilience/backups/postgresql.md", "06-resilience/backups/gitlab-data.md",
+            "06-resilience/recovery/platform.md",
         )
-        for relative, view in cases:
+        for relative in entries:
             with self.subTest(page=relative):
-                document = DOCS / "05-operations" / relative
-                self.assert_published_view(document, view)
-                page = document.read_text(encoding="utf-8")
-                first_figure = EMBEDS.search(page)
-                navigation = re.search(r"(?m)^## (?:Contents|Table of contents|Operator tasks|Find a task)\s*$", page)
-                if navigation:
-                    self.assertLess(first_figure.start(), navigation.start(), str(document))
+                page = (DOCS / "05-operations" / relative).read_text()
+                figure = FIGURES.search(page)
+                self.assertIsNotNone(figure, "Show the selected deployment before task/configuration tables")
+                first_table = re.search(r"(?m)^\|", page)
+                if first_table:
+                    self.assertLess(figure.start(), first_table.start())
+                caption = after_figure(page, figure).splitlines()[0]
+                self.assertRegex(caption, r"^(?:\*\*[^*]+:\*\* )?\*Figure(?: \d+ -|:) ")
 
-        for relative, anchor, heading in (
-            ("01-hosting/README.md", "reference-hosting-operations", "## Contents"),
-            ("06-resilience/backups/postgresql.md", "reference-what-runs-in-the-selected-backup-path", "## Operator tasks"),
-            ("06-resilience/backups/gitlab-data.md", "reference-gitlab-data-vm-backups", "## Operator tasks"),
-        ):
-            with self.subTest(page=relative):
-                page = (DOCS / "05-operations" / relative).read_text(encoding="utf-8")
-                self.assertTrue(placement(guide_section(page, anchor)))
-                self.assertLess(page.index(f'<a id="{anchor}">'), page.index(heading))
-
-
-    def test_system_architecture_views_use_roles_not_site_guest_keys(self):
+    def test_architecture_diagrams_use_roles_not_site_guest_keys(self):
         names = set().union(*(guest_names(inventory_groups(f"tier-{tier}")) for tier in range(3)))
-        for view_id in ("system-context", "system-overall"):
-            view = manifest_views()[view_id]
-            labels = svg_labels(GENERATED / view["output"])
-            with self.subTest(view=view_id):
+        documents = list((DOCS / "08-reference/capabilities").rglob("*.md"))
+        self.assertTrue(documents, "Architecture correspondence check discovered no documents")
+        for document in documents:
+            for code in FENCES.findall(document.read_text()):
                 for name in names:
-                    self.assertEqual(guest_occurrences(name, labels), 0, name)
-
+                    self.assertNotRegex(code, rf"(?<![\w-]){re.escape(name)}(?![\w-])", str(document))
 
     def test_every_deployment_diagram_declares_scope_and_traceable_links(self):
-        views = {str((GENERATED / view["output"]).resolve()): view for view in manifest_views().values()}
         checked = 0
         for document in (DOCS / "03-deployment").rglob("*.md"):
-            content = document.read_text(encoding="utf-8")
-            self.assertEqual(len(IMAGE.findall(content)), len(EMBEDS.findall(content)),
-                             f"Every displayed SVG must open its full-size SkyView asset in {document}")
-            for figure in EMBEDS.finditer(content):
-                with self.subTest(guide=document, figure=figure["path"]):
-                    svg = (document.parent / figure["path"]).resolve()
-                    self.assertIn(str(svg), views)
-                    view = views[str(svg)]
-                    self.assertEqual(ET.parse(svg).getroot().get("data-view-id"), view["id"])
-                    caption = content[figure.end():].lstrip().split("\n\n", 1)[0]
-                    selection = json.loads((UPSTREAM / view["selection"]).read_text(encoding="utf-8"))
-                    title = next(entry["title"] for entry in selection["views"] if entry["id"] == view["id"])
-                    path = UPSTREAM / view["renderInput"]["path"]
-                    route = re.search(r"In SkyView, open \[([^\]]+)\]\(([^)]+)\)\s+and select \*\*(.+?)\*\*\.", caption)
-                    self.assertIsNotNone(route, "Include the exact SkyView route below the figure")
-                    self.assertTrue(caption[:route.start()].strip(), "Explain what the figure shows before the SkyView route")
-                    self.assertEqual(route[1], path.name)
-                    self.assertEqual((document.parent / route[2]).resolve(), path.resolve())
-                    self.assertEqual(route[3], title)
-                    for path in LINKS.findall(caption):
-                        if not path.startswith(("https://", "http://", "#")):
-                            self.assertTrue((document.parent / path.split("#", 1)[0]).exists(), path)
-                    checked += 1
-        self.assertTrue(checked, "Expected deployment guides with published SkyView figures")
+            content = document.read_text()
+            for fence in FIGURES.finditer(content):
+                caption = after_figure(content, fence).split("\n\n", 1)[0]
+                self.assertRegex(caption, r"^\*\*(?:IaC(?: / (?:Ceremony|Integration|Approval))?|Manual|Integration|Workflow|Design view):\*\*", str(document))
+                paths = LINKS.findall(caption)
+                self.assertTrue(paths, str(document))
+                for path in paths:
+                    if not path.startswith(("https://", "http://", "#")):
+                        self.assertTrue((document.parent / path.split("#", 1)[0]).exists(), path)
+                if caption.startswith(("**IaC:**", "**Integration:**")):
+                    self.assertTrue(any(re.search(r"/(?:tier-[012]|shared)/", path) for path in paths),
+                                    str(document))
+                checked += 1
+        self.assertGreaterEqual(checked, 30)
 
-
-    def test_deployment_references_account_for_the_selected_starter_hosts(self):
+    def test_deployment_resource_views_account_for_the_selected_starter_hosts(self):
         # Each row expands an actual input/inventory selection, not a second guest catalogue.
-        cases = (
-            ("stage-03-logging/README.md", "reference-step-2-configure-the-vm-storage-and-dns", "tier-0", "syslog", ("foundation_logging",)),
-            ("stage-02-trust/README.md", DIAGRAMS / "stage2-trust.svg", "tier-0", "foundation", ("issuing_ca",)),
-            ("stage-02-trust/step-1b-usb-hsm.md", "reference-step-1b-usb-hsm-provider-pool", "tier-0", "hsm", ("hsm_gateways",)),
-            ("stage-05-identity/README.md", "reference-expected-outcome-directory-authority", "tier-0", "foundation",
-             ("issuing_ca", "identity_primary", "identity_replicas")),
-            ("stage-04-kubernetes/README.md", "reference-stage-4-kubernetes", "tier-0", "kubernetes", ("talos_control_plane",)),
-            ("stage-06-secrets/step-1b-vault-vm.md", "reference-expected-outcome-dedicated-vault-runtime", "tier-0", "vault", ("vault",)),
-            ("stage-08-observability/step-1b-dedicated-vms.md", "reference-expected-outcome-dedicated-signal-hosts", "tier-1", "observability",
-             ("observability",)),
-            ("stage-07-delivery/README.md", DIAGRAMS / "platform-cluster-runtime.svg", "tier-1", "kubernetes", ("talos_control_plane",)),
-            ("stage-09-development/step-1b-source-control-vm.md", "reference-expected-outcome-dedicated-source-control-vm", "tier-1", "development",
-             ("development_platform",)),
-            ("stage-09-development/step-14b-podman-runner.md", "reference-expected-outcome-general-podman-runner", "tier-1", "podman-runner", ("podman_runner",)),
-            ("stage-09-development/step-15b-image-based-linux.md", GENERATED / "software-delivery/BootImagePublication.svg",
-             "tier-0", "immutable-template",
-             ("immutable_template_builders",)),
-            ("stage-07-delivery/procedures/edge-proxy.md", "reference-expected-outcome-edge-pool", "tier-2", "edge", ("edge_load_balancers",)),
-            ("stage-10-lab-environments/README.md", "reference-expected-outcome-selected-workload-runtimes", "tier-2", "kubernetes", ("talos_control_plane",)),
-            ("stage-10-lab-environments/README.md", "reference-expected-outcome-selected-workload-runtimes", "tier-2", "lab", ("lab",)),
-            ("stage-10-lab-environments/README.md", "reference-expected-outcome-selected-workload-runtimes", "tier-0", "infrastructure-runner",
-             ("infrastructure_runner",)),
-        )
-        checked = {}
-        for relative, reference, tier, setup, group_names in cases:
+        cases = [
+            ("stage-03-logging/README.md", 1, "tier-0", "syslog", ["foundation_logging"]),
+            ("stage-02-trust/README.md", 0, "tier-0", "foundation", ["issuing_ca"]),
+            ("stage-02-trust/step-1b-usb-hsm.md", 0, "tier-0", "hsm", ["hsm_gateways"]),
+            ("stage-05-identity/README.md", 1, "tier-0", "foundation",
+             ["issuing_ca", "identity_primary", "identity_replicas"]),
+            ("stage-04-kubernetes/README.md", 0, "tier-0", "kubernetes", ["talos_control_plane"]),
+            ("stage-06-secrets/step-1b-vault-vm.md", 0, "tier-0", "vault", ["vault"]),
+            ("stage-08-observability/step-1b-dedicated-vms.md", 0, "tier-1", "observability",
+             ["observability"]),
+            ("stage-07-delivery/README.md", 0, "tier-1", "kubernetes", ["talos_control_plane"]),
+            ("stage-09-development/step-1b-source-control-vm.md", 0, "tier-1", "development",
+             ["development_platform"]),
+            ("stage-09-development/step-14b-podman-runner.md", 0, "tier-1", "podman-runner", ["podman_runner"]),
+            ("stage-09-development/step-15b-image-based-linux.md", 0, "tier-0", "immutable-template",
+             ["immutable_template_builders"]),
+            ("stage-07-delivery/procedures/edge-proxy.md", 1, "tier-2", "edge", ["edge_load_balancers"]),
+            ("stage-10-lab-environments/README.md", 0, "tier-2", "kubernetes", ["talos_control_plane"]),
+            ("stage-10-lab-environments/README.md", 0, "tier-2", "lab", ["lab"]),
+            ("stage-10-lab-environments/README.md", 0, "tier-0", "infrastructure-runner", ["infrastructure_runner"]),
+        ]
+        selections = {}
+        for relative, index, tier, setup, selected in cases:
             with self.subTest(document=relative, setup=setup):
-                document = DOCS / "03-deployment" / relative
-                if isinstance(reference, Path):
-                    if reference.is_relative_to(GENERATED):
-                        self.assert_published_view(document, ET.parse(reference).getroot().get("data-view-id"))
-                    else:
-                        self.assert_reference_link(document, reference)
-                    labels = svg_labels(reference)
-                else:
-                    section = guide_section(document.read_text(encoding="utf-8"), reference)
-                    labels = placement(section)
+                code = figure_sources(DOCS / "03-deployment" / relative)[index]
                 groups = inventory_groups(tier)
-                hosts = guest_names({name: groups[name] for name in group_names})
-                directory = guest_names({name: groups[name] for name in group_names if name.startswith("identity_")})
-                inputs = (UPSTREAM / tier / f"terraform/deployments/{setup}/terraform.tfvars.example").read_text(encoding="utf-8")
+                hosts = guest_names({name: groups[name] for name in selected})
+                selections.setdefault((relative, index), set()).update(hosts)
+                inputs = (UPSTREAM / tier / f"terraform/deployments/{setup}/terraform.tfvars.example").read_text()
                 self.assertTrue(hosts)
-                self.assertIn(f"Tier {tier[-1]}", labels)
+                labels = self.visible_guest_labels(code) if code.startswith('<svg') else code
+                directory_guests = guest_names({key: groups[key] for key in selected if key.startswith("identity_")})
                 for name in hosts:
                     # Stage 2 creates the issuer. Stage 5 selects the commented FreeIPA pair.
-                    staged = r"#\s*" if relative.startswith("stage-05-identity/") and name in directory else ""
+                    staged = r"#\s*" if relative.startswith("stage-05-identity/") and name in directory_guests else ""
                     self.assertRegex(inputs, rf'(?m)^\s*{staged}(?:"{re.escape(name)}"|{re.escape(name)})\s*=\s*\{{')
-                    self.assertEqual(guest_occurrences(name, labels), 1, name)
-                _, expected = checked.setdefault((relative, reference), (labels, set()))
-                expected.update(hosts)
-
+                    self.assertEqual(len(re.findall(rf"(?<![\w-]){re.escape(name)}(?![\w-])", labels)), 1,
+                                     f"{relative}: one depicted instance per guest key: {name}")
+                self.assertIn(f"Tier {tier[-1]}", code)
         all_hosts = set().union(*(guest_names({name: group for name, group in inventory_groups(f"tier-{tier}").items()
                                              if name != "hypervisors"}) for tier in range(3)))
-        for (relative, _), (labels, selected) in checked.items():
-            documented = {name for name in all_hosts if guest_occurrences(name, labels)}
-            self.assertEqual(documented, selected, relative)
+        for (relative, index), selected in selections.items():
+            code = figure_sources(DOCS / "03-deployment" / relative)[index]
+            labels = self.visible_guest_labels(code) if code.startswith('<svg') else code
+            drawn = {name for name in all_hosts if re.search(rf"(?<![\w-]){re.escape(name)}(?![\w-])", labels)}
+            self.assertEqual(drawn, selected, relative)
 
     def test_application_installers_are_not_confused_with_owned_gitops_starters(self):
         cases = [
@@ -538,45 +497,41 @@ class DeploymentViews(unittest.TestCase):
             config = yaml.safe_load((starter / "kustomization.yaml").read_text())
             self.assertFalse(config.get("resources"), starter)
 
-
-    def test_cluster_logging_reference_matches_tier_owned_node_streams(self):
+    def test_cluster_logging_picture_matches_tier_owned_node_streams(self):
         inputs = yaml.safe_load((UPSTREAM / "tier-0/ansible/group_vars/cluster_security_logging.yml.example").read_text())
-        document = (DOCS / "03-deployment/stage-04-kubernetes/README.md").read_text(encoding="utf-8")
-        reference = guide_section(document, "reference-step-14-enroll-and-install-protected-node-collection")
-        labels = placement(reference)
+        document = (DOCS / "03-deployment/stage-04-kubernetes/README.md").read_text()
+        picture = mermaid_after_anchor(document, "figure-3-protected-cluster-collection")
         nodes = inputs["cluster_security_logging_nodes"]
         self.assertEqual({node["name"] for node in nodes},
                          set(inventory_groups("tier-0")["talos_control_plane"]["hosts"]))
         for node in nodes:
-            self.assertEqual(guest_occurrences(f'security-log-{node["stream"]}', labels), 1)
+            self.assertEqual(picture.count(f'security-log-{node["stream"]}'), 1)
         for expected in ("Existing log-1", "mTLS"):
-            self.assertIn(expected, reference)
+            self.assertIn(expected, picture)
         self.assertIn('collectors do not replicate queue contents', document)
 
-
-    def test_observability_references_account_for_selected_native_releases_and_counts(self):
+    def test_observability_pictures_account_for_selected_native_releases_and_counts(self):
         from test_tier_observability_platform import ROLE, platform_inputs, render_template
         inputs = platform_inputs()
         releases = yaml.safe_load(render_template(ROLE, 'releases.yml.j2', inputs))
-        guide = DOCS / "03-deployment/stage-08-observability/README.md"
-        text = guide.read_text(encoding="utf-8")
-        selected = placement(guide_section(text, "reference-expected-outcome-signal-and-query-services"))
+        pictures = figure_sources(DOCS / '03-deployment/stage-08-observability/README.md')
         for release in releases:
-            self.assertIn(release["name"], selected, release["name"])
+            self.assertIn(release['name'], pictures[0], release['name'])
         expected_counts = {
             'otel-gateway': 'observability_gateway_replicas',
             'data-prepper': 'observability_prepper_replicas',
             'opensearch': 'observability_search_replicas',
         }
-        self.assert_published_view(guide, "observability-signal-paths", first=True)
-        self.assert_reference_link(guide, SIGNAL_SVG)
+        guide = DOCS / '03-deployment/stage-08-observability/README.md'
+        self.assertIn('../../08-reference/diagrams/signal-pipelines.svg', guide.read_text())
+        self.assertIn('../../../architecture/generated/trust-and-evidence/ObservabilitySignalPaths.svg', guide.read_text())
         svg = ET.parse(SIGNAL_SVG).getroot()
         for name, key in expected_counts.items():
-            match = next(node for node in svg.iter() if node.get("data-replicas") and name in "".join(node.itertext()))
-            self.assertEqual(int(match.get("data-replicas")), inputs[key])
-        self.assert_published_view(guide, "observability-approved-side-paths")
-        bridge = placement(guide_section(text, "reference-step-13-extend-infrastructure-collection"))
-        self.assertRegex(bridge, r"(?m)^\| Tier 0[^\n]*Allowlisted metric bridge")
+            match = next(node for node in svg.iter() if node.get('data-replicas') and name in ''.join(node.itertext()))
+            self.assertEqual(int(match.get('data-replicas')), inputs[key])
+        bridge = next(code for code in pictures if 'Allowlisted metric bridge' in code)
+        self.assertIn('Tier 0', bridge)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1820 1070" role="img" aria-labelledby="title" data-view-id="vmid-full-clone-cutover">
+<title id="title">Platform | VMID full-clone cutover</title>
+<metadata>renderer=skyview-svg-12; source-sha256=59fb3191c528b2008b68c14583fd357cb9ad7b040933925ce272ef6de58b7e88; view-sha256=e9c71f9054ea3f2f575f7dd0eeee1b93ea05d4b221d0d990ae0c662032eb268b</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1820" height="1070" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-model="HL-VMID-CUTOVER" data-parent=""><title>HomelabVmidCutoverReference::Same-host VMID cutover</title>
+<g transform="translate(38 64)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1740 970" width="1740" height="970"><title>HomelabVmidCutoverReference::Same-host VMID cutover</title><rect class="diagram-card-paper" x=".75" y=".75" width="1738.5" height="968.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H1735.5 A3 3 0 0 1 1738.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="1738.5" height="968.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Same-host VMID cutover</text></svg></g></g>
+<g data-model="HL-VMID-RECORDED-NICS" data-parent="HL-VMID-CUTOVER"><title>HomelabVmidCutoverReference::Same-host VMID cutover::Recorded original NIC settings</title>
+<g transform="translate(696 155)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 102" width="375" height="102"><title>HomelabVmidCutoverReference::Same-host VMID cutover::Recorded original NIC settings</title><rect class="diagram-card-outline" x=".75" y=".75" width="373.5" height="100.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Recorded original NIC settings</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: RecordedGuestNetworkConfiguration</text></svg></g></g>
+<g data-model="HL-VMID-PREBOOT-CHECKS" data-parent="HL-VMID-CUTOVER"><title>HomelabVmidCutoverReference::Same-host VMID cutover::Pre-start inspection evidence</title>
+<g transform="translate(1270 148)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 435 115" width="435" height="115"><title>HomelabVmidCutoverReference::Same-host VMID cutover::Pre-start inspection evidence</title><rect class="diagram-card-paper" x=".75" y=".75" width="433.5" height="113.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H430.5 A3 3 0 0 1 433.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="433.5" height="113.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Pre-start inspection evidence</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ReplacementStartupInspection</text><path d="M1 59 H434" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Both VMs stopped, expected copied disks verified, and complete NIC</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">settings match.</text></svg></g></g>
+<g data-model="HL-VMID-ORIGINAL-VM" data-parent="HL-VMID-CUTOVER"><title>HomelabVmidCutoverReference::Same-host VMID cutover::Stopped original VM</title>
+<g transform="translate(149 344)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 449 326" width="449" height="326"><title>HomelabVmidCutoverReference::Same-host VMID cutover::Stopped original VM</title><rect class="diagram-card-paper" x=".75" y=".75" width="447.5" height="324.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H444.5 A3 3 0 0 1 447.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="447.5" height="324.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Stopped original VM</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: CutoverQemuGuest</text></svg></g></g>
+<g data-model="HL-VMID-ORIGINAL-DISKS" data-parent="HL-VMID-ORIGINAL-VM"><title>HomelabVmidCutoverReference::Same-host VMID cutover::Stopped original VM::Current attached disks</title>
+<g transform="translate(214 523)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 92" width="310" height="92"><title>HomelabVmidCutoverReference::Same-host VMID cutover::Stopped original VM::Current attached disks</title><rect class="diagram-card-outline" x=".75" y=".75" width="308.5" height="90.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Current attached disks</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VirtualGuestDisk[1..*]</text></svg></g></g>
+<g data-model="HL-VMID-REPLACEMENT-VM" data-parent="HL-VMID-CUTOVER"><title>HomelabVmidCutoverReference::Same-host VMID cutover::Replacement VM</title>
+<g transform="translate(1162 344)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 326" width="512" height="326"><title>HomelabVmidCutoverReference::Same-host VMID cutover::Replacement VM</title><rect class="diagram-card-paper" x=".75" y=".75" width="510.5" height="324.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H507.5 A3 3 0 0 1 510.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="510.5" height="324.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Replacement VM</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: CutoverQemuGuest</text></svg></g></g>
+<g data-model="HL-VMID-COPIED-DISKS" data-parent="HL-VMID-REPLACEMENT-VM"><title>HomelabVmidCutoverReference::Same-host VMID cutover::Replacement VM::Independent copied disks</title>
+<g transform="translate(1231 523)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 92" width="352" height="92"><title>HomelabVmidCutoverReference::Same-host VMID cutover::Replacement VM::Independent copied disks</title><rect class="diagram-card-outline" x=".75" y=".75" width="350.5" height="90.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independent copied disks</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VirtualGuestDisk[1..*]</text></svg></g></g>
+<g data-model="HL-VMID-BOOT-STATE" data-parent="HL-VMID-CUTOVER"><title>HomelabVmidCutoverReference::Same-host VMID cutover::Original TPM-bound boot state</title>
+<g transform="translate(697 344)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 365 100" width="365" height="100"><title>HomelabVmidCutoverReference::Same-host VMID cutover::Original TPM-bound boot state</title><rect class="diagram-card-outline" x=".75" y=".75" width="363.5" height="98.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Original TPM-bound boot state</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: BootStateRecoverySet[0..1]</text></svg></g></g>
+<g data-model="HL-VMID-OWNER-HANDOFF" data-parent="HL-VMID-CUTOVER"><title>HomelabVmidCutoverReference::Same-host VMID cutover::Owning tier acceptance and handoff</title>
+<g transform="translate(1180 785)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 120" width="480" height="120"><title>HomelabVmidCutoverReference::Same-host VMID cutover::Owning tier acceptance and handoff</title><rect class="diagram-card-paper" x=".75" y=".75" width="478.5" height="118.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H475.5 A3 3 0 0 1 478.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="478.5" height="118.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Owning tier acceptance and handoff</text><path d="M1 44 H479" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Verify boot, identity, data and service before resuming the approved tier</text><text x="12" y="86" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">writer. For a Terraform-managed VM, rebind the same logical resource in the…</text></svg></g></g>
+<g data-model="HL-VMID-ORIGINAL-HOST" data-parent="HL-VMID-CUTOVER"><title>HomelabVmidCutoverReference::Same-host VMID cutover::Selected original Proxmox host</title>
+<g transform="translate(671 746)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 446 118" width="446" height="118"><title>HomelabVmidCutoverReference::Same-host VMID cutover::Selected original Proxmox host</title><rect class="diagram-card-outline" x=".75" y=".75" width="444.5" height="116.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Selected original Proxmox host</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProxmoxHostRuntime</text></svg></g></g>
+<g data-model="HL-VMID-PHYSICAL-SERVER" data-parent="HL-VMID-CUTOVER"><title>HomelabVmidCutoverReference::Same-host VMID cutover::Physical server for the selected host</title>
+<g transform="translate(671 924)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 446 82" width="446" height="82"><title>HomelabVmidCutoverReference::Same-host VMID cutover::Physical server for the selected host</title><rect class="diagram-card-outline" x=".75" y=".75" width="444.5" height="80.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Physical server for the selected host</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: PlatformLogicalArchitecture::ServerEquipment</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VMID-RECORD-ORIGINAL-NICS" data-kind="dependency" data-from="HL-VMID-RECORDED-NICS" data-to="HL-VMID-ORIGINAL-VM"><title>HomelabVmidCutoverReference::Same-host VMID cutover::Records original NIC settings</title><polyline class="relationship-line" points="696,196 674,196 674,307 379,307 379,344 "/>
+<path class="relationship-label-leader" d="M529 307 L529 289"/>
+<text x="529" y="284" class="relationship-label">Records original NIC settings</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VMID-REAPPLY-NICS" data-kind="dependency" data-from="HL-VMID-REPLACEMENT-VM" data-to="HL-VMID-RECORDED-NICS"><title>HomelabVmidCutoverReference::Same-host VMID cutover::Restores complete NIC settings before boot</title><polyline class="relationship-line" points="1190,344 1190,294 1103,294 1103,212 1071,212 "/>
+<path class="relationship-label-leader" d="M1153 294 L1153 286"/>
+<text x="1153" y="281" class="relationship-label">Restores complete NIC settings before boot</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VMID-USES-START-GATE" data-kind="dependency" data-from="HL-VMID-REPLACEMENT-VM" data-to="HL-VMID-PREBOOT-CHECKS"><title>HomelabVmidCutoverReference::Same-host VMID cutover::Startup requires accepted inspection</title><polyline class="relationship-line" points="1483,344 1483,263 "/>
+<text x="1510" y="303" class="relationship-label">Startup requires accepted inspection</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VMID-COPY-DISKS" data-kind="dependency" data-from="HL-VMID-COPIED-DISKS" data-to="HL-VMID-ORIGINAL-DISKS"><title>HomelabVmidCutoverReference::Same-host VMID cutover::Full-clone copy while source is stopped</title><polyline class="relationship-line" points="1231,567 524,567 "/>
+<path class="relationship-label-leader" d="M872 567 L872 544"/>
+<text x="872" y="539" class="relationship-label">Full-clone copy while source is stopped</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VMID-PRESERVE-BOOT" data-kind="dependency" data-from="HL-VMID-REPLACEMENT-VM" data-to="HL-VMID-BOOT-STATE"><title>HomelabVmidCutoverReference::Same-host VMID cutover::Preserves required TPM and EFI state</title><polyline class="relationship-line" points="1162,404 1062,404 "/>
+<path class="relationship-label-leader" d="M1062 404 L1018.910569105691 457"/>
+<text x="1012" y="469" class="relationship-label">Preserves required TPM and EFI state</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VMID-VERIFY-REPLACEMENT" data-kind="dependency" data-from="HL-VMID-OWNER-HANDOFF" data-to="HL-VMID-REPLACEMENT-VM"><title>HomelabVmidCutoverReference::Same-host VMID cutover::Accepts the verified replacement</title><polyline class="relationship-line" points="1431,785 1431,670 "/>
+<text x="1538" y="732" class="relationship-label">Accepts the verified replacement</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VMID-ORIGINAL-HOSTING" data-kind="dependency" data-from="HL-VMID-ORIGINAL-VM" data-to="HL-VMID-ORIGINAL-HOST"><title>HomelabVmidCutoverReference::Same-host VMID cutover::Uses the selected Proxmox host</title><polyline class="relationship-line" points="379,670 379,712 793,712 793,746 "/>
+<path class="relationship-label-leader" d="M536 712 L536 696"/>
+<text x="536" y="691" class="relationship-label">Uses the selected Proxmox host</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VMID-REPLACEMENT-HOSTING" data-kind="dependency" data-from="HL-VMID-REPLACEMENT-VM" data-to="HL-VMID-ORIGINAL-HOST"><title>HomelabVmidCutoverReference::Same-host VMID cutover::Uses the same Proxmox host</title><polyline class="relationship-line" points="1256,670 1256,710 1030,710 1030,746 "/>
+<path class="relationship-label-leader" d="M1198 710 L1198 721"/>
+<text x="1198" y="733" class="relationship-label">Uses the same Proxmox host</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VMID-HOST-PHYSICAL-BACKING" data-kind="allocation" data-from="HL-VMID-ORIGINAL-HOST" data-to="HL-VMID-PHYSICAL-SERVER"><title>HomelabVmidCutoverReference::Same-host VMID cutover::_allocation_5a3ec05b0d1bdf68</title><polyline class="relationship-line" points="893,864 893,924 "/>
+<text x="928" y="898" class="relationship-label">«allocate» HL-VMID-HOST-PHYSICAL-BACKING</text></g>
+</svg>

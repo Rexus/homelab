@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1660 850" role="img" aria-labelledby="title" data-view-id="control-netbox-cache-workload">
+<title id="title">Control | NetBox cache workload</title>
+<metadata>renderer=skyview-svg-12; source-sha256=7f655d4c3611fb60d54a69b064c57e69068109ddcd9ae8e999aabbac3db7a87c; view-sha256=3009174956c212d394e22b3a1d5fb6bf46691291d3b76d6a2669f6d6c5afcdb8</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1660" height="850" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-model="HL-K8S-CONTROL-SCOPE" data-parent=""><title>ControlWorkloadArchitecture::Control Kubernetes cluster</title>
+<g transform="translate(36 90)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1146 710" width="1146" height="710"><title>ControlWorkloadArchitecture::Control Kubernetes cluster</title><rect class="diagram-card-paper" x=".75" y=".75" width="1144.5" height="708.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H1141.5 A3 3 0 0 1 1144.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="1144.5" height="708.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Control Kubernetes cluster</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: KubernetesClusterScope</text></svg></g></g>
+<g data-model="HL-K8S-NS-NETBOX" data-parent="HL-K8S-CONTROL-SCOPE"><title>ControlWorkloadArchitecture::Control Kubernetes cluster::netbox</title>
+<g transform="translate(68 173)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1083 596" width="1083" height="596"><title>ControlWorkloadArchitecture::Control Kubernetes cluster::netbox</title><rect class="diagram-card-paper" x=".75" y=".75" width="1081.5" height="594.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H1078.5 A3 3 0 0 1 1081.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="1081.5" height="594.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">netbox</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: KubernetesNamespaceScope</text></svg></g></g>
+<g data-model="HL-K8S-NETBOX-CACHE-SERVICE" data-parent="HL-K8S-NS-NETBOX"><title>ControlWorkloadArchitecture::Control Kubernetes cluster::netbox::netbox-cache Service</title>
+<g transform="translate(100 249)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 129" width="280" height="129"><title>ControlWorkloadArchitecture::Control Kubernetes cluster::netbox::netbox-cache Service</title><rect class="diagram-card-paper" x=".75" y=".75" width="278.5" height="127.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H275.5 A3 3 0 0 1 278.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="278.5" height="127.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">netbox-cache Service</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: KubernetesServiceObject</text><path d="M1 59 H279" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Headless Service. Its selector addresses the</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">cache Pods. The accepted render must join…</text></svg></g></g>
+<g data-model="HL-K8S-NETBOX-CACHE-PODS" data-parent="HL-K8S-NS-NETBOX"><title>ControlWorkloadArchitecture::Control Kubernetes cluster::netbox::NetBox cache Pods</title>
+<g transform="translate(804 245)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 308 129" width="308" height="129"><title>ControlWorkloadArchitecture::Control Kubernetes cluster::netbox::NetBox cache Pods</title><rect class="diagram-card-paper" x=".75" y=".75" width="306.5" height="127.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H303.5 A3 3 0 0 1 306.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="306.5" height="127.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">NetBox cache Pods</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: KubernetesPod[0..*]</text><path d="M1 59 H307" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Reconciled members with stable identities under</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">the selected StatefulSet. Determine actual Pod…</text></svg></g></g>
+<g data-model="HL-K8S-NETBOX-CACHE-STS" data-parent="HL-K8S-NS-NETBOX"><title>ControlWorkloadArchitecture::Control Kubernetes cluster::netbox::netbox-cache StatefulSet</title>
+<g transform="translate(434 438)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 677 279" width="677" height="279"><title>ControlWorkloadArchitecture::Control Kubernetes cluster::netbox::netbox-cache StatefulSet</title><rect class="diagram-card-paper" x=".75" y=".75" width="675.5" height="277.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H672.5 A3 3 0 0 1 675.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="675.5" height="277.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">netbox-cache StatefulSet</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: KubernetesStatefulSet</text><path d="M1 59 H676" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">desiredReplicas : Integer</text></svg></g></g>
+<g data-model="HL-K8S-NETBOX-CACHE-TEMPLATE" data-parent="HL-K8S-NETBOX-CACHE-STS"><title>ControlWorkloadArchitecture::Control Kubernetes cluster::netbox::netbox-cache StatefulSet::Valkey Pod template</title>
+<g transform="translate(460 531)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 124" width="296" height="124"><title>ControlWorkloadArchitecture::Control Kubernetes cluster::netbox::netbox-cache StatefulSet::Valkey Pod template</title><rect class="diagram-card-paper" x=".75" y=".75" width="294.5" height="122.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H291.5 A3 3 0 0 1 294.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="294.5" height="122.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Valkey Pod template</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: KubernetesPodTemplate</text><path d="M1 59 H295" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">The current role supplies the image, TLS</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">container port, config and secret references,…</text></svg></g></g>
+<g data-model="HL-K8S-NETBOX-CACHE-CLAIM" data-parent="HL-K8S-NETBOX-CACHE-STS"><title>ControlWorkloadArchitecture::Control Kubernetes cluster::netbox::netbox-cache StatefulSet::data</title>
+<g transform="translate(799 531)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 287 124" width="287" height="124"><title>ControlWorkloadArchitecture::Control Kubernetes cluster::netbox::netbox-cache StatefulSet::data</title><rect class="diagram-card-paper" x=".75" y=".75" width="285.5" height="122.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H282.5 A3 3 0 0 1 285.5 3 V58.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="285.5" height="122.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">data</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: KubernetesClaimTemplate</text><path d="M1 59 H286" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">A per-Pod ReadWriteOnce claim template. The</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">selected storage class and size are resolved…</text></svg></g></g>
+<g data-model="HL-K8S-CONTROL-TALOS" data-parent=""><title>ControlWorkloadArchitecture::Control Kubernetes cluster::runtime</title>
+<g transform="translate(1253 260)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 119" width="360" height="119"><title>ControlWorkloadArchitecture::Control Kubernetes cluster::runtime</title><rect class="diagram-card-outline" x=".75" y=".75" width="358.5" height="117.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">runtime</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: TierLocalTalosRoot</text></svg><svg width="360" height="119" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="12" y="100" font-size="13">Selected Talos role and VM placements</text></svg></g></g>
+<g data-model="HL-K8S-NETBOX-CACHE-ROLE" data-parent=""><title>ControlWorkloadArchitecture::NetBox cache role</title>
+<g transform="translate(1253 436)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 116" width="360" height="116"><title>ControlWorkloadArchitecture::NetBox cache role</title><rect class="diagram-card-outline" x=".75" y=".75" width="358.5" height="114.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">NetBox cache role</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: Parts::Part</text></svg></g></g>
+<g data-model="HL-VC-K8S-NETBOX-CACHE-RENDER" data-parent=""><title>ControlWorkloadArchitecture::assessNetBoxCacheRender</title>
+<g transform="translate(1253 620)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 132" width="360" height="132"><title>ControlWorkloadArchitecture::assessNetBoxCacheRender</title><rect class="diagram-card-paper" x=".75" y=".75" width="358.5" height="130.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H355.5 A3 3 0 0 1 358.5 3 V43.25 Z" fill="#edf0f3"/><rect class="diagram-card-outline" x=".75" y=".75" width="358.5" height="130.5" rx="3" fill="none" stroke="#627885" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«verification»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">assessNetBoxCacheRender</text><path d="M1 44 H359" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Render the actual Control application role with the</text><text x="12" y="86" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">selected inputs. Within netbox check the named Service an…</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-K8S-NETBOX-CACHE-ENDPOINTS" data-kind="dependency" data-from="HL-K8S-NETBOX-CACHE-SERVICE" data-to="HL-K8S-NETBOX-CACHE-PODS"><title>ControlWorkloadArchitecture::Control Kubernetes cluster::netbox::Selects Pods for TLS endpoints</title><polyline class="relationship-line" points="380,303 804,303 "/>
+<text x="592" y="284" class="relationship-label">Selects Pods for TLS endpoints</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-K8S-NETBOX-CACHE-REALIZATION" data-kind="allocation" data-from="HL-K8S-NETBOX-CACHE-ROLE" data-to="HL-K8S-NETBOX-CACHE-STS"><title>ControlWorkloadArchitecture::NetBox cache realization</title><polyline class="relationship-line" points="1253,493 1111,493 "/>
+<text x="1314" y="420" class="relationship-label">«allocate» NetBox cache realization</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-K8S-NETBOX-CACHE-OWNER" data-kind="dependency" data-from="HL-K8S-NETBOX-CACHE-PODS" data-to="HL-K8S-NETBOX-CACHE-STS"><title>ControlWorkloadArchitecture::Control Kubernetes cluster::netbox::Owned by this StatefulSet</title><polyline class="relationship-line" points="959,374 959,438 "/>
+<text x="925" y="409" class="relationship-label">Owned by this StatefulSet</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-K8S-NETBOX-CACHE-GOVERNING-SERVICE" data-kind="dependency" data-from="HL-K8S-NETBOX-CACHE-STS" data-to="HL-K8S-NETBOX-CACHE-SERVICE"><title>ControlWorkloadArchitecture::Control Kubernetes cluster::netbox::Governing headless Service</title><polyline class="relationship-line" points="434,610 234,610 234,378 "/>
+<text x="247" y="561" class="relationship-label">Governing headless Service</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-K8S-NETBOX-CACHE-DATA" data-kind="dependency" data-from="HL-K8S-NETBOX-CACHE-TEMPLATE" data-to="HL-K8S-NETBOX-CACHE-CLAIM"><title>ControlWorkloadArchitecture::Control Kubernetes cluster::netbox::Requests a data claim per replica</title><polyline class="relationship-line" points="756,604 799,604 "/>
+<text x="778" y="676" class="relationship-label">Requests a data claim per replica</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-K8S-CONTROL-RUNTIME-BINDING" data-kind="dependency" data-from="HL-K8S-CONTROL-SCOPE" data-to="HL-K8S-CONTROL-TALOS"><title>ControlWorkloadArchitecture::Resolves workload eligibility through Talos</title><polyline class="relationship-line" points="1182,222 1435,222 1435,260 "/>
+<text x="1302" y="206" class="relationship-label">Resolves workload eligibility through Talos</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-BIND-K8S-NETBOX-CACHE-RENDER" data-kind="dependency" data-from="HL-VC-K8S-NETBOX-CACHE-RENDER" data-to="HL-K8S-NS-NETBOX"><title>ControlWorkloadArchitecture::Checks rendered cache ownership and routing</title><polyline class="relationship-line" points="1253,678 1218,678 1218,740 1151,740 "/>
+<text x="1348" y="596" class="relationship-label">Checks rendered cache ownership and routing</text></g>
+</svg>

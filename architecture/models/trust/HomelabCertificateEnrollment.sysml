@@ -59,6 +59,47 @@ package HomelabCertificateEnrollment {
             the protected change or qualified reconciliation path, as required by the existing
             Control receipt contract. Claimed producer/scope remain untrusted at log intake. */
     }
+    item def PublicCertificateProfileReadback {
+        attribute expectedSubjectKeyProfile : ScalarValues::String;
+        attribute observedSubjectKeyProfile : ScalarValues::String;
+        attribute expectedCertificateSignatureProfile : ScalarValues::String;
+        attribute observedCertificateSignatureProfile : ScalarValues::String;
+        attribute matchesRole : ScalarValues::Boolean = expectedSubjectKeyProfile != "" and
+            expectedCertificateSignatureProfile != "" and expectedSubjectKeyProfile == observedSubjectKeyProfile and
+            expectedCertificateSignatureProfile == observedCertificateSignatureProfile;
+        doc /* The subject key profile identifies its algorithm and parameters, such as a
+            curve or modulus size. A certificate signature profile identifies the actual
+            signing algorithm and digest under its issuing authority. Keep these separate. */
+    }
+    item def InfrastructureEnrollmentProfileReadback {
+        ref item request : CertificateRequest;
+        ref item issued : IssuedCertificate;
+        bind issued.request = request;
+        item trustAnchor : PublicCertificateProfileReadback;
+        item signingAuthority : PublicCertificateProfileReadback;
+        item issuedLeaf : PublicCertificateProfileReadback;
+        attribute expectedSubordinateCsrSignatureProfile : ScalarValues::String;
+        attribute observedSubordinateCsrSignatureProfile : ScalarValues::String;
+        attribute effectiveIssuerProfileMatchesAcceptedPolicy : ScalarValues::Boolean;
+        attribute leafSubjectKeyMatchesRequest : ScalarValues::Boolean;
+        attribute profileReadbackAccepted : ScalarValues::Boolean = trustAnchor.matchesRole and
+            signingAuthority.matchesRole and issuedLeaf.matchesRole and
+            expectedSubordinateCsrSignatureProfile != "" and
+            expectedSubordinateCsrSignatureProfile == observedSubordinateCsrSignatureProfile and
+            effectiveIssuerProfileMatchesAcceptedPolicy and leafSubjectKeyMatchesRequest;
+        doc /* Compare the effective reference profile and existing public artifacts with
+            accepted role settings. The root signs the subordinate certificate. The
+            subordinate CSR's proof of possession uses its own key and separate signature.
+            The issuer signs the leaf certificate for the requester's public key. An allowed
+            leaf profile is specific to its consumer. Read parameters from their owners.
+            These are public-artifact qualification findings, separate from TLS negotiation. */
+    }
+    item <'HL-ENROLL-SELECTED-CRYPTO-PROFILE'> referencePemEnrollmentProfile : InfrastructureEnrollmentProfileReadback {
+        doc /* Scope these observations to the retained offline-root and OpenXPKI encrypted PEM
+            reference. Other selected key providers and client profiles qualify their own
+            native parameters without inheriting these reference defaults. */
+    }
+
     item def IssuanceCompletion {
         ref item record : CertificateIssuanceRecord;
         attribute stateDurabilityVerified : ScalarValues::Boolean;
@@ -245,6 +286,27 @@ package HomelabCertificateEnrollment {
             boundary before acknowledging an applicable committed operation as successful. */ }
     }
 
+    verification def <'HL-VC-NARROW-CA-SCOPE'> assessScopedCertificateAuthority {
+        subject authority : HomelabCapabilityArchitecture::ScopedCertificateAuthority;
+        objective { doc /* Check one separately adopted application or lab authority's consumer,
+            trust-store, allowed-name, signing custody and recovery boundaries. */ }
+        doc Method /* Planned. Select one authorized consumer and its actual trust store,
+            then check its exact permitted names/usages and accepted trust anchors. Exercise
+            a sibling scope's name, key recovery and relying-party trust, with no inherited
+            approval. Confirm that merely introducing the optional CA supplies no chain to
+            the infrastructure root. If a delegation is proposed, assess missing and
+            mismatched reviews and verify the actual accepted name/path constraints and
+            resulting trust stores before any signing or installation. Check the original
+            scoped key and authority state can be restored separately. No site choice,
+            issued certificate, successful restore or deployed authority is asserted. */
+    }
+    dependency <'HL-NARROW-CA-DELEGATION-CASE'> 'Checks exact proposed delegation and trust scope'
+        from assessScopedCertificateAuthority to HomelabCapabilityArchitecture::ReviewScopedCertificateDelegation;
+    dependency <'HL-NARROW-CA-APPLICATION-CASE'> 'Qualifies a selected application scope'
+        from assessScopedCertificateAuthority to HomelabLogicalArchitecture::Homelab::'Shared application CA';
+    dependency <'HL-NARROW-CA-LAB-CASE'> 'Qualifies a selected laboratory scope'
+        from assessScopedCertificateAuthority to HomelabLogicalArchitecture::Homelab::'Lab-local CA';
+
     verification def <'HL-VC-CERTIFICATE-ENROLLMENT'> assessCertificateEnrollment {
         subject issuer : HomelabCapabilityArchitecture::CertificateIssuance =
             HomelabLogicalArchitecture::context.homelab.Trust.'Certificate issuance';
@@ -259,12 +321,25 @@ package HomelabCertificateEnrollment {
             names, forbidden profiles/usages/validity, missing required approval and broader
             renewal scope. Fail signing; lose completion/reply after commit; present absent,
             untrusted or mismatched receipt where required, then reconcile the same operation. */
+        doc PublicProfileReadback /* For the reference PEM profile, compare the effective realm
+            profile and exact public CSR/certificates with the accepted root, issuing authority
+            and requester key policies. Check role-specific key parameters, certificate versus
+            CSR signatures, returned leaf key, approved validity/usages and applicable CRL.
+            Qualify an out-of-profile request on the authorized isolated test route. Do not
+            infer negotiated TLS settings or conclude any other key-provider profile passed. */
         doc Acceptance /* Only the permitted exact public request receives its corresponding
             certificate/chain at the qualified success boundary. Denials/signing failures return
             none. Committed outcomes retain original identity/state and remain pending without
             required durable acknowledgment; reconciliation returns the same result without
             duplicate mutation. No enrollment operation gains CA administration or custody. */
     }
+
+    dependency <'HL-ENROLL-PROFILE-QUALIFICATION'> 'Check accepted role settings and actual public artifacts'
+        from assessCertificateEnrollment to referencePemEnrollmentProfile;
+    dependency <'HL-ENROLL-PROFILE-ROOT'> 'Uses the prior authorized subordinate chain'
+        from referencePemEnrollmentProfile to HomelabOfflineCertificateAuthority::ceremony;
+    dependency <'HL-ENROLL-PROFILE-ISSUER'> 'Uses the selected issuer and effective realm policy'
+        from referencePemEnrollmentProfile to HomelabIssuerProductArchitecture::'Infrastructure issuer reference'::'ca-1'::'Debian guest OS'::'OpenXPKI';
 
     dependency <'HL-ENROLL-CASE-SCENARIO'> from assessCertificateEnrollment to enrollCertificate;
 
@@ -274,4 +349,121 @@ package HomelabCertificateEnrollment {
         key and requires the existing requester/approver workflow. These recipes do not supply
         a universal automated enrollment adapter. Exact protocols and commissioning evidence
         remain open; the existing public trust-object and recovery contracts keep their owner. */
+
+    item def LoggingNativeWorkflowIdentity {
+        ref item request : CertificateRequest;
+        attribute requestDigest : ScalarValues::String;
+        attribute workflowId : ScalarValues::String;
+        doc /* One exact public request under the accepted issuer and generation. The
+            bounded requester keeps its workflow identity in the issuer-side private
+            workspace and uses the native workflow lock to resume after lost replies. */
+    }
+    item def LoggingEnrollmentSubmission {
+        ref item request : CertificateRequest;
+        doc /* Initial submission or retry of the same accepted public request. The
+            issuer-side requester resolves the recorded workflow instead of accepting
+            a replacement workflow ID from the caller. It neither signs nor approves. */
+    }
+    item def LoggingRaReview {
+        ref item workflow : LoggingNativeWorkflowIdentity;
+        doc /* Approval from the separate registration authority role in the issuer
+            portal. The requester cannot exercise the approval. Approval applies to
+            this exact leaf workflow and confers no signing or key-custody role. */
+    }
+    item def VerifiedLoggingPublicBundle {
+        item leaf : IssuedCertificate;
+        item issuingCa : HomelabTrustAndEvidenceContracts::PublicCaCertificate;
+        item rootCa : HomelabTrustAndEvidenceContracts::PublicCaCertificate;
+        item issuerCrl : HomelabTrustAndEvidenceContracts::SignedCertificateRevocationList;
+        doc /* Public only. Native verification checks key, leaf purpose and requested
+            names, accepted chain and applicable current signed issuer CRL. */
+    }
+    item def LoggingInstallationFinding {
+        attribute allExpectedRequestsVerified : ScalarValues::Boolean;
+        attribute retainedKeyMatches : ScalarValues::Boolean;
+        attribute publicTrustAndPolicyVerified : ScalarValues::Boolean;
+        attribute installationPermitted : ScalarValues::Boolean =
+            allExpectedRequestsVerified and retainedKeyMatches and publicTrustAndPolicyVerified;
+        doc /* Verification findings from this deployment. A pending, denied, failed,
+            partial or mismatched enrollment does not change installed trust. */
+    }
+    port def LoggingCsrOut { out item csr : CertificateRequest; }
+    port def LoggingCsrIn { in item csr : CertificateRequest; }
+    port def LoggingSubmitOut { out item submission : LoggingEnrollmentSubmission; }
+    port def LoggingSubmitIn { in item submission : LoggingEnrollmentSubmission; }
+    port def LoggingWorkflowStatusOut { out item workflow : LoggingNativeWorkflowIdentity; }
+    port def LoggingWorkflowStatusIn { in item workflow : LoggingNativeWorkflowIdentity; }
+    port def LoggingRaReviewOut { out item authorization : LoggingRaReview; }
+    port def LoggingRaReviewIn { in item authorization : LoggingRaReview; }
+    port def LoggingPublicBundleOut { out item bundle[0..1] : VerifiedLoggingPublicBundle; }
+    port def LoggingPublicBundleIn { in item bundle[0..1] : VerifiedLoggingPublicBundle; }
+
+    part <'HL-LOG-ENROLL-REFERENCE'> 'Logging certificate deployment through the infrastructure issuer' {
+        ref part <'HL-LOG-ENROLL-PRODUCER'> 'Enrolled logging producer scope' =
+            IndependentOperationsProductArchitecture::'Protected logging reference path'.'Enrolled sources' {
+            port request : LoggingCsrOut;
+            port installedPublic : LoggingPublicBundleIn;
+            doc /* One selected producer retains its private leaf key on the producer.
+                Only its public client CSR enters the deployment path. */
+        }
+        part <'HL-LOG-ENROLL-CONTROLLER'> 'Logging deployment controller' {
+            port incomingCsr : LoggingCsrIn;
+            port issuerRequest : LoggingSubmitOut;
+            port workflowStatus : LoggingWorkflowStatusIn;
+            port verifiedPublic : LoggingPublicBundleIn;
+            ref item installationFinding : LoggingInstallationFinding;
+            port installation : LoggingPublicBundleOut {
+                out item bundle[0..1] : VerifiedLoggingPublicBundle :>> LoggingPublicBundleOut::bundle =
+                    if 'Logging certificate deployment through the infrastructure issuer'::'Logging deployment controller'.installationFinding.installationPermitted
+                    ? 'Logging certificate deployment through the infrastructure issuer'::'Logging deployment controller'.verifiedPublic.bundle
+                    else null;
+            }
+            doc /* Verify all requested public certificates before installing any trust.
+                Preserve installed trust when approval or verification is missing.
+                The controller holds the separate receiver server key in its protected
+                workspace. The producer's private key does not enter that workspace. */
+        }
+        ref part <'HL-LOG-ENROLL-ISSUER'> 'Existing OpenXPKI issuer'
+            : HomelabIssuerProductArchitecture::OpenXPKIIssuer =
+                HomelabIssuerProductArchitecture::'Infrastructure issuer reference'.'ca-1'.'Debian guest OS'.'OpenXPKI' {
+            port deploymentRequest : LoggingSubmitIn;
+            port requestStatus : LoggingWorkflowStatusOut;
+            port approval : LoggingRaReviewIn;
+            port checkedPublic : LoggingPublicBundleOut;
+            doc /* The protected deployment delegates to the existing issuer. The local
+                bounded CLI supports requester actions and exact workflow resumption.
+                A separate RA approves through the portal before permitted signing. */
+        }
+        ref part <'HL-LOG-ENROLL-INDEPENDENT-RA'> 'Separate RA Operator' {
+            port reviewable : LoggingWorkflowStatusIn;
+            port review : LoggingRaReviewOut;
+            bind review.authorization.workflow = reviewable.workflow;
+            doc /* Review the exact CN, profile and SAN in the native portal.
+                An infrastructure deployment approval is separate from RA approval. */
+        }
+        flow <'HL-LOG-ENROLL-PUBLIC-CSR'> 'Public CSR'
+            from 'Enrolled logging producer scope'.request.csr to 'Logging deployment controller'.incomingCsr.csr;
+        flow <'HL-LOG-ENROLL-SUBMIT-RESUME'> 'Submits or resumes exact workflow'
+            from 'Logging deployment controller'.issuerRequest.submission to 'Existing OpenXPKI issuer'.deploymentRequest.submission;
+        flow <'HL-LOG-ENROLL-WORKFLOW-IDENTITY'> 'Returns resumable workflow identity'
+            from 'Existing OpenXPKI issuer'.requestStatus.workflow to 'Logging deployment controller'.workflowStatus.workflow;
+        flow <'HL-LOG-ENROLL-RA-REVIEW'> 'Shows the exact workflow for review'
+            from 'Existing OpenXPKI issuer'.requestStatus.workflow to 'Separate RA Operator'.reviewable.workflow;
+        flow <'HL-LOG-ENROLL-RA-APPROVAL'> 'Approves via the portal'
+            from 'Separate RA Operator'.review.authorization to 'Existing OpenXPKI issuer'.approval.authorization;
+        flow <'HL-LOG-ENROLL-PUBLIC-RETURN'> 'Returns verified public material'
+            from 'Existing OpenXPKI issuer'.checkedPublic.bundle to 'Logging deployment controller'.verifiedPublic.bundle;
+        flow <'HL-LOG-ENROLL-PUBLIC-INSTALL'> 'Installs verified public material'
+            from 'Logging deployment controller'.installation.bundle to 'Enrolled logging producer scope'.installedPublic.bundle;
+        doc /* Infrastructure-issuer deployment reference from Stage 03. The receiver
+            also requires a verified public leaf bound to its retained server key. Other
+            configured authorities remain outside this reference. RA approval pending
+            precedes issuance. It is distinct from pending committed issuance under
+            the qualified Control receipt obligation. Setup does not establish a receipt. */
+    }
+    dependency <'HL-LOG-ENROLL-GUARDED-ISSUANCE'> 'Uses existing guarded issuance'
+        from 'Logging certificate deployment through the infrastructure issuer'::'Existing OpenXPKI issuer'
+        to certificateEnrollment;
+    dependency <'HL-LOG-ENROLL-VERIFICATION'> 'Uses enrollment verification criteria'
+        from 'Logging certificate deployment through the infrastructure issuer' to assessCertificateEnrollment;
 }

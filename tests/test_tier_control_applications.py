@@ -157,11 +157,91 @@ class ControlApplicationContracts(unittest.TestCase):
         self.assertEqual(values["cachingDatabase"]["database"], 1)
         self.assertEqual(values["remoteAuth"]["defaultPermissions"], {})
         self.assertEqual(values["remoteAuth"]["superuserGroups"], [])
-        cache = next(obj for obj in release["before"] if obj["kind"] == "StatefulSet")
-        self.assertEqual(cache["spec"]["replicas"], 1)
-        self.assertEqual(cache["spec"]["template"]["spec"]["containers"][0]["command"],
-                         ["valkey-server", "/etc/valkey/valkey.conf"])
-        self.assertTrue(cache["spec"]["volumeClaimTemplates"])
+
+    def test_netbox_ingress_render_matches_chart_host_and_web_backend(self):
+        hostname = "inventory.render.test"
+        ingress_class = "private-render-ingress"
+        hosts = fixture()["control_applications_hosts"] | {"netbox": hostname}
+        releases = rendered_releases({"control_applications_hosts": hosts,
+                                      "control_applications_ingress_class": ingress_class})
+        release = next(obj for obj in releases if obj["name"] == "netbox")
+        self.assertEqual(release["namespace"], "netbox")
+        ingress, = [obj for obj in release["after"] if obj["kind"] == "Ingress"]
+        self.assertEqual(ingress["apiVersion"], "networking.k8s.io/v1")
+        self.assertEqual(ingress["metadata"]["namespace"], release["namespace"])
+        self.assertEqual(ingress["metadata"]["name"], release["name"])
+        spec = ingress["spec"]
+        self.assertEqual(spec["ingressClassName"], ingress_class)
+        rule, = spec["rules"]
+        tls, = spec["tls"]
+        self.assertEqual(rule["host"], hostname)
+        self.assertEqual(tls["hosts"], [rule["host"]])
+        self.assertEqual(tls["secretName"], f"{release['name']}-tls")
+        self.assertIn({"name": tls["secretName"], "keys": ["tls.crt", "tls.key", "ca.crt"],
+                       "type": "kubernetes.io/tls"}, release["required_secrets"])
+        self.assertEqual(release["values"]["allowedHosts"], [rule["host"]])
+        self.assertEqual(release["values"]["csrf"]["trustedOrigins"], [f"https://{rule['host']}"])
+        self.assertEqual(rule["http"]["paths"], [{
+            "path": "/", "pathType": "Prefix",
+            "backend": {"service": {"name": release["values"]["fullnameOverride"], "port": {"number": 80}}},
+        }])
+
+    def test_netbox_database_client_uses_same_namespace_cnpg_writer(self):
+        for backup_mode in ("object", "files"):
+            with self.subTest(backup_mode=backup_mode):
+                releases = rendered_releases({"control_applications_backup_mode": backup_mode})
+                release = next(obj for obj in releases if obj["name"] == "netbox")
+                self.assertEqual(release["namespace"], "netbox")
+                database, = [obj for obj in release["before"] if obj["kind"] == "Cluster"
+                             and obj["apiVersion"] == "postgresql.cnpg.io/v1"]
+                metadata = database["metadata"]
+                self.assertEqual(metadata["namespace"], release["namespace"])
+                self.assertEqual(metadata["name"], f"{release['name']}-db")
+                client = release["values"]["externalDatabase"]
+                self.assertEqual(client["host"], f"{metadata['name']}-rw")
+                self.assertEqual(client["port"], 5432)
+                self.assertEqual(client["options"]["target_session_attrs"], "read-write")
+                initdb = database["spec"]["bootstrap"]["initdb"]
+                self.assertEqual(client["database"], initdb["database"])
+                self.assertEqual(client["username"], initdb["owner"])
+                self.assertEqual(client["existingSecretName"], initdb["secret"]["name"])
+
+    def test_netbox_cache_render_links_service_to_pod_and_claim(self):
+        release = next(obj for obj in rendered_releases() if obj["name"] == "netbox")
+        self.assertEqual(release["namespace"], "netbox")
+        cache_objects = [obj for obj in release["before"] if obj["metadata"]["name"] == "netbox-cache"
+                         and obj["kind"] in ("Service", "StatefulSet")]
+        self.assertCountEqual([(obj["apiVersion"], obj["kind"], obj["metadata"]["namespace"]) for obj in cache_objects],
+                              [("v1", "Service", "netbox"), ("apps/v1", "StatefulSet", "netbox")])
+        service = next(obj for obj in cache_objects if obj["kind"] == "Service")
+        stateful = next(obj for obj in cache_objects if obj["kind"] == "StatefulSet")["spec"]
+        self.assertEqual(service["spec"]["clusterIP"], "None")
+        self.assertEqual(stateful["serviceName"], service["metadata"]["name"])
+        self.assertEqual(stateful["replicas"], 1)
+
+        template = stateful["template"]
+        selector = stateful["selector"]["matchLabels"]
+        self.assertTrue(selector)
+        self.assertEqual(service["spec"]["selector"], selector)
+        self.assertLessEqual(selector.items(), template["metadata"]["labels"].items())
+        valkey, = [container for container in template["spec"]["containers"] if container["name"] == "valkey"]
+        self.assertEqual(valkey["command"], ["valkey-server", "/etc/valkey/valkey.conf"])
+        service_tls, = [port for port in service["spec"]["ports"] if port["name"] == "tls"]
+        valkey_tls, = [port for port in valkey["ports"] if port["name"] == "tls"]
+        self.assertEqual(service_tls["port"], 6379)
+        self.assertEqual(service_tls["targetPort"], valkey_tls["containerPort"])
+        self.assertEqual(service_tls["port"], valkey_tls["containerPort"])
+        self.assertEqual(service_tls.get("protocol", "TCP"), "TCP")
+        self.assertEqual(valkey_tls.get("protocol", "TCP"), "TCP")
+        for consumer in ("tasksDatabase", "cachingDatabase"):
+            endpoint = release["values"][consumer]
+            self.assertEqual(endpoint["host"], service["metadata"]["name"])
+            self.assertEqual(endpoint["port"], service_tls["port"])
+            self.assertIs(endpoint["ssl"], True)
+
+        self.assertEqual([mount["name"] for mount in valkey["volumeMounts"] if mount["mountPath"] == "/data"],
+                         ["data"])
+        self.assertEqual([claim["metadata"]["name"] for claim in stateful["volumeClaimTemplates"]].count("data"), 1)
 
 
 @unittest.skipUnless(os.name != "nt" and shutil.which("ansible-playbook"), "Requires native Ansible")

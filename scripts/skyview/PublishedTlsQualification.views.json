@@ -1,0 +1,44 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "published-tls-qualification",
+      "title": "Public edge | Qualify both TLS hops and signature paths",
+      "owner": ".",
+      "subject": "HL-TLS-MIGRATION-REFERENCE",
+      "presentation": true,
+      "width": 1460,
+      "height": 728,
+      "boundaries": [
+        {"id": "listener", "label": "Hop A · client to public listener", "kind": "group",
+         "x": 28, "y": 45, "width": 1400, "height": 302},
+        {"id": "origin", "label": "Hop B · active edge member to approved origin", "kind": "group",
+         "x": 28, "y": 389, "width": 1400, "height": 302}
+      ],
+      "nodes": [
+        {"element": "HL-TLS-MIGRATION-CLIENT", "x": 72, "y": 114, "width": 250, "height": 75, "parent": "listener"},
+        {"element": "HL-TLS-MIGRATION-FRONTEND", "x": 509, "y": 92, "width": 305, "height": 128, "parent": "listener"},
+        {"element": "HL-TLS-MIGRATION-LISTENER", "x": 1115, "y": 114, "width": 254, "height": 75, "parent": "listener"},
+        {"element": "HL-TLS-MIGRATION-EDGE-CHAIN", "x": 1090, "y": 225, "width": 303, "height": 107, "parent": "listener"},
+        {"element": "HL-TLS-MIGRATION-EDGE", "x": 72, "y": 458, "width": 250, "height": 75, "parent": "origin"},
+        {"element": "HL-TLS-MIGRATION-BACKEND", "x": 509, "y": 436, "width": 305, "height": 128, "parent": "origin"},
+        {"element": "HL-TLS-MIGRATION-ORIGIN", "x": 1115, "y": 458, "width": 254, "height": 75, "parent": "origin"},
+        {"element": "HL-TLS-MIGRATION-ORIGIN-CHAIN", "x": 1090, "y": 569, "width": 303, "height": 107, "parent": "origin"}
+      ],
+      "edges": [
+        {"element": "HL-TLS-MIGRATION-FRONTEND-CLIENT", "from": "HL-TLS-MIGRATION-FRONTEND",
+         "to": "HL-TLS-MIGRATION-CLIENT", "points": [[509,151],[322,151]], "label": [414,131]},
+        {"element": "HL-TLS-MIGRATION-FRONTEND-LISTENER", "from": "HL-TLS-MIGRATION-FRONTEND",
+         "to": "HL-TLS-MIGRATION-LISTENER", "points": [[814,151],[1115,151]], "label": [965,131]},
+        {"element": "HL-TLS-MIGRATION-BACKEND-CLIENT", "from": "HL-TLS-MIGRATION-BACKEND",
+         "to": "HL-TLS-MIGRATION-EDGE", "points": [[509,496],[322,496]], "label": [415,478]},
+        {"element": "HL-TLS-MIGRATION-BACKEND-SERVER", "from": "HL-TLS-MIGRATION-BACKEND",
+         "to": "HL-TLS-MIGRATION-ORIGIN", "points": [[814,496],[1115,496]], "label": [965,478]},
+        {"element": "HL-TLS-MIGRATION-FRONTEND-AUTH", "from": "HL-TLS-MIGRATION-EDGE-CHAIN",
+         "to": "HL-TLS-MIGRATION-LISTENER", "points": [[1241,225],[1241,189]], "label": [1117,208]},
+        {"element": "HL-TLS-MIGRATION-BACKEND-AUTH", "from": "HL-TLS-MIGRATION-ORIGIN-CHAIN",
+         "to": "HL-TLS-MIGRATION-ORIGIN", "points": [[1241,569],[1241,533]], "label": [1117,551]}
+      ]
+    }
+  ]
+}

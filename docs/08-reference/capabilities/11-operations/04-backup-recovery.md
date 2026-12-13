@@ -9,14 +9,30 @@ failover; this page owns independent recovery after the live service or its data
 
 <a id="figure-recovery-boundaries"></a>
 
-[![Independent copies and authorized restore inputs](../../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg)](../../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg)
+[![Independent and offsite recovery copies, independent custody and an isolated restore target](../../../../architecture/generated/resilience/OffsiteRecoveryPath.svg)](../../../../architecture/generated/resilience/OffsiteRecoveryPath.svg)
 
-[Reference figure](../../diagrams/backup-recovery-context.svg) with the separate source and recovery fault domains and credentials.
+**Design view.** *Figure. The recovery operator authorizes an exact retained set and isolated
+target. The approved tier writer needs that authorization, a compatible independent or offsite
+copy, and keys and tools from separate custody. Use the complete offsite copy when the first
+repository is unavailable.*
 In SkyView, open [RecoveryAccessArchitecture.sysml](../../../../architecture/models/resilience/RecoveryAccessArchitecture.sysml)
-and select **Recovery | Authorized restore inputs**.
+and select **Recovery | Independent and offsite copies**.
+
+![Independent copies and authorized recovery](../../diagrams/backup-recovery-context.svg)
 
 *Figure: An isolated target is restored from the selected independent or offsite copy.
 Recovery also requires operator authority and separately held keys, credentials and tools.*
+
+<details>
+<summary>SkyView design view</summary>
+
+[![Independent copies and authorized restore inputs](../../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg)](../../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg)
+
+*Figure: The selected restore path separates the authorized request, independent backup, isolated target and completion checks.*
+In SkyView, open [RecoveryAccessArchitecture.sysml](../../../../architecture/models/resilience/RecoveryAccessArchitecture.sysml)
+and select **Recovery | Authorized restore inputs**.
+
+</details>
 
 The figure shows recovery dependencies. Product-aware capture creates the selected
 recovery set; the independent and offsite paths preserve copies

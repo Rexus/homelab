@@ -1,0 +1,488 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "availability-post-rejoin-placement",
+      "title": "Availability | Placement after a host rejoins",
+      "owner": ".",
+      "subject": "HL-AVAILABILITY-POST-REJOIN",
+      "presentation": true,
+      "width": 1180,
+      "height": 469,
+      "compartments": {
+        "documentation": "hide",
+        "ports": "hide",
+        "attributes": "hide"
+      },
+      "boundaries": [],
+      "nodes": [
+        {
+          "element": "HL-AVAILABILITY-PRIORITY-FAILBACK",
+          "x": 59,
+          "y": 94,
+          "width": 355,
+          "height": 116,
+          "compartments": {
+            "documentation": "show"
+          }
+        },
+        {
+          "element": "HL-AVAILABILITY-PERIODIC-REBALANCE",
+          "x": 59,
+          "y": 283,
+          "width": 355,
+          "height": 116,
+          "compartments": {
+            "documentation": "show"
+          }
+        },
+        {
+          "element": "HL-AVAILABILITY-MOBILITY",
+          "x": 759,
+          "y": 155,
+          "width": 357,
+          "height": 178,
+          "compartments": {
+            "documentation": "show"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-AVAILABILITY-FAILBACK-ELIGIBILITY",
+          "from": "HL-AVAILABILITY-PRIORITY-FAILBACK",
+          "to": "HL-AVAILABILITY-MOBILITY",
+          "points": [
+            [
+              414,
+              156
+            ],
+            [
+              620,
+              156
+            ],
+            [
+              620,
+              196
+            ],
+            [
+              759,
+              196
+            ]
+          ],
+          "label": [
+            566,
+            138
+          ]
+        },
+        {
+          "element": "HL-AVAILABILITY-REBALANCE-ELIGIBILITY",
+          "from": "HL-AVAILABILITY-PERIODIC-REBALANCE",
+          "to": "HL-AVAILABILITY-MOBILITY",
+          "points": [
+            [
+              414,
+              344
+            ],
+            [
+              620,
+              344
+            ],
+            [
+              620,
+              296
+            ],
+            [
+              759,
+              296
+            ]
+          ],
+          "label": [
+            538,
+            320
+          ]
+        }
+      ]
+    },
+    {
+      "id": "platform-availability-mechanisms",
+      "title": "Availability | Live migration, fenced restart and service failover",
+      "owner": ".",
+      "subject": "HL-AVAILABILITY-REFERENCE",
+      "presentation": true,
+      "width": 1240,
+      "height": 694,
+      "boundaries": [
+        {
+          "id": "migration",
+          "label": "Planned work · healthy source",
+          "kind": "group",
+          "x": 38,
+          "y": 45,
+          "width": 1157,
+          "height": 172
+        },
+        {
+          "id": "host-loss",
+          "label": "Failed host · safe ownership first",
+          "kind": "group",
+          "x": 38,
+          "y": 252,
+          "width": 1157,
+          "height": 172
+        },
+        {
+          "id": "service-loss",
+          "label": "Application member loss · already-running survivors",
+          "kind": "group",
+          "x": 38,
+          "y": 459,
+          "width": 1157,
+          "height": 189
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-UC-AVAILABILITY-LIVE-MIGRATION",
+          "x": 86,
+          "y": 101,
+          "width": 400,
+          "height": 82,
+          "parent": "migration"
+        },
+        {
+          "element": "HL-AVAILABILITY-PLATFORM",
+          "x": 792,
+          "y": 101,
+          "width": 333,
+          "height": 82,
+          "parent": "migration"
+        },
+        {
+          "element": "HL-UC-AVAILABILITY-FENCED-RESTART",
+          "x": 86,
+          "y": 310,
+          "width": 400,
+          "height": 82,
+          "parent": "host-loss"
+        },
+        {
+          "element": "HL-AVAILABILITY-HA",
+          "x": 792,
+          "y": 310,
+          "width": 333,
+          "height": 82,
+          "parent": "host-loss"
+        },
+        {
+          "element": "HL-UC-AVAILABILITY-APPLICATION-FAILOVER",
+          "x": 86,
+          "y": 522,
+          "width": 400,
+          "height": 90,
+          "parent": "service-loss"
+        },
+        {
+          "element": "HL-AVAILABILITY-CONTROL",
+          "x": 792,
+          "y": 522,
+          "width": 333,
+          "height": 90,
+          "parent": "service-loss"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-AVAILABILITY-LIVE-PROVIDER",
+          "from": "HL-UC-AVAILABILITY-LIVE-MIGRATION",
+          "to": "HL-AVAILABILITY-PLATFORM",
+          "points": [
+            [
+              486,
+              141
+            ],
+            [
+              792,
+              141
+            ]
+          ],
+          "label": [
+            639,
+            121
+          ]
+        },
+        {
+          "element": "HL-AVAILABILITY-RESTART-PROVIDER",
+          "from": "HL-UC-AVAILABILITY-FENCED-RESTART",
+          "to": "HL-AVAILABILITY-HA",
+          "points": [
+            [
+              486,
+              350
+            ],
+            [
+              792,
+              350
+            ]
+          ],
+          "label": [
+            639,
+            330
+          ]
+        },
+        {
+          "element": "HL-AVAILABILITY-APP-PROVIDER",
+          "from": "HL-UC-AVAILABILITY-APPLICATION-FAILOVER",
+          "to": "HL-AVAILABILITY-CONTROL",
+          "points": [
+            [
+              486,
+              566
+            ],
+            [
+              792,
+              566
+            ]
+          ],
+          "label": [
+            639,
+            545
+          ]
+        }
+      ],
+      "compartments": {
+        "attributes": "hide",
+        "documentation": "hide",
+        "ports": "hide"
+      }
+    },
+    {
+      "id": "availability-planned-live-migration",
+      "title": "Availability | Planned live migration",
+      "owner": ".",
+      "subject": "PlatformAvailabilityScenarios::QualifyPlannedLiveMigration",
+      "projection": "action-flow",
+      "presentation": true,
+      "width": 1110,
+      "height": 202,
+      "compartments": {
+        "documentation": "show"
+      },
+      "nodes": [
+        {
+          "element": "PlatformAvailabilityScenarios::QualifyPlannedLiveMigration::1. Original VM running on source",
+          "x": 30,
+          "y": 38,
+          "width": 310,
+          "height": 126
+        },
+        {
+          "element": "PlatformAvailabilityScenarios::QualifyPlannedLiveMigration::2. Transfer while source runs",
+          "x": 400,
+          "y": 38,
+          "width": 310,
+          "height": 126
+        },
+        {
+          "element": "PlatformAvailabilityScenarios::QualifyPlannedLiveMigration::3. Same VM runs on target",
+          "x": 770,
+          "y": 38,
+          "width": 310,
+          "height": 126
+        }
+      ],
+      "edges": [
+        {
+          "element": "PlatformAvailabilityScenarios::QualifyPlannedLiveMigration::authorizeThenTransfer",
+          "from": "PlatformAvailabilityScenarios::QualifyPlannedLiveMigration::1. Original VM running on source",
+          "to": "PlatformAvailabilityScenarios::QualifyPlannedLiveMigration::2. Transfer while source runs",
+          "points": [
+            [
+              340,
+              101.0
+            ],
+            [
+              400,
+              101.0
+            ]
+          ],
+          "label": [
+            370.0,
+            25
+          ]
+        },
+        {
+          "element": "PlatformAvailabilityScenarios::QualifyPlannedLiveMigration::transferThenAccept",
+          "from": "PlatformAvailabilityScenarios::QualifyPlannedLiveMigration::2. Transfer while source runs",
+          "to": "PlatformAvailabilityScenarios::QualifyPlannedLiveMigration::3. Same VM runs on target",
+          "points": [
+            [
+              710,
+              101.0
+            ],
+            [
+              770,
+              101.0
+            ]
+          ],
+          "label": [
+            740.0,
+            25
+          ]
+        }
+      ]
+    },
+    {
+      "id": "availability-fenced-vm-restart",
+      "title": "Availability | Fenced VM restart",
+      "owner": ".",
+      "subject": "PlatformAvailabilityScenarios::QualifyFencedGuestRestart",
+      "projection": "action-flow",
+      "presentation": true,
+      "width": 1110,
+      "height": 202,
+      "compartments": {
+        "documentation": "show"
+      },
+      "nodes": [
+        {
+          "element": "PlatformAvailabilityScenarios::QualifyFencedGuestRestart::1. Original VM on the source host",
+          "x": 30,
+          "y": 38,
+          "width": 310,
+          "height": 126
+        },
+        {
+          "element": "PlatformAvailabilityScenarios::QualifyFencedGuestRestart::2. Confirm fence and resources",
+          "x": 400,
+          "y": 38,
+          "width": 310,
+          "height": 126
+        },
+        {
+          "element": "PlatformAvailabilityScenarios::QualifyFencedGuestRestart::3. Cold-start the same VM",
+          "x": 770,
+          "y": 38,
+          "width": 310,
+          "height": 126
+        }
+      ],
+      "edges": [
+        {
+          "element": "PlatformAvailabilityScenarios::QualifyFencedGuestRestart::loseSourceThenQualify",
+          "from": "PlatformAvailabilityScenarios::QualifyFencedGuestRestart::1. Original VM on the source host",
+          "to": "PlatformAvailabilityScenarios::QualifyFencedGuestRestart::2. Confirm fence and resources",
+          "points": [
+            [
+              340,
+              101.0
+            ],
+            [
+              400,
+              101.0
+            ]
+          ],
+          "label": [
+            370.0,
+            25
+          ]
+        },
+        {
+          "element": "PlatformAvailabilityScenarios::QualifyFencedGuestRestart::qualifyThenBoot",
+          "from": "PlatformAvailabilityScenarios::QualifyFencedGuestRestart::2. Confirm fence and resources",
+          "to": "PlatformAvailabilityScenarios::QualifyFencedGuestRestart::3. Cold-start the same VM",
+          "points": [
+            [
+              710,
+              101.0
+            ],
+            [
+              770,
+              101.0
+            ]
+          ],
+          "label": [
+            740.0,
+            25
+          ]
+        }
+      ]
+    },
+    {
+      "id": "availability-running-member-failover",
+      "title": "Availability | Running-member failover",
+      "owner": ".",
+      "subject": "PlatformAvailabilityScenarios::QualifySurvivingApplicationPath",
+      "projection": "action-flow",
+      "presentation": true,
+      "width": 1110,
+      "height": 202,
+      "compartments": {
+        "documentation": "show"
+      },
+      "nodes": [
+        {
+          "element": "PlatformAvailabilityScenarios::QualifySurvivingApplicationPath::1. Independent members running",
+          "x": 30,
+          "y": 38,
+          "width": 310,
+          "height": 126
+        },
+        {
+          "element": "PlatformAvailabilityScenarios::QualifySurvivingApplicationPath::2. Member A becomes unavailable",
+          "x": 400,
+          "y": 38,
+          "width": 310,
+          "height": 126
+        },
+        {
+          "element": "PlatformAvailabilityScenarios::QualifySurvivingApplicationPath::3. Requests reach a survivor",
+          "x": 770,
+          "y": 38,
+          "width": 310,
+          "height": 126
+        }
+      ],
+      "edges": [
+        {
+          "element": "PlatformAvailabilityScenarios::QualifySurvivingApplicationPath::loseMemberThenQualify",
+          "from": "PlatformAvailabilityScenarios::QualifySurvivingApplicationPath::1. Independent members running",
+          "to": "PlatformAvailabilityScenarios::QualifySurvivingApplicationPath::2. Member A becomes unavailable",
+          "points": [
+            [
+              340,
+              101.0
+            ],
+            [
+              400,
+              101.0
+            ]
+          ],
+          "label": [
+            370.0,
+            25
+          ]
+        },
+        {
+          "element": "PlatformAvailabilityScenarios::QualifySurvivingApplicationPath::qualifyThenServe",
+          "from": "PlatformAvailabilityScenarios::QualifySurvivingApplicationPath::2. Member A becomes unavailable",
+          "to": "PlatformAvailabilityScenarios::QualifySurvivingApplicationPath::3. Requests reach a survivor",
+          "points": [
+            [
+              710,
+              101.0
+            ],
+            [
+              770,
+              101.0
+            ]
+          ],
+          "label": [
+            740.0,
+            25
+          ]
+        }
+      ]
+    }
+  ]
+}

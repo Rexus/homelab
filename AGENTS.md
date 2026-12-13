@@ -29,12 +29,20 @@ this file owns the project workflow when older notes disagree.
 4. Propose/edit the design in SkyView using the repository model and saved layout. Native `.sysml`
    in `architecture/models/` owns semantic meaning; SkyView is the design tool and projection.
    Reconcile exported proposals with their Git baseline before replacing authoritative sources.
-5. Follow affected native relationships: concerns/frames, scenario coverage, actions, allocations,
-   connections/ports, requirements and verification objectives. Update every affected consumer and binding.
+5. Walk each changed path from System Overall through the need, scenario, obligation and
+   behavior to its selected realization, resource providers and physical or site boundary. Walk
+   it back to every affected consumer and verification case. For each link, check what the
+   part provides or requires, who owns and enforces the contract, and what would demonstrate
+   acceptance or refusal.
+   Identify links used for provisioning, startup, authorized change or recovery. Trace their inputs
+   and retained state separately from steady-state operation. Repair the native link and update
+   its affected owners and bindings.
 6. Validate the entire model and imports with the pinned native parser. Review typing, subjects,
    direction and meaning. Rendering or text matching cannot substitute for native validation.
 7. Regenerate selected views with the pinned SkyView CLI. Check stale output, semantic selection,
-   layout and the actual reader path. Run affected implementation checks when implementation changes.
+   layout and the actual reader path. Try the overview-to-detail route in SkyView when available.
+   Compare any replacement to its existing guide figure. Run affected implementation checks
+   when implementation changes.
 8. Report scope, newest evidence, missing coverage and blockers honestly. A dependency, allocation,
    satisfaction assertion, parse success or passing isolated fixture is not runtime verification.
 
@@ -56,6 +64,9 @@ or in the owning model's native documentation; do not rely on chat history.
   The selected [three-host configuration](architecture/models/configurations/ThreeHostBaseline.sysml)
   refines the reusable [platform contracts](architecture/models/platform/PlatformConfiguration.sysml);
   a different topology gets its own selection rather than edits to the three-host baseline slots.
+  Keep host, voter, worker, disk and replica counts independent. Check the accepted baseline,
+  a materially different eligible case and an ineligible boundary. Put product input limits
+  such as the current Talos Terraform voter counts under the selected implementation.
 - SYSMOD v5 is a tailored method/library, not an assurance certificate. Use the pinned release;
   preserve its license and attribution. Follow the engineering profile's explicit omissions.
   Claim alignment with lifecycle/architecture/requirements standards only to the documented scope.
@@ -71,6 +82,57 @@ or in the owning model's native documentation; do not rely on chat history.
 - Put shared contracts and providers in their owning model. Connect subsystem contributions to
   system requirements and verification with typed native relationships and stable identifiers.
   Keep cross-owner system baselines in `configurations/` and vendored native libraries in `libraries/`.
+- Keep every selected System Overall part on the [connected review map](docs/engineering/connected-architecture.md).
+  Follow its usage or reusable type to logical responsibilities, scenarios and obligations, then to
+  selected software, VM or cluster, network and storage providers, and physical backing. Add typed
+  allocations, connections or references where the model needs them. Use the existing owner and
+  preserve any unresolved site assignment at the point where it becomes relevant.
+- Follow these relationships in both directions. Identify the concern or requirement the part
+  addresses, the behavior it performs, the contracts it depends on, and the consumers relying on it.
+  For a cross-cutting obligation, identify the enforcing subject under its actual owner, the provider
+  of each required input, and the verification case. Trace the relevant production and refusal paths.
+  Record missing trace, implementation, selection or evidence where it occurs.
+- Keep each configuration value with its authoritative owner. Model accepted requirements,
+  constraints and bindings. Keep implementation selections such as the bridge, guest VLAN tag,
+  subnet, gateway and disk size in IaC or owned site configuration. Record the model ID, file,
+  input key, resolution or override path and check. Read actual values from their owner and check
+  that they reach the intended consumer and meet applicable constraints. Qualify effective site
+  targets with plans or observations where needed. A minimum needs an accepted obligation.
+- Bind each selected deployment count and resilience constraint to its owning IaC root. Compare the
+  validated native configuration with the full planned resource set before apply. Check count,
+  distinct identities, roles, required host separation, surviving quorum and available evidence for
+  the selected failure budget. Resolve unknown required plan values before accepting that scope.
+- After apply, verify the expected resource identities and placement from current provider inventory
+  and required service membership checks. Qualify runtime health and loss behavior separately.
+  Keep plan, inventory and resilience results traceable to the selected model and IaC revisions.
+- When a reviewed update generates Terraform inputs, project only architecture-owned values into an
+  explicit input consumed by the owning root. IaC retains stable resource keys and concrete site
+  settings. Review resource replacements and deletions in the plan before any authorized apply.
+- Show a VM NIC inside its VM and the shared network outside. Connect at the actual NIC port.
+  Trace a tagged bridge and a prepared SDN VNet to their Proxmox providers in the platform detail.
+- Keep the need and the selected solution separate. Qualify product-specific features under their
+  product and selection conditions. Guest management is a capability. A QEMU guest agent and its
+  enabled Proxmox channel are distinct elements of a selected implementation. Firmware enforces Secure
+  Boot. An enrolled volume uses the selected machine TPM for unlock. Link each applicable check
+  to the enforcing subject and its verification case.
+- Use native composition for owned parts. A VM owns its OS and virtual devices. The OS owns
+  its services. Use references for shared resources and allocations for assigned runtime or
+  physical placement. Use typed connections for attachments and dependencies for use or
+  provenance. A dependency points from consumer to supplier. Use frames for view-only
+  groupings such as zone, tier or failure domain. Keep those classifications and admission
+  separate. Use the actual enclosing part when the view explains containment.
+- Trace a clone to the approved boot image and device defaults. Show what comes from the image,
+  what deployment selects, and what it installs afterwards. The new VM owns its own OS, boot
+  disk and configured NIC. Keep its initialization, site attachment, storage backing and fresh
+  vTPM state distinct from template defaults. Where the source defines a template boot disk, show
+  the approved image contents, source disk and cloned disk as distinct elements. The cloned OS
+  boots from its own disk. Show image import and disk copy as provisioning provenance.
+  Show any separately attached workspace or data disk as a guest-owned device with its own
+  creation or reuse path and actual storage provider. Verify attachment and mount separately.
+  Keep private site addresses and credentials out of the upstream model.
+- Reuse the same native parts and relationships across views. Keep the clone view focused on the
+  image, VM and devices. Expand services in the guest detail and keep shared providers outside.
+  Omit repeated detail from one view while preserving its native trace and a route to the detail.
 - Use PascalCase filenames with a subject and artifact suffix, such as
   `SoftwareIntakeRequirements.sysml`, and descriptive kebab-case owner folders. Keep only native
   `.sysml` in the model tree. Preserve package names, semantic IDs and view IDs on path-only moves.
@@ -79,18 +141,22 @@ or in the owning model's native documentation; do not rely on chat history.
   versioned selections under `scripts/skyview/`. The repo-root review ZIP places editable copies
   beside their owning models. Preserve existing layouts and use default colours.
 - Publish SVGs and the manifest under `architecture/generated/` and link to them from guides.
-  Embed the matching generated SVG where readers need the figure. Every figure caption explains
-  what is shown, links the exact rendering `.sysml` file, and gives the exact saved SkyView view title.
-  Use the ownership and selection recorded in the publication manifest. Keep historical dates and
-  migration notes in the engineering register. Express procedures or datasets that need additional
-  detail as steps, tables, or linked evidence. Do not put Mermaid in the guides.
+  Embed the matching SkyView SVG beside the result or step it explains. Every SkyView caption
+  explains the figure, links the exact rendering `.sysml` file, and names the saved view recorded
+  in the manifest. Keep migration history in the engineering register.
+  Keep each reader-facing reference figure visible in its guide until a SkyView replacement has
+  passed visual review. Preserve the figure's reading order, meaningful labels, grouping, layout,
+  inputs, alternatives and relationships. Use text and tables to support the figure. When the
+  renderer cannot preserve the required sequence, data plot or visual boundaries, keep the
+  original diagram visible and record which native view or renderer feature is still needed.
   Organize new subsystem outputs by owner. Keep a single authoritative model and regenerate its
   outputs. The review ZIP preserves repository paths and limits native inputs to `architecture/models/`.
 - Reconcile replaced architecture figures against the [historical figure register](docs/engineering/legacy-migration.md#november-27-figure-coverage).
   Compare the rendered replacement with the original reader's question, named parts, key paths,
   reading order and links. Keep reusable roles in logical views and name source-backed selected products
   and resource choices in deployment views. Record the owning SysML identities, saved view and
-  verified scope. Keep the original accessible when the replacement leaves a reader need open.
+  verified scope. A related structural view can accompany an original sequence or deployment
+  figure. Treat it as a successor only after the actual rendered view meets the original purpose.
   Link reference analyses and operating procedures from their owning model or case and leave
   measurement evidence with its source.
 - Isolate renderer workarounds in typed native view references bound to the existing occurrences.
@@ -109,6 +175,19 @@ or in the owning model's native documentation; do not rely on chat history.
   operationally dependent on Tier 2. Connectivity never implies a network permission.
 - Every selected view has one stable ID, subject, question and level of detail. Reuse semantic
   identities across context/overall/detail. Navigation is not an engineering relationship.
+- Show equivalent repeated parts once, with their native multiplicity. Show the count parameter in a
+  reusable view. In a selected deployment view, use the resolved count from the configuration. Expand
+  individual occurrences when their settings, roles, attachments, physical placement or failure
+  behavior matter to the question. Link the compact view to the placement or per-member verification
+  when the reader needs that detail.
+- Reuse the collection and member type across these views. Use variants for design choices such as
+  tagged bridge versus prepared SDN VNet. Keep named baseline roles available for allocation,
+  fault scenarios and operator steps that depend on the identity of a particular member.
+- For Kubernetes, follow [API scope and runtime](docs/engineering/conventions.md#kubernetes-api-scope-and-runtime).
+  Keep logical service realization, API scope, controller ownership, Service selection and
+  Pod scheduling separate. Trace workload objects from their selected cluster and applicable
+  namespace. Trace node roles through the selected VM and physical host allocation. Compare
+  modeled bindings with effective IaC and qualify runtime observations separately.
 - Use SkyView's default presentation with its standard editable saved views. Inspect rendered
   figures for direction, labels, clipping and layout.
   SkyView structural rendering limitations remain explicit; do not fake unsupported exports.

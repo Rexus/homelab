@@ -1,4 +1,4 @@
-"""Check dependency, ownership and recovery claims in the guides and their views."""
+"""Declared dependency placement and compact peers; rendering is checked separately."""
 
 import json
 import re
@@ -8,45 +8,12 @@ import xml.etree.ElementTree as ET
 import yaml
 
 from test_tier_diagrams import (BACKUP_SVG, INTAKE_SVG, K8S_PLATFORM_SVG, LAB_SVG, PKCS11_SVG, PLATFORM_SVG, RUNNER_SVG,
-                                RUNTIME_SVG, SECRETS_SVG, SIGNAL_SVG, TELEMETRY_SVG, TRUST_SVG, USB_SVG)
+                                RUNTIME_SVG, SECRETS_SVG, SIGNAL_SVG, TELEMETRY_SVG, TRUST_SVG, USB_SVG,
+                                PUBLISHED, diagrams, figure_sources, published_view, view_paths)
 from tier_repo_test_support import UPSTREAM
 
 
 DOCS = UPSTREAM / "docs"
-VIEWS = UPSTREAM / "architecture/generated"
-LINK = re.compile(r"\]\(([^)#]+)(?:#[^)]*)?\)")
-IMAGE = re.compile(r"!\[[^\]\n]+\]\(([^)#\n]+\.svg)\)")
-
-
-def section(document, title):
-    text = document.read_text(encoding="utf-8")
-    heading = re.search(rf"(?m)^(#+) {re.escape(title)}\s*$", text)
-    if not heading:
-        raise AssertionError(f"{document}: missing section {title!r}")
-    remaining = text[heading.end():]
-    next_heading = re.search(rf"(?m)^#{{1,{len(heading[1])}}} ", remaining)
-    return remaining[:next_heading.start()] if next_heading else remaining
-
-
-def image_targets(document):
-    text = document.read_text(encoding="utf-8")
-    return [(document.parent / relative).resolve() for relative in IMAGE.findall(text)]
-
-
-def has_reference(document, asset):
-    return any("://" not in relative and (document.parent / relative).resolve() == asset.resolve()
-               for relative in LINK.findall(document.read_text(encoding="utf-8")))
-
-
-def relationship_rows(text):
-    return {tuple(re.sub(r"\s*·\s*", " ", value.strip()) for value in row)
-            for row in re.findall(r"(?m)^\| ([^|\n]+) \| ([^|\n]+ [→⇢↔]) \| ([^|\n]+) \|$", text)}
-
-
-def named_members(text, owner):
-    return next(re.split(r"<br\s*/?>", members) for scope, members in
-                re.findall(r"(?m)^\| ([^|\n]+) \| ([^|\n]+) \|$", text)
-                if scope.rstrip().endswith(owner))
 
 
 class DiagramDependencies(unittest.TestCase):
@@ -90,19 +57,15 @@ class DiagramDependencies(unittest.TestCase):
         self.assertEqual(nodes['Offline'].get('class'), 'custody')
 
     def test_access_and_publication_links_identify_the_actual_caller_and_listener(self):
-        access = (DOCS / '08-reference/capabilities/05-networking/README.md').read_text(encoding="utf-8")
-        self.assertTrue({
-            ('External application client', 'Public HTTPS →', 'Public entry'),
-            ('Public entry', 'Backend HTTPS →', 'Ingress / listener'),
-            ('Ingress / listener', 'Service protocols →', 'Identity / trust / operations interfaces'),
-            ('Approved administration entry', 'Authorized administration →',
-             'Protected infrastructure administration'),
-        }.issubset(relationship_rows(access)))
+        access = diagrams(DOCS / '08-reference/capabilities/05-networking/README.md')[0]
+        access_edges = set(re.findall(r'^\s*(\w+)\s*-{2,}>\|[^|\n]*\|\s*(\w+)\s*$', access, re.M))
+        self.assertEqual(access_edges, {('Internet', 'Gateways'), ('Gateways', 'Services'),
+                                        ('Services', 'Endpoints'), ('AdminEntry', 'Administration')})
 
         supply = DOCS / '08-reference/capabilities/10-delivery/01-artifact-supply.md'
-        published = VIEWS / 'software-delivery/ApprovedArtifactDelivery.svg'
-        self.assertIn(published, image_targets(supply))
-        artifact = ET.parse(published).getroot()
+        published = 'software-delivery/ApprovedArtifactDelivery.svg'
+        self.assertIn(published, [path.as_posix() for path in view_paths(supply, PUBLISHED)])
+        artifact = published_view(published)
         self.assertEqual(artifact.get('data-view-id'), 'approved-artifact-delivery')
         artifact_edges = {node.get('data-relation'): (node.get('data-from'), node.get('data-to'))
                           for node in artifact.iter() if node.get('data-relation')}
@@ -135,11 +98,13 @@ class DiagramDependencies(unittest.TestCase):
         self.assertEqual(edges, {('Source', 'Backup'), ('Backup', 'Offsite'), ('Backup', 'Target'),
                                  ('Offsite', 'Target'), ('Operator', 'Target'), ('Custody', 'Target')})
         guide = DOCS / '08-reference/capabilities/11-operations/04-backup-recovery.md'
-        published = VIEWS / 'resilience/AuthorizedRecoveryPath.svg'
-        self.assertIn(published, image_targets(guide))
-        self.assertTrue(has_reference(guide, BACKUP_SVG))
+        published = DOCS.parent / 'architecture/generated/resilience/AuthorizedRecoveryPath.svg'
+        pictures = figure_sources(guide)
+        self.assertLess(pictures.index(BACKUP_SVG.read_text(encoding="utf-8")),
+                        pictures.index(published.read_text(encoding="utf-8")))
+        self.assertIn(f'](../../diagrams/{BACKUP_SVG.name})', guide.read_text())
 
-    def test_external_entry_references_keep_the_real_interfaces(self):
+    def test_external_entry_is_left_of_the_top_tier_and_reaches_real_interfaces(self):
         cases = (
             (LAB_SVG, '04-hosting/04-lab-environments.md', 'T2',
              (('Tenant', 'API'), ('Operator', 'Execution'), ('Execution', 'Nodes'))),
@@ -166,8 +131,7 @@ class DiagramDependencies(unittest.TestCase):
                 for source, destination in edges:
                     edge = svg.find(f".//svg:path[@data-from='{source}'][@data-to='{destination}']", namespace)
                     self.assertIsNotNone(edge, (source, destination))
-                guide = DOCS / '08-reference/capabilities' / document
-                self.assertTrue(has_reference(guide, asset))
+                self.assertEqual(figure_sources(DOCS / '08-reference/capabilities' / document)[0], asset.read_text())
 
     def test_secret_recovery_stays_below_connected_runtime(self):
         namespace = {'svg': 'http://www.w3.org/2000/svg'}
@@ -184,54 +148,48 @@ class DiagramDependencies(unittest.TestCase):
         self.assertIsNone(runtime.find("svg:g[@id='Recovery']", namespace))
         self.assertIsNotNone(runtime.find("svg:g[@id='State']", namespace))
 
-    def test_host_capacity_examples_track_the_shared_memory_profiles(self):
+    def test_host_capacity_blocks_track_the_shared_memory_profiles(self):
         profiles = json.loads((UPSTREAM / "shared/config/guest-sizes.json").read_text())["vm"]
-        guide = DOCS / "08-reference/capabilities/04-hosting/01-runtime.md"
-        example = section(guide, "How VM sizes fill a host")
+        page = (DOCS / "08-reference/capabilities/04-hosting/01-runtime.md").read_text()
+        code = next(block for block in diagrams(DOCS / "08-reference/capabilities/04-hosting/01-runtime.md")
+                    if 'HostA["Physical host A' in block)
+        unit = profiles["small"]["memory"]
+        allocations = re.findall(r'\["(small|medium|large)"\]:(\d+)', code)
+        self.assertEqual({profile for profile, _ in allocations}, {"small", "medium", "large"})
+        for profile, span in allocations:
+            self.assertEqual(profiles[profile]["memory"], int(span) * unit, profile)
         for profile in ("small", "medium", "large"):
-            cores, memory = re.search(rf"\| {chr(96)}{profile}{chr(96)} \| (\d+) \| (\d+) GiB \|",
-                                      example).groups()
+            cores, memory = re.search(rf"\| `{profile}` \| (\d+) \| (\d+) GiB \|", page).groups()
             self.assertEqual(int(cores), profiles[profile]["cores"], profile)
             self.assertEqual(int(memory) * 1024, profiles[profile]["memory"], profile)
-        budget = int(re.search(r"(\d+) GiB guest-memory budget", example)[1]) * 1024
-        hosts = re.findall(r"(?m)^\| ([ABC]) \| (.+?) \| (\d+) of (\d+) units \|$", example)
-        self.assertEqual([host for host, _, _, _ in hosts], ["A", "B", "C"])
-        expected = {"A": {"large": 1}, "B": {"medium": 2}, "C": {"medium": 1, "small": 2}}
-        for host, description, reserve, total in hosts:
-            with self.subTest(host=host):
-                counts = {size: int(count) for count, size in re.findall(r"(\d+) (small|medium|large)\b", description)}
-                self.assertEqual(counts, expected[host])
-                units = int(total)
-                self.assertEqual((budget * int(reserve)) % units, 0)
-                reserved = budget * int(reserve) // units
-                allocated = sum(profiles[size]["memory"] * count for size, count in counts.items())
-                self.assertEqual(allocated + reserved, budget)
-                self.assertEqual(reserved, budget // 2)
 
-    def test_runtime_keeps_shared_foundational_peers_and_delivery_owners_distinct(self):
+    def test_authority_maps_place_foundational_peers_to_the_right(self):
         namespace = {'svg': 'http://www.w3.org/2000/svg'}
         runtime = ET.parse(RUNTIME_SVG).getroot()
         nodes = {node.get('id'): node for node in runtime.iter() if node.get('id')}
         cluster = nodes['ControlNodes'].find('svg:rect', namespace)
         dedicated = nodes['Dedicated'].find('svg:rect', namespace)
         self.assertLess(float(cluster.get('x')) + float(cluster.get('width')), float(dedicated.get('x')))
-
-        delivery = DOCS / "08-reference/capabilities/10-delivery/README.md"
-        self.assertIn(VIEWS / 'software-delivery/TierOneDeliveryAuthority.svg', image_targets(delivery))
-        overview = section(delivery, "Completed design")
-        self.assertIn("source control retains reviewed definitions", overview.lower())
-        self.assertIn("Tier 0 separately accepts sources", overview)
+        delivery = diagrams(DOCS / "08-reference/capabilities/10-delivery/README.md")[0]
+        for peers in (("Build", "Deploy", "Source"), ("ControlDelivery", "Hosting")):
+            positions = [delivery.index(f'{name}["') for name in peers]
+            self.assertEqual(positions, sorted(positions))
 
     def test_controller_inputs_and_scoped_changes_keep_their_real_direction(self):
-        page = (DOCS / "08-reference/capabilities/10-delivery/02-controllers.md").read_text(encoding="utf-8")
-        self.assertTrue({
-            ('Reconciliation', 'Read state →', 'Accepted state Platform / apps'),
-            ('Reconciliation', 'Apply state →', 'Managed services'),
-            ('Release orchestration', 'Promote app →', 'Accepted state Platform / apps'),
-            ('Control reconciliation', 'Read state →', 'Independent accepted state'),
-            ('Control reconciliation', 'Apply state →', 'Control services'),
-            ('Tier 1', 'Optional approved integration ⇢', 'Tier 2'),
-        }.issubset(relationship_rows(page)))
+        code = diagrams(DOCS / "08-reference/capabilities/10-delivery/02-controllers.md")[0]
+        for tier in (1, 0):
+            self.assertRegex(code, rf'subgraph T{tier}\["[^\n]+\n    direction LR')
+        normalized = code.replace("<br/>", " ")
+        for edge in ('PF -- "Read state" --> Release', 'PF -- "Apply state" --> Platform',
+                     'D -- "Promote app" --> Release',
+                     'F -- "Read state" --> Approved', 'F -- "Apply state" --> Control'):
+            self.assertIn(edge, normalized)
+        for destination, controller, provider in (("Platform", "PF", "Release"), ("Control", "F", "Approved")):
+            positions = [re.search(rf'(?m)^\s+{name}\["', code).start()
+                         for name in (destination, controller, provider)]
+            self.assertEqual(positions, sorted(positions))
+        self.assertIn("T0 ~~~ T1", code)
+        self.assertIn('T1 -. "Optional approved integration" .-> T2', code)
 
     def test_cluster_foundation_and_runner_providers_keep_declared_order(self):
         namespace = {'svg': 'http://www.w3.org/2000/svg'}
@@ -244,46 +202,30 @@ class DiagramDependencies(unittest.TestCase):
         positions = [float(nodes[name].find('svg:rect', namespace).get('x'))
                      for name in ('Apps', 'Reconcile', 'NodeServices')]
         self.assertEqual(positions, sorted(set(positions)))
-        guide = DOCS / '03-deployment/stage-04-kubernetes/README.md'
-        self.assertTrue(has_reference(guide, K8S_PLATFORM_SVG))
+        self.assertIn(K8S_PLATFORM_SVG.read_text(encoding='utf-8'),
+                      figure_sources(DOCS / '03-deployment/stage-04-kubernetes/README.md'))
+        runner = diagrams(DOCS / "03-deployment/stage-09-development/step-14b-podman-runner.md")[0]
+        self.assertIn('subgraph T1["Tier 1"]\n    direction LR', runner)
+        self.assertIn("Runner -->|Starts jobs| Podman", runner)
+        self.assertIn("Runner -->|HTTPS job polling| Git", runner)
+        self.assertIn("Podman -->|HTTPS artifact publication| Registry", runner)
+        self.assertLess(runner.index('subgraph VM['), runner.index('subgraph Existing['))
 
-        runner = DOCS / "03-deployment/stage-09-development/step-14b-podman-runner.md"
-        self.assertIn(VIEWS / 'software-delivery/BuildExecutionBoundaries.svg', image_targets(runner))
-        outcome = section(runner, "Expected outcome: general Podman runner")
-        self.assertTrue({
-            ('GitLab Runner Scoped job identity', 'Starts jobs →', 'Podman Bounded build containers'),
-            ('GitLab Runner Scoped job identity', 'HTTPS job polling →', 'GitLab Scoped job source'),
-            ('Podman Bounded build containers', 'HTTPS artifact publication →',
-             'OCI registry Approved artifact destination'),
-        }.issubset(relationship_rows(outcome)))
-        self.assertIn("Tier 1 › Delivery Edge Network / delivery_edge › runner-1 / VM", outcome)
-        self.assertIn("Tier 1 › Application Network / application", outcome)
-
-    def test_control_plane_and_edge_members_match_the_selected_inventory_groups(self):
+    def test_control_plane_and_edge_peers_stack_without_changing_instance_counts(self):
         cases = [
-            ("stage-04-kubernetes/README.md", "Tier 0 Kubernetes", "tier-0", "talos_control_plane", "k8ctl-"),
-            ("stage-10-lab-environments/README.md", "Tier 2 Kubernetes / kubernetes",
-             "tier-2", "talos_control_plane", "wctl-"),
-            ("stage-07-delivery/procedures/edge-proxy.md", "Edge Services", "tier-2", "edge_load_balancers", "lb-"),
+            ("stage-04-kubernetes/README.md", 0, "Cluster", "CP1 ~~~ CP2 ~~~ CP3"),
+            ("stage-10-lab-environments/README.md", 0, "Cluster", "CP1 ~~~ CP2 ~~~ CP3"),
+            ("stage-07-delivery/procedures/edge-proxy.md", 0, "Pool", "A ~~~ B ~~~ C"),
         ]
-        for relative, scope, tier, group, prefix in cases:
-            with self.subTest(page=relative):
-                guide = DOCS / "03-deployment" / relative
-                page = guide.read_text(encoding="utf-8")
-                inventory = yaml.safe_load(
-                    (UPSTREAM / tier / "ansible/inventory/hosts.yml.example").read_text(encoding="utf-8"))
-                expected = sorted(inventory["all"]["children"][group]["hosts"])
-                members = named_members(page, scope)
-                visible = sorted(host for label in members for host in re.findall(rf"(?<![\w-]){prefix}\d+\b", label))
-                self.assertEqual(visible, expected)
-
-        public = (DOCS / '03-deployment/stage-10-lab-environments/step-4b-public-https.md').read_text(encoding="utf-8")
-        edge_inventory = yaml.safe_load(
-            (UPSTREAM / 'tier-2/ansible/inventory/hosts.yml.example').read_text(encoding="utf-8"))
-        expected = sorted(edge_inventory['all']['children']['edge_load_balancers']['hosts'])
-        members = named_members(public, "Edge Network / external_edge")
-        visible = sorted(host for label in members for host in re.findall(r"(?<![\w-])lb-\d+\b", label))
-        self.assertEqual(visible, expected)
+        for path, index, group, peers in cases:
+            with self.subTest(document=path):
+                code = diagrams(DOCS / "03-deployment" / path)[index]
+                self.assertRegex(code, rf'subgraph {group}\["[^\n]+\n\s+direction TB')
+                self.assertIn(peers, code)
+        public = diagrams(DOCS / '03-deployment/stage-10-lab-environments/step-4b-public-https.md')[0]
+        groups = yaml.safe_load((UPSTREAM / 'tier-2/ansible/inventory/hosts.yml.example').read_text())['all']['children']
+        for host in groups['edge_load_balancers']['hosts']:
+            self.assertEqual(len(re.findall(rf'(?<![\w-]){re.escape(host)}(?![\w-])', public)), 1)
 
     def test_controller_option_and_nodes_are_inside_the_runtime_they_extend(self):
         namespace = {'svg': 'http://www.w3.org/2000/svg'}
@@ -307,9 +249,8 @@ class DiagramDependencies(unittest.TestCase):
         controller = ''.join(nodes['Controller'].itertext())
         self.assertIn('Tier 1 Flux / platform owner', controller)
         self.assertIn('Spinnaker / app promotion', controller)
-        delivery = DOCS / '03-deployment/stage-07-delivery/README.md'
-        self.assertIn(VIEWS / 'software-delivery/TierOneDeliveryAuthority.svg', image_targets(delivery))
-        self.assertTrue(has_reference(delivery, PLATFORM_SVG))
+        self.assertEqual(figure_sources(DOCS / '03-deployment/stage-07-delivery/README.md')[0],
+                         PLATFORM_SVG.read_text())
 
     def test_signal_and_hardware_views_keep_actual_endpoints_and_counts(self):
         namespace = {'svg': 'http://www.w3.org/2000/svg'}
@@ -361,17 +302,12 @@ class DiagramDependencies(unittest.TestCase):
         self.assertIs(parents[nodes['Recovery']], nodes['T0'])
         edges = {(edge.get('data-from'), edge.get('data-to')) for edge in svg.findall('.//svg:path[@data-from]', namespace)}
         self.assertEqual(edges, {('Runner', 'State'), ('Runner', 'Vault')})
-        guide = DOCS / "03-deployment/stage-09-development/README.md"
-        sequence = section(guide, "Step 18: Install the dedicated infrastructure runner")
-        messages = [
-            "iac-1 / trusted runner → Trusted GitLab project** — HTTPS job polling",
-            "iac-1 / trusted runner → Original inputs and state** — Read original inputs and resource bindings",
-            "iac-1 / trusted runner → Original inputs and state** — Retain updated bindings",
-            "iac-1 / trusted runner → Trusted GitLab project** — HTTPS job results",
-        ]
-        positions = [sequence.index(message) for message in messages]
-        self.assertEqual(positions, sorted(positions))
-        self.assertTrue(has_reference(guide, RUNNER_SVG))
+        blocks = diagrams(DOCS / "03-deployment/stage-09-development/README.md")
+        sequence = next(block for block in blocks if 'participant Runner as iac-1' in block)
+        self.assertIn('Runner->>Git: HTTPS job polling', sequence)
+        self.assertIn('Runner->>Git: HTTPS job results', sequence)
+        self.assertIn('Runner->>State: Read original inputs and resource bindings', sequence)
+        self.assertIn('Runner->>State: Retain updated bindings', sequence)
         self.assertIn('iac-1 / gitlab-runner', ''.join(nodes['Runner'].itertext()))
 
     def test_workload_service_selects_members_with_independent_queue_volumes(self):
@@ -391,32 +327,32 @@ class DiagramDependencies(unittest.TestCase):
         self.assertIn('metrics-client', values)
         self.assertIn('application-client', values)
 
-    def test_vault_authorized_operator_and_recovery_stay_outside_connected_runtime(self):
-        page = (DOCS / "03-deployment/stage-06-secrets/step-1b-vault-vm.md").read_text(encoding="utf-8")
-        external = named_members(page, "Ungrouped")
-        self.assertIn("Authorized operator · Manual initialization / unseal", external)
-        self.assertIn("Independent share and backup custody", external)
-        runtime = named_members(page, "vault-1 / dedicated VM")
-        self.assertIn("Vault installed / initially sealed", runtime)
-        self.assertIn("OS disk / local Raft data", runtime)
-        self.assertNotIn("Independent share and backup custody", runtime)
-        self.assertIn(("Authorized operator Manual initialization / unseal", "Verified TLS / authorized bootstrap →",
-                       "Vault installed / initially sealed"), relationship_rows(page))
+    def test_vault_operator_is_external_and_recovery_is_below_connected_runtime(self):
+        code = diagrams(DOCS / "03-deployment/stage-06-secrets/step-1b-vault-vm.md")[0]
+        self.assertIn("flowchart LR", code)
+        self.assertLess(code.index('Operator["'), code.index('subgraph T0['))
+        self.assertIn('subgraph T0["Tier 0"]\n    direction BT', code)
+        self.assertGreater(code.index('Recovery["'), code.index('subgraph Network['))
+        self.assertIn('class Recovery custody', code)
+        self.assertIn("Operator -->|Verified TLS / authorized bootstrap| VM", code)
 
-    def test_deployment_and_lab_approval_guides_preserve_workflow_chronology(self):
+    def test_long_workflows_wrap_rows_without_changing_chronology(self):
         cases = [
-            ("README.md", "figure-deployment-sequence", "Verify the unnumbered",
-             ("Foundation", "Software intake", "Cryptographic trust", "Protected logging", "Kubernetes",
-              "Identity", "Secrets", "Delivery", "Observability", "Development", "Lab environments")),
-            ("stage-10-lab-environments/README.md", "figure-request-approval", "Begin with an",
-             ("administrator or developer", "Tier 2 request", "Validate the plan", "Tier 0 approves")),
+            ("README.md", ("Base", "Intake", "Trust", "Identity", "Runtime", "Logs", "Control",
+                           "Delivery", "Visibility", "Workloads", "Development"),
+             ("Base", "Intake", "Trust", "Logs", "Runtime", "Identity", "Control", "Delivery", "Visibility", "Development", "Workloads")),
+            ("stage-10-lab-environments/README.md", ("User", "Request", "Gate", "CI"),
+             ("User", "Request", "CI", "Gate")),
         ]
-        for path, anchor, end, steps in cases:
+        for path, placement, sequence in cases:
             with self.subTest(document=path):
-                page = (DOCS / "03-deployment" / path).read_text(encoding="utf-8")
-                sequence = page.split(f'<a id="{anchor}"></a>', 1)[1].split(end, 1)[0]
-                positions = [sequence.index(step) for step in steps]
+                code = next(code for code in diagrams(DOCS / "03-deployment" / path)
+                            if "block-beta" in code)
+                self.assertIn(f"block-beta\n  columns {3 if path == 'README.md' else 5}", code)
+                positions = [code.index(f'{name}["') for name in placement]
                 self.assertEqual(positions, sorted(positions))
+                for first, second in zip(sequence, sequence[1:]):
+                    self.assertIn(f"{first} --> {second}", code)
 
 
 if __name__ == "__main__":

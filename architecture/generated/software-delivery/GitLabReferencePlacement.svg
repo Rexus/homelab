@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1540 750" role="img" aria-labelledby="title" data-view-id="delivery-gitlab-runtime">
 <title id="title">Development | GitLab and external data services</title>
-<metadata>renderer=skyview-svg-12; source-sha256=b132dc6f07248168228924212ccf9574d09758c1a067111b8ab91ce36cff1643; view-sha256=f15810dcdd6ea973551af6e017696010e6c0adf9b3333a2282e799abf3d72e0b</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=70b7a02a1bc72f7249f5f95d2e63bac0e0d486d58d9bc7c5507cf79277a1bb38; view-sha256=f15810dcdd6ea973551af6e017696010e6c0adf9b3333a2282e799abf3d72e0b</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;
@@ -29,16 +29,34 @@
   --relationship-label: #cdcec8;
 }
 
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
 .diagram-relationship .relationship-line {
   fill: none;
   stroke: var(--relationship-stroke, #627581);
   stroke-width: 1.5;
 }
-.diagram-relationship[data-kind="dependency"] .relationship-line {
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
   stroke-dasharray: 6 4;
   marker-end: var(--dependency-end);
 }
-.diagram-relationship[data-kind="flow"] .relationship-line {
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
   marker-end: var(--flow-end);
 }
 .diagram-relationship[data-kind="containment"] .relationship-line {

@@ -1,8 +1,9 @@
 package SoftwareIntakeUseCases {
     use case <'HL-UC-INTAKE-RETRIEVE'> retrieveAndVerify : SYSMOD::SystemUseCase {
-        subject intake : SoftwareIntakeLogicalArchitecture::IntakeService;
-        actor client : SoftwareIntakeLogicalArchitecture::UpdateClient;
-        actor source : SoftwareIntakeLogicalArchitecture::ApprovedSoftwareSource;
+        subject intake : SoftwareIntakeLogicalArchitecture::IntakeService =
+            HomelabLogicalArchitecture::context.homelab.'Software Intake';
+        actor client : SoftwareIntakeLogicalArchitecture::UpdateClient = intake.clients;
+        actor source : SoftwareIntakeLogicalArchitecture::ApprovedSoftwareSource = intake.sources;
         objective {
             doc /* Receive admitted software through the accepted route or an explicit
                 denial/error. The external client retains verification and update authority. */
@@ -95,4 +96,7 @@ package SoftwareIntakeUseCases {
         SoftwareIntakeRequirements::admittedRequests;
     dependency <'HL-BOOTSTRAP-CONNECT-SCENARIO'> from cloneRepositoryOverHttps to
         retrieveAndVerify::httpsAllowed;
+
+    dependency <'HL-INTAKE-RETRIEVAL-CLIENT-TRUST'> 'Client checks authenticity under its approved policy'
+        from retrieveAndVerify to SoftwareIntakeRequirements::consumerVerification;
 }

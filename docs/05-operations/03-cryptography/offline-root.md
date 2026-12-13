@@ -111,6 +111,8 @@ remain supported.
 
 ## Restore and test a copy
 
+Review the [three independent ORCA authorizations](../../03-deployment/stage-02-trust/procedures/ceremony-environment.md#which-credentials-unlock-what) before choosing the retained archive and isolated target.
+
 Use the latest accepted encrypted archive, the original kit/configuration and separately retained
 age identity. A rehearsal runs on a **separate offline computer** with separate encrypted test
 working storage mounted at the original configured paths. It never becomes a second live writer.

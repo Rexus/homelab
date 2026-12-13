@@ -76,6 +76,8 @@ package HomelabLogicalArchitecture {
         ref part configuration : PlatformConfiguration::PlatformConfiguration;
         part <'HL-INTAKE'> 'Software Intake' : SoftwareIntake {
             attribute tier : TierKind = TierKind::tier2;
+            doc /* [Connected model review](docs/engineering/connected-architecture.md) follows
+                controlled retrieval through the selected guest and its resource providers. */
         }
         part <'HL-KAAS-LAB'> 'Lab KaaS' : KubernetesService {
             attribute tier : TierKind = TierKind::tier2;
@@ -85,6 +87,13 @@ package HomelabLogicalArchitecture {
             attribute tier : TierKind = TierKind::tier2;
             doc /* Legacy intended application/lab workloads; current tier-2/workloads and
                 environments supply starters, not an inventory of commissioned applications. */
+        }
+        part <'HL-LAB-LOCAL-CA-OPTION'> 'Lab-local CA'[0..*] : HomelabCapabilityArchitecture::ScopedCertificateAuthority {
+            attribute tier : TierKind = TierKind::tier2;
+            doc /* Optional lab-local authority, scoped to approved consumers of its own
+                lab. Each accepted lab selects its trust store, permitted names, key
+                custody and recovery separately. Lab KaaS placement alone grants no
+                trust, and there is no automatic delegation from the infrastructure CA. */
         }
         part <'HL-EDGE'> 'Public edge' : PublicEdgeService {
             attribute tier : TierKind = TierKind::tier2;
@@ -98,11 +107,20 @@ package HomelabLogicalArchitecture {
             attribute tier : TierKind = TierKind::tier1;
             ref part :>> configuration = Homelab::configuration.services;
         }
+        part <'HL-SHARED-APPLICATION-CA-OPTION'> 'Shared application CA'[0..*] : HomelabCapabilityArchitecture::ScopedCertificateAuthority {
+            attribute tier : TierKind = TierKind::tier1;
+            doc /* Optional shared authority for explicitly approved application consumers
+                and their own trust stores. It does not become an infrastructure issuer
+                or inherit a universal trust path; each selected application scope
+                retains its own names, signing key and recovery boundary. */
+        }
         part <'HL-IDENTITY'> Identity : IdentityService {
             attribute tier : TierKind = TierKind::tier0;
         }
         part <'HL-TRUST'> Trust : TrustService {
             attribute tier : TierKind = TierKind::tier0;
+            doc /* [Connected model review](docs/engineering/connected-architecture.md) follows
+                boot integrity, offline signing authority, issuance and client verification. */
         }
         part <'HL-KAAS-CONTROL'> 'Control KaaS' : KubernetesService {
             attribute tier : TierKind = TierKind::tier0;

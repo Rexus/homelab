@@ -34,10 +34,24 @@ package HomelabProject {
     dependency <'HL-PROJECT-PRODUCT'> from project to SoftwareIntakeProductArchitecture;
     dependency <'HL-PROJECT-VERIFICATION'> from project to HomelabVerificationCases;
     dependency <'HL-PROJECT-CAPABILITIES'> from project to HomelabCapabilityArchitecture;
+    dependency <'HL-PROJECT-VIEWS'> from project to HomelabViews;
+    dependency <'HL-PROJECT-ISSUER-PRODUCT'> from project to HomelabIssuerProductArchitecture;
+    dependency <'HL-PROJECT-INFRASTRUCTURE-TRUST-CHAIN'> from project to HomelabInfrastructureTrustChain;
+    dependency <'HL-PROJECT-NETWORK-PLAN'> from project to PlatformNetworkArchitecture;
+    dependency <'HL-PROJECT-NETWORK-UNDERLAY'> from project to ProxmoxHostNetworkRealization;
+    dependency <'HL-PROJECT-DEPLOYMENT-LIFECYCLE'> from project to HomelabDeploymentLifecycle;
+    dependency <'HL-PROJECT-FOUNDATION-REFERENCE'> from project to HomelabFoundationReference;
     dependency <'HL-PROJECT-PLATFORM'> from project to PlatformLogicalArchitecture;
     dependency <'HL-PROJECT-PLATFORM-PRODUCT'> from project to PlatformProductArchitecture;
     dependency <'HL-PROJECT-BOOT-INTEGRITY'> from project to PlatformBootIntegrity;
+    dependency <'HL-PROJECT-CONTROL-BASIC-PLATFORM'> from project to ControlPlatformProductArchitecture;
+    dependency <'HL-PROJECT-CONTROL-TALOS-REFERENCE'> from project to ControlKaasTalosReference;
+    dependency <'HL-PROJECT-TALOS-KAAS-REALIZATION'> from project to TalosKaasMemberRealization;
+    dependency <'HL-PROJECT-KUBERNETES-WORKLOADS'> from project to KubernetesWorkloadArchitecture;
+    dependency <'HL-PROJECT-CONTROL-KUBERNETES-WORKLOADS'> from project to ControlWorkloadArchitecture;
+    dependency <'HL-PROJECT-SERVICES-KUBERNETES-WORKLOADS'> from project to ServicesWorkloadArchitecture;
     dependency <'HL-PROJECT-CONTROL-PRODUCT'> from project to ControlServicesProductArchitecture;
+    dependency <'HL-PROJECT-VAULT-SERVER-PROFILES'> from project to VaultServerDeploymentProfiles;
     dependency <'HL-PROJECT-PLACEMENT-VIEW'> from project to HomelabPlacementViews;
     dependency <'HL-PROJECT-CONFIGURATION'> from project to PlatformConfiguration;
     dependency <'HL-PROJECT-BASELINE'> from project to ThreeHostBaseline;
@@ -47,6 +61,7 @@ package HomelabProject {
     dependency <'HL-PROJECT-INTAKE-SCENARIOS'> from project to SoftwareIntakeUseCases;
     dependency <'HL-PROJECT-INTAKE-CASES'> from project to SoftwareIntakeVerificationCases;
     dependency <'HL-PROJECT-CHANGE-SCENARIOS'> from project to HomelabChangeUseCases;
+    dependency <'HL-PROJECT-TIER-OWNERSHIP'> from project to HomelabTierOwnership;
     dependency <'HL-PROJECT-CHANGE-FUNCTIONS'> from project to HomelabChangeFunctionalArchitecture;
     dependency <'HL-PROJECT-CHANGE-CASES'> from project to HomelabChangeVerification;
     dependency <'HL-PROJECT-TRUST-EVIDENCE'> from project to HomelabTrustAndEvidenceContracts;
@@ -60,7 +75,9 @@ package HomelabProject {
     dependency <'HL-PROJECT-CERTIFICATE-ENROLLMENT'> from project to HomelabCertificateEnrollment;
     dependency <'HL-PROJECT-HSM-ACCESS'> from project to HomelabHsmAccess;
     dependency <'HL-PROJECT-USB-HSM'> from project to HomelabUsbHsm;
+    dependency <'HL-PROJECT-OPENBAO-SIGNING-REFERENCE'> from project to OpenBaoSigningReference;
     dependency <'HL-PROJECT-OFFLINE-CA'> from project to HomelabOfflineCertificateAuthority;
+    dependency <'HL-PROJECT-CEREMONY-ENVIRONMENT'> from project to CeremonyEnvironmentReference;
     dependency <'HL-PROJECT-RUNTIME-TRUST'> from project to HomelabRuntimeTrust;
     dependency <'HL-PROJECT-SECRET-ACCESS'> from project to HomelabSecretAccess;
     dependency <'HL-PROJECT-IDENTITY-PRODUCT-ARCHITECTURE'> from project to IdentityProductArchitecture;
@@ -70,6 +87,43 @@ package HomelabProject {
     dependency <'HL-PROJECT-DELIVERY-REFERENCE-CONFIGURATIONS'> from project to HomelabDeliveryReferenceConfigurations;
     dependency <'HL-PROJECT-CONTROL-APPLICATIONS-REFERENCE'> from project to ControlApplicationsReference;
     dependency <'HL-PROJECT-RECOVERY-ACCESS-ARCHITECTURE'> from project to RecoveryAccessArchitecture;
+    dependency <'HL-PROJECT-GITLAB-DATA-BACKUP'> from project to GitLabDataBackupRealization;
     dependency <'HL-PROJECT-INDEPENDENT-OPERATIONS-PRODUCT-ARCHITECTURE'> from project to IndependentOperationsProductArchitecture;
     dependency <'HL-PROJECT-OBSERVABILITY-PRODUCT-ARCHITECTURE'> from project to ObservabilityProductArchitecture;
+
+    dependency <'HL-PROJECT-OBSERVABILITY-VM-REALIZATION'> from project to ObservabilityVmRealization;
+
+    dependency <'HL-PROJECT-OBSERVABILITY-DEPLOYMENT-PROFILES'> from project to ObservabilityDeploymentProfiles;
+    dependency <'HL-PROJECT-NETWORK-COMMISSIONING'> from project to FoundationNetworkCommissioning;
+    dependency <'HL-PROJECT-VMID-CUTOVER'> from project to HomelabVmidCutoverReference;
+    dependency <'HL-PROJECT-GITLAB-STANDALONE'> from project to GitLabStandaloneVmRealization;
+
+    dependency <'HL-PROJECT-PODMAN-RUNNER-VM'> from project to PodmanRunnerVmRealization;
+    dependency <'HL-PROJECT-PROXMOX-HA-BEHAVIOR'> from project to ProxmoxHaBehavior;
+
+    dependency <'HL-PROJECT-GUEST-PROVISIONING-INPUTS'> from project to GuestProvisioningInputs;
+
+    dependency <'HL-PROJECT-ARGO-CD-ALTERNATIVE'> from project to ArgoCdApplicationRealization;
+    dependency <'HL-PROJECT-PROTECTED-LOG-PRODUCERS'> from project to ProtectedLogProducerRealization;
+
+    dependency <'HL-PROJECT-NETWORK-HSM-ISSUER-ALTERNATIVE'> from project to NetworkHsmIssuerRealization;
+    dependency <'HL-PROJECT-VAULT-TRANSIT-ALTERNATIVE'> from project to VaultTransitUnsealRealization;
+
+    dependency <'HL-PROJECT-WINDOWS-IDENTITY-COMPATIBILITY'> from project to WindowsIdentityCompatibilityReference;
+    dependency <'HL-PROJECT-PUBLISHED-TLS-QUALIFICATION'> from project to PublishedTlsQualification;
+    dependency <'HL-PROJECT-PROTECTED-LOGGING-JOB-HEALTH'> from project to ProtectedLoggingJobHealth;
+    dependency <'HL-PROJECT-KUBERNETES-DIAGNOSTICS'> from project to KubernetesDiagnosticRealization;
+
+    dependency <'HL-PROJECT-VMID-ALLOCATION'> from project to HomelabVmidAllocationReference;
+    dependency <'HL-PROJECT-PLATFORM-AVAILABILITY-SCENARIOS'> from project to PlatformAvailabilityScenarios;
+
+    dependency <'HL-PROJECT-SOFTWARE-ISSUER-KEY-CUSTODY'> from project to SoftwareIssuerKeyRealization;
+
+    dependency <'HL-PROJECT-OBS-VM-INITIAL-PLACEMENT'> from project to ObservabilityInitialPlacementReference;
+
+    dependency <'HL-PROJECT-PLATFORM-RECOVERY-CUTOVER'> from project to PlatformRecoveryCutover;
+
+    dependency <'HL-PROJECT-PROXMOX-HOST-MGMT'> from project to ProxmoxHostManagementReference;
+
+    dependency <'HL-PROJECT-LOCAL-USB-ISSUER'> from project to LocalUsbIssuerRealization;
 }

@@ -6,13 +6,50 @@ alone establishes high availability (HA).
 
 <a id="figure-availability-cases"></a>
 
-[Planned migration, VM restart and application failover shown before, during and after a change](../../diagrams/availability-cases.svg)
+![Planned migration, VM restart and application failover shown before, during and after a change](../../diagrams/availability-cases.svg)
 
-Read each independent example left to right. Live migration transfers execution from a
+*Figure 1: Read each independent example left to right. Live migration transfers execution from a
 healthy source. VM HA waits for safe fencing, then boots the same guest from accessible disks.
 Application failover directs requests to a member that was already running. Only the source and
 destination hosts are shown, not a complete cluster or quorum topology. The application remains
-degraded until its failed member is repaired and any required data synchronization completes. [1][2]
+degraded until its failed member is repaired and any required data synchronization completes.* [1][2]
+
+[Availability scenarios and acceptance cases](../../../../architecture/models/resilience/PlatformAvailabilityScenarios.sysml)
+connect these three mechanisms to the shared Proxmox provider, fenced guest restart and service
+recovery. The linked cases retain each mechanism's specific evidence and timing scope.
+
+[![Native live migration, fenced restart and application failover cases](../../../../architecture/generated/resilience/PlatformAvailabilityMechanisms.svg)](../../../../architecture/generated/resilience/PlatformAvailabilityMechanisms.svg)
+
+*Figure. Each scenario references the provider it depends on. Planned migration transfers one
+running guest. A fenced recovery restarts the original guest with its available resources.
+Application failover serves requests from members that are already running.*
+In SkyView, open [PlatformAvailabilityScenarios.sysml](../../../../architecture/models/resilience/PlatformAvailabilityScenarios.sysml)
+and select **Availability | Live migration, fenced restart and service failover**.
+
+<a id="availability-behavior-views"></a>
+
+The focused checks show what to observe before, during and after each mechanism.
+
+[![Qualification order for a planned live migration](../../../../architecture/generated/resilience/PlatformPlannedLiveMigration.svg)](../../../../architecture/generated/resilience/PlatformPlannedLiveMigration.svg)
+
+*Figure. Record the original VM and destination, transfer execution while the source runs, and verify
+the same VMID, one active guest and its service after the switch.*
+In SkyView, open [PlatformAvailabilityScenarios.sysml](../../../../architecture/models/resilience/PlatformAvailabilityScenarios.sysml)
+and select **Availability | Planned live migration**.
+
+[![Qualification order for a fenced restart of an existing guest](../../../../architecture/generated/resilience/PlatformFencedVmRestart.svg)](../../../../architecture/generated/resilience/PlatformFencedVmRestart.svg)
+
+*Figure. Establish a confirmed fence and verify the eligible survivor can access the original disks.
+Then boot one instance of the same guest and check service recovery.*
+In SkyView, open [PlatformAvailabilityScenarios.sysml](../../../../architecture/models/resilience/PlatformAvailabilityScenarios.sysml)
+and select **Availability | Fenced VM restart**.
+
+[![Qualification order for failover to a running Control member](../../../../architecture/generated/resilience/PlatformRunningMemberFailover.svg)](../../../../architecture/generated/resilience/PlatformRunningMemberFailover.svg)
+
+*Figure. Observe the existing endpoint and independent members, qualify the surviving backend,
+and retry through the same endpoint while the service runs with degraded membership.*
+In SkyView, open [PlatformAvailabilityScenarios.sysml](../../../../architecture/models/resilience/PlatformAvailabilityScenarios.sysml)
+and select **Availability | Running-member failover**.
 
 ## Contents
 
@@ -71,19 +108,28 @@ The [native recovery requirements](../../../../architecture/models/resilience/Ho
 The second row requires a decision about safe ownership before a restart. Starting the same
 disk on two uncontrolled writers risks corruption; an unreachable host is not proof it stopped. [2]
 
+
 <a id="reference-unexpected-host-loss"></a>
 
-1. **Client → Source host** — Service request
-1. **Note for Source host** — Host becomes unavailable
-1. **HA controller → HA controller** — Retain quorum and establish fencing
-1. **HA controller → HA controller** — Check rules, capacity and disks
-1. **HA controller → Eligible survivor** — Start the existing guest
-1. **Eligible survivor → Eligible survivor** — Boot and recover application
-1. **Client → Eligible survivor** — Retry through accepted endpoint
+```mermaid
+%%{init: {"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif","sequence":{"actorFontSize":14,"messageFontSize":14,"noteFontSize":14}}}%%
+sequenceDiagram
+  participant Client as Client
+  participant Source as Source host
+  participant HA as HA controller
+  participant Target as Eligible survivor
+  Client->>Source: Service request
+  Note over Source: Host becomes unavailable
+  HA->>HA: Retain quorum and establish fencing
+  HA->>HA: Check rules, capacity and disks
+  HA->>Target: Start the existing guest
+  Target->>Target: Boot and recover application
+  Client->>Target: Retry through accepted endpoint
+```
 
-Recovery has a detection/fencing interval and a boot/application interval.
+*Figure 2: Recovery has a detection/fencing interval and a boot/application interval.
 The controller waits when safe ownership or placement cannot be established. The timeline
-illustrates responsibilities, not fixed timings or an application-health check by the hypervisor. [2]
+illustrates responsibilities, not fixed timings or an application-health check by the hypervisor.* [2]
 
 ### Application member loss
 

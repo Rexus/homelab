@@ -97,7 +97,7 @@ class ReaderRoles(TierRepositoryTestCase):
         for document in ("05-networking/README.md", "04-hosting/README.md", "06-data/README.md", "09-identity/README.md",
                          "08-cryptography/README.md", "10-delivery/README.md", "11-operations/README.md"):
             content = (root / document).read_text()
-            self.assertRegex(content, r'In SkyView, open|<a id="reference-', document)
+            self.assertRegex(content, r'In SkyView, open|\b(?:flowchart|sequenceDiagram|block-beta)\b', document)
         interactions = {
             "09-identity/README.md": "## Service access",
             "10-delivery/README.md": "## Application delivery",
@@ -106,7 +106,7 @@ class ReaderRoles(TierRepositoryTestCase):
         for document, heading in interactions.items():
             content = (root / document).read_text()
             self.assertIn(heading, content)
-            self.assertRegex(content, r'(?m)^\d+\. \*\*[^\n]+[→⇢][^\n]+\*\*')
+            self.assertIn('sequenceDiagram', content)
         self.assertIn("kubernetes.md", (root / "04-hosting/01-runtime.md").read_text())
 
     def test_capability_placement_and_identity_detail_use_the_same_roles(self):
@@ -118,7 +118,7 @@ class ReaderRoles(TierRepositoryTestCase):
         for expected in ('## Terminology', 'Identity and access management (IAM)',
                          'LDAP user federation', 'Identity brokering', 'IdentityReferenceDeployment.svg',
                          'Directory primary', 'Directory replica', 'Tier 0 Kubernetes / control_cluster',
-                         'OIDC sign-in →'):
+                         'OIDC sign-in'):
             self.assertIn(expected, identity)
         self.assertNotRegex(identity, r"\bIAP\b")
         sequence = identity.split("## Service access\n", 1)[1].split("## Components and interfaces\n", 1)[0]

@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1604 875" role="img" aria-labelledby="title" data-view-id="platform-recovery-cutover">
+<title id="title">Recovery | Verified restore and controlled cutover</title>
+<metadata>renderer=skyview-svg-12; source-sha256=96caf91720b2d5d60beeccf584fce559650261737439288605216f3b1689b785; view-sha256=dc4c9459361b4d32c259c97663555a7e8525afbef5602aeeb61dc957b93d54fd</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1604" height="875" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="independent" data-boundary-kind="group" data-parent=""><title>Layout annotation: Independent recovery and custody</title>
+<rect x="35" y="69" width="1012" height="218" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="541" y="92" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Independent recovery and custody</text></g>
+<g data-model="HL-REC-CUTOVER-CUSTODY" data-parent="independent"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Plan approval and retained inputs</title>
+<g transform="translate(62 144)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 374 116" width="374" height="116"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Plan approval and retained inputs</title><rect class="diagram-card-paper" x=".75" y=".75" width="372.5" height="114.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H369.5 A3 3 0 0 1 372.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="372.5" height="114.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Plan approval and retained inputs</text><path d="M1 44 H373" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">The authorized operator approves the digest and scoped</text><text x="12" y="86" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">recovery selections. Independent storage supplies pinned…</text></svg></g></g>
+<g data-model="HL-REC-CUTOVER-RUNNER" data-parent="independent"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Independent recovery runner</title>
+<g transform="translate(619 144)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 399 116" width="399" height="116"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Independent recovery runner</title><rect class="diagram-card-paper" x=".75" y=".75" width="397.5" height="114.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H394.5 A3 3 0 0 1 397.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="397.5" height="114.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independent recovery runner</text><path d="M1 44 H398" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Lock the isolated workspace to the exact plan. Stage retained</text><text x="12" y="86" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">automation, artifact and custody inputs on independent Linux.…</text></svg></g></g>
+<g data-boundary="per-cluster" data-boundary-kind="group" data-parent=""><title>Layout annotation: Selected Tier 0 / Tier 1 recovery scope</title>
+<rect x="563" y="331" width="1011" height="320" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1068.5" y="354" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Selected Tier 0 / Tier 1 recovery scope</text></g>
+<g data-model="HL-REC-CUTOVER-TARGET" data-parent="per-cluster"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Isolated restore target</title>
+<g transform="translate(1205 389)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 337 136" width="337" height="136"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Isolated restore target</title><rect class="diagram-card-paper" x=".75" y=".75" width="335.5" height="134.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 55.25 V3 A3 3 0 0 1 3 0 H332.5 A3 3 0 0 1 335.5 3 V55.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="335.5" height="134.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Isolated restore target</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: Part</text></svg></g></g>
+<g data-model="HL-REC-CUTOVER-JOB" data-parent="HL-REC-CUTOVER-TARGET"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Isolated restore target::UID-bound product verification Job</title>
+<g transform="translate(1221 449)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 305 52" width="305" height="52"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Isolated restore target::UID-bound product verification Job</title><rect class="diagram-card-outline" x=".75" y=".75" width="303.5" height="50.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">UID-bound product verification Job</text></svg></g></g>
+<g data-model="HL-REC-CUTOVER-ACCEPT" data-parent="per-cluster"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Recovery and operating gates</title>
+<g transform="translate(619 389)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 399 165" width="399" height="165"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Recovery and operating gates</title><rect class="diagram-card-paper" x=".75" y=".75" width="397.5" height="163.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H394.5 A3 3 0 0 1 397.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="397.5" height="163.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Recovery and operating gates</text><path d="M1 44 H398" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Verify normal Git ownership at the retained revision before</text><text x="12" y="86" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">resumption. Bind resumption to this cluster&#39;s suspended native…</text></svg></g></g>
+<g data-model="HL-REC-CUTOVER-WRITER" data-parent="per-cluster"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Approved tier writer</title>
+<g transform="translate(1205 555)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 337 72" width="337" height="72"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Approved tier writer</title><rect class="diagram-card-outline" x=".75" y=".75" width="335.5" height="70.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved tier writer</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: Part</text></svg></g></g>
+<g data-boundary="proxmox" data-boundary-kind="group" data-parent=""><title>Layout annotation: Selected Proxmox guests</title>
+<rect x="1167" y="670" width="407" height="177" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1370.5" y="693" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Selected Proxmox guests</text></g>
+<g data-model="HL-REC-CUTOVER-NETWORK" data-parent="proxmox"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Gated production NICs</title>
+<g transform="translate(1205 725)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 337 95" width="337" height="95"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Gated production NICs</title><rect class="diagram-card-paper" x=".75" y=".75" width="335.5" height="93.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H332.5 A3 3 0 0 1 335.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="335.5" height="93.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Gated production NICs</text><path d="M1 44 H336" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="58" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">doc</text><text x="12" y="72" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">Apply only approved VMIDs and their full accepted NIC</text><text x="12" y="86" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">configurations. Then restore saved native HA…</text></svg></g></g>
+<g data-model="HL-REC-CUTOVER-FENCES" data-parent=""><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Independent recovery fences</title>
+<g transform="translate(62 380)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 374 414" width="374" height="414"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Independent recovery fences</title><rect class="diagram-card-paper" x=".75" y=".75" width="372.5" height="412.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H369.5 A3 3 0 0 1 372.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="372.5" height="412.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independent recovery fences</text></svg></g></g>
+<g data-model="HL-REC-CUTOVER-FLUX-FENCE" data-parent="HL-REC-CUTOVER-FENCES"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Independent recovery fences::Flux root suspension</title>
+<g transform="translate(81 445)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 335 59" width="335" height="59"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Independent recovery fences::Flux root suspension</title><rect class="diagram-card-outline" x=".75" y=".75" width="333.5" height="57.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Flux root suspension</text></svg></g></g>
+<g data-model="HL-REC-CUTOVER-WRITER-FENCE" data-parent="HL-REC-CUTOVER-FENCES"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Independent recovery fences::Product writer and trigger isolation</title>
+<g transform="translate(81 525)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 335 59" width="335" height="59"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Independent recovery fences::Product writer and trigger isolation</title><rect class="diagram-card-outline" x=".75" y=".75" width="333.5" height="57.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Product writer and trigger isolation</text></svg></g></g>
+<g data-model="HL-REC-CUTOVER-HA-FENCE" data-parent="HL-REC-CUTOVER-FENCES"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Independent recovery fences::Selected Proxmox HA release</title>
+<g transform="translate(81 605)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 335 59" width="335" height="59"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Independent recovery fences::Selected Proxmox HA release</title><rect class="diagram-card-outline" x=".75" y=".75" width="333.5" height="57.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Selected Proxmox HA release</text></svg></g></g>
+<g data-model="HL-REC-CUTOVER-NIC-FENCE" data-parent="HL-REC-CUTOVER-FENCES"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Independent recovery fences::Selected Proxmox NIC isolation</title>
+<g transform="translate(81 685)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 335 59" width="335" height="59"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Independent recovery fences::Selected Proxmox NIC isolation</title><rect class="diagram-card-outline" x=".75" y=".75" width="333.5" height="57.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Selected Proxmox NIC isolation</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-REC-CUTOVER-PLAN" data-kind="flow" data-from="HL-REC-CUTOVER-CUSTODY" data-to="HL-REC-CUTOVER-RUNNER"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Plan and provenance</title><polyline class="relationship-line" points="436,206 619,206 "/>
+<text x="527" y="188" class="relationship-label">Plan and provenance · Plan approval and retained inputs.plan.plan · Independent recovery runner.plan.plan</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-REC-CUTOVER-FENCE" data-kind="flow" data-from="HL-REC-CUTOVER-FENCES" data-to="HL-REC-CUTOVER-RUNNER"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Isolation confirmed</title><polyline class="relationship-line" points="436,411 498,411 498,241 619,241 "/>
+<text x="516" y="318" class="relationship-label">Isolation confirmed · Independent recovery fences.ready.permit · Independent recovery runner.fences.permit</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-REC-CUTOVER-RESTORE" data-kind="flow" data-from="HL-REC-CUTOVER-RUNNER" data-to="HL-REC-CUTOVER-TARGET"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Scoped native restore</title><polyline class="relationship-line" points="1018,203 1374,203 1374,389 "/>
+<text x="1256" y="184" class="relationship-label">Scoped native restore · Independent recovery runner.restore.request · Isolated restore target.recovery.request</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-REC-CUTOVER-VERIFIED" data-kind="flow" data-from="HL-REC-CUTOVER-TARGET" data-to="HL-REC-CUTOVER-ACCEPT"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Verified native Job UID</title><polyline class="relationship-line" points="1205,428 1018,428 "/>
+<text x="1115" y="378" class="relationship-label">Verified native Job UID · Isolated restore target.products.observation · Recovery and operating gates.verifiedProduct.observation</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-REC-CUTOVER-RESUME" data-kind="flow" data-from="HL-REC-CUTOVER-ACCEPT" data-to="HL-REC-CUTOVER-WRITER"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Resume approved scope</title><polyline class="relationship-line" points="1018,483 1112,483 1112,579 1205,579 "/>
+<text x="1109" y="469" class="relationship-label">Resume approved scope · Recovery and operating gates.writer.scope · Approved tier writer.resumed.scope</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-REC-CUTOVER-OPERATING" data-kind="flow" data-from="HL-REC-CUTOVER-WRITER" data-to="HL-REC-CUTOVER-ACCEPT"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Operating health and source</title><polyline class="relationship-line" points="1205,608 1094,608 1094,535 1018,535 "/>
+<text x="1051" y="639" class="relationship-label">Operating health and source · Approved tier writer.observed.observation · Recovery and operating gates.operating.observation</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-REC-CUTOVER-RECONNECT" data-kind="flow" data-from="HL-REC-CUTOVER-ACCEPT" data-to="HL-REC-CUTOVER-NETWORK"><title>PlatformRecoveryCutover::Accepted platform recovery and cutover::Exact NICs only</title><polyline class="relationship-line" points="787,554 787,774 1205,774 "/>
+<text x="998" y="758" class="relationship-label">Exact NICs only · Recovery and operating gates.approvedNics.acceptance · Gated production NICs.accepted.acceptance</text></g>
+</svg>

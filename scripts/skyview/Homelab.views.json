@@ -639,6 +639,1282 @@
           ]
         }
       ]
+    },
+    {
+      "id": "software-intake-logical",
+      "title": "Software Intake | Logical service boundary",
+      "owner": ".",
+      "subject": "HL-INTAKE",
+      "presentation": true,
+      "width": 1450,
+      "height": 680,
+      "boundaries": [
+        {
+          "id": "tier-2-software-intake",
+          "label": "Tier 2 · Software Intake",
+          "x": 430,
+          "y": 85,
+          "width": 970,
+          "height": 415,
+          "kind": "tier"
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-INTAKE-SOURCES",
+          "x": 45,
+          "y": 160,
+          "width": 285,
+          "height": 135
+        },
+        {
+          "element": "HL-INTAKE-PROXY",
+          "x": 520,
+          "y": 160,
+          "width": 320,
+          "height": 135,
+          "parent": "tier-2-software-intake"
+        },
+        {
+          "element": "HL-INTAKE-LISTENER",
+          "x": 1050,
+          "y": 160,
+          "width": 295,
+          "height": 135,
+          "parent": "tier-2-software-intake"
+        },
+        {
+          "element": "HL-INTAKE-CACHE",
+          "x": 520,
+          "y": 365,
+          "width": 320,
+          "height": 105,
+          "parent": "tier-2-software-intake"
+        },
+        {
+          "element": "HL-INTAKE-CLIENTS",
+          "x": 1050,
+          "y": 523,
+          "width": 295,
+          "height": 129
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-INTAKE-REQUEST",
+          "from": "HL-INTAKE-CLIENTS",
+          "to": "HL-INTAKE-LISTENER",
+          "points": [
+            [
+              1198,
+              523
+            ],
+            [
+              1198,
+              295
+            ]
+          ],
+          "label": [
+            1295,
+            482
+          ]
+        },
+        {
+          "element": "HL-INTAKE-DISPATCH",
+          "from": "HL-INTAKE-LISTENER",
+          "to": "HL-INTAKE-PROXY",
+          "points": [
+            [
+              1050,
+              227
+            ],
+            [
+              840,
+              227
+            ]
+          ],
+          "label": [
+            945,
+            203
+          ]
+        },
+        {
+          "element": "HL-INTAKE-UPSTREAM",
+          "from": "HL-INTAKE-PROXY",
+          "to": "HL-INTAKE-SOURCES",
+          "points": [
+            [
+              520,
+              227
+            ],
+            [
+              330,
+              227
+            ]
+          ],
+          "label": [
+            373,
+            203
+          ]
+        },
+        {
+          "element": "HL-INTAKE-CACHE-ACCESS",
+          "from": "HL-INTAKE-PROXY",
+          "to": "HL-INTAKE-CACHE",
+          "points": [
+            [
+              680,
+              295
+            ],
+            [
+              680,
+              365
+            ]
+          ],
+          "label": [
+            986,
+            334
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boot-integrity-key-protection",
+      "title": "Trust | Boot integrity, service trust and protected keys",
+      "owner": ".",
+      "subject": "HL-TRUST",
+      "presentation": true,
+      "width": 1440,
+      "height": 974,
+      "boundaries": [
+        {
+          "id": "boot-integrity",
+          "label": "Boot Integrity · Each Host and Guest",
+          "kind": "group",
+          "x": 32,
+          "y": 30,
+          "width": 1376,
+          "height": 242
+        },
+        {
+          "id": "service-trust-and-key-protection",
+          "label": "Service Trust and Key Protection",
+          "kind": "group",
+          "x": 32,
+          "y": 295,
+          "width": 1376,
+          "height": 410
+        },
+        {
+          "id": "independent-recovery-and-offline-custody",
+          "label": "Independent Recovery and Offline Custody",
+          "kind": "group",
+          "x": 32,
+          "y": 713,
+          "width": 1376,
+          "height": 236
+        },
+        {
+          "id": "offline-root-custody",
+          "label": "Separate signing custody",
+          "kind": "group",
+          "parent": "independent-recovery-and-offline-custody",
+          "x": 1049,
+          "y": 763,
+          "width": 330,
+          "height": 151
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-BOOT-REVIEW-FIRMWARE",
+          "x": 88,
+          "y": 102,
+          "width": 290,
+          "height": 127,
+          "parent": "boot-integrity",
+          "compartments": {
+            "documentation": "show",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-BOOT-REVIEW-COMPONENTS",
+          "x": 576,
+          "y": 102,
+          "width": 290,
+          "height": 127,
+          "parent": "boot-integrity",
+          "compartments": {
+            "documentation": "show",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-BOOT-REVIEW-STARTUP",
+          "x": 1062,
+          "y": 102,
+          "width": 290,
+          "height": 127,
+          "parent": "boot-integrity",
+          "compartments": {
+            "documentation": "show",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-RUNTIME-TRUST-CLIENT",
+          "x": 62,
+          "y": 362,
+          "width": 248,
+          "height": 119,
+          "parent": "service-trust-and-key-protection"
+        },
+        {
+          "element": "HL-RUNTIME-TRUST-SERVICE",
+          "x": 398,
+          "y": 362,
+          "width": 248,
+          "height": 119,
+          "parent": "service-trust-and-key-protection"
+        },
+        {
+          "element": "HL-RUNTIME-TRUST-ISSUER",
+          "x": 734,
+          "y": 362,
+          "width": 248,
+          "height": 119,
+          "parent": "service-trust-and-key-protection"
+        },
+        {
+          "element": "HL-RUNTIME-TRUST-PROVIDER",
+          "x": 1070,
+          "y": 362,
+          "width": 300,
+          "height": 128,
+          "parent": "service-trust-and-key-protection",
+          "compartments": {
+            "documentation": "show",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-BOOT-REVIEW-VOLUME",
+          "x": 398,
+          "y": 548,
+          "width": 248,
+          "height": 136,
+          "parent": "service-trust-and-key-protection",
+          "compartments": {
+            "documentation": "show",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-BOOT-REVIEW-TPM",
+          "x": 734,
+          "y": 548,
+          "width": 248,
+          "height": 136,
+          "parent": "service-trust-and-key-protection",
+          "compartments": {
+            "documentation": "show",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-CA-CEREMONY-INFRASTRUCTURE",
+          "x": 1070,
+          "y": 548,
+          "width": 300,
+          "height": 107,
+          "parent": "service-trust-and-key-protection"
+        },
+        {
+          "element": "HL-BOOT-REVIEW-RUNTIME-RECOVERY",
+          "x": 62,
+          "y": 801,
+          "width": 248,
+          "height": 140,
+          "parent": "independent-recovery-and-offline-custody",
+          "compartments": {
+            "documentation": "show",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-BOOT-REVIEW-KEY-RECOVERY",
+          "x": 398,
+          "y": 801,
+          "width": 248,
+          "height": 140,
+          "parent": "independent-recovery-and-offline-custody",
+          "compartments": {
+            "documentation": "show",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-CA-CEREMONY-CUSTODIAN",
+          "x": 734,
+          "y": 801,
+          "width": 248,
+          "height": 106,
+          "parent": "independent-recovery-and-offline-custody"
+        },
+        {
+          "element": "HL-CA-CEREMONY-ROOT",
+          "x": 1070,
+          "y": 800,
+          "width": 282,
+          "height": 99,
+          "parent": "offline-root-custody"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-BOOT-REVIEW-VERIFY",
+          "from": "HL-BOOT-REVIEW-COMPONENTS",
+          "to": "HL-BOOT-REVIEW-FIRMWARE",
+          "points": [
+            [
+              576,
+              155
+            ],
+            [
+              378,
+              155
+            ]
+          ],
+          "label": [
+            475,
+            142
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-BOOT-REVIEW-ADMIT",
+          "from": "HL-BOOT-REVIEW-STARTUP",
+          "to": "HL-BOOT-REVIEW-COMPONENTS",
+          "points": [
+            [
+              1062,
+              155
+            ],
+            [
+              866,
+              155
+            ]
+          ],
+          "label": [
+            965,
+            142
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-RUNTIME-TRUST-TLS",
+          "from": "HL-RUNTIME-TRUST-SERVICE",
+          "to": "HL-RUNTIME-TRUST-CLIENT",
+          "points": [
+            [
+              398,
+              430
+            ],
+            [
+              310,
+              430
+            ]
+          ],
+          "label": [
+            351,
+            498
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-RUNTIME-TRUST-LEAF",
+          "from": "HL-RUNTIME-TRUST-ISSUER",
+          "to": "HL-RUNTIME-TRUST-SERVICE",
+          "points": [
+            [
+              734,
+              402
+            ],
+            [
+              646,
+              402
+            ]
+          ],
+          "label": [
+            694,
+            498
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-RUNTIME-TRUST-SIGNING",
+          "from": "HL-RUNTIME-TRUST-ISSUER",
+          "to": "HL-RUNTIME-TRUST-PROVIDER",
+          "points": [
+            [
+              982,
+              430
+            ],
+            [
+              1070,
+              430
+            ]
+          ],
+          "label": [
+            1025,
+            498
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-BOOT-REVIEW-SERVICE-VOLUME",
+          "from": "HL-RUNTIME-TRUST-SERVICE",
+          "to": "HL-BOOT-REVIEW-VOLUME",
+          "points": [
+            [
+              513,
+              481
+            ],
+            [
+              513,
+              548
+            ]
+          ],
+          "label": [
+            523,
+            533
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-BOOT-REVIEW-VOLUME-TPM",
+          "from": "HL-BOOT-REVIEW-VOLUME",
+          "to": "HL-BOOT-REVIEW-TPM",
+          "points": [
+            [
+              646,
+              610
+            ],
+            [
+              734,
+              610
+            ]
+          ],
+          "label": [
+            690,
+            699
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-CA-CEREMONY-OFFLINE-RETURN",
+          "from": "HL-CA-CEREMONY-ROOT",
+          "to": "HL-CA-CEREMONY-CUSTODIAN",
+          "points": [
+            [
+              1070,
+              871
+            ],
+            [
+              982,
+              871
+            ]
+          ],
+          "label": [
+            1027,
+            932
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-CA-CEREMONY-INFRASTRUCTURE-RETURN",
+          "from": "HL-CA-CEREMONY-CUSTODIAN",
+          "to": "HL-CA-CEREMONY-INFRASTRUCTURE",
+          "points": [
+            [
+              982,
+              836
+            ],
+            [
+              1025,
+              836
+            ],
+            [
+              1025,
+              614
+            ],
+            [
+              1070,
+              614
+            ]
+          ],
+          "label": [
+            1125,
+            730
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        }
+      ]
+    },
+    {
+      "id": "infrastructure-issuer-obligations",
+      "title": "Trust | Infrastructure issuer roles and obligations",
+      "owner": ".",
+      "subject": "HL-RUNTIME-TRUST-ISSUER",
+      "presentation": true,
+      "width": 1430,
+      "height": 946,
+      "boundaries": [
+        {
+          "id": "conditional-receipt",
+          "label": "Acknowledgment when an independent audit receipt is required",
+          "kind": "group",
+          "x": 35,
+          "y": 681,
+          "width": 1360,
+          "height": 235
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-ISSUER-PRODUCT-AUTHORITY",
+          "x": 38,
+          "y": 226,
+          "width": 284,
+          "height": 108,
+          "compartments": {
+            "ports": "hide"
+          }
+        },
+        {
+          "element": "HL-REQ-CERTIFICATE-ENROLLMENT",
+          "x": 38,
+          "y": 477,
+          "width": 284,
+          "height": 125,
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-ISSUER-PRODUCT-REFERENCE",
+          "x": 390,
+          "y": 45,
+          "width": 580,
+          "height": 573,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide",
+            "ports": "hide"
+          }
+        },
+        {
+          "element": "HL-ISSUER-PRODUCT-VM",
+          "x": 455,
+          "y": 118,
+          "width": 448,
+          "height": 455,
+          "parent": "HL-ISSUER-PRODUCT-REFERENCE",
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide",
+            "ports": "hide"
+          }
+        },
+        {
+          "element": "HL-ISSUER-PRODUCT-OS",
+          "x": 490,
+          "y": 215,
+          "width": 382,
+          "height": 309,
+          "parent": "HL-ISSUER-PRODUCT-VM",
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide",
+            "ports": "hide"
+          }
+        },
+        {
+          "element": "HL-ISSUER-PRODUCT-OPENXPKI",
+          "x": 525,
+          "y": 322,
+          "width": 282,
+          "height": 95,
+          "parent": "HL-ISSUER-PRODUCT-OS",
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-ISSUER-PRODUCT-DATABASE",
+          "x": 525,
+          "y": 458,
+          "width": 282,
+          "height": 54,
+          "parent": "HL-ISSUER-PRODUCT-OS"
+        },
+        {
+          "element": "HL-ISSUER-PRODUCT-KEYS",
+          "x": 1050,
+          "y": 347,
+          "width": 330,
+          "height": 118
+        },
+        {
+          "element": "HomelabCertificateEnrollment::IssuanceCompletion",
+          "x": 440,
+          "y": 754,
+          "width": 350,
+          "height": 118,
+          "parent": "conditional-receipt",
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-REQ-CONTROL-AUDIT-RECEIPT",
+          "x": 1030,
+          "y": 754,
+          "width": 330,
+          "height": 118,
+          "parent": "conditional-receipt",
+          "compartments": {
+            "documentation": "hide"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-ISSUER-PRODUCT-AUTHORITY-ALLOCATION",
+          "from": "HL-ISSUER-PRODUCT-AUTHORITY",
+          "to": "HL-ISSUER-PRODUCT-OPENXPKI",
+          "points": [
+            [
+              322,
+              278
+            ],
+            [
+              354,
+              278
+            ],
+            [
+              354,
+              363
+            ],
+            [
+              525,
+              363
+            ]
+          ],
+          "label": [
+            185,
+            391
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-ISSUER-PRODUCT-ENROLLMENT-OBLIGATION",
+          "from": "HL-ISSUER-PRODUCT-REFERENCE",
+          "to": "HL-REQ-CERTIFICATE-ENROLLMENT",
+          "points": [
+            [
+              390,
+              539
+            ],
+            [
+              322,
+              539
+            ]
+          ],
+          "label": [
+            354,
+            646
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-ISSUER-PRODUCT-SIGNING-KEY",
+          "from": "HL-ISSUER-PRODUCT-OPENXPKI",
+          "to": "HL-ISSUER-PRODUCT-KEYS",
+          "points": [
+            [
+              807,
+              384
+            ],
+            [
+              1050,
+              384
+            ]
+          ],
+          "label": [
+            970,
+            489
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-ISSUER-PRODUCT-USES-DATABASE",
+          "from": "HL-ISSUER-PRODUCT-OPENXPKI",
+          "to": "HL-ISSUER-PRODUCT-DATABASE",
+          "points": [
+            [
+              666,
+              417
+            ],
+            [
+              666,
+              458
+            ]
+          ],
+          "label": [
+            673,
+            440
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-ENROLL-CONTROL-SUCCESS",
+          "from": "HomelabCertificateEnrollment::IssuanceCompletion",
+          "to": "HL-REQ-CONTROL-AUDIT-RECEIPT",
+          "points": [
+            [
+              790,
+              807
+            ],
+            [
+              1030,
+              807
+            ]
+          ],
+          "label": [
+            910,
+            790
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        }
+      ]
+    },
+    {
+      "id": "identity-guest-realization",
+      "title": "Identity | Dedicated FreeIPA guests",
+      "owner": ".",
+      "subject": "HL-IDENTITY",
+      "presentation": true,
+      "width": 1510,
+      "height": 1065,
+      "nodes": [
+        {
+          "element": "HL-IDM-DIRECTORY-AUTHORITY",
+          "x": 38,
+          "y": 472,
+          "width": 246,
+          "height": 108,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide",
+            "ports": "hide"
+          }
+        },
+        {
+          "element": "HL-IDENTITY-REFERENCE-PRIMARY",
+          "x": 392,
+          "y": 55,
+          "width": 568,
+          "height": 388,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide",
+            "ports": "hide"
+          }
+        },
+        {
+          "element": "HL-IDM-1-OS",
+          "parent": "HL-IDENTITY-REFERENCE-PRIMARY",
+          "x": 416,
+          "y": 124,
+          "width": 514,
+          "height": 169,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide",
+            "ports": "hide"
+          }
+        },
+        {
+          "element": "HL-IDM-1-FREEIPA",
+          "parent": "HL-IDM-1-OS",
+          "x": 442,
+          "y": 202,
+          "width": 186,
+          "height": 55,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide",
+            "ports": "hide"
+          }
+        },
+        {
+          "element": "HL-IDM-1-GUEST-AGENT",
+          "parent": "HL-IDM-1-OS",
+          "x": 664,
+          "y": 202,
+          "width": 230,
+          "height": 55,
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-IDM-1-DISK",
+          "parent": "HL-IDENTITY-REFERENCE-PRIMARY",
+          "x": 418,
+          "y": 348,
+          "width": 214,
+          "height": 72
+        },
+        {
+          "element": "HL-IDM-1-VTPM",
+          "parent": "HL-IDENTITY-REFERENCE-PRIMARY",
+          "x": 639,
+          "y": 348,
+          "width": 132,
+          "height": 72,
+          "compartments": {
+            "attributes": "hide",
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-IDM-1-NIC",
+          "parent": "HL-IDENTITY-REFERENCE-PRIMARY",
+          "x": 784,
+          "y": 348,
+          "width": 149,
+          "height": 72,
+          "compartments": {
+            "ports": "hide",
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-IDENTITY-REFERENCE-REPLICA",
+          "x": 392,
+          "y": 616,
+          "width": 568,
+          "height": 388,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide",
+            "ports": "hide"
+          }
+        },
+        {
+          "element": "HL-IDM-2-OS",
+          "parent": "HL-IDENTITY-REFERENCE-REPLICA",
+          "x": 416,
+          "y": 685,
+          "width": 514,
+          "height": 169,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide",
+            "ports": "hide"
+          }
+        },
+        {
+          "element": "HL-IDM-2-FREEIPA",
+          "parent": "HL-IDM-2-OS",
+          "x": 442,
+          "y": 763,
+          "width": 186,
+          "height": 55,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide",
+            "ports": "hide"
+          }
+        },
+        {
+          "element": "HL-IDM-2-GUEST-AGENT",
+          "parent": "HL-IDM-2-OS",
+          "x": 664,
+          "y": 763,
+          "width": 230,
+          "height": 55,
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-IDM-2-DISK",
+          "parent": "HL-IDENTITY-REFERENCE-REPLICA",
+          "x": 418,
+          "y": 909,
+          "width": 214,
+          "height": 72
+        },
+        {
+          "element": "HL-IDM-2-VTPM",
+          "parent": "HL-IDENTITY-REFERENCE-REPLICA",
+          "x": 639,
+          "y": 909,
+          "width": 132,
+          "height": 72,
+          "compartments": {
+            "attributes": "hide",
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-IDM-2-NIC",
+          "parent": "HL-IDENTITY-REFERENCE-REPLICA",
+          "x": 784,
+          "y": 909,
+          "width": 149,
+          "height": 72,
+          "compartments": {
+            "ports": "hide",
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-IDM-EL-TEMPLATE",
+          "x": 1140,
+          "y": 119,
+          "width": 330,
+          "height": 85,
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-IDM-IDENTITY-NETWORK",
+          "x": 1140,
+          "y": 293,
+          "width": 330,
+          "height": 115,
+          "compartments": {
+            "ports": "hide",
+            "attributes": "hide",
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-IDM-VIRTUALIZATION",
+          "x": 1140,
+          "y": 476,
+          "width": 330,
+          "height": 83,
+          "compartments": {
+            "attributes": "hide",
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-IDM-LOCAL-STORAGE",
+          "x": 1140,
+          "y": 786,
+          "width": 330,
+          "height": 83,
+          "compartments": {
+            "attributes": "hide",
+            "documentation": "hide"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-IDENTITY-REFERENCE-PRIMARY-AUTHORITY",
+          "from": "HL-IDENTITY-REFERENCE-PRIMARY",
+          "to": "HL-IDM-DIRECTORY-AUTHORITY",
+          "points": [
+            [
+              392,
+              394
+            ],
+            [
+              334,
+              394
+            ],
+            [
+              334,
+              505
+            ],
+            [
+              284,
+              505
+            ]
+          ],
+          "label": [
+            245,
+            425
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-IDENTITY-REFERENCE-REPLICA-AUTHORITY",
+          "from": "HL-IDENTITY-REFERENCE-REPLICA",
+          "to": "HL-IDM-DIRECTORY-AUTHORITY",
+          "points": [
+            [
+              392,
+              669
+            ],
+            [
+              334,
+              669
+            ],
+            [
+              334,
+              549
+            ],
+            [
+              284,
+              549
+            ]
+          ],
+          "label": [
+            234,
+            638
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-IDENTITY-REFERENCE-REPLICATION",
+          "from": "HL-IDENTITY-REFERENCE-PRIMARY",
+          "to": "HL-IDENTITY-REFERENCE-REPLICA",
+          "points": [
+            [
+              645,
+              443
+            ],
+            [
+              645,
+              616
+            ]
+          ],
+          "label": [
+            765,
+            528
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-IDM-1-CLONE",
+          "from": "HL-IDM-1-OS",
+          "to": "HL-IDM-EL-TEMPLATE",
+          "points": [
+            [
+              930,
+              161
+            ],
+            [
+              1140,
+              161
+            ]
+          ],
+          "label": [
+            1036,
+            138
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-IDM-1-NETWORK-ATTACHMENT",
+          "from": "HL-IDENTITY-REFERENCE-PRIMARY",
+          "to": "HL-IDM-IDENTITY-NETWORK",
+          "points": [
+            [
+              960,
+              364
+            ],
+            [
+              1140,
+              364
+            ]
+          ],
+          "label": [
+            758,
+            321
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-IDM-2-NETWORK-ATTACHMENT",
+          "from": "HL-IDENTITY-REFERENCE-REPLICA",
+          "to": "HL-IDM-IDENTITY-NETWORK",
+          "points": [
+            [
+              960,
+              938
+            ],
+            [
+              1108,
+              938
+            ],
+            [
+              1108,
+              394
+            ],
+            [
+              1140,
+              394
+            ]
+          ],
+          "label": [
+            805,
+            881
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-IDM-1-VIRTUAL-EXECUTION",
+          "from": "HL-IDENTITY-REFERENCE-PRIMARY",
+          "to": "HL-IDM-VIRTUALIZATION",
+          "points": [
+            [
+              960,
+              419
+            ],
+            [
+              998,
+              419
+            ],
+            [
+              998,
+              500
+            ],
+            [
+              1140,
+              500
+            ]
+          ],
+          "label": [
+            1050,
+            477
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-IDM-2-VIRTUAL-EXECUTION",
+          "from": "HL-IDENTITY-REFERENCE-REPLICA",
+          "to": "HL-IDM-VIRTUALIZATION",
+          "points": [
+            [
+              960,
+              655
+            ],
+            [
+              998,
+              655
+            ],
+            [
+              998,
+              536
+            ],
+            [
+              1140,
+              536
+            ]
+          ],
+          "label": [
+            1048,
+            567
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-IDM-1-DISK-BACKING",
+          "from": "HL-IDM-1-DISK",
+          "to": "HL-IDM-LOCAL-STORAGE",
+          "points": [
+            [
+              530,
+              420
+            ],
+            [
+              530,
+              587
+            ],
+            [
+              1149,
+              587
+            ],
+            [
+              1149,
+              786
+            ]
+          ],
+          "label": [
+            846,
+            491
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-IDM-2-DISK-BACKING",
+          "from": "HL-IDM-2-DISK",
+          "to": "HL-IDM-LOCAL-STORAGE",
+          "points": [
+            [
+              530,
+              981
+            ],
+            [
+              530,
+              1027
+            ],
+            [
+              1090,
+              1027
+            ],
+            [
+              1090,
+              850
+            ],
+            [
+              1140,
+              850
+            ]
+          ],
+          "label": [
+            837,
+            1015
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1950 892" role="img" aria-labelledby="title" data-view-id="software-issuer-key-custody">
+<title id="title">Trust | Software issuer key custody</title>
+<metadata>renderer=skyview-svg-12; source-sha256=5a7ef27e4157e2a6814e35a81e66c1041def89ffc3d7a711f6a23f1c27abc50b; view-sha256=45eea67c96482a12cc927dfb97c8ccc7e8e39922cf8d343d4af79fac7bc31848</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1950" height="892" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="ca1" data-boundary-kind="group" data-parent=""><title>Layout annotation: ca-1 · Software token installation and original data</title>
+<rect x="24" y="34" width="1234" height="824" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="641" y="57" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">ca-1 · Software token installation and original data</text></g>
+<g data-model="HL-SOFT-ISSUER-VM" data-parent="ca1"><title>SoftwareIssuerKeyRealization::Software issuer key profiles::Existing ca-1</title>
+<g transform="translate(80 105)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 106" width="290" height="106"><title>SoftwareIssuerKeyRealization::Software issuer key profiles::Existing ca-1</title><rect class="diagram-card-outline" x=".75" y=".75" width="288.5" height="104.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Existing ca-1</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: LinuxVirtualGuest</text></svg></g></g>
+<g data-model="HL-SOFT-ISSUER-DEBIAN" data-parent="ca1"><title>SoftwareIssuerKeyRealization::Software issuer key profiles::Debian 12 issuer OS</title>
+<g transform="translate(603 105)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 106" width="320" height="106"><title>SoftwareIssuerKeyRealization::Software issuer key profiles::Debian 12 issuer OS</title><rect class="diagram-card-outline" x=".75" y=".75" width="318.5" height="104.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Debian 12 issuer OS</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: IssuerGuestOperatingSystem</text></svg></g></g>
+<g data-model="HL-SOFT-ISSUER-OPENXPKI" data-parent="ca1"><title>SoftwareIssuerKeyRealization::Software issuer key profiles::OpenXPKI issuer</title>
+<g transform="translate(80 296)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 305 122" width="305" height="122"><title>SoftwareIssuerKeyRealization::Software issuer key profiles::OpenXPKI issuer</title><rect class="diagram-card-paper" x=".75" y=".75" width="303.5" height="120.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H300.5 A3 3 0 0 1 303.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="303.5" height="120.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">OpenXPKI issuer</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: OpenXPKIIssuer</text><path d="M1 59 H304" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none" data-diagram-port="SoftwareIssuerKeyRealization::Software issuer key profiles::OpenXPKI issuer::softwareKeyOperations">softwareKeyOperations : LocalIssuerKeyOperation</text><rect class="diagram-card-port" data-diagram-port="SoftwareIssuerKeyRealization::Software issuer key profiles::OpenXPKI issuer::softwareKeyOperations" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="SoftwareIssuerKeyRealization::Software issuer key profiles::OpenXPKI issuer::softwareKeyOperations" x="299" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-SOFT-ISSUER-PROVIDER" data-parent="ca1"><title>SoftwareIssuerKeyRealization::Software issuer key profiles::SoftHSM2 · Local PKCS#11</title>
+<g transform="translate(603 296)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 355 122" width="355" height="122"><title>SoftwareIssuerKeyRealization::Software issuer key profiles::SoftHSM2 · Local PKCS#11</title><rect class="diagram-card-paper" x=".75" y=".75" width="353.5" height="120.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H350.5 A3 3 0 0 1 353.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="353.5" height="120.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">SoftHSM2 · Local PKCS#11</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SoftHsm2Provider</text><path d="M1 59 H354" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none" data-diagram-port="SoftwareIssuerKeyRealization::Software issuer key profiles::SoftHSM2 · Local PKCS#11::issuer">issuer : LocalIssuerKeyOperation</text><rect class="diagram-card-port" data-diagram-port="SoftwareIssuerKeyRealization::Software issuer key profiles::SoftHSM2 · Local PKCS#11::issuer" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="SoftwareIssuerKeyRealization::Software issuer key profiles::SoftHSM2 · Local PKCS#11::issuer" x="349" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-SOFT-ISSUER-TOKEN" data-parent="ca1"><title>SoftwareIssuerKeyRealization::Software issuer key profiles::Original token and signing key</title>
+<g transform="translate(110 630)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 385 116" width="385" height="116"><title>SoftwareIssuerKeyRealization::Software issuer key profiles::Original token and signing key</title><rect class="diagram-card-outline" x=".75" y=".75" width="383.5" height="114.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Original token and signing key</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: OriginalSoftwareToken</text></svg></g></g>
+<g data-model="HL-SOFT-ISSUER-DISK" data-parent="ca1"><title>SoftwareIssuerKeyRealization::Software issuer key profiles::scsi1 · Issuer data disk</title>
+<g transform="translate(777 630)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 116" width="375" height="116"><title>SoftwareIssuerKeyRealization::Software issuer key profiles::scsi1 · Issuer data disk</title><rect class="diagram-card-outline" x=".75" y=".75" width="373.5" height="114.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">scsi1 · Issuer data disk</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VirtualGuestDisk</text></svg></g></g>
+<g data-boundary="pem" data-boundary-kind="group" data-parent=""><title>Layout annotation: Separate encrypted PEM profile</title>
+<rect x="1320" y="34" width="590" height="306" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1615" y="57" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Separate encrypted PEM profile</text></g>
+<g data-model="HL-SOFT-ISSUER-PEM" data-parent="pem"><title>SoftwareIssuerKeyRealization::Software issuer key profiles::Existing encrypted PEM key</title>
+<g transform="translate(1385 127)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 108" width="420" height="108"><title>SoftwareIssuerKeyRealization::Software issuer key profiles::Existing encrypted PEM key</title><rect class="diagram-card-outline" x=".75" y=".75" width="418.5" height="106.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Existing encrypted PEM key</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ExistingEncryptedPemProvider</text></svg></g></g>
+<g data-boundary="custody" data-boundary-kind="group" data-parent=""><title>Layout annotation: Independent recovery custody</title>
+<rect x="1320" y="410" width="590" height="448" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1615" y="433" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Independent recovery custody</text></g>
+<g data-model="HL-SOFT-ISSUER-PINS" data-parent="custody"><title>SoftwareIssuerKeyRealization::Software issuer key profiles::Independent PIN custody</title>
+<g transform="translate(1385 476)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 108" width="420" height="108"><title>SoftwareIssuerKeyRealization::Software issuer key profiles::Independent PIN custody</title><rect class="diagram-card-outline" x=".75" y=".75" width="418.5" height="106.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independent PIN custody</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: IndependentSoftwareTokenPinCustody</text></svg></g></g>
+<g data-model="HL-SOFT-ISSUER-BACKUP" data-parent="custody"><title>SoftwareIssuerKeyRealization::Software issuer key profiles::Stopped full-VM archive</title>
+<g transform="translate(1385 634)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 112" width="420" height="112"><title>SoftwareIssuerKeyRealization::Software issuer key profiles::Stopped full-VM archive</title><rect class="diagram-card-outline" x=".75" y=".75" width="418.5" height="110.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Stopped full-VM archive</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: IndependentStoppedIssuerBackup</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-SOFT-ISSUER-SIGN" data-kind="connection" data-from="HL-SOFT-ISSUER-OPENXPKI" data-to="HL-SOFT-ISSUER-PROVIDER"><title>SoftwareIssuerKeyRealization::Software issuer key profiles::Authorized local key operation</title><polyline class="relationship-line" points="385,380 393,380 603,380 "/>
+<text x="494" y="331" class="relationship-label">Authorized local key operation</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-SOFT-ISSUER-USE-PEM" data-kind="dependency" data-from="HL-SOFT-ISSUER-OPENXPKI" data-to="HL-SOFT-ISSUER-PEM"><title>SoftwareIssuerKeyRealization::Software issuer key profiles::Uses file key if PEM profile</title><polyline class="relationship-line" points="80,349 68,349 68,98 1594,98 1594,127 "/>
+<path class="relationship-label-leader" d="M1130 98 L1130 76"/>
+<text x="1130" y="71" class="relationship-label">Uses file key if PEM profile</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-SOFT-ISSUER-PLACEMENT" data-kind="allocation" data-from="HL-SOFT-ISSUER-PROVIDER" data-to="HL-SOFT-ISSUER-DEBIAN"><title>SoftwareIssuerKeyRealization::Software issuer key profiles::Installed on existing Debian</title><polyline class="relationship-line" points="755,296 755,211 "/>
+<text x="599" y="269" class="relationship-label">«allocate» Installed on existing Debian</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-SOFT-ISSUER-USE-TOKEN" data-kind="dependency" data-from="HL-SOFT-ISSUER-PROVIDER" data-to="HL-SOFT-ISSUER-TOKEN"><title>SoftwareIssuerKeyRealization::Software issuer key profiles::Uses original token</title><polyline class="relationship-line" points="757,418 757,552 304,552 304,630 "/>
+<text x="490" y="531" class="relationship-label">Uses original token</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-SOFT-ISSUER-TOKEN-DISK" data-kind="allocation" data-from="HL-SOFT-ISSUER-TOKEN" data-to="HL-SOFT-ISSUER-DISK"><title>SoftwareIssuerKeyRealization::Software issuer key profiles::Original token stored on scsi1</title><polyline class="relationship-line" points="495,690 777,690 "/>
+<text x="636" y="666" class="relationship-label">«allocate» Original token stored on scsi1</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-SOFT-ISSUER-RESTORE-TOKEN" data-kind="dependency" data-from="HL-SOFT-ISSUER-DISK" data-to="HL-SOFT-ISSUER-BACKUP"><title>SoftwareIssuerKeyRealization::Software issuer key profiles::Restore original token files</title><polyline class="relationship-line" points="1152,690 1385,690 "/>
+<text x="1269" y="668" class="relationship-label">Restore original token files</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-SOFT-ISSUER-RESTORE-VM" data-kind="dependency" data-from="HL-SOFT-ISSUER-VM" data-to="HL-SOFT-ISSUER-BACKUP"><title>SoftwareIssuerKeyRealization::Software issuer key profiles::Restore VM and every disk</title><polyline class="relationship-line" points="370,158 596,158 596,622 1594,622 1594,634 "/>
+<path class="relationship-label-leader" d="M1422 622 L1422 607"/>
+<text x="1422" y="602" class="relationship-label">Restore VM and every disk</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-SOFT-ISSUER-ORIGINAL-PINS" data-kind="dependency" data-from="HL-SOFT-ISSUER-TOKEN" data-to="HL-SOFT-ISSUER-PINS"><title>SoftwareIssuerKeyRealization::Software issuer key profiles::Original PINs for recovery</title><polyline class="relationship-line" points="303,746 303,753 1373,753 1373,525 1385,525 "/>
+<path class="relationship-label-leader" d="M930 753 L930 766"/>
+<text x="930" y="778" class="relationship-label">Original PINs for recovery</text></g>
+</svg>

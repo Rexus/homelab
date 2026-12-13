@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "delivery-argocd-scoped-application",
+      "title": "Tier 1 Delivery | Argo CD scoped application alternative",
+      "owner": ".",
+      "subject": "HL-ARGO-REFERENCE",
+      "presentation": true,
+      "width": 1550,
+      "height": 780,
+      "boundaries": [
+        {"id": "tier1", "label": "Tier 1 · Argo CD alternative", "kind": "group",
+         "x": 363, "y": 181, "width": 810, "height": 568}
+      ],
+      "nodes": [
+        {"element": "HL-ARGO-RECONCILIATION", "x": 38, "y": 60, "width": 264, "height": 95},
+        {"element": "HL-ARGO-ADMIN", "x": 38, "y": 294, "width": 244, "height": 75},
+        {"element": "HL-ARGO-CHART", "x": 432, "y": 239, "width": 349, "height": 340, "parent": "tier1"},
+        {"element": "HL-ARGO-PRIVATE-ENDPOINT", "x": 454, "y": 300, "width": 301, "height": 71, "parent": "HL-ARGO-CHART"},
+        {"element": "HL-ARGO-PROJECT", "x": 454, "y": 388, "width": 301, "height": 74, "parent": "HL-ARGO-CHART"},
+        {"element": "HL-ARGO-DEFAULT-PROJECT", "x": 454, "y": 482, "width": 301, "height": 74, "parent": "HL-ARGO-CHART"},
+        {"element": "HL-ARGO-LOCAL-TARGET", "x": 924, "y": 445, "width": 224, "height": 100, "parent": "tier1"},
+        {"element": "HL-ARGO-RUNTIME", "x": 707, "y": 643, "width": 286, "height": 79, "parent": "tier1"},
+        {"element": "HL-ARGO-OIDC", "x": 1250, "y": 64, "width": 250, "height": 90},
+        {"element": "HL-ARGO-APPROVED-SOURCE", "x": 1250, "y": 235, "width": 250, "height": 90}
+      ],
+      "edges": [
+        {"element": "HL-ARGO-REALIZES-APP-ROLE", "from": "HL-ARGO-RECONCILIATION", "to": "HL-ARGO-CHART",
+         "points": [[302, 110], [506, 110], [506, 239]], "label": [459, 90]},
+        {"element": "HL-ARGO-CHART-PLACEMENT", "from": "HL-ARGO-CHART", "to": "HL-ARGO-RUNTIME",
+         "points": [[620, 579], [620, 684], [707, 684]], "label": [560, 613]},
+        {"element": "HL-ARGO-TARGET-PLACEMENT", "from": "HL-ARGO-LOCAL-TARGET", "to": "HL-ARGO-RUNTIME",
+         "points": [[1033, 545], [1033, 682], [993, 682]], "label": [1054, 611]},
+        {"element": "HL-ARGO-ACCESS", "from": "HL-ARGO-ADMIN", "to": "HL-ARGO-PRIVATE-ENDPOINT",
+         "points": [[282, 334], [454, 334]], "label": [354, 315]},
+        {"element": "HL-ARGO-IDENTITY-USE", "from": "HL-ARGO-PRIVATE-ENDPOINT", "to": "HL-ARGO-OIDC",
+         "points": [[755, 335], [857, 335], [857, 107], [1250, 107]], "label": [1049, 87]},
+        {"element": "HL-ARGO-GIT-READ", "from": "HL-ARGO-CHART", "to": "HL-ARGO-APPROVED-SOURCE",
+         "points": [[781, 379], [1190, 379], [1190, 273], [1250, 273]], "label": [1035, 360]},
+        {"element": "HL-ARGO-APP-SYNC", "from": "HL-ARGO-CHART", "to": "HL-ARGO-LOCAL-TARGET",
+         "points": [[781, 482], [924, 482]], "label": [850, 463]}
+      ]
+    }
+  ]
+}

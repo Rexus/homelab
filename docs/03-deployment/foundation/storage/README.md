@@ -53,6 +53,12 @@ and recovery custody remain the storage owner's work; guest IaC consumes those a
    the VM backup target or retain an accepted existing backup destination. **2b** is needed
    only before an object-consuming application; it does not block the initial manual template.
 
+[![Ceph OSD data, optional DB and WAL, and physical backing roles](../../../../architecture/generated/platform/CephOsdPhysicalBacking.svg)](../../../../architecture/generated/platform/CephOsdPhysicalBacking.svg)
+
+**Design view:** *Figure: Where Ceph provides shared guest storage, trace each OSD’s required data extent and optional separate DB and WAL extents to the host’s configured media. Multiple extents can share one device. Confirm actual media, correlated failures and the CRUSH rule during storage qualification.*
+In SkyView, open [PlatformProductArchitecture.sysml](../../../../architecture/models/platform/PlatformProductArchitecture.sysml)
+and select **Shared Platform | Ceph OSD backing and physical media**.
+
 | Consumer | Interface used by the supplied implementation | Procedure |
 | --- | --- | --- |
 | VM/CT backup files | Proxmox-managed NAS NFS target; PBS remains a separate alternative | [Native NAS backup path](../../../05-operations/06-resilience/backups/virtual-machines.md#nas-file-target) |

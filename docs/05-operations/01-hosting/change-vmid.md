@@ -5,10 +5,16 @@ cut over with the original stopped. Keep the old VM until validation and ownersh
 
 <a id="figure-vmid-cutover"></a>
 
-[Full clone with stopped original and retained NIC settings](../../08-reference/diagrams/vmid-cutover.svg)
+![Full clone with stopped original and retained NIC settings](../../08-reference/diagrams/vmid-cutover.svg)
 
-Manual full-clone cutover. Current disks become independent copies; the original NIC settings
-are restored before first boot. Only the replacement runs with that network identity.
+*Figure: Manual full-clone cutover. Current disks become independent copies; the original NIC settings
+are restored before first boot. Only the replacement runs with that network identity.*
+
+[![Stopped source, full-clone replacement and owning-tier handoff](../../../architecture/generated/change-management/VmidFullCloneCutover.svg)](../../../architecture/generated/change-management/VmidFullCloneCutover.svg)
+
+**Design view:** *Figure: The stopped source and its replacement use the same Proxmox host. The full clone copies attached Proxmox-managed disks. The replacement starts after inspection of the copies and the restored NIC settings. When TPM-bound, preserve the original TPM and EFI state. Keep the stopped original available for rollback and verify the replacement before resuming the approved writer.*
+In SkyView, open [HomelabVmidCutoverReference.sysml](../../../architecture/models/change-management/HomelabVmidCutoverReference.sysml)
+and select **Platform | VMID full-clone cutover**.
 
 **Run on:** the source Proxmox host's root Bash shell, opened from an independent workstation or console.
 Do not run the host session through the old VM: stopping it would disconnect that session.

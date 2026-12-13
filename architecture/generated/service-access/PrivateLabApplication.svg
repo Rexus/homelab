@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1338 544" role="img" aria-labelledby="title" data-view-id="lab-application-access">
 <title id="title">Private Lab Application</title>
-<metadata>renderer=skyview-svg-12; source-sha256=a1f2cf0f1cef7e1bc68d8cf08fba6828993b5872456a289b7accb9311021334b; view-sha256=5fb867702b6f426450c3789665780176b7b898e5fae0951e0143f92b296ccfd4</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=47c31f91613bc3ad417b00d7824140bb4ba16e914d4ad6ddf0f8e55876301571; view-sha256=5fb867702b6f426450c3789665780176b7b898e5fae0951e0143f92b296ccfd4</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;
@@ -29,16 +29,34 @@
   --relationship-label: #cdcec8;
 }
 
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
 .diagram-relationship .relationship-line {
   fill: none;
   stroke: var(--relationship-stroke, #627581);
   stroke-width: 1.5;
 }
-.diagram-relationship[data-kind="dependency"] .relationship-line {
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
   stroke-dasharray: 6 4;
   marker-end: var(--dependency-end);
 }
-.diagram-relationship[data-kind="flow"] .relationship-line {
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
   marker-end: var(--flow-end);
 }
 .diagram-relationship[data-kind="containment"] .relationship-line {
@@ -80,13 +98,13 @@
 <rect x="374" y="190" width="916" height="305" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
 <text x="832" y="213" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Lab KaaS · lab-demo namespace</text></g>
 <g data-model="HL-LAB-APP-INGRESS" data-parent="lab"><title>HomelabAccessProductArchitecture::Private lab application reference::Private Ingress / ClusterIP</title>
-<g transform="translate(400 270)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 60" width="220" height="60"><title>HomelabAccessProductArchitecture::Private lab application reference::Private Ingress / ClusterIP</title><rect class="diagram-card-outline" x=".75" y=".75" width="218.5" height="58.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Private Ingress /</text><text x="12" y="56" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">ClusterIP</text><rect class="diagram-card-port" x="1" y="19.166666666666668" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="214" y="19.166666666666668" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="1" y="35.833333333333336" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="214" y="35.833333333333336" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g transform="translate(400 270)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 60" width="220" height="60"><title>HomelabAccessProductArchitecture::Private lab application reference::Private Ingress / ClusterIP</title><rect class="diagram-card-outline" x=".75" y=".75" width="218.5" height="58.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Private Ingress /</text><text x="12" y="56" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">ClusterIP</text><rect class="diagram-card-port" data-diagram-port="HomelabAccessProductArchitecture::Private lab application reference::Private Ingress / ClusterIP::https" x="1" y="19.166666666666668" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabAccessProductArchitecture::Private lab application reference::Private Ingress / ClusterIP::https" x="214" y="19.166666666666668" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabAccessProductArchitecture::Private lab application reference::Private Ingress / ClusterIP::backend" x="1" y="35.833333333333336" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabAccessProductArchitecture::Private lab application reference::Private Ingress / ClusterIP::backend" x="214" y="35.833333333333336" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
 <g data-model="HL-LAB-APP-DEPLOYMENT" data-parent="lab"><title>HomelabAccessProductArchitecture::Private lab application reference::lab-app Deployment</title>
-<g transform="translate(848 270)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 60" width="220" height="60"><title>HomelabAccessProductArchitecture::Private lab application reference::lab-app Deployment</title><rect class="diagram-card-outline" x=".75" y=".75" width="218.5" height="58.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">lab-app Deployment</text><rect class="diagram-card-port" x="1" y="27.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="214" y="27.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g transform="translate(848 270)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 60" width="220" height="60"><title>HomelabAccessProductArchitecture::Private lab application reference::lab-app Deployment</title><rect class="diagram-card-outline" x=".75" y=".75" width="218.5" height="58.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">lab-app Deployment</text><rect class="diagram-card-port" data-diagram-port="HomelabAccessProductArchitecture::Private lab application reference::lab-app Deployment::service" x="1" y="27.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabAccessProductArchitecture::Private lab application reference::lab-app Deployment::service" x="214" y="27.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
 <g data-model="HL-LAB-APP-CONTROLS" data-parent="lab"><title>HomelabAccessProductArchitecture::Private lab application reference::Namespace controls</title>
 <g transform="translate(848 397)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 60" width="220" height="60"><title>HomelabAccessProductArchitecture::Private lab application reference::Namespace controls</title><rect class="diagram-card-outline" x=".75" y=".75" width="218.5" height="58.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Namespace controls</text></svg></g></g>
 <g data-model="HL-LAB-APP-CLIENT" data-parent=""><title>HomelabAccessProductArchitecture::Private lab application reference::Approved service consumer</title>
-<g transform="translate(25 270)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" width="240" height="60"><title>HomelabAccessProductArchitecture::Private lab application reference::Approved service consumer</title><rect class="diagram-card-outline" x=".75" y=".75" width="238.5" height="58.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved service consumer</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ExternalClients</text><rect class="diagram-card-port" x="1" y="27.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" x="234" y="27.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g transform="translate(25 270)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" width="240" height="60"><title>HomelabAccessProductArchitecture::Private lab application reference::Approved service consumer</title><rect class="diagram-card-outline" x=".75" y=".75" width="238.5" height="58.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved service consumer</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ExternalClients</text><rect class="diagram-card-port" data-diagram-port="HomelabAccessProductArchitecture::Private lab application reference::Approved service consumer::https" x="1" y="27.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabAccessProductArchitecture::Private lab application reference::Approved service consumer::https" x="234" y="27.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
 <g data-model="HL-LAB-APP-SOURCE" data-parent=""><title>HomelabAccessProductArchitecture::Private lab application reference::Allowed release origin</title>
 <g transform="translate(848 65)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 60" width="220" height="60"><title>HomelabAccessProductArchitecture::Private lab application reference::Allowed release origin</title><rect class="diagram-card-outline" x=".75" y=".75" width="218.5" height="58.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Allowed release origin</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: DeliveryService</text></svg></g></g>
 <g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-LAB-APP-CLIENT-ROUTE" data-kind="connection" data-from="HL-LAB-APP-CLIENT" data-to="HL-LAB-APP-INGRESS"><title>HomelabAccessProductArchitecture::Private lab application reference::Selected private HTTPS</title><polyline class="relationship-line" points="265,300 392,300 392,291.6666666666667 400,291.6666666666667 "/>

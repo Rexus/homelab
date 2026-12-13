@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1980 1028" role="img" aria-labelledby="title" data-view-id="software-intake-use-case-coverage">
+<title id="title">Software Intake | Retrieval goals and proxy checks</title>
+<metadata>renderer=skyview-svg-12; source-sha256=9b3279a2d2af6381fac93657c9de0ad6ce8c077d8c40940cb6c0d4b8c27c3057; view-sha256=61a3176caf799d3e4bcec1985a643eb5c4006c715dbff7baafadf0bd153e0353</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1980" height="1028" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-model="HL-UC-UPDATE" data-parent=""><title>HomelabSystemSpecification::maintainSoftware</title>
+<g transform="translate(30 63)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 246 90" width="246" height="90"><title>HomelabSystemSpecification::maintainSoftware</title><rect class="diagram-card-outline" x=".75" y=".75" width="244.5" height="88.5" rx="3" fill="#f3ecd9" stroke="#7d6b4b" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«use case»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">maintainSoftware</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::SystemUseCase</text></svg></g></g>
+<g data-model="HL-UC-INTAKE-RETRIEVE" data-parent=""><title>SoftwareIntakeUseCases::retrieveAndVerify</title>
+<g transform="translate(520 226)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 100" width="380" height="100"><title>SoftwareIntakeUseCases::retrieveAndVerify</title><rect class="diagram-card-outline" x=".75" y=".75" width="378.5" height="98.5" rx="3" fill="#f3ecd9" stroke="#7d6b4b" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«use case»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">retrieveAndVerify</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::SystemUseCase</text></svg></g></g>
+<g data-model="HL-FN-SUPPLY" data-parent=""><title>SoftwareIntakeFunctionalArchitecture::provideControlledSoftware</title>
+<g transform="translate(1180 63)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 90" width="270" height="90"><title>SoftwareIntakeFunctionalArchitecture::provideControlledSoftware</title><rect class="diagram-card-outline" x=".75" y=".75" width="268.5" height="88.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">provideControlledSoftware</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ControlledSoftwareSupply</text></svg></g></g>
+<g data-model="HL-REQ-INTAKE-ADMISSION" data-parent=""><title>SoftwareIntakeRequirements::admittedRequests</title>
+<g transform="translate(1180 226)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 100" width="270" height="100"><title>SoftwareIntakeRequirements::admittedRequests</title><rect class="diagram-card-outline" x=".75" y=".75" width="268.5" height="98.5" rx="3" fill="#e8e4f3" stroke="#7a6089" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«requirement»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">admittedRequests</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::ExtendedRequirement</text></svg></g></g>
+<g data-model="HL-REQ-INTAKE-INTEGRITY" data-parent=""><title>SoftwareIntakeRequirements::consumerVerification</title>
+<g transform="translate(1180 390)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 90" width="270" height="90"><title>SoftwareIntakeRequirements::consumerVerification</title><rect class="diagram-card-outline" x=".75" y=".75" width="268.5" height="88.5" rx="3" fill="#e8e4f3" stroke="#7a6089" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«requirement»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">consumerVerification</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::ExtendedRequirement</text></svg></g></g>
+<g data-model="HL-UC-BOOTSTRAP-CLONE" data-parent=""><title>SoftwareIntakeUseCases::cloneRepositoryOverHttps</title>
+<g transform="translate(30 545)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 246 100" width="246" height="100"><title>SoftwareIntakeUseCases::cloneRepositoryOverHttps</title><rect class="diagram-card-outline" x=".75" y=".75" width="244.5" height="98.5" rx="3" fill="#f3ecd9" stroke="#7d6b4b" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«use case»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">cloneRepositoryOverHttps</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::SystemUseCase</text></svg></g></g>
+<g data-model="HL-SC-CONNECT-ALLOWED" data-parent=""><title>SoftwareIntakeUseCases::retrieveAndVerify::httpsAllowed</title>
+<g transform="translate(520 545)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 100" width="380" height="100"><title>SoftwareIntakeUseCases::retrieveAndVerify::httpsAllowed</title><rect class="diagram-card-outline" x=".75" y=".75" width="378.5" height="98.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">httpsAllowed</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SoftwareIntakeFunctionalArchitecture::HttpsRetrieval</text></svg></g></g>
+<g data-model="HL-VC-INTAKE-CONNECT" data-parent=""><title>SoftwareIntakeVerificationCases::connectRelay</title>
+<g transform="translate(1180 545)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 100" width="270" height="100"><title>SoftwareIntakeVerificationCases::connectRelay</title><rect class="diagram-card-outline" x=".75" y=".75" width="268.5" height="98.5" rx="3" fill="#edf0f3" stroke="#627885" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«verification»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">connectRelay</text></svg></g></g>
+<g data-model="HL-SC-HTTP-DENIED" data-parent=""><title>SoftwareIntakeUseCases::retrieveAndVerify::httpDenied</title>
+<g transform="translate(520 753)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 100" width="380" height="100"><title>SoftwareIntakeUseCases::retrieveAndVerify::httpDenied</title><rect class="diagram-card-outline" x=".75" y=".75" width="378.5" height="98.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">httpDenied</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SoftwareIntakeFunctionalArchitecture::HttpRetrieval</text></svg></g></g>
+<g data-model="HL-VC-INTAKE-DENIAL" data-parent=""><title>SoftwareIntakeVerificationCases::deniedHttpAndConnect</title>
+<g transform="translate(1180 753)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 100" width="270" height="100"><title>SoftwareIntakeVerificationCases::deniedHttpAndConnect</title><rect class="diagram-card-outline" x=".75" y=".75" width="268.5" height="98.5" rx="3" fill="#edf0f3" stroke="#627885" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«verification»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">deniedHttpAndConnect</text></svg></g></g>
+<g data-model="HL-SC-CONNECT-DENIED" data-parent=""><title>SoftwareIntakeUseCases::retrieveAndVerify::httpsDenied</title>
+<g transform="translate(520 899)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 100" width="380" height="100"><title>SoftwareIntakeUseCases::retrieveAndVerify::httpsDenied</title><rect class="diagram-card-outline" x=".75" y=".75" width="378.5" height="98.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">httpsDenied</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SoftwareIntakeFunctionalArchitecture::HttpsRetrieval</text></svg></g></g>
+<g data-model="SoftwareIntakeProductArchitecture::SquidProxy" data-parent=""><title>SoftwareIntakeProductArchitecture::SquidProxy</title>
+<g transform="translate(1727 681)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 223 134" width="223" height="134"><title>SoftwareIntakeProductArchitecture::SquidProxy</title><rect class="diagram-card-outline" x=".75" y=".75" width="221.5" height="132.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part def»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">SquidProxy</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-INTAKE-MAINTENANCE-SCENARIO" data-kind="dependency" data-from="HL-UC-INTAKE-RETRIEVE" data-to="HL-UC-UPDATE"><title>SoftwareIntakeUseCases::HL-INTAKE-MAINTENANCE-SCENARIO</title><polyline class="relationship-line" points="520,252 398,252 398,108 276,108 "/>
+<text x="398" y="90" class="relationship-label">HL-INTAKE-MAINTENANCE-SCENARIO</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-INTAKE-USE-CASE-FUNCTION" data-kind="dependency" data-from="HL-UC-INTAKE-RETRIEVE" data-to="HL-FN-SUPPLY"><title>SoftwareIntakeFunctionalArchitecture::Provides controlled retrieval</title><polyline class="relationship-line" points="900,250 1023,250 1023,108 1180,108 "/>
+<text x="1040" y="91" class="relationship-label">Provides controlled retrieval</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-INTAKE-RETRIEVAL-GUARDRAIL" data-kind="dependency" data-from="HL-UC-INTAKE-RETRIEVE" data-to="HL-REQ-INTAKE-ADMISSION"><title>SoftwareIntakeUseCases::HL-INTAKE-RETRIEVAL-GUARDRAIL</title><polyline class="relationship-line" points="900,277 1180,277 "/>
+<text x="1040" y="266" class="relationship-label">HL-INTAKE-RETRIEVAL-GUARDRAIL</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-INTAKE-RETRIEVAL-CLIENT-TRUST" data-kind="dependency" data-from="HL-UC-INTAKE-RETRIEVE" data-to="HL-REQ-INTAKE-INTEGRITY"><title>SoftwareIntakeUseCases::Client checks authenticity under its approved policy</title><polyline class="relationship-line" points="900,307 1040,307 1040,435 1180,435 "/>
+<text x="1040" y="458" class="relationship-label">Client checks authenticity under its approved policy</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-BOOTSTRAP-CONNECT-SCENARIO" data-kind="dependency" data-from="HL-UC-BOOTSTRAP-CLONE" data-to="HL-SC-CONNECT-ALLOWED"><title>SoftwareIntakeUseCases::HL-BOOTSTRAP-CONNECT-SCENARIO</title><polyline class="relationship-line" points="276,589 520,589 "/>
+<text x="398" y="573" class="relationship-label">HL-BOOTSTRAP-CONNECT-SCENARIO</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VC-CONNECT-SCENARIO" data-kind="dependency" data-from="HL-VC-INTAKE-CONNECT" data-to="HL-SC-CONNECT-ALLOWED"><title>SoftwareIntakeVerificationCases::HL-VC-CONNECT-SCENARIO</title><polyline class="relationship-line" points="1180,603 900,603 "/>
+<text x="1040" y="584" class="relationship-label">HL-VC-CONNECT-SCENARIO</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VC-HTTP-DENIAL-SCENARIO" data-kind="dependency" data-from="HL-VC-INTAKE-DENIAL" data-to="HL-SC-HTTP-DENIED"><title>SoftwareIntakeVerificationCases::HL-VC-HTTP-DENIAL-SCENARIO</title><polyline class="relationship-line" points="1180,796 900,796 "/>
+<text x="1040" y="778" class="relationship-label">HL-VC-HTTP-DENIAL-SCENARIO</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VC-CONNECT-DENIAL-SCENARIO" data-kind="dependency" data-from="HL-VC-INTAKE-DENIAL" data-to="HL-SC-CONNECT-DENIED"><title>SoftwareIntakeVerificationCases::HL-VC-CONNECT-DENIAL-SCENARIO</title><polyline class="relationship-line" points="1180,826 1030,826 1030,948 900,948 "/>
+<text x="1040" y="970" class="relationship-label">HL-VC-CONNECT-DENIAL-SCENARIO</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-INTAKE-SQUID-RELAY-CHECK" data-kind="dependency" data-from="HL-VC-INTAKE-CONNECT" data-to="SoftwareIntakeProductArchitecture::SquidProxy"><title>SoftwareIntakeVerificationCases::Planned admitted relay check on selected Squid</title><polyline class="relationship-line" points="1450,587 1585,587 1585,713 1727,713 "/>
+<text x="1588" y="568" class="relationship-label">Planned admitted relay check on selected Squid</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-INTAKE-SQUID-DENIAL-CHECK" data-kind="dependency" data-from="HL-VC-INTAKE-DENIAL" data-to="SoftwareIntakeProductArchitecture::SquidProxy"><title>SoftwareIntakeVerificationCases::Bounded source and rendered Squid policy check</title><polyline class="relationship-line" points="1450,809 1585,809 1585,777 1727,777 "/>
+<text x="1588" y="829" class="relationship-label">Bounded source and rendered Squid policy check</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CACHE-PROXY-ADMISSION-DESIGN" data-kind="dependency" data-from="SoftwareIntakeProductArchitecture::SquidProxy" data-to="HL-REQ-INTAKE-ADMISSION"><title>SoftwareIntakeProductArchitecture::Addresses the proxy admission obligation</title><polyline class="relationship-line" points="1826,681 1826,275 1450,275 "/>
+<text x="1628" y="257" class="relationship-label">Addresses the proxy admission obligation</text></g>
+</svg>

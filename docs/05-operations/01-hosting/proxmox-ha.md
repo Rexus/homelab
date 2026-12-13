@@ -7,7 +7,7 @@ failover/data protocol. Accept the measured interruption and recovery point for 
 
 <a id="figure-availability-cases"></a>
 
-[Planned live migration, HA restart and application failover](../../08-reference/diagrams/availability-cases.svg)
+![Planned live migration, HA restart and application failover](../../08-reference/diagrams/availability-cases.svg)
 
 **Workflow** — *Figure 1. Planned migration transfers a running VM while both hosts work.
 Host failure requires safe fencing and a fresh boot. Application failover uses an already
@@ -16,6 +16,13 @@ storage and spare capacity supplied by the wider deployment. They omit the compl
 [Availability design](../../08-reference/capabilities/04-hosting/05-availability.md) ·
 [Foundation installation](../../03-deployment/foundation/proxmox/step-1b-cluster-ha.md) ·
 [Exact GUI and API fields](../../08-reference/proxmox-ha.md)
+
+[Native availability scenarios](../../../architecture/models/resilience/PlatformAvailabilityScenarios.sysml)
+trace the three mechanisms and the target placement qualification.
+
+The [before, during and after behavior views](../../08-reference/capabilities/04-hosting/05-availability.md#availability-behavior-views)
+follow the same guest through a planned move or a fenced restart and show how a running member
+serves requests during application failover.
 
 **Configuration lives in `<prefix>-tier-0/ansible/group_vars/proxmox_ha.yml`.**
 Terraform inputs in each owning tier select initial VM placement. The Tier 0 HA playbook
@@ -161,17 +168,32 @@ The [platform realization model](../../../architecture/models/platform/PlatformP
 resource set before another host can restart the guest. The figure below shows what to check
 before and after that transfer.
 
+
 <a id="reference-what-should-quorum-and-fencing-show"></a>
 
-1. **Source host ↛ Quorate HA controller** — Host becomes unreachable
-1. **Quorate HA controller → Quorate HA controller** — Establish safe fencing
-1. **Quorate HA controller → Eligible survivor** — Assign original guest and disks
-1. **Eligible survivor → Eligible survivor** — Boot and recover application
-1. **Eligible survivor ⇢ Quorate HA controller** — Report running state
+```mermaid
+%%{init: {"fontFamily":"Arial, sans-serif","flowchart":{"nodeSpacing":12,"rankSpacing":18,"padding":8,"subGraphTitleMargin":{"top":4,"bottom":16}},"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px"},"sequence":{"actorFontSize":14,"messageFontSize":14,"noteFontSize":14}}}%%
+sequenceDiagram
+  participant Source as Source host
+  participant HA as Quorate HA controller
+  participant Target as Eligible survivor
+  Source--xHA: Host becomes unreachable
+  HA->>HA: Establish safe fencing
+  HA->>Target: Assign original guest and disks
+  Target->>Target: Boot and recover application
+  Target-->>HA: Report running state
+```
 
 **Workflow** — *Figure 2. Fencing prevents concurrent ownership before recovery starts.*
 An unreachable host can still have storage access. Let HA establish safe ownership before
 starting the original disks elsewhere. [Fencing and status implementation][2]
+
+The planned [fenced restart readback case](../../../architecture/models/resilience/ProxmoxHaBehavior.sysml)
+checks current CRM assignment and target LRM state against the original VMID and a single active
+instance. Use the independent client and data probes to qualify service recovery.
+
+The model requires positive fencing evidence and an eligible target with all original resources before starting the same guest elsewhere.
+[Proxmox HA behavior and planned assessment](../../../architecture/models/resilience/ProxmoxHaBehavior.sysml).
 
 <a id="resource-policy"></a>
 
@@ -183,20 +205,27 @@ In the GUI, the equivalent controls are **Resources > Add/Edit**. Begin qualific
 with `Max. Restart = 1`, `Max. Relocate = 1` and `Request State = started`.
 Use **Comment** for the service owner and recovery-runbook location. [3]
 
+
 <a id="reference-how-do-retries-and-requested-state-affect-recovery"></a>
 
-| Scope | Named elements |
-| --- | --- |
-| Ungrouped | Start fails<br>Local retry · Max. Restart<br>Try eligible host · Max. Relocate<br>HA error · Repair required |
-
-| From | Relationship | To |
-| --- | --- | --- |
-| Start fails | → | Local retry · Max. Restart |
-| Local retry · Max. Restart | Still failing → | Try eligible host · Max. Relocate |
-| Try eligible host · Max. Relocate | Attempts exhausted → | HA error · Repair required |
+```mermaid
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","flowchart":{"nodeSpacing":12,"rankSpacing":18,"padding":8,"subGraphTitleMargin":{"top":4,"bottom":16}},"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px","lineColor":"#627581","edgeLabelBackground":"#f8fafc"}}}%%
+flowchart LR
+  Start["Start fails"] --> Local["Local retry<br/>Max. Restart"]
+  Local -->|Still failing| Other["Try eligible host<br/>Max. Relocate"]
+  Other -->|Attempts exhausted| Error["HA error<br/>Repair required"]
+  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
+  classDef action fill:#fcebdc,stroke:#a16c43,color:#5b3921
+  classDef fault fill:#fce8e6,stroke:#a3453d,color:#652c28
+  class Start,Error fault
+  class Local,Other action
+```
 
 **Workflow** — *Figure 3. Retry limits apply to failed starts.* Raising them can extend
 the time spent on a persistent failure. [Resource schema and exact state meanings](../../08-reference/proxmox-ha.md#resources)
+
+The model distinguishes an initial fenced transfer from retries after a failed start. A retry or relocation still needs safe ownership and the applicable attempt budget.
+[Proxmox HA behavior and planned assessment](../../../architecture/models/resilience/ProxmoxHaBehavior.sysml).
 
 To stop an enrolled guest for service work, set **Request State = stopped** and wait
 for observed `stopped`. Set `started` when ready. Use `disabled` during HA error repair.
@@ -216,25 +245,37 @@ Keep the IaC input aligned with any temporary GUI/CLI override before the next r
 4. Apply and inspect the rule's enabled/state result. Equal priorities preserve a
    common eligible set. Negative node rules have no priorities. [4]
 
+
 <a id="reference-how-do-i-select-preferred-or-permitted-hosts"></a>
 
-| Scope | Named elements |
-| --- | --- |
-| Ungrouped | HA resource<br>Node affinity<br>Selected hosts · Prefer / require<br>Selected hosts · Avoid / exclude<br>Fallback permitted |
-
-| From | Relationship | To |
-| --- | --- | --- |
-| HA resource | → | Node affinity |
-| Node affinity | Positive → | Selected hosts · Prefer / require |
-| Node affinity | Negative → | Selected hosts · Avoid / exclude |
-| Selected hosts · Prefer / require | Strict off ⇢ | Fallback permitted |
-| Selected hosts · Avoid / exclude | Strict off ⇢ | Fallback permitted |
+```mermaid
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","flowchart":{"nodeSpacing":12,"rankSpacing":18,"padding":8,"subGraphTitleMargin":{"top":4,"bottom":16}},"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px","lineColor":"#627581","edgeLabelBackground":"#f8fafc"}}}%%
+flowchart LR
+  VM["HA resource"] --> Rule["Node affinity"]
+  Rule -->|Positive| Prefer["Selected hosts<br/>Prefer / require"]
+  Rule -->|Negative| Avoid["Selected hosts<br/>Avoid / exclude"]
+  Prefer -. Strict off .-> Fallback["Fallback permitted"]
+  Avoid -. Strict off .-> Fallback
+  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
+  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
+  classDef policy fill:#f4dce9,stroke:#955076,color:#57253f,stroke-dasharray:3 3
+  classDef action fill:#fcebdc,stroke:#a16c43,color:#5b3921
+  class VM control
+  class Rule,Prefer,Avoid policy
+  class Fallback action
+```
 
 **Workflow** — *Figure 4. Strictness changes a preference into a placement limit.*
 Use a strict rule to keep a device-bound VM on compatible hosts. If every allowed host
 fails, recovery waits. [Node-affinity field reference](../../08-reference/proxmox-ha.md#affinity-rules)
 
 <a id="resource-affinity"></a>
+
+[Target eligibility case](../../../architecture/models/resilience/PlatformAvailabilityScenarios.sysml)
+records how actual rule readback, original resources and capacity affect a target.
+The [native HA decision checks](../../../architecture/models/resilience/ProxmoxHaBehavior.sysml)
+distinguish soft preference or avoidance from strict node limits and verify Keep Together or
+Keep Separate against the observed physical hosts.
 
 ## How do I keep Kubernetes VMs or service replicas separate?
 
@@ -264,13 +305,40 @@ For another service's replica set:
    available hosts and the intended failure budget. Check actual physical placement.
 4. Retain the application's own replication, endpoint failover and quorum checks. [5]
 
+
 <a id="reference-how-do-i-keep-kubernetes-vms-or-service-replicas-separate"></a>
 
-| Scope | Named elements |
-| --- | --- |
-| Keep Together › Host A | Member A<br>Member B |
-| Keep Separate › Host B | Member A |
-| Keep Separate › Host C | Member B |
+```mermaid
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","flowchart":{"nodeSpacing":12,"rankSpacing":18,"padding":8,"subGraphTitleMargin":{"top":4,"bottom":16}},"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px","lineColor":"#627581","edgeLabelBackground":"#f8fafc"}}}%%
+flowchart LR
+  subgraph Together["Keep Together"]
+    direction TB
+    subgraph HostA["Host A"]
+      direction TB
+      A["Member A"]
+      B["Member B"]
+      A ~~~ B
+    end
+  end
+  subgraph Separate["Keep Separate"]
+    direction LR
+    subgraph HostB["Host B"]
+      C["Member A"]
+    end
+    subgraph HostC["Host C"]
+      D["Member B"]
+    end
+    HostB ~~~ HostC
+  end
+  Together ~~~ Separate
+  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
+  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
+  classDef runtime fill:#d9eeec,stroke:#4d7b77,color:#173f3e
+  classDef group fill:#f5f6f7,stroke:#89939e,color:#273340,stroke-dasharray:2 3
+  class A,B,C,D control
+  class HostA,HostB,HostC runtime
+  class Together,Separate group
+```
 
 **Workflow** — *Figure 5. Together shares a host failure domain. Separate preserves distinct hosts.*
 Each inner solid frame represents a physical host. The illustrated members represent an operator-selected
@@ -296,29 +364,43 @@ The current native module leaves **Failback**, **Auto-Rebalance** and CRS settin
 the Proxmox GUI. Record these cluster choices with the operating configuration.
 
 1. In **Resources > Edit**, choose **Failback** when a resource should return toward
-   its higher-priority node. Clear it when recovery should await operator review.
+   its higher-priority node. Clear it to stop priority-driven return. Review automatic
+   rebalancing and maintenance or shutdown return separately when approval must precede a move.
 2. On 9.2+, open **HA > CRS Settings**. Qualify **Dynamic Load** with
    **Automatic Rebalance**, keeping the default threshold, duration, improvement and
    algorithm initially. Enable each movable resource's **Auto-Rebalance** flag.
 3. Keep a repaired host in maintenance until its health checks pass. Review both
    priority-driven failback and load-driven moves after rejoining. [3][6]
 
+
 <a id="reference-should-guests-return-or-rebalance-when-a-host-comes-back"></a>
 
-| Scope | Named elements |
-| --- | --- |
-| Ungrouped | Host healthy again<br>Failback · Preferred host<br>Sustained imbalance<br>CRS + resource · Auto-Rebalance<br>Eligible migration |
-
-| From | Relationship | To |
-| --- | --- | --- |
-| Host healthy again | → | Failback · Preferred host |
-| Sustained imbalance | → | CRS + resource · Auto-Rebalance |
-| Failback · Preferred host | → | Eligible migration |
-| CRS + resource · Auto-Rebalance | → | Eligible migration |
+```mermaid
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","flowchart":{"nodeSpacing":12,"rankSpacing":18,"padding":8,"subGraphTitleMargin":{"top":4,"bottom":16}},"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px","lineColor":"#627581","edgeLabelBackground":"#f8fafc"}}}%%
+flowchart LR
+  Return["Host healthy again"] --> Priority["Failback<br/>Preferred host"]
+  Load["Sustained imbalance"] --> CRS["CRS + resource<br/>Auto-Rebalance"]
+  Priority --> Move["Eligible migration"]
+  CRS --> Move
+  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
+  classDef action fill:#fcebdc,stroke:#a16c43,color:#5b3921
+  classDef policy fill:#f4dce9,stroke:#955076,color:#57253f,stroke-dasharray:3 3
+  class Return,Load,Move action
+  class Priority,CRS policy
+```
 
 **Workflow** — *Figure 6. Priority and measured load can independently cause placement changes.*
 Each move must satisfy affinity and mobility requirements.
 [CRS values and shutdown policies](../../08-reference/proxmox-ha.md#scheduling-and-maintenance)
+
+[![Priority failback and periodic CRS rebalancing share the migration eligibility check](../../../architecture/generated/resilience/PlatformPostRejoinPlacement.svg)](../../../architecture/generated/resilience/PlatformPostRejoinPlacement.svg)
+
+**Design view.** Priority failback can move a running guest to a higher-priority host.
+Periodic CRS rebalancing can move allowed resources when the load conditions are met.
+Both depend on effective affinity, available resources and an eligible destination.
+Record the selected controls after reading them back on the actual cluster.
+In SkyView, open [PlatformAvailabilityScenarios.sysml](../../../architecture/models/resilience/PlatformAvailabilityScenarios.sysml)
+and select **Availability | Placement after a host rejoins**.
 
 <a id="live-migration"></a>
 
@@ -375,21 +457,37 @@ Use **Disarm HA** for planned cluster-wide work on Corosync or shared networks w
 temporary partitions are expected. This suspends automatic fencing and recovery throughout
 the cluster. Maintain independent console access for that interval. [1][2]
 
+
 <a id="reference-when-should-i-disarm-the-whole-cluster"></a>
 
-| Scope | Named elements |
-| --- | --- |
-| Ungrouped | Armed<br>Disarming · Finish active work<br>Disarmed · Watchdogs released<br>Armed · Protection resumes |
-
-| From | Relationship | To |
-| --- | --- | --- |
-| Armed | Disarm request → | Disarming · Finish active work |
-| Disarming · Finish active work | → | Disarmed · Watchdogs released |
-| Disarmed · Watchdogs released | Health checks + Arm → | Armed · Protection resumes |
+```mermaid
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","flowchart":{"nodeSpacing":12,"rankSpacing":18,"padding":8},"themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"14px","lineColor":"#627581","edgeLabelBackground":"#f8fafc"}}}%%
+flowchart LR
+  Armed["Armed"] -->|Disarm request| Wait["Disarming<br/>Finish active work"]
+  Wait --> Released["Disarmed<br/>Watchdogs released"]
+  Released -->|Health checks + Arm| Restored["Armed<br/>Protection resumes"]
+  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
+  classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
+  classDef action fill:#fcebdc,stroke:#a16c43,color:#5b3921
+  class Armed,Restored control
+  class Wait,Released action
+```
 
 **Workflow** — *Figure 7. Cluster-wide maintenance suspends protection until re-arming completes.*
 The observed state determines when the disarm window starts and ends.
 [Arming and resource-mode contract](../../08-reference/proxmox-ha.md#scheduling-and-maintenance)
+
+The model qualifies observed disarm, completed HA work, watchdog release and independent console access before maintenance, then checks health and armed readback.
+[Proxmox HA behavior and planned assessment](../../../architecture/models/resilience/ProxmoxHaBehavior.sysml).
+
+[![Qualified cluster HA disarm, maintenance and armed readback path](../../../architecture/generated/resilience/ClusterHaMaintenanceAcceptance.svg)](../../../architecture/generated/resilience/ClusterHaMaintenanceAcceptance.svg)
+
+**Design view.** *Figure. The planned path begins while protection is armed. Start maintenance
+after confirmed disarm, completion of active HA work, watchdog release and independent console
+access. Request arm after the health checks, then confirm armed protection and resource and local
+manager readback. A failed gate keeps its step open.*
+In SkyView, open [ProxmoxHaBehavior.sysml](../../../architecture/models/resilience/ProxmoxHaBehavior.sysml)
+and select **Availability | Qualified HA maintenance path**.
 
 1. Select **Datacenter > HA > Disarm HA** and choose `freeze` to retain resource
    state. Choose `ignore` when the plan requires manual resource movement.

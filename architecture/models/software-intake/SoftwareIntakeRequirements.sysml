@@ -50,14 +50,19 @@ package SoftwareIntakeRequirements {
             do not prevent direct egress. cache_proxy/tasks/firewall.yml opens proxy/VRRP
             ingress; it is not the independent no-bypass implementation. No satisfaction. */
     }
-    dependency <'HL-INTAKE-PROXY-OBLIGATION'> from
-        SoftwareIntakeLogicalArchitecture::PolicyProxy to admittedRequests;
-    dependency <'HL-INTAKE-CLIENT-OBLIGATION'> from
-        SoftwareIntakeLogicalArchitecture::UpdateClient to consumerVerification;
-    dependency <'HL-INTAKE-CACHE-OBLIGATION'> from
-        SoftwareIntakeLogicalArchitecture::DisposableCache to independentRecovery;
-    dependency <'HL-INTAKE-EGRESS-OBLIGATION'> from
-        SoftwareIntakeLogicalArchitecture::UpdateClient to noBypass;
+    ref part <'HL-INTAKE-OBLIGATION-PROXY'> 'Policy proxy' : SoftwareIntakeLogicalArchitecture::PolicyProxy =
+        HomelabLogicalArchitecture::context.homelab.'Software Intake'.proxy;
+    ref part <'HL-INTAKE-OBLIGATION-CLIENT'> 'Update client' : SoftwareIntakeLogicalArchitecture::UpdateClient =
+        HomelabLogicalArchitecture::context.homelab.'Software Intake'.clients;
+    ref part <'HL-INTAKE-OBLIGATION-CACHE'> 'Disposable cache' : SoftwareIntakeLogicalArchitecture::DisposableCache =
+        HomelabLogicalArchitecture::context.homelab.'Software Intake'.cache;
+    ref part <'HL-INTAKE-OBLIGATION-NETWORK'> 'Network enforcement' : PlatformLogicalArchitecture::NetworkPolicyEnforcement =
+        HomelabLogicalArchitecture::context.homelab.'Shared platform'.'Network enforcement';
+
+    dependency <'HL-INTAKE-PROXY-OBLIGATION'> 'Admit before cache or source' from 'Policy proxy' to admittedRequests;
+    dependency <'HL-INTAKE-CLIENT-OBLIGATION'> 'Verify source and publisher' from 'Update client' to consumerVerification;
+    dependency <'HL-INTAKE-CACHE-OBLIGATION'> 'Recover without cached data' from 'Disposable cache' to independentRecovery;
+    dependency <'HL-INTAKE-EGRESS-OBLIGATION'> 'Use approved egress' from 'Update client' to noBypass;
     dependency <'HL-INTAKE-ENFORCEMENT-RESPONSIBILITY'> 'Independent enforcement responsibility'
-        from PlatformLogicalArchitecture::PlatformServices::'Network enforcement' to noBypass;
+        from 'Network enforcement' to noBypass;
 }

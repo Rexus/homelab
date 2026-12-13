@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1440 832" role="img" aria-labelledby="title" data-view-id="independent-monitoring-placement">
+<title id="title">Independent monitoring | Guest and network placement</title>
+<metadata>renderer=skyview-svg-12; source-sha256=c0da6ab647a190e06790b4b9049275e9752c4764039a4cc4f3da8c61f2dc6127; view-sha256=305144e8a57eb2a5c4d861b00abe372326b14472b11fb6428db93430e879e6b5</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1440" height="832" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="tier0" data-boundary-kind="tier" data-parent=""><title>Layout annotation: Tier 0 · Independent monitoring placement</title>
+<rect x="22" y="32" width="1395" height="575" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="719.5" y="55" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 0 · Independent monitoring placement</text></g>
+<g data-boundary="control-cluster" data-boundary-kind="group" data-parent="tier0"><title>Layout annotation: Control network · control_cluster</title>
+<rect x="45" y="84" width="264" height="262" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="177" y="107" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Control network · control_cluster</text></g>
+<g data-model="HL-NET-REFERENCE-CONTROL" data-parent="control-cluster"><title>PlatformNetworkArchitecture::Control KaaS node interfaces</title>
+<g transform="translate(66 136)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 222 64" width="222" height="64"><title>PlatformNetworkArchitecture::Control KaaS node interfaces</title><rect class="diagram-card-outline" x=".75" y=".75" width="220.5" height="62.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Control KaaS node</text><text x="12" y="56" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">interfaces</text><rect class="diagram-card-port" data-diagram-port="HomelabLogicalArchitecture::KubernetesService::api" x="1" y="29.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabLogicalArchitecture::KubernetesService::api" x="216" y="29.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-NET-CONTROL-CLUSTER" data-parent="control-cluster"><title>PlatformNetworkArchitecture::Platform network plan::Control cluster</title>
+<g transform="translate(66 267)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 222 58" width="222" height="58"><title>PlatformNetworkArchitecture::Platform network plan::Control cluster</title><rect class="diagram-card-outline" x=".75" y=".75" width="220.5" height="56.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Control cluster</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: GuestNetworkSegment</text><rect class="diagram-card-port" data-diagram-port="PlatformNetworkArchitecture::GuestNetworkSegment::guests" x="1" y="26.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="PlatformNetworkArchitecture::GuestNetworkSegment::guests" x="216" y="26.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-boundary="existing-host" data-boundary-kind="group" data-parent="tier0"><title>Layout annotation: Existing host alternative</title>
+<rect x="45" y="373" width="264" height="207" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="177" y="396" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Existing host alternative</text></g>
+<g data-model="HL-OPS-MONITOR-EXISTING" data-parent="existing-host"><title>IndependentOperationsProductArchitecture::Independent monitoring placement reference::Accepted existing host</title>
+<g transform="translate(66 447)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 222 91" width="222" height="91"><title>IndependentOperationsProductArchitecture::Independent monitoring placement reference::Accepted existing host</title><rect class="diagram-card-outline" x=".75" y=".75" width="220.5" height="89.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Accepted existing host</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">AcceptedExistingMonitoringHost…</text></svg></g></g>
+<g data-boundary="management" data-boundary-kind="group" data-parent="tier0"><title>Layout annotation: Host management · management</title>
+<rect x="337" y="84" width="1056" height="496" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="865" y="107" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Host management · management</text></g>
+<g data-boundary="protected-intake" data-boundary-kind="group" data-parent="management"><title>Layout annotation: Protected intake</title>
+<rect x="1116" y="323" width="263" height="138" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1247.5" y="346" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Protected intake</text></g>
+<g data-model="HL-OPS-LOG-VM" data-parent="protected-intake"><title>IndependentOperationsProductArchitecture::Protected logging reference path::log-1</title>
+<g transform="translate(1136 380)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 60" width="230" height="60"><title>IndependentOperationsProductArchitecture::Protected logging reference path::log-1</title><rect class="diagram-card-outline" x=".75" y=".75" width="228.5" height="58.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">log-1</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProtectedLogReceiverVm</text></svg></g></g>
+<g data-model="HL-OPS-MONITOR-VM" data-parent="management"><title>IndependentOperationsProductArchitecture::Independent monitoring placement reference::mon-1</title>
+<g transform="translate(358 132)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 606 416" width="606" height="416"><title>IndependentOperationsProductArchitecture::Independent monitoring placement reference::mon-1</title><rect class="diagram-card-paper" x=".75" y=".75" width="604.5" height="414.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H601.5 A3 3 0 0 1 604.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="604.5" height="414.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">mon-1</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ManagedMonitoringVm[0..1]</text></svg></g></g>
+<g data-model="HL-OPS-MONITOR-OS" data-parent="HL-OPS-MONITOR-VM"><title>IndependentOperationsProductArchitecture::Independent monitoring placement reference::mon-1::RedHat-family guest OS</title>
+<g transform="translate(379 198)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 427 166" width="427" height="166"><title>IndependentOperationsProductArchitecture::Independent monitoring placement reference::mon-1::RedHat-family guest OS</title><rect class="diagram-card-paper" x=".75" y=".75" width="425.5" height="164.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H422.5 A3 3 0 0 1 425.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="425.5" height="164.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">RedHat-family guest OS</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: IndependentMonitoringOs</text></svg></g></g>
+<g data-model="HL-OPS-MONITOR-NETDATA" data-parent="HL-OPS-MONITOR-OS"><title>IndependentOperationsProductArchitecture::Independent monitoring placement reference::mon-1::RedHat-family guest OS::Native Netdata parent</title>
+<g transform="translate(393 271)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 63" width="192" height="63"><title>IndependentOperationsProductArchitecture::Independent monitoring placement reference::mon-1::RedHat-family guest OS::Native Netdata parent</title><rect class="diagram-card-outline" x=".75" y=".75" width="190.5" height="61.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Native Netdata parent</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: NetdataMonitoringProcess</text></svg></g></g>
+<g data-model="HL-OPS-MONITOR-TIMER" data-parent="HL-OPS-MONITOR-OS"><title>IndependentOperationsProductArchitecture::Independent monitoring placement reference::mon-1::RedHat-family guest OS::Optional heartbeat timer</title>
+<g transform="translate(597 271)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 195 75" width="195" height="75"><title>IndependentOperationsProductArchitecture::Independent monitoring placement reference::mon-1::RedHat-family guest OS::Optional heartbeat timer</title><rect class="diagram-card-outline" x=".75" y=".75" width="193.5" height="73.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Optional heartbeat</text><text x="12" y="56" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">timer</text><text x="12" y="71" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text></svg></g></g>
+<g data-model="HL-OPS-MONITOR-NIC" data-parent="HL-OPS-MONITOR-VM"><title>IndependentOperationsProductArchitecture::Independent monitoring placement reference::mon-1::VirtIO NIC</title>
+<g transform="translate(817 202)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 137 72" width="137" height="72"><title>IndependentOperationsProductArchitecture::Independent monitoring placement reference::mon-1::VirtIO NIC</title><rect class="diagram-card-outline" x=".75" y=".75" width="135.5" height="70.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">VirtIO NIC</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">ProxmoxVirtualNic</text><rect class="diagram-card-port" data-diagram-port="IndependentOperationsProductArchitecture::Independent monitoring placement reference::mon-1::VirtIO NIC::attachment" x="1" y="33.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="IndependentOperationsProductArchitecture::Independent monitoring placement reference::mon-1::VirtIO NIC::attachment" x="131" y="33.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-model="HL-OPS-MONITOR-BOOT-DISK" data-parent="HL-OPS-MONITOR-VM"><title>IndependentOperationsProductArchitecture::Independent monitoring placement reference::mon-1::scsi0 · OS and local history</title>
+<g transform="translate(395 441)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 65" width="320" height="65"><title>IndependentOperationsProductArchitecture::Independent monitoring placement reference::mon-1::scsi0 · OS and local history</title><rect class="diagram-card-outline" x=".75" y=".75" width="318.5" height="63.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">scsi0 · OS and local history</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VirtualGuestDisk</text></svg></g></g>
+<g data-model="HL-OPS-MONITOR-MGMT" data-parent="management"><title>IndependentOperationsProductArchitecture::Independent monitoring placement reference::Management guest attachment</title>
+<g transform="translate(1136 202)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 60" width="230" height="60"><title>IndependentOperationsProductArchitecture::Independent monitoring placement reference::Management guest attachment</title><rect class="diagram-card-outline" x=".75" y=".75" width="228.5" height="58.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Management guest attachment</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: GuestNetworkSegment</text><rect class="diagram-card-port" data-diagram-port="IndependentOperationsProductArchitecture::Independent monitoring placement reference::Management guest attachment::guests" x="1" y="27.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="IndependentOperationsProductArchitecture::Independent monitoring placement reference::Management guest attachment::guests" x="224" y="27.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-boundary="providers" data-boundary-kind="group" data-parent=""><title>Layout annotation: Site-selected VM inputs</title>
+<rect x="337" y="650" width="1056" height="157" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="865" y="673" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Site-selected VM inputs</text></g>
+<g data-model="HL-OPS-MONITOR-PROXMOX" data-parent="providers"><title>IndependentOperationsProductArchitecture::Independent monitoring placement reference::Proxmox virtual execution</title>
+<g transform="translate(366 696)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 237 66" width="237" height="66"><title>IndependentOperationsProductArchitecture::Independent monitoring placement reference::Proxmox virtual execution</title><rect class="diagram-card-outline" x=".75" y=".75" width="235.5" height="64.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Proxmox virtual execution</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProxmoxVirtualization</text></svg></g></g>
+<g data-model="HL-OPS-MONITOR-STORAGE" data-parent="providers"><title>IndependentOperationsProductArchitecture::Independent monitoring placement reference::Proxmox local guest disks</title>
+<g transform="translate(643 696)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 66" width="248" height="66"><title>IndependentOperationsProductArchitecture::Independent monitoring placement reference::Proxmox local guest disks</title><rect class="diagram-card-outline" x=".75" y=".75" width="246.5" height="64.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Proxmox local guest disks</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: LocalGuestDiskService</text></svg></g></g>
+<g data-model="HL-OPS-MONITOR-TEMPLATE" data-parent="providers"><title>IndependentOperationsProductArchitecture::Independent monitoring placement reference::Approved RedHat-family clone source</title>
+<g transform="translate(1055 696)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 313 66" width="313" height="66"><title>IndependentOperationsProductArchitecture::Independent monitoring placement reference::Approved RedHat-family clone source</title><rect class="diagram-card-outline" x=".75" y=".75" width="311.5" height="64.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved RedHat-family clone source</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ApprovedLinuxGuestTemplate</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-NET-REFERENCE-CONTROL-ATTACHMENT" data-kind="dependency" data-from="HL-NET-REFERENCE-CONTROL" data-to="HL-NET-CONTROL-CLUSTER"><title>PlatformNetworkArchitecture::Tier 0 cluster node attachment</title><polyline class="relationship-line" points="104,200 104,267 "/>
+<text x="192" y="235" class="relationship-label">Tier 0 cluster node attachment</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPS-MONITOR-MGMT-ADMISSION" data-kind="dependency" data-from="HL-OPS-MONITOR-NIC" data-to="HL-OPS-MONITOR-MGMT"><title>IndependentOperationsProductArchitecture::Independent monitoring placement reference::Uses management</title><polyline class="relationship-line" points="954,232 1136,232 "/>
+<text x="1050" y="213" class="relationship-label">Uses management</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPS-MONITOR-LOCAL-HISTORY" data-kind="dependency" data-from="HL-OPS-MONITOR-NETDATA" data-to="HL-OPS-MONITOR-BOOT-DISK"><title>IndependentOperationsProductArchitecture::Independent monitoring placement reference::Persists bounded dbengine history</title><polyline class="relationship-line" points="495,334 495,441 "/>
+<text x="605" y="397" class="relationship-label">Persists bounded dbengine history</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPS-MONITOR-HOSTING" data-kind="dependency" data-from="HL-OPS-MONITOR-VM" data-to="HL-OPS-MONITOR-PROXMOX"><title>IndependentOperationsProductArchitecture::Independent monitoring placement reference::Runs on managed Proxmox</title><polyline class="relationship-line" points="413,548 413,696 "/>
+<text x="500" y="627" class="relationship-label">Runs on managed Proxmox</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPS-MONITOR-LOCAL-BACKING" data-kind="dependency" data-from="HL-OPS-MONITOR-BOOT-DISK" data-to="HL-OPS-MONITOR-STORAGE"><title>IndependentOperationsProductArchitecture::Independent monitoring placement reference::Uses local guest-disk role</title><polyline class="relationship-line" points="692,506 692,589 767,589 767,696 "/>
+<text x="848" y="627" class="relationship-label">Uses local guest-disk role</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OPS-MONITOR-TEMPLATE-CHOICE" data-kind="dependency" data-from="HL-OPS-MONITOR-OS" data-to="HL-OPS-MONITOR-TEMPLATE"><title>IndependentOperationsProductArchitecture::Independent monitoring placement reference::Cloned from approved template</title><polyline class="relationship-line" points="806,352 1093,352 1093,696 "/>
+<text x="1190" y="536" class="relationship-label">Cloned from approved template</text></g>
+</svg>

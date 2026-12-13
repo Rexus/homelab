@@ -1,0 +1,52 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "software-intake-obligations",
+      "title": "Software Intake | Roles and obligations",
+      "owner": ".",
+      "subject": "SoftwareIntakeRequirements",
+      "presentation": true,
+      "width": 1100,
+      "height": 605,
+      "compartments": { "documentation": "hide" },
+      "nodes": [
+        { "element": "HL-INTAKE-OBLIGATION-PROXY", "x": 35, "y": 45, "width": 280, "height": 98 },
+        { "element": "HL-INTAKE-OBLIGATION-CLIENT", "x": 35, "y": 182, "width": 280, "height": 98 },
+        { "element": "HL-INTAKE-OBLIGATION-CACHE", "x": 35, "y": 319, "width": 280, "height": 98 },
+        { "element": "HL-INTAKE-OBLIGATION-NETWORK", "x": 35, "y": 479, "width": 280, "height": 98 },
+        { "element": "HL-REQ-INTAKE-ADMISSION", "x": 757, "y": 45, "width": 305, "height": 98 },
+        { "element": "HL-REQ-INTAKE-INTEGRITY", "x": 757, "y": 157, "width": 305, "height": 98 },
+        { "element": "HL-REQ-INTAKE-RECOVERY", "x": 757, "y": 319, "width": 305, "height": 98 },
+        { "element": "HL-REQ-INTAKE-NOBYPASS", "x": 757, "y": 479, "width": 305, "height": 98 }
+      ],
+      "edges": [
+        {
+          "element": "HL-INTAKE-PROXY-OBLIGATION",
+          "from": "HL-INTAKE-OBLIGATION-PROXY", "to": "HL-REQ-INTAKE-ADMISSION",
+          "points": [[315,94],[757,94]], "label": [545,80]
+        },
+        {
+          "element": "HL-INTAKE-CLIENT-OBLIGATION",
+          "from": "HL-INTAKE-OBLIGATION-CLIENT", "to": "HL-REQ-INTAKE-INTEGRITY",
+          "points": [[315,206],[757,206]], "label": [545,192]
+        },
+        {
+          "element": "HL-INTAKE-CACHE-OBLIGATION",
+          "from": "HL-INTAKE-OBLIGATION-CACHE", "to": "HL-REQ-INTAKE-RECOVERY",
+          "points": [[315,368],[757,368]], "label": [535,354]
+        },
+        {
+          "element": "HL-INTAKE-EGRESS-OBLIGATION",
+          "from": "HL-INTAKE-OBLIGATION-CLIENT", "to": "HL-REQ-INTAKE-NOBYPASS",
+          "points": [[315,247],[651,247],[651,508],[757,508]], "label": [470,235]
+        },
+        {
+          "element": "HL-INTAKE-ENFORCEMENT-RESPONSIBILITY",
+          "from": "HL-INTAKE-OBLIGATION-NETWORK", "to": "HL-REQ-INTAKE-NOBYPASS",
+          "points": [[315,545],[757,545]], "label": [525,531]
+        }
+      ]
+    }
+  ]
+}
