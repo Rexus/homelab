@@ -15,7 +15,21 @@ package PlatformNetworkArchitecture {
 
     port def GuestNetworkLink;
 
+    part def NetworkZone {
+        attribute classification : NetworkProtectionZone;
+        part networks[0..*] : NetworkSegment;
+        doc /* One administrative grouping of purpose networks in the reference plan.
+            Router policy and an optional SDN deployment each refer to this same scope.
+            Tier ownership and permission to initiate a connection remain independent. */
+    }
+    item def Ipv4Subnet {
+        attribute cidr : String;
+        attribute gateway[0..1] : String;
+        doc /* Resolve from owning IaC or prepared network readback. The prefix belongs
+            to the CIDR. A host-only link need not have a default gateway. */
+    }
     part def NetworkSegment {
+        item subnet[0..*] : Ipv4Subnet;
         attribute protectionZone : NetworkProtectionZone;
         attribute planStatus : NetworkPlanStatus;
         attribute referenceVlan[0..1] : Integer;
@@ -35,124 +49,136 @@ package PlatformNetworkArchitecture {
     part def PlatformNetworkPlan specializes PlatformLogicalArchitecture::LogicalTransport;
 
     part <'HL-PRODUCT-NETWORK-PLAN'> 'Platform network plan' : PlatformNetworkPlan {
-        part <'HL-NET-EXTERNAL-EDGE'> 'External edge' : GuestNetworkSegment {
-            attribute :>> protectionZone = NetworkProtectionZone::dmz;
-            attribute :>> planStatus = NetworkPlanStatus::starter;
-            attribute :>> referenceVlan = 320;
-            attribute :>> vnetName = "edge";
-            attribute :>> inputKey = "external_edge";
-            doc /* Tier 2 cache and public-edge references attach here. The supplied direct-bridge
-                cache example uses vmbr0 with VLAN 320; a prepared edge VNet is an alternative. */
-        }
-        part <'HL-NET-DELIVERY-EDGE'> 'Delivery edge' : GuestNetworkSegment {
-            attribute :>> protectionZone = NetworkProtectionZone::dmz;
-            attribute :>> planStatus = NetworkPlanStatus::optional;
-            attribute :>> referenceVlan = 321;
-            attribute :>> vnetName = "build";
-            attribute :>> inputKey = "delivery_edge";
-            doc /* Optional external Tier 1 VM runner. This is separate from Tier 2 External edge. */
-        }
-        part <'HL-NET-ORDINARY-CLIENTS'> 'Ordinary clients' : NetworkSegment {
-            attribute :>> protectionZone = NetworkProtectionZone::dmz;
-            attribute :>> planStatus = NetworkPlanStatus::existingOrSiteSelected;
-            doc /* Separate workstation or Wi-Fi subnet in the reference policy. A site may select
-                a dedicated Clients zone. Client use does not attach a device to External edge. */
-        }
-
-        part <'HL-NET-APPLICATION-ACCESS'> 'Application access' : GuestNetworkSegment {
-            attribute :>> protectionZone = NetworkProtectionZone::services;
-            attribute :>> planStatus = NetworkPlanStatus::optional;
-            attribute :>> referenceVlan = 11;
-            attribute :>> vnetName = "access";
-        }
-        part <'HL-NET-APPLICATION-SERVICES'> 'Application services' : GuestNetworkSegment {
-            attribute :>> protectionZone = NetworkProtectionZone::services;
-            attribute :>> planStatus = NetworkPlanStatus::starter;
-            attribute :>> referenceVlan = 120;
-            attribute :>> vnetName = "app";
-            attribute :>> inputKey = "application";
-            doc /* Shared reference consumed by Tier 1. Tier 2 Linux lab inputs inherit it until a
-                dedicated lab override is selected, which is required for untrusted labs. */
-        }
-        part <'HL-NET-OBSERVABILITY'> 'Observability backends' : GuestNetworkSegment {
-            attribute :>> protectionZone = NetworkProtectionZone::services;
-            attribute :>> planStatus = NetworkPlanStatus::optional;
-            attribute :>> referenceVlan = 130;
-            attribute :>> vnetName = "obs";
-            attribute :>> inputKey = "observability";
-        }
-        part <'HL-NET-LAB'> 'Lab environments' : GuestNetworkSegment {
-            attribute :>> protectionZone = NetworkProtectionZone::services;
-            attribute :>> planStatus = NetworkPlanStatus::starter;
-            attribute :>> referenceVlan = 420;
-            attribute :>> vnetName = "lab";
-            doc /* Tier 2 cluster reference uses vmbr0 with VLAN 420 for the starter control planes.
-                A prepared lab VNet or a separate Lab policy zone can be selected. The Linux guest
-                attachment override is separate from the Kubernetes node inputs. */
+        part <'HL-NET-ZONE-DMZ'> 'Edge / DMZ' : NetworkZone {
+            attribute :>> classification = NetworkProtectionZone::dmz;
+            part <'HL-NET-EXTERNAL-EDGE'> 'External edge' : GuestNetworkSegment subsets networks {
+                attribute :>> protectionZone = classification;
+                attribute :>> planStatus = NetworkPlanStatus::starter;
+                attribute :>> referenceVlan = 320;
+                attribute :>> vnetName = "edge";
+                attribute :>> inputKey = "external_edge";
+                doc /* Tier 2 cache and public-edge references attach here. The supplied direct-bridge
+                    cache example uses vmbr0 with VLAN 320; a prepared edge VNet is an alternative. */
+            }
+            part <'HL-NET-DELIVERY-EDGE'> 'Delivery edge' : GuestNetworkSegment subsets networks {
+                attribute :>> protectionZone = classification;
+                attribute :>> planStatus = NetworkPlanStatus::optional;
+                attribute :>> referenceVlan = 321;
+                attribute :>> vnetName = "build";
+                attribute :>> inputKey = "delivery_edge";
+                doc /* Optional external Tier 1 VM runner. This is separate from Tier 2 External edge. */
+            }
+            part <'HL-NET-ORDINARY-CLIENTS'> 'Ordinary clients' : NetworkSegment subsets networks {
+                attribute :>> protectionZone = classification;
+                attribute :>> planStatus = NetworkPlanStatus::existingOrSiteSelected;
+                doc /* Separate workstation or Wi-Fi subnet in the reference policy. A site may select
+                    a dedicated Clients zone. Client use does not attach a device to External edge. */
+            }
         }
 
-        part <'HL-NET-DIRECTORY'> 'Directory authority' : GuestNetworkSegment {
-            attribute :>> protectionZone = NetworkProtectionZone::control;
-            attribute :>> planStatus = NetworkPlanStatus::starter;
-            attribute :>> referenceVlan = 12;
-            attribute :>> vnetName = "ident";
-            attribute :>> inputKey = "identity";
-        }
-        part <'HL-NET-CONTROL-CLUSTER'> 'Control cluster' : GuestNetworkSegment {
-            attribute :>> protectionZone = NetworkProtectionZone::control;
-            attribute :>> planStatus = NetworkPlanStatus::starter;
-            attribute :>> referenceVlan = 13;
-            attribute :>> vnetName = "control";
-        }
-        part <'HL-NET-VM-ADMINISTRATION'> 'VM administration' : GuestNetworkSegment {
-            attribute :>> protectionZone = NetworkProtectionZone::control;
-            attribute :>> planStatus = NetworkPlanStatus::optional;
-            attribute :>> referenceVlan = 14;
-            attribute :>> vnetName = "admin";
-            doc /* Dedicated split for guest administration. This option does not move starter guests. */
-        }
-        part <'HL-NET-CRYPTOGRAPHY'> 'Cryptographic services' : GuestNetworkSegment {
-            attribute :>> protectionZone = NetworkProtectionZone::control;
-            attribute :>> planStatus = NetworkPlanStatus::starter;
-            attribute :>> referenceVlan = 220;
-            attribute :>> vnetName = "crypto";
-            attribute :>> inputKey = "cryptography";
-        }
-        part <'HL-NET-BACKUP-ARCHIVE'> 'Backup and archive' : NetworkSegment {
-            attribute :>> protectionZone = NetworkProtectionZone::control;
-            attribute :>> planStatus = NetworkPlanStatus::existingOrSiteSelected;
-            attribute :>> referenceVlan = 140;
-            doc /* Existing endpoint reference. A site may select a separate Storage policy zone. */
+        part <'HL-NET-ZONE-SERVICES'> 'Services' : NetworkZone {
+            attribute :>> classification = NetworkProtectionZone::services;
+            part <'HL-NET-APPLICATION-ACCESS'> 'Application access' : GuestNetworkSegment subsets networks {
+                attribute :>> protectionZone = classification;
+                attribute :>> planStatus = NetworkPlanStatus::optional;
+                attribute :>> referenceVlan = 11;
+                attribute :>> vnetName = "access";
+            }
+            part <'HL-NET-APPLICATION-SERVICES'> 'Application services' : GuestNetworkSegment subsets networks {
+                attribute :>> protectionZone = classification;
+                attribute :>> planStatus = NetworkPlanStatus::starter;
+                attribute :>> referenceVlan = 120;
+                attribute :>> vnetName = "app";
+                attribute :>> inputKey = "application";
+                doc /* Shared reference consumed by Tier 1. Tier 2 Linux lab inputs inherit it until a
+                    dedicated lab override is selected, which is required for untrusted labs. */
+            }
+            part <'HL-NET-OBSERVABILITY'> 'Observability backends' : GuestNetworkSegment subsets networks {
+                attribute :>> protectionZone = classification;
+                attribute :>> planStatus = NetworkPlanStatus::optional;
+                attribute :>> referenceVlan = 130;
+                attribute :>> vnetName = "obs";
+                attribute :>> inputKey = "observability";
+            }
+            part <'HL-NET-LAB'> 'Lab environments' : GuestNetworkSegment subsets networks {
+                attribute :>> protectionZone = classification;
+                attribute :>> planStatus = NetworkPlanStatus::starter;
+                attribute :>> referenceVlan = 420;
+                attribute :>> vnetName = "lab";
+                doc /* Tier 2 cluster reference uses vmbr0 with VLAN 420 for the starter control planes.
+                    A prepared lab VNet or a separate Lab policy zone can be selected. The Linux guest
+                    attachment override is separate from the Kubernetes node inputs. */
+            }
         }
 
-        part <'HL-NET-HOST-MANAGEMENT'> 'Host management' : GuestNetworkSegment {
-            attribute :>> protectionZone = NetworkProtectionZone::fabricManagement;
-            attribute :>> planStatus = NetworkPlanStatus::existingOrSiteSelected;
-            attribute :>> inputKey = "management";
-            doc Configuration /* Tier 0 terraform/common.tfvars.example owns network_zones.management.
-                Its bridge/VNet choice, guest VLAN tag, IPv4 CIDR and gateway are implementation inputs.
-                A CIDR carries the prefix length. Guest addressing selects an address within the subnet. */
-            doc /* Host underlay shared by the supplied management guest reference. This membership
-                alone confers neither host administration nor inter-guest authorization. */
+        part <'HL-NET-ZONE-CONTROL'> 'Control' : NetworkZone {
+            attribute :>> classification = NetworkProtectionZone::control;
+            part <'HL-NET-DIRECTORY'> 'Directory authority' : GuestNetworkSegment subsets networks {
+                attribute :>> protectionZone = classification;
+                attribute :>> planStatus = NetworkPlanStatus::starter;
+                attribute :>> referenceVlan = 12;
+                attribute :>> vnetName = "ident";
+                attribute :>> inputKey = "identity";
+            }
+            part <'HL-NET-CONTROL-CLUSTER'> 'Control cluster' : GuestNetworkSegment subsets networks {
+                attribute :>> protectionZone = classification;
+                attribute :>> planStatus = NetworkPlanStatus::starter;
+                attribute :>> referenceVlan = 13;
+                attribute :>> vnetName = "control";
+            }
+            part <'HL-NET-VM-ADMINISTRATION'> 'VM administration' : GuestNetworkSegment subsets networks {
+                attribute :>> protectionZone = classification;
+                attribute :>> planStatus = NetworkPlanStatus::optional;
+                attribute :>> referenceVlan = 14;
+                attribute :>> vnetName = "admin";
+                doc /* Dedicated split for guest administration. This option does not move starter guests. */
+            }
+            part <'HL-NET-CRYPTOGRAPHY'> 'Cryptographic services' : GuestNetworkSegment subsets networks {
+                attribute :>> protectionZone = classification;
+                attribute :>> planStatus = NetworkPlanStatus::starter;
+                attribute :>> referenceVlan = 220;
+                attribute :>> vnetName = "crypto";
+                attribute :>> inputKey = "cryptography";
+            }
+            part <'HL-NET-BACKUP-ARCHIVE'> 'Backup and archive' : NetworkSegment subsets networks {
+                attribute :>> protectionZone = classification;
+                attribute :>> planStatus = NetworkPlanStatus::existingOrSiteSelected;
+                attribute :>> referenceVlan = 140;
+                doc /* Existing endpoint reference. A site may select a separate Storage policy zone. */
+            }
         }
-        part <'HL-NET-BMC'> 'Out-of-band management' : NetworkSegment {
-            attribute :>> protectionZone = NetworkProtectionZone::fabricManagement;
-            attribute :>> planStatus = NetworkPlanStatus::existingOrSiteSelected;
-        }
-        part <'HL-NET-COROSYNC'> 'Cluster quorum' : NetworkSegment {
-            attribute :>> protectionZone = NetworkProtectionZone::fabricManagement;
-            attribute :>> planStatus = NetworkPlanStatus::existingOrSiteSelected;
-            attribute :>> referenceVlan = 20;
-        }
-        part <'HL-NET-CEPH-CLIENT'> 'Storage clients' : NetworkSegment {
-            attribute :>> protectionZone = NetworkProtectionZone::fabricManagement;
-            attribute :>> planStatus = NetworkPlanStatus::existingOrSiteSelected;
-            attribute :>> referenceVlan = 21;
-        }
-        part <'HL-NET-CEPH-REPLICATION'> 'Storage replication' : NetworkSegment {
-            attribute :>> protectionZone = NetworkProtectionZone::fabricManagement;
-            attribute :>> planStatus = NetworkPlanStatus::existingOrSiteSelected;
-            attribute :>> referenceVlan = 22;
+
+        part <'HL-NET-ZONE-FABRIC'> 'Fabric' : NetworkZone {
+            attribute :>> classification = NetworkProtectionZone::fabricManagement;
+            part <'HL-NET-HOST-MANAGEMENT'> 'Host management' : GuestNetworkSegment subsets networks {
+                attribute :>> protectionZone = classification;
+                attribute :>> planStatus = NetworkPlanStatus::existingOrSiteSelected;
+                attribute :>> inputKey = "management";
+                doc Configuration /* Tier 0 terraform/common.tfvars.example owns network_zones.management.
+                    Its bridge/VNet choice, guest VLAN tag, IPv4 CIDR and gateway are implementation inputs.
+                    A CIDR carries the prefix length. Guest addressing selects an address within the subnet. */
+                doc /* Host underlay shared by the supplied management guest reference. This membership
+                    alone confers neither host administration nor inter-guest authorization. */
+            }
+            part <'HL-NET-BMC'> 'Out-of-band management' : NetworkSegment subsets networks {
+                attribute :>> protectionZone = classification;
+                attribute :>> planStatus = NetworkPlanStatus::existingOrSiteSelected;
+            }
+            part <'HL-NET-COROSYNC'> 'Cluster quorum' : NetworkSegment subsets networks {
+                attribute :>> protectionZone = classification;
+                attribute :>> planStatus = NetworkPlanStatus::existingOrSiteSelected;
+                attribute :>> referenceVlan = 20;
+            }
+            part <'HL-NET-CEPH-CLIENT'> 'Storage clients' : NetworkSegment subsets networks {
+                attribute :>> protectionZone = classification;
+                attribute :>> planStatus = NetworkPlanStatus::existingOrSiteSelected;
+                attribute :>> referenceVlan = 21;
+            }
+            part <'HL-NET-CEPH-REPLICATION'> 'Storage replication' : NetworkSegment subsets networks {
+                attribute :>> protectionZone = classification;
+                attribute :>> planStatus = NetworkPlanStatus::existingOrSiteSelected;
+                attribute :>> referenceVlan = 22;
+            }
         }
         doc DeferredMembership /* Telemetry gateway is optional with no default attached purpose or
             protection zone selected. Offline custody is disconnected and has no connected zone. */
@@ -174,18 +200,18 @@ package PlatformNetworkArchitecture {
         HomelabLogicalArchitecture::context.homelab.'Control KaaS';
 
     dependency <'HL-NET-REFERENCE-CACHE-ATTACHMENT'> 'Tier 2 proxy pair attachment'
-        from 'Software Intake proxy pair' to 'Platform network plan'::'External edge';
+        from 'Software Intake proxy pair' to 'Platform network plan'::'Edge / DMZ'::'External edge';
     dependency <'HL-NET-REFERENCE-LAB-ATTACHMENT'> 'Tier 2 cluster node attachment'
-        from 'Lab KaaS node interfaces' to 'Platform network plan'::'Lab environments';
+        from 'Lab KaaS node interfaces' to 'Platform network plan'::'Services'::'Lab environments';
     dependency <'HL-NET-REFERENCE-RUNNER-ATTACHMENT'> 'Tier 1 optional runner attachment'
-        from 'runner-1 / Podman option' to 'Platform network plan'::'Delivery edge';
+        from 'runner-1 / Podman option' to 'Platform network plan'::'Edge / DMZ'::'Delivery edge';
     dependency <'HL-NET-REFERENCE-SERVICES-ATTACHMENT'> 'Tier 1 cluster node attachment'
-        from 'Services KaaS node interfaces' to 'Platform network plan'::'Application services';
+        from 'Services KaaS node interfaces' to 'Platform network plan'::'Services'::'Application services';
     dependency <'HL-NET-REFERENCE-CONTROL-ATTACHMENT'> 'Tier 0 cluster node attachment'
-        from 'Control KaaS node interfaces' to 'Platform network plan'::'Control cluster';
+        from 'Control KaaS node interfaces' to 'Platform network plan'::'Control'::'Control cluster';
 
     dependency <'HL-NET-EDGE-VIRTUAL-ATTACHMENT'> 'Proxmox guest attachment'
-        from 'Platform network plan'::'External edge' to PlatformProductArchitecture::virtualization::'Guest attachment';
+        from 'Platform network plan'::'Edge / DMZ'::'External edge' to PlatformProductArchitecture::virtualization::'Guest attachment';
 
     doc AttachmentEvidence /* Reference deployment relationships reflect the starter and optional inputs
         in tier-2/terraform/deployments/cache, tier-1/terraform/deployments/podman-runner and

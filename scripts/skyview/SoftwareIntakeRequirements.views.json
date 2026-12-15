@@ -8,17 +8,18 @@
       "subject": "SoftwareIntakeRequirements",
       "presentation": true,
       "width": 1100,
-      "height": 605,
+      "height": 717,
       "compartments": { "documentation": "hide" },
       "nodes": [
         { "element": "HL-INTAKE-OBLIGATION-PROXY", "x": 35, "y": 45, "width": 280, "height": 98 },
-        { "element": "HL-INTAKE-OBLIGATION-CLIENT", "x": 35, "y": 182, "width": 280, "height": 98 },
-        { "element": "HL-INTAKE-OBLIGATION-CACHE", "x": 35, "y": 319, "width": 280, "height": 98 },
-        { "element": "HL-INTAKE-OBLIGATION-NETWORK", "x": 35, "y": 479, "width": 280, "height": 98 },
+        { "element": "HL-INTAKE-OBLIGATION-CLIENT", "x": 35, "y": 294, "width": 280, "height": 98 },
+        { "element": "HL-INTAKE-OBLIGATION-CACHE", "x": 35, "y": 431, "width": 280, "height": 98 },
+        { "element": "HL-INTAKE-OBLIGATION-NETWORK", "x": 35, "y": 591, "width": 280, "height": 98 },
         { "element": "HL-REQ-INTAKE-ADMISSION", "x": 757, "y": 45, "width": 305, "height": 98 },
-        { "element": "HL-REQ-INTAKE-INTEGRITY", "x": 757, "y": 157, "width": 305, "height": 98 },
-        { "element": "HL-REQ-INTAKE-RECOVERY", "x": 757, "y": 319, "width": 305, "height": 98 },
-        { "element": "HL-REQ-INTAKE-NOBYPASS", "x": 757, "y": 479, "width": 305, "height": 98 }
+        { "element": "HL-REQ-INTAKE-REUSE", "x": 757, "y": 157, "width": 305, "height": 98 },
+        { "element": "HL-REQ-INTAKE-INTEGRITY", "x": 757, "y": 269, "width": 305, "height": 98 },
+        { "element": "HL-REQ-INTAKE-RECOVERY", "x": 757, "y": 431, "width": 305, "height": 98 },
+        { "element": "HL-REQ-INTAKE-NOBYPASS", "x": 757, "y": 591, "width": 305, "height": 98 }
       ],
       "edges": [
         {
@@ -27,24 +28,29 @@
           "points": [[315,94],[757,94]], "label": [545,80]
         },
         {
+          "element": "HL-INTAKE-REUSE-OBLIGATION",
+          "from": "HL-INTAKE-OBLIGATION-PROXY", "to": "HL-REQ-INTAKE-REUSE",
+          "points": [[315,124],[385,124],[385,206],[757,206]], "label": [560,190]
+        },
+        {
           "element": "HL-INTAKE-CLIENT-OBLIGATION",
           "from": "HL-INTAKE-OBLIGATION-CLIENT", "to": "HL-REQ-INTAKE-INTEGRITY",
-          "points": [[315,206],[757,206]], "label": [545,192]
+          "points": [[315,318],[757,318]], "label": [545,304]
         },
         {
           "element": "HL-INTAKE-CACHE-OBLIGATION",
           "from": "HL-INTAKE-OBLIGATION-CACHE", "to": "HL-REQ-INTAKE-RECOVERY",
-          "points": [[315,368],[757,368]], "label": [535,354]
+          "points": [[315,480],[757,480]], "label": [535,466]
         },
         {
           "element": "HL-INTAKE-EGRESS-OBLIGATION",
           "from": "HL-INTAKE-OBLIGATION-CLIENT", "to": "HL-REQ-INTAKE-NOBYPASS",
-          "points": [[315,247],[651,247],[651,508],[757,508]], "label": [470,235]
+          "points": [[315,359],[651,359],[651,620],[757,620]], "label": [470,347]
         },
         {
           "element": "HL-INTAKE-ENFORCEMENT-RESPONSIBILITY",
           "from": "HL-INTAKE-OBLIGATION-NETWORK", "to": "HL-REQ-INTAKE-NOBYPASS",
-          "points": [[315,545],[757,545]], "label": [525,531]
+          "points": [[315,657],[757,657]], "label": [525,643]
         }
       ]
     }

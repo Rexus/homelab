@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1570 700" role="img" aria-labelledby="title" data-view-id="identity-reference-deployment">
 <title id="title">Identity Reference Deployment</title>
-<metadata>renderer=skyview-svg-12; source-sha256=2c63302a106051842c043aa8f38173678bd2f075ee849eea3a079e327a09a8cc; view-sha256=34b1c4ec928388c2f737f70235e4e05b843d298ef9146bc50a4d1801f5e228d1</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=39ef9dcfc4b4ac18c22e1868bcc816e3ef33ea6299f79c372e98cc55938d83a5; view-sha256=34b1c4ec928388c2f737f70235e4e05b843d298ef9146bc50a4d1801f5e228d1</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

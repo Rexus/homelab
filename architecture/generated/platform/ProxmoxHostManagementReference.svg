@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1080 354" role="img" aria-labelledby="title" data-view-id="proxmox-host-management-ssh">
 <title id="title">Shared platform | Direct Proxmox host management</title>
-<metadata>renderer=skyview-svg-12; source-sha256=a0c762a2f0a44c9e431a137764e79044eead70dd72f080e39ca16654f25ca21b; view-sha256=fff79a522ba116856bb05f734acc19b0b6708baedec36e4c94609af1d57d616b</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=cb418796fbb1e77ee21e692a35aa080d73210f89a12d2e22571315827a6a31f3; view-sha256=fff79a522ba116856bb05f734acc19b0b6708baedec36e4c94609af1d57d616b</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

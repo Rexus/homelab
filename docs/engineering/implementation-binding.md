@@ -17,9 +17,11 @@ procedure and the selected operating configuration owns its values.
 
 - [Initial bindings](#initial-bindings)
 - [Verify the selected Control KaaS topology](#verify-the-selected-control-kaas-topology)
+- [Project the Control database count into Ansible](#project-the-control-database-count-into-ansible)
 - [Verify rendered Control database counts](#verify-rendered-control-database-counts)
 - [Check the NetBox workload and network paths](#check-the-netbox-workload-and-network-paths)
 - [Ceph device backing and protected execution](#ceph-device-backing-and-protected-execution)
+  - [Check the runner's management NIC](#check-the-runners-management-nic)
 - [Edge boot disk](#edge-boot-disk)
 - [Product backups and independent recovery](#product-backups-and-independent-recovery)
 - [Independent monitor, dedicated telemetry and offline custody](#independent-monitor-dedicated-telemetry-and-offline-custody)
@@ -36,9 +38,9 @@ procedure and the selected operating configuration owns its values.
 | `HL-PRODUCT-PUBLICATION` | Tier 1 [acquisition](../../tier-1/ansible/roles/software_intake/files/runtime/tasks/source.yml), [scan](../../tier-1/ansible/roles/software_intake/files/runtime/tasks/scan.yml), [publication](../../tier-1/ansible/roles/software_intake/files/runtime/tasks/publish.yml) and [quarantine](../../tier-1/ansible/roles/software_intake/files/runtime/tasks/quarantine.yml) | Distinct optional verified-publication implementation; its gates are not features of the Tier 2 proxy or proof of current malware-definition qualification |
 | `HL-PLATFORM`, `HL-PRODUCT-PROXMOX`, `HL-HARDWARE` | [Guest VM module](../../tier-2/terraform/modules/vm/main.tf), [foundation procedure](../03-deployment/foundation/README.md) | Repository-selected execution, disk and attachment owners; the native accepted three-host allocation is to-be intent, not discovered devices, commissioned capacity or failure-domain proof |
 | `HL-KAAS-LAB`, `HL-KAAS-SERVICES`, `HL-KAAS-CONTROL` | [Kubernetes authority](../08-reference/capabilities/04-hosting/03-kubernetes.md), tier-local node roots in [Tier 0](../../tier-0/terraform/deployments/kubernetes/machines.tf), [Tier 1](../../tier-1/terraform/deployments/kubernetes/machines.tf) and [Tier 2](../../tier-2/terraform/deployments/kubernetes/machines.tf) | Existing separate-authority inputs support the accepted three-member topology; native placement allocates nine members across three hosts, while migration enforcement, endpoints and surviving capacity remain unqualified |
-| `HL-CFG-PLATFORM-TYPE`, `HL-THREE-HOST-CONFIGURATION` | [Configuration contract](../../architecture/models/platform/PlatformConfiguration.sysml), [selected baseline](../../architecture/models/configurations/ThreeHostBaseline.sysml), existing [Tier 0 example](../../tier-0/terraform/deployments/kubernetes/terraform.tfvars.example) | Reusable native count/vector constraints and the selected three-host specialization; no automatic configuration-to-IaC synchronization or qualified worker/OSD inventory is established |
+| `HL-CFG-PLATFORM-TYPE`, `HL-THREE-HOST-CONFIGURATION` | [Configuration contract](../../architecture/models/platform/PlatformConfiguration.sysml), [selected baseline](../../architecture/models/configurations/ThreeHostBaseline.sysml), [Tier 0 example](../../tier-0/terraform/deployments/kubernetes/terraform.tfvars.example) | [Control topology](#verify-the-selected-control-kaas-topology) is checked against a supplied Terraform plan. [PostgreSQL counts](#project-the-control-database-count-into-ansible) feed Ansible. Worker and OSD selections remain open. |
 | `HL-PRODUCT-CEPH` | [RBD CSI profile](../../shared/ansible/roles/cluster_platform/templates/ceph-rbd.yml.j2), [storage qualification](../../shared/ansible/roles/cluster_platform/tasks/storage.yml) | Consumers of an existing Ceph pool; they do not commission the proposed replicated block service or establish its pool settings, host placement, durable flushes or degraded capacity |
-| `HL-PRODUCT-IDP-DB`, `HL-PRODUCT-INVENTORY-DB` | [Control CNPG template](../../tier-0/ansible/roles/control_applications/templates/database.yml.j2), [defaults](../../tier-0/ansible/roles/control_applications/defaults/main.yml) | Per-product databases with three-instance defaults and Kubernetes-host anti-affinity; synchronous durability and failover-quorum settings are absent here, and physical placement, fencing and client commit behavior remain unqualified |
+| `HL-PRODUCT-IDP-DB`, `HL-PRODUCT-INVENTORY-DB` | [Control CNPG template](../../tier-0/ansible/roles/control_applications/templates/database.yml.j2), [defaults](../../tier-0/ansible/roles/control_applications/defaults/main.yml) | Per-product databases share a generated count default. The template sets Kubernetes-host anti-affinity. Synchronous durability, failover quorum, physical placement, fencing and client commit behavior remain unqualified. |
 | `HL-PRODUCT-VAULT-RAFT` | [Control Vault values](../../tier-0/ansible/roles/control_applications/templates/vault-values.yml.j2), [seal guards](../../tier-0/ansible/roles/control_applications/tasks/vault-seal.yml) | Existing Raft and three-replica defaults with selectable seal inputs; dedicated member volumes, physical separation, flush/quorum behavior and independent unseal still require qualification; no seal migration is selected |
 | `HL-MANAGEMENT`, `HL-UC-FOUNDATION`, `HL-VC-FOUNDATION` | [Bootstrap](../03-deployment/foundation/bootstrap/README.md), [offline alternative](../03-deployment/foundation/bootstrap/step-3e-bootstrap-offline.md), [host-security health](../../shared/ansible/roles/host_security/tasks/health.yml) | Procedure and time-client check owners; independently usable DNS/time, retained inputs, access and accepted handoff still require site qualification |
 | `HL-NETWORK-ENFORCEMENT` | [Endpoint policy](../08-reference/capabilities/05-networking/01-firewall-policy.md), [foundation acceptance](../03-deployment/foundation/network/firewall.md), [host policy](../../shared/ansible/roles/host_security/tasks/main.yml) | Scoped enforcement responsibility; no claim that guest attachment, host configuration or proxy ACLs establish complete gateway/workload/no-bypass coverage |
@@ -90,8 +92,14 @@ vectors and per-host OSD collections. The selected OSD and worker counts remain 
 twenty-host eligibility and two-host rejection are analytical screens, not commissioned alternatives
 or evidence that existing Terraform/Ansible inputs implement the full configuration contract.
 
-Candidate intake fixtures are [proxy policy](../../tests/test_tier_cache_policy.py),
-[Squid/APT retrieval](../../tests/test_tier_intake_product.py) and [package policy](../../tests/test_tier_package_policy.py).
+For [`HL-REQ-INTAKE-REUSE`](../../architecture/models/software-intake/SoftwareIntakeRequirements.sysml),
+`HL-VC-INTAKE-HIT` names the policy proxy as subject. In the [proxy policy tests](../../tests/test_tier_cache_policy.py),
+`NativeCachePolicy.test_source_policy` and `test_generated_policy` exercise the
+[Squid template](../../tier-2/ansible/roles/cache_proxy/templates/squid.conf.j2) with
+`cache_squid_refresh_patterns`, two clients on the same member and distinct `Vary` variants.
+Site traffic and bandwidth savings still need measurement.
+Related fixtures cover [Squid/APT retrieval](../../tests/test_tier_intake_product.py)
+and [package policy](../../tests/test_tier_package_policy.py).
 The [native cases](../../architecture/models/software-intake/SoftwareIntakeVerificationCases.sysml) own
 their subjects, objectives and acceptance variants. Fixture paths do not establish an executable
 case binding or a fresh result. [Publication-worker fixtures](../../tests/test_tier_intake_pipeline.py)
@@ -149,6 +157,35 @@ membership joined to those guest identities. Record only non-template QEMU VMs f
 guests and only confirmed voters. Preserve the acquisition provenance with the private evidence.
 An observation can then show which voters exist and how they are spread across the current physical
 hosts. A controlled host-loss rehearsal separately qualifies availability and acknowledged writes.
+
+## Project the Control database count into Ansible
+
+[ThreeHostBaseline](../../architecture/models/configurations/ThreeHostBaseline.sysml) owns
+`postgresMemberCount`. [Publication](publication.md) checks both logical databases, the selected
+PostgreSQL instances and their separate host allocations. A count change without matching members
+fails that assessment. The [Tier 0 role](../../tier-0/ansible/roles/control_applications/defaults/main.yml)
+accepts one shared `control_applications_database_instances` default. Unequal selections need
+a revised role interface. Its [preflight](../../tier-0/ansible/roles/control_applications/tasks/preflight.yml)
+requires an odd count of at least three.
+
+After publishing the reviewed model, run this from the source checkout with PyYAML and Jinja2.
+
+```bash
+python3 scripts/skyview/check_control_database_counts.py \
+  --selection architecture/generated/manifest.json --check-defaults
+python3 -m unittest discover -s tests -p 'test_control_*.py'
+```
+
+If the check reports a new count after a design change, review membership and placement.
+To update the default, replace `--check-defaults` with `--write-defaults` in the first
+command. Review the diff and repeat both checks.
+Only the marked scalar in the source role is generated. The adapter refuses a stale source or
+assessment tool, duplicate YAML keys, a missing marker or a failed selection. The
+[collection refresh](../../README.md#update-your-collection) carries the reviewed default into Tier 0.
+Retain local settings and check for overrides in group variables and playbook arguments.
+The [release template](../../tier-0/ansible/roles/control_applications/templates/releases.yml.j2)
+passes the effective count into each product's [database manifest](../../tier-0/ansible/roles/control_applications/templates/database.yml.j2).
+Review the actual instance change and data protection before any authorized rollout.
 
 ## Verify rendered Control database counts
 
@@ -218,6 +255,35 @@ the private client HTTPS ingress have separate acceptance paths.
   [credential procedure](../03-deployment/stage-09-development/procedures/vault-ci.md)
   supplies the approved project and policy inputs. Site acceptance includes the authorized operation,
   a rejected out-of-scope operation, one state writer and a verified independent recovery.
+
+### Check the runner's management NIC
+
+Follow `HL-NET-HOST-MANAGEMENT` under Fabric in the
+[network plan](../../architecture/models/platform/networking/PlatformNetworkArchitecture.sysml).
+The runner selects `management`. Terraform merges shared inputs with tier overrides.
+[Group variables](../../tier-0/ansible/group_vars/infrastructure_runner.yml.example) supply
+`platform_host_ips["iac-1"]` to the [inventory](../../tier-0/ansible/inventory/hosts.yml.example).
+The checked-in static example must resolve `ansible_host` to that address. The address and gateway
+must be distinct usable hosts in the selected CIDR. The CIDR supplies the prefix. There is no
+architecture-owned numeric prefix constraint for this network.
+
+After [native validation](publication.md#publish-and-check), keep the same three SkyView environment
+variables. Run from the root with python-hcl2, PyYAML and Jinja2 as pinned in
+[the publication workflow](../../.github/workflows/skyview-publication.yml).
+
+```sh
+python3 scripts/skyview/check_edge_disk_binding.py --profile infrastructure-runner --native
+python3 -m unittest discover -s tests -p test_guest_iac_bindings.py
+```
+
+With `--native`, the pinned evaluator compares the Terraform key with `inputKey` on both
+the runner's network reference (`HL-IAC-RUNNER-MANAGEMENT`) and its shared provider.
+Without that flag the command checks only implementation inputs. The check follows the
+starter's explicit inventory expression and module arguments through
+the Proxmox NIC and cloud-init IPv4 inputs. It rejects a conflicting address or guest tag on an
+SDN lookup. Provider-supplied prefixes and gateways need a resolved plan. DHCP needs a lease
+and route check. For site overrides, compare effective Ansible variables, the plan and the
+actual NIC, address and route before accepting the attachment.
 
 ## Edge boot disk
 

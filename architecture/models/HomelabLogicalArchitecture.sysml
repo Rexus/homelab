@@ -69,6 +69,14 @@ package HomelabLogicalArchitecture {
     part def HardwarePlatform specializes PlatformLogicalArchitecture::EquipmentPlatform;
     part def ExternalClients;
     part def Administrator;
+    part def ServiceOwner specializes Administrator {
+        doc /* Administers an authorized workload scope. A capacity request conveys no
+            ownership of the hosting fabric, trust roots or another team's state. */
+    }
+    part def ExternalProvider {
+        doc /* Optional integration outside the organization. Selection requires agreed
+            data custody, access, recovery, loss behavior and exit responsibilities. */
+    }
     part def SoftwarePublisher;
     part def ManagementComputer specializes PlatformLogicalArchitecture::BootstrapExecutionHost;
 
@@ -194,10 +202,14 @@ package HomelabLogicalArchitecture {
     part <'HL-CONTEXT'> context {
         part <'HL-SYSTEM'> homelab : ThreeHostBaseline::System;
         ref part <'HL-CLIENTS'> Clients : ExternalClients;
+        ref part <'HL-SERVICE-OWNERS'> 'Service owners' : ServiceOwner;
+        ref part <'HL-OPTIONAL-PROVIDER'> 'Optional external provider'[0..*] : ExternalProvider;
         ref part <'HL-ADMIN'> Administrators : Administrator;
         ref part <'HL-PUBLISHER'> 'Software publishers' : SoftwarePublisher;
         ref part <'HL-MANAGEMENT'> 'Management computer' : ManagementComputer;
         dependency <'HL-CLIENT-USE'> 'Consumes services' from Clients to homelab;
+        dependency <'HL-SCOPED-CAPACITY'> 'Requests capacity' from 'Service owners' to homelab;
+        dependency <'HL-EXTERNAL-CONTRACT'> 'Selected contract' from homelab to 'Optional external provider';
         dependency <'HL-ADMIN-USE'> 'Administers' from Administrators to homelab;
         dependency <'HL-SOURCE-USE'> 'Acquires software from'
             from homelab to 'Software publishers';

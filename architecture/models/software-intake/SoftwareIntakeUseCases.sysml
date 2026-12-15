@@ -20,8 +20,9 @@ package SoftwareIntakeUseCases {
             attribute :>> contentVerified = true;
         }
         ref action <'HL-SC-HTTP-HIT'> httpHit : SoftwareIntakeFunctionalArchitecture::HttpRetrieval {
-            doc /* Eligible fresh cache hit: no new source request; the same admission
-                and client authenticity obligation still applies. */
+            doc /* A second service requests the same representation while it is fresh
+                and shareable. Admit the new request independently, return the stored
+                response without an upstream request and verify it at the second client. */
             attribute :>> admitted = true;
             attribute :>> eligibleFreshResponse = true;
             attribute :>> responseDelivered = true;
@@ -94,6 +95,8 @@ package SoftwareIntakeUseCases {
         HomelabSystemSpecification::maintainSoftware;
     dependency <'HL-INTAKE-RETRIEVAL-GUARDRAIL'> from retrieveAndVerify to
         SoftwareIntakeRequirements::admittedRequests;
+    dependency <'HL-INTAKE-RETRIEVAL-REUSE'> 'Conserve upstream bandwidth'
+        from retrieveAndVerify to SoftwareIntakeRequirements::avoidRepeatDownload;
     dependency <'HL-BOOTSTRAP-CONNECT-SCENARIO'> from cloneRepositoryOverHttps to
         retrieveAndVerify::httpsAllowed;
 

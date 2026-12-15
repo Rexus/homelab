@@ -73,11 +73,11 @@ package PodmanRunnerVmRealization {
                 push does not advance release, target deployment or Tier 0 template authority. */
         }
         ref part <'HL-BUILD-PODMAN-DELIVERY-NETWORK'> 'Delivery edge network' : GuestNetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'Delivery edge' {
+            PlatformNetworkArchitecture::'Platform network plan'.'Edge / DMZ'.'Delivery edge' {
             port guests : GuestNetworkLink :>> GuestNetworkSegment::guests;
         }
         ref part <'HL-BUILD-PODMAN-APP-NETWORK'> 'Application services network' : GuestNetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'Application services' {
+            PlatformNetworkArchitecture::'Platform network plan'.'Services'.'Application services' {
             doc /* The documented reference places allowed source and registry listeners
                 here. The exact deployed listener, route and firewall evidence are site facts. */
         }

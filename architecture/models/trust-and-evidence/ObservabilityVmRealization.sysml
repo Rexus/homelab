@@ -119,7 +119,7 @@ package ObservabilityVmRealization {
     part def DedicatedObservabilityReference;
     part <'HL-OBS-VM-REFERENCE'> 'Dedicated observability VMs' : DedicatedObservabilityReference {
         ref part <'HL-OBS-VM-NETWORK'> 'Observability network' : GuestNetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'Observability backends' {
+            PlatformNetworkArchitecture::'Platform network plan'.'Services'.'Observability backends' {
             port guests : GuestNetworkLink :>> GuestNetworkSegment::guests;
         }
         ref part <'HL-OBS-VM-SDN'> 'Prepared SDN attachment' : PreparedSdnGuestAttachment =

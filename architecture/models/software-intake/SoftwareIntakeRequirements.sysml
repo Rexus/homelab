@@ -1,8 +1,7 @@
 package SoftwareIntakeRequirements {
-    doc /* Four recovered guardrails from f69366a SoftwareIntakeLogicalDesign.sysml
-        (REQ-policy, REQ-integrity, REQ-custody, REQ-egress). They retain intended obligations,
-        not historical satisfaction assertions or test verdicts. Current implementation sources
-        below support bounded repository observations; no deployed fulfillment is asserted. */
+    doc /* The owner added a bandwidth obligation to the four guardrails recovered from
+        f69366a SoftwareIntakeLogicalDesign.sysml (REQ-policy, REQ-integrity, REQ-custody,
+        REQ-egress). The source observations below establish no deployed fulfillment. */
 
     requirement <'HL-REQ-INTAKE-ADMISSION'> admittedRequests : SYSMOD::ExtendedRequirement {
         subject proxy : SoftwareIntakeLogicalArchitecture::PolicyProxy;
@@ -15,6 +14,22 @@ package SoftwareIntakeRequirements {
             tier-2/ansible/roles/cache_proxy/templates/squid.conf.j2 ACL order and preflight.yml
             scoped networks/domains. Tests: test_tier_cache_policy.py denial and warm-cache
             variants. Tests were not executed as part of this semantic capture. */
+    }
+    requirement <'HL-REQ-INTAKE-REUSE'> avoidRepeatDownload : SYSMOD::ExtendedRequirement {
+        subject proxy : SoftwareIntakeLogicalArchitecture::PolicyProxy;
+        frame HomelabConcept::operationalNeeds;
+        require constraint {
+            doc /* When an admitted HTTP GET matches a fresh response available for shared
+                reuse without revalidation, the policy proxy shall return that representation
+                without another upstream request. */
+        }
+        doc Rationale /* Owner direction, 2026-12-13. Repeated downloads by different hosts
+            compete for limited Internet bandwidth. The November SC-http-hit scenario supplies
+            an observable criterion. There is no agreed site traffic or cache hit-rate target. */
+        doc Scope /* Match the requested representation, including any Vary fields. Respect
+            request and response cache directives. A private, expired, evicted or differently
+            keyed response cannot qualify. CONNECT stays opaque. Clients still verify each
+            artifact before use. The proxy does not hold the recovery copy. */
     }
     requirement <'HL-REQ-INTAKE-INTEGRITY'> consumerVerification : SYSMOD::ExtendedRequirement {
         subject client : SoftwareIntakeLogicalArchitecture::UpdateClient;
@@ -60,6 +75,7 @@ package SoftwareIntakeRequirements {
         HomelabLogicalArchitecture::context.homelab.'Shared platform'.'Network enforcement';
 
     dependency <'HL-INTAKE-PROXY-OBLIGATION'> 'Admit before cache or source' from 'Policy proxy' to admittedRequests;
+    dependency <'HL-INTAKE-REUSE-OBLIGATION'> 'Avoid repeat downloads' from 'Policy proxy' to avoidRepeatDownload;
     dependency <'HL-INTAKE-CLIENT-OBLIGATION'> 'Verify source and publisher' from 'Update client' to consumerVerification;
     dependency <'HL-INTAKE-CACHE-OBLIGATION'> 'Recover without cached data' from 'Disposable cache' to independentRecovery;
     dependency <'HL-INTAKE-EGRESS-OBLIGATION'> 'Use approved egress' from 'Update client' to noBypass;

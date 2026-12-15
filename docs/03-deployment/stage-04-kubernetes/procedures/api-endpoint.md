@@ -23,7 +23,7 @@ and select **Private Control Kubernetes API Endpoint**.
 
 [![Separate physical gateway placements and the private VIP single-owner recovery check](../../../../architecture/generated/platform/PrivateApiGatewayBacking.svg)](../../../../architecture/generated/platform/PrivateApiGatewayBacking.svg)
 
-*Both Linux gateways use the management network and start on the separate example hosts. After losing
+**Design view:** *Both Linux gateways use the management network and start on the separate example hosts. After losing
 an active gateway, the surviving peer must hold the same VIP and serve new authenticated API requests.
 After both gateways return, verify one owner again. Inspect actual host separation, API readiness and
 backend quorum before accepting the endpoint.*

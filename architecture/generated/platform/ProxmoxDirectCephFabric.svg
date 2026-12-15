@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1800 800" role="img" aria-labelledby="title" data-view-id="proxmox-direct-ceph-fabric">
 <title id="title">Shared Platform | Optional direct Ceph storage fabric</title>
-<metadata>renderer=skyview-svg-12; source-sha256=a4e3f6005a8fe93d51b25b43ad64194122a5d476eb1055a83310d867d1f42720; view-sha256=564fb193bae4bfbd4dc792177d76058f53c4cb8a27a8483866e5441498d9cda8</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=f748c0ff0b134c9ab2afcbc61c1849566dd28e7fdc71c2616d9758336e1fc418; view-sha256=564fb193bae4bfbd4dc792177d76058f53c4cb8a27a8483866e5441498d9cda8</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

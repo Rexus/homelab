@@ -129,12 +129,12 @@ package ControlKaasTalosReference {
         from 'Starter Proxmox datastore'
         to HomelabLogicalArchitecture::context::homelab::Hardware::'Storage devices';
     dependency <'HL-TALOS-CONTROL-NETWORK-PROVIDER'> 'Uses Proxmox guest attachment'
-        from PlatformNetworkArchitecture::'Platform network plan'::'Control cluster'
+        from PlatformNetworkArchitecture::'Platform network plan'::'Control'::'Control cluster'
         to PlatformProductArchitecture::virtualization::'Guest attachment';
 
     part def StarterSignedTalosVm specializes SignedTalosControlPlaneVm {
         attribute exampleProxmoxNodeName : String;
-        ref part :>> 'Control cluster network' = PlatformNetworkArchitecture::'Platform network plan'.'Control cluster';
+        ref part :>> 'Control cluster network' = PlatformNetworkArchitecture::'Platform network plan'.'Control'.'Control cluster';
         ref part :>> 'Live datastore · shared' = 'Starter Proxmox datastore';
         ref item :>> 'Approved Talos ISO and installer' = signedInstallInputs;
     }

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1720 910" role="img" aria-labelledby="title" data-view-id="vault-dedicated-vm-runtime">
 <title id="title">Vault | Dedicated VM runtime</title>
-<metadata>renderer=skyview-svg-12; source-sha256=e64127e8719231549faa7c6555c66b9105e552d389feafd470cad3236b73117f; view-sha256=895231fd67febedf4ca86c0d663bd10f14f60cd85b7a4b77fecfc798b3f0ac9f</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=a17837a1b453897de3511ecbcc2649ef999952cf2dd4ff2cb2f09428cf8261fd; view-sha256=895231fd67febedf4ca86c0d663bd10f14f60cd85b7a4b77fecfc798b3f0ac9f</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

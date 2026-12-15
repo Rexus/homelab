@@ -1,4 +1,52 @@
 package HomelabSystemSpecification {
+    use case <'HL-UC-REBUILD-TIER'> rebuildHigherTier : SYSMOD::SystemUseCase {
+        subject system : HomelabLogicalArchitecture::Homelab;
+        actor administrator : HomelabLogicalArchitecture::Administrator =
+            HomelabLogicalArchitecture::context.Administrators;
+        doc Goal /* Contain and rebuild a compromised Tier 2 while Tier 0 and Tier 1
+            continue to serve their own consumers. Apply the same rule to Tier 0 when
+            both higher tiers are unavailable. */
+        doc Scenario /* Withdraw the suspect tier's access. Check lower-tier service,
+            management and startup paths with independent inputs. Defer optional new
+            acquisitions. Rebuild only the authorized scope from accepted sources and
+            grant access again only after admission and service checks succeed. */
+        doc Refusal /* Missing independent trust, custody, recovery material or authority
+            blocks the affected action. Never grant a bypass or recreate lower-tier state. */
+    }
+    requirement <'HL-REQ-TIER-INDEPENDENCE'> lowerTierOperation : SYSMOD::ExtendedRequirement {
+        subject system : HomelabLogicalArchitecture::Homelab;
+        frame HomelabConcept::operationalNeeds;
+        require constraint {
+            doc /* When all higher tiers are unavailable, Homelab shall sustain the accepted
+                operating functions of each commissioned service in the lower tier, including
+                startup and administration, without a required input from a higher tier. */
+        }
+        doc Scope /* Owner direction, 2026-12-13. Evaluate Tier 0 without 1 and 2, and Tier 1
+            without 2. A controlled, deferrable update may cross tiers. Services, state,
+            credentials and tools needed to keep operating or start again cannot depend on it.
+            Independent restoration has separate requirements and tests. */
+    }
+    dependency <'HL-REBUILD-OPERATION'> from rebuildHigherTier to lowerTierOperation;
+    dependency <'HL-REBUILD-FOUNDATION'> from rebuildHigherTier to HomelabRecoveryRequirements::tier0Recovery;
+    dependency <'HL-REBUILD-SHARED'> from rebuildHigherTier to HomelabRecoveryRequirements::tier1Recovery;
+    dependency <'HL-REBUILD-STATE'> from rebuildHigherTier to changeStateCustody;
+    dependency <'HL-REBUILD-AUTHORITY'> from rebuildHigherTier to changeAuthority;
+    dependency <'HL-REBUILD-SUPPLY'> from rebuildHigherTier to maintainSoftware;
+    dependency <'HL-REBUILD-CUSTODY'> from rebuildHigherTier
+        to HomelabLogicalArchitecture::Homelab::'Offline custody';
+
+    requirement <'HL-REQ-SOLUTION-RIGHTS'> solutionUseRights : SYSMOD::ExtendedRequirement {
+        subject project : SYSMOD::Project = HomelabProject::project;
+        frame HomelabConcept::stakeholderNeeds;
+        require constraint {
+            doc /* For each required capability in the reference solution, the project shall
+                select a realization whose required features a small business can lawfully
+                operate without a mandatory licence or subscription fee. */
+        }
+        doc Selection /* Owner direction, 2026-12-13. Prefer permissive open source such as MIT.
+            Evaluate editions and dependencies together. Separate optional support and operating
+            costs. Reassess on a version, licence, feature, scale or substitution change. */
+    }
     use case <'HL-UC-HOST-LOSS'> continueAfterHostLoss : SYSMOD::SystemUseCase {
         subject system : HomelabLogicalArchitecture::Homelab;
         actor administrator : HomelabLogicalArchitecture::Administrator;

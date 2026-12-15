@@ -1,4 +1,23 @@
 package HomelabViews {
+    viewpoint def <'HL-VP-PRIVATE-BOUNDARY'> PrivateCloudBoundaryViewpoint {
+        doc /* Service owner concern. Which scoped user and capacity requests enter one
+            organization's platform and which integrations remain optional outside it? */
+    }
+    viewpoint privateCloudBoundaryViewpoint : PrivateCloudBoundaryViewpoint;
+    view <'HL-VIEW-PRIVATE-BOUNDARY'> privateCloudBoundary {
+        satisfy privateCloudBoundaryViewpoint;
+        expose HomelabLogicalArchitecture::context;
+        expose HomelabLogicalArchitecture::Homelab;
+    }
+    viewpoint def <'HL-VP-INTAKE-INCREMENTS'> IntakeCommissioningViewpoint {
+        doc /* Installer concern. At what handoff can the operator return to Stage 1
+            intake and add a trusted publication worker? Successful selected path only. */
+    }
+    viewpoint intakeCommissioningViewpoint : IntakeCommissioningViewpoint;
+    view <'HL-VIEW-INTAKE-INCREMENTS'> intakeCommissioning {
+        satisfy intakeCommissioningViewpoint;
+        expose HomelabDeploymentLifecycle::CommissionVerifiedIntake;
+    }
     viewpoint def <'HL-VP-CONTEXT'> SystemContextViewpoint {
         doc /* Owner/operator concern: what is inside Homelab and which external roles interact
             with it? Black-box system context; dependency labels retain their exact meaning. */
@@ -409,11 +428,11 @@ package HomelabViews {
         expose PlatformNetworkArchitecture::'runner-1 / Podman option';
         expose PlatformNetworkArchitecture::'Services KaaS node interfaces';
         expose PlatformNetworkArchitecture::'Control KaaS node interfaces';
-        expose PlatformNetworkArchitecture::'Platform network plan'::'External edge';
-        expose PlatformNetworkArchitecture::'Platform network plan'::'Delivery edge';
-        expose PlatformNetworkArchitecture::'Platform network plan'::'Application services';
-        expose PlatformNetworkArchitecture::'Platform network plan'::'Lab environments';
-        expose PlatformNetworkArchitecture::'Platform network plan'::'Control cluster';
+        expose PlatformNetworkArchitecture::'Platform network plan'::'Edge / DMZ'::'External edge';
+        expose PlatformNetworkArchitecture::'Platform network plan'::'Edge / DMZ'::'Delivery edge';
+        expose PlatformNetworkArchitecture::'Platform network plan'::'Services'::'Application services';
+        expose PlatformNetworkArchitecture::'Platform network plan'::'Services'::'Lab environments';
+        expose PlatformNetworkArchitecture::'Platform network plan'::'Control'::'Control cluster';
     }
     viewpoint def <'HL-VP-CACHE-GUEST-REALIZATION'> CacheGuestRealizationViewpoint {
         doc /* How does a selected Stage 1 cache guest use its Linux template, guest disks,
@@ -426,7 +445,7 @@ package HomelabViews {
         expose SoftwareIntakeProductArchitecture::referenceExample;
     }
     viewpoint def <'HL-VP-SOFTWARE-INTAKE-OBLIGATIONS'> SoftwareIntakeObligationsViewpoint {
-        doc /* Which intake and platform roles own the accepted retrieval, integrity, recovery and egress obligations? */
+        doc /* Which roles own admission, response reuse, integrity, independent recovery and egress? */
     }
     viewpoint softwareIntakeObligationsViewpoint : SoftwareIntakeObligationsViewpoint;
     view <'HL-VIEW-SOFTWARE-INTAKE-OBLIGATIONS'> softwareIntakeObligations {
@@ -807,7 +826,7 @@ package HomelabViews {
         expose IndependentOperationsProductArchitecture::'Independent monitoring placement reference';
         expose IndependentOperationsProductArchitecture::'Protected logging reference path'::'log-1';
         expose PlatformNetworkArchitecture::'Control KaaS node interfaces';
-        expose PlatformNetworkArchitecture::'Platform network plan'::'Control cluster';
+        expose PlatformNetworkArchitecture::'Platform network plan'::'Control'::'Control cluster';
     }
 
 

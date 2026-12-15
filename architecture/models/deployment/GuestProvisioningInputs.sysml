@@ -145,7 +145,7 @@ package GuestProvisioningInputs {
         ref part <'HL-GUEST-INPUTS-LOCAL-DISK'> 'Proxmox local guest disks' : LocalGuestDiskService =
             PlatformProductArchitecture::virtualization.'Local guest disks';
         ref part <'HL-GUEST-INPUTS-NETWORK'> 'Application services guide network' : GuestNetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'Application services' {
+            PlatformNetworkArchitecture::'Platform network plan'.'Services'.'Application services' {
             port guests : GuestNetworkLink :>> GuestNetworkSegment::guests;
         }
         item <'HL-GUEST-LINUX-STATE'> 'Original tier and environment state' : LinuxDeploymentStateBinding;

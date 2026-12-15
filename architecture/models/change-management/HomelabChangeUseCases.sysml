@@ -7,7 +7,8 @@ package HomelabChangeUseCases {
 
     use case <'HL-UC-CAPACITY'> changeDesiredCapacity : SYSMOD::SystemUseCase {
         subject system : HomelabLogicalArchitecture::Homelab;
-        actor workloadOwner : HomelabLogicalArchitecture::Administrator;
+        actor workloadOwner : HomelabLogicalArchitecture::ServiceOwner =
+            HomelabLogicalArchitecture::context.'Service owners';
         ref action workflow : HomelabChangeFunctionalArchitecture::CapacityChange =
             HomelabChangeFunctionalArchitecture::changeCapacity;
         doc Goal /* Create or resize permitted VM/node capacity from the consuming tier's desired

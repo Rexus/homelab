@@ -57,9 +57,9 @@ package ProxmoxHostNetworkRealization {
     }
     abstract part def HostStorageFabric specializes HostPathTopology {
         ref part storageClients : NetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'Storage clients';
+            PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Storage clients';
         ref part storageReplication : NetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'Storage replication';
+            PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Storage replication';
         doc /* Both Ceph paths must be qualified end to end on every eligible host. The site
             can select a switched or direct-mesh storage topology. An initial guest trunk
             alone does not provide this storage fabric. */
@@ -196,23 +196,23 @@ package ProxmoxHostNetworkRealization {
                 Corosync path if configured. Jumbo frames require end-to-end qualification. */
         }
         ref part <'HL-UNDERLAY-HOST-MANAGEMENT'> 'Host management · UI, API, SSH' : NetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'Host management';
+            PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Host management';
         ref part <'HL-UNDERLAY-GUEST-TRUNK'> 'Guest VLAN trunk' : ProxmoxGuestAttachment =
             PlatformProductArchitecture::virtualization.'Guest attachment' {
             doc /* Direct bridge/VLAN or SDN VNet attachment ultimately uses a prepared local
                 underlay. Exact member networks and protection zones belong to the network plan. */
         }
         ref part 'Example guest networks'[0..*] : NetworkSegment = (
-            PlatformNetworkArchitecture::'Platform network plan'.'Application access',
-            PlatformNetworkArchitecture::'Platform network plan'.'Directory authority',
-            PlatformNetworkArchitecture::'Platform network plan'.'Application services',
-            PlatformNetworkArchitecture::'Platform network plan'.'External edge',
-            PlatformNetworkArchitecture::'Platform network plan'.'Cryptographic services'
+            PlatformNetworkArchitecture::'Platform network plan'.'Services'.'Application access',
+            PlatformNetworkArchitecture::'Platform network plan'.'Control'.'Directory authority',
+            PlatformNetworkArchitecture::'Platform network plan'.'Services'.'Application services',
+            PlatformNetworkArchitecture::'Platform network plan'.'Edge / DMZ'.'External edge',
+            PlatformNetworkArchitecture::'Platform network plan'.'Control'.'Cryptographic services'
         );
         ref part <'HL-UNDERLAY-COROSYNC-PRIMARY'> 'Corosync 1' : NetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'Cluster quorum';
+            PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Cluster quorum';
         part <'HL-UNDERLAY-COROSYNC-SECONDARY'> 'Corosync 2'[0..1] : SecondaryQuorumPath {
-            ref part :>> quorumPurpose = PlatformNetworkArchitecture::'Platform network plan'.'Cluster quorum';
+            ref part :>> quorumPurpose = PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Cluster quorum';
             attribute :>> referenceMtu = 1500;
         }
         ref part <'HL-UNDERLAY-CEPH-PUBLIC'> ceph_public : NetworkSegment :>> HostStorageFabric::storageClients;

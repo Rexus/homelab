@@ -5,7 +5,8 @@ package HomelabConcept {
     part <'HL-OWNER'> owner : SYSMOD::ExtendedStakeholder {
         attribute :>> name = "Homelab owner";
         doc /* Homelab owner, acting as maintainer, architect, operator and learning user.
-            Additional independent stakeholders have not yet been elicited. */
+            One person may initially perform all roles. The organization can delegate
+            service ownership without delegating platform or signing authority. */
     }
     concern <'HL-PROBLEM'> problemStatement : SYSMOD::ExtendedConcern {
         subject existingSystem : BrownfieldSystem = brownfield;
@@ -33,22 +34,30 @@ package HomelabConcept {
         subject system : HomelabLogicalArchitecture::Homelab =
             HomelabLogicalArchitecture::context.homelab;
         stakeholder operatingOwner = owner;
-        doc /* Operate a privately controlled cloud offering reusable runtime and service
-            interfaces for selected applications, development and lab work. Keep infrastructure,
+        doc /* Operate shared IT for one organization, from a demanding home lab or small
+            business to multiple teams using pooled capacity. Provide repeatable provisioning
+            and scoped service interfaces for applications, development and lab work.
+            Administrators can operate the first installation. Full consumer self-service,
+            metering, elastic capacity and enterprise scale are not assumed. Keep infrastructure,
             trust, delivery and consuming workloads under explicit authority and state ownership.
             Selected external services may participate through explicit operating/recovery
             contracts; privately operated does not mean every provider must be installed here. */
         doc SourceStatus /* Source-backed intended purpose: README.md and docs/08-reference/
             capabilities/01-background/README.md, 01-background/01-principles.md and
             03-reference-platform.md, inherited from f69366a and reviewed 2026-12-05.
-            The owner's operator/developer/learning roles are already declared above;
-            additional independent stakeholders and site-specific service scope remain open. */
+            Organization boundary and growth intent clarified by the owner on 2026-12-13.
+            Site-specific service scope, capacity and accepted operating cost remain open. */
     }
     concern <'HL-OPERATIONAL-NEED'> operationalNeeds : SYSMOD::ExtendedConcern {
         subject system : HomelabLogicalArchitecture::Homelab =
             HomelabLogicalArchitecture::context.homelab;
         stakeholder operatingOwner = owner;
+        stakeholder serviceOwner = HomelabLogicalArchitecture::context.'Service owners';
+        stakeholder user = HomelabLogicalArchitecture::context.Clients;
         frame operationalPurpose;
+        doc LimitedBandwidth /* Repeated downloads of the same eligible update compete
+            for a constrained Internet link. Reuse an admitted response when valid.
+            Clients still verify what they consume. No bandwidth target was specified. */
         doc /* Consume and maintain selected services without acquiring infrastructure or trust
             administration. Authorize protected changes at their real credential boundary;
             preserve authoritative state and protected evidence. Recover a service with compatible
@@ -70,6 +79,12 @@ package HomelabConcept {
     }
     dependency <'HL-NEED-ROUTE-ADMISSION'> 'Scoped connection admission'
         from operationalNeeds to HomelabNetworkPolicy::networkAdmission;
+    dependency <'HL-NEED-REUSE'> 'Conserve upstream bandwidth'
+        from operationalNeeds to SoftwareIntakeRequirements::avoidRepeatDownload;
+    dependency <'HL-NEED-CAPACITY'> 'Delegate capacity within the organization'
+        from operationalNeeds to HomelabChangeUseCases::changeDesiredCapacity;
+    dependency <'HL-NEED-SERVICE-USE'> 'Consume a protected service'
+        from operationalNeeds to HomelabServiceAccess::accessPublishedService;
     dependency <'HL-NEED-OPERATION-AUTHORITY'> 'Resource-local access authorization'
         from operationalNeeds to HomelabServiceAccess::serviceAccessBoundary;
     dependency <'HL-NEED-QUALIFIED-EVIDENCE'> 'Scoped Control audit acknowledgment'
@@ -92,6 +107,8 @@ package HomelabConcept {
     }
     dependency <'HL-OPERATIONAL-TIER0'> 'Operating independence objective'
         from operationalObjectives to HomelabSystemSpecification::tier0Independence;
+    dependency <'HL-OPERATIONAL-TIERS'> 'Preserve lower tiers during rebuild'
+        from operationalObjectives to HomelabSystemSpecification::rebuildHigherTier;
     dependency <'HL-OPERATIONAL-RECOVERY'> 'Independent recovery objective'
         from operationalObjectives to HomelabRecoveryRequirements::tier0Recovery;
     dependency <'HL-OPERATIONAL-WRITES'> 'Control durability objective'

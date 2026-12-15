@@ -67,9 +67,9 @@ flowchart TB
 ```
 
 **Design view:** *Figure: The Tier 1 publication VM acquires approved upstream content through the selected Tier 2 cache route. Separate consumers verify and use the accepted public output.*
-[Native publication design](../../../architecture/models/software-intake/SoftwareIntakeProductArchitecture.sysml).
+[Native publication design](../../../architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml).
 
-[![Tier 1 intake-1 with scheduled verified publication, private storage, Nginx and the selected reader](../../../architecture/generated/software-intake/VerifiedSoftwarePublication.svg)](../../../architecture/generated/software-intake/VerifiedSoftwarePublication.svg)
+[![Tier 1 intake-1 with scheduled verified publication, private storage, Nginx and the selected reader](../../../architecture/generated/software-intake/solution/VerifiedSoftwarePublication.svg)](../../../architecture/generated/software-intake/solution/VerifiedSoftwarePublication.svg)
 
 **IaC:** **Figure 1: Verified publication and consumers.** Tier 1 [installer](../../../tier-1/ansible/playbooks/deployment/intake.yml),
 [runtime](../../../tier-1/ansible/roles/software_intake/files/runtime/intake.yml) and
@@ -77,7 +77,7 @@ flowchart TB
 The [intake VM](../../../tier-1/terraform/deployments/intake/terraform.tfvars.example)
 uses `delivery_edge`; the existing [cache VMs](../../../tier-2/terraform/deployments/cache/terraform.tfvars.example)
 use `external_edge`. These remain distinct networks across their tier boundaries.
-The [connected realization](../../../architecture/models/software-intake/SoftwareIntakeProductArchitecture.sysml)
+The [connected realization](../../../architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
 shows the optional Stage 1 Cache VIP route, `intake.service`, the scheduled option,
 Nginx's public read scope and the Tier 0 reader's separate verification responsibility.
 The job aggregates `intake-fetch`, `intake-scan` and root publication. OS storage holds policy,
@@ -85,7 +85,7 @@ TLS and ClamAV definitions, with optional native FreshClam updating them. The se
 shows ordering for acquisition through the proxy and for consumer retrieval.
 Proxmox, selected supply, trust and firewall policy are commissioned prerequisites. Retain local logs
 through commissioning; protected forwarding follows in Stage 3.
-In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/models/software-intake/SoftwareIntakeProductArchitecture.sysml)
+In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
 and select **Stage 2 | Verified software publication**.
 
 <a id="figure-verified-intake-requests"></a>
@@ -313,14 +313,14 @@ UUID mount and growth. Storage links mean attachment.
 The host boundary records local OS/data-disk attachment; it is retained for this storage view only.
 One VM is not HA; its outage pauses both new intake and its publication endpoint.
 
-[![The intake-1 full clone, its Delivery edge NIC and its separately backed OS and data disks](../../../architecture/generated/software-intake/VerifiedPublicationGuestRealization.svg)](../../../architecture/generated/software-intake/VerifiedPublicationGuestRealization.svg)
+[![The intake-1 full clone, its Delivery edge NIC and its separately backed OS and data disks](../../../architecture/generated/software-intake/solution/VerifiedPublicationGuestRealization.svg)](../../../architecture/generated/software-intake/solution/VerifiedPublicationGuestRealization.svg)
 
 **Design view:** *Figure: `intake-1` is a full clone of the approved Linux image. Its one VirtIO NIC
 attaches to Delivery edge. Both the `scsi0` boot disk and `scsi1` data disk use the local datastore
 class. The [Tier 1 starter inputs](../../../tier-1/terraform/deployments/intake/terraform.tfvars.example)
 specify the disk capacities. Ansible checks and mounts the qualified XFS data filesystem at
 `/srv/intake` by UUID. The actual host, datastore, clone source and UUID are site inputs.*
-In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/models/software-intake/SoftwareIntakeProductArchitecture.sysml)
+In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
 and select **Verified Publication | Intake guest and platform backing**.
 
 Provision the worker and attached storage in [Figure 2](#figure-2-intake-worker-and-disks).

@@ -16,7 +16,7 @@ this recipe creates neither another syslog server nor an authoritative archive.
 
 [![Lab workload telemetry placement and separate collector queues](../../../architecture/generated/trust-and-evidence/ObservabilityWorkloadPlacement.svg)](../../../architecture/generated/trust-and-evidence/ObservabilityWorkloadPlacement.svg)
 
-*Figure. In the selected lab-demo namespace, the otel-agent Service selects one eligible Collector per OTLP/gRPC
+**Design view:** *In the selected lab-demo namespace, the otel-agent Service selects one eligible Collector per OTLP/gRPC
 connection. Each admitted submission uses that connection's selected Collector. Each StatefulSet replica mounts its own queue PVC. Metrics
 and application signals use distinct mTLS endpoints at the existing Tier 1 gateway.*
 In SkyView, open [ObservabilityProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/ObservabilityProductArchitecture.sysml)

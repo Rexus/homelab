@@ -3,6 +3,7 @@
 from hashlib import sha256
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 from xml.etree import ElementTree
 import re
@@ -87,6 +88,14 @@ def caption_after(lines, index):
 
 # Last signed reader baseline before the inline figures were removed.
 READER_BASELINE = "4eca4a105297b140ae65e7182c4ee39e6463fbce"
+
+# Only the reviewed M056 slot may use this successor. Keep the original section,
+# visibility and ordering checks for both original figures and their successors.
+REPLACEMENTS = {
+    ("docs/03-deployment/README.md",
+     "mermaid:81d386d68650ddf3e4d578c9c10f8f7a0f473be87676670527a992c3187e6fdd"):
+        "skyview:deployment/HomelabDeploymentOrder.svg",
+}
 
 RECOVERED_SLOTS = (
     ("docs/08-reference/capabilities/10-delivery/01-artifact-supply.md",
@@ -178,11 +187,15 @@ def figure_slots(path, text):
             target = (path.parent / unquote(url)).resolve()
             if target.is_relative_to(ROOT / "docs"):
                 yield "svg:" + target.relative_to(ROOT).as_posix(), all(details), tuple(section)
+            elif target.is_relative_to(GENERATED):
+                key = "skyview:" + target.relative_to(GENERATED).as_posix()
+                if key in REPLACEMENTS.values():
+                    yield key, all(details), tuple(section)
 
 
 def check_retained_figures():
     snapshot = subprocess.check_output(
-        ["git", "archive", "--format=zip", READER_BASELINE, "docs"],
+        [os.environ.get("HOMELAB_BUNDLE_GIT", "git"), "archive", "--format=zip", READER_BASELINE, "docs"],
         cwd=ROOT, timeout=90,
     )
     errors = []
@@ -202,6 +215,7 @@ def check_retained_figures():
             retained = list(figure_slots(path, content))
             offset = 0
             for key, visible, section in slots:
+                key = REPLACEMENTS.get((record.filename, key), key)
                 if key.startswith("svg:"):
                     images.add(key.removeprefix("svg:"))
                 found = next((index for index in range(offset, len(retained))

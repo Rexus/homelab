@@ -39,8 +39,8 @@ package SoftwareIntakeFunctionalArchitecture {
         doc /* Recovered HTTP alternatives from f69366a SoftwareIntakeBehavior.sysml.
             Guards describe conditions/observed outcomes, not recorded test passes. An absent
             or expired response needs source access; failed revalidation returns an error,
-            never an expired fallback. A fresh eligible hit can avoid a source request but
-            cannot bypass admission or client authenticity checks. */
+            never an expired fallback. A fresh eligible hit avoids a source request and
+            retains admission and client authenticity checks. */
         attribute admitted : ScalarValues::Boolean;
         attribute eligibleFreshResponse : ScalarValues::Boolean;
         attribute sourceAvailable : ScalarValues::Boolean;
@@ -236,6 +236,9 @@ package SoftwareIntakeFunctionalArchitecture {
     dependency <'HL-INTAKE-CACHE-RESPONSE-BACKING'> 'Reads eligible disposable storage'
         from HttpRetrieval::admission::allowed::cacheChoice::hit::returnFreshResponse
         to HomelabLogicalArchitecture::context::homelab::'Software Intake'::cache;
+    dependency <'HL-HTTP-REUSE'> 'Returns a matching response without source access'
+        from HttpRetrieval::admission::allowed::cacheChoice::hit::returnFreshResponse
+        to SoftwareIntakeRequirements::avoidRepeatDownload;
 
     allocation <'HL-ALLOC-INTAKE-HTTP-CLIENT-VERIFICATION'> allocate
         provideControlledSoftware.chooseTransport.'HTTP retrieval'.admission.allowed.delivery.received.verifyAtClient

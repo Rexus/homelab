@@ -151,6 +151,7 @@ class PublicationTransaction(unittest.TestCase):
 
         with patch.object(self.workflow, 'validate', side_effect=validate), \
              patch.object(self.workflow, 'assess_selected', return_value={'status': assessment}), \
+             patch.object(self.workflow, 'assess_containment', return_value={'status': 'passed'}), \
              patch.object(self.workflow, 'assess_trust_chain', return_value={'status': 'passed'}), \
              patch.object(self.workflow, 'assess_boot_protection', return_value={'status': 'passed'}), \
              patch.object(self.workflow, 'assess_ceph_host_media', return_value={'status': 'passed'}), \
@@ -216,6 +217,7 @@ class PublicationTransaction(unittest.TestCase):
         relative = self.render_source.relative_to(self.root).as_posix()
         self.assertEqual(manifest['sources'][relative], hashlib.sha256(original).hexdigest())
         self.assertEqual(manifest['configurationAssessment']['status'], 'passed')
+        self.assertEqual(manifest['containmentAssessment']['status'], 'passed')
         self.assertEqual(manifest['proxmoxHaAssessment']['status'], 'passed')
         self.assertEqual(manifest['controlAuditReceiptAssessment']['status'], 'passed')
         self.assertEqual(manifest['vaultTransitStartupAssessment']['status'], 'passed')

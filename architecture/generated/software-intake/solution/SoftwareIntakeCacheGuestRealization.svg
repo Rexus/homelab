@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1510 756" role="img" aria-labelledby="title" data-view-id="cache-guest-realization">
 <title id="title">Stage 1 | Cache guest realization</title>
-<metadata>renderer=skyview-svg-12; source-sha256=99c129e43dcb6d3337344b834e3a0478942e29ec79722a1be9c1010bb9df858d; view-sha256=df479ff45b49eb41c5039678848555d755c872f07d61e1c9154cb1a9c77873c1</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=90799dd3a0544a15342678d2ae70aef2a0822c067b82e5d5f45e07296c5c994b; view-sha256=df479ff45b49eb41c5039678848555d755c872f07d61e1c9154cb1a9c77873c1</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

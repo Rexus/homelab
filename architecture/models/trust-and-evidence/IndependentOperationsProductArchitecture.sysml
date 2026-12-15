@@ -211,12 +211,12 @@ package IndependentOperationsProductArchitecture {
             part <'HL-OPS-MONITOR-BOOT-DISK'> 'scsi0 · OS and local history' : VirtualGuestDisk
                 :>> LinuxVirtualGuest::bootDisk;
             ref part :>> ManagedMonitoringVm::managementNetwork =
-                PlatformNetworkArchitecture::'Platform network plan'.'Host management';
+                PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Host management';
         }
         ref part <'HL-OPS-MONITOR-EXISTING'> 'Accepted existing host'[0..1]
             : AcceptedExistingMonitoringHost subsets placement;
         ref part <'HL-OPS-MONITOR-MGMT'> 'Management guest attachment' : GuestNetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'Host management' {
+            PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Host management' {
             port guests : GuestNetworkLink :>> GuestNetworkSegment::guests;
         }
         ref part <'HL-OPS-MONITOR-PROXMOX'> 'Proxmox virtual execution' : ProxmoxVirtualization =
@@ -281,7 +281,7 @@ package IndependentOperationsProductArchitecture {
         }
         item <'HL-OPS-LOG-TEMPLATE'> 'Approved EL10 clone source' : ApprovedLinuxGuestTemplate;
         ref part <'HL-OPS-LOG-NETWORK'> 'Management guest attachment' : GuestNetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'Host management' {
+            PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Host management' {
             port guests : GuestNetworkLink :>> GuestNetworkSegment::guests;
         }
         ref part <'HL-OPS-LOG-HOSTING'> 'Proxmox virtual execution' : ProxmoxVirtualization =

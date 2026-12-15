@@ -14,6 +14,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts/skyview"))
 from selected_configurations import assess_selected
+from workflow import PART_OWNERS, VIEW_INPUTS, assess_containment
 
 NATIVE = sys.platform == "linux" and all(os.environ.get(key) for key in
                                        ("SKYVIEW_BIN", "SKYVIEW_SYSML_HOME", "SKYVIEW_NATIVE_ADAPTER"))
@@ -48,11 +49,11 @@ class SelectedConfigurationAssessment(unittest.TestCase):
             target.write_bytes(data)
         return models
 
-    def assess(self, models, name, **options):
+    def assess(self, models, name, *, part_owners=(), **options):
         args = SimpleNamespace(skyview=os.environ["SKYVIEW_BIN"], toolchain=os.environ["SKYVIEW_SYSML_HOME"],
                                adapter=os.environ["SKYVIEW_NATIVE_ADAPTER"], models=models,
                                report=self.evidence / (name + ".json"), **options)
-        return assess_selected(args)
+        return assess_selected(args, part_owners=part_owners)
 
     def replace_one(self, path, before, after):
         text = path.read_text()
@@ -66,6 +67,11 @@ class SelectedConfigurationAssessment(unittest.TestCase):
         self.assertEqual(summary["unselectedFields"], ["ceph.osdCountsByHost", "control.workerCount", "lab.workerCount", "services.workerCount"])
         self.assertEqual(summary["placementConsistency"]["collectionSizes"]["physical"], 3)
         self.assertEqual(summary["placementConsistency"]["observedVoterVectors"]["lab"], [1, 1, 1])
+        self.assertEqual(summary["selectedParameters"]["postgresMemberCount"], [3])
+        for database in ("identityDatabase", "inventoryDatabase"):
+            for subject in (database, database + "Logical"):
+                self.assertEqual(summary["selectedParameters"][subject + ".memberCount"], [3])
+                self.assertEqual(summary["placementConsistency"]["collectionSizes"][subject], 3)
 
     def test_01_native_twenty_host_profile_and_declared_multiplicity_bindings(self):
         models = self.project("twenty")
@@ -172,6 +178,49 @@ class SelectedConfigurationAssessment(unittest.TestCase):
         self.assertTrue(all(summary["nativeOutcomes"].values()))
         report = json.loads((self.evidence / "wrong-context.json").read_bytes())
         self.assertIn("Stateful allocation does not target selected Control membership", report["error"])
+
+    def test_08_postgres_count_cannot_diverge_from_actual_membership(self):
+        models = self.project("wrong-postgres-count")
+        self.replace_one(models / "configurations/ThreeHostBaseline.sysml",
+                         "attribute postgresMemberCount : ScalarValues::Integer = 3;",
+                         "attribute postgresMemberCount : ScalarValues::Integer = 5;")
+        summary = self.assess(models, "wrong-postgres-count")
+        self.assertEqual(summary["status"], "failed")
+        self.assertEqual(summary["selectedParameters"]["identityDatabase.memberCount"], [5])
+        report = json.loads((self.evidence / "wrong-postgres-count.json").read_bytes())
+        self.assertIn("Database membership/count mismatch", report["error"])
+
+    def test_09_native_ownership_and_selection_are_independent(self):
+        layouts = {VIEW_INPUTS[name][1] for name in ("controlled-proxy-pair", "platform-reference-network-plan",
+                                                     "guest-attachment-variants")}
+        models = self.project("containment")
+        summary = self.assess(models, "containment", part_owners=PART_OWNERS)
+        self.assertEqual(summary["status"], "passed")
+        parts = summary["ownedParts"]
+        views = [view for path in layouts for view in json.loads(path.read_bytes())["views"]]
+        observed = assess_containment(parts, views)
+        self.assertEqual(observed["status"], "passed")
+        self.assertEqual((observed["networks"], observed["vnets"]), (17, 10))
+        for name, child, replacement in (("controlled-proxy-pair", "HL-PRODUCT-SQUID-1", "cache-services"),
+                                         ("cache-guest-realization", "HL-CACHE-1-NIC", "HL-CACHE-1-OS"),
+                                         ("guest-attachment-variants", "HL-SDN-EDGE-VNET", "HL-PROXMOX-REFERENCE-SDN-CONTROL"),
+                                         ("platform-reference-attachments", "HL-NET-EXTERNAL-EDGE", "tier2")):
+            with self.subTest(view=name):
+                view = next(v for v in views if v["id"] == name)
+                node = next(n for n in view["nodes"] if n["element"] == child)
+                node["parent"] = replacement
+                with self.assertRaisesRegex(RuntimeError, "inside its native owner"):
+                    assess_containment(parts, views)
+                node["parent"] = parts[child]["owner"]
+
+        # Keep the original selectors, names and nesting. Only the native ownership changes.
+        original = "part <'HL-PRODUCT-SQUID-1'> Squid"
+        self.replace_one(models / "software-intake/solution/SoftwareIntakeProductArchitecture.sysml",
+                         original, "ref " + original)
+        changed = self.assess(models, "containment-reference", part_owners=PART_OWNERS)
+        self.assertEqual(changed["status"], "passed")
+        with self.assertRaisesRegex(RuntimeError, "Expected native composite part HL-PRODUCT-SQUID-1"):
+            assess_containment(changed["ownedParts"], views)
 
 
 if __name__ == "__main__":

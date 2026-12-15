@@ -40,14 +40,17 @@ does not restate requirement text or maintain a separate trace inventory.
 | Native scope | Requirement source | Assessment source | Current evidence |
 | --- | --- | --- | --- |
 | Operating independence | [System specification](../../architecture/models/HomelabSystemSpecification.sysml) | [Homelab cases](../../architecture/models/resilience/HomelabVerificationCases.sysml), including `HL-VC-TIER0-INDEPENDENCE` | Not executed; site Identity probes and loss window unresolved |
+| Lower-tier operation, `HL-REQ-TIER-INDEPENDENCE` | [Rebuild scenario](../../architecture/models/HomelabSystemSpecification.sysml) | [HL-VC-TIER-INDEPENDENCE](../../architecture/models/resilience/HomelabVerificationCases.sysml) | Planned. Check use, startup and administration for Tier 0 without 1 and 2, and Tier 1 without 2. Agree service probes and observation windows first. |
+| Commercial use, `HL-REQ-SOLUTION-RIGHTS` | [Selection criterion](../../architecture/models/HomelabSystemSpecification.sysml) | [HL-VC-SOLUTION-RIGHTS](../../architecture/models/resilience/HomelabVerificationCases.sysml) | Open. Review the required features, edition, dependencies, use limits and terms for each selected version. Recheck on substitution or growth. |
 | Tier recovery | [Recovery requirements](../../architecture/models/resilience/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/models/resilience/HomelabRecoveryVerificationCases.sysml), `HL-VC-TIER0-RECOVERY` and `HL-VC-TIER1-RECOVERY` | Not executed; commissioned subjects, independent inputs and accepted recovery procedures remain unqualified |
 | Control write durability, `HL-REQ-CONTROL-WRITES` | [Recovery requirements](../../architecture/models/resilience/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/models/resilience/HomelabRecoveryVerificationCases.sysml), `HL-VC-CONTROL-WRITES` | Not executed; complete dataset/success-boundary coverage, durable flushes and safe promotion/fencing remain unqualified |
 | Independent receipt for audit-required Control writes, `HL-REQ-CONTROL-AUDIT-RECEIPT` | [Recovery requirements](../../architecture/models/resilience/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/models/resilience/HomelabRecoveryVerificationCases.sysml), `HL-VC-CONTROL-AUDIT-RECEIPT` | Planned; observe the durable state, corresponding independent logging receipt and subsequent client success across host loss, retries and recovery |
 | KaaS host loss, `HL-REQ-KAAS-HOST-LOSS` | [Recovery requirements](../../architecture/models/resilience/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/models/resilience/HomelabRecoveryVerificationCases.sysml), `HL-VC-KAAS-HOST-LOSS` | Not executed; placement, endpoints, surviving capacity and numeric timing acceptance remain open |
 | Control/Lab independence, `HL-REQ-CONTROL-LAB-INDEPENDENCE` | [Recovery requirements](../../architecture/models/resilience/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/models/resilience/HomelabRecoveryVerificationCases.sysml), `HL-VC-CONTROL-LAB-LOSS` | Not executed; commissioned Control probes and independent startup/recovery inputs remain unqualified |
-| Recovered intake guardrails | [Intake requirements](../../architecture/models/software-intake/SoftwareIntakeRequirements.sysml) | [Intake cases](../../architecture/models/software-intake/SoftwareIntakeVerificationCases.sysml) | No fresh runtime assessment; isolated fixtures are candidate bindings, while deployed egress, custody and successful TLS routes need separate evidence |
+| Avoid repeated downloads, `HL-REQ-INTAKE-REUSE` | [Intake requirements](../../architecture/models/software-intake/SoftwareIntakeRequirements.sysml) | [HL-VC-INTAKE-HIT](../../architecture/models/software-intake/SoftwareIntakeVerificationCases.sysml) | [Isolated Squid check](../../tests/test_tier_cache_policy.py) passed for eligible HTTP variants on one member. Site savings remain unmeasured. |
+| Other intake guardrails | [Intake requirements](../../architecture/models/software-intake/SoftwareIntakeRequirements.sysml) | [Intake cases](../../architecture/models/software-intake/SoftwareIntakeVerificationCases.sysml) | Site egress, custody, consumer verification and successful TLS routes need separate evidence. |
 
-All new runtime assessments remain **not executed**. Model capture, source inspection and a native
+Site assessments remain **not executed**. Model capture, source inspection and a native
 verification objective do not establish fulfillment. No migration adds a satisfaction assertion.
 
 Older software-intake assessments belong to the retired model and their original revisions. They
@@ -179,7 +182,15 @@ a timing pass. PostgreSQL/Vault checks alone cannot close coverage of all commis
 the bounded HTTP/CONNECT activities in the [functional model](../../architecture/models/software-intake/SoftwareIntakeFunctionalArchitecture.sysml).
 They describe intended branches and expected observations, not executed action performances or a simulation result.
 
-The native cases `HL-VC-INTAKE-MISS`, `HL-VC-INTAKE-HIT`, `HL-VC-INTAKE-FAILURE` and
+`HL-VC-INTAKE-HIT` verifies `HL-REQ-INTAKE-REUSE`. On 2026-12-13, the source and generated
+policies passed the [offline proxy tests](../../tests/test_tier_cache_policy.py) with Squid 6.10
+and ansible-core 2.16.14. Two clients requested two representations keyed by `Vary: X-Architecture`.
+Each eligible representation reached the origin once. Disabling storage in an isolated negative
+control caused an extra fetch and the check failed as expected. This covers one member, fresh
+shareable HTTP responses and a controlled origin. Opaque tunnels and site throughput are outside
+the measured scope.
+
+The native cases `HL-VC-INTAKE-MISS`, `HL-VC-INTAKE-FAILURE` and
 `HL-VC-INTAKE-CONNECT` deliberately assess scenario behavior without a requirement `verify` target.
 Their native dependency links identify the scenarios covered. Do not add a false guardrail trace to
 make those cases appear to verify a different obligation. Successful reuse or CONNECT relay does

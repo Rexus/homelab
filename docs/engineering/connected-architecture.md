@@ -42,17 +42,21 @@ Use the [SkyView link format](../04-development/skyview.md#open-a-saved-diagram-
    [roles and obligations](../../architecture/generated/software-intake/SoftwareIntakeObligations.svg)
    view and its [requirements](../../architecture/models/software-intake/SoftwareIntakeRequirements.sysml)
    identify the guardrails the service, client or independent recovery path must meet.
-3. [The Stage 1 reference pair](../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg)
+3. [The Stage 1 reference pair](../../architecture/generated/software-intake/solution/SoftwareIntakeControlledProxyPair.svg)
    allocates the logical roles to the Cache VIP, Squid and per-guest disks. The
    [deployment guide](../03-deployment/stage-01-software-intake/README.md#figure-1-controlled-proxy-pair)
    identifies the Terraform inputs and Ansible configuration for the selected reference.
-4. Open [cache guest realization](../../architecture/generated/software-intake/SoftwareIntakeCacheGuestRealization.svg)
+4. Open [cache guest realization](../../architecture/generated/software-intake/solution/SoftwareIntakeCacheGuestRealization.svg)
    for the actual `cache-1` reference. Continue to the [platform providers](#shared-platform-and-network-attachment) and
    [physical backing](#physical-backing). VM provision, guest network attachment, operating-system
    and cache storage have distinct providers. The actual host and datastore are site inputs.
 5. The [verification cases](../../architecture/models/software-intake/SoftwareIntakeVerificationCases.sysml)
    identify the independent checks for the accepted obligations. A product allocation alone does
    not establish no-bypass, publisher trust, recovery, or a passing deployment.
+   For limited upstream bandwidth, trace `HL-REQ-INTAKE-REUSE` to `HL-VC-INTAKE-HIT` and the
+   [two-client test](../../tests/test_tier_cache_policy.py). A second permitted request for the
+   same fresh, shareable variant on the same member should cause no further origin fetch.
+   When changing Squid policy, recheck admission, denied requests and representation separation.
 
 ### Public edge and applications
 
@@ -313,6 +317,15 @@ expose only the details needed at that level.
   follows the separate authenticated member paths and independent original-key custody.
 
 ### Shared platform and network attachment
+
+Start at [the network plan](../../architecture/models/platform/networking/PlatformNetworkArchitecture.sysml).
+Each of its four zones owns its network parts. A network can have subnets with a CIDR and an
+optional gateway. The [gateway](../../architecture/models/platform/networking/FoundationNetworkCommissioning.sysml)
+owns policy zones that reference the same scopes. Only routed Fabric traffic needs the corresponding
+gateway path. Check switching and host-local paths at their own enforcement points.
+For a management change, follow Fabric → Host management → the runner NIC and
+[its Terraform and Ansible inputs](implementation-binding.md#ceph-device-backing-and-protected-execution).
+Then follow references back to the other consumers before changing a shared subnet.
 
 [Optional direct Ceph storage fabric](../../architecture/generated/platform/ProxmoxDirectCephFabric.svg)
 follows the three existing host slots through dedicated peer NICs and cables. It traces both

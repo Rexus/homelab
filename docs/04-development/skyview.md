@@ -1,11 +1,19 @@
 # Homelab model in SkyView
 
-Open [SkyView](http://127.0.0.1:8081) in **Default workspace** and choose the current
+Open [SkyView](https://127.0.0.1:8081) in **Default workspace** and choose the current
 **Homelab architecture** import. A review snapshot may have a descriptive suffix in its name.
 The project root contains `architecture/`, `docs/`, `AGENTS.md` and the implementation folders.
 
+If **Diagram view** lists only **Model diagram**, check which project you opened.
+The [review ZIP](../engineering/publication.md#use-skyview) places saved views next to their
+native owners. In a server folder, use **Model scope** and **Containment** to inspect ownership.
+For example, open `platform/networking/PlatformNetworkArchitecture.sysml` and select
+**Platform network plan → Edge / DMZ** to find External edge, Delivery edge and Ordinary clients.
+Open `platform/PlatformProductArchitecture.sysml` and inspect **ProxmoxProtectionAlignedSdnGroups**
+for the optional VNet hierarchy.
+
 1. For **System Overall**, expand **architecture → models**, then **HomelabLogicalArchitecture.sysml → Diagrams**.
-   Choose **Homelab | System overall**. Use **Fit diagram to window** to see all tiers and offline custody.
+   Choose **Homelab | System overall — to-be logical foundation**. Use **Fit diagram to window** to see all tiers and offline custody.
    Double-click **Software Intake** for the logical service boundary or **Trust** for the combined
    boot, service and recovery view. Follow the [connected review map](../engineering/connected-architecture.md#from-system-overall)
    to open other focused views under their owners.
@@ -13,8 +21,8 @@ The project root contains `architecture/`, `docs/`, `AGENTS.md` and the implemen
    use **models → views → HomelabPlacementViews.sysml → Diagrams → Homelab | Three-host placement**.
 3. For [reusable configuration design](../../architecture/generated/HomelabConfigurationDesign.svg),
    use **models → platform → PlatformConfiguration.sysml → Diagrams**.
-4. For the [Stage 1 proxy pair](../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg), use
-   **models → software-intake → SoftwareIntakeProductArchitecture.sysml → Diagrams**.
+4. For the [Stage 1 proxy pair](../../architecture/generated/software-intake/solution/SoftwareIntakeControlledProxyPair.svg), use
+   **models → software-intake → solution → SoftwareIntakeProductArchitecture.sysml → Diagrams**.
    Select **Stage 1 | Software Intake reference deployment**.
 5. For [reusable Software Intake roles](../../architecture/generated/software-intake/SoftwareIntakeLogicalView.svg),
    use **HomelabLogicalArchitecture.sysml → Diagrams → Software Intake | Logical service boundary**.
@@ -30,6 +38,8 @@ Open the **Diagrams** branch of these sources for the additional saved views.
 
 | Saved view | Project file under `architecture/models/` |
 | --- | --- |
+| [Homelab \| One organization and its service boundary](../../architecture/generated/HomelabPrivateCloudBoundary.svg) | `HomelabLogicalArchitecture.sysml` |
+| [Deployment \| Return to Software Intake after trust](../../architecture/generated/deployment/SoftwareIntakeCommissioning.svg) | `deployment/HomelabDeploymentLifecycle.sysml` |
 | [Trust \| Infrastructure issuer roles and obligations](../../architecture/generated/trust/HomelabIssuerObligations.svg) | `HomelabLogicalArchitecture.sysml` |
 | [Shared Platform \| Proxmox switched host networking](../../architecture/generated/platform/ProxmoxSwitchedHostNetworking.svg) | `platform/networking/ProxmoxHostNetworkRealization.sysml` |
 | [Shared Platform \| Ceph OSD backing and physical media](../../architecture/generated/platform/CephOsdPhysicalBacking.svg) | `platform/PlatformProductArchitecture.sysml` |
@@ -50,7 +60,7 @@ Open the **Diagrams** branch of these sources for the additional saved views.
 | [Trust \| Infrastructure PKI chain evidence](../../architecture/generated/trust/HomelabInfrastructureTrustChain.svg) | `trust/HomelabInfrastructureTrustChain.sysml` |
 | [Trust \| Logging certificate enrollment](../../architecture/generated/trust/LoggingCertificateEnrollment.svg) | `trust/HomelabCertificateEnrollment.sysml` |
 | [Software Intake \| Roles and obligations](../../architecture/generated/software-intake/SoftwareIntakeObligations.svg) | `software-intake/SoftwareIntakeRequirements.sysml` |
-| [Stage 1 \| Cache guest realization](../../architecture/generated/software-intake/SoftwareIntakeCacheGuestRealization.svg) | `software-intake/SoftwareIntakeProductArchitecture.sysml` |
+| [Stage 1 \| Cache guest realization](../../architecture/generated/software-intake/solution/SoftwareIntakeCacheGuestRealization.svg) | `software-intake/solution/SoftwareIntakeProductArchitecture.sysml` |
 | [Shared Platform \| Selected network attachments across tiers](../../architecture/generated/platform/PlatformReferenceNetworkAttachments.svg) | `platform/networking/PlatformNetworkArchitecture.sysml` |
 | [Shared Platform \| Reference networks by protection zone](../../architecture/generated/platform/PlatformReferenceNetworkPlan.svg) | `platform/networking/PlatformNetworkArchitecture.sysml` |
 | [Foundation network \| Commissioning and verification order](../../architecture/generated/platform/FoundationNetworkCommissioningOrder.svg) | `platform/networking/FoundationNetworkCommissioning.sysml` |
@@ -90,8 +100,8 @@ Open the **Diagrams** branch of these sources for the additional saved views.
 | [Protected logging \| Checkpoint and backup health](../../architecture/generated/trust-and-evidence/ProtectedLoggingJobHealth.svg) | `trust-and-evidence/ProtectedLoggingJobHealth.sysml` |
 | [Public edge \| Qualify both TLS hops and signature paths](../../architecture/generated/service-access/PublishedTlsQualification.svg) | `service-access/PublishedTlsQualification.sysml` |
 | [Identity \| Optional Windows compatibility](../../architecture/generated/control-services/WindowsIdentityCompatibilityReference.svg) | `control-services/WindowsIdentityCompatibilityReference.sysml` |
-| [Verified software publication](../../architecture/generated/software-intake/VerifiedSoftwarePublication.svg) | `software-intake/SoftwareIntakeProductArchitecture.sysml` |
-| [Verified Publication \| Intake guest and platform backing](../../architecture/generated/software-intake/VerifiedPublicationGuestRealization.svg) | `software-intake/SoftwareIntakeProductArchitecture.sysml` |
+| [Verified software publication](../../architecture/generated/software-intake/solution/VerifiedSoftwarePublication.svg) | `software-intake/solution/SoftwareIntakeProductArchitecture.sysml` |
+| [Verified Publication \| Intake guest and platform backing](../../architecture/generated/software-intake/solution/VerifiedPublicationGuestRealization.svg) | `software-intake/solution/SoftwareIntakeProductArchitecture.sysml` |
 | [Approved artifact delivery](../../architecture/generated/software-delivery/ApprovedArtifactDelivery.svg) | `software-delivery/HomelabArtifactSupply.sysml` |
 | [Software Delivery \| Registry publication and retrieval](../../architecture/generated/software-delivery/ArtifactRegistryAuthority.svg) | `software-delivery/HomelabArtifactSupply.sysml` |
 | [Identity Reference Deployment](../../architecture/generated/control-services/IdentityReferenceDeployment.svg) | `control-services/IdentityProductArchitecture.sysml` |

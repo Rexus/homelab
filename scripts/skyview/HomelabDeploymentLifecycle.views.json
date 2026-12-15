@@ -2,13 +2,167 @@
   "version": 2,
   "views": [
     {
+      "id": "intake-commissioning",
+      "title": "Deployment | Return to Software Intake after trust",
+      "owner": ".",
+      "subject": "HomelabDeploymentLifecycle::CommissionVerifiedIntake",
+      "projection": "action-flow",
+      "presentation": true,
+      "width": 1154,
+      "height": 396,
+      "compartments": {
+        "documentation": "show"
+      },
+      "nodes": [
+        {
+          "element": "HomelabDeploymentLifecycle::CommissionVerifiedIntake::Foundation",
+          "x": 30,
+          "y": 32,
+          "width": 266,
+          "height": 120
+        },
+        {
+          "element": "HomelabDeploymentLifecycle::CommissionVerifiedIntake::Stage 1",
+          "x": 444,
+          "y": 32,
+          "width": 266,
+          "height": 120
+        },
+        {
+          "element": "HomelabDeploymentLifecycle::CommissionVerifiedIntake::Check retrieval",
+          "x": 858,
+          "y": 32,
+          "width": 266,
+          "height": 120
+        },
+        {
+          "element": "HomelabDeploymentLifecycle::CommissionVerifiedIntake::Stage 2",
+          "x": 858,
+          "y": 244,
+          "width": 266,
+          "height": 120
+        },
+        {
+          "element": "HomelabDeploymentLifecycle::CommissionVerifiedIntake::Return to Intake",
+          "x": 444,
+          "y": 244,
+          "width": 266,
+          "height": 120
+        },
+        {
+          "element": "HomelabDeploymentLifecycle::CommissionVerifiedIntake::Check the reader",
+          "x": 30,
+          "y": 244,
+          "width": 266,
+          "height": 120
+        }
+      ],
+      "edges": [
+        {
+          "element": "HomelabDeploymentLifecycle::CommissionVerifiedIntake::enableRoute",
+          "from": "HomelabDeploymentLifecycle::CommissionVerifiedIntake::Foundation",
+          "to": "HomelabDeploymentLifecycle::CommissionVerifiedIntake::Stage 1",
+          "points": [
+            [
+              296,
+              92
+            ],
+            [
+              444,
+              92
+            ]
+          ],
+          "label": [
+            370,
+            80
+          ]
+        },
+        {
+          "element": "HomelabDeploymentLifecycle::CommissionVerifiedIntake::exerciseRoute",
+          "from": "HomelabDeploymentLifecycle::CommissionVerifiedIntake::Stage 1",
+          "to": "HomelabDeploymentLifecycle::CommissionVerifiedIntake::Check retrieval",
+          "points": [
+            [
+              710,
+              92
+            ],
+            [
+              858,
+              92
+            ]
+          ],
+          "label": [
+            784,
+            80
+          ]
+        },
+        {
+          "element": "HomelabDeploymentLifecycle::CommissionVerifiedIntake::establishTrust",
+          "from": "HomelabDeploymentLifecycle::CommissionVerifiedIntake::Check retrieval",
+          "to": "HomelabDeploymentLifecycle::CommissionVerifiedIntake::Stage 2",
+          "points": [
+            [
+              991,
+              152
+            ],
+            [
+              991,
+              244
+            ]
+          ],
+          "label": [
+            896,
+            198
+          ]
+        },
+        {
+          "element": "HomelabDeploymentLifecycle::CommissionVerifiedIntake::extendIntake",
+          "from": "HomelabDeploymentLifecycle::CommissionVerifiedIntake::Stage 2",
+          "to": "HomelabDeploymentLifecycle::CommissionVerifiedIntake::Return to Intake",
+          "points": [
+            [
+              858,
+              304
+            ],
+            [
+              710,
+              304
+            ]
+          ],
+          "label": [
+            784,
+            292
+          ]
+        },
+        {
+          "element": "HomelabDeploymentLifecycle::CommissionVerifiedIntake::confirmDelivery",
+          "from": "HomelabDeploymentLifecycle::CommissionVerifiedIntake::Return to Intake",
+          "to": "HomelabDeploymentLifecycle::CommissionVerifiedIntake::Check the reader",
+          "points": [
+            [
+              444,
+              304
+            ],
+            [
+              296,
+              304
+            ]
+          ],
+          "label": [
+            370,
+            292
+          ]
+        }
+      ]
+    },
+    {
       "id": "deployment-reference-order",
       "title": "Deployment | Reference installation order",
       "owner": ".",
       "subject": "HomelabDeploymentLifecycle::CommissionReferenceInstallation",
       "projection": "action-flow",
       "presentation": true,
-      "width": 895,
+      "width": 1185,
       "height": 606,
       "compartments": {
         "documentation": "show"
@@ -23,28 +177,28 @@
         },
         {
           "element": "HomelabDeploymentLifecycle::CommissionReferenceInstallation::1. Software intake",
-          "x": 329,
+          "x": 474,
           "y": 30,
           "width": 237,
           "height": 96
         },
         {
           "element": "HomelabDeploymentLifecycle::CommissionReferenceInstallation::2. Cryptographic trust",
-          "x": 628,
+          "x": 918,
           "y": 30,
           "width": 237,
           "height": 96
         },
         {
           "element": "HomelabDeploymentLifecycle::CommissionReferenceInstallation::3. Protected logging",
-          "x": 628,
+          "x": 918,
           "y": 180,
           "width": 237,
           "height": 96
         },
         {
           "element": "HomelabDeploymentLifecycle::CommissionReferenceInstallation::4. Kubernetes",
-          "x": 329,
+          "x": 474,
           "y": 180,
           "width": 237,
           "height": 96
@@ -65,28 +219,28 @@
         },
         {
           "element": "HomelabDeploymentLifecycle::CommissionReferenceInstallation::7. Delivery",
-          "x": 329,
+          "x": 474,
           "y": 330,
           "width": 237,
           "height": 96
         },
         {
           "element": "HomelabDeploymentLifecycle::CommissionReferenceInstallation::8. Observability",
-          "x": 628,
+          "x": 918,
           "y": 330,
           "width": 237,
           "height": 96
         },
         {
           "element": "HomelabDeploymentLifecycle::CommissionReferenceInstallation::9. Development platform",
-          "x": 628,
+          "x": 918,
           "y": 480,
           "width": 237,
           "height": 96
         },
         {
           "element": "HomelabDeploymentLifecycle::CommissionReferenceInstallation::10. Lab environments",
-          "x": 329,
+          "x": 474,
           "y": 480,
           "width": 237,
           "height": 96
@@ -100,16 +254,16 @@
           "points": [
             [
               267,
-              78.0
+              78
             ],
             [
-              329,
-              78.0
+              474,
+              78
             ]
           ],
           "label": [
-            298.0,
-            66.0
+            370.5,
+            66
           ]
         },
         {
@@ -118,17 +272,17 @@
           "to": "HomelabDeploymentLifecycle::CommissionReferenceInstallation::2. Cryptographic trust",
           "points": [
             [
-              566,
-              78.0
+              711,
+              78
             ],
             [
-              628,
-              78.0
+              918,
+              78
             ]
           ],
           "label": [
-            597.0,
-            66.0
+            814.5,
+            66
           ]
         },
         {
@@ -137,17 +291,17 @@
           "to": "HomelabDeploymentLifecycle::CommissionReferenceInstallation::3. Protected logging",
           "points": [
             [
-              746.5,
+              1036.5,
               126
             ],
             [
-              746.5,
+              1036.5,
               180
             ]
           ],
           "label": [
-            746.5,
-            141.0
+            941.5,
+            141
           ]
         },
         {
@@ -156,17 +310,17 @@
           "to": "HomelabDeploymentLifecycle::CommissionReferenceInstallation::4. Kubernetes",
           "points": [
             [
-              628,
-              228.0
+              918,
+              228
             ],
             [
-              566,
-              228.0
+              711,
+              228
             ]
           ],
           "label": [
-            597.0,
-            216.0
+            814.5,
+            216
           ]
         },
         {
@@ -175,17 +329,17 @@
           "to": "HomelabDeploymentLifecycle::CommissionReferenceInstallation::5. Identity",
           "points": [
             [
-              329,
-              228.0
+              474,
+              228
             ],
             [
               267,
-              228.0
+              228
             ]
           ],
           "label": [
-            298.0,
-            216.0
+            370.5,
+            216
           ]
         },
         {
@@ -203,8 +357,8 @@
             ]
           ],
           "label": [
-            148.5,
-            291.0
+            238.5,
+            291
           ]
         },
         {
@@ -214,16 +368,16 @@
           "points": [
             [
               267,
-              378.0
+              378
             ],
             [
-              329,
-              378.0
+              474,
+              378
             ]
           ],
           "label": [
-            298.0,
-            366.0
+            370.5,
+            366
           ]
         },
         {
@@ -232,17 +386,17 @@
           "to": "HomelabDeploymentLifecycle::CommissionReferenceInstallation::8. Observability",
           "points": [
             [
-              566,
-              378.0
+              711,
+              378
             ],
             [
-              628,
-              378.0
+              918,
+              378
             ]
           ],
           "label": [
-            597.0,
-            366.0
+            814.5,
+            366
           ]
         },
         {
@@ -251,17 +405,17 @@
           "to": "HomelabDeploymentLifecycle::CommissionReferenceInstallation::9. Development platform",
           "points": [
             [
-              746.5,
+              1036.5,
               426
             ],
             [
-              746.5,
+              1036.5,
               480
             ]
           ],
           "label": [
-            746.5,
-            441.0
+            941.5,
+            441
           ]
         },
         {
@@ -270,17 +424,17 @@
           "to": "HomelabDeploymentLifecycle::CommissionReferenceInstallation::10. Lab environments",
           "points": [
             [
-              628,
-              528.0
+              918,
+              528
             ],
             [
-              566,
-              528.0
+              711,
+              528
             ]
           ],
           "label": [
-            597.0,
-            516.0
+            814.5,
+            516
           ]
         }
       ]

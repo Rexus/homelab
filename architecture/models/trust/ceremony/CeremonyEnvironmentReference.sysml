@@ -69,7 +69,7 @@ package CeremonyEnvironmentReference {
         ref part <'HL-CEREMONY-ENV-BOOTSTRAP'> 'boot-1 · approved bootstrap'[0..1] : ManualBootstrapVm =
             HomelabFoundationReference::'Bootstrap execution host realization'.'boot-1 · manual full clone';
         ref part <'HL-CEREMONY-ENV-MGMT-NET'> 'Host management network' : GuestNetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'Host management' {
+            PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Host management' {
             port guests : GuestNetworkLink :>> GuestNetworkSegment::guests;
         }
         part <'HL-CEREMONY-ENV-BUILDER'> 'cbuild-1 · public image builder' : ConnectedCeremonyBuilder {

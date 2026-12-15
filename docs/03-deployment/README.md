@@ -16,44 +16,13 @@ for supported Secure Boot/vTPM choices, later capacity changes and updates.
 
 <a id="reference-deployment"></a>
 
-```mermaid
-%%{init: {"theme":"base","block":{"padding":24},"themeVariables":{"lineColor":"#627581","edgeLabelBackground":"#f8fafc","fontFamily":"Arial, sans-serif","fontSize":"14px"},"fontFamily":"Arial, sans-serif"}}%%
-block-beta
-  columns 3
-  Base["Foundation<br/>Hosts, access<br/>and templates"]
-  Intake["1. Software intake<br/>Controlled<br/>update access"]
-  Trust["2. Cryptographic trust<br/>Offline custody<br/>and issuance"]
-  Identity["5. Identity<br/>Directory<br/>and federation"]
-  Runtime["4. Kubernetes<br/>Control cluster<br/>and basic platform"]
-  Logs["3. Protected logging<br/>Independent<br/>Tier 0 evidence"]
-  Control["6. Secrets<br/>Secret service<br/>and recovery"]
-  Delivery["7. Delivery<br/>Controller<br/>and artifact supply"]
-  Visibility["8. Observability<br/>Logs, metrics, traces<br/>and queries"]
-  space
-  Workloads["10. Lab environments<br/>Scoped runtimes<br/>and requests"]
-  Development["9. Development<br/>platform<br/>GitLab, CI<br/>and handover"]
-  Base --> Intake
-  Intake --> Trust
-  Trust --> Logs
-  Logs --> Runtime
-  Runtime --> Identity
-  Identity --> Control
-  Control --> Delivery
-  Delivery --> Visibility
-  Visibility --> Development
-  Development --> Workloads
-  classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
-  classDef action fill:#fcebdc,stroke:#a16c43,color:#5b3921
-  class Base,Intake,Logs,Trust,Runtime,Identity,Control,Delivery,Visibility,Development,Workloads action
-```
-
-**Workflow:** *Figure: Foundation and numbered capability stages form a chronological installation path.*
-The [IaC capability map](#iac-capability-map) links each entry point to its selected deployment view.
-
 [![Foundation and deployment stages in installation order](../../architecture/generated/deployment/HomelabDeploymentOrder.svg)](../../architecture/generated/deployment/HomelabDeploymentOrder.svg)
 
-**Workflow:** *Figure: Foundation and the ten numbered stages follow the main path for a new installation.
-Each card identifies the capability it makes available. An existing accepted service can satisfy a stage's prerequisites.*
+**Workflow:** Follow the numbered stages across the top row, back across the next row and on
+to Lab environments. Each stage hands a usable capability to the next. An accepted existing service
+can satisfy a prerequisite. The [IaC capability map](#iac-capability-map) links the implementation
+and the [native commissioning path](../../architecture/models/deployment/HomelabDeploymentLifecycle.sysml)
+records this installation order.
 In SkyView, open [HomelabDeploymentLifecycle.sysml](../../architecture/models/deployment/HomelabDeploymentLifecycle.sysml)
 and select **Deployment | Reference installation order**.
 
@@ -63,6 +32,17 @@ Start with [Software intake](stage-01-software-intake/README.md), using verified
 existing supply where appropriate. Foundation only requires an available bootstrap source.
 Each stage explains the main path with diagrams, names the capability available at
 the end, and links back to the architecture it implements.
+
+[![Revisiting Software Intake after establishing service trust](../../architecture/generated/deployment/SoftwareIntakeCommissioning.svg)](../../architecture/generated/deployment/SoftwareIntakeCommissioning.svg)
+
+**Workflow:** [Stage 1](stage-01-software-intake/README.md) establishes controlled retrieval.
+After trust is available, [Stage 2 step 15b](stage-02-trust/step-15b-verified-intake.md) can add
+a Tier 1 verification and publication worker. Follow the top row to the right, then return left.
+If a check fails, withhold the new version and preserve the accepted one. The
+[worker](../../tier-1/ansible/roles/software_intake/files/runtime/intake.yml) owns publication.
+The [consumer](../05-operations/02-software-intake/verified-publication.md) checks the selected result.
+In SkyView, open [HomelabDeploymentLifecycle.sysml](../../architecture/models/deployment/HomelabDeploymentLifecycle.sysml)
+and select **Deployment | Return to Software Intake after trust**.
 
 **Before starting:** this is a staged installation with explicit commissioning prerequisites. Read the
 [stage coverage](../08-reference/implementation-support.md#stage-coverage)

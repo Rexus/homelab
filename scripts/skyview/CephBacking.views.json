@@ -206,7 +206,7 @@
       "subject": "HL-PRODUCT-PROXMOX",
       "presentation": true,
       "width": 1310,
-      "height": 887,
+      "height": 1214,
       "boundaries": [
         {
           "id": "guest-tag",
@@ -225,15 +225,6 @@
           "y": 156,
           "width": 802,
           "height": 464
-        },
-        {
-          "id": "policy-alignment",
-          "label": "Reference protection alignment",
-          "kind": "group",
-          "x": 30,
-          "y": 644,
-          "width": 1251,
-          "height": 204
         }
       ],
       "nodes": [
@@ -337,11 +328,10 @@
         },
         {
           "element": "HL-PROXMOX-REFERENCE-SDN-GROUPS",
-          "parent": "policy-alignment",
-          "x": 51,
-          "y": 678,
-          "width": 1208,
-          "height": 141,
+          "x": 30,
+          "y": 656,
+          "width": 1251,
+          "height": 512,
           "compartments": {
             "documentation": "hide"
           }
@@ -349,10 +339,10 @@
         {
           "element": "HL-PROXMOX-REFERENCE-SDN-DMZ",
           "parent": "HL-PROXMOX-REFERENCE-SDN-GROUPS",
-          "x": 79,
-          "y": 736,
-          "width": 354,
-          "height": 66,
+          "x": 50,
+          "y": 728,
+          "width": 390,
+          "height": 227,
           "compartments": {
             "documentation": "hide",
             "attributes": "hide"
@@ -361,10 +351,10 @@
         {
           "element": "HL-PROXMOX-REFERENCE-SDN-SERVICES",
           "parent": "HL-PROXMOX-REFERENCE-SDN-GROUPS",
-          "x": 470,
-          "y": 736,
-          "width": 354,
-          "height": 66,
+          "x": 460,
+          "y": 728,
+          "width": 390,
+          "height": 419,
           "compartments": {
             "documentation": "hide",
             "attributes": "hide"
@@ -373,10 +363,130 @@
         {
           "element": "HL-PROXMOX-REFERENCE-SDN-CONTROL",
           "parent": "HL-PROXMOX-REFERENCE-SDN-GROUPS",
-          "x": 861,
-          "y": 736,
-          "width": 354,
-          "height": 66,
+          "x": 870,
+          "y": 728,
+          "width": 390,
+          "height": 419,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-SDN-EDGE-VNET",
+          "parent": "HL-PROXMOX-REFERENCE-SDN-DMZ",
+          "x": 65,
+          "y": 790,
+          "width": 360,
+          "height": 72,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-SDN-DELIVERY-VNET",
+          "parent": "HL-PROXMOX-REFERENCE-SDN-DMZ",
+          "x": 65,
+          "y": 878,
+          "width": 360,
+          "height": 72,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-SDN-ACCESS-VNET",
+          "parent": "HL-PROXMOX-REFERENCE-SDN-SERVICES",
+          "x": 475,
+          "y": 790,
+          "width": 360,
+          "height": 72,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-SDN-APPLICATION-VNET",
+          "parent": "HL-PROXMOX-REFERENCE-SDN-SERVICES",
+          "x": 475,
+          "y": 878,
+          "width": 360,
+          "height": 72,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-SDN-OBSERVABILITY-VNET",
+          "parent": "HL-PROXMOX-REFERENCE-SDN-SERVICES",
+          "x": 475,
+          "y": 966,
+          "width": 360,
+          "height": 72,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-SDN-LAB-VNET",
+          "parent": "HL-PROXMOX-REFERENCE-SDN-SERVICES",
+          "x": 475,
+          "y": 1054,
+          "width": 360,
+          "height": 72,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-SDN-DIRECTORY-VNET",
+          "parent": "HL-PROXMOX-REFERENCE-SDN-CONTROL",
+          "x": 885,
+          "y": 790,
+          "width": 360,
+          "height": 72,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-SDN-CONTROL-VNET",
+          "parent": "HL-PROXMOX-REFERENCE-SDN-CONTROL",
+          "x": 885,
+          "y": 878,
+          "width": 360,
+          "height": 72,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-SDN-ADMIN-VNET",
+          "parent": "HL-PROXMOX-REFERENCE-SDN-CONTROL",
+          "x": 885,
+          "y": 966,
+          "width": 360,
+          "height": 72,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-SDN-CRYPTOGRAPHY-VNET",
+          "parent": "HL-PROXMOX-REFERENCE-SDN-CONTROL",
+          "x": 885,
+          "y": 1054,
+          "width": 360,
+          "height": 72,
           "compartments": {
             "documentation": "hide",
             "attributes": "hide"

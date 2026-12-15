@@ -87,7 +87,7 @@ package GitLabStandaloneVmRealization {
         ref part <'HL-GITLAB-VM-IDENTITY'> 'Existing Keycloak OIDC' : IdentityProvider =
             IdentityProductArchitecture::'Identity deployment reference'.Keycloak;
         ref part <'HL-GITLAB-VM-NETWORK'> 'Application services network' : GuestNetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'Application services' {
+            PlatformNetworkArchitecture::'Platform network plan'.'Services'.'Application services' {
             port guests : GuestNetworkLink :>> GuestNetworkSegment::guests;
         }
         ref part <'HL-GITLAB-VM-SDN'> 'Prepared SDN attachment' : PreparedSdnGuestAttachment =

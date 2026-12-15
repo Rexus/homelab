@@ -50,7 +50,7 @@ package ProxmoxHostManagementReference {
                 HomelabFoundationReference::'Foundation bootstrap reference'.'Privileged workstation · console / recovery';
         }
         ref part <'HL-PROXMOX-HOST-MGMT-NETWORK'> 'Host management network' : GuestNetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'Host management';
+            PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Host management';
 
         dependency <'HL-PROXMOX-HOST-MGMT-USES-INPUTS'> 'Scoped inventory and local key'
             from 'boot-1 or approved Linux · Ansible / SSH' to 'Tier 0 inventory · Config and SSH identity';

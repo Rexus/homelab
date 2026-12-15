@@ -137,7 +137,7 @@ package OpenBaoSigningReference {
         part :>> voters = ('bao-1', 'bao-2', 'bao-3');
         ref part <'HL-OPENBAO-HSM-DOMAIN'> 'Qualified HSM key domain' : OpenBaoExternalKeyDomain;
         ref part <'HL-OPENBAO-NETWORK'> 'Cryptographic services' : GuestNetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'Cryptographic services';
+            PlatformNetworkArchitecture::'Platform network plan'.'Control'.'Cryptographic services';
         ref part <'HL-OPENBAO-PROXMOX'> 'Proxmox execution' : ProxmoxVirtualization =
             PlatformProductArchitecture::virtualization;
         ref part <'HL-OPENBAO-LOCAL-DISKS'> 'Proxmox local guest disks' : LocalGuestDiskService =

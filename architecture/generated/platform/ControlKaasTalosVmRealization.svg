@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1635 850" role="img" aria-labelledby="title" data-view-id="control-talos-vm-realization">
 <title id="title">Control KaaS | Signed Talos VM realization</title>
-<metadata>renderer=skyview-svg-12; source-sha256=f826452108d3de80709a97503a6713181dadc10f576cdd007992dd4da12a0e50; view-sha256=8ace24c95fe10854f2361559cbfa97324ed571fde2b26e0f73bc277970cf6390</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=2195f8e4d092a0ed1731328663fabd4c9108c8de4a442972373c5b35310991cc; view-sha256=8ace24c95fe10854f2361559cbfa97324ed571fde2b26e0f73bc277970cf6390</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

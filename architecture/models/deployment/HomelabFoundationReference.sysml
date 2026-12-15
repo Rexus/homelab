@@ -155,7 +155,7 @@ package HomelabFoundationReference {
                     expanded LVM root path, a second disk is needed only for the selected volume
                     group extension. This attachment is independent of the template disk clone. */
             }
-            ref part :>> ManualBootstrapVm::managementNetwork = PlatformNetworkArchitecture::'Platform network plan'.'Host management';
+            ref part :>> ManualBootstrapVm::managementNetwork = PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Host management';
             ref part separateWorkspace[0..1] : BootstrapSeparateFilesystem subsets ManualBootstrapVm::workspaceLayout {
                 ref part :>> BootstrapSeparateFilesystem::disk = 'scsi1 · workspace, state and artifacts';
                 ref item :>> BootstrapWorkspaceLayout::workspace =
@@ -172,7 +172,7 @@ package HomelabFoundationReference {
             ref part :>> BootstrapExecutionPlacement::executionRole = 'Foundation bootstrap reference'.'Git / Terraform · Ansible / SSH';
         }
         ref part <'HL-BOOT1-MGMT'> 'Host management · management' : PlatformNetworkArchitecture::GuestNetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'Host management';
+            PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Host management';
         ref part <'HL-BOOT1-STORAGE'> 'Qualified live VM storage' : PlatformLogicalArchitecture::GuestStorageProvider =
             HomelabLogicalArchitecture::context.homelab.'Shared platform'.'Guest storage';
         item <'HL-BOOT1-TEMPLATE'> 'Approved manual Linux template' : PlatformProductArchitecture::ApprovedLinuxGuestTemplate {

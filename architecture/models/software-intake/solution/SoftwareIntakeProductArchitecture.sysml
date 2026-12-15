@@ -158,7 +158,7 @@ package SoftwareIntakeProductArchitecture {
         }
         part <'HL-PRODUCT-CACHE-LISTENER'> 'Cache VIP' : ActiveOwnerListener;
         ref part <'HL-CACHE-EXTERNAL-EDGE'> 'External edge' : GuestNetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'External edge' {
+            PlatformNetworkArchitecture::'Platform network plan'.'Edge / DMZ'.'External edge' {
             port guests : GuestNetworkLink
                 :>> PlatformNetworkArchitecture::GuestNetworkSegment::guests;
         }
@@ -218,6 +218,13 @@ package SoftwareIntakeProductArchitecture {
         from HomelabLogicalArchitecture::context::homelab::'Software Intake' to referenceExample;
     dependency <'HL-CACHE-PROXY-ADMISSION-DESIGN'> 'Addresses the proxy admission obligation'
         from SquidProxy to SoftwareIntakeRequirements::admittedRequests;
+    dependency <'HL-CACHE-PROXY-REUSE-DESIGN'> 'Reuses eligible HTTP responses on each member'
+        from SquidProxy to SoftwareIntakeRequirements::avoidRepeatDownload {
+        doc /* tier-2/ansible/roles/cache_proxy/templates/squid.conf.j2 uses the role's
+            object limits and cache_squid_refresh_patterns. tasks/preflight.yml rejects
+            forced reuse and stale overrides. After a VIP change the new member may have
+            a cold cache. Neither failover nor Tier 1 verification and scanning is a hit. */
+    }
 
     allocation <'HL-ALLOC-INTAKE-PRODUCT'> allocate
         HomelabLogicalArchitecture::context.homelab.'Software Intake'.proxy
@@ -520,7 +527,7 @@ package SoftwareIntakeProductArchitecture {
                 port attachment : GuestNetworkLink :>> ProxmoxVirtualNic::attachment;
             }
             ref part <'HL-VERIFIED-PUBLICATION-NETWORK'> 'Delivery edge' : GuestNetworkSegment =
-                PlatformNetworkArchitecture::'Platform network plan'.'Delivery edge' {
+                PlatformNetworkArchitecture::'Platform network plan'.'Edge / DMZ'.'Delivery edge' {
                 port guests : GuestNetworkLink :>> GuestNetworkSegment::guests;
                 doc /* The Tier 1 common example owns the bridge, VLAN and subnet values in
                     network_zones.delivery_edge. Sharing this native network identity with

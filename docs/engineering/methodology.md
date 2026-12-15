@@ -7,12 +7,50 @@ The profile is a project working agreement, not a standardized SysML profile or 
 
 ## Contents
 
+- [Engineering plan](#engineering-plan)
 - [Engineering increment](#engineering-increment)
 - [Method and language baseline](#method-and-language-baseline)
 - [Tailoring record](#tailoring-record)
 - [Standards alignment](#standards-alignment)
 - [Review and baselines](#review-and-baselines)
 - [References](#references)
+
+## Engineering plan
+
+This is Homelab's systems engineering management plan (SEMP). It adapts the core, systems,
+infrastructure, native MBSE and verification practices reviewed in CodeOOf Engineering Principles
+v0.3.0 (signed tag verified on 2026-12-13 at `00e8e87bdd2d265d9790e28f9b98ab7fd9d8bdfb`).
+The working agreement, models, checks and review criteria live here. Contributors can use them
+without installing the framework. Revisit this tailoring when scope, authority or risk changes.
+
+One person can fill several roles. Record who made each decision, what it covers and what could
+reopen it. Separate authority to accept a design from authority to change a site.
+
+| Review | Accountable role and decision | Evidence to keep |
+| --- | --- | --- |
+| Need | The service owner defines who needs the capability and which outcomes matter. | Scenario, refusal or failure, agreed criterion and unresolved choices |
+| Design | The architect checks responsibility, input ownership and impact across tiers. | Native contracts, alternatives, selected realization, shared providers and verification cases |
+| Implementation | The developer follows each material input into its consumer and checks the reverse path. | [Bindings](implementation-binding.md), generated diff where applicable, positive and negative checks |
+| Commissioning | The installer identifies the subset that can operate now and the work to revisit. | [Installation path](../03-deployment/README.md#figure-deployment-sequence), authorized plan, readback and unresolved dependencies |
+| Operation | The operator reports observed performance, recovery limits and incidents. The owner accepts or reopens the outcome. | Scoped evidence, revision, review date and any exception with its impact, owner and expiry |
+
+### Migration order
+
+Use the [November comparison](legacy-migration.md#what-the-november-design-provided) to preserve
+the question each guide answered. Start with the [five system files](../../architecture/README.md#read-and-change-the-model).
+Follow [System Overall](connected-architecture.md#from-system-overall) down through each responsible
+subsystem. A child folder narrows responsibility. Shared providers keep one home.
+
+| Order | What exists now | Next decision and completion check |
+| --- | --- | --- |
+| 1. System | The five entry files cover purpose, scenario, obligations, structure and capability roles. The review map addresses 13 overview paths. | Walk service use, delegated change and recovery with their owners. Agree the probes and windows for lower-tier independence. |
+| 2. Software Intake | Five product-neutral files cover goals, requirements, behavior, roles and verification. [The solution](../../architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml) selects a proxy pair and a later verification worker. | Keep working retrieval separate from later publication. Demonstrate permitted reuse, denial, authenticity, failed publication and recovery for the chosen implementation. |
+| 3. Shared infrastructure | Platform, networking and Kubernetes own reusable resources. The selected topology lives in [configurations](../../architecture/models/configurations/ThreeHostBaseline.sysml). | Trace each new VM from template through its own devices and services. Extend the runner address and database count checks to remaining consuming roots, resolved plans and site readback. |
+| 4. Other owners | Change, delivery, access, trust, independent operations and recovery already have native contracts and guide material. | Prioritize signing and startup dependencies, then protected writes, recovery and growth. Split a solution below its subsystem when its selection changes independently. Preserve IDs and review the affected guide before retiring a figure. |
+
+Keep the design, installation, development and operations paths pointed at those same parts.
+Installation can revisit a capability. A stage transition records a prerequisite for that work,
+whereas a continuing operational dependency requires its own engineering relationship.
 
 ## Engineering increment
 
@@ -117,6 +155,27 @@ catalogues do not substitute for assessing every applicable provision of the com
 | ISO/IEC/IEEE 42010:2022, edition 2, published | Declare entity of interest, stakeholders, concerns, viewpoints, views, correspondences and significant decisions. [10] | View completeness and consistency still require review; this document does not assert an assessed conforming architecture description. |
 | ISO/IEC/IEEE 29148:2018, edition 2, published and current; revision underway | Source-based requirements with a subject, rationale, observable acceptance and controlled change. [11] | No complete requirements-information-item audit. The DIS successor is not adopted as a published edition. |
 | OMG SysML 2.0 / KerML 1.0 | Native typed semantics, complete import validation and semantic review. [3][4] | A tool import or attractive diagram does not establish language conformance or design correctness. |
+
+### Cloud and security scope
+
+- Compare the service offering with the five characteristics in
+  [NIST SP 800-145](https://csrc.nist.gov/pubs/sp/800/145/final). One organization can pool
+  resources and provide network access while administrators still handle provisioning.
+  Review on-demand self-service, rapid elasticity and measured service separately with actual
+  request, capacity and usage records. The [scope guide](../08-reference/capabilities/01-background/README.md#where-this-repository-fits)
+  identifies when a dedicated cloud control plane may be justified.
+- Apply [NIST SP 800-207](https://csrc.nist.gov/pubs/sp/800/207/final) to the resource being
+  requested. For [service access](../../architecture/models/service-access/HomelabServiceAccess.sysml),
+  follow `HL-REQ-SERVICE-ACCESS` to `HL-VC-SERVICE-ACCESS`. Check the authorized path and
+  rejection of unauthorized access even from an attached network.
+- Relate segmentation, least privilege and availability in
+  [CIS Controls v8.1 safeguard 12.2](https://cas.docs.cisecurity.org/en/latest/source/Controls12/)
+  to [network admission](../../architecture/models/platform/HomelabNetworkPolicy.sysml).
+  Check `HL-REQ-NETWORK-ADMISSION` with `HL-VC-NETWORK-ADMISSION` and review independence
+  on loss of a higher tier. Neither a VLAN nor a zone name grants permission.
+- [CIS safeguard 2.5](https://cas.docs.cisecurity.org/en/latest/source/Controls2/) concerns
+  authorized software execution. `HL-REQ-INTAKE-ADMISSION` controls requests to a source.
+  Record endpoint enforcement and execution evidence separately before claiming coverage.
 
 ## Review and baselines
 

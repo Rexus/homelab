@@ -19,7 +19,7 @@ or recovery executable. Its server owner must already have installed the declare
 
 [![Authorized clients, three OpenBao guests, local Raft and independent recovery](../../../architecture/generated/trust/OpenBaoSigningReference.svg)](../../../architecture/generated/trust/OpenBaoSigningReference.svg)
 
-*The private signing endpoint reaches the eligible OpenBao guests on the Cryptographic services
+**Design view:** *The private signing endpoint reaches the eligible OpenBao guests on the Cryptographic services
 network. Each guest keeps local Raft state and signs through the approved PKCS#11 provider.
 Independent custody keeps the original service snapshot and the original hardware key recoverable
 through separate mechanisms. Placement and failover require observed site evidence.*

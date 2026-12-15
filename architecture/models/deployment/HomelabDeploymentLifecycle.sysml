@@ -1,4 +1,57 @@
 package HomelabDeploymentLifecycle {
+    action def <'HL-DEPLOY-INTAKE-INCREMENTS'> CommissionVerifiedIntake {
+        doc /* Selected path through Foundation, Stage 1 and Stage 2 step 15b. Select
+            this extension only when verified publication is needed. A site with an
+            accepted equivalent supply route can enter at its verified handoff.
+            Each succession assumes the previous check passed. Stop at a failed check,
+            retain the accepted version and withhold the new release. These actions
+            describe commissioning, not a startup chain for lower-tier services. */
+        action <'HL-INCREMENT-BOOTSTRAP'> 'Foundation' {
+            doc /* Verify independent supply and host access */
+        }
+        action <'HL-INCREMENT-ROUTE'> 'Stage 1' {
+            doc /* Admit clients and approved sources */
+        }
+        action <'HL-INCREMENT-PROBE'> 'Check retrieval' {
+            doc /* Test reuse and denied requests */
+        }
+        action <'HL-INCREMENT-TRUST'> 'Stage 2' {
+            doc /* Establish service trust and identity */
+        }
+        action <'HL-INCREMENT-PUBLISH'> 'Return to Intake' {
+            doc /* Verify and scan before publication */
+        }
+        action <'HL-INCREMENT-READER'> 'Check the reader' {
+            doc /* Verify the accepted version over TLS */
+        }
+        succession <'HL-INCREMENT-ACCESS'> enableRoute first 'Foundation' then 'Stage 1';
+        succession <'HL-INCREMENT-CHECK'> exerciseRoute first 'Stage 1' then 'Check retrieval';
+        succession <'HL-INCREMENT-ISSUE'> establishTrust first 'Check retrieval' then 'Stage 2';
+        succession <'HL-INCREMENT-EXTEND'> extendIntake first 'Stage 2' then 'Return to Intake';
+        succession <'HL-INCREMENT-READ'> confirmDelivery first 'Return to Intake' then 'Check the reader';
+    }
+
+    dependency <'HL-INCREMENT-FOUNDATION-SCOPE'> from CommissionVerifiedIntake::'Foundation'
+        to CommissionReferenceInstallation::'Foundation';
+    dependency <'HL-INCREMENT-INTAKE-SCOPE'> from CommissionVerifiedIntake::'Stage 1'
+        to CommissionReferenceInstallation::'1. Software intake';
+    dependency <'HL-INCREMENT-INTAKE-PAIR'> from CommissionVerifiedIntake::'Stage 1'
+        to SoftwareIntakeProductArchitecture::referenceExample;
+    dependency <'HL-INCREMENT-INTAKE-HIT'> from CommissionVerifiedIntake::'Check retrieval'
+        to SoftwareIntakeUseCases::retrieveAndVerify::httpHit;
+    dependency <'HL-INCREMENT-INTAKE-DENY'> from CommissionVerifiedIntake::'Check retrieval'
+        to SoftwareIntakeUseCases::retrieveAndVerify::httpDenied;
+    dependency <'HL-INCREMENT-TRUST-SCOPE'> from CommissionVerifiedIntake::'Stage 2'
+        to CommissionReferenceInstallation::'2. Cryptographic trust';
+    dependency <'HL-INCREMENT-PUBLICATION-SCOPE'> from CommissionVerifiedIntake::'Return to Intake'
+        to CommissionReferenceInstallation::'2. Cryptographic trust';
+    dependency <'HL-INCREMENT-PUBLICATION-GATE'> from CommissionVerifiedIntake::'Return to Intake'
+        to SoftwareIntakeProductArchitecture::assessVerifiedIntakePublication;
+    dependency <'HL-INCREMENT-PUBLICATION-READER'> from CommissionVerifiedIntake::'Check the reader'
+        to SoftwareIntakeProductArchitecture::'Verified publication reference';
+    dependency <'HL-INCREMENT-CLIENT-VERIFICATION'> from CommissionVerifiedIntake::'Check the reader'
+        to SoftwareIntakeRequirements::consumerVerification;
+
     action def <'HL-DEPLOY-REFERENCE-PATH'> CommissionReferenceInstallation {
         doc ReferencePath /* Chronological commissioning path for a new Homelab installation,
             as shown by figure-deployment-sequence in docs/03-deployment/README.md. An existing

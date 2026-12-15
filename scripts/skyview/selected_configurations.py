@@ -13,6 +13,10 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 CONFIGURATION = "ThreeHostBaseline::configuration"
 SYSTEM = "HomelabLogicalArchitecture::context::homelab"
+CONTROL_DATABASES = {
+    "identityDatabase": SYSTEM + "::Identity::'Identity provider'::database",
+    "inventoryDatabase": SYSTEM + "::'Operations and recovery'::Inventory::database",
+}
 
 
 def require(condition, message):
@@ -56,8 +60,13 @@ def queries(configuration=CONFIGURATION, placements=True):
         }
         for role, name in (("lab", "Lab KaaS"), ("services", "Services KaaS"), ("control", "Control KaaS")):
             collections[role] = {"owner": SYSTEM + "::'" + name + "'", "feature": "controlPlaneMembers"}
-        for name in ("identityDatabase", "inventoryDatabase", "secretService"):
+        for name in (*CONTROL_DATABASES, "secretService"):
             collections[name] = {"owner": "ControlServicesProductArchitecture::" + name, "feature": "members"}
+        values["postgresMemberCount"] = "ThreeHostBaseline::postgresMemberCount"
+        for name, owner in CONTROL_DATABASES.items():
+            collections[name + "Logical"] = {"owner": owner, "feature": "members"}
+            for subject in (name, name + "Logical"):
+                values[subject + ".memberCount"] = collections[subject]["owner"] + "::memberCount"
     return {"values": values, "collections": collections}
 
 
@@ -118,6 +127,13 @@ def placement_consistency(inspection):
     count_features = {"physical": "ServerEquipmentGroup::hostCount", "runtime": "ProxmoxVirtualization::hostCount",
                       "storage": "CephReplicatedBlockService::storageHostCount", "monitors": "CephReplicatedBlockService::monitorCount",
                       **{role: "KubernetesService::controlPlaneMemberCount" for role in ("lab", "services", "control")}}
+    for role in CONTROL_DATABASES:
+        count_features[role] = "ReplicatedControlService::memberCount"
+        count_features[role + "Logical"] = "ControlRelationalService::memberCount"
+        for subject in (role, role + "Logical"):
+            require(len(members[subject]) == parameter(inspection, subject + ".memberCount")
+                    == parameter(inspection, "postgresMemberCount"),
+                    "Database membership/count mismatch: " + subject)
     for role, expected in count_features.items():
         require(any(name.endswith("::" + expected) for name in collections[role]["multiplicityUpperBoundReferences"]),
                 "Native collection multiplicity is not bound to its count parameter: " + role)
@@ -209,7 +225,7 @@ def host_count_bindings(inspection):
             "scope": "Resolved declared host-count BindingConnectors and absence of conflicting selected scalar values; not general structural execution"}
 
 
-def assess_selected(args):
+def assess_selected(args, *, part_owners=()):
     """Return deterministic publication summary; full current attempt stays outside the manifest."""
     report_path = Path(getattr(args, "report", None) or ROOT / ".tmp/skyview/selected-configuration.json")
     report_path.parent.mkdir(parents=True, exist_ok=True)
@@ -249,6 +265,8 @@ def assess_selected(args):
             name: {"expression": expression, "requires": [optional[name]] if name in optional else []}
             for name, expression in expressions.items()}}
         request["multiplicities"] = getattr(args, "multiplicity_queries", {}) or {}
+        if part_owners:
+            request["partOwners"] = sorted(part_owners)
         (work / "request.json").write_text(json.dumps(request, indent=2) + "\n")
         # Compile the untouched pinned adapter beside this read-only AST projection; never edit the app.
         with tempfile.TemporaryDirectory(prefix="homelab-selected-native-") as compiled:
@@ -260,6 +278,8 @@ def assess_selected(args):
                        str(home / "kernel.jar") + os.pathsep + compiled, "InspectConfiguration", str(home / "sysml.library")]
             inspection = run_json(command, request, Path(compiled))
         (work / "inspection.json").write_text(json.dumps(inspection, indent=2) + "\n")
+        if part_owners:
+            summary["ownedParts"] = inspection["ownedParts"]
         expressions, pending = obligations(inspection, configuration)
         expressions.update(extra_checks)
         require(list(expressions) == inspection["activeObligations"], "Native assessment skipped or reordered an obligation")

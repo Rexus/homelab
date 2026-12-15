@@ -121,7 +121,7 @@ package ProtectedLogProducerRealization {
     part <'HL-LOG-CONTROL-NODE-COLLECTION'> 'Control protected node collection reference' : ControlProtectedNodeCollectionReference {
         ref part controlCluster : HomelabLogicalArchitecture::KubernetesService =
             HomelabLogicalArchitecture::context.homelab.'Control KaaS';
-        ref part controlNetwork : GuestNetworkSegment = PlatformNetworkArchitecture::'Platform network plan'.'Control cluster';
+        ref part controlNetwork : GuestNetworkSegment = PlatformNetworkArchitecture::'Platform network plan'.'Control'.'Control cluster';
         part <'HL-LOG-CONTROL-NODE-1'> 'k8ctl-1 · Talos node collection' : ControlTalosLogCollection {
             ref part :>> ControlTalosLogCollection::guest = ControlKaasTalosReference::'Signed Control starter example'.'k8ctl-1';
             part <'HL-LOG-CONTROL-INPUTS-1'> 'Talos, API audit and pod logs' : NodeLocalLogSources :>> ControlTalosLogCollection::inputs;

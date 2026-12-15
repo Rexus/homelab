@@ -55,11 +55,15 @@ jobs:
       - name: Check native model and generated views
         run: python3 scripts/skyview/workflow.py publish --check
 
-      - name: Check guest NIC and boot-disk inputs
+      - name: Check guest inputs and Control database counts against the published model
         run: |
           python3 -m venv "$RUNNER_TEMP/homelab-model-binding"
           binding_python="$RUNNER_TEMP/homelab-model-binding/bin/python"
-          "$binding_python" -m pip install 'python-hcl2==8.2.0'
+          "$binding_python" -m pip install 'python-hcl2==8.2.0' 'PyYAML==6.0.2' 'Jinja2==3.1.6'
           "$binding_python" scripts/skyview/check_edge_disk_binding.py
-          "$binding_python" scripts/skyview/check_edge_disk_binding.py --profile infrastructure-runner
+          "$binding_python" scripts/skyview/check_edge_disk_binding.py --profile infrastructure-runner --native
           "$binding_python" -m unittest discover -s tests -p test_guest_iac_bindings.py
+          "$binding_python" scripts/skyview/check_control_database_counts.py --selection architecture/generated/manifest.json --check-defaults
+          "$binding_python" -m unittest discover -s tests -p 'test_control_*.py'
+          "$binding_python" -m unittest discover -s tests -p test_skyview_publication_transaction.py
+          "$binding_python" -m unittest discover -s tests -p test_tier_diagram_dependencies.py -k deployment_order

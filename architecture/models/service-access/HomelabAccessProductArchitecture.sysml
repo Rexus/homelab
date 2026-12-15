@@ -129,7 +129,7 @@ package HomelabAccessProductArchitecture {
             }
         }
         ref part <'HL-EDGE-GUEST-NETWORK'> 'External edge' : GuestNetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'External edge' {
+            PlatformNetworkArchitecture::'Platform network plan'.'Edge / DMZ'.'External edge' {
             port guests : GuestNetworkLink :>> GuestNetworkSegment::guests;
         }
         ref part <'HL-EDGE-GUEST-RUNTIME'> 'Proxmox virtual execution' : ProxmoxVirtualization =

@@ -1,50 +1,87 @@
 # Homelab architecture
 
-**To-be architecture baseline.** The [readiness review](../docs/engineering/readiness-review.md)
-records the adoption decision, verification evidence and remaining commissioning work.
-
-This is the new SysML v2 foundation for Homelab. Native model sources own accepted design intent;
-SkyView owns the saved presentation of those same elements. This baseline connects the tiered
-system, recovered capability responsibilities, software-intake behavior, accepted resilience design
-and repository-observed product choices. It distinguishes intended design from source observations
-and a live site inventory.
+Homelab helps one organization run its own IT, from a home lab to a small business with several
+administrators. Pool compute, storage and networking, provision repeatably and give each team
+access to its services without handing over the platform. Start with administrator-led deployment.
+The [private cloud boundary](generated/HomelabPrivateCloudBoundary.svg) and
+[scope guide](../docs/08-reference/capabilities/01-background/README.md#where-this-repository-fits)
+explain what is delegated and what remains an operating responsibility.
 
 [![Homelab system overall](generated/HomelabSystemOverall.svg)](generated/HomelabSystemOverall.svg)
 
-The overall view shows type-level roles, Tier 2 above Tier 1 above Tier 0, with hardware below and independent
-custody on the right. Software Intake supplies lower tiers through controlled interfaces. Supply
-does not establish an operational Tier 0 dependency or grant connectivity. KaaS roles are Lab,
-Services and Control; their presence here does not assert three deployed clusters.
-Focused native files refine the existing overall identities. Context and Overall select the
-system boundary and main relationships; they do not display every captured capability or scenario.
-Operations is a cross-tier aggregate whose child roles retain native tier classifications, rather
-than an additional Tier 1 deployment. Shared platform providers and the equipment beneath them are distinct.
-The three KaaS roles have independent API/state/administrative authority while consuming shared
-platform resources. Reusable definitions consume the native
-[configuration contract](models/platform/PlatformConfiguration.sysml); the
-accepted [ThreeHostBaseline](models/configurations/ThreeHostBaseline.sysml) places one member of each three-member cluster on
-each of exactly three shared Proxmox hosts. The native [platform realization](models/platform/PlatformProductArchitecture.sysml)
-owns those allocations; the overview does not display all nine members. The proposed
-[Control service realization](models/control-services/ControlServicesProductArchitecture.sysml)
-connects per-service PostgreSQL and Vault state to candidate replicated block storage. Ceph remains
-a proposal, and the intended topology and durability contracts are not evidence of commissioning.
-Dashed custody dependencies describe authorized offline procedures, not an online
-root service. The [legacy comparison](../docs/engineering/legacy-migration.md#system-overall-review)
-records the additional gaps recovered during review.
+Read from the hardware up. Tier 0 supplies the foundation, Tier 1 adds shared services and Tier 2
+hosts exposed applications, clients and labs. Lower tiers must still operate, start and recover
+when higher tiers are unavailable. Controlled updates can wait. Offline custody stays independent.
 In SkyView, open [HomelabLogicalArchitecture.sysml](models/HomelabLogicalArchitecture.sysml)
 and select **Homelab | System overall — to-be logical foundation**.
-Use the [connected review paths](../docs/engineering/connected-architecture.md#from-system-overall)
-to follow any overview card to its owning model and focused views.
 
-## Contents
+## Choose a path
 
-- [Read and change the model](#read-and-change-the-model)
-- [Follow a responsibility](#follow-a-responsibility)
-- [Baseline scope](#baseline-scope)
-- [Engineering guides](#engineering-guides)
-- [Implementation references](#implementation-references)
+| I want to… | Start here | Continue to |
+| --- | --- | --- |
+| Understand the design | [Context](generated/HomelabSystemContext.svg) → [each System Overall part](../docs/engineering/connected-architecture.md#from-system-overall) | [Follow a responsibility](#follow-a-responsibility) |
+| Deploy one capability | [Installation order](../docs/03-deployment/README.md#figure-deployment-sequence) | [First retrieval](../docs/03-deployment/stage-01-software-intake/README.md) → [verified publication](../docs/03-deployment/stage-02-trust/step-15b-verified-intake.md) |
+| Change a design or implementation | [Read and change the model](#read-and-change-the-model) → [development](../docs/04-development/README.md) | [Model and IaC checks](../docs/engineering/implementation-binding.md) |
+| Operate or recover | [Operations](../docs/05-operations/README.md) → [recovery sequence](../docs/05-operations/06-resilience/recovery/platform.md#reference-recovery-sequence) | [Verification gaps](../docs/engineering/verification.md#current-requirement-coverage) |
+| Review the migration | [Engineering plan](../docs/engineering/methodology.md#engineering-plan) | [What the earlier design provided](../docs/engineering/legacy-migration.md#what-the-november-design-provided) · [Baseline scope](#baseline-scope) |
+
+## Follow a responsibility
+
+Use the [card-by-card review map](../docs/engineering/connected-architecture.md#from-system-overall)
+to move from a System Overall usage through its role, scenario, requirements, solution, backing
+resources and verification. These common starting points open the portable SVG for the saved SkyView view.
+
+| System Overall area | Focused design views |
+| --- | --- |
+| Shared platform | [Providers and physical backing](generated/platform/SharedPlatformProviders.svg) · [Delegated provisioning](generated/platform/DelegatedProvisioning.svg) |
+| Software Intake | [Controlled retrieval](generated/software-intake/SoftwareIntakeLogicalView.svg) · [Squid reference pair](generated/software-intake/solution/SoftwareIntakeControlledProxyPair.svg) · [Tier 1 verified publication](generated/software-intake/solution/VerifiedSoftwarePublication.svg) |
+| Software delivery | [Approved artifact delivery](generated/software-delivery/ApprovedArtifactDelivery.svg) |
+| Trust and custody | [Offline CA ceremony](generated/trust/HomelabOfflineCertificateAuthority.svg) · [HSM client access](generated/trust/HomelabHsmAccess.svg) · [USB HSM internals](generated/trust/HomelabUsbHsm.svg) · [Runtime TLS](generated/service-access/HomelabRuntimeTrust.svg) |
+| Control and operations | [Control write coverage](generated/resilience/HomelabControlWriteCoverage.svg) · [Independent audit receipt](generated/trust-and-evidence/HomelabProtectedEvidenceReceipt.svg) · [Logging and telemetry](generated/trust-and-evidence/HomelabLoggingAndTelemetry.svg) |
+
+The [historical figure register](../docs/engineering/legacy-migration.md#november-27-figure-coverage) links the retained Mermaid sequences, procedures and reference profiles.
+
+| What to review | Native owners |
+| --- | --- |
+| Operating purpose and platform boundary | [Concept](models/HomelabConcept.sysml), [System Overall source](models/HomelabLogicalArchitecture.sysml) |
+| Shared hosting, network boundaries and Lab ownership | [Platform roles](models/platform/PlatformLogicalArchitecture.sysml), [network admission](models/platform/HomelabNetworkPolicy.sysml), [Lab environments](models/lab-environments/HomelabLabEnvironmentSpecification.sysml) |
+| Service use and trusted access | [Published service access](models/service-access/HomelabServiceAccess.sysml), [certificate enrollment](models/trust/HomelabCertificateEnrollment.sysml), [service TLS identity](models/service-access/HomelabRuntimeTrust.sysml), [secret access](models/trust/HomelabSecretAccess.sysml) |
+| Key providers and offline root custody | [HSM client access](models/trust/HomelabHsmAccess.sysml), [USB HSM](models/trust/HomelabUsbHsm.sysml), [offline CA ceremony](models/trust/HomelabOfflineCertificateAuthority.sysml) |
+| Approved supply, change and actual release outcome | [Software intake](models/software-intake/SoftwareIntakeUseCases.sysml), [guarded change](models/change-management/HomelabChangeFunctionalArchitecture.sysml), [artifact supply](models/software-delivery/HomelabArtifactSupply.sysml), [release feedback](models/software-delivery/HomelabDeliveryIntegration.sysml) |
+| Independent operations and Control recovery | [Capability roles](models/HomelabCapabilityArchitecture.sysml), [trust and evidence](models/trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml), [Control write coverage](models/resilience/HomelabControlWriteCoverage.sysml), [recovery requirements](models/resilience/HomelabRecoveryRequirements.sysml) |
+
+The [saved-view list](../docs/04-development/skyview.md) locates the focused identity, access, delivery, observability and recovery views in the same project.
+The [historical figure register](../docs/engineering/legacy-migration.md#november-27-figure-coverage) maps each historical figure to its current view, native contract or guide.
 
 ## Read and change the model
+
+Start at [HomelabProject](models/HomelabProject.sysml). The
+[concept](models/HomelabConcept.sysml) explains why the platform exists. The
+[system specification](models/HomelabSystemSpecification.sysml) defines scenarios and obligations.
+The [logical structure](models/HomelabLogicalArchitecture.sysml) and
+[capability definitions](models/HomelabCapabilityArchitecture.sysml) show who does the work.
+The [native viewpoints](models/views/HomelabViews.sysml) explain the questions behind the drawings.
+
+### Example — Software Intake
+
+Two machines need the same update. The first request should populate a reusable response.
+The second must pass policy again. If it requests the same fresh, shareable representation,
+the origin should receive no new request. An HTTPS tunnel gives the proxy no such reusable body.
+
+1. Open the [use cases](models/software-intake/SoftwareIntakeUseCases.sysml) and
+   [behavior](models/software-intake/SoftwareIntakeFunctionalArchitecture.sysml).
+   Follow `HL-SC-HTTP-HIT` and the denial path to the
+   [obligations](models/software-intake/SoftwareIntakeRequirements.sysml).
+2. Follow the [logical service](models/software-intake/SoftwareIntakeLogicalArchitecture.sysml)
+   into the [selected solution](models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml).
+   In the [guest detail](generated/software-intake/solution/SoftwareIntakeCacheGuestRealization.svg),
+   the VM owns its OS, NIC and disks. The OS owns Squid, keepalived and the guest agent.
+   Follow the NIC to the [shared network](generated/platform/PlatformReferenceNetworkPlan.svg).
+3. Compare the [policy template](../tier-2/ansible/roles/cache_proxy/templates/squid.conf.j2)
+   with [the case](models/software-intake/SoftwareIntakeVerificationCases.sysml) and
+   [the offline test](../tests/test_tier_cache_policy.py). A replacement must preserve the same
+   acceptance and refusal paths. [Operations](../docs/05-operations/02-software-intake/README.md)
+   covers the commissioned service.
 
 <a id="original-m055"></a>
 
@@ -83,91 +120,18 @@ flowchart TB
 
 *Figure: Follow intake from goals and requirements through behavior, design, providers and verification. The system project and subsystem links below locate the current model structure.*
 
-Open the [system context](generated/HomelabSystemContext.svg) for the boundary and external roles,
-then [System Overall](generated/HomelabSystemOverall.svg). Use
-[configuration design](generated/HomelabConfigurationDesign.svg) when changing counts or placement
-constraints, and [three-host placement](generated/HomelabThreeHostPlacement.svg) for the selected
-baseline. The shared semantic home is
-[HomelabLogicalArchitecture.sysml](models/HomelabLogicalArchitecture.sysml).
-The [project entry](models/HomelabProject.sysml) connects the system and subsystem models.
-Five system entry files sit directly under `models/`. Focused models follow their subsystem or
-cross-system concern. [Software Intake](models/software-intake/SoftwareIntakeRequirements.sysml) keeps
-its requirements, scenarios, design and cases together. [Native views](models/views/HomelabViews.sysml)
-state their questions. The [overview layout](../scripts/skyview/Homelab.views.json) selects the rendered elements.
-The [placement reference context](models/views/HomelabPlacementViews.sysml) binds typed references
-to the existing occurrences; its [saved layout](../scripts/skyview/HomelabPlacement.views.json)
-shows nine KaaS members, nine selected Control stateful members and their nine exclusive volumes,
-plus the three Ceph host-service, Proxmox and physical-host roles. It creates no additional inventory.
-The [configuration layout](../scripts/skyview/HomelabConfiguration.views.json) selects the reusable
-parameter contracts; worker and per-host OSD counts remain unknown in the selected baseline.
-
-Open [SkyView](http://127.0.0.1:8081) and choose the current **Homelab architecture** import.
-System Overall opens by default. The [project-tree guide](../docs/04-development/skyview.md) locates
-the owning files and saved views. Review the [controlled proxy pair](generated/software-intake/SoftwareIntakeControlledProxyPair.svg)
-before deploying Stage 1. Follow [Trust and cryptography](../docs/08-reference/capabilities/08-cryptography/README.md#focused-trust-views)
-for the HSM client, USB provider and offline CA views.
-Use the [historical figure register](../docs/engineering/legacy-migration.md#november-27-figure-coverage)
-to trace historical figures and find its remaining model or view work.
-Use the prepared project bundle described in the
-[publication guide](../docs/engineering/publication.md). Exported edits are proposals against their
-source revision; reconcile them into Git before regenerating. No automatic bidirectional semantic
-synchronization is claimed. Read [AGENTS.md](../AGENTS.md) before making a change.
-
-SkyView uses its default colours and standard saved layouts. The
-[readiness review](../docs/engineering/readiness-review.md#current-verification-gates) records
-native validation, configuration screening, publication and the live snapshot separately.
-
-## Follow a responsibility
-
-Use the [card-by-card review map](../docs/engineering/connected-architecture.md#from-system-overall)
-to move from a System Overall usage through its role, scenario, requirements, solution, backing
-resources and verification. These common starting points open the portable SVG for the saved SkyView view.
-
-| System Overall area | Focused design views |
-| --- | --- |
-| Shared platform | [Providers and physical backing](generated/platform/SharedPlatformProviders.svg) · [Delegated provisioning](generated/platform/DelegatedProvisioning.svg) |
-| Software Intake | [Controlled retrieval](generated/software-intake/SoftwareIntakeLogicalView.svg) · [Squid reference pair](generated/software-intake/SoftwareIntakeControlledProxyPair.svg) · [Tier 1 verified publication](generated/software-intake/VerifiedSoftwarePublication.svg) |
-| Software delivery | [Approved artifact delivery](generated/software-delivery/ApprovedArtifactDelivery.svg) |
-| Trust and custody | [Offline CA ceremony](generated/trust/HomelabOfflineCertificateAuthority.svg) · [HSM client access](generated/trust/HomelabHsmAccess.svg) · [USB HSM internals](generated/trust/HomelabUsbHsm.svg) · [Runtime TLS](generated/service-access/HomelabRuntimeTrust.svg) |
-| Control and operations | [Control write coverage](generated/resilience/HomelabControlWriteCoverage.svg) · [Independent audit receipt](generated/trust-and-evidence/HomelabProtectedEvidenceReceipt.svg) · [Logging and telemetry](generated/trust-and-evidence/HomelabLoggingAndTelemetry.svg) |
-
-The [historical figure register](../docs/engineering/legacy-migration.md#november-27-figure-coverage) links the retained Mermaid sequences, procedures and reference profiles.
-
-| What to review | Native owners |
-| --- | --- |
-| Operating purpose and platform boundary | [Concept](models/HomelabConcept.sysml), [System Overall source](models/HomelabLogicalArchitecture.sysml) |
-| Shared hosting, network boundaries and Lab ownership | [Platform roles](models/platform/PlatformLogicalArchitecture.sysml), [network admission](models/platform/HomelabNetworkPolicy.sysml), [Lab environments](models/lab-environments/HomelabLabEnvironmentSpecification.sysml) |
-| Service use and trusted access | [Published service access](models/service-access/HomelabServiceAccess.sysml), [certificate enrollment](models/trust/HomelabCertificateEnrollment.sysml), [service TLS identity](models/service-access/HomelabRuntimeTrust.sysml), [secret access](models/trust/HomelabSecretAccess.sysml) |
-| Key providers and offline root custody | [HSM client access](models/trust/HomelabHsmAccess.sysml), [USB HSM](models/trust/HomelabUsbHsm.sysml), [offline CA ceremony](models/trust/HomelabOfflineCertificateAuthority.sysml) |
-| Approved supply, change and actual release outcome | [Software intake](models/software-intake/SoftwareIntakeUseCases.sysml), [guarded change](models/change-management/HomelabChangeFunctionalArchitecture.sysml), [artifact supply](models/software-delivery/HomelabArtifactSupply.sysml), [release feedback](models/software-delivery/HomelabDeliveryIntegration.sysml) |
-| Independent operations and Control recovery | [Capability roles](models/HomelabCapabilityArchitecture.sysml), [trust and evidence](models/trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml), [Control write coverage](models/resilience/HomelabControlWriteCoverage.sysml), [recovery requirements](models/resilience/HomelabRecoveryRequirements.sysml) |
-
-The [saved-view list](../docs/04-development/skyview.md) locates the focused identity, access, delivery, observability and recovery views in the same project.
-The [historical figure register](../docs/engineering/legacy-migration.md#november-27-figure-coverage) maps each historical figure to its current view, native contract or guide.
+Use the [SkyView project tree](../docs/04-development/skyview.md) to open the saved views in
+the [review bundle](../docs/engineering/publication.md#publish-and-check). Reconcile proposals against
+their Git baseline before republishing. Follow [AGENTS.md](../AGENTS.md) for the change and review checks.
 
 ## Baseline scope
 
-| Concern | Authoritative source | Current limit |
-| --- | --- | --- |
-| Problem, owner needs and objective | [Concept](models/HomelabConcept.sysml) | Operating purpose/authority/recovery concerns are connected alongside the engineering-project objective; additional independent stakeholders and site service scope remain open |
-| Authorized capacity, maintenance and release | [Change scenarios](models/change-management/HomelabChangeUseCases.sysml), [functions](models/change-management/HomelabChangeFunctionalArchitecture.sysml), [assessments](models/change-management/HomelabChangeVerification.sysml) | Guarded exact-operation handoffs, denied-write state preservation, scoped writer and independent intent recovery captured; deployed enforcement and runtime assessments remain unqualified |
-| Public trust objects, protected evidence and recovery sets | [Contracts](models/trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml), [assessments](models/trust-and-evidence/HomelabTrustAndEvidenceVerification.sysml) | Typed publication/copy/checkpoint boundaries and role-specific runtime allocations captured; endpoint freshness, original protection, dataset compatibility and site independence need their own evidence |
-| Maintenance, foundation bootstrap, host loss and recovery | [System specification](models/HomelabSystemSpecification.sysml), [recovery requirements](models/resilience/HomelabRecoveryRequirements.sysml) | Accepted scenarios and obligations captured; commissioned-service coverage, surviving capacity and site acceptance remain open |
-| Intake use cases and behavior | [Retrieval goals and proxy checks](generated/software-intake/SoftwareIntakeUseCaseCoverage.svg), [Scenarios](models/software-intake/SoftwareIntakeUseCases.sysml), [functional architecture](models/software-intake/SoftwareIntakeFunctionalArchitecture.sysml) | HTTP/CONNECT and bootstrap-clone intent; no executed simulation or fresh runtime result |
-| Intake boundary and guardrails | [Logical intake](models/software-intake/SoftwareIntakeLogicalArchitecture.sysml), [requirements](models/software-intake/SoftwareIntakeRequirements.sysml) | Independent egress and retained recovery supply still need site bindings |
-| Tiered roles and capability responsibilities | [Overall logical model](models/HomelabLogicalArchitecture.sysml), [capabilities](models/HomelabCapabilityArchitecture.sysml) | KaaS authority, inventory/IPAM, Identity/Trust and custody responsibilities captured; product and site coverage remain bounded |
-| Shared providers, equipment and member placement | [Logical platform](models/platform/PlatformLogicalArchitecture.sysml), [product selection](models/platform/PlatformProductArchitecture.sysml) | Accepted three-host placement is distinct from repository-observed local disks/attachments; physical inventory, enforcement and failure qualification remain open |
-| Reusable configuration and selected baseline | [Configuration contract](models/platform/PlatformConfiguration.sysml), [ThreeHostBaseline](models/configurations/ThreeHostBaseline.sysml) | Counts constrain native collections and placement predicates; illustrative twenty-host/two-host screening is analytical, while selected worker/OSD values and site qualification remain open |
-| Control persistence proposal | [Control products](models/control-services/ControlServicesProductArchitecture.sysml) | Existing CNPG/Vault choices with explicit implementation gaps; Ceph remains proposed and no host-loss or durability assessment has run |
-| Intake product selection and reference example | [Product architecture](models/software-intake/SoftwareIntakeProductArchitecture.sysml) | Generic Squid role, separate cache-pair example and distinct Tier 1 publication worker; no inferred deployed population or proxy scanning |
-| Verification intent | [Operating case](models/resilience/HomelabVerificationCases.sysml), [recovery cases](models/resilience/HomelabRecoveryVerificationCases.sysml), [intake cases](models/software-intake/SoftwareIntakeVerificationCases.sysml) | Native targets and criteria are authoritative; every new runtime assessment remains unexecuted |
-
-The models use native concern framing, use-case subjects/actors, connections at typed ports, allocation and
-verification objectives. An allocation records a design mapping; it does not prove complete realization.
-No current guardrail gains a satisfaction claim or passing verdict from the migration. Retained
-implementation fixtures are candidate checks to reconcile with the native cases, not inherited proof.
-The host-loss timing direction accepts a few minutes of interruption; no numeric deadline has been
-agreed. Follow the [verification guide](../docs/engineering/verification.md) for current assessment gaps.
+| Decision | Model and current limit |
+| --- | --- |
+| Operating authority | [Service access](models/service-access/HomelabServiceAccess.sysml) separates network admission from permission at the resource. [Protected changes](models/change-management/HomelabChangeVerification.sysml) require a scoped writer. Deployed enforcement remains open. |
+| Capacity and placement | [Configuration design](generated/HomelabConfigurationDesign.svg) → [three-host selection](models/configurations/ThreeHostBaseline.sysml) → [placement](generated/HomelabThreeHostPlacement.svg). Lab, Services and Control have separate cluster authorities on shared hosts. Worker and OSD counts remain open. |
+| Persistent state | [Control products](models/control-services/ControlServicesProductArchitecture.sysml) show selected databases and Vault with proposed Ceph backing. [Write coverage](models/resilience/HomelabControlWriteCoverage.sysml) and [loss assessments](models/resilience/HomelabRecoveryVerificationCases.sysml) still need site evidence. |
+| Acceptance | [Readiness review](../docs/engineering/readiness-review.md) separates language validation, implementation checks and commissioning. Host-loss timing remains an owner decision. |
 
 ## Engineering guides
 

@@ -73,7 +73,7 @@ failure domains; the two figures here illustrate example placement before and af
 
 [![Initial placement of the original directory guests on separate hosts](../../../../architecture/generated/resilience/DirectoryInitialPlacement.svg)](../../../../architecture/generated/resilience/DirectoryInitialPlacement.svg)
 
-**Design view.** *Figure. The illustrated `idm-1` and `idm-2` run separately on pve01 and pve02.
+**Design view:** *The illustrated `idm-1` and `idm-2` run separately on pve01 and pve02.
 pve03 retains recovery capacity. The Keep Separate example depends on qualified capacity and
 mobile access to the complete original guest resources. Follow the [same guests after fencing](#when-pve01-fails).*
 In SkyView, open [ProxmoxHaBehavior.sysml](../../../../architecture/models/resilience/ProxmoxHaBehavior.sysml)
@@ -154,7 +154,7 @@ idm-1 guest.* The host-failure sequence acts on the same resources in
 
 [![Illustrative post-fence placement of the original directory guests](../../../../architecture/generated/resilience/DirectoryPostFencePlacement.svg)](../../../../architecture/generated/resilience/DirectoryPostFencePlacement.svg)
 
-**Design view.** *Figure. In this example, the cluster confirms the pve01 fence and keeps the original
+**Design view:** *In this example, the cluster confirms the pve01 fence and keeps the original
 `idm-2` running on pve02. The same `idm-1` VMID restarts on pve03 only once the target is eligible and
 all of the guest's original resources are accessible. The directory starter requires a separately
 qualified storage profile for this restart. Confirm directory recovery and client access separately.*

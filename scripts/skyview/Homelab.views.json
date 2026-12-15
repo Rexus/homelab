@@ -2,6 +2,44 @@
   "version": 2,
   "views": [
     {
+      "id": "private-cloud-boundary",
+      "title": "Homelab | One organization and its service boundary",
+      "owner": ".",
+      "subject": "HL-CONTEXT",
+      "presentation": true,
+      "width": 1390,
+      "height": 700,
+      "compartments": { "documentation": "hide", "attributes": "hide", "ports": "hide" },
+      "nodes": [
+        { "element": "HL-CLIENTS", "x": 24, "y": 48, "width": 196, "height": 100 },
+        { "element": "HL-SERVICE-OWNERS", "x": 24, "y": 196, "width": 196, "height": 100 },
+        { "element": "HL-ADMIN", "x": 24, "y": 344, "width": 196, "height": 100 },
+        { "element": "HL-SYSTEM", "x": 422, "y": 44, "width": 522, "height": 172,
+          "labels": [
+            { "text": "One organization", "x": 20, "y": 98, "size": 15 },
+            { "text": "Scoped service and provisioning interfaces", "x": 20, "y": 134 }
+          ] },
+        { "element": "HL-SYSTEM-TYPE", "x": 422, "y": 244, "width": 522, "height": 430 },
+        { "element": "HL-APPLICATIONS", "parent": "HL-SYSTEM-TYPE", "x": 448, "y": 310, "width": 226, "height": 91 },
+        { "element": "HL-PLATFORM", "parent": "HL-SYSTEM-TYPE", "x": 695, "y": 310, "width": 226, "height": 91 },
+        { "element": "HL-IDENTITY", "parent": "HL-SYSTEM-TYPE", "x": 448, "y": 430, "width": 226, "height": 91 },
+        { "element": "HL-TRUST", "parent": "HL-SYSTEM-TYPE", "x": 695, "y": 430, "width": 226, "height": 91 },
+        { "element": "HL-DATA-ACCESS", "parent": "HL-SYSTEM-TYPE", "x": 435, "y": 550, "width": 298, "height": 91 },
+        { "element": "HL-OPERATIONS", "parent": "HL-SYSTEM-TYPE", "x": 746, "y": 550, "width": 185, "height": 91 },
+        { "element": "HL-OPTIONAL-PROVIDER", "x": 1137, "y": 100, "width": 228, "height": 108 }
+      ],
+      "edges": [
+        { "element": "HL-CLIENT-USE", "from": "HL-CLIENTS", "to": "HL-SYSTEM",
+          "points": [[220,118],[422,118]], "label": [326,101] },
+        { "element": "HL-SCOPED-CAPACITY", "from": "HL-SERVICE-OWNERS", "to": "HL-SYSTEM",
+          "points": [[220,246],[366,246],[366,156],[422,156]], "label": [280,229] },
+        { "element": "HL-ADMIN-USE", "from": "HL-ADMIN", "to": "HL-SYSTEM",
+          "points": [[220,394],[390,394],[390,194],[422,194]], "label": [302,377] },
+        { "element": "HL-EXTERNAL-CONTRACT", "from": "HL-SYSTEM", "to": "HL-OPTIONAL-PROVIDER",
+          "points": [[944,154],[1137,154]], "label": [1040,137] }
+      ]
+    },
+    {
       "id": "system-context",
       "title": "Homelab | System context — to-be logical foundation",
       "owner": ".",

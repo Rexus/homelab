@@ -25,7 +25,7 @@ WORK = ROOT / ".tmp/skyview"
 CONFIG = HERE / "Homelab.views.json"
 PLACEMENT_CONFIG = HERE / "HomelabPlacement.views.json"
 CONFIGURATION_CONFIG = HERE / "HomelabConfiguration.views.json"
-INTAKE_SOURCE = MODELS / "software-intake/SoftwareIntakeProductArchitecture.sysml"
+INTAKE_SOURCE = MODELS / "software-intake/solution/SoftwareIntakeProductArchitecture.sysml"
 INTAKE_CONFIG = HERE / "SoftwareIntakeProxyPair.views.json"
 LOCK = HERE / "toolchain.lock.json"
 PROVENANCE = ROOT / "third-party/sysmod/source.json"
@@ -35,6 +35,8 @@ REVIEW_READER_FILES = (
     "docs/08-reference/diagrams/legacy-model/SoftwareIntakeSolutionDesign.svg",
 )
 NAMES = {"system-context": "HomelabSystemContext.svg", "system-overall": "HomelabSystemOverall.svg",
+         "private-cloud-boundary": "HomelabPrivateCloudBoundary.svg",
+         "intake-commissioning": "deployment/SoftwareIntakeCommissioning.svg",
          "infrastructure-issuer-obligations": "trust/HomelabIssuerObligations.svg",
          "proxmox-dual-network-underlay": "platform/ProxmoxSwitchedHostNetworking.svg",
          "proxmox-direct-ceph-fabric": "platform/ProxmoxDirectCephFabric.svg",
@@ -55,13 +57,13 @@ NAMES = {"system-context": "HomelabSystemContext.svg", "system-overall": "Homela
          "original-infrastructure-issuer-recovery": "trust/OriginalIssuerRecovery.svg",
          "infrastructure-trust-chain": "trust/HomelabInfrastructureTrustChain.svg",
          "software-intake-obligations": "software-intake/SoftwareIntakeObligations.svg",
-         "cache-guest-realization": "software-intake/SoftwareIntakeCacheGuestRealization.svg",
+         "cache-guest-realization": "software-intake/solution/SoftwareIntakeCacheGuestRealization.svg",
          "platform-reference-attachments": "platform/PlatformReferenceNetworkAttachments.svg",
          "platform-reference-network-plan": "platform/PlatformReferenceNetworkPlan.svg",
          "configuration-design": "HomelabConfigurationDesign.svg",
          "deployment-reference-order": "deployment/HomelabDeploymentOrder.svg",
          "foundation-bootstrap-reference": "deployment/HomelabFoundationReference.svg",
-         "controlled-proxy-pair": "software-intake/SoftwareIntakeControlledProxyPair.svg",
+         "controlled-proxy-pair": "software-intake/solution/SoftwareIntakeControlledProxyPair.svg",
          "software-intake-logical": "software-intake/SoftwareIntakeLogicalView.svg",
          "hsm-client-path": "trust/HomelabHsmAccess.svg",
          "usb-hsm-internals": "trust/HomelabUsbHsm.svg",
@@ -85,8 +87,8 @@ NAMES = {"system-context": "HomelabSystemContext.svg", "system-overall": "Homela
          "control-write-coverage": "resilience/HomelabControlWriteCoverage.svg",
          "protected-evidence-receipt": "trust-and-evidence/HomelabProtectedEvidenceReceipt.svg",
          "logging-and-telemetry": "trust-and-evidence/HomelabLoggingAndTelemetry.svg",
-         "verified-software-publication": "software-intake/VerifiedSoftwarePublication.svg",
-         "verified-publication-guest-realization": "software-intake/VerifiedPublicationGuestRealization.svg",
+         "verified-software-publication": "software-intake/solution/VerifiedSoftwarePublication.svg",
+         "verified-publication-guest-realization": "software-intake/solution/VerifiedPublicationGuestRealization.svg",
          "approved-artifact-delivery": "software-delivery/ApprovedArtifactDelivery.svg",
          "registry-publication-retrieval": "software-delivery/ArtifactRegistryAuthority.svg",
          "identity-reference-deployment": "control-services/IdentityReferenceDeployment.svg",
@@ -166,6 +168,9 @@ NAMES = {"system-context": "HomelabSystemContext.svg", "system-overall": "Homela
          "availability-post-rejoin-placement": "resilience/PlatformPostRejoinPlacement.svg",
          "observability-approved-side-paths": "trust-and-evidence/ObservabilityApprovedSidePaths.svg"}
 VIEW_INPUTS = {"system-context": (RENDER_SOURCE, CONFIG), "system-overall": (RENDER_SOURCE, CONFIG),
+               "private-cloud-boundary": (RENDER_SOURCE, CONFIG),
+               "intake-commissioning": (MODELS / "deployment/HomelabDeploymentLifecycle.sysml",
+                                         HERE / "HomelabDeploymentLifecycle.views.json"),
                "infrastructure-issuer-obligations": (MODELS / "HomelabLogicalArchitecture.sysml",
                    HERE / "Homelab.views.json"),
                "proxmox-dual-network-underlay": (MODELS / "platform/networking/ProxmoxHostNetworkRealization.sysml",
@@ -199,7 +204,7 @@ VIEW_INPUTS = {"system-context": (RENDER_SOURCE, CONFIG), "system-overall": (REN
                "original-infrastructure-issuer-recovery": (MODELS / "trust/HomelabIssuerProductArchitecture.sysml", HERE / "HomelabIssuerProductArchitecture.views.json"),
                "infrastructure-trust-chain": (MODELS / "trust/HomelabInfrastructureTrustChain.sysml", HERE / "HomelabInfrastructureTrustChain.views.json"),
                "software-intake-obligations": (MODELS / "software-intake/SoftwareIntakeRequirements.sysml", HERE / "SoftwareIntakeRequirements.views.json"),
-               "cache-guest-realization": (MODELS / "software-intake/SoftwareIntakeProductArchitecture.sysml", HERE / "SoftwareIntakeProxyPair.views.json"),
+               "cache-guest-realization": (MODELS / "software-intake/solution/SoftwareIntakeProductArchitecture.sysml", HERE / "SoftwareIntakeProxyPair.views.json"),
                "platform-reference-attachments": (MODELS / "platform/networking/PlatformNetworkArchitecture.sysml", HERE / "PlatformNetworkArchitecture.views.json"),
                "platform-reference-network-plan": (MODELS / "platform/networking/PlatformNetworkArchitecture.sysml", HERE / "PlatformNetworkArchitecture.views.json"),
                "configuration-design": (CONFIGURATION_SOURCE, CONFIGURATION_CONFIG),
@@ -239,9 +244,9 @@ VIEW_INPUTS = {"system-context": (RENDER_SOURCE, CONFIG), "system-overall": (REN
                                                HERE / "HomelabProtectedEvidenceReceipt.views.json"),
                "logging-and-telemetry": (MODELS / "HomelabCapabilityArchitecture.sysml",
                                           HERE / "HomelabLoggingAndTelemetry.views.json"),
-               "verified-publication-guest-realization": (MODELS / "software-intake/SoftwareIntakeProductArchitecture.sysml",
+               "verified-publication-guest-realization": (MODELS / "software-intake/solution/SoftwareIntakeProductArchitecture.sysml",
                    HERE / "SoftwareIntakeProxyPair.views.json"),
-               "verified-software-publication": (MODELS / "software-intake/SoftwareIntakeProductArchitecture.sysml",
+               "verified-software-publication": (MODELS / "software-intake/solution/SoftwareIntakeProductArchitecture.sysml",
                                                   HERE / "SoftwareIntakeProxyPair.views.json"),
                "approved-artifact-delivery": (MODELS / "software-delivery/HomelabArtifactSupply.sysml",
                                                HERE / "ApprovedArtifactDelivery.views.json"),
@@ -701,6 +706,76 @@ def assess_software_issuer_identity(args, standards, source_bytes):
     )
 
 
+NETWORK_PLAN = "HL-PRODUCT-NETWORK-PLAN"
+NETWORK_ZONES = {f"HL-NET-ZONE-{name}" for name in ("DMZ", "SERVICES", "CONTROL", "FABRIC")}
+CACHE_PAIR = "HL-PRODUCT-CACHE-EXAMPLE"
+CACHE_GUESTS = {f"HL-PRODUCT-CACHE-{n}": f"HL-CACHE-{n}-OS" for n in (1, 2)}
+SDN_PROFILE = "HL-PROXMOX-REFERENCE-SDN-GROUPS"
+SDN_ZONES = {f"HL-PROXMOX-REFERENCE-SDN-{name}" for name in ("DMZ", "SERVICES", "CONTROL")}
+GATEWAY = "HL-NET-COMMISSIONING-GATEWAY"
+PART_OWNERS = {NETWORK_PLAN, *NETWORK_ZONES, CACHE_PAIR, *CACHE_GUESTS, *CACHE_GUESTS.values(),
+               SDN_PROFILE, *SDN_ZONES, GATEWAY}
+
+
+def assess_containment(parts, views):
+    """Compare native composition with selected nesting before checking the rendered SVG."""
+    def require_owner(child, parent):
+        fact = parts.get(child, {})
+        if fact.get("owner") != parent or fact.get("composite") is not True:
+            raise RuntimeError(f"Expected native composite part {child} directly under {parent}, got {fact}")
+
+    selected = {view["id"]: view for view in views}
+
+    def check_view(name, children):
+        nodes = {node["element"]: node.get("parent") for node in selected[name]["nodes"]}
+        for child in children:
+            parent = parts[child]["owner"]
+            if parent not in nodes or nodes.get(child) != parent:
+                raise RuntimeError(f"{name} must show {child} inside its native owner {parent}")
+
+    if {key for key, fact in parts.items() if fact["owner"] == NETWORK_PLAN} != NETWORK_ZONES:
+        raise RuntimeError("Expected the four native zones directly under the platform network plan")
+    for zone in NETWORK_ZONES:
+        require_owner(zone, NETWORK_PLAN)
+    networks = {key for key, fact in parts.items() if fact["owner"] in NETWORK_ZONES}
+    for child in networks:
+        require_owner(child, parts[child]["owner"])
+    plan = selected["platform-reference-network-plan"]
+    if plan["subject"] != NETWORK_PLAN or {n["element"] for n in plan["nodes"]} != networks | NETWORK_ZONES:
+        raise RuntimeError("Network plan selection differs from native zones and their direct parts")
+    check_view(plan["id"], networks)
+    attachments = selected["platform-reference-attachments"]
+    check_view(attachments["id"], networks.intersection(node["element"] for node in attachments["nodes"]))
+
+    for zone in SDN_ZONES:
+        require_owner(zone, SDN_PROFILE)
+    for name in ("EDGE", "SERVICES", "CONTROL", "FABRIC"):
+        require_owner(f"HL-GATEWAY-{name}", GATEWAY)
+    vnets = {key for key, fact in parts.items() if fact["owner"] in SDN_ZONES and key.endswith("-VNET")}
+    for vnet in vnets:
+        require_owner(vnet, parts[vnet]["owner"])
+    variants = selected["guest-attachment-variants"]
+    shown = {n["element"] for n in variants["nodes"] if n.get("parent") in SDN_ZONES}
+    if not vnets or vnets != shown:
+        raise RuntimeError("SDN view must include the reference profile's native VNets")
+    check_view(variants["id"], SDN_ZONES | vnets)
+
+    for n, (guest, system) in enumerate(CACHE_GUESTS.items(), 1):
+        require_owner(guest, CACHE_PAIR)
+        data, boot, nic = f"{guest}-DISK", f"HL-CACHE-{n}-BOOT-DISK", f"HL-CACHE-{n}-NIC"
+        proxy, failover, agent = f"HL-PRODUCT-SQUID-{n}", f"HL-PRODUCT-KEEPALIVED-{n}", f"HL-CACHE-{n}-AGENT"
+        for component in (system, data, boot, nic):
+            require_owner(component, guest)
+        for service in (proxy, failover, agent):
+            require_owner(service, system)
+        check_view("controlled-proxy-pair", {system, data, proxy, failover})
+        if n == 1:
+            check_view("cache-guest-realization", {system, data, boot, nic, proxy, failover, agent})
+    return {"status": "passed", "cacheGuests": len(CACHE_GUESTS), "networkZones": len(NETWORK_ZONES),
+            "networks": len(networks), "sdnZones": len(SDN_ZONES), "vnets": len(vnets),
+            "scope": "Reference guest, gateway, network and SDN composition and selected view nesting"}
+
+
 def publish(args):
     if sys.platform != "linux":
         raise RuntimeError("Run this workflow in Linux (the existing AlmaLinux WSL environment)")
@@ -733,7 +808,8 @@ def publish(args):
         raise RuntimeError("Native validator source scope differs from the publication source scope")
     # Static validity does not execute selected-value constraints or establish placement.
     # Read the selected native model with the pinned evaluator, independently of literal examples.
-    configuration_assessment = assess_selected(args)
+    # Share one pinned AST read. Ownership is independent of configuration counts and placements.
+    configuration_assessment = assess_selected(args, part_owners=PART_OWNERS)
     if configuration_assessment.get("status") != "passed":
         raise RuntimeError("Selected native configuration assessment failed or was unavailable; inspect .tmp/skyview/selected-configuration.json")
     trust_chain_assessment = assess_trust_chain(args, standards, source_bytes)
@@ -752,6 +828,7 @@ def publish(args):
     views = [view for layout in layouts for view in json.loads(layout.read_text(encoding="utf-8"))["views"]]
     if len(views) != len(NAMES) or {v["id"] for v in views} != set(NAMES) or set(NAMES) != set(VIEW_INPUTS):
         raise RuntimeError("Saved view IDs do not match the publication registry")
+    containment = assess_containment(configuration_assessment.pop("ownedParts", {}), views)
     outputs = {}
     with tempfile.TemporaryDirectory(prefix="homelab-project-render-") as temporary:
         project = Path(temporary)
@@ -807,6 +884,7 @@ def publish(args):
             "meaning": "Native static project validation; not standards conformance certification",
         },
         "configurationAssessment": configuration_assessment,
+        "containmentAssessment": containment,
         "trustChainAssessment": trust_chain_assessment,
         "bootProtectionAssessment": boot_protection_assessment,
         "cephHostMediaAssessment": ceph_host_media_assessment,

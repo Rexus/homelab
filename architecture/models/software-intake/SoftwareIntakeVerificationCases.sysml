@@ -16,12 +16,21 @@ package SoftwareIntakeVerificationCases {
     }
     verification def <'HL-VC-INTAKE-HIT'> admittedHttpHit {
         subject proxy : SoftwareIntakeLogicalArchitecture::PolicyProxy;
-        objective { doc /* Assess eligible fresh HTTP reuse. Admission denial has its
-            own case; successful cache reuse does not prove that guardrail. */ }
-        doc Setup /* Admitted request with an eligible fresh cached response and recording origin. */
-        doc Action /* Repeat the request and count origin requests. */
-        doc Acceptance /* The admitted fresh response is returned with zero new origin requests. */
-        doc Method /* Test. Candidate binding: test_tier_cache_policy.py warm-cache variants. */
+        objective { verify SoftwareIntakeRequirements::avoidRepeatDownload; }
+        doc Setup /* Two admitted clients, one empty proxy and a recording upstream that
+            serves a small public package with explicit freshness and distinct variants. */
+        doc Action /* Fetch once. While fresh, repeat the same GET from the second client.
+            Change a field named by Vary, then repeat that request. Count upstream requests
+            and compare the payload returned to each client. */
+        doc Acceptance /* One upstream request per distinct variant. Each matching repeat
+            returns the original bytes with zero additional upstream requests. A different
+            variant receives its own bytes. Check privacy and expiry with admittedHttpMiss,
+            refusal with deniedHttpAndConnect and publisher trust with clientAuthenticity. */
+        doc Method /* Isolated test. tests/test_tier_cache_policy.py, NativeCachePolicy
+            test_source_policy and test_generated_policy exercise the same role template.
+            To validate the operating benefit, compare upstream bytes for the same site
+            update workload with cold and warm caches. Account for opaque traffic and member
+            changes separately. The owner judges whether the measured savings suffice. */
     }
     verification def <'HL-VC-INTAKE-DENIAL'> deniedHttpAndConnect {
         subject proxy : SoftwareIntakeLogicalArchitecture::PolicyProxy;
@@ -116,6 +125,8 @@ package SoftwareIntakeVerificationCases {
 
     dependency <'HL-INTAKE-SQUID-DENIAL-CHECK'> 'Bounded source and rendered Squid policy check'
         from deniedHttpAndConnect to SoftwareIntakeProductArchitecture::SquidProxy;
+    dependency <'HL-INTAKE-SQUID-REUSE-CHECK'> 'Cross-client reuse on a single warm member'
+        from admittedHttpHit to SoftwareIntakeProductArchitecture::SquidProxy;
     dependency <'HL-INTAKE-SQUID-RELAY-CHECK'> 'Planned admitted relay check on selected Squid'
         from connectRelay to SoftwareIntakeProductArchitecture::SquidProxy;
 

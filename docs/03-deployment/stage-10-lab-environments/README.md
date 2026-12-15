@@ -17,7 +17,7 @@ The placement and procedure figures below describe the concrete lab VM, LXC and 
 
 [![Separate Linux VM and LXC and Lab KaaS deployment roots with their example networks](../../../architecture/generated/lab-environments/LabRuntimeProfiles.svg)](../../../architecture/generated/lab-environments/LabRuntimeProfiles.svg)
 
-*Tier 2 owns both roots and their original state. The Linux guest example attaches `lab-1` and
+**Design view:** *Tier 2 owns both roots and their original state. The Linux guest example attaches `lab-1` and
 `util-1` to the application network. The Talos root uses the separate Lab workload network. An
 authorized Tier 0 operator handles provisioning. Qualify a dedicated Tier 2 attachment before
 provisioning untrusted direct guests.*

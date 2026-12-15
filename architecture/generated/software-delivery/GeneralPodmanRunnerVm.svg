@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1905 884" role="img" aria-labelledby="title" data-view-id="general-podman-runner-vm">
 <title id="title">General Podman runner VM | Job and artifact boundaries</title>
-<metadata>renderer=skyview-svg-12; source-sha256=4a77bd32cd714fa32b673c76da2a4345e417cdbd74e2eb171fcefc30c469ba93; view-sha256=5adedfc3e04a9bca57b9e8c4cabc18a7535daa22d7b272b2fc90cce410cf670b</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=a0321857b13ed229ad2f5c866377961e0709766a9799cf26f1798f353b15fd54; view-sha256=5adedfc3e04a9bca57b9e8c4cabc18a7535daa22d7b272b2fc90cce410cf670b</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

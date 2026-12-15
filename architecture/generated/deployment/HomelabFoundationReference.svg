@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1570 690" role="img" aria-labelledby="title" data-view-id="foundation-bootstrap-reference">
 <title id="title">Foundation ready for IaC | Execution and recovery</title>
-<metadata>renderer=skyview-svg-12; source-sha256=d0640d45bdf923427ea7f702ea9256611189bbcbc0f89067334645bbaa91ecb7; view-sha256=a0d1d65ca41b7f68617d927d22e343c37d75c0b8ef9842957542dc7a353cbf7d</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=41dafebd8da5c7d75ba3d8aa6bc231c103439fa349b2ecbd4e72ed7cbb4b4626; view-sha256=a0d1d65ca41b7f68617d927d22e343c37d75c0b8ef9842957542dc7a353cbf7d</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

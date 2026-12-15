@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1730 782" role="img" aria-labelledby="title" data-view-id="lab-runtime-profiles">
 <title id="title">Lab | Independent workload deployment roots</title>
-<metadata>renderer=skyview-svg-12; source-sha256=1c22c74b27f4e0609cbbf28f57e8d32d844e7476754dc88c10b8e6dcdfd92586; view-sha256=0121a32de199bbf145aa4bcb8048352ffec300a4c6a570e6db403d5f64050edd</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=824d6fbaf4e35421acb145bce281edbc33eca062ed1fd8dad22d1035d9b266b2; view-sha256=0121a32de199bbf145aa4bcb8048352ffec300a4c6a570e6db403d5f64050edd</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

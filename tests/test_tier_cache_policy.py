@@ -78,6 +78,9 @@ def squid_fixture(role, *, origin_handler=None, control=None):
             body = (path + ':' + str(1 if metadata else count)).encode()
             self.send_response(304 if unchanged else 200)
             self.send_header('Cache-Control', policies.get(path, 'public, max-age=' + str(MAX_AGE)))
+            if path == '/variant.rpm':
+                self.send_header('Vary', 'X-Architecture')
+                body = self.headers['X-Architecture'].encode()
             if metadata:
                 self.send_header('ETag', '"metadata-v1"')
             if not unchanged:
@@ -225,7 +228,7 @@ class NativeCachePolicy(PrivateCollection):
         self.exercise_policy(UPSTREAM / 'tier-2/ansible/roles/cache_proxy')
 
     def test_generated_policy(self):
-        self.generate()
+        self.generate('--repo', 'tier-2')
         self.exercise_policy(self.root / 'verify-tier-2/ansible/roles/cache_proxy')
 
     def exercise_policy(self, role):
@@ -275,6 +278,19 @@ class NativeCachePolicy(PrivateCollection):
             self.assertEqual(sum(path == '/package.rpm' for path, _ in calls), 2,
                              'Origin max-age expiry was overridden')
 
+            # HL-VC-INTAKE-HIT checks reuse across clients and separation of variants at one URL.
+            variants = 'http://repo.example.test/variant.rpm'
+            for architecture in ('x86_64', 'aarch64'):
+                with self.subTest(architecture=architecture):
+                    headers = {'X-Architecture': architecture}
+                    before = len(calls)
+                    for client in ('127.0.0.2', '127.0.0.1'):
+                        self.assertEqual(request(port, variants, headers=headers, source=client),
+                                         (200, architecture.encode()))
+                        self.assertEqual(len(calls), before + 1,
+                                         'Each variant needs one upstream request across both clients')
+                    self.assertEqual(calls[-1][1]['x-architecture'], architecture)
+
             for path in ('/private.rpm', '/no-store.rpm', '/no-cache.rpm'):
                 with self.subTest(cache_control=path):
                     for _ in range(2):
@@ -300,7 +316,7 @@ class NativeCachePolicy(PrivateCollection):
                 self.assertEqual(result[0], 200)
             self.assertEqual(sum(path == '/authenticated.rpm' for path, _ in calls), 2)
 
-            expected = len(denied) + 1 + 3 + 3 + 6 + 2 + 2 + 2
+            expected = len(denied) + 1 + 3 + 3 + 4 + 6 + 2 + 2 + 2
             deadline = time.monotonic() + 5
             while time.monotonic() < deadline:
                 lines = access_log.read_text().splitlines() if access_log.exists() else []
@@ -327,7 +343,7 @@ class NativeCachePolicy(PrivateCollection):
 @unittest.skipUnless(os.name != 'nt' and ANSIBLE, 'Requires native Ansible with ansible.utils/netaddr')
 class NativeCachePreflight(PrivateCollection):
     def test_unsafe_inputs_stop_before_render_in_source_and_generated_payload(self):
-        self.generate()
+        self.generate('--repo', 'tier-2')
         work = Path(self.temp.name)
         inventory = work / 'hosts.ini'
         inventory.write_text('[cache]\nlocalhost ansible_connection=local\n')

@@ -18,6 +18,10 @@ this file owns the project workflow when older notes disagree.
 
 ## Model-first change loop
 
+Use the [Homelab engineering plan](docs/engineering/methodology.md#engineering-plan) for the
+project's own responsibilities, change paths and acceptance criteria. All working rules and
+checks are available in this repository. No external engineering framework checkout is needed.
+
 1. Select the affected scenario/concern and boundary; read its `.sysml`, implementation and consumers.
 2. Record whether each statement is accepted to-be intent, as-is repository observation, assumption,
    unknown or measured evidence. Repository code does not establish a deployed site.
@@ -118,9 +122,11 @@ or in the owning model's native documentation; do not rely on chat history.
 - Use native composition for owned parts. A VM owns its OS and virtual devices. The OS owns
   its services. Use references for shared resources and allocations for assigned runtime or
   physical placement. Use typed connections for attachments and dependencies for use or
-  provenance. A dependency points from consumer to supplier. Use frames for view-only
-  groupings such as zone, tier or failure domain. Keep those classifications and admission
-  separate. Use the actual enclosing part when the view explains containment.
+  provenance. A dependency points from consumer to supplier. A frame can emphasize a tier
+  or failure domain. A real network zone owns its network parts. The gateway owns its policy
+  zones, and Proxmox owns its SDN zones and VNets. Bind both providers to the relevant
+  model scope. Keep policy, attachment and admission distinct. When a view explains
+  containment, use the actual native parent and check its ownership through the parser.
 - Trace a clone to the approved boot image and device defaults. Show what comes from the image,
   what deployment selects, and what it installs afterwards. The new VM owns its own OS, boot
   disk and configured NIC. Keep its initialization, site attachment, storage backing and fresh

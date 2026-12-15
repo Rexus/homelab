@@ -336,11 +336,31 @@ class DiagramDependencies(unittest.TestCase):
         self.assertIn('class Recovery custody', code)
         self.assertIn("Operator -->|Verified TLS / authorized bootstrap| VM", code)
 
+    def test_deployment_order_preserves_three_columns_and_native_successions(self):
+        svg = UPSTREAM / "architecture/generated/deployment/HomelabDeploymentOrder.svg"
+        self.assertIn("(../../architecture/generated/deployment/HomelabDeploymentOrder.svg)",
+                      (DOCS / "03-deployment/README.md").read_text())
+        root = ET.parse(svg).getroot()
+        self.assertEqual(root.get("data-view-id"), "deployment-reference-order")
+        cards = {card.get("data-model"): card for card in root.findall(".//*[@data-model]")}
+        links = {(edge.get("data-from"), edge.get("data-to"))
+                 for edge in root.findall(".//*[@data-kind='succession']")
+                 if edge.find("{*}polyline") is not None}
+        order = ["Foundation", "1. Software intake", "2. Cryptographic trust", "3. Protected logging",
+                 "4. Kubernetes", "5. Identity", "6. Secrets", "7. Delivery", "8. Observability",
+                 "9. Development platform", "10. Lab environments"]
+        ids = ["HomelabDeploymentLifecycle::CommissionReferenceInstallation::" + name for name in order]
+        self.assertEqual(set(cards), set(ids))
+        self.assertEqual(links, set(zip(ids, ids[1:])))
+        positions = [tuple(map(float, re.findall(r"[\d.]+", cards[key].find("{*}g").get("transform"))))
+                     for key in ids]
+        columns, rows = (sorted(set(values)) for values in zip(*positions))
+        self.assertEqual([(columns.index(x), rows.index(y)) for x, y in positions],
+                         [(0, 0), (1, 0), (2, 0), (2, 1), (1, 1), (0, 1),
+                          (0, 2), (1, 2), (2, 2), (2, 3), (1, 3)])
+
     def test_long_workflows_wrap_rows_without_changing_chronology(self):
         cases = [
-            ("README.md", ("Base", "Intake", "Trust", "Identity", "Runtime", "Logs", "Control",
-                           "Delivery", "Visibility", "Workloads", "Development"),
-             ("Base", "Intake", "Trust", "Logs", "Runtime", "Identity", "Control", "Delivery", "Visibility", "Development", "Workloads")),
             ("stage-10-lab-environments/README.md", ("User", "Request", "Gate", "CI"),
              ("User", "Request", "CI", "Gate")),
         ]
@@ -348,7 +368,7 @@ class DiagramDependencies(unittest.TestCase):
             with self.subTest(document=path):
                 code = next(code for code in diagrams(DOCS / "03-deployment" / path)
                             if "block-beta" in code)
-                self.assertIn(f"block-beta\n  columns {3 if path == 'README.md' else 5}", code)
+                self.assertIn("block-beta\n  columns 5", code)
                 positions = [code.index(f'{name}["') for name in placement]
                 self.assertEqual(positions, sorted(positions))
                 for first, second in zip(sequence, sequence[1:]):

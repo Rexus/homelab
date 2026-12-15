@@ -40,7 +40,7 @@ package HomelabPrivateApiEndpoint {
     part <'HL-PRIVATE-CONTROL-API-REFERENCE'> 'Private Control API reference' {
         ref part <'HL-PRIVATE-API-MGMT-NET'> 'Management guest attachment'
             : PlatformNetworkArchitecture::GuestNetworkSegment =
-                PlatformNetworkArchitecture::'Platform network plan'.'Host management' {
+                PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Host management' {
             port guests : PlatformNetworkArchitecture::GuestNetworkLink
                 :>> PlatformNetworkArchitecture::GuestNetworkSegment::guests;
             doc /* This is the management network selected by the gateway Terraform example.
@@ -49,7 +49,7 @@ package HomelabPrivateApiEndpoint {
         }
         ref part <'HL-PRIVATE-API-CONTROL-NET'> 'Control cluster network'
             : PlatformNetworkArchitecture::GuestNetworkSegment =
-                PlatformNetworkArchitecture::'Platform network plan'.'Control cluster';
+                PlatformNetworkArchitecture::'Platform network plan'.'Control'.'Control cluster';
         ref part <'HL-PRIVATE-API-PROXMOX'> 'Proxmox virtual execution' : PlatformProductArchitecture::ProxmoxVirtualization =
             PlatformProductArchitecture::virtualization;
         ref part <'HL-PRIVATE-API-LOCAL-DISKS'> 'Proxmox local gateway storage' : PlatformProductArchitecture::LocalGuestDiskService =

@@ -139,7 +139,7 @@ package HomelabIssuerProductArchitecture {
             ref item :>> boundary = 'Infrastructure issuer reference'::'Boot boundary for ca-1';
         }
         ref part <'HL-ISSUER-PRODUCT-NETWORK'> 'Cryptographic services' : GuestNetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'Cryptographic services' {
+            PlatformNetworkArchitecture::'Platform network plan'.'Control'.'Cryptographic services' {
             port guests : GuestNetworkLink :>> PlatformNetworkArchitecture::GuestNetworkSegment::guests;
         }
         ref part <'HL-ISSUER-PRODUCT-HOSTING'> 'Proxmox virtual execution' : ProxmoxVirtualization =

@@ -8,18 +8,18 @@ The main path creates a Tier 2 policy proxy/cache; an existing approved proxy or
 [![Cache clients below Tier 2 and approved upstream sources to its left](../../08-reference/diagrams/legacy-model/SoftwareIntakeSolutionDesign.svg)](https://github.com/Rexus/homelab/blob/f69366a60e9c97d07e34c0b159f9cf1ca28b3915/architecture/generated/software-intake/solution/SoftwareIntakeSolutionDesign.svg)
 
 **Design view:** *Figure: The original Stage 1 placement groups both cache VMs in Tier 2 and separates
-client networks, upstreams and per-VM disks. The [current native model](../../../architecture/models/software-intake/SoftwareIntakeProductArchitecture.sysml)
+client networks, upstreams and per-VM disks. The [current native model](../../../architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
 defines the proxy-pair realization shown in the following view.*
 
-[![Stage 1 reference deployment with a Cache VIP, two Squid and keepalived guests, and independent cache disks](../../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg)](../../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg)
+[![Stage 1 reference deployment with a Cache VIP, two Squid and keepalived guests, and independent cache disks](../../../architecture/generated/software-intake/solution/SoftwareIntakeControlledProxyPair.svg)](../../../architecture/generated/software-intake/solution/SoftwareIntakeControlledProxyPair.svg)
 
 **Design view:** In the Stage 1 reference deployment, approved clients send HTTP or HTTPS CONNECT requests to **Cache VIP**.
 On the `external_edge` network, `cache-1` and `cache-2` each run **Squid** and **keepalived**.
 Keepalived advertises the VIP from one member at a time and tracks its local Squid service.
 Each Squid instance uses its own `scsi1` volume at `/var/spool/squid` and retrieves from approved upstreams.
-Select the figure to open the full-size SVG. Review the [typed realization](../../../architecture/models/software-intake/SoftwareIntakeProductArchitecture.sysml),
+Select the figure to open the full-size SVG. Review the [typed realization](../../../architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml),
 the [editable SkyView layout](../../04-development/skyview.md).
-In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/models/software-intake/SoftwareIntakeProductArchitecture.sysml)
+In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
 and select **Stage 1 | Software Intake reference deployment**.
 
 **IaC:** Tier 2 [cache inputs](../../../tier-2/terraform/deployments/cache/terraform.tfvars.example)
@@ -53,14 +53,14 @@ See [coverage](../../08-reference/implementation-support.md#stage-coverage).
 
 ## Cache guest realization
 
-[![One Stage 1 cache guest and the platform resources it uses](../../../architecture/generated/software-intake/SoftwareIntakeCacheGuestRealization.svg)](../../../architecture/generated/software-intake/SoftwareIntakeCacheGuestRealization.svg)
+[![One Stage 1 cache guest and the platform resources it uses](../../../architecture/generated/software-intake/solution/SoftwareIntakeCacheGuestRealization.svg)](../../../architecture/generated/software-intake/solution/SoftwareIntakeCacheGuestRealization.svg)
 
 **Design view:** *Figure: The `cache-1` reference guest runs Squid and keepalived inside its Linux OS.
 Proxmox enables the QEMU guest-agent channel, which requires the agent in the approved template.
 A VirtIO NIC attaches to External edge, where the eligible keepalived
 member advertises the Cache VIP. `scsi0` holds the cloned OS, and `scsi1` backs the disposable
 Squid cache. Each resolves to a local datastore through the Tier 2 [reference deployment](../../../tier-2/terraform/deployments/cache/terraform.tfvars.example).*
-In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/models/software-intake/SoftwareIntakeProductArchitecture.sysml)
+In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
 and select **Stage 1 | Cache guest realization**.
 
 Follow the [Shared Platform provider view](../../../architecture/generated/platform/SharedPlatformProviders.svg)

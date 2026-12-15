@@ -1,6 +1,6 @@
 # Architecture foundation readiness review
 
-**To-be baseline accepted for merge preparation on 2026-12-10.**
+**The 2026-12-10 decision covers the earlier design baseline. The December 15 revision is under review.**
 
 The baseline captures the operating contracts recovered from the old architecture, retained guides
 and IaC. The owner selected `feat/private-cloud-instance-model` as the merge destination. Runtime
@@ -72,6 +72,27 @@ The pull-request workflow checks visible figure retention and runs the pinned na
 freshness check. Site recovery and commissioning retain their separate verification gates.
 
 ### Current native and figure verification
+
+On 2026-12-15 the pinned native validator checked 90 files with zero project or library findings.
+The source fingerprint is `16801a1f2fad9606fbc29e7e246e2cc2bd8ae50d963039120903d34e164b3f24`.
+The [engineering plan](methodology.md#engineering-plan) defines the decisions still required.
+
+The selected three-host configuration passed. Eight synthetic assessments passed 98 cases.
+The separate parameter suite passed 20 examples covering quorum, replica placement and disk
+counts. The publisher produced 134 SkyView SVGs. The guide check covered 181 captions, 174
+historical placements and all 13 System Overall paths. The link check resolved 2,094 local
+references across 32 changed Markdown files.
+
+| Question | Observed scope | Remaining boundary |
+| --- | --- | --- |
+| Can a reader follow the saved views? | The imported review ZIP opened at System Overall. Double-clicking Software Intake opened the logical view with the listener, proxy, cache, source and client paths. Returning to System Overall also worked. Neither view reported a projection warning or error. | This checks one round trip in the imported snapshot. The checkout and the imported project can change independently. |
+| Do the selected database counts reach the role? | The Keycloak and NetBox role defaults and rendered CloudNativePG resources each matched their three selected instances. The check rejected an override of five. | Helm processing, admission, live membership and failover remain open. |
+| Are the parents genuine parts? | The native ownership test accepted four network zones with 17 networks, three aligned SDN zones with ten optional VNets, four gateway policy roles and both cache guests. Moving a selected VNet or NIC to the wrong parent failed. Changing Squid to a reference passed language validation but failed the ownership check. | The check covers these owners and selected views. Network permission, site membership and activation need separate evidence. |
+| Does the runner use its intended network? | The [runner test](implementation-binding.md#check-the-runners-management-nic) passed with the starter's key, subnet and inventory. In a negative control the address and Terraform key agreed with a different network. The native evaluator rejected the key through both the runner reference and the provider. | The plan, effective site inventory, actual route and gateway policy remain open. |
+| Can two clients reuse an update? | [Squid source and generated tests](verification.md#current-requirement-coverage) observed one origin request per eligible representation. | No site bandwidth, TLS tunnel, scanner or outage result follows. |
+| Can a reviewer find the parts? | In the local unofficial v0.16.0 workbench, the Homelab logical scope led to Software Intake and the solution folder. The cache OS showed Squid, keepalived and the guest agent. The plan showed the three Edge networks and the Services SDN zone showed its four VNets. | The server folder exposed the default model diagram. The Git panel could not read the checkout and the workbench reported [projection diagnostics](skyview-backlog-handover.md#optional-selections-and-null-checks-in-the-local-workbench). The saved layouts travel with the review ZIP. |
+
+### Previous 132-view baseline
 
 The pinned official SkyView v0.14.0 publisher validated 90 native sources with zero project or library
 findings and generated 132 SVGs. The separate publication freshness check passed. The Kubernetes
@@ -314,14 +335,14 @@ their vectors. Generic analytical examples still do not establish arbitrary conf
 - The selected asynchronous logging profile must not be relabeled as zero-loss acceptance.
   Dataset-specific checkpoint/success boundaries and the newer Control obligation require honest
   reconciliation, preserving the accepted target rather than silently relaxing it.
-- Hosted architecture CI remains absent after retirement of the old engine. The documented manual
-  gate uses the official pinned Linux SkyView release and its verified standards bundle.
-  [Publication guide](publication.md)
+- The pull-request workflow runs the pinned publication, figure and selected IaC checks in the
+  [publication guide](publication.md). Local results leave the hosted run unverified.
 - Graphical source preservation, native validity, selected-view fidelity and safe graphical editing
   are separate claims. [SkyView handover](skyview-backlog-handover.md) retains verified tool limits;
   this task does not authorize an application change or assert automatic Git synchronization.
-- Existing runtime fixture blockers and retained-diagram failures remain recorded in
-  [migration](legacy-migration.md#limits-and-follow-up). Do not suppress them or claim repository-wide green.
+- All 19 deployment-view tests passed in this revision. [Migration](legacy-migration.md#limits-and-follow-up)
+  records the earlier figure failures and the separate runtime fixture limits. The focused run
+  leaves other repository checks unassessed.
 
 ## Whole-system review and adoption
 

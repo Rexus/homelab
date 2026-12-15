@@ -34,7 +34,7 @@ package ControlPlatformProductArchitecture {
         ref part <'HL-CONTROL-PLATFORM-KAAS'> 'Control KaaS' : KubernetesService =
             HomelabLogicalArchitecture::context.homelab.'Control KaaS';
         ref part <'HL-CONTROL-PLATFORM-NETWORK'> 'Control cluster network' : GuestNetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'Control cluster' {
+            PlatformNetworkArchitecture::'Platform network plan'.'Control'.'Control cluster' {
             doc /* Reference to the network already bound by the Control node attachment in
                 PlatformNetworkArchitecture. This scope introduces no second NIC or attachment. */
         }

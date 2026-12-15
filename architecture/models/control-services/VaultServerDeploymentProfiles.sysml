@@ -93,7 +93,7 @@ package VaultServerDeploymentProfiles {
     part <'HL-VAULT-SERVER-VM-PROFILE'> 'Dedicated Vault VM' : VaultServerProfile {
         attribute tier : TierKind = TierKind::tier0;
         ref part <'HL-VAULT-SERVER-VM-NETWORK'> 'Cryptographic services network' : GuestNetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'Cryptographic services' {
+            PlatformNetworkArchitecture::'Platform network plan'.'Control'.'Cryptographic services' {
             port guests : GuestNetworkLink :>> GuestNetworkSegment::guests;
         }
         ref part <'HL-VAULT-SERVER-VM-PROXMOX'> 'Proxmox virtual execution' : ProxmoxVirtualization =

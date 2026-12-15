@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1500 1100" role="img" aria-labelledby="title" data-view-id="verified-software-publication">
+<title id="title">Stage 2 | Verified software publication</title>
+<metadata>renderer=skyview-svg-12; source-sha256=90799dd3a0544a15342678d2ae70aef2a0822c067b82e5d5f45e07296c5c994b; view-sha256=4490fb705398579b0503706377c934fa00a3168db108cc7695621700ec58b27e</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1500" height="1100" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="supply" data-boundary-kind="tier" data-parent=""><title>Layout annotation: Tier 2 · external_edge</title>
+<rect x="520" y="53" width="370" height="196" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="705" y="76" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 2 · external_edge</text></g>
+<g data-model="HL-VERIFIED-PUBLICATION-PROXY" data-parent="supply"><title>SoftwareIntakeProductArchitecture::Verified publication reference::Stage 1 Cache VIP</title>
+<g transform="translate(545 95)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 315 115" width="315" height="115"><title>SoftwareIntakeProductArchitecture::Verified publication reference::Stage 1 Cache VIP</title><rect class="diagram-card-paper" x=".75" y=".75" width="313.5" height="113.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H310.5 A3 3 0 0 1 313.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="313.5" height="113.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Stage 1 Cache VIP</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ActiveOwnerListener</text><path d="M1 59 H314" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">ports</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none" data-diagram-port="SoftwareIntakeProductArchitecture::ActiveOwnerListener::inbound">inbound : SoftwareSupplyPort</text><text x="12" y="101" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none" data-diagram-port="SoftwareIntakeProductArchitecture::ActiveOwnerListener::dispatch">dispatch : SoftwareSupplyPort</text><rect class="diagram-card-port" data-diagram-port="SoftwareIntakeProductArchitecture::ActiveOwnerListener::inbound" x="1" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="SoftwareIntakeProductArchitecture::ActiveOwnerListener::inbound" x="309" y="81.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="SoftwareIntakeProductArchitecture::ActiveOwnerListener::dispatch" x="1" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="SoftwareIntakeProductArchitecture::ActiveOwnerListener::dispatch" x="309" y="95.5" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
+<g data-boundary="publication" data-boundary-kind="tier" data-parent=""><title>Layout annotation: Tier 1 · delivery_edge</title>
+<rect x="380" y="310" width="1100" height="580" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="930" y="333" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 1 · delivery_edge</text></g>
+<g data-model="HL-VERIFIED-PUBLICATION-GUEST" data-parent="publication"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1</title>
+<g transform="translate(412 351)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1035 513" width="1035" height="513"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1</title><rect class="diagram-card-paper" x=".75" y=".75" width="1033.5" height="511.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 45.25 V3 A3 3 0 0 1 3 0 H1030.5 A3 3 0 0 1 1033.5 3 V45.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="1033.5" height="511.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="12" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="29" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">intake-1</text><text x="12" y="44" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: LinuxVirtualGuest</text></svg></g></g>
+<g data-model="HL-VERIFIED-PUBLICATION-LINUX" data-parent="HL-VERIFIED-PUBLICATION-GUEST"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::Linux guest OS</title>
+<g transform="translate(447 401)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 964 275" width="964" height="275"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::Linux guest OS</title><rect class="diagram-card-paper" x=".75" y=".75" width="962.5" height="273.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 33.25 V3 A3 3 0 0 1 3 0 H959.5 A3 3 0 0 1 962.5 3 V33.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="962.5" height="273.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="12" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="29" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Linux guest OS</text></svg></g></g>
+<g data-model="HL-VERIFIED-PUBLICATION-TIMER" data-parent="HL-VERIFIED-PUBLICATION-LINUX"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::Linux guest OS::intake.timer</title>
+<g transform="translate(500 448)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 295 75" width="295" height="75"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::Linux guest OS::intake.timer</title><rect class="diagram-card-outline" x=".75" y=".75" width="293.5" height="73.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">intake.timer</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: PublicationTimer[0..1]</text></svg></g></g>
+<g data-model="HL-VERIFIED-PUBLICATION-JOB" data-parent="HL-VERIFIED-PUBLICATION-LINUX"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::Linux guest OS::intake.service</title>
+<g transform="translate(500 572)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 295 82" width="295" height="82"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::Linux guest OS::intake.service</title><rect class="diagram-card-outline" x=".75" y=".75" width="293.5" height="80.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">intake.service</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VerifiedPublicationWorker</text></svg></g></g>
+<g data-model="HL-VERIFIED-PUBLICATION-NGINX" data-parent="HL-VERIFIED-PUBLICATION-LINUX"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::Linux guest OS::Nginx · HTTPS GET/HEAD</title>
+<g transform="translate(1057 572)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 286 82" width="286" height="82"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::Linux guest OS::Nginx · HTTPS GET/HEAD</title><rect class="diagram-card-outline" x=".75" y=".75" width="284.5" height="80.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Nginx · HTTPS GET/HEAD</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: PublicationWebServer</text></svg></g></g>
+<g data-model="HL-VERIFIED-PUBLICATION-OS" data-parent="HL-VERIFIED-PUBLICATION-GUEST"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::scsi0 · OS disk</title>
+<g transform="translate(500 741)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 295 97" width="295" height="97"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::scsi0 · OS disk</title><rect class="diagram-card-paper" x=".75" y=".75" width="293.5" height="95.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H290.5 A3 3 0 0 1 293.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="293.5" height="95.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">scsi0 · OS disk</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: PublicationDisk</text><path d="M1 59 H294" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">requestedSizeGiB : Integer</text></svg></g></g>
+<g data-model="HL-VERIFIED-PUBLICATION-DATA" data-parent="HL-VERIFIED-PUBLICATION-GUEST"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::scsi1 · /srv/intake</title>
+<g transform="translate(1057 741)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 286 97" width="286" height="97"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::scsi1 · /srv/intake</title><rect class="diagram-card-paper" x=".75" y=".75" width="284.5" height="95.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H281.5 A3 3 0 0 1 284.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="284.5" height="95.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">scsi1 · /srv/intake</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: PublicationDisk</text><path d="M1 59 H285" stroke="var(--diagram-rule, #cbd3cf)"/><text x="12" y="73" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">attributes</text><text x="12" y="87" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:var(--diagram-ink, #27383f);stroke:none">requestedSizeGiB : Integer</text></svg></g></g>
+<g data-boundary="client-tier" data-boundary-kind="tier" data-parent=""><title>Layout annotation: Tier 0 · Verification</title>
+<rect x="1053" y="938" width="390" height="145" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1248" y="961" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 0 · Verification</text></g>
+<g data-model="HL-VERIFIED-PUBLICATION-CONSUMER" data-parent="client-tier"><title>SoftwareIntakeProductArchitecture::Verified publication reference::Tier 0 verifier</title>
+<g transform="translate(1100 980)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 285 84" width="285" height="84"><title>SoftwareIntakeProductArchitecture::Verified publication reference::Tier 0 verifier</title><rect class="diagram-card-outline" x=".75" y=".75" width="283.5" height="82.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Tier 0 verifier</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: UpdateClient</text></svg></g></g>
+<g data-model="HL-VERIFIED-PUBLICATION-UPSTREAM" data-parent=""><title>SoftwareIntakeProductArchitecture::Verified publication reference::Approved publishers / definitions</title>
+<g transform="translate(45 99)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 335 111" width="335" height="111"><title>SoftwareIntakeProductArchitecture::Verified publication reference::Approved publishers / definitions</title><rect class="diagram-card-outline" x=".75" y=".75" width="333.5" height="109.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved publishers / definitions</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ApprovedSoftwareSource</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VERIFIED-PUBLICATION-SOURCE" data-kind="dependency" data-from="HL-VERIFIED-PUBLICATION-JOB" data-to="HL-VERIFIED-PUBLICATION-UPSTREAM"><title>SoftwareIntakeProductArchitecture::Verified publication reference::Checks approved source identity</title><polyline class="relationship-line" points="500,598 215,598 215,210 "/>
+<text x="112" y="318" class="relationship-label">Checks approved source identity</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VERIFIED-PUBLICATION-ROUTE" data-kind="dependency" data-from="HL-VERIFIED-PUBLICATION-JOB" data-to="HL-VERIFIED-PUBLICATION-PROXY"><title>SoftwareIntakeProductArchitecture::Verified publication reference::Uses proxy if configured</title><polyline class="relationship-line" points="795,597 830,597 830,210 "/>
+<text x="919" y="266" class="relationship-label">Uses proxy if configured</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VERIFIED-PUBLICATION-SCHEDULE" data-kind="dependency" data-from="HL-VERIFIED-PUBLICATION-TIMER" data-to="HL-VERIFIED-PUBLICATION-JOB"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::Linux guest OS::Schedules when enabled</title><polyline class="relationship-line" points="630,523 630,572 "/>
+<text x="730" y="548" class="relationship-label">Schedules when enabled</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VERIFIED-PUBLICATION-POLICY" data-kind="dependency" data-from="HL-VERIFIED-PUBLICATION-JOB" data-to="HL-VERIFIED-PUBLICATION-OS"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::Policy, TLS and scanner inputs</title><polyline class="relationship-line" points="646,654 646,741 "/>
+<text x="793" y="706" class="relationship-label">Policy, TLS and scanner inputs</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VERIFIED-PUBLICATION-PUBLISH" data-kind="dependency" data-from="HL-VERIFIED-PUBLICATION-JOB" data-to="HL-VERIFIED-PUBLICATION-DATA"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::Gated publication</title><polyline class="relationship-line" points="795,634 967,634 967,790 1057,790 "/>
+<text x="890" y="612" class="relationship-label">Gated publication</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VERIFIED-PUBLICATION-READ" data-kind="dependency" data-from="HL-VERIFIED-PUBLICATION-NGINX" data-to="HL-VERIFIED-PUBLICATION-DATA"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1::Reads public files only</title><polyline class="relationship-line" points="1110,654 1110,741 "/>
+<text x="1232" y="706" class="relationship-label">Reads public files only</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VERIFIED-PUBLICATION-GET" data-kind="dependency" data-from="HL-VERIFIED-PUBLICATION-CONSUMER" data-to="HL-VERIFIED-PUBLICATION-NGINX"><title>SoftwareIntakeProductArchitecture::Verified publication reference::Retrieves selected version over HTTPS</title><polyline class="relationship-line" points="1354,980 1354,614 1343,614 "/>
+<text x="1240" y="913" class="relationship-label">Retrieves selected version over HTTPS</text></g>
+</svg>

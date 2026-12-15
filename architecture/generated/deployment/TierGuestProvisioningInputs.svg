@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1730 820" role="img" aria-labelledby="title" data-view-id="tier-guest-provisioning-inputs">
 <title id="title">Guest provisioning | One tier-owned input set</title>
-<metadata>renderer=skyview-svg-12; source-sha256=41d1ee2e7ea0feb3a6a6073c0fa3eb10a89c287a8bc5ece615fa58a88eff6efb; view-sha256=1b5150744bae198f9b704af22f682aeee0d9efe8f138937a93d803841588d93f</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=5fcd5c9fbd1978e1b9e7e910629c932b204e1ad3e259e679693fc620133f17c5; view-sha256=1b5150744bae198f9b704af22f682aeee0d9efe8f138937a93d803841588d93f</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

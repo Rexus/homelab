@@ -65,11 +65,19 @@ Same-zone rules still require explicit review. [1]
 
 [![Reference purposes grouped under DMZ, Services, Control and Fabric protection zones](../../architecture/generated/platform/PlatformReferenceNetworkPlan.svg)](../../architecture/generated/platform/PlatformReferenceNetworkPlan.svg)
 
-*Figure: Purpose networks sit in their reference protection zones. DMZ separates External edge,
+*Each protection zone owns its purpose networks. DMZ separates External edge,
 Delivery edge and ordinary clients. Services and Control retain their individual application and
 privileged networks. Fabric separates host management from quorum and storage transport.*
 In SkyView, open [PlatformNetworkArchitecture.sysml](../../architecture/models/platform/networking/PlatformNetworkArchitecture.sysml)
 and select **Shared Platform | Reference networks by protection zone**.
+
+Follow a network in either direction. For example, External edge belongs to Edge / DMZ.
+The [gateway policy zone](../../architecture/models/platform/networking/FoundationNetworkCommissioning.sysml)
+references that scope. In the [aligned SDN option](../../architecture/models/platform/PlatformProductArchitecture.sysml)
+the Edge / DMZ SDN zone owns an optional VNet that presents External edge. The
+[cache VM](../../architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+owns its NIC and connects it to that same shared network. The direct-bridge option needs no VNet.
+Check the selected attachment, resolved subnet and gateway, then review admitted traffic separately.
 
 ## Network allocations
 

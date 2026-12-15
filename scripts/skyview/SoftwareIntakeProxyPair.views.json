@@ -394,31 +394,21 @@
         },
         {
           "id": "publication",
-          "label": "Tier 1 · Verified publication",
+          "label": "Tier 1 · delivery_edge",
           "kind": "tier",
           "x": 380,
           "y": 310,
           "width": 1100,
-          "height": 550
-        },
-        {
-          "id": "guest",
-          "label": "intake-1 · delivery_edge",
-          "kind": "group",
-          "x": 428,
-          "y": 355,
-          "width": 1000,
-          "height": 462,
-          "parent": "publication"
+          "height": 580
         },
         {
           "id": "client-tier",
-          "label": "Tier 0 · Independent verification",
+          "label": "Tier 0 · Verification",
           "kind": "tier",
           "x": 1053,
-          "y": 904,
+          "y": 938,
           "width": 390,
-          "height": 178
+          "height": 145
         }
       ],
       "nodes": [
@@ -438,51 +428,67 @@
           "parent": "supply"
         },
         {
+          "element": "HL-VERIFIED-PUBLICATION-GUEST",
+          "x": 412,
+          "y": 351,
+          "width": 1035,
+          "height": 513,
+          "parent": "publication"
+        },
+        {
+          "element": "HL-VERIFIED-PUBLICATION-LINUX",
+          "x": 447,
+          "y": 401,
+          "width": 964,
+          "height": 275,
+          "parent": "HL-VERIFIED-PUBLICATION-GUEST"
+        },
+        {
           "element": "HL-VERIFIED-PUBLICATION-TIMER",
-          "x": 502,
-          "y": 393,
-          "width": 270,
-          "height": 92,
-          "parent": "guest"
+          "x": 500,
+          "y": 448,
+          "width": 295,
+          "height": 75,
+          "parent": "HL-VERIFIED-PUBLICATION-LINUX"
         },
         {
           "element": "HL-VERIFIED-PUBLICATION-JOB",
           "x": 500,
-          "y": 533,
+          "y": 572,
           "width": 295,
-          "height": 110,
-          "parent": "guest"
+          "height": 82,
+          "parent": "HL-VERIFIED-PUBLICATION-LINUX"
         },
         {
           "element": "HL-VERIFIED-PUBLICATION-NGINX",
           "x": 1057,
-          "y": 533,
+          "y": 572,
           "width": 286,
-          "height": 110,
-          "parent": "guest"
+          "height": 82,
+          "parent": "HL-VERIFIED-PUBLICATION-LINUX"
         },
         {
           "element": "HL-VERIFIED-PUBLICATION-OS",
           "x": 500,
-          "y": 690,
+          "y": 741,
           "width": 295,
           "height": 97,
-          "parent": "guest"
+          "parent": "HL-VERIFIED-PUBLICATION-GUEST"
         },
         {
           "element": "HL-VERIFIED-PUBLICATION-DATA",
           "x": 1057,
-          "y": 690,
+          "y": 741,
           "width": 286,
           "height": 97,
-          "parent": "guest"
+          "parent": "HL-VERIFIED-PUBLICATION-GUEST"
         },
         {
           "element": "HL-VERIFIED-PUBLICATION-CONSUMER",
           "x": 1100,
-          "y": 950,
+          "y": 980,
           "width": 285,
-          "height": 110,
+          "height": 84,
           "parent": "client-tier"
         }
       ],
@@ -494,11 +500,11 @@
           "points": [
             [
               500,
-              565
+              598
             ],
             [
               215,
-              565
+              598
             ],
             [
               215,
@@ -506,7 +512,7 @@
             ]
           ],
           "label": [
-            202,
+            112,
             318
           ]
         },
@@ -517,11 +523,11 @@
           "points": [
             [
               795,
-              565
+              597
             ],
             [
               830,
-              565
+              597
             ],
             [
               830,
@@ -539,17 +545,17 @@
           "to": "HL-VERIFIED-PUBLICATION-JOB",
           "points": [
             [
-              631,
-              485
+              630,
+              523
             ],
             [
-              631,
-              533
+              630,
+              572
             ]
           ],
           "label": [
-            755,
-            510
+            730,
+            548
           ]
         },
         {
@@ -559,16 +565,16 @@
           "points": [
             [
               646,
-              643
+              654
             ],
             [
               646,
-              690
+              741
             ]
           ],
           "label": [
-            800,
-            666
+            793,
+            706
           ]
         },
         {
@@ -578,24 +584,24 @@
           "points": [
             [
               795,
-              618
+              634
             ],
             [
               967,
-              618
+              634
             ],
             [
               967,
-              739
+              790
             ],
             [
               1057,
-              739
+              790
             ]
           ],
           "label": [
-            920,
-            597
+            890,
+            612
           ]
         },
         {
@@ -605,16 +611,16 @@
           "points": [
             [
               1110,
-              643
+              654
             ],
             [
               1110,
-              690
+              741
             ]
           ],
           "label": [
-            1243,
-            667
+            1232,
+            706
           ]
         },
         {
@@ -624,31 +630,26 @@
           "points": [
             [
               1354,
-              950
+              980
             ],
             [
               1354,
-              905
-            ],
-            [
-              1380,
-              905
-            ],
-            [
-              1380,
-              581
+              614
             ],
             [
               1343,
-              581
+              614
             ]
           ],
           "label": [
-            1235,
-            873
+            1240,
+            913
           ]
         }
-      ]
+      ],
+      "compartments": {
+        "documentation": "hide"
+      }
     },
     {
       "id": "cache-guest-realization",
@@ -1024,108 +1025,100 @@
       "owner": ".",
       "subject": "HL-VERIFIED-PUBLICATION-REFERENCE",
       "presentation": true,
-      "width": 1475,
-      "height": 741,
-      "boundaries": [
-        {
-          "id": "verified-publication-guest",
-          "label": "Tier 1 · intake-1 guest",
-          "kind": "group",
-          "x": 307,
-          "y": 28,
-          "width": 809,
-          "height": 553
-        }
-      ],
+      "width": 1550,
+      "height": 702,
       "nodes": [
         {
           "element": "HL-VERIFIED-PUBLICATION-GUEST",
-          "x": 554,
-          "y": 75,
-          "width": 284,
-          "height": 138,
-          "parent": "verified-publication-guest"
+          "x": 290,
+          "y": 25,
+          "width": 732,
+          "height": 494
         },
         {
           "element": "HL-VERIFIED-PUBLICATION-LINUX",
-          "x": 350,
-          "y": 261,
-          "width": 257,
-          "height": 84,
-          "parent": "verified-publication-guest"
+          "x": 318,
+          "y": 161,
+          "width": 681,
+          "height": 180,
+          "parent": "HL-VERIFIED-PUBLICATION-GUEST"
         },
         {
           "element": "HL-VERIFIED-PUBLICATION-MOUNT",
-          "x": 821,
-          "y": 252,
-          "width": 245,
-          "height": 125,
-          "parent": "verified-publication-guest"
+          "x": 548,
+          "y": 206,
+          "width": 228,
+          "height": 122,
+          "parent": "HL-VERIFIED-PUBLICATION-LINUX"
         },
         {
           "element": "HL-VERIFIED-PUBLICATION-NIC",
-          "x": 331,
-          "y": 449,
-          "width": 210,
-          "height": 104,
-          "parent": "verified-publication-guest"
+          "x": 311,
+          "y": 403,
+          "width": 205,
+          "height": 101,
+          "parent": "HL-VERIFIED-PUBLICATION-GUEST"
         },
         {
           "element": "HL-VERIFIED-PUBLICATION-OS",
-          "x": 571,
-          "y": 449,
-          "width": 201,
-          "height": 111,
-          "parent": "verified-publication-guest"
+          "x": 796,
+          "y": 401,
+          "width": 204,
+          "height": 107,
+          "parent": "HL-VERIFIED-PUBLICATION-GUEST"
         },
         {
           "element": "HL-VERIFIED-PUBLICATION-DATA",
-          "x": 814,
-          "y": 449,
-          "width": 253,
-          "height": 111,
-          "parent": "verified-publication-guest"
+          "x": 548,
+          "y": 401,
+          "width": 221,
+          "height": 107,
+          "parent": "HL-VERIFIED-PUBLICATION-GUEST"
         },
         {
           "element": "HL-VERIFIED-PUBLICATION-NETWORK",
-          "x": 25,
-          "y": 448,
-          "width": 242,
-          "height": 103
+          "x": 20,
+          "y": 401,
+          "width": 240,
+          "height": 105,
+          "compartments": {
+            "attributes": "hide"
+          }
         },
         {
           "element": "HL-VERIFIED-PUBLICATION-TEMPLATE",
-          "x": 1164,
-          "y": 76,
-          "width": 276,
-          "height": 84
+          "x": 1210,
+          "y": 49,
+          "width": 312,
+          "height": 258
         },
         {
           "element": "HL-VERIFIED-PUBLICATION-BOOT-IMAGE",
-          "x": 1164,
-          "y": 267,
-          "width": 276,
-          "height": 84
+          "x": 1231,
+          "y": 146,
+          "width": 270,
+          "height": 90,
+          "parent": "HL-VERIFIED-PUBLICATION-TEMPLATE"
         },
         {
           "element": "HL-VERIFIED-PUBLICATION-LOCAL",
-          "x": 1164,
-          "y": 447,
-          "width": 276,
-          "height": 94
+          "x": 1210,
+          "y": 403,
+          "width": 312,
+          "height": 101
         },
         {
           "element": "HL-VERIFIED-PUBLICATION-PROXMOX",
-          "x": 571,
-          "y": 638,
-          "width": 318,
+          "x": 320,
+          "y": 599,
+          "width": 337,
           "height": 81
         },
         {
           "element": "HL-VERIFIED-PUBLICATION-HOST",
-          "x": 1164,
-          "y": 638,
-          "width": 276,
+          "x": 1210,
+          "y": 599,
+          "width": 312,
           "height": 81
         }
       ],
@@ -1136,17 +1129,17 @@
           "to": "HL-VERIFIED-PUBLICATION-TEMPLATE",
           "points": [
             [
-              838,
-              117
+              1022,
+              85
             ],
             [
-              1164,
-              117
+              1210,
+              85
             ]
           ],
           "label": [
-            991,
-            104
+            1116,
+            67
           ]
         },
         {
@@ -1155,33 +1148,25 @@
           "to": "HL-VERIFIED-PUBLICATION-BOOT-IMAGE",
           "points": [
             [
-              772,
-              472
+              1000,
+              421
             ],
             [
-              785,
-              472
+              1107,
+              421
             ],
             [
-              785,
-              402
+              1107,
+              190
             ],
             [
-              1114,
-              402
-            ],
-            [
-              1114,
-              315
-            ],
-            [
-              1164,
-              315
+              1231,
+              190
             ]
           ],
           "label": [
-            970,
-            395
+            1236,
+            338
           ]
         },
         {
@@ -1190,21 +1175,17 @@
           "to": "HL-VERIFIED-PUBLICATION-OS",
           "points": [
             [
-              607,
-              307
+              888,
+              341
             ],
             [
-              664,
-              307
-            ],
-            [
-              664,
-              449
+              888,
+              401
             ]
           ],
           "label": [
-            664,
-            369
+            938,
+            372
           ]
         },
         {
@@ -1213,17 +1194,17 @@
           "to": "HL-VERIFIED-PUBLICATION-DATA",
           "points": [
             [
-              940,
-              377
+              659,
+              328
             ],
             [
-              940,
-              449
+              659,
+              401
             ]
           ],
           "label": [
-            951,
-            416
+            770,
+            375
           ]
         },
         {
@@ -1232,17 +1213,17 @@
           "to": "HL-VERIFIED-PUBLICATION-NETWORK",
           "points": [
             [
-              331,
-              482
+              311,
+              477
             ],
             [
-              267,
-              482
+              260,
+              477
             ]
           ],
           "label": [
-            291,
-            419
+            184,
+            378
           ]
         },
         {
@@ -1251,29 +1232,17 @@
           "to": "HL-VERIFIED-PUBLICATION-LOCAL",
           "points": [
             [
-              671,
-              560
+              1000,
+              468
             ],
             [
-              671,
-              611
-            ],
-            [
-              1137,
-              611
-            ],
-            [
-              1137,
-              498
-            ],
-            [
-              1164,
-              498
+              1210,
+              468
             ]
           ],
           "label": [
-            970,
-            604
+            1110,
+            451
           ]
         },
         {
@@ -1282,17 +1251,25 @@
           "to": "HL-VERIFIED-PUBLICATION-LOCAL",
           "points": [
             [
-              1067,
-              485
+              660,
+              508
             ],
             [
-              1164,
-              485
+              660,
+              556
+            ],
+            [
+              1339,
+              556
+            ],
+            [
+              1339,
+              504
             ]
           ],
           "label": [
-            1117,
-            428
+            988,
+            544
           ]
         },
         {
@@ -1301,25 +1278,17 @@
           "to": "HL-VERIFIED-PUBLICATION-PROXMOX",
           "points": [
             [
-              554,
-              171
+              473,
+              519
             ],
             [
-              553,
-              171
-            ],
-            [
-              553,
-              674
-            ],
-            [
-              571,
-              674
+              473,
+              599
             ]
           ],
           "label": [
-            457,
-            625
+            341,
+            558
           ]
         },
         {
@@ -1328,20 +1297,23 @@
           "to": "HL-VERIFIED-PUBLICATION-PROXMOX",
           "points": [
             [
-              1164,
-              674
+              1210,
+              638
             ],
             [
-              889,
-              674
+              657,
+              638
             ]
           ],
           "label": [
-            1027,
-            659
+            945,
+            621
           ]
         }
-      ]
+      ],
+      "compartments": {
+        "documentation": "hide"
+      }
     }
   ]
 }

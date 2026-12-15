@@ -26,7 +26,7 @@ Clients retain responsibility for artifact verification and approval.*
 In SkyView, open [HomelabLogicalArchitecture.sysml](../../../../architecture/models/HomelabLogicalArchitecture.sysml)
 and select **Software Intake | Logical service boundary**.
 
-Use the [Stage 1 reference pair](../../../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg)
+Use the [Stage 1 reference pair](../../../../architecture/generated/software-intake/solution/SoftwareIntakeControlledProxyPair.svg)
 to review the two cache guests, per-guest volumes and shared active-owner listener.
 
 **Implementation reference:** requests target the proxy interface, not other Tier 2 services.
@@ -60,9 +60,10 @@ Domain access is not repository-path, package or version approval. [1]
 
 [![Software Intake roles and the obligations they support](../../../../architecture/generated/software-intake/SoftwareIntakeObligations.svg)](../../../../architecture/generated/software-intake/SoftwareIntakeObligations.svg)
 
-*Figure: The proxy checks admission, the client verifies authenticity, and the disposable cache leaves
-recovery supply independent. The client depends on separate network enforcement for the no-bypass
-obligation. These are engineering responsibilities; acceptance comes from the verification cases.*
+The proxy checks each request before it reuses a fresh, shareable HTTP response. Two clients
+requesting the same eligible representation should cause one upstream fetch on a warm member.
+The client still verifies authenticity. Network enforcement blocks bypass, and recovery uses
+independently retained material. See the [verification cases](../../../../architecture/models/software-intake/SoftwareIntakeVerificationCases.sysml).
 In SkyView, open [SoftwareIntakeRequirements.sysml](../../../../architecture/models/software-intake/SoftwareIntakeRequirements.sysml)
 and select **Software Intake | Roles and obligations**.
 
@@ -88,7 +89,7 @@ HTTPS CONNECT tunnels forward encrypted bytes and do not provide object caching 
 The [native retrieval behavior](../../../../architecture/models/software-intake/SoftwareIntakeFunctionalArchitecture.sysml)
 defines `HL-BEHAVIOR-CONNECT` and `HL-BEHAVIOR-HTTP`, including refusal and client verification.
 The sequence figures preserve the ordering and branches. The
-[Stage 1 realization](../../../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg)
+[Stage 1 realization](../../../../architecture/generated/software-intake/solution/SoftwareIntakeControlledProxyPair.svg)
 identifies the Cache VIP and the installed-service roles in the selected reference.
 
 ### HTTPS tunnel

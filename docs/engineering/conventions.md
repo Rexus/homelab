@@ -45,6 +45,11 @@ closely related artifacts. Create a file or subfolder when it improves navigatio
 engineering question. System-level views and verification select or reference the native owners.
 Only `.sysml` belongs in the native source tree.
 
+For example, [Software Intake](../../architecture/README.md#example--software-intake) keeps use
+cases, requirements, behavior, logical roles and verification together. Its `solution/` child
+selects products and deployment profiles. Keep a shared network, template or physical host
+with its provider. Reference it from each consumer. Mirror this ownership under `architecture/generated/`.
+
 Use stable short names such as `HL-INTAKE` and `HL-REQ-TIER0-INDEPENDENCE`; preserve them across file
 renames. Qualified names and owning contexts still matter: short names alone do not turn usages of
 one definition into the same deployed instance. External tool UUIDs are not architecture identities.
@@ -166,9 +171,14 @@ See [Kubernetes Service DNS](https://kubernetes.io/docs/concepts/services-networ
 | `three-host-placement` | `HL-VIEW-PLACEMENT` | Where are the declared KaaS and selected Control stateful members allocated across the three hosts? |
 | `configuration-design` | `HL-VIEW-CONFIGURATION` | Which independent parameters and resilience predicates define eligible configurations? |
 
-Saved SkyView selections reference the same native identities. Tier and zone frames are presentation
-annotations, not invented components; native tier attributes own capability tier membership. Tier 2
-is top, Tier 1 middle, Tier 0 bottom; hardware below.
+Saved SkyView selections reference the same native identities. Use native parts for containment.
+A VM owns its OS, NIC and disks. The guest OS owns its services. Each network belongs to one
+[network zone](../../architecture/models/platform/networking/PlatformNetworkArchitecture.sysml).
+The gateway owns policy zones. Proxmox can own SDN zones containing VNets. Both refer to the
+network plan. A shared network stays outside the guest and connects at the NIC port.
+Frames can mark tier bands or alternatives and carry no engineering relationship.
+Native tier attributes own capability tier membership. Place Tier 2 at the top, Tier 1 in the
+middle, Tier 0 at the bottom and hardware below.
 DMZ, Services and Control run left to right when shown. Keep clients/publishers left, administrators
 below clients, management lower left and independent offline custody right. Prefer consumer/provider
 left-to-right except where the vertical tier/supply relationship takes precedence. Lab, Services and

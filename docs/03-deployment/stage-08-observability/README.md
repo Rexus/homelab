@@ -343,7 +343,7 @@ the application installer prepares or qualifies only the selected cluster-side b
 
 [![Scoped OTLP and per-replica queues feeding both metric stores and the log and trace pipeline](../../../architecture/generated/trust-and-evidence/ObservabilityPipelinePlacement.svg)](../../../architecture/generated/trust-and-evidence/ObservabilityPipelinePlacement.svg)
 
-**IaC.** *Figure. Approved producers send scoped OTLP to `otel-gateway`. Each gateway replica has
+**IaC:** *Approved producers send scoped OTLP to [the gateway](../../../tier-1/ansible/roles/observability_platform/templates/collector-values.yml.j2). Each gateway replica has
 its own queue PVC. The metrics stream writes to both `metrics-1` and `metrics-2`. Logs and traces
 go through `data-prepper` for indexing in `opensearch`. The backend legs verify TLS. The graph
 shows reference minima for gateway and processor replicas and search members. The deployment
@@ -353,7 +353,7 @@ and select **Observability | Signal pipelines and queue placement**.
 
 ![Scoped telemetry ingestion and backend pipelines](../../08-reference/diagrams/signal-pipelines.svg)
 
-*Reader reference. The same flow highlights the default replica counts and two independent metric
+**IaC:** *The same flow highlights the [default replica counts](../../../tier-1/ansible/roles/observability_platform/defaults/main.yml) and two independent metric
 writes. The sequence below follows the signal-routing decision.*
 
 The [release specification](../../../tier-1/ansible/roles/observability_platform/templates/releases.yml.j2)

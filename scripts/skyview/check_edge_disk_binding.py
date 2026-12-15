@@ -1,10 +1,18 @@
 import argparse
 from ipaddress import IPv4Address, IPv4Network
+import json
+import os
 from pathlib import Path
+import re
+from types import SimpleNamespace
 
 import hcl2
+import yaml
+from jinja2 import StrictUndefined, TemplateError
+from jinja2.sandbox import SandboxedEnvironment
 
 ROOT = Path(__file__).resolve().parents[2]
+RUNNER_REPORT = ROOT / ".tmp/skyview/runner-network.json"
 TIERS = {"edge": "tier-2", "infrastructure-runner": "tier-0"}
 
 
@@ -28,10 +36,70 @@ def hcl_block(document, kind, *labels):
     return contents
 
 
-def check_runner_management(terraform, instance, guests, resource, network_inputs=None):
-    key = instance["network_zone_key"]
-    if key != "management":
-        raise ValueError("The iac-1 reference must select its Host management network.")
+def runner_address(ansible, group_vars, inventory):
+    """Resolve the starter's inventory expression with only the inputs it consumes."""
+    hosts = inventory or ansible / "inventory/hosts.yml.example"
+    values = group_vars or ansible / "group_vars/infrastructure_runner.yml.example"
+    tree = yaml.safe_load(hosts.read_text(encoding="utf-8-sig"))["all"]
+    group = tree["children"]["infrastructure_runner"]
+    if "iac-1" not in group["hosts"]:
+        raise ValueError("The infrastructure_runner inventory group must include iac-1.")
+    setup = yaml.safe_load(values.read_text(encoding="utf-8-sig"))
+    ips = setup["platform_host_ips"]
+    address = ips["iac-1"]
+    if address == "dhcp":
+        return None
+    guest = IPv4Address(str(address))
+    variables = {**tree.get("vars", {}), **group.get("vars", {}), **(group["hosts"]["iac-1"] or {}), **setup}
+    template = SandboxedEnvironment(undefined=StrictUndefined).from_string(variables["ansible_host"])
+    target = template.render(inventory_hostname="iac-1", platform_host_ips=ips).strip()
+    if target != str(guest):
+        raise ValueError("The iac-1 Ansible target differs from its platform_host_ips address.")
+    return guest
+
+
+def check_runner_wiring(environment, guests, resource):
+    if (environment["source"] != "../../modules/environment_guests" or guests["source"] != "../../modules/vm"
+            or environment["network_zones"] != "${merge(var.shared_network_zones, var.network_zones)}"
+            or environment["ansible_inventory_path"] != "${var.ansible_inventory_path}"
+            or environment["ansible_group_vars_paths"] != "${var.ansible_group_vars_paths}"):
+        raise ValueError("The runner resolver must receive tier network overrides and Ansible inputs.")
+    nic, = resource["network_device"]
+    for field in ("bridge", "vlan_id"):
+        if (guests[field] != "${each.value." + field + "}"
+                or nic[field] != "${var." + field + "}"):
+            raise ValueError(f"The runner's Proxmox NIC must receive its resolved {field}.")
+    initialization, = resource["initialization"]
+    config, = initialization["ip_config"]
+    ipv4, = config["ipv4"]
+    for field in ("address", "gateway"):
+        if (guests["ipv4_" + field] != "${each.value.ipv4_" + field + "}"
+                or ipv4[field] != "${var.ipv4_" + field + "}"):
+            raise ValueError(f"The runner's cloud-init must receive its resolved IPv4 {field}.")
+
+
+def check_native_network_key(key):
+    """Compare the starter with both the guest reference and its shared provider."""
+    from selected_configurations import assess_selected
+
+    if not isinstance(key, str) or not re.fullmatch(r"[a-zA-Z0-9_-]+", key):
+        raise ValueError("Expected a literal network key in the infrastructure-runner starter.")
+    guest = ("HomelabDeliveryReferenceConfigurations::'Build execution boundaries'."
+             "'iac-1 / trusted runner option'.'Host management network'")
+    network = "PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Host management'"
+    literal = json.dumps(key)
+    options = SimpleNamespace(
+        skyview=os.environ["SKYVIEW_BIN"], toolchain=os.environ["SKYVIEW_SYSML_HOME"],
+        adapter=os.environ["SKYVIEW_NATIVE_ADAPTER"], report=RUNNER_REPORT,
+        native_checks={"runnerNetworkKey": f"{guest}.inputKey == {literal}",
+                       "hostManagementKey": f"{network}.inputKey == {literal}"},
+    )
+    result = assess_selected(options)
+    if result["status"] != "passed":
+        raise ValueError(f"Native runner network check failed for {key}. See {options.report}.")
+
+
+def check_runner_management(terraform, key, network_inputs, group_vars, inventory):
     entry = read_hcl(network_inputs or terraform / "common.tfvars.example")["network_zones"][key]
     bridge = entry["bridge"]
     vlan = entry.get("vlan_id")
@@ -42,25 +110,31 @@ def check_runner_management(terraform, instance, guests, resource, network_input
         raise ValueError("A guest VLAN tag must be an integer from 1 through 4094.")
     if lookup and vlan is not None:
         raise ValueError("An SDN lookup attachment must omit the guest VLAN tag.")
-    if not lookup:
-        network = IPv4Network(entry["cidr_ipv4"])
-        gateway = IPv4Address(entry["gateway_ipv4"])
-        if gateway not in network:
-            raise ValueError("The host management gateway must be inside its configured subnet.")
-    nic, = resource["network_device"]
-    for field in ("bridge", "vlan_id"):
-        if (guests[field] != "${each.value." + field + "}"
-                or nic[field] != "${var." + field + "}"):
-            raise ValueError(f"The runner's Proxmox NIC must receive its resolved {field}.")
+    guest = runner_address(terraform.parent / "ansible", group_vars, inventory)
     if lookup:
-        print(f"Checked iac-1 management: SDN VNet {bridge}, subnet and gateway from Proxmox lookup.")
-    elif vlan is None:
-        print(f"Checked iac-1 management: {bridge} with no guest VLAN tag, subnet {network}, gateway {gateway}.")
-    else:
-        print(f"Checked iac-1 management: bridge {bridge}, VLAN {vlan}, subnet {network}, gateway {gateway}.")
+        if any(entry.get(field) is not None for field in ("cidr_ipv4", "gateway_ipv4")):
+            raise ValueError("An SDN lookup must omit the explicit subnet and gateway.")
+        print(f"Checked iac-1 management: SDN VNet {bridge}. Address checks deferred to the resolved plan.")
+        return
+    network = IPv4Network(entry["cidr_ipv4"])
+    if guest is None:
+        print(f"Checked iac-1 management: {bridge}, subnet {network}. DHCP lease and routing deferred.")
+        return
+    if not entry.get("gateway_ipv4"):
+        raise ValueError("The static iac-1 reference needs a management gateway.")
+    gateway = IPv4Address(str(entry["gateway_ipv4"]))
+    if gateway not in network:
+        raise ValueError("The host management gateway must be inside its configured subnet.")
+    if guest not in network or guest == gateway:
+        raise ValueError("The iac-1 address must be inside the management subnet and distinct from its gateway.")
+    if network.prefixlen < 31 and {guest, gateway} & {network.network_address, network.broadcast_address}:
+        raise ValueError("The iac-1 address and gateway must be usable host addresses.")
+    tag = f"VLAN {vlan}" if vlan is not None else "no guest VLAN tag"
+    print(f"Checked iac-1 management: {bridge}, {tag}, subnet {network}, gateway {gateway}, "
+          f"Ansible target {guest}, expected guest address {guest}/{network.prefixlen}.")
 
 
-def check(profile="edge", starter=None, network_inputs=None):
+def check(profile="edge", starter=None, network_inputs=None, group_vars=None, inventory=None, native=False):
     terraform = ROOT / TIERS[profile] / "terraform"
     deployment = terraform / "deployments" / profile
     instances = read_hcl(starter or deployment / "terraform.tfvars.example")["vm_instances"]
@@ -87,7 +161,11 @@ def check(profile="edge", starter=None, network_inputs=None):
         raise ValueError(f"The {profile} boot capacity must reach the Proxmox scsi0 argument.")
     print(f"Checked {len(members)} {profile} starter VM input(s) and their Proxmox scsi0 argument.")
     if profile == "infrastructure-runner":
-        check_runner_management(terraform, members["iac-1"], guests, resource, network_inputs)
+        check_runner_wiring(environment, guests, resource)
+        key = members["iac-1"]["network_zone_key"]
+        if native:
+            check_native_network_key(key)
+        check_runner_management(terraform, key, network_inputs, group_vars, inventory)
 
 
 def main():
@@ -95,10 +173,15 @@ def main():
     parser.add_argument("--profile", choices=TIERS, default="edge")
     parser.add_argument("--starter", type=Path, help="Override the starter for an isolated comparison control.")
     parser.add_argument("--network-inputs", type=Path, help="Override the network file for an isolated comparison control.")
+    parser.add_argument("--group-vars", type=Path, help="Use an isolated infrastructure_runner group variables file.")
+    parser.add_argument("--inventory", type=Path, help="Use an isolated runner inventory.")
+    parser.add_argument("--native", action="store_true", help="Evaluate the runner and provider keys in SysML.")
     args = parser.parse_args()
+    if args.native and args.profile != "infrastructure-runner":
+        parser.error("--native requires --profile infrastructure-runner.")
     try:
-        check(args.profile, args.starter, args.network_inputs)
-    except (OSError, KeyError, TypeError, ValueError) as error:
+        check(args.profile, args.starter, args.network_inputs, args.group_vars, args.inventory, args.native)
+    except (OSError, KeyError, TypeError, ValueError, yaml.YAMLError, TemplateError) as error:
         parser.exit(1, f"FAIL: {error}\n")
 
 

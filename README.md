@@ -1,7 +1,9 @@
 # Private Cloud IaC Baseline
 
-A security-first deployment kit for building and operating a private cloud at
-homelab or small-datacenter scale. Packer builds images, Terraform provisions
+Homelab helps a home operator or small business run shared IT for one organization.
+Start with an administrator-operated private platform and delegate access as teams grow.
+The [architecture](architecture/README.md) connects service needs to the selected
+implementation, deployment steps and checks. Packer builds images, Terraform provisions
 infrastructure, and Ansible configures hosts using the same inventory inputs.
 Proxmox is the chosen virtualization platform. Kubernetes is the cluster goal;
 Talos is the current node-OS implementation, not an architecture requirement.

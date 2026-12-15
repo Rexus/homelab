@@ -7,7 +7,7 @@ Complete the actions below; the normal path requires no guest SSH session or man
 
 [![Originals on log-1, completed checkpoints on the NAS and an independent restic recovery copy](../../../architecture/generated/trust-and-evidence/ProtectedLoggingCheckpointRecovery.svg)](../../../architecture/generated/trust-and-evidence/ProtectedLoggingCheckpointRecovery.svg)
 
-*Figure. Log-1 retains the original records. Completed checkpoints travel asynchronously to the
+**Design view:** *Log-1 retains the original records. Completed checkpoints travel asynchronously to the
 qualified NAS. The independent recovery host pulls verified checkpoints read-only and writes its
 encrypted restic copy. The separate Control receipt governs audit-required write success.*
 In SkyView, open [IndependentOperationsProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/IndependentOperationsProductArchitecture.sysml)

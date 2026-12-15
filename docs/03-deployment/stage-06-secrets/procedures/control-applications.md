@@ -56,14 +56,14 @@ retain one reconciliation owner per resource.
 
 [![Control | NetBox cache workload](../../../../architecture/generated/control-services/kubernetes/ControlNetBoxCacheWorkload.svg)](../../../../architecture/generated/control-services/kubernetes/ControlNetBoxCacheWorkload.svg)
 
-*The `netbox` namespace contains the cache Service, StatefulSet and its reconciled Pods. The Service
+**Design view:** *The `netbox` namespace contains the cache Service, StatefulSet and its reconciled Pods. The Service
 selects Pod endpoints. The StatefulSet owns the Pod lifecycle and declares the per-Pod data claim.*
 In SkyView, open [ControlWorkloadArchitecture.sysml](../../../../architecture/models/control-services/kubernetes/ControlWorkloadArchitecture.sysml)
 and select **Control | NetBox cache workload**.
 
 [![Control | NetBox network dependencies](../../../../architecture/generated/control-services/kubernetes/ControlNetBoxNetworkDependencies.svg)](../../../../architecture/generated/control-services/kubernetes/ControlNetBoxNetworkDependencies.svg)
 
-*The private HTTPS hostname routes through the declared Traefik Ingress to the web Service. NetBox
+**Design view:** *The private HTTPS hostname routes through the declared Traefik Ingress to the web Service. NetBox
 uses internal DNS, cache TLS and the PostgreSQL writer endpoint. Cilium uses a separate node-local
 Kubernetes API path. Site DNS, routing, ready endpoints and client trust need independent checks.*
 In SkyView, open [ControlWorkloadArchitecture.sysml](../../../../architecture/models/control-services/kubernetes/ControlWorkloadArchitecture.sysml)
@@ -72,7 +72,7 @@ and select **Control | NetBox network dependencies**.
 
 [![The Keycloak and NetBox SQL databases inside their own PostgreSQL clusters](../../../../architecture/generated/control-services/ControlDatabaseInstancesAndClaims.svg)](../../../../architecture/generated/control-services/ControlDatabaseInstancesAndClaims.svg)
 
-*The `keycloak-db` cluster serves the `keycloak` database, and `netbox-db` serves `netbox`.
+**Design view:** *The `keycloak-db` cluster serves the `keycloak` database, and `netbox-db` serves `netbox`.
 Each cluster uses the instance collection from the selected baseline. One primary and two standbys
 are expected in normal operation. Each instance has its own data claim. The check on the right
 qualifies each cluster's effective class and verifies its claim and actual backing.*
@@ -83,7 +83,7 @@ The detailed claims view below lists the individual references for per-claim rea
 
 [![Keycloak and NetBox database claims, effective StorageClass inputs and proposed backing](../../../../architecture/generated/control-services/ControlDatabaseClaimStorage.svg)](../../../../architecture/generated/control-services/ControlDatabaseClaimStorage.svg)
 
-**Design view.** Keycloak and NetBox each have three reference member claims. The database
+**Design view:** Keycloak and NetBox each have three reference member claims. The database
 override takes precedence over the application StorageClass. Planned readback checks the class
 selected by each cluster and its actual claims and backing. The proposed Ceph RBD design still
 needs site qualification.
@@ -180,6 +180,8 @@ not generate a CA/key, request a certificate through future Vault, or initialize
 
 The stage supplies exact `control-applications.yml` render/apply commands. Rendering has no
 cluster mutation; inspect private `secrets/control-applications/` before explicit `action=apply`.
+When using the modeled Control baseline, [verify the rendered PostgreSQL instance counts](../../../engineering/implementation-binding.md#verify-rendered-control-database-counts)
+for Keycloak and NetBox. Resolve any local override that conflicts with the selected membership.
 Apply has no additional confirmation prompt. Managed Secrets use the same encrypted file and
 Vault password/identity for both commands; existing-owner mode omits those arguments.
 

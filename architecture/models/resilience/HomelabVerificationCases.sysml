@@ -1,4 +1,31 @@
 package HomelabVerificationCases {
+    verification def <'HL-VC-TIER-INDEPENDENCE'> assessLowerTierOperation {
+        subject system : HomelabLogicalArchitecture::Homelab;
+        objective { verify HomelabSystemSpecification::lowerTierOperation; }
+        doc Setup /* For each commissioned Tier 0 and Tier 1 service, record its tier owner,
+            accepted probes and window, credentials, resolution, time, startup, data and
+            administrative paths. Include transitive providers and retained state. */
+        doc Action /* Inspect each path for a mandatory higher-tier input. Under separate
+            authorization on an isolated installation, withhold Tier 2 for Tier 1 and both
+            higher tiers for Tier 0. Exercise normal use, an authorized administration operation
+            and startup separately. Observe calls, results and state throughout each variant. */
+        doc Acceptance /* Each selected probe meets its agreed criterion without a required
+            higher-tier response or loss of lower-tier authority or state. A required higher-tier
+            input fails that path. Missing scope, observation or approval leaves it open.
+            Report each service and variant separately. Site demonstration pending. */
+    }
+    dependency <'HL-VC-REBUILD-TIER'> from assessLowerTierOperation
+        to HomelabSystemSpecification::rebuildHigherTier;
+    verification def <'HL-VC-SOLUTION-RIGHTS'> reviewSolutionUseRights {
+        subject project : SYSMOD::Project = HomelabProject::project;
+        objective { verify HomelabSystemSpecification::solutionUseRights; }
+        doc Method /* Inspect the selected version, edition, required features and dependency
+            terms against the organization's use, size and distribution model. Record source,
+            date, conditions, obligations and reviewer at the selection. */
+        doc Acceptance /* Each required path has recorded commercial permission for this
+            scope without mandatory fees. Reject a personal-only or paid-only required path.
+            Missing terms or unresolved obligations leave selection open. Review pending. */
+    }
     verification def <'HL-VC-FOUNDATION'> assessFoundationBootstrap {
         subject system : HomelabLogicalArchitecture::Homelab;
         objective {

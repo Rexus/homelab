@@ -60,6 +60,17 @@ relationship-reference resolver backlog.
 **Current workaround:** A dedicated view context contains explicitly typed, bound
 `ref part` usages denoting the existing occurrences. This avoids extra instances.
 
+**Private cloud boundary follow-up, 2026-12-13.** SkyView v0.14.0, revision
+`33bbad69c8b4f99f173f9a9e8347a8b8a91f805a`, Linux SHA-256
+`15370849cdc8b02e5424338fe52bd0b2523069e91486d8610b3c75e26dc7dbd6`.
+In an isolated copy of [the saved selection](../../scripts/skyview/Homelab.views.json), set the
+parent of `HL-APPLICATIONS` to `HL-SYSTEM` in `private-cloud-boundary`. Render the copy with
+`skyview render -in architecture/models/HomelabLogicalArchitecture.sysml -views copy.json -view private-cloud-boundary -out preview.svg`.
+The renderer rejects the declaration as not owned by native container `HL-SYSTEM`.
+This is correct for direct ownership. To display the occurrence there would require an explicit
+contextual selector for the inherited member. The published view uses the declaring
+`HL-SYSTEM-TYPE` for the six roles and keeps the selected usage distinct.
+
 ## 2. Saved views cannot select sibling-file declarations
 
 **Finding:** Project parsing resolves external types/references, but view selectors
@@ -457,6 +468,31 @@ Expected projection accepts the Boolean expression. The pinned inspect command r
 `Expected ')' in expression`. The official native pilot accepts the affected Homelab expression.
 The saved Runtime Trust view renders its selected nodes and flow separately. Keep the existing
 native guard and treat this as another example of the same projection issue.
+
+### Optional selections and null checks in the local workbench
+
+Observed 2026-12-15 in the local **unofficial** SkyView v0.16.0 workbench,
+revision `0c3e57444834a23d37de0f2bb7ec8b5c4ee3256d`, executable SHA-256
+`251909cb29e380b36ee49afccbf4aea944f5bd31de32ce29161ef85fd0aa487b`.
+This observation concerns the workbench's saved-file projection. Publication uses the
+independently pinned v0.14.0 CLI and 2026-04 native validator.
+
+1. Open [the selected intake solution](../../architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+   and inspect **Issues**. Compare the first `if publisherFinding === null ? false else`
+   branch at 375:35 with its source. Seven optional-value comparisons at lines 375, 381, 392,
+   398, 411, 419 and 423 report `Expected an expression operand`. Line 439 reports an
+   unresolved `null`. The current 90-source native check has zero findings for model hash
+   `16801a1f2fad9606fbc29e7e246e2cc2bd8ae50d963039120903d34e164b3f24`.
+2. Open [the platform provider](../../architecture/models/platform/PlatformProductArchitecture.sysml).
+   The checker skips `guestSdn` in `variation part guestSdn[0..1] : ProxmoxSdnGroups` at 173:24
+   and reports `Expected ')' in expression` on the existing range/iteration at 276:15.
+   The related network plan reports an unresolved `Parts::Part` at 191:77, matching the
+   [library namespace limitation](#14-concerns-framing-and-library-namespaces-are-not-faithfully-projected).
+3. Expect the workbench to preserve optional variants, identity comparisons and empty values
+   or identify unsupported syntax without assigning a native error. Keep source semantics intact.
+   Model scope still exposes the services under the cache OS and the four VNets under Services.
+   Use the pinned native check and the saved `cache-guest-realization` and
+   `guest-attachment-variants` views for the release review.
 
 ## 11. Quoted outer bindings create false elements and break edges
 

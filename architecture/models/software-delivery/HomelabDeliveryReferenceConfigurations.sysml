@@ -321,7 +321,7 @@ package HomelabDeliveryReferenceConfigurations {
             }
             ref part <'HL-IAC-RUNNER-MANAGEMENT'> 'Host management network'
                 : GuestNetworkSegment =
-                    PlatformNetworkArchitecture::'Platform network plan'.'Host management' {
+                    PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Host management' {
                 port guests : GuestNetworkLink
                     :>> GuestNetworkSegment::guests;
             }

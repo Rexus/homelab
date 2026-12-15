@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1690 839" role="img" aria-labelledby="title" data-view-id="infrastructure-issuer-realization">
 <title id="title">Trust | Infrastructure issuer placement</title>
-<metadata>renderer=skyview-svg-12; source-sha256=8569d769438104abef8a67d87c1a9285428c6fb29388c8995cfc28212513edaf; view-sha256=4c4cef349e3c79615486d980e3e88560d3068f4d00ba175c967dd984b46ed0c1</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=1fcf505dd86f76d27fd20ddf42c750833cb5eabaeb42c56c3b1f31b12afa646a; view-sha256=4c4cef349e3c79615486d980e3e88560d3068f4d00ba175c967dd984b46ed0c1</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

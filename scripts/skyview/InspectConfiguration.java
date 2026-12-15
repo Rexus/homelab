@@ -197,7 +197,22 @@ public class InspectConfiguration {
         result.put("multiplicities", multiplicities);
         var allocations = new ArrayList<Map<String,Object>>();
         var bindings = new ArrayList<Map<String,Object>>();
+        var owners = new HashSet<String>();
+        if (request.has("partOwners"))
+            request.getAsJsonArray("partOwners").forEach(id -> owners.add(id.getAsString()));
+        var parts = new LinkedHashMap<String,Object>();
         for (var resource : resources.values()) resource.getAllContents().forEachRemaining(object -> {
+            // ConnectionUsage is also a PartUsage in the metamodel. Select ordinary parts only.
+            if (!owners.isEmpty() && object instanceof PartUsage part
+                && !(part instanceof ConnectionUsage) && part.getOwningType() != null) {
+                var owner = part.getOwningType().getDeclaredShortName();
+                var id = part.getDeclaredShortName();
+                if (owners.contains(owner) && id != null) {
+                    var fact = Map.of("owner", owner, "composite", part.isComposite() && !part.isReference());
+                    if (parts.putIfAbsent(id, fact) != null)
+                        throw new IllegalArgumentException("Ambiguous native part ID: " + id);
+                }
+            }
             if (object instanceof AllocationUsage allocation && allocation.getDeclaredShortName() != null)
                 allocations.add(allocation(allocation, null));
             if (object instanceof BindingConnector binding && binding.getSourceFeature() != null
@@ -206,6 +221,7 @@ public class InspectConfiguration {
                                     "target", chain(binding.getTargetFeature().getFirst())));
             }
         });
+        if (!owners.isEmpty()) result.put("ownedParts", parts);
         result.put("allocations", allocations);
         result.put("bindings", bindings);
         var active = new ArrayList<String>();

@@ -21,6 +21,7 @@ package PlatformProductArchitecture {
     }
     part def <'HL-PROXMOX-SDN-VNET-TYPE'> ProxmoxSdnVNet {
         ref part <'HL-SDN-VNET-SEGMENT'> network : PlatformNetworkArchitecture::GuestNetworkSegment;
+        attribute referenceId[0..1] : ScalarValues::String = network.vnetName;
         port guestAttachment : PlatformNetworkArchitecture::GuestNetworkLink;
         connection <'HL-SDN-VNET-NETWORK'> 'Presents the shared network'
             connect guestAttachment to network.guests;
@@ -44,15 +45,54 @@ package PlatformProductArchitecture {
             A consolidated guest group leaves alignment unset and still uses explicit
             network policy and gateway enforcement. */
     }
-    part def <'HL-PROXMOX-REFERENCE-SDN-GROUPS'> ProxmoxProtectionAlignedSdnGroups {
-        part <'HL-PROXMOX-REFERENCE-SDN-DMZ'> 'Edge / DMZ' : ProxmoxSdnZone {
-            attribute :>> protectionAlignment = HomelabNetworkPolicy::NetworkProtectionZone::dmz;
+    part def ProxmoxSdnGroups {
+        part <'HL-PROXMOX-SDN-ZONES'> sdnZones[0..*] : ProxmoxSdnZone;
+    }
+    part def <'HL-PROXMOX-REFERENCE-SDN-GROUPS'> ProxmoxProtectionAlignedSdnGroups specializes ProxmoxSdnGroups {
+        part <'HL-PROXMOX-REFERENCE-SDN-DMZ'> 'Edge / DMZ' : ProxmoxSdnZone subsets sdnZones {
+            ref part <'HL-SDN-EDGE-SCOPE'> scope : PlatformNetworkArchitecture::NetworkZone =
+                PlatformNetworkArchitecture::'Platform network plan'.'Edge / DMZ';
+            attribute :>> protectionAlignment = scope.classification;
+            part <'HL-SDN-EDGE-VNET'> 'External edge VNet'[0..1] : ProxmoxSdnVNet subsets vnets {
+                ref part :>> network = PlatformNetworkArchitecture::'Platform network plan'.'Edge / DMZ'.'External edge';
+            }
+            part <'HL-SDN-DELIVERY-VNET'> 'Delivery edge VNet'[0..1] : ProxmoxSdnVNet subsets vnets {
+                ref part :>> network = PlatformNetworkArchitecture::'Platform network plan'.'Edge / DMZ'.'Delivery edge';
+            }
         }
-        part <'HL-PROXMOX-REFERENCE-SDN-SERVICES'> Services : ProxmoxSdnZone {
-            attribute :>> protectionAlignment = HomelabNetworkPolicy::NetworkProtectionZone::services;
+        part <'HL-PROXMOX-REFERENCE-SDN-SERVICES'> Services : ProxmoxSdnZone subsets sdnZones {
+            ref part <'HL-SDN-SERVICES-SCOPE'> scope : PlatformNetworkArchitecture::NetworkZone =
+                PlatformNetworkArchitecture::'Platform network plan'.'Services';
+            attribute :>> protectionAlignment = scope.classification;
+            part <'HL-SDN-ACCESS-VNET'> 'Application access VNet'[0..1] : ProxmoxSdnVNet subsets vnets {
+                ref part :>> network = PlatformNetworkArchitecture::'Platform network plan'.'Services'.'Application access';
+            }
+            part <'HL-SDN-APPLICATION-VNET'> 'Application VNet'[0..1] : ProxmoxSdnVNet subsets vnets {
+                ref part :>> network = PlatformNetworkArchitecture::'Platform network plan'.'Services'.'Application services';
+            }
+            part <'HL-SDN-OBSERVABILITY-VNET'> 'Observability backends VNet'[0..1] : ProxmoxSdnVNet subsets vnets {
+                ref part :>> network = PlatformNetworkArchitecture::'Platform network plan'.'Services'.'Observability backends';
+            }
+            part <'HL-SDN-LAB-VNET'> 'Lab environments VNet'[0..1] : ProxmoxSdnVNet subsets vnets {
+                ref part :>> network = PlatformNetworkArchitecture::'Platform network plan'.'Services'.'Lab environments';
+            }
         }
-        part <'HL-PROXMOX-REFERENCE-SDN-CONTROL'> Control : ProxmoxSdnZone {
-            attribute :>> protectionAlignment = HomelabNetworkPolicy::NetworkProtectionZone::control;
+        part <'HL-PROXMOX-REFERENCE-SDN-CONTROL'> Control : ProxmoxSdnZone subsets sdnZones {
+            ref part <'HL-SDN-CONTROL-SCOPE'> scope : PlatformNetworkArchitecture::NetworkZone =
+                PlatformNetworkArchitecture::'Platform network plan'.'Control';
+            attribute :>> protectionAlignment = scope.classification;
+            part <'HL-SDN-DIRECTORY-VNET'> 'Directory authority VNet'[0..1] : ProxmoxSdnVNet subsets vnets {
+                ref part :>> network = PlatformNetworkArchitecture::'Platform network plan'.'Control'.'Directory authority';
+            }
+            part <'HL-SDN-CONTROL-VNET'> 'Control VNet'[0..1] : ProxmoxSdnVNet subsets vnets {
+                ref part :>> network = PlatformNetworkArchitecture::'Platform network plan'.'Control'.'Control cluster';
+            }
+            part <'HL-SDN-ADMIN-VNET'> 'VM administration VNet'[0..1] : ProxmoxSdnVNet subsets vnets {
+                ref part :>> network = PlatformNetworkArchitecture::'Platform network plan'.'Control'.'VM administration';
+            }
+            part <'HL-SDN-CRYPTOGRAPHY-VNET'> 'Cryptographic services VNet'[0..1] : ProxmoxSdnVNet subsets vnets {
+                ref part :>> network = PlatformNetworkArchitecture::'Platform network plan'.'Control'.'Cryptographic services';
+            }
         }
         doc /* The three-group Foundation reference. Deployment owns resource identifiers
             and chooses which networks use a prepared VNet. Host management, quorum and
@@ -130,7 +170,13 @@ package PlatformProductArchitecture {
         part hosts[hostCount] : ProxmoxHostRuntime;
         part <'HL-PRODUCT-GUEST-DISK'> 'Local guest disks' : LocalGuestDiskService;
         part <'HL-PRODUCT-GUEST-NETWORK'> 'Guest attachment' : ProxmoxGuestAttachment;
-        part <'HL-PROXMOX-SDN-ZONES'> sdnZones[0..*] : ProxmoxSdnZone;
+        variation part guestSdn[0..1] : ProxmoxSdnGroups {
+            variant part aligned : ProxmoxProtectionAlignedSdnGroups;
+            variant part consolidated : ProxmoxSdnGroups {
+                part guests : ProxmoxSdnZone subsets sdnZones;
+                part :>> sdnZones = guests;
+            }
+        }
     }
     part <'HL-PRODUCT-PROXMOX'> virtualization : ThreeHostBaseline::ProxmoxTopology;
     part def ProxmoxHostRuntime {

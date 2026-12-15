@@ -130,7 +130,7 @@ package TalosKaasMemberRealization {
     part <'HL-TALOS-LAB-REFERENCE-RUNTIME'> 'Lab Talos reference runtime' : TalosClusterRuntime {
         ref part :>> cluster = HomelabLogicalArchitecture::context.homelab.'Lab KaaS';
         ref part :>> execution = PlatformProductArchitecture::virtualization;
-        ref part :>> clusterNetwork = PlatformNetworkArchitecture::'Platform network plan'.'Lab environments';
+        ref part :>> clusterNetwork = PlatformNetworkArchitecture::'Platform network plan'.'Services'.'Lab environments';
         part 'Reference datastore input' : SharedStarterDatastore;
         ref part :>> starterDatastore = 'Reference datastore input';
         doc /* Tier 2 example vmbr0/VLAN 420; node name and datastore backing remain site inputs. */
@@ -138,7 +138,7 @@ package TalosKaasMemberRealization {
     part <'HL-TALOS-SERVICES-REFERENCE-RUNTIME'> 'Services Talos reference runtime' : TalosClusterRuntime {
         ref part :>> cluster = HomelabLogicalArchitecture::context.homelab.'Services KaaS';
         ref part :>> execution = PlatformProductArchitecture::virtualization;
-        ref part :>> clusterNetwork = PlatformNetworkArchitecture::'Platform network plan'.'Application services';
+        ref part :>> clusterNetwork = PlatformNetworkArchitecture::'Platform network plan'.'Services'.'Application services';
         part 'Reference datastore input' : SharedStarterDatastore;
         ref part :>> starterDatastore = 'Reference datastore input';
         doc /* Tier 1 example prepared app VNet with no second VLAN tag. */

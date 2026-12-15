@@ -4,6 +4,7 @@ package FoundationNetworkCommissioning {
     private import PlatformLogicalArchitecture::NetworkPolicyEnforcement;
     private import PlatformNetworkArchitecture::GuestNetworkSegment;
     private import PlatformNetworkArchitecture::NetworkSegment;
+    private import PlatformNetworkArchitecture::NetworkZone;
     private import PlatformProductArchitecture::ProxmoxGuestAttachment;
 
     abstract part def GatewayCommissioningProfile;
@@ -16,6 +17,13 @@ package FoundationNetworkCommissioning {
         doc /* An accepted existing router/firewall can use its own operating method and a
             separately managed switch. It must provide equivalent scoped policy, recovery and
             inspection. The vendor-specific adoption workflow belongs to the selected profile. */
+    }
+    part def GatewayPolicyZone {
+        ref part scope : NetworkZone;
+        doc /* The router classifies the selected routed networks in this scope and
+            enforces the approved policy on their gateway paths. Inspect the configured
+            interfaces, subnets, policy and actual enforcement points separately.
+            Local switching and isolated host transports need their own controls. */
     }
     part def IndependentGatewayControl {
         ref part enforcement : NetworkPolicyEnforcement;
@@ -50,6 +58,18 @@ package FoundationNetworkCommissioning {
         ref part <'HL-NET-COMMISSIONING-WORKSTATION'> 'Privileged local workstation' : Administrator =
             HomelabFoundationReference::'Foundation bootstrap reference'.'Privileged workstation · console / recovery';
         part <'HL-NET-COMMISSIONING-GATEWAY'> 'Gateway and independent controller' : IndependentGatewayControl {
+            part <'HL-GATEWAY-EDGE'> 'Edge policy' : GatewayPolicyZone {
+                ref part :>> scope = PlatformNetworkArchitecture::'Platform network plan'.'Edge / DMZ';
+            }
+            part <'HL-GATEWAY-SERVICES'> 'Services policy' : GatewayPolicyZone {
+                ref part :>> scope = PlatformNetworkArchitecture::'Platform network plan'.'Services';
+            }
+            part <'HL-GATEWAY-CONTROL'> 'Control policy' : GatewayPolicyZone {
+                ref part :>> scope = PlatformNetworkArchitecture::'Platform network plan'.'Control';
+            }
+            part <'HL-GATEWAY-FABRIC'> 'Routed management policy'[0..1] : GatewayPolicyZone {
+                ref part :>> scope = PlatformNetworkArchitecture::'Platform network plan'.'Fabric';
+            }
             ref part :>> IndependentGatewayControl::enforcement =
                 HomelabLogicalArchitecture::context.homelab.'Shared platform'.'Network enforcement';
             ref part <'HL-NET-COMMISSIONING-UNIFI'> 'UniFi example'[0..1] : UniFiGatewayProfile
@@ -65,9 +85,9 @@ package FoundationNetworkCommissioning {
         part <'HL-NET-COMMISSIONING-AP-PORT'> 'Optional AP uplink'[0..1] : WirelessAccessPointUplink;
         part <'HL-NET-COMMISSIONING-HOST-TRUNK'> 'Proxmox uplink profile' : ProxmoxTaggedUplink;
         ref part <'HL-NET-COMMISSIONING-CLIENT-LAN'> 'Ordinary client network' : NetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'Ordinary clients';
+            PlatformNetworkArchitecture::'Platform network plan'.'Edge / DMZ'.'Ordinary clients';
         ref part <'HL-NET-COMMISSIONING-HOST-MGMT'> 'Host management' : GuestNetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'Host management';
+            PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Host management';
         ref part <'HL-NET-COMMISSIONING-GUEST-ATTACHMENT'> 'Prepared guest attachment' : ProxmoxGuestAttachment =
             PlatformProductArchitecture::virtualization.'Guest attachment';
         action <'HL-NET-COMMISSIONING-PERFORM'> commissionNetwork : CommissionFoundationNetwork;

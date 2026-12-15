@@ -80,7 +80,7 @@ Keep the current single-target configuration until the selected routing IaC is i
 
 [![Single-target log forwarding and optional second receiver and routing choices](../../../architecture/generated/trust-and-evidence/ProtectedLoggingRoutingChoices.svg)](../../../architecture/generated/trust-and-evidence/ProtectedLoggingRoutingChoices.svg)
 
-**Design view.** *Figure. The supplied sender uses the `logs` CNAME for the primary receiver.
+**Design view:** *The supplied sender uses the `logs` CNAME for the primary receiver.
 With a separately qualified sender integration, producers can use direct TLS peers. With a
 separately qualified VIP, producers retain `logs` and its DNS record identifies the VIP.
 The optional second receiver has separate keys and retained originals.*

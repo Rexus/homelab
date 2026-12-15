@@ -84,7 +84,7 @@ package HomelabLabEnvironmentSpecification {
             }
             ref part <'HL-LAB-EXAMPLE-APPLICATION-NET'> 'Application services example network'
                 : PlatformNetworkArchitecture::GuestNetworkSegment =
-                    PlatformNetworkArchitecture::'Platform network plan'.'Application services' {
+                    PlatformNetworkArchitecture::'Platform network plan'.'Services'.'Application services' {
                 port guests : PlatformNetworkArchitecture::GuestNetworkLink
                     :>> PlatformNetworkArchitecture::GuestNetworkSegment::guests;
                 doc /* Both reference guest maps use network_zone_key application. Before
@@ -133,7 +133,7 @@ package HomelabLabEnvironmentSpecification {
                     TalosKaasMemberRealization::'Lab Talos reference runtime';
             ref part <'HL-LAB-RUNTIME-WORKLOAD-NET'> 'Lab workload network'
                 : PlatformNetworkArchitecture::GuestNetworkSegment =
-                    PlatformNetworkArchitecture::'Platform network plan'.'Lab environments';
+                    PlatformNetworkArchitecture::'Platform network plan'.'Services'.'Lab environments';
             dependency <'HL-LAB-KAAS-TALOS-REALIZATION'> 'Uses existing Talos guest realization'
                 from 'Lab KaaS' to 'Existing Lab Talos reference runtime';
             dependency <'HL-LAB-KAAS-EXAMPLE-NET'> 'Existing isolated workload attachment'

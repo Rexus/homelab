@@ -42,7 +42,7 @@ def mermaid_after_anchor(content, anchor):
 class DeploymentViews(unittest.TestCase):
     def test_stage_one_and_operations_share_the_focused_proxy_pair_view(self):
         historical_svg = "../../08-reference/diagrams/legacy-model/SoftwareIntakeSolutionDesign.svg"
-        relative_svg = "../../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg"
+        relative_svg = "../../../architecture/generated/software-intake/solution/SoftwareIntakeControlledProxyPair.svg"
         for relative in (
             "03-deployment/stage-01-software-intake/README.md",
             "05-operations/02-software-intake/README.md",
@@ -64,7 +64,7 @@ class DeploymentViews(unittest.TestCase):
         selection = json.loads(selection_file.read_text(encoding="utf-8"))
         view = next(view for view in selection["views"] if view["id"] == "controlled-proxy-pair")
         layout = {node["element"]: node for node in view["nodes"]}
-        svg_file = UPSTREAM / "architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg"
+        svg_file = UPSTREAM / "architecture/generated/software-intake/solution/SoftwareIntakeControlledProxyPair.svg"
         svg = ET.parse(svg_file).getroot()
         self.assertEqual(svg.get("data-view-id"), view["id"])
         rendered = {node.get("data-model"): node for node in svg.iter() if node.get("data-model")}
@@ -431,6 +431,16 @@ class DeploymentViews(unittest.TestCase):
         self.assertGreaterEqual(checked, 30)
 
     def test_deployment_resource_views_account_for_the_selected_starter_hosts(self):
+        # A compact provider view can precede the detailed resource figure. Locate the
+        # member inventory by its stable guide anchor and check the native scope separately.
+        def resource_figure(relative, locator):
+            page = DOCS / "03-deployment" / relative
+            if isinstance(locator, str):
+                return mermaid_after_anchor(page.read_text(encoding="utf-8"), locator)
+            return figure_sources(page)[locator]
+
+        vault = "reference-expected-outcome-dedicated-vault-runtime"
+        lab = "reference-expected-outcome-selected-workload-runtimes"
         # Each row expands an actual input/inventory selection, not a second guest catalogue.
         cases = [
             ("stage-03-logging/README.md", 1, "tier-0", "syslog", ["foundation_logging"]),
@@ -439,7 +449,7 @@ class DeploymentViews(unittest.TestCase):
             ("stage-05-identity/README.md", 1, "tier-0", "foundation",
              ["issuing_ca", "identity_primary", "identity_replicas"]),
             ("stage-04-kubernetes/README.md", 0, "tier-0", "kubernetes", ["talos_control_plane"]),
-            ("stage-06-secrets/step-1b-vault-vm.md", 0, "tier-0", "vault", ["vault"]),
+            ("stage-06-secrets/step-1b-vault-vm.md", vault, "tier-0", "vault", ["vault"]),
             ("stage-08-observability/step-1b-dedicated-vms.md", 0, "tier-1", "observability",
              ["observability"]),
             ("stage-07-delivery/README.md", 0, "tier-1", "kubernetes", ["talos_control_plane"]),
@@ -449,14 +459,14 @@ class DeploymentViews(unittest.TestCase):
             ("stage-09-development/step-15b-image-based-linux.md", 0, "tier-0", "immutable-template",
              ["immutable_template_builders"]),
             ("stage-07-delivery/procedures/edge-proxy.md", 1, "tier-2", "edge", ["edge_load_balancers"]),
-            ("stage-10-lab-environments/README.md", 0, "tier-2", "kubernetes", ["talos_control_plane"]),
-            ("stage-10-lab-environments/README.md", 0, "tier-2", "lab", ["lab"]),
-            ("stage-10-lab-environments/README.md", 0, "tier-0", "infrastructure-runner", ["infrastructure_runner"]),
+            ("stage-10-lab-environments/README.md", lab, "tier-2", "kubernetes", ["talos_control_plane"]),
+            ("stage-10-lab-environments/README.md", lab, "tier-2", "lab", ["lab"]),
+            ("stage-10-lab-environments/README.md", lab, "tier-0", "infrastructure-runner", ["infrastructure_runner"]),
         ]
         selections = {}
         for relative, index, tier, setup, selected in cases:
             with self.subTest(document=relative, setup=setup):
-                code = figure_sources(DOCS / "03-deployment" / relative)[index]
+                code = resource_figure(relative, index)
                 groups = inventory_groups(tier)
                 hosts = guest_names({name: groups[name] for name in selected})
                 selections.setdefault((relative, index), set()).update(hosts)
@@ -474,10 +484,22 @@ class DeploymentViews(unittest.TestCase):
         all_hosts = set().union(*(guest_names({name: group for name, group in inventory_groups(f"tier-{tier}").items()
                                              if name != "hypervisors"}) for tier in range(3)))
         for (relative, index), selected in selections.items():
-            code = figure_sources(DOCS / "03-deployment" / relative)[index]
+            code = resource_figure(relative, index)
             labels = self.visible_guest_labels(code) if code.startswith('<svg') else code
             drawn = {name for name in all_hosts if re.search(rf"(?<![\w-]){re.escape(name)}(?![\w-])", labels)}
             self.assertEqual(drawn, selected, relative)
+
+    def test_vault_and_lab_design_views_keep_their_deployment_subjects(self):
+        for guide, expected in (
+            ("stage-06-secrets/step-1b-vault-vm.md", {"HL-VAULT-SERVER-VM-GUEST": "vault-1"}),
+            ("stage-10-lab-environments/README.md", {"HL-LAB-VM-EXAMPLE": "lab-1", "HL-LAB-LXC-EXAMPLE": "util-1",
+                                                   "HL-LAB-RUNTIME-KAAS": "Lab", "HL-LAB-RUNTIME-TIER0": "Tier 0"}),
+        ):
+            svg = ET.fromstring(figure_sources(DOCS / "03-deployment" / guide)[0])
+            for identity, label in expected.items():
+                with self.subTest(guide=guide, element=identity):
+                    subject, = svg.findall(f".//*[@data-model='{identity}']")
+                    self.assertIn(label, " ".join(subject.itertext()))
 
     def test_application_installers_are_not_confused_with_owned_gitops_starters(self):
         cases = [

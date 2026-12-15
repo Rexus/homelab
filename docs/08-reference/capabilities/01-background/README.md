@@ -5,6 +5,16 @@ software supply, data and recovery. Local ownership and selected public services
 can coexist; the operating and recovery responsibilities must remain explicit.
 
 
+[![Service use and provisioning for one organization](../../../../architecture/generated/HomelabPrivateCloudBoundary.svg)](../../../../architecture/generated/HomelabPrivateCloudBoundary.svg)
+
+The upper part is one organization's system. Clients consume services, service owners request
+capacity, and administrators operate the platform. An external provider participates only under
+an accepted contract. The definition below expands the same system's roles. The first deployment
+can be administrator-operated. Check [the scope](#what-cloud-means-here) before assuming self-service,
+elasticity or measured usage.
+In SkyView, open [HomelabLogicalArchitecture.sysml](../../../../architecture/models/HomelabLogicalArchitecture.sysml)
+and select **Homelab | One organization and its service boundary**.
+
 <a id="reference-private-cloud-model"></a>
 
 ```mermaid

@@ -123,7 +123,7 @@ package IdentityProductArchitecture {
                 accepted Tier 0 catalog and image, with per-guest override if needed. */
         }
         ref part <'HL-IDM-IDENTITY-NETWORK'> 'Directory authority network' : GuestNetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'Directory authority' {
+            PlatformNetworkArchitecture::'Platform network plan'.'Control'.'Directory authority' {
             port guests : GuestNetworkLink :>> GuestNetworkSegment::guests;
         }
         ref part <'HL-IDM-VIRTUALIZATION'> 'Proxmox virtual execution' : ProxmoxVirtualization =

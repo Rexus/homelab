@@ -30,7 +30,9 @@ before template IaC and Foundation completion.
 
 [![Two guest NIC attachment choices and the Proxmox-owned SDN VNet](../../../../architecture/generated/platform/ProxmoxGuestAttachmentVariants.svg)](../../../../architecture/generated/platform/ProxmoxGuestAttachmentVariants.svg)
 
-**Design view:** *Figure: A tagged guest NIC uses an existing VLAN-aware bridge. A Proxmox SDN zone can contain several VNets. Each VNet owns its tagging and presents one selected shared network. The three-group reference aligns Proxmox deployment groups to Edge/DMZ, Services and Control. The Terraform inputs supply the actual bridge or VNet ID, guest tag and addressing.*
+**Design view:** *The upper section compares guest tagging on a VLAN-aware bridge with a prepared
+VNet that owns its tagging. Below, three Proxmox zones own the optional VNets. Each points to
+one shared network. Terraform selects the actual bridge or VNet ID, guest tag and addressing.*
 In SkyView, open [PlatformProductArchitecture.sysml](../../../../architecture/models/platform/PlatformProductArchitecture.sysml)
 and select **Shared Platform | Tagged bridge and SDN VNet**.
 

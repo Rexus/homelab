@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1875 1027" role="img" aria-labelledby="title" data-view-id="independent-openbao-signing">
 <title id="title">Trust | Independent OpenBao signing</title>
-<metadata>renderer=skyview-svg-12; source-sha256=0f9b9bd95d438ef4d963b3a3af29865c7d4d1058483b9db64b14bf9705a607b9; view-sha256=6b45993c87ed8cc73bd57e51cadf9b93c317baff396b6a823e3fa70821b57a31</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=36b230f34ab1ed6a83fac618e9fafd67a4de1f8bcb950f463464b386b88a8f3f; view-sha256=6b45993c87ed8cc73bd57e51cadf9b93c317baff396b6a823e3fa70821b57a31</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

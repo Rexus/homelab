@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1500 1060" role="img" aria-labelledby="title" data-view-id="protected-infrastructure-runner">
 <title id="title">Development | Protected infrastructure runner and recovery</title>
-<metadata>renderer=skyview-svg-12; source-sha256=70b7a02a1bc72f7249f5f95d2e63bac0e0d486d58d9bc7c5507cf79277a1bb38; view-sha256=d3fac4ad3d171afbb2adf6bbc90c8a31b3eedc543373ac3beb2d427d0ad56673</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=78f6e13ed852a3152fc1a53fe0ca796ecc5093a4037220e48dd281eb7d61a5d7; view-sha256=d3fac4ad3d171afbb2adf6bbc90c8a31b3eedc543373ac3beb2d427d0ad56673</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;
