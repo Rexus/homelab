@@ -16,6 +16,7 @@ CONFIGURATION = "ThreeHostBaseline::configuration"
 SYSTEM = "HomelabLogicalArchitecture::context::homelab"
 CACHE_REFERENCE = "SoftwareIntakeProductArchitecture::referenceExample"
 PUBLICATION_REFERENCE = "SoftwareIntakeProductArchitecture::'Verified publication reference'"
+BOOTSTRAP_REFERENCE = "HomelabFoundationReference::'Bootstrap execution host realization'"
 CONTROL_DATABASES = {
     "identityDatabase": SYSTEM + "::Identity::'Identity provider'::database",
     "inventoryDatabase": SYSTEM + "::'Operations and recovery'::Inventory::database",
@@ -68,7 +69,7 @@ def queries(configuration=CONFIGURATION, placements=True):
         values["postgresMemberCount"] = "ThreeHostBaseline::postgresMemberCount"
         collections["cache"] = {"owner": CACHE_REFERENCE, "feature": "members",
                                 "sharedDefinition": "SoftwareIntakeProductArchitecture::VirtualCacheGuest"}
-        values["cache.fullClone"] = "PlatformGuestTemplates::ManagedLinuxGuest::fullClone"
+        values["cache.fullClone"] = "PlatformProductArchitecture::TemplateDerivedLinuxGuest::fullClone"
         values["cache.memberCount"] = CACHE_REFERENCE + "::memberCount"
         for name, owner in CONTROL_DATABASES.items():
             collections[name + "Logical"] = {"owner": owner, "feature": "members"}
@@ -80,6 +81,10 @@ def queries(configuration=CONFIGURATION, placements=True):
             "templateType": "PlatformGuestTemplates::ManagedLinuxTemplate",
             "template": "PlatformGuestTemplates::'Approved managed Linux template'",
             "cloneMode": values["cache.fullClone"],
+            "sourceRole": "PlatformProductArchitecture::TemplateDerivedLinuxGuest::sourceTemplate",
+            "diskRole": "PlatformProductArchitecture::LinuxScsiTemplate::sourceDisk",
+            "manualGuest": BOOTSTRAP_REFERENCE + "::'boot-1 · manual full clone'",
+            "manualSource": BOOTSTRAP_REFERENCE + "::'Approved manual Linux template'",
             "osType": "PlatformGuestTemplates::ManagedLinuxGuestOperatingSystem",
             "service": "QEMU guest agent",
             "consumers": {
@@ -141,6 +146,25 @@ def obligations(inspection=None, configuration=CONFIGURATION):
     return result, sorted(pending)
 
 
+def check_cache_network_bindings(bindings, keyed):
+    """Follow the selected pair's declared OS address and keepalived bindings by native identity."""
+    def path(features):
+        return tuple(item.get("id") or item["name"] for item in features)
+
+    for member, name in keyed.items():
+        slot = member.removeprefix("HL-PRODUCT-CACHE-")
+        expected = {
+            ("HL-CACHE-HOST-IP",): ("HL-CACHE-EXTERNAL-EDGE", "HL-CACHE-IP-" + slot),
+            ("HL-CACHE-KEEPALIVED", "SoftwareIntakeProductArchitecture::KeepalivedProcess::advertisedEndpoint"):
+                (CACHE_REFERENCE + "::listener",),
+        }
+        actual = [(source[2:], path(binding["target"])) for binding in bindings
+                  if (source := path(binding["source"]))[:2] == (member, "HL-CACHE-OS")
+                  and source[2:] in expected]
+        require(len(actual) == len(expected) and dict(actual) == expected,
+                "Missing, duplicate or wrong cache network binding for " + name)
+
+
 def placement_consistency(inspection):
     """Compare graph membership/bindings with selected vectors; failure policy stays native."""
     collections = inspection["collections"]
@@ -158,12 +182,13 @@ def placement_consistency(inspection):
     keyed = {item["id"]: item["name"] for item in collections["cache"]["members"]}
     require(keyed == {f"HL-PRODUCT-CACHE-{index}": f"{CACHE_REFERENCE}::'cache-{index}'"
                       for index in (1, 2)}, "Cache reference keys or IDs differ from the selected pair")
+    check_cache_network_bindings(inspection["bindings"], keyed)
     shared = collections["cache"]["sharedFeatures"]
     require(set(inspection["guestProfile"]) == {"cache", "publication"}, "Missing managed Linux consumer")
     mode = inspection["parameters"]["cache.fullClone"]
     require(set(shared) == set(cache_ids) and mode["selected"] and len(mode["values"]) == 1
             and mode["values"][0] is True,
-            "Every managed Linux guest must inherit the full-clone selection")
+            "Every selected template-derived Linux guest must inherit the full-clone selection")
     count_features = {"physical": "ServerEquipmentGroup::hostCount", "runtime": "ProxmoxVirtualization::hostCount",
                       "cache": "VmBackedService::memberCount",
                       "storage": "CephReplicatedBlockService::storageHostCount", "monitors": "CephReplicatedBlockService::monitorCount",
@@ -236,7 +261,8 @@ def placement_consistency(inspection):
             mapping[member] = member_hosts[target[-1]["name"]]
         require(len(set(mapping.values())) == len(mapping), "Selected stateful members share a physical host: " + role)
         stateful[role] = len(mapping)
-    return {"status": "passed", "scope": "ThreeHostBaseline collections and allocations, cache membership and managed Linux reuse",
+    return {"status": "passed", "scope": "ThreeHostBaseline collections and allocations, cache membership, manual and managed Linux reuse",
+            "manualLinuxClone": inspection["manualClone"],
             "managedLinuxReuse": inspection["guestProfile"],
             "cacheMemberIds": sorted(cache_ids),
             "cacheSharedFeatures": {key: sorted(fields) for key, fields in shared.items()},

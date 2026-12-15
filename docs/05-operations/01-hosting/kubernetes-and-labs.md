@@ -5,7 +5,7 @@ VM/LXC labs and a dedicated workload Kubernetes cluster remain separate selectio
 
 <a id="figure-reference-cluster-capacity"></a>
 
-The [Private Control API Endpoint view](../../../architecture/generated/platform/HomelabPrivateApiEndpoint.svg) locates the operator API and
+The [Private Control API Endpoint view](../../../architecture/generated/platform/kubernetes/HomelabPrivateApiEndpoint.svg) locates the operator API and
 its gateways. The [Private Lab Application view](../../../architecture/generated/service-access/PrivateLabApplication.svg) identifies the Lab
 namespace boundary. The operational overview below adds the tier-scoped tools and worker-pool tasks.
 
@@ -61,10 +61,10 @@ backends; only one gateway owns the VIP. This starter has no workers.*
 <details>
 <summary>SkyView design view</summary>
 
-[![Private Control API VIP, HAProxy and Keepalived gateways, and Control KaaS](../../../architecture/generated/platform/HomelabPrivateApiEndpoint.svg)](../../../architecture/generated/platform/HomelabPrivateApiEndpoint.svg)
+[![Private Control API VIP, HAProxy and Keepalived gateways, and Control KaaS](../../../architecture/generated/platform/kubernetes/HomelabPrivateApiEndpoint.svg)](../../../architecture/generated/platform/kubernetes/HomelabPrivateApiEndpoint.svg)
 
 *Figure: The private VIP and either independent gateway reach Control KaaS. The operating reference provides the capacity and management tools for the tier.*
-In SkyView, open [HomelabPrivateApiEndpoint.sysml](../../../architecture/model/platform/HomelabPrivateApiEndpoint.sysml)
+In SkyView, open [HomelabPrivateApiEndpoint.sysml](../../../architecture/model/platform/kubernetes/HomelabPrivateApiEndpoint.sysml)
 and select **Private Control Kubernetes API Endpoint**.
 
 </details>

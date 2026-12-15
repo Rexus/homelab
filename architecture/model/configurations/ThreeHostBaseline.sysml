@@ -1,8 +1,8 @@
 package ThreeHostBaseline {
     doc /* Selected to-be configuration retained from owner decisions on 2026-12-05.
         A/B/C and concrete counts belong here, not in reusable definitions. These are design
-        slots, not a discovered inventory. Workers, OSD counts, disk sizes, capacity and the
-        numeric recovery deadline remain unselected; no commissioning or failover is claimed. */
+        slots, not a discovered inventory. Workers, OSD counts, disk sizes, capacity and both
+        SLA deadlines remain unselected. No commissioning or failover is claimed. */
     part <'HL-THREE-HOST-CONFIGURATION'> configuration : PlatformConfiguration::PlatformConfiguration {
         attribute :>> hostCount = 3;
         attribute :>> oneHostFailureBudget = 1;
@@ -166,4 +166,52 @@ package ThreeHostBaseline {
         attribute :>> memberCount = vaultMemberCount;
         attribute :>> votingQuorum = vaultQuorum;
     }
+
+    verification <'HL-VC-THREE-HOST-LOSS'> checkHostLoss : HomelabRecoveryVerificationCases::assessHostDegradation {
+        subject system : System = HomelabLogicalArchitecture::context.homelab;
+        ref part servers : PhysicalTopology = system.Hardware.'Physical servers';
+        ref part runtimes : ProxmoxTopology = PlatformProductArchitecture::virtualization;
+        ref part storage : CephTopology = PlatformProductArchitecture::replicatedBlock;
+        doc Setup /* For each member of servers.hosts map the physical identity to its
+            Proxmox runtime, guests, Ceph monitors and OSDs. Trace affected services
+            through these allocations and shared paths, including clients of survivors.
+            Resolve each OSD's data and optional DB and WAL extents to media on its own host.
+            Compare OSD identities, observed pool placement and effective capacity against
+            the selected workload and recovery needs. Multiple disks on one server still
+            share a failure domain. Withhold acceptance for unresolved bindings or capacity.
+            Reconcile the plans before each separately authorized trial from healthy state. */
+        doc Degraded /* Lose one host. Withdraw HA at two. Verify Corosync quorum, fencing,
+            surviving capacity, each KaaS API and acknowledged Control writes. Check Ceph
+            monitor quorum, safe peering and the replica floor on distinct surviving hosts.
+            Refuse unsafe writes. Leave a guest pending when no eligible target remains. */
+    }
+    verification <'HL-VC-THREE-HOST-RETURN'> checkRestoration :
+        HomelabRecoveryVerificationCases::assessFailureRestoration {
+        subject system : System = HomelabLogicalArchitecture::context.homelab;
+        doc Service /* Require a plan for each failed host and affected service. From its
+            approved SLA start event record the first successful client transaction and
+            the refusal probe. Require continuous observations to claim zero interruption. */
+        doc Protection /* Before rejoin qualify the repaired or replacement host, management
+            access, Corosync and both Ceph paths. Recheck guest attachments and policy on
+            eligible targets. After rejoin verify capacity, cluster membership, voter
+            catch-up, host-separated replicas and effective placement before restoring HA.
+            Measure both milestones from the same start event and check each deadline.
+            Missing evidence leaves the row open. Late protection fails even when
+            service continued throughout. */
+    }
+    dependency <'HL-THREE-HOST-RECOVERY'> from checkHostLoss to checkRestoration;
+    dependency <'HL-THREE-HOST-MEDIA'> from checkHostLoss to PlatformProductArchitecture::hostMediaInScope;
+    dependency <'HL-THREE-HOST-REPLICAS'> from checkHostLoss to PlatformConfiguration::OneHostReplicaPlacement;
+    dependency <'HL-THREE-HOST-KAAS'>
+        from checkHostLoss to HomelabRecoveryVerificationCases::assessKaasHostLoss;
+    dependency <'HL-THREE-HOST-WRITES'>
+        from checkHostLoss to HomelabRecoveryVerificationCases::assessControlHostLossWrites;
+    dependency <'HL-THREE-HOST-RESTART'> 'When a fenced restart is selected'
+        from checkHostLoss to ProxmoxHaBehavior::assessFencedRestartReadback;
+    dependency <'HL-THREE-HOST-MANAGEMENT'>
+        from checkRestoration to ProxmoxHostManagementReference::assessDirectHostManagement;
+    dependency <'HL-THREE-HOST-NETWORK'>
+        from checkRestoration to FoundationNetworkCommissioning::assessNetworkCommissioning;
+    dependency <'HL-THREE-HOST-PLACEMENT'>
+        from checkRestoration to PlatformAvailabilityScenarios::assessPostRejoinPlacementPolicy;
 }

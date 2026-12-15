@@ -110,5 +110,5 @@ package HomelabChangeUseCases {
     dependency <'HL-CHANGE-MAINTENANCE-SCENARIO'> from maintainConsumerNodes
         to HomelabSystemSpecification::maintainSoftware;
     dependency <'HL-CHANGE-BOOTSTRAP-HANDOFF'> from publishPlatformBaseline
-        to HomelabSystemSpecification::commissionFoundation;
+        to FoundationUseCases::commissionFoundation;
 }

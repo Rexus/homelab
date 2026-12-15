@@ -1,5 +1,6 @@
 package PlatformGuestTemplates {
     private import PlatformProductArchitecture::ApprovedLinuxGuestTemplate;
+    private import PlatformProductArchitecture::LinuxScsiTemplate;
     private import PlatformProductArchitecture::ApprovedLinuxBootImage;
     private import PlatformProductArchitecture::ApprovedLinuxOsImageContent;
     private import PlatformProductArchitecture::LinuxCloneDeviceDefaults;
@@ -12,7 +13,7 @@ package PlatformGuestTemplates {
         the two Software Intake selections. The catalog resolves the actual approved revision,
         VMID and source node for each deployment. Different approved revisions can coexist.
         Other OS families and profiles require their own qualification. */
-    item def <'HL-MANAGED-LINUX-TEMPLATE'> ManagedLinuxTemplate specializes ApprovedLinuxGuestTemplate {
+    item def <'HL-MANAGED-LINUX-TEMPLATE'> ManagedLinuxTemplate specializes LinuxScsiTemplate {
         item <'HL-MANAGED-LINUX-IMAGE'> 'Approved boot image' : ApprovedLinuxBootImage
             :>> ApprovedLinuxGuestTemplate::bootImage {
             item <'HL-MANAGED-LINUX-CONTENTS'> 'Linux OS contents' : ApprovedLinuxOsImageContent
@@ -20,7 +21,7 @@ package PlatformGuestTemplates {
                 item <'HL-MANAGED-LINUX-PACKAGE'> 'QEMU guest-agent package' : QemuGuestAgentPackage;
             }
         }
-        part <'HL-MANAGED-LINUX-SOURCE-DISK'> 'Template scsi0' : VirtualGuestDisk;
+        part <'HL-MANAGED-LINUX-SOURCE-DISK'> 'Template scsi0' : VirtualGuestDisk :>> LinuxScsiTemplate::sourceDisk;
         item <'HL-MANAGED-LINUX-DEFAULTS'> 'Initial NIC and CloudInit defaults' : LinuxCloneDeviceDefaults
             :>> ApprovedLinuxGuestTemplate::deviceDefaults;
         dependency <'HL-MANAGED-LINUX-IMPORT'> 'Image import' from 'Template scsi0' to 'Approved boot image';
@@ -49,7 +50,7 @@ package PlatformGuestTemplates {
         from ManagedLinuxGuestOperatingSystem::'QEMU guest agent'
         to ManagedLinuxTemplate::'Approved boot image'::'Linux OS contents'::'QEMU guest-agent package';
     part def <'HL-MANAGED-LINUX-VM'> ManagedLinuxGuest specializes PlatformProductArchitecture::TemplateDerivedLinuxGuest {
-        attribute :>> fullClone = true;
+        ref item :>> sourceTemplate = 'Approved managed Linux template';
         part <'HL-MANAGED-LINUX-GUEST-OS'> linux : ManagedLinuxGuestOperatingSystem
             :>> PlatformProductArchitecture::LinuxVirtualGuest::linux;
         part <'HL-MANAGED-LINUX-CHANNEL'> 'Proxmox QEMU channel' : PlatformProductArchitecture::ProxmoxQemuAgentChannel {

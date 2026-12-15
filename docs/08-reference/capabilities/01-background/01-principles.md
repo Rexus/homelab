@@ -34,7 +34,7 @@ flowchart LR
 evidence.*
 
 The [native operating concern](../../../../architecture/model/HomelabConcept.sysml) connects
-[network admission](../../../../architecture/model/platform/HomelabNetworkPolicy.sysml),
+[network admission](../../../../architecture/model/platform/networking/HomelabNetworkPolicy.sysml),
 [resource authorization](../../../../architecture/model/service-access/HomelabServiceAccess.sysml)
 and the [scoped Control audit receipt](../../../../architecture/generated/trust-and-evidence/HomelabProtectedEvidenceReceipt.svg).
 The receipt applies where the Control write requires audit acceptance.

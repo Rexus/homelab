@@ -20,7 +20,7 @@ dependencies, controlled egress and privileged administration. Each connection
 below represents a named endpoint contract, not access to an entire zone.
 
 The [Shared Platform Providers view](../../../../architecture/generated/platform/SharedPlatformProviders.svg) locates the guest-attachment role.
-The [network-admission requirement](../../../../architecture/model/platform/HomelabNetworkPolicy.sysml) gates each new connection with an
+The [network-admission requirement](../../../../architecture/model/platform/networking/HomelabNetworkPolicy.sysml) gates each new connection with an
 explicit route, listener and firewall rule. This topology summarizes the zones and
 boundaries without establishing site wiring or application reachability.
 
@@ -133,7 +133,7 @@ logical networks without making their policies or failure domains identical.
 ## Service reachability and publication
 
 The [Public Edge Reference Deployment view](../../../../architecture/generated/service-access/PublicEdgeReference.svg) models a selected service
-listener and verified origin TLS. The [Private Control API Endpoint view](../../../../architecture/generated/platform/HomelabPrivateApiEndpoint.svg)
+listener and verified origin TLS. The [Private Control API Endpoint view](../../../../architecture/generated/platform/kubernetes/HomelabPrivateApiEndpoint.svg)
 models the separate management-to-Control path. The policy summary below explains connection
 initiation, established replies, and explicitly approved services.
 
@@ -175,10 +175,10 @@ and select **Public Edge Reference Deployment**.
 <details>
 <summary>SkyView design view</summary>
 
-[![Private Control API VIP, HAProxy and Keepalived gateways, and Control KaaS](../../../../architecture/generated/platform/HomelabPrivateApiEndpoint.svg)](../../../../architecture/generated/platform/HomelabPrivateApiEndpoint.svg)
+[![Private Control API VIP, HAProxy and Keepalived gateways, and Control KaaS](../../../../architecture/generated/platform/kubernetes/HomelabPrivateApiEndpoint.svg)](../../../../architecture/generated/platform/kubernetes/HomelabPrivateApiEndpoint.svg)
 
 *Figure: Control administration reaches the private API through its independent gateway and VIP.*
-In SkyView, open [HomelabPrivateApiEndpoint.sysml](../../../../architecture/model/platform/HomelabPrivateApiEndpoint.sysml)
+In SkyView, open [HomelabPrivateApiEndpoint.sysml](../../../../architecture/model/platform/kubernetes/HomelabPrivateApiEndpoint.sysml)
 and select **Private Control Kubernetes API Endpoint**.
 
 </details>

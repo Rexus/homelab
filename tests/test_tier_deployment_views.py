@@ -46,7 +46,7 @@ def visible_label(element):
 class DeploymentViews(unittest.TestCase):
     def test_stage_one_and_operations_share_the_focused_proxy_pair_view(self):
         historical_svg = "../../08-reference/diagrams/legacy-model/SoftwareIntakeSolutionDesign.svg"
-        relative_svg = "../../../architecture/generated/software-intake/solution/SoftwareIntakeControlledProxyPair.svg"
+        relative_svg = "../../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg"
         for relative in (
             "03-deployment/stage-01-software-intake/README.md",
             "05-operations/02-software-intake/README.md",
@@ -68,7 +68,7 @@ class DeploymentViews(unittest.TestCase):
         selection = json.loads(selection_file.read_text(encoding="utf-8"))
         view = next(view for view in selection["views"] if view["id"] == "controlled-proxy-pair")
         layout = {node["element"]: node for node in view["nodes"]}
-        svg_file = UPSTREAM / "architecture/generated/software-intake/solution/SoftwareIntakeControlledProxyPair.svg"
+        svg_file = UPSTREAM / "architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg"
         svg = ET.parse(svg_file).getroot()
         self.assertEqual(svg.get("data-view-id"), view["id"])
         rendered = {node.get("data-model"): node for node in svg.iter() if node.get("data-model")}
@@ -79,10 +79,16 @@ class DeploymentViews(unittest.TestCase):
             return node["x"] + node["width"] / 2
 
         vip_id = "HL-PRODUCT-CACHE-LISTENER"
+        network = "HL-CACHE-EXTERNAL-EDGE"
         vip = layout[vip_id]
         clients = layout["HL-PRODUCT-CACHE-CLIENTS"]
         first, second = (layout[f"HL-PRODUCT-CACHE-{slot}"] for slot in (1, 2))
         self.assertIn("Cache VIP", visible_label(rendered[vip_id]))
+        self.assertEqual(vip["parent"], network)
+        self.assertEqual(rendered[vip_id].get("data-parent"), network)
+        self.assertIn("External edge", visible_label(rendered[network]))
+        request = relationships[("HL-PRODUCT-CACHE-CLIENTS", network)]
+        self.assertIn("External edge.Cache VIP.inbound", visible_label(request))
         self.assertEqual(center_x(vip), center_x(clients))
         self.assertLessEqual(vip["y"] + vip["height"], clients["y"])
         self.assertEqual(center_x(first), center_x(second))
@@ -111,7 +117,16 @@ class DeploymentViews(unittest.TestCase):
                     self.assertEqual(len(matching), 1, f"{label} visible under {parent_id}")
                     self.assertEqual(layout[matching[0]]["parent"], parent_id)
 
-                self.assertIn((vip_id, guest_id), relationships)
+                # The pinned renderer anchors nested ports at the containing usage and
+                # prints the complete port paths. Verify both ends of each distinct link.
+                nic = f"occurrence:{guest_id}#VirtIO%20NIC"
+                self.assertEqual(rendered[nic].get("data-parent"), guest_id)
+                link = visible_label(relationships[(guest_id, network)])
+                self.assertIn(f"cache-{slot}.VirtIO NIC.attachment", link)
+                self.assertIn("External edge.guests", link)
+                listener = visible_label(relationships[(network, guest_id)])
+                self.assertIn("External edge.Cache VIP.dispatch", listener)
+                self.assertIn(f"cache-{slot}.Linux guest OS.Squid.listener", listener)
                 self.assertIn((guest_id, "HL-PRODUCT-CACHE-SOURCES"), relationships)
 
         # The connector belongs to the shared VM definition and has one native identity.
@@ -123,8 +138,21 @@ class DeploymentViews(unittest.TestCase):
         self.assertEqual(cache_io[0].get("data-to"), "HL-CACHE-DATA-DISK")
         self.assertIn("Cache I/O", visible_label(cache_io[0]))
 
+        parts = {n.get("data-model"): n for n in detail.iter() if n.get("data-model")}
+        self.assertEqual(parts["HL-CACHE-HOST-IP"].get("data-parent"), "HL-CACHE-OS")
+        self.assertEqual(parts["HL-CACHE-SUBNET"].get("data-parent"), network)
+        self.assertFalse(parts["HL-CACHE-VNET"].get("data-parent"))
+        links = {e.get("data-relation"): e for e in detail.iter() if e.get("data-relation")}
+        for key, start, end in (("SDN-LINK", "HL-CACHE-NIC", "HL-CACHE-VNET"),
+                                ("VNET-REALIZATION", "HL-CACHE-VNET", network),
+                                ("IP-SETTINGS", "HL-CACHE-HOST-IP", "HL-CACHE-SUBNET"),
+                                ("OS-INTERFACE", "HL-CACHE-HOST-IP", "HL-CACHE-NIC")):
+            link = links["HL-CACHE-" + key]
+            self.assertEqual((link.get("data-from"), link.get("data-to")), (start, end))
+        self.assertIn("Prepared VNet.External edge", visible_label(links["HL-CACHE-SDN-LINK"]))
+
     def test_both_guests_are_full_clones_of_one_template(self):
-        svg = ET.parse(UPSTREAM / "architecture/generated/software-intake/solution/SoftwareIntakeCacheFullClones.svg")
+        svg = ET.parse(UPSTREAM / "architecture/generated/software-intake/SoftwareIntakeCacheFullClones.svg")
         nodes = {node.get("data-model"): node.get("data-parent") for node in svg.iter() if node.get("data-model")}
         edges = {edge.get("data-relation"): edge for edge in svg.iter() if edge.get("data-relation")}
         source = "occurrence:HL-CACHE-TEMPLATE#"
@@ -146,7 +174,7 @@ class DeploymentViews(unittest.TestCase):
 
     def test_platform_template_supplies_both_managed_guest_profiles(self):
         generated = UPSTREAM / "architecture/generated"
-        platform = ET.parse(generated / "platform/ManagedLinuxTemplate.svg")
+        platform = ET.parse(generated / "platform/hosting/ManagedLinuxTemplate.svg")
         edges = {e.get("data-relation"): (e.get("data-from"), e.get("data-to"))
                  for e in platform.iter() if e.get("data-relation")}
         self.assertEqual(edges["HL-MANAGED-LINUX-IMPORT"],
@@ -158,7 +186,7 @@ class DeploymentViews(unittest.TestCase):
         for filename, owner in (("SoftwareIntakeCacheGuestRealization.svg", "HL-CACHE-OS"),
                                 ("VerifiedPublicationGuestRealization.svg", "HL-VERIFIED-PUBLICATION-LINUX")):
             with self.subTest(view=filename):
-                guest = ET.parse(generated / "software-intake/solution" / filename)
+                guest = ET.parse(generated / "software-intake" / filename)
                 agent = f"occurrence:{owner}#QEMU%20guest%20agent"
                 rendered = [n for n in guest.iter() if n.get("data-model") == agent]
                 self.assertEqual(len(rendered), 1)

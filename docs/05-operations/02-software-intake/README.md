@@ -12,11 +12,11 @@ For verified publication, use [verified software intake operations](verified-pub
 **Design view:** *Figure: The original operations overview locates the shared Cache VIP and the two guests’
 local disks. The current SkyView deployment follows.*
 
-[![Stage 1 reference deployment showing the Cache VIP, both Squid and keepalived guests, and their local disks](../../../architecture/generated/software-intake/solution/SoftwareIntakeControlledProxyPair.svg)](../../../architecture/generated/software-intake/solution/SoftwareIntakeControlledProxyPair.svg)
+[![Stage 1 reference deployment showing the Cache VIP, both Squid and keepalived guests, and their local disks](../../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg)](../../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg)
 
 *Figure: The Stage 1 reference deployment. Select the figure to open the full-size SVG.*
 [Model and editable layout](../../engineering/publication.md#ownership-and-stable-links).
-In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/model/software-intake/SoftwareIntakeProductArchitecture.sysml)
 and select **Stage 1 | Cache solution**.
 
 In the supplied implementation, approved clients request the Cache VIP, and the proxy requests

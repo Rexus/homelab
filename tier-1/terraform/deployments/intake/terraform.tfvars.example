@@ -7,6 +7,8 @@
 # Shared supplies approved Linux template references, storage mappings and sizes.
 # Tier 1 owns this VM, inventory and state; Tier 0 owns template publication.
 # Terraform attaches scsi1; the deployment's Ansible role creates and mounts its guest filesystem.
+# Intake requires a full clone. Omit full_clone or set it to true.
+# Changing this creation setting cannot convert an existing linked clone.
 
 # Fresh VMs select TPM 2.0 below; omit tpm or set tpm = null to opt out (legacy default).
 # Requires tpm_state_present = false in the applied/inspected Shared clone-source reference.

@@ -33,9 +33,11 @@ checks are available in this repository. No external engineering framework check
    or missing choices. Preserve newer accepted intent when an older implementation differs.
    Model behavior and roles before choosing products. Add requirements for actual accepted
    obligations, not every function or box.
-4. Propose/edit the design in SkyView using the repository model and saved layout. Native `.sysml`
-   in `architecture/model/` owns semantic meaning; SkyView is the design tool and projection.
-   Reconcile exported proposals with their Git baseline before replacing authoritative sources.
+4. Use the [local SkyView project](docs/04-development/skyview.md#open-the-local-project)
+   registered against this checkout's `architecture/model/` directory. Reuse that registration.
+   Native `.sysml` owns semantic meaning. Saving source edits changes the checkout directly.
+   Preserve drafts before refreshing. Confirm the selected source and saved view against the
+   current files before relying on a projection. Reserve ZIPs for offline review and exchange.
 5. Walk each changed path from System Overall through the need, scenario, obligation and
    behavior to its selected realization, resource providers and physical or site boundary. Walk
    it back to every affected consumer and verification case. For each link, check what the
@@ -71,7 +73,7 @@ or in the owning element's native documentation. Do not rely on chat history.
   placement, quorum and failure bounds as native constraints. Use explicit variants for structural
   choices. Follow [reusable modeling](docs/engineering/conventions.md#reusable-definitions-and-baseline-configuration).
   The selected [three-host configuration](architecture/model/configurations/ThreeHostBaseline.sysml)
-  refines the reusable [platform contracts](architecture/model/platform/PlatformConfiguration.sysml);
+  refines the reusable [platform contracts](architecture/model/platform/hosting/PlatformConfiguration.sysml);
   a different topology gets its own selection rather than edits to the three-host baseline slots.
   Keep host, voter, worker, disk and replica counts independent. Check the accepted baseline,
   a materially different eligible case and an ineligible boundary. Put product input limits
@@ -87,10 +89,15 @@ or in the owning element's native documentation. Do not rely on chat history.
   system entry files together under `architecture/model/`. They are `HomelabProject.sysml`,
   `HomelabConcept.sysml`, `HomelabSystemSpecification.sysml`, `HomelabLogicalArchitecture.sysml`,
   and `HomelabCapabilityArchitecture.sysml`.
-- Group a subsystem's related requirements, behavior, design and verification under its owner.
+- Follow the [Software Intake file pattern](docs/engineering/conventions.md#subsystem-source-files)
+  when adding or extending a subsystem. Keep UseCases, Requirements, FunctionalArchitecture,
+  LogicalArchitecture, ProductArchitecture and VerificationCases together under the same owner.
+  Use ProductArchitecture for the selected solution. Descend only for a narrower responsibility.
+  Combine small concerns when useful and omit empty files.
+  Plan [verification and validation](docs/engineering/verification.md#stakeholder-validation)
+  together in VerificationCases. Keep requirement verdicts separate from stakeholder decisions
+  about intended use, even when both draw on the same exercise.
   Group cross-system concerns under named folders such as `resilience/` and `change-management/`.
-  Aim for about five source files per owner as a navigation target. Keep a larger set together when
-  it answers one coherent engineering scope. Split when responsibility or review scope warrants it.
   Keep native viewpoint definitions and placement projections under `views/`.
 - Put shared contracts and providers in their owning package. Connect subsystem contributions to
   system requirements and verification with typed native relationships and stable identifiers.
@@ -149,12 +156,12 @@ or in the owning element's native documentation. Do not rely on chat history.
   image, VM and devices. Expand services in the guest detail and keep shared providers outside.
   Omit repeated detail from one view while preserving its native trace and a route to the detail.
 - Use PascalCase filenames with a subject and artifact suffix, such as
-  `SoftwareIntakeRequirements.sysml`, and descriptive kebab-case owner folders. Keep only native
+  `SoftwareIntakeRequirements.sysml`, and descriptive kebab-case owner folders. Track only native
   `.sysml` in the model tree. Preserve package names, semantic IDs and view IDs on path-only moves.
   Update all references, view inputs, procedures that link to the model and automated checks.
-- Use SkyView's standard saved-view files to select and arrange those native identities. Keep the
-  versioned selections under `scripts/skyview/`. The repo-root review ZIP places editable copies
-  beside their native source files. Preserve existing layouts and use default colours.
+- Keep versioned saved views under `scripts/skyview/`. Run `python3 scripts/skyview/local_views.py`
+  to prepare ignored copies beside the native files. [Reconcile local layout edits](docs/engineering/publication.md#use-skyview)
+  with their owning selections before refreshing or publishing. Preserve layouts and default colours.
 - Publish SVGs and the manifest under `architecture/generated/` and link to them from guides.
   Embed the matching SkyView SVG beside the result or step it explains. Every SkyView caption
   explains the figure, links the exact rendering `.sysml` file, and names the saved view recorded
@@ -242,11 +249,12 @@ or in the owning element's native documentation. Do not rely on chat history.
   configuration qualification or runtime resilience evidence.
 - Preserve accepted guarantees and baseline IDs, bindings and selected views through refactoring.
   Reject configurations that cannot meet those guarantees instead of weakening the obligations.
-- For every verified SkyView shortcoming, prepare a copyable handover with exact tool identity,
-  minimal reproducer, expected/actual behavior, affected model/view, evidence and bounded workaround.
-  Update an existing matching record rather than duplicating it; distinguish hypotheses from verified
-  defects. Keep source provenance and remaining gates explicit. Do not edit the SkyView app without
-  authorization for that work.
+- Send verified SkyView findings directly to the existing **SkyView Backlog** chat. Do not create
+  handover files. Check prior reports and send only new findings or evidence. Include the exact
+  build, affected view, minimal reproduction, expected and observed behavior, workaround and
+  relevant issue links. Distinguish suspected causes from confirmed defects. Keep Homelab's
+  design decisions and verification limits in the owning guide. Do not edit SkyView or publish
+  private model material without authorization.
 - Check changed relative links and anchors. Keep deployment/development/operations procedures and
   IaC intact unless the task authorizes changing their behavior. Repair references after retirement.
 - For implementation work, bind applicable native criteria to real checks and material inputs.

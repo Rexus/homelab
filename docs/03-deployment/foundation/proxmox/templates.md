@@ -40,13 +40,13 @@ Never let two Terraform states manage the same VMID or image file.
 
 ## Shared managed Linux profile
 
-[![The Tier 0 Linux image, template disk, guest OS and QEMU channel](../../../../architecture/generated/platform/ManagedLinuxTemplate.svg)](../../../../architecture/generated/platform/ManagedLinuxTemplate.svg)
+[![The Tier 0 Linux image, template disk, guest OS and QEMU channel](../../../../architecture/generated/platform/hosting/ManagedLinuxTemplate.svg)](../../../../architecture/generated/platform/hosting/ManagedLinuxTemplate.svg)
 
 **Design view:** Tier 0 imports an approved Linux image into the template's `scsi0`. The
 image contains the QEMU guest-agent package. Each full clone runs its own agent inside
 its OS and needs a separately enabled Proxmox channel. The VM and OS definitions on the
 left describe the same guest at two levels of detail.
-In SkyView, open [PlatformGuestTemplates.sysml](../../../../architecture/model/platform/PlatformGuestTemplates.sysml)
+In SkyView, open [PlatformGuestTemplates.sysml](../../../../architecture/model/platform/hosting/PlatformGuestTemplates.sysml)
 and select **Platform | Reusable Linux template and guest**.
 
 The [cache pair](../../stage-01-software-intake/README.md#cache-full-clone-deployment) and

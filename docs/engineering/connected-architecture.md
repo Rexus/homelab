@@ -23,9 +23,9 @@ Use the [SkyView link format](../04-development/skyview.md#open-a-saved-diagram-
 | `HL-KAAS-SERVICES` | Services KaaS | [The three Kubernetes roles](#the-three-kubernetes-roles) | [Services GitLab placement](../../architecture/generated/software-delivery/GitLabReferencePlacement.svg) |
 | `HL-IDENTITY` | Identity | [Identity](#identity) | [Identity reference deployment](../../architecture/generated/control-services/IdentityReferenceDeployment.svg) |
 | `HL-TRUST` | Trust | [Boot, cryptography and service trust](#boot-cryptography-and-service-trust) | [Boot and key protection](../../architecture/generated/trust/HomelabBootIntegrityAndKeyProtection.svg) |
-| `HL-KAAS-CONTROL` | Control KaaS | [The three Kubernetes roles](#the-three-kubernetes-roles) | [Control Talos VM realization](../../architecture/generated/platform/ControlKaasTalosVmRealization.svg) |
+| `HL-KAAS-CONTROL` | Control KaaS | [The three Kubernetes roles](#the-three-kubernetes-roles) | [Control Talos VM realization](../../architecture/generated/platform/kubernetes/ControlKaasTalosVmRealization.svg) |
 | `HL-PLATFORM` | Shared platform | [Shared platform and network attachment](#shared-platform-and-network-attachment) | [Shared platform providers](../../architecture/generated/platform/SharedPlatformProviders.svg) |
-| `HL-HARDWARE` | Hardware | [Physical backing](#physical-backing) | [Proxmox host networking](../../architecture/generated/platform/ProxmoxSwitchedHostNetworking.svg) |
+| `HL-HARDWARE` | Hardware | [Physical backing](#physical-backing) | [Proxmox host networking](../../architecture/generated/platform/networking/ProxmoxSwitchedHostNetworking.svg) |
 | `HL-OPERATIONS` | Operations and recovery | [Independent operations and recovery](#independent-operations-and-recovery) | [Evidence and telemetry](../../architecture/generated/trust-and-evidence/HomelabLoggingAndTelemetry.svg) |
 | `HL-CUSTODY` | Offline custody | [Offline custody](#offline-custody) | [Offline CA ceremony](../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg) |
 
@@ -42,20 +42,23 @@ Use the [SkyView link format](../04-development/skyview.md#open-a-saved-diagram-
    [roles and obligations](../../architecture/generated/software-intake/SoftwareIntakeObligations.svg)
    view and its [requirements](../../architecture/model/software-intake/SoftwareIntakeRequirements.sysml)
    identify the guardrails the service, client or independent recovery path must meet.
-3. [Cache members and recovery](../../architecture/generated/software-intake/solution/SoftwareIntakeCacheService.svg)
+3. [Cache members and recovery](../../architecture/generated/software-intake/SoftwareIntakeCacheService.svg)
    connects the reusable guest collection to the common VM-loss scenario and SLA obligation.
-   [The Stage 1 reference pair](../../architecture/generated/software-intake/solution/SoftwareIntakeControlledProxyPair.svg)
-   allocates the logical roles to the Cache VIP, Squid and per-guest disks. The
+   [The Stage 1 reference pair](../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg)
+   allocates the logical roles to the Cache VIP, Squid and per-guest disks.
+   Follow each NIC to the same [Platform network](../../architecture/model/platform/networking/PlatformNetworkArchitecture.sysml).
+   Software Intake adds its VIP and static assignments to the referenced External edge.
+   Both keepalived instances refer to the same endpoint. The
    [deployment guide](../03-deployment/stage-01-software-intake/README.md#figure-1-controlled-proxy-pair)
    identifies the Terraform inputs and Ansible configuration for the selected reference.
-4. Open [cache guest realization](../../architecture/generated/software-intake/solution/SoftwareIntakeCacheGuestRealization.svg)
-   for the single `VirtualCacheGuest` definition. The [full-clone deployment](../../architecture/generated/software-intake/solution/SoftwareIntakeCacheFullClones.svg)
-   shows its two usages against one approved source. Follow the [Platform profile](../../architecture/generated/platform/ManagedLinuxTemplate.svg)
+4. Open [cache guest realization](../../architecture/generated/software-intake/SoftwareIntakeCacheGuestRealization.svg)
+   for the single `VirtualCacheGuest` definition. The [full-clone deployment](../../architecture/generated/software-intake/SoftwareIntakeCacheFullClones.svg)
+   shows its two usages against one approved source. Follow the [Platform profile](../../architecture/generated/platform/hosting/ManagedLinuxTemplate.svg)
    back to [HL-REQ-REUSABLE-TEMPLATES](../../architecture/model/HomelabSystemSpecification.sysml)
    and [Tier 0 publication](implementation-binding.md#reusable-vm-templates). Trace the
    approved image to the template disk and each guest's private copy. Follow the same
-   managed OS definition into [the Tier 1 worker](../../architecture/generated/software-intake/solution/VerifiedPublicationGuestRealization.svg).
-   Review [HL-REQ-INDEPENDENT-CLONE](../../architecture/model/platform/PlatformLogicalArchitecture.sysml)
+   managed OS definition into [the Tier 1 worker](../../architecture/generated/software-intake/VerifiedPublicationGuestRealization.svg).
+   Review [HL-REQ-INDEPENDENT-CLONE](../../architecture/model/platform/PlatformRequirements.sysml)
    against both selected guests, including after a source change. Continue to the
    [platform providers](#shared-platform-and-network-attachment) and
    [physical backing](#physical-backing). VM provision, guest network attachment, operating-system
@@ -135,14 +138,14 @@ Use the [SkyView link format](../04-development/skyview.md#open-a-saved-diagram-
 - [Lab workload telemetry](../../architecture/generated/trust-and-evidence/ObservabilityWorkloadExport.svg)
   follows a Lab collector to Tier 1. For a selected Services workload, see
   [GitLab placement](../../architecture/generated/software-delivery/GitLabReferencePlacement.svg).
-  For Control, see the [private API endpoint](../../architecture/generated/platform/HomelabPrivateApiEndpoint.svg)
+  For Control, see the [private API endpoint](../../architecture/generated/platform/kubernetes/HomelabPrivateApiEndpoint.svg)
   and [Control applications](../../architecture/generated/control-services/ControlApplicationReference.svg).
-  [Gateway placement and VIP recovery](../../architecture/generated/platform/PrivateApiGatewayBacking.svg)
+  [Gateway placement and VIP recovery](../../architecture/generated/platform/kubernetes/PrivateApiGatewayBacking.svg)
   follows the existing guests to separate planned physical hosts and the active-peer loss check.
-  [Signed Talos VM realization](../../architecture/generated/platform/ControlKaasTalosVmRealization.svg)
+  [Signed Talos VM realization](../../architecture/generated/platform/kubernetes/ControlKaasTalosVmRealization.svg)
   follows the starter VMs to EFI, vTPM, network and the selected datastore alias. Its model references
   link the same accepted Control slots to physical placement.
-  [Basic Control platform](../../architecture/generated/platform/ControlBasicPlatform.svg)
+  [Basic Control platform](../../architecture/generated/platform/kubernetes/ControlBasicPlatform.svg)
   shows Cilium, cert-manager, Traefik, CloudNativePG and independently sourced Flux. Follow the
   [Stage 4 guide](../03-deployment/stage-04-kubernetes/README.md) for site inputs and qualification.
 - The [Control write coverage](../../architecture/generated/resilience/HomelabControlWriteCoverage.svg)
@@ -264,7 +267,7 @@ certificate enrollment, and routine service use.
   from **Trust → Secrets**. Open [HomelabSecretAccess.sysml](../../architecture/model/trust/HomelabSecretAccess.sysml)
   in SkyView for the scoped request, allow/refuse behavior and planned verification. Follow the selected Vault
   state, independent protected logging and the approved recovery writer through their existing owners.
-- The [boot model](../../architecture/model/platform/PlatformBootIntegrity.sysml) separates image
+- The [boot model](../../architecture/model/platform/hosting/PlatformBootIntegrity.sysml) separates image
   admission, firmware verification, guest key release and recovery. The existing
   [boot and key-protection figure](../08-reference/diagrams/boot-integrity-key-protection.svg) shows
   what the focused views need to preserve across these layers.
@@ -305,7 +308,7 @@ Control writes. Continue to the product placement for VM disks, network and exec
 | Responsibility | Trust owns the infrastructure **Certificate issuance** role. That authority approves and issues within its scope and retains its own original state. |
 | Behavior and obligation | [Certificate enrollment](../../architecture/model/trust/HomelabCertificateEnrollment.sysml) describes the client/operator scenario, its workflow, the permitted-request and completion requirement, and the planned verification case. The issuing authority owns policy and completion. Applicable Control writes also need an independent protected logging receipt. The signing action belongs to the accepted key provider. |
 | Selected implementation | The [issuer product model](../../architecture/model/trust/HomelabIssuerProductArchitecture.sysml) allocates the issuing role, policy assessment and workflow commit to **OpenXPKI** inside **Debian** inside **ca-1**. In the [placement view](../../architecture/generated/trust/HomelabIssuerProductArchitecture.svg), follow OpenXPKI to **MariaDB** for state and to the selected key provider. Apache serves approved public objects as a distinct responsibility. |
-| Platform and evidence | The same VM attaches its NIC to the cryptographic-services network and uses Proxmox execution and disk backing. It binds the [platform boot contract](../../architecture/model/platform/PlatformBootIntegrity.sysml) to its own boot boundary and vTPM. The host and datastore are site selections. Boot enforcement and any enrolled unlock require observations. |
+| Platform and evidence | The same VM attaches its NIC to the cryptographic-services network and uses Proxmox execution and disk backing. It binds the [platform boot contract](../../architecture/model/platform/hosting/PlatformBootIntegrity.sysml) to its own boot boundary and vTPM. The host and datastore are site selections. Boot enforcement and any enrolled unlock require observations. |
 
 In the fresh `ca-1` example, the VM owns its vTPM state. The signed boot path checks the
 components against the VM firmware's enrolled trust before startup. A selected encrypted volume
@@ -335,6 +338,13 @@ expose only the details needed at that level.
 
 ### Shared platform and network attachment
 
+Start at the **Shared platform** usage in System Overall. For a new guest, follow the
+[service owner's request](../../architecture/model/platform/PlatformUseCases.sysml) into
+[creation and refusal](../../architecture/model/platform/PlatformFunctionalArchitecture.sysml).
+Trace the allocated roles to [the selected providers](../../architecture/model/platform/PlatformProductArchitecture.sysml).
+Review the [clone and operational cases](../../architecture/model/platform/PlatformVerificationCases.sysml)
+against each applicable route. A successful creation still needs guest and service checks.
+
 Start at [the network plan](../../architecture/model/platform/networking/PlatformNetworkArchitecture.sysml).
 Each of its four zones owns its network parts. A network can have subnets with a CIDR and an
 optional gateway. The [gateway](../../architecture/model/platform/networking/FoundationNetworkCommissioning.sysml)
@@ -344,7 +354,7 @@ For a management change, follow Fabric → Host management → the runner NIC an
 [its Terraform and Ansible inputs](implementation-binding.md#ceph-device-backing-and-protected-execution).
 Then follow references back to the other consumers before changing a shared subnet.
 
-[Optional direct Ceph storage fabric](../../architecture/generated/platform/ProxmoxDirectCephFabric.svg)
+[Optional direct Ceph storage fabric](../../architecture/generated/platform/networking/ProxmoxDirectCephFabric.svg)
 follows the three existing host slots through dedicated peer NICs and cables. It traces both
 storage purposes to the unselected OVS/RSTP design; commissioning requires independent path checks.
 
@@ -358,10 +368,10 @@ storage purposes to the unselected OVS/RSTP design; commissioning requires indep
 - [Guest providers and physical equipment](../../architecture/generated/platform/SharedPlatformProviders.svg)
   follows execution, storage and network services. [Delegated lifecycle authority](../../architecture/generated/platform/DelegatedProvisioning.svg)
   distinguishes Tier 0 template ownership from the consuming tier's workload and capacity choices.
-- Open [reference networks by zone](../../architecture/generated/platform/PlatformReferenceNetworkPlan.svg) and
-  [selected attachments across tiers](../../architecture/generated/platform/PlatformReferenceNetworkAttachments.svg).
+- Open [reference networks by zone](../../architecture/generated/platform/networking/PlatformReferenceNetworkPlan.svg) and
+  [selected attachments across tiers](../../architecture/generated/platform/networking/PlatformReferenceNetworkAttachments.svg).
   Follow the [network plan](../02-conventions/network-plan.md) for named networks, zones and
-  implementation choices, then [network admission](../../architecture/model/platform/HomelabNetworkPolicy.sysml)
+  implementation choices, then [network admission](../../architecture/model/platform/networking/HomelabNetworkPolicy.sysml)
   for authorization. Protection zones group networks by exposure. Tier ownership and deployment
   dependencies use a separate axis. A virtual NIC's attachment describes connectivity, while admission
   describes whether a selected communication is allowed.
@@ -374,8 +384,8 @@ storage purposes to the unselected OVS/RSTP design; commissioning requires indep
   also use one guest group. VNet assignment still follows each network's protection policy, and
   routed enforcement belongs to the gateway.
 
-- [Foundation commissioning paths](../../architecture/generated/platform/FoundationNetworkCommissioning.svg)
-  and the [commissioning order](../../architecture/generated/platform/FoundationNetworkCommissioningOrder.svg)
+- [Foundation commissioning paths](../../architecture/generated/platform/networking/FoundationNetworkCommissioning.svg)
+  and the [commissioning order](../../architecture/generated/platform/networking/FoundationNetworkCommissioningOrder.svg)
   connect local gateway control, client access, Proxmox uplinks and the planned
   network-admission handoff.
 
@@ -386,13 +396,18 @@ storage purposes to the unselected OVS/RSTP design; commissioning requires indep
   follows delegated provisioning into the single inventory and ordered data shared by Terraform and
   Ansible. The [illustrative Lab VM](../04-development/adding-service.md#2c-hardware-selection)
   connects to its tier-owned inventory key, selected network and local disk provider.
-- [Bootstrap guest realization](../../architecture/generated/deployment/HomelabBootstrapExecutionRealization.svg)
+- [Bootstrap guest realization](../../architecture/generated/foundation/HomelabBootstrapExecutionRealization.svg)
   follows Foundation execution into the manual `boot-1` clone, independent recovery access, and
   the operating system, disks, management network, template and API providers. The
   [bootstrap procedure](../03-deployment/foundation/bootstrap/README.md#figure-1-bootstrap-execution-host)
-  retains the approved existing-host and expanded-root choices.
+  retains the approved existing-host and expanded-root choices. Follow
+  [the common Linux guest and template](../../architecture/model/platform/PlatformProductArchitecture.sysml)
+  to the [managed specialization](../../architecture/model/platform/hosting/PlatformGuestTemplates.sysml)
+  used by [both Software Intake deployments](../../architecture/model/software-intake/SoftwareIntakeProductArchitecture.sysml).
+  Follow the [commissioning roles](../../architecture/model/foundation/FoundationLogicalArchitecture.sysml)
+  through the [Foundation handoff](verification.md#foundation-handoff) before Stage 1.
 
-- [Direct Proxmox host management](../../architecture/generated/platform/ProxmoxHostManagementReference.svg)
+- [Direct Proxmox host management](../../architecture/generated/platform/hosting/ProxmoxHostManagementReference.svg)
   connects the approved Tier 0 execution host to each selected installed Proxmox host over
   authenticated SSH with remote Python. The independent console supports key enrollment
   and host fingerprint checks.
@@ -403,7 +418,7 @@ storage purposes to the unselected OVS/RSTP design; commissioning requires indep
 
 ### Physical backing
 
-- [Proxmox switched host networking](../../architecture/generated/platform/ProxmoxSwitchedHostNetworking.svg)
+- [Proxmox switched host networking](../../architecture/generated/platform/networking/ProxmoxSwitchedHostNetworking.svg)
   follows the optional dual-fabric reference from switch port choices and physical NICs to Linux bonds,
   the guest bridge and the Ceph host links. [Foundation networking](../03-deployment/foundation/proxmox/network.md)
   distinguishes the initial trunk, switched and direct-mesh storage choices, and site qualification.

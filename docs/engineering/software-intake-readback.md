@@ -2,7 +2,7 @@
 
 Use the [offline checker](../../scripts/skyview/check_cache_readback.py) before change review
 and again after an independently authorized installation. It compares the
-[modeled cache pair](../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+[modeled cache pair](../../architecture/model/software-intake/SoftwareIntakeProductArchitecture.sysml)
 with selected inputs, a saved plan and current observations. It never connects to a site.
 
 - [Capture and check the plan](#capture-and-check-the-plan)
@@ -138,6 +138,13 @@ A passing `observation` joins VMID and name to Proxmox and the VirtIO MAC to the
 the selected bridge or VNet, guest tag, NIC firewall flag, cloud-init address and gateway,
 actual address and default route, active services, Squid port and exactly one VIP owner.
 `differentNodeFromPlan` counts host changes because Proxmox owns later placement.
+
+**Check DNS separately.** Compare each guest's active resolver addresses with the approved
+network settings. From an approved client, query the site DNS service for
+`cache_proxy_fqdn` and compare the answer with the VIP. Record both observations and the
+resolver used. The [deployment check](../../tier-2/ansible/playbooks/deployment/outbound-cache.yml)
+can warn on a failed name lookup while the direct-IP check succeeds. A local hosts entry,
+an SDN subnet lookup or a successful IP request leaves DNS publication unverified.
 
 **Verify boot disk independence separately.** For each VMID, keep the approved source and
 creation record with the current `scsi0` volume ID and storage provider evidence showing

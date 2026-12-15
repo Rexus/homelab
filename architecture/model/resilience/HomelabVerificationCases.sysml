@@ -30,35 +30,6 @@ package HomelabVerificationCases {
             scope without mandatory fees. Reject a personal-only or paid-only required path.
             Missing terms or unresolved obligations leave selection open. Review pending. */
     }
-    verification def <'HL-VC-FOUNDATION'> assessFoundationBootstrap {
-        subject system : HomelabLogicalArchitecture::Homelab;
-        objective {
-            doc /* Assess the commissionFoundation scenario's authorized connected and offline
-                variants. This is planned scenario assessment, not native verify of a use case
-                or an assertion that all system recovery requirements have been met. */
-        }
-        doc Method /* Demonstration and inspection in an authorized isolated environment;
-            not executed. Keep first commissioning distinct from recovery of existing state. */
-        doc Setup /* Record model/implementation revisions, selected host and clean target,
-            accepted network/time/resolution providers, SSH/console/API trust, independent
-            retained inputs, state ownership and agreed Foundation handoff probes. Prepare
-            approved connected and verified offline acquisition variants. Missing inputs or
-            undefined acceptance probes leave the corresponding variant blocked. */
-        doc Action /* Exercise commissioning and recovery using the selected procedures.
-            For each applicable variant, establish independent resolution/time and recovery
-            access, acquire the accepted tooling/input set, and retain the original state
-            bindings during restoration. Record every external dependency and temporary access.
-            Exercise loss of the normal hosted acquisition/identity path only as authorized;
-            inspect refusal when required trust or retained recovery inputs are absent. */
-        doc Acceptance /* The declared Foundation handoff probes succeed using only the accepted
-            variant's inputs and access. Existing state/identity is preserved where restoration
-            requires it; no implicit new state owner, unapproved bypass or missing prerequisite
-            is credited as success. Record connected and offline outcomes separately. A failed,
-            skipped, interrupted or unobserved variant does not pass; review any inapplicable
-            variant explicitly rather than crediting it as a pass. */
-    }
-    dependency <'HL-VC-FOUNDATION-SCENARIO'> 'Foundation scenario assessment coverage'
-        from assessFoundationBootstrap to HomelabSystemSpecification::commissionFoundation;
     verification def <'HL-VC-TIER0-INDEPENDENCE'> assessTier0Independence {
         subject system : HomelabLogicalArchitecture::Homelab;
         objective { verify HomelabSystemSpecification::tier0Independence; }

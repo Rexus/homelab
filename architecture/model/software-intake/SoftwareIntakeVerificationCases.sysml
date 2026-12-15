@@ -8,6 +8,11 @@ package SoftwareIntakeVerificationCases {
         doc Setup /* Resolve exact members, unique addresses, VIP, approved targets and
             per-failure plans. A standalone selection tests repair only. Reject one
             member with a redundancy target before deployment. */
+        doc Network /* Match every NIC to external_edge. Check the tagged bridge or the
+            prepared VNet ID with no extra guest tag. Check the guest address, subnet prefix,
+            default route and effective resolvers. Verify the advertised VIP with its own
+            prefix and resolve the service name to that address from an approved client.
+            Record a direct-IP response separately. It cannot establish DNS acceptance. */
         doc Action /* In a separately authorized exercise start healthy for each trial.
             Lose each VM in turn, including the active owner and a standby. Observe the
             VIP from a client, record service return, repair the failed guest and
@@ -238,4 +243,27 @@ package SoftwareIntakeVerificationCases {
     dependency <'HL-BOOTSTRAP-HTTPS-CHECKOUT-PROVENANCE'> 'Records the accepted source and actual revision'
         from assessBootstrapRepositoryCheckout
         to HomelabFoundationReference::'Bootstrap execution host realization'::'Versioned tool and image provenance';
+
+    case <'HL-VAL-INTAKE'> validateSharedUpdates {
+        subject intake : SoftwareIntakeLogicalArchitecture::IntakeService =
+            HomelabLogicalArchitecture::context.homelab.'Software Intake';
+        actor reviewer : SYSMOD::ExtendedStakeholder = HomelabConcept::owner;
+        actor administrator : HomelabLogicalArchitecture::Administrator =
+            HomelabLogicalArchitecture::context.Administrators;
+        objective {
+            frame HomelabConcept::operationalNeeds;
+            doc /* Does the selected route make routine maintenance practical on the owner's
+                constrained link while each client retains control of what it installs? */
+        }
+        doc Scenario /* Compare representative maintenance sessions with the operator. Include
+            multiple clients, their actual mix of reusable responses and opaque tunnels, and
+            a refusal. Record upstream traffic, completion, client checks and any manual bypass. */
+        doc Decision /* Have the owner judge whether the observed benefit meets the local need
+            without bypassing admission or client verification. Record the workload, comparison
+            and decision. A warm-cache hit alone cannot establish that result. Planned only. */
+    }
+    dependency <'HL-VAL-INTAKE-SCENARIO'> from validateSharedUpdates to SoftwareIntakeUseCases::retrieveAndVerify;
+    dependency <'HL-VAL-INTAKE-REUSE'> from validateSharedUpdates to admittedHttpHit;
+    dependency <'HL-VAL-INTAKE-SOURCE'> from validateSharedUpdates to clientAuthenticity;
+    dependency <'HL-VAL-INTAKE-REFUSAL'> from validateSharedUpdates to deniedHttpAndConnect;
 }

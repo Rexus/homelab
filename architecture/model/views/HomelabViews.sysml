@@ -111,8 +111,8 @@ package HomelabViews {
     }
     viewpoint def <'HL-VP-CONTROLLED-PROXY-PAIR'> ControlledProxyPairViewpoint {
         doc /* Stage 1 operator concern. Which already-owned clients and approved upstreams connect
-            to the example Tier 2 cache pair, and where are the active-owner listener and independent
-            guest cache volumes? Distinguish reference placement, request path and commissioned evidence. */
+            to the example Tier 2 cache pair? Which network owns the floating endpoint,
+            where do the guest NICs attach and which volumes are independent? */
     }
     viewpoint controlledProxyPairViewpoint : ControlledProxyPairViewpoint;
     view <'HL-VIEW-CONTROLLED-PROXY-PAIR'> controlledProxyPair {
@@ -477,12 +477,15 @@ package HomelabViews {
     }
     viewpoint def <'HL-VP-CACHE-GUEST-REALIZATION'> CacheGuestRealizationViewpoint {
         doc /* What does each cache VM own? Follow the shared definition through Linux,
-            Squid, keepalived, the guest agent, local disks and initialization. */
+            Squid, keepalived, the guest agent, local disks and initialization. Which
+            network supplies the static configuration and optional prepared VNet port? */
     }
     viewpoint cacheGuestRealizationViewpoint : CacheGuestRealizationViewpoint;
     view <'HL-VIEW-CACHE-GUEST-REALIZATION'> cacheGuestRealization {
         satisfy cacheGuestRealizationViewpoint;
         expose SoftwareIntakeProductArchitecture::VirtualCacheGuest;
+        expose SoftwareIntakeProductArchitecture::referenceExample::'External edge';
+        expose SoftwareIntakeProductArchitecture::CacheGuestOnPreparedEdge;
     }
     viewpoint def <'HL-VP-CACHE-CLONES'> CacheClonesViewpoint {
         doc /* Which two guests derive from the approved Linux template? Distinguish the
@@ -492,7 +495,7 @@ package HomelabViews {
     view <'HL-VIEW-CACHE-CLONES'> cacheClones {
         satisfy cacheClonesViewpoint;
         expose SoftwareIntakeProductArchitecture::referenceExample;
-        expose PlatformLogicalArchitecture::independentTemplateClone;
+        expose PlatformRequirements::independentTemplateClone;
         expose SoftwareIntakeProductArchitecture::checkFirstClone;
         expose SoftwareIntakeProductArchitecture::checkSecondClone;
     }

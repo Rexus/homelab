@@ -22,17 +22,17 @@ recovery supply below its connected consumer.*
 <details>
 <summary>SkyView design view</summary>
 
-[![Verified publication worker, public Nginx endpoint and selected reader](../../../../architecture/generated/software-intake/solution/VerifiedSoftwarePublication.svg)](../../../../architecture/generated/software-intake/solution/VerifiedSoftwarePublication.svg)
+[![Verified publication worker, public Nginx endpoint and selected reader](../../../../architecture/generated/software-intake/VerifiedSoftwarePublication.svg)](../../../../architecture/generated/software-intake/VerifiedSoftwarePublication.svg)
 
 *Figure: The optional Stage 2 publisher has a gated worker, private staging and an HTTPS publication
 surface for the selected reader.*
-In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../../architecture/model/software-intake/SoftwareIntakeProductArchitecture.sysml)
 and select **Stage 2 | Verified software publication**.
 
 </details>
 
 
-**Architecture:** the [selected publication view](../../../../architecture/generated/software-intake/solution/VerifiedSoftwarePublication.svg)
+**Architecture:** the [selected publication view](../../../../architecture/generated/software-intake/VerifiedSoftwarePublication.svg)
 shows the scoped Stage 2 solution on `intake-1`. The placement figure above also shows
 independent recovery supply. The optional worker and publication interface have a separate
 [deployment path](../../../03-deployment/stage-02-trust/step-15b-verified-intake.md).
@@ -94,7 +94,7 @@ flowchart LR
 cannot replace the last accepted version.*
 
 Read this gate from candidate to publication. The
-[native worker contract](../../../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+[native worker contract](../../../../architecture/model/software-intake/SoftwareIntakeProductArchitecture.sysml)
 keeps the assessment attached to the same sealed bytes. The flowchart records acceptance
 and refusal ordering alongside the structural view. Rejection or an incomplete check takes the hold path rather than
 making a partial release visible. The vulnerability-assessment extension is not

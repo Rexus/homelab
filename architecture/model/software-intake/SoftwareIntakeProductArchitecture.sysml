@@ -16,9 +16,12 @@ package SoftwareIntakeProductArchitecture {
     private import PlatformProductArchitecture::ProxmoxHostRuntime;
     private import PlatformProductArchitecture::ProxmoxVirtualization;
     private import PlatformProductArchitecture::ProxmoxVirtualNic;
+    private import PlatformProductArchitecture::ProxmoxSdnVNet;
     private import PlatformProductArchitecture::VirtualGuestDisk;
     private import PlatformNetworkArchitecture::GuestNetworkSegment;
     private import PlatformNetworkArchitecture::GuestNetworkLink;
+    private import PlatformNetworkArchitecture::GuestIpv4Subnet;
+    private import PlatformNetworkArchitecture::StaticGuestIpv4;
 
     doc /* Repository-observed realization and an explicitly selected reference-example context;
         no deployed inventory, measured failover or physical failure-domain independence.
@@ -39,7 +42,8 @@ package SoftwareIntakeProductArchitecture {
             below illustrates the IaC example configuration; these contexts are not asserted
             to be a combined deployed inventory or an extra running proxy. */
     }
-    part def ActiveOwnerListener specializes SoftwareIntakeLogicalArchitecture::SharedListener {
+    part def ActiveOwnerListener specializes SoftwareIntakeLogicalArchitecture::SharedListener,
+        PlatformNetworkArchitecture::FloatingIpv4Endpoint {
         port inbound : SoftwareSupplyPort
             :>> SoftwareIntakeLogicalArchitecture::SharedListener::inbound;
         port dispatch : SoftwareSupplyPort
@@ -48,6 +52,7 @@ package SoftwareIntakeProductArchitecture {
             Squid service-active status; this is not end-to-end source/TLS health or proven HA. */
     }
     part def KeepalivedProcess {
+        ref part advertisedEndpoint : ActiveOwnerListener;
         doc /* The selected service participates in unicast VRRP and tracks its local
             Squid service-active check before advertising the shared VIP. The check does
             not establish upstream reachability or end-to-end availability. */
@@ -72,6 +77,7 @@ package SoftwareIntakeProductArchitecture {
             port cacheMount : CacheAccessPort;
             part <'HL-CACHE-SQUID'> Squid : SquidProxy;
             part <'HL-CACHE-KEEPALIVED'> keepalived : KeepalivedProcess;
+            ref item <'HL-CACHE-HOST-IP'> 'Static IPv4' : StaticGuestIpv4;
             bind cacheMount = Squid.cacheAccess;
             dependency <'HL-CACHE-HEALTH'> 'Checks service status' from keepalived to Squid;
             doc /* The approved OS supplies the agent package. Ansible configures Squid,
@@ -82,6 +88,11 @@ package SoftwareIntakeProductArchitecture {
             port attachment : GuestNetworkLink
                 :>> PlatformProductArchitecture::ProxmoxVirtualNic::attachment;
         }
+        bind 'Linux guest OS'.'Static IPv4'.guestLink = 'VirtIO NIC'.attachment;
+        dependency <'HL-CACHE-OS-INTERFACE'> 'On this interface'
+            from 'Linux guest OS'::'Static IPv4' to 'VirtIO NIC';
+        dependency <'HL-CACHE-STATIC-INIT'> 'Address and route'
+            from 'Linux guest OS'::'Static IPv4' to 'CloudInit drive';
         part <'HL-CACHE-BOOT-DISK'> 'scsi0 · OS disk' : VirtualGuestDisk
             :>> PlatformProductArchitecture::LinuxVirtualGuest::bootDisk;
         part <'HL-CACHE-DATA-DISK'> scsi1 : DedicatedCacheVolume {
@@ -106,9 +117,26 @@ package SoftwareIntakeProductArchitecture {
             devices and installed services. Fresh TPM state assumes the TPM-free template
             selected for new guests. No upgrade of old guests or Secure Boot claim follows. */
     }
+    part def <'HL-CACHE-EDGE-VNET'> CacheGuestOnPreparedEdge specializes VirtualCacheGuest {
+        doc /* Alternative for a commissioned edge VNet. Reuse the guest, NIC and OS.
+            The starter remains on a tagged bridge. Select the VNet by ID and leave
+            the guest VLAN tag unset. External edge is the readable port alias. */
+        ref part <'HL-CACHE-VNET'> 'Prepared VNet' : ProxmoxSdnVNet =
+            PlatformProductArchitecture::'Aligned guest SDN'.'Edge / DMZ'.'External edge VNet' {
+            port 'External edge' : GuestNetworkLink :>> ProxmoxSdnVNet::guestAttachment;
+        }
+        connection <'HL-CACHE-SDN-LINK'> 'SDN only'
+            connect VirtualCacheGuest::'VirtIO NIC'.attachment to 'Prepared VNet'.'External edge';
+    }
     part def <'HL-CACHE-SERVICE'> CacheService specializes HomelabRecoveryRequirements::VmBackedService {
         part <'HL-CACHE-MEMBERS'> members[memberCount] : VirtualCacheGuest;
-        part <'HL-CACHE-SHARED-VIP'> listener : ActiveOwnerListener;
+        ref part <'HL-CACHE-SHARED-VIP'> listener : ActiveOwnerListener;
+        assert constraint <'HL-CACHE-SAME-ENDPOINT'> {
+            members->ControlFunctions::forAll {
+                in guest : VirtualCacheGuest;
+                guest.'Linux guest OS'.keepalived.advertisedEndpoint === listener
+            }
+        }
         doc /* One shared VIP in every selection, including one VM. Each member has
             its own Linux, Squid, keepalived, NIC, boot disk and disposable volume.
             Check membership and eligibility for every guest. Only the current owner
@@ -141,12 +169,42 @@ package SoftwareIntakeProductArchitecture {
             port access : SoftwareSupplyPort
                 :>> SoftwareIntakeLogicalArchitecture::ApprovedSoftwareSource::access;
         }
-        part <'HL-PRODUCT-CACHE-LISTENER'> 'Cache VIP' : ActiveOwnerListener :>> CacheService::listener;
         ref part <'HL-CACHE-EXTERNAL-EDGE'> 'External edge' : GuestNetworkSegment =
             PlatformNetworkArchitecture::'Platform network plan'.'Edge / DMZ'.'External edge' {
             port guests : GuestNetworkLink
                 :>> PlatformNetworkArchitecture::GuestNetworkSegment::guests;
+            item <'HL-CACHE-SUBNET'> 'IPv4 subnet and DNS' : GuestIpv4Subnet subsets subnet {
+                doc /* Resolve CIDR and gateway from external_edge or its applied SDN subnet.
+                    The selected guest resolver is site input. The Terraform VM module
+                    supplies IPv4 and gateway to CloudInit but does not configure DNS. */
+            }
+            item <'HL-CACHE-IP-1'> 'cache-1 address' : StaticGuestIpv4 subsets staticAddresses {
+                ref item :>> settings = 'IPv4 subnet and DNS';
+            }
+            item <'HL-CACHE-IP-2'> 'cache-2 address' : StaticGuestIpv4 subsets staticAddresses {
+                ref item :>> settings = 'IPv4 subnet and DNS';
+            }
+            part <'HL-PRODUCT-CACHE-LISTENER'> 'Cache VIP' : ActiveOwnerListener subsets serviceEndpoints {
+                ref item :>> settings = 'IPv4 subnet and DNS';
+                doc /* cache_proxy_vip_cidr determines the floating address and its own
+                    prefix. Publish cache_proxy_fqdn against this address independently.
+                    Only the active keepalived instance adds the VIP to its OS interface. */
+            }
+            assert constraint <'HL-CACHE-UNIQUE-ADDRESSES'> {
+                'cache-1 address'.address != 'cache-2 address'.address and
+                'Cache VIP'.address != 'cache-1 address'.address and
+                'Cache VIP'.address != 'cache-2 address'.address
+            }
         }
+        ref part :>> listener = 'External edge'.'Cache VIP';
+        bind 'cache-1'.'Linux guest OS'.keepalived.advertisedEndpoint = listener;
+        bind 'cache-2'.'Linux guest OS'.keepalived.advertisedEndpoint = listener;
+        bind 'cache-1'.'Linux guest OS'.'Static IPv4' = 'External edge'.'cache-1 address';
+        bind 'cache-2'.'Linux guest OS'.'Static IPv4' = 'External edge'.'cache-2 address';
+        dependency <'HL-CACHE-VNET-REALIZATION'> 'Presents External edge'
+            from CacheGuestOnPreparedEdge::'Prepared VNet' to 'External edge';
+        dependency <'HL-CACHE-IP-SETTINGS'> 'Prefix, gateway, DNS'
+            from VirtualCacheGuest::'Linux guest OS'::'Static IPv4' to 'External edge'::'IPv4 subnet and DNS';
         ref part <'HL-CACHE-PROXMOX'> 'Proxmox virtual execution' : ProxmoxVirtualization =
             PlatformProductArchitecture::virtualization;
         ref part <'HL-CACHE-DATASTORE'> 'Local guest-disk provider' : LocalGuestDiskService =
@@ -157,8 +215,8 @@ package SoftwareIntakeProductArchitecture {
             connect 'cache-1'.'VirtIO NIC'.attachment to 'External edge'.guests;
         connection <'HL-CACHE-2-EDGE-ATTACHMENT'> 'cache-2 NIC'
             connect 'cache-2'.'VirtIO NIC'.attachment to 'External edge'.guests;
-        dependency <'HL-CACHE-VIP-EDGE'> 'Advertised on this network'
-            from 'Cache VIP' to 'External edge';
+        dependency <'HL-CACHE-VIP-EDGE'> 'Service address and name'
+            from 'External edge'::'Cache VIP' to 'External edge'::'IPv4 subnet and DNS';
         dependency <'HL-CACHE-1-CLONE-SOURCE'> 'Full clone · cache-1'
             from 'cache-1' to 'Approved Linux clone source';
         dependency <'HL-CACHE-2-CLONE-SOURCE'> 'Full clone · cache-2'
@@ -173,7 +231,7 @@ package SoftwareIntakeProductArchitecture {
         dependency <'HL-CACHE-INIT-DEFAULTS'> 'Initial device'
             from VirtualCacheGuest::'CloudInit drive' to ManagedLinuxTemplate::'Initial NIC and CloudInit defaults';
         dependency <'HL-CACHE-VIP-OWNERSHIP'> 'Eligible to advertise'
-            from VirtualCacheGuest::'Linux guest OS'::keepalived to 'Cache VIP';
+            from VirtualCacheGuest::'Linux guest OS'::keepalived to 'External edge'::'Cache VIP';
         dependency <'HL-CACHE-AGENT-CHANNEL'> 'Guest agent channel'
             from VirtualCacheGuest::'Proxmox QEMU channel' to 'Proxmox virtual execution';
         dependency <'HL-CACHE-BOOT-STORAGE'> 'OS disk backing'
@@ -183,11 +241,11 @@ package SoftwareIntakeProductArchitecture {
         dependency <'HL-CACHE-TPM-STORAGE'> 'TPM state backing'
             from VirtualCacheGuest::'vTPM state' to 'Local guest-disk provider';
         connection <'HL-PRODUCT-CACHE-REQUEST'> 'HTTP / HTTPS CONNECT'
-            connect 'Approved update clients'.access to 'Cache VIP'.inbound;
+            connect 'Approved update clients'.access to 'External edge'.'Cache VIP'.inbound;
         connection <'HL-PRODUCT-CACHE-LISTENER-1'> 'Owner 1'
-            connect 'Cache VIP'.dispatch to 'cache-1'.'Linux guest OS'.Squid.listener;
+            connect 'External edge'.'Cache VIP'.dispatch to 'cache-1'.'Linux guest OS'.Squid.listener;
         connection <'HL-PRODUCT-CACHE-LISTENER-2'> 'Owner 2'
-            connect 'Cache VIP'.dispatch to 'cache-2'.'Linux guest OS'.Squid.listener;
+            connect 'External edge'.'Cache VIP'.dispatch to 'cache-2'.'Linux guest OS'.Squid.listener;
         connection <'HL-PRODUCT-CACHE-UPSTREAM-1'> 'Upstream 1'
             connect 'cache-1'.'Linux guest OS'.Squid.outbound to 'Approved Internet / upstream proxy'.access;
         connection <'HL-PRODUCT-CACHE-UPSTREAM-2'> 'Upstream 2'
@@ -204,12 +262,12 @@ package SoftwareIntakeProductArchitecture {
             inspects/validates before stopping Squid or preparing a device. Defaults alone allow
             data_disk_enabled=false; dedicated disks are this explicit example selection. */
     }
-    satisfy PlatformLogicalArchitecture::independentTemplateClone by referenceExample.'cache-1';
-    satisfy PlatformLogicalArchitecture::independentTemplateClone by referenceExample.'cache-2';
-    verification <'HL-VC-CACHE-CLONE-1'> checkFirstClone : PlatformLogicalArchitecture::assessIndependentTemplateClone {
+    satisfy PlatformRequirements::independentTemplateClone by referenceExample.'cache-1';
+    satisfy PlatformRequirements::independentTemplateClone by referenceExample.'cache-2';
+    verification <'HL-VC-CACHE-CLONE-1'> checkFirstClone : PlatformVerificationCases::assessIndependentTemplateClone {
         subject guest : VirtualCacheGuest = referenceExample.'cache-1';
     }
-    verification <'HL-VC-CACHE-CLONE-2'> checkSecondClone : PlatformLogicalArchitecture::assessIndependentTemplateClone {
+    verification <'HL-VC-CACHE-CLONE-2'> checkSecondClone : PlatformVerificationCases::assessIndependentTemplateClone {
         subject guest : VirtualCacheGuest = referenceExample.'cache-2';
     }
     satisfy HomelabRecoveryRequirements::vmLoss by referenceExample {
@@ -241,7 +299,7 @@ package SoftwareIntakeProductArchitecture {
         to referenceExample.'cache-2'.'Linux guest OS'.Squid;
     allocation <'HL-ALLOC-INTAKE-LISTENER'> allocate
         HomelabLogicalArchitecture::context.homelab.'Software Intake'.listener
-        to referenceExample.'Cache VIP';
+        to referenceExample.'External edge'.'Cache VIP';
     allocation <'HL-ALLOC-INTAKE-CACHE-1'> allocate
         HomelabLogicalArchitecture::context.homelab.'Software Intake'.cache
         to referenceExample.'cache-1'.scsi1;
@@ -489,7 +547,7 @@ package SoftwareIntakeProductArchitecture {
             : ApprovedSoftwareSource =
                 HomelabLogicalArchitecture::context.homelab.'Software Intake'.sources;
         ref part <'HL-VERIFIED-PUBLICATION-PROXY'> 'Stage 1 Cache VIP' : ActiveOwnerListener =
-            referenceExample.'Cache VIP' {
+            referenceExample.'External edge'.'Cache VIP' {
             doc /* Reference to the existing Stage 1 realization only where this
                 acquisition route is chosen. An independently approved supply path
                 remains possible. */ }
@@ -611,8 +669,8 @@ package SoftwareIntakeProductArchitecture {
         dependency <'HL-VERIFIED-PUBLICATION-GET'> 'Retrieves selected version over HTTPS'
             from 'Tier 0 verifier' to 'intake-1'::'Linux guest OS'::'Nginx · HTTPS GET/HEAD';
     }
-    satisfy PlatformLogicalArchitecture::independentTemplateClone by 'Verified publication reference'.'intake-1';
-    verification <'HL-VC-INTAKE-CLONE'> checkPublicationClone : PlatformLogicalArchitecture::assessIndependentTemplateClone {
+    satisfy PlatformRequirements::independentTemplateClone by 'Verified publication reference'.'intake-1';
+    verification <'HL-VC-INTAKE-CLONE'> checkPublicationClone : PlatformVerificationCases::assessIndependentTemplateClone {
         subject guest : PlatformGuestTemplates::ManagedLinuxGuest = 'Verified publication reference'.'intake-1';
     }
     allocation <'HL-VERIFIED-PUBLICATION-SERVICE-REALIZATION'> allocate publicationWorker

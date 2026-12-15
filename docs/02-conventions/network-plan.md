@@ -63,7 +63,7 @@ and a separate **Lab** zone for untrusted experiments. Move the selected network
 to that zone; do not add another tier-derived zone or assign one network twice.
 Same-zone rules still require explicit review. [1]
 
-[![Reference purposes grouped under DMZ, Services, Control and Fabric protection zones](../../architecture/generated/platform/PlatformReferenceNetworkPlan.svg)](../../architecture/generated/platform/PlatformReferenceNetworkPlan.svg)
+[![Reference purposes grouped under DMZ, Services, Control and Fabric protection zones](../../architecture/generated/platform/networking/PlatformReferenceNetworkPlan.svg)](../../architecture/generated/platform/networking/PlatformReferenceNetworkPlan.svg)
 
 *Each protection zone owns its purpose networks. DMZ separates External edge,
 Delivery edge and ordinary clients. Services and Control retain their individual application and
@@ -75,7 +75,7 @@ Follow a network in either direction. For example, External edge belongs to Edge
 The [gateway policy zone](../../architecture/model/platform/networking/FoundationNetworkCommissioning.sysml)
 references that scope. In the [aligned SDN option](../../architecture/model/platform/PlatformProductArchitecture.sysml)
 the Edge / DMZ SDN zone owns an optional VNet that presents External edge. The
-[cache VM](../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+[cache VM](../../architecture/model/software-intake/SoftwareIntakeProductArchitecture.sysml)
 owns its NIC and connects it to that same shared network. The direct-bridge option needs no VNet.
 Check the selected attachment, resolved subnet and gateway, then review admitted traffic separately.
 
@@ -136,7 +136,7 @@ selected intake policy needs it; no default attachment or subnet is supplied.
 
 ## Deployment mapping
 
-[![Tier 2 cache and Tier 1 runner use separate DMZ networks, and all three clusters attach to distinct purpose networks](../../architecture/generated/platform/PlatformReferenceNetworkAttachments.svg)](../../architecture/generated/platform/PlatformReferenceNetworkAttachments.svg)
+[![Tier 2 cache and Tier 1 runner use separate DMZ networks, and all three clusters attach to distinct purpose networks](../../architecture/generated/platform/networking/PlatformReferenceNetworkAttachments.svg)](../../architecture/generated/platform/networking/PlatformReferenceNetworkAttachments.svg)
 
 *Figure: Tier 2's selected proxy pair uses External edge. Tier 1's optional VM runner uses Delivery
 edge in the same protection zone. Lab and Services KaaS nodes use separate networks in Services.

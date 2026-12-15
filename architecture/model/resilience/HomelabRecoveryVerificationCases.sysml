@@ -1,6 +1,7 @@
 package HomelabRecoveryVerificationCases {
     verification def <'HL-VC-FAILURE-RESTORATION'> assessFailureRestoration {
         subject system : HomelabLogicalArchitecture::Homelab;
+        in item plans[1..*] : HomelabRecoveryRequirements::FailureRestorationPlan;
         objective { verify HomelabRecoveryRequirements::failureRestoration; }
         doc Setup /* Reconcile each failure scenario and affected service to a named owner,
             approved plan, SLA revision, clock origin, deadlines, dependencies and probes.
@@ -263,7 +264,7 @@ package HomelabRecoveryVerificationCases {
     dependency <'HL-VC-MANUAL-RECOVERY-ACCESS'> 'Reuses independent compatible-set and custody checks'
         from assessCompleteHostLossRecovery to HomelabTrustAndEvidenceVerification::assessCompatibleRecoverySets;
     dependency <'HL-VC-MANUAL-RECOVERY-FOUNDATION'> 'Reuses independent bootstrap checks'
-        from assessCompleteHostLossRecovery to HomelabVerificationCases::assessFoundationBootstrap;
+        from assessCompleteHostLossRecovery to FoundationVerificationCases::assessFoundationBootstrap;
     dependency <'HL-VC-MANUAL-RECOVERY-TIER0'> 'Reuses the selected Tier 0 restore probes'
         from assessCompleteHostLossRecovery to assessTier0Recovery;
     dependency <'HL-VC-MANUAL-RECOVERY-TIER1'> 'Reuses the selected Tier 1 restore probes'

@@ -13,33 +13,6 @@ package PlatformLogicalArchitecture {
     part def TemplateDerivedGuest {
         attribute fullClone : ScalarValues::Boolean;
     }
-    requirement <'HL-REQ-INDEPENDENT-CLONE'> independentTemplateClone : SYSMOD::ExtendedRequirement {
-        subject guest : TemplateDerivedGuest;
-        frame HomelabConcept::operationalNeeds;
-        require constraint {
-            doc /* Provision each template-derived VM as a full clone. Reject linked clones.
-                After creation the guest shall own its boot disk and run and restart without
-                the source disk. An authorized update, replacement or retirement of that template
-                shall leave existing guests and their data intact. Changing an existing guest
-                requires a separate authorized operation. */
-            guest.fullClone
-        }
-        doc Scope /* Owner decision 2026-12-15. Rebuilding a lost VM needs an approved source
-            and a restoration plan. Disk independence does not guarantee independent hardware. */
-    }
-    dependency <'HL-CLONE-BASELINE-CHANGE'> 'Allows independent template updates'
-        from HomelabChangeFunctionalArchitecture::publishPlatformBaseline to independentTemplateClone;
-    verification def <'HL-VC-INDEPENDENT-CLONE'> assessIndependentTemplateClone {
-        subject guest : TemplateDerivedGuest;
-        objective { verify independentTemplateClone; }
-        doc /* For each selected key trace the approved template revision to a full-copy request.
-            Reject linked or unknown mode and incomplete coverage. Compare plans after selecting
-            a successor. Existing keys must retain their disks without replacement or recopy.
-            Verify each resulting disk identity and complete backing chain independently of the
-            requested mode. On separately authorized isolated capacity, withdraw the original
-            source, restart the existing guests and check retained data and service. Check a new
-            clone uses the successor. Retain the versions, outputs and recovery evidence. */
-    }
     part def BlockStorageAccess;
     part def GuestStorageProvider {
         part <'HL-STORAGE-LOCAL'> local : BlockStorageAccess;
@@ -198,8 +171,12 @@ package PlatformLogicalArchitecture {
             Both dependencies apply to a requested VM lifecycle operation. Existing
             cluster operation, Tier 0 bootstrap and recovery do not require a live requester.
             The same protected admission applies to Control-owned resources.
-            See HomelabChangeFunctionalArchitecture::changeCapacity for admission and
-            refusal, and HomelabLabEnvironmentSpecification::useIsolatedLab for the
-            narrower tenant handoff. No new controller or API is selected by this view. */
+            HomelabLabEnvironmentSpecification::useIsolatedLab owns the narrower tenant
+            handoff. No new controller or API is selected by this view. */
     }
+    dependency <'HL-DELEGATED-CAPACITY-DECISION'> 'Admission and refusal'
+        from 'Delegated provisioning'::'Infrastructure control'
+        to HomelabChangeFunctionalArchitecture::changeCapacity;
+    dependency <'HL-DELEGATED-GUEST-CREATION'> 'Template-based creation path'
+        from 'Delegated provisioning' to PlatformUseCases::provisionTemplateGuest;
 }

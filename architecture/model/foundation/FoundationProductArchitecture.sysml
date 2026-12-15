@@ -4,6 +4,8 @@ package HomelabFoundationReference {
     private import PlatformLogicalArchitecture::RetainedRecoveryInputs;
     private import PlatformProductArchitecture::ProxmoxVirtualization;
     private import PlatformProductArchitecture::VirtualGuestDisk;
+    private import PlatformProductArchitecture::LinuxScsiTemplate;
+    private import PlatformProductArchitecture::TemplateDerivedLinuxGuest;
 
     item def AuthorizedSshSessionRequest;
     item def ScopedProxmoxApiRequest;
@@ -27,11 +29,11 @@ package HomelabFoundationReference {
 
     part <'HL-FOUNDATION-REFERENCE'> 'Foundation bootstrap reference' {
         ref part <'HL-FOUNDATION-OPERATOR'> 'Privileged workstation · console / recovery'
-            : Administrator = HomelabLogicalArchitecture::context.Administrators {
+            : Administrator = FoundationLogicalArchitecture::commissioning.administrator {
             port ssh : SshClient;
         }
         ref part <'HL-FOUNDATION-EXECUTOR'> 'Git / Terraform · Ansible / SSH'
-            : ManagementComputer = HomelabLogicalArchitecture::context.'Management computer' {
+            : ManagementComputer = FoundationLogicalArchitecture::commissioning.executionHost {
             port ssh : SshEndpoint;
             port api : ProxmoxApiClient;
             item <'HL-FOUNDATION-WORKSPACE'> 'Repositories / artifacts · local inputs / state'
@@ -46,7 +48,7 @@ package HomelabFoundationReference {
         }
         ref item <'HL-FOUNDATION-RECOVERY'> 'Independent recovery inputs · Bootstrap backup / state / keys'
             : RetainedRecoveryInputs =
-                HomelabLogicalArchitecture::context.'Management computer'.'Retained recovery inputs' {
+                FoundationLogicalArchitecture::commissioning.recoveryInputs {
             doc /* Separately retained and qualified for use when the execution host or target
                 is unavailable. The preparation path does not install a backup service. */
         }
@@ -96,7 +98,7 @@ package HomelabFoundationReference {
         doc /* Approved Linux execution OS, with Git, Terraform, Ansible and SSH at accepted
             revisions. Connected acquisition and a verified offline bundle remain available. */
     }
-    part def ManualBootstrapVm specializes BootstrapExecutionPlacement, PlatformProductArchitecture::LinuxVirtualGuest {
+    part def ManualBootstrapVm specializes BootstrapExecutionPlacement, TemplateDerivedLinuxGuest {
         part linux : BootstrapGuestLinux :>> PlatformProductArchitecture::LinuxVirtualGuest::linux;
         part secondaryDisk[0..1] : PlatformProductArchitecture::VirtualGuestDisk;
         ref part managementNetwork : PlatformNetworkArchitecture::GuestNetworkSegment {
@@ -136,6 +138,7 @@ package HomelabFoundationReference {
             variant part existingLinux : ApprovedExistingBootstrapHost;
         }
         ref part <'HL-BOOT1-VM'> 'boot-1 · manual full clone'[0..1] : ManualBootstrapVm subsets placement {
+            ref item :>> sourceTemplate = 'Bootstrap execution host realization'.'Approved manual Linux template';
             ref part :>> BootstrapExecutionPlacement::executionRole = 'Foundation bootstrap reference'.'Git / Terraform · Ansible / SSH';
             part <'HL-BOOT1-OS'> 'Approved Linux execution OS' : BootstrapGuestLinux :>> ManualBootstrapVm::linux {
                 ref part <'HL-BOOT1-TOOLS'> 'Git / Terraform · Ansible / SSH' : ManagementComputer :>> BootstrapGuestLinux::tools =
@@ -175,12 +178,8 @@ package HomelabFoundationReference {
             PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Host management';
         ref part <'HL-BOOT1-STORAGE'> 'Qualified live VM storage' : PlatformLogicalArchitecture::GuestStorageProvider =
             HomelabLogicalArchitecture::context.homelab.'Shared platform'.'Guest storage';
-        item <'HL-BOOT1-TEMPLATE'> 'Approved manual Linux template' : PlatformProductArchitecture::ApprovedLinuxGuestTemplate {
-            part <'HL-BOOT1-TEMPLATE-SCSI0'> 'Template scsi0' : VirtualGuestDisk {
-                doc /* The stopped reference template owns this disk. The approved Linux image is
-                    imported into its scsi0 slot during manual template preparation. boot-1 gets
-                    its own guest scsi0 when the operator takes a full clone. */
-            }
+        item <'HL-BOOT1-TEMPLATE'> 'Approved manual Linux template' : LinuxScsiTemplate {
+            part <'HL-BOOT1-TEMPLATE-SCSI0'> 'Template scsi0' : VirtualGuestDisk :>> LinuxScsiTemplate::sourceDisk;
             item <'HL-BOOT1-TEMPLATE-BOOT-IMAGE'> 'Approved boot image' : PlatformProductArchitecture::ApprovedLinuxBootImage
                 :>> PlatformProductArchitecture::ApprovedLinuxGuestTemplate::bootImage;
         }
@@ -213,15 +212,40 @@ package HomelabFoundationReference {
             to 'Foundation bootstrap reference'::'Independent recovery inputs · Bootstrap backup / state / keys';
     }
 
+    satisfy PlatformRequirements::independentTemplateClone
+        by 'Bootstrap execution host realization'.'boot-1 · manual full clone';
+    verification <'HL-VC-BOOT1-CLONE'> checkBootstrapClone : PlatformVerificationCases::assessIndependentTemplateClone {
+        subject guest : ManualBootstrapVm = 'Bootstrap execution host realization'.'boot-1 · manual full clone';
+        doc /* Manual VM path only. Record the approved image, source VMID and disk, operator
+            full-copy task, resulting disk and backing chain. Reject an unknown or linked base.
+            A later catalog adoption or replacement preserves the existing boot and workspace
+            disks. The existing Linux host path has no clone to assess. */
+    }
+    dependency <'HL-BOOT1-VERIFY-CLONE'> 'Qualify the manual VM when selected'
+        from FoundationVerificationCases::assessFoundationBootstrap to checkBootstrapClone;
+
+    verification <'HL-VC-BOOTSTRAP-RETURN'> checkBootstrapRestoration :
+        HomelabRecoveryVerificationCases::assessFailureRestoration {
+        subject system : HomelabLogicalArchitecture::Homelab = HomelabLogicalArchitecture::context.homelab;
+        ref item recovery : RetainedRecoveryInputs =
+            'Foundation bootstrap reference'.'Independent recovery inputs · Bootstrap backup / state / keys';
+        doc /* On loss of the selected execution host, restore control from independent inputs
+            on the approved replacement. Check API trust, SSH and original workspace bindings
+            with a single authorized writer. Check fresh independent recoverability separately.
+            Apply the plan's two SLA deadlines even if all existing guest services stayed up. */
+    }
+    dependency <'HL-BOOTSTRAP-VERIFY-RESTORATION'>
+        from FoundationVerificationCases::assessFoundationBootstrap to checkBootstrapRestoration;
+
     dependency <'HL-BOOT1-FOUNDATION-DETAIL'> 'Realizes either approved Foundation execution path'
         from 'Foundation bootstrap reference' to 'Bootstrap execution host realization';
     dependency <'HL-BOOT1-VERIFY-FOUNDATION'> 'Assess selected host, workspace and retained inputs'
-        from HomelabVerificationCases::assessFoundationBootstrap to 'Bootstrap execution host realization';
+        from FoundationVerificationCases::assessFoundationBootstrap to 'Bootstrap execution host realization';
     dependency <'HL-BOOT1-VERIFY-BOOT'> 'Assess compatible guest boot and recovery'
         from 'Bootstrap execution host realization' to PlatformBootIntegrity::assessBootIntegrity;
 
     dependency <'HL-FOUNDATION-REFERENCE-SCENARIO'>
-        from 'Foundation bootstrap reference' to HomelabSystemSpecification::commissionFoundation;
+        from 'Foundation bootstrap reference' to FoundationUseCases::commissionFoundation;
     dependency <'HL-FOUNDATION-REFERENCE-POLICY'>
         from 'Foundation bootstrap reference' to HomelabNetworkPolicy::networkAdmission;
 }

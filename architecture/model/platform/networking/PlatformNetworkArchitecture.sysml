@@ -28,6 +28,27 @@ package PlatformNetworkArchitecture {
         doc /* Resolve from owning IaC or prepared network readback. The prefix belongs
             to the CIDR. A host-only link need not have a default gateway. */
     }
+    item def GuestIpv4Subnet specializes Ipv4Subnet {
+        ref part resolver : PlatformLogicalArchitecture::NameResolutionService;
+        attribute dnsServers[1..*] : String;
+        doc /* Select usable resolver addresses for this guest subnet. The router may provide
+            resolution if commissioned for that role. A gateway value alone cannot select DNS. */
+    }
+    item def StaticGuestIpv4 {
+        ref port guestLink : GuestNetworkLink;
+        attribute address : String;
+        ref item settings : GuestIpv4Subnet;
+        doc /* One host address combined with the selected subnet's prefix, gateway and
+            resolver settings. The guest OS applies these to its own interface. */
+    }
+    part def FloatingIpv4Endpoint {
+        ref item settings : GuestIpv4Subnet;
+        attribute address : String;
+        attribute prefixLength : Integer;
+        attribute dnsName : String;
+        doc /* Reserve the service address on this network. The active owner advertises
+            it with its own prefix. Publish the service name separately in site DNS. */
+    }
     part def NetworkSegment {
         item subnet[0..*] : Ipv4Subnet;
         attribute protectionZone : NetworkProtectionZone;
@@ -39,6 +60,8 @@ package PlatformNetworkArchitecture {
     }
 
     part def GuestNetworkSegment specializes NetworkSegment {
+        item staticAddresses[0..*] : StaticGuestIpv4;
+        part serviceEndpoints[0..*] : FloatingIpv4Endpoint;
         port guests : GuestNetworkLink {
             doc /* Shared multipoint attachment role. Each selected guest connects its own NIC.
                 Physical switches and their port inventory belong to the network realization. */

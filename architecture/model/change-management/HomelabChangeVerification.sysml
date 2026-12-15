@@ -62,7 +62,7 @@ package HomelabChangeVerification {
     dependency <'HL-VC-TEMPLATE-SCENARIO'> from assessReusableTemplates
         to HomelabChangeUseCases::publishPlatformBaseline;
     dependency <'HL-VC-TEMPLATE-INDEPENDENCE'> from assessReusableTemplates
-        to PlatformLogicalArchitecture::assessIndependentTemplateClone;
+        to PlatformVerificationCases::assessIndependentTemplateClone;
     verification def <'HL-VC-CHANGE-MAINTENANCE'> assessProtectedGuestMaintenance {
         subject system : HomelabLogicalArchitecture::Homelab;
         objective { verify HomelabSystemSpecification::protectedGuestBaseline; }

@@ -44,13 +44,13 @@ flowchart LR
 *Figure: Manual registration of the existing host-management path. Boxes group management interfaces,
 not physical hosting; the SSH arrow reaches the hosts, while console recovery remains independent.*
 
-[![Tier 0 controller, installed Proxmox hosts and independent console access](../../../architecture/generated/platform/ProxmoxHostManagementReference.svg)](../../../architecture/generated/platform/ProxmoxHostManagementReference.svg)
+[![Tier 0 controller, installed Proxmox hosts and independent console access](../../../architecture/generated/platform/hosting/ProxmoxHostManagementReference.svg)](../../../architecture/generated/platform/hosting/ProxmoxHostManagementReference.svg)
 
 **Design view:** The Tier 0 execution host uses the local inventory and its approved
 SSH identity to contact each registered Proxmox host and run Ansible tasks through
 remote Python. The existing independent console is used to authorize the public key
 and check the host fingerprint. The task request and host result use the same SSH session.
-In SkyView, open [ProxmoxHostManagementReference.sysml](../../../architecture/model/deployment/ProxmoxHostManagementReference.sysml)
+In SkyView, open [ProxmoxHostManagementReference.sysml](../../../architecture/model/platform/hosting/ProxmoxHostManagementReference.sysml)
 and select **Shared platform | Direct Proxmox host management**.
 
 **Owner:** `<prefix>-tier-0`; [inventory](../../../tier-0/ansible/inventory/hosts.yml.example),

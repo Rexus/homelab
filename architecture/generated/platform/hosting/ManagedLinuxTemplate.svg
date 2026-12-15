@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1420 796" role="img" aria-labelledby="title" data-view-id="managed-linux-template">
 <title id="title">Platform | Reusable Linux template and guest</title>
-<metadata>renderer=skyview-svg-12; source-sha256=fe1244de8f2935779c1317eeeb21c7b8e4671b0e52e1044f9706b044f5bb5514; view-sha256=18b74119d86f642347744a020f924020267f1c5fac7cf3eb3d699472b25b77cd</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=5086d2c62e72630e4594207d0dce0e236fd8c11256a44c0167530ec72cd68401; view-sha256=18b74119d86f642347744a020f924020267f1c5fac7cf3eb3d699472b25b77cd</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

@@ -100,35 +100,6 @@ package HomelabSystemSpecification {
         to HomelabRecoveryRequirements::kaasHostLoss;
     dependency <'HL-HOST-LOSS-RESTORE'> from continueAfterHostLoss
         to HomelabRecoveryRequirements::failureRestoration;
-    use case <'HL-UC-FOUNDATION'> commissionFoundation : SYSMOD::SystemUseCase {
-        subject system : HomelabLogicalArchitecture::Homelab;
-        actor administrator : HomelabLogicalArchitecture::Administrator =
-            HomelabLogicalArchitecture::context.Administrators;
-        actor executionHost : HomelabLogicalArchitecture::ManagementComputer =
-            HomelabLogicalArchitecture::context.'Management computer';
-        doc Goal /* Commission Foundation or re-establish accepted Foundation control after
-            loss, using the existing management/bootstrap execution role and independent inputs. */
-        doc Preconditions /* Select an authorized clean execution/recovery host and accepted
-            procedures. Record static addressing, route, independent name resolution and time,
-            verified SSH/console recovery, API trust and retained code/state/credential records.
-            The bootstrap host's recovery path must remain usable without that host or target. */
-        doc Scenario /* Establish scoped management connectivity and accepted time/resolution.
-            Verify console/SSH and the selected infrastructure API trust before provisioning.
-            Select either approved connected acquisition through a scoped existing route or a
-            verified, independently prepared offline bundle. Restore or initialize only the
-            explicitly authorized state; retain each tier's existing resource/state ownership.
-            Establish the selected Foundation providers and check their accepted handoff before
-            commissioning dependent services or retiring temporary acquisition access. */
-        doc Alternatives /* Unavailable hosted source control, normal SSO or Tier 2 intake does
-            not authorize bypass or recreation of an existing signing identity/state. Use the
-            accepted independent path; stop when required inputs, trust or recovery access are
-            missing. Offline acquisition is a separate accepted variant, not a claim that every
-            subsequent deployment can run without externally prepared inputs. */
-        doc Status /* Recovered intended scenario from docs/03-deployment/foundation/bootstrap/
-            README.md and step-3e-bootstrap-offline.md, foundation/network/firewall.md and
-            docs/08-reference/capabilities/04-hosting/02-provisioning.md. Site provider choices,
-            procedures, scopes and observations remain open; no commissioning run is claimed. */
-    }
     use case <'HL-UC-UPDATE'> maintainSoftware : SYSMOD::SystemUseCase {
         subject system : HomelabLogicalArchitecture::Homelab = HomelabLogicalArchitecture::context.homelab;
         actor maintainer : HomelabLogicalArchitecture::Administrator = HomelabLogicalArchitecture::context.Administrators;

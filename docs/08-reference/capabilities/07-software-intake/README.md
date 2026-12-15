@@ -26,7 +26,7 @@ Clients retain responsibility for artifact verification and approval.*
 In SkyView, open [HomelabLogicalArchitecture.sysml](../../../../architecture/model/HomelabLogicalArchitecture.sysml)
 and select **Software Intake | Logical service boundary**.
 
-Use the [Stage 1 reference pair](../../../../architecture/generated/software-intake/solution/SoftwareIntakeControlledProxyPair.svg)
+Use the [Stage 1 reference pair](../../../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg)
 to review the two cache guests, per-guest volumes and shared active-owner listener.
 
 **Implementation reference:** requests target the proxy interface, not other Tier 2 services.
@@ -89,7 +89,7 @@ HTTPS CONNECT tunnels forward encrypted bytes and do not provide object caching 
 The [native retrieval behavior](../../../../architecture/model/software-intake/SoftwareIntakeFunctionalArchitecture.sysml)
 defines `HL-BEHAVIOR-CONNECT` and `HL-BEHAVIOR-HTTP`, including refusal and client verification.
 The sequence figures preserve the ordering and branches. The
-[Stage 1 realization](../../../../architecture/generated/software-intake/solution/SoftwareIntakeControlledProxyPair.svg)
+[Stage 1 realization](../../../../architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg)
 identifies the Cache VIP and the installed-service roles in the selected reference.
 
 ### HTTPS tunnel

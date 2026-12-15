@@ -46,15 +46,15 @@ flowchart LR
 
 *Figure: The optional timer starts the worker. The worker verifies content and owns the private state path. Nginx serves the accepted public tree from the separate read interface.*
 
-[![Tier 1 intake-1 with scheduled verified publication, private storage, Nginx and the selected reader](../../../architecture/generated/software-intake/solution/VerifiedSoftwarePublication.svg)](../../../architecture/generated/software-intake/solution/VerifiedSoftwarePublication.svg)
+[![Tier 1 intake-1 with scheduled verified publication, private storage, Nginx and the selected reader](../../../architecture/generated/software-intake/VerifiedSoftwarePublication.svg)](../../../architecture/generated/software-intake/VerifiedSoftwarePublication.svg)
 
 *Figure: IaC reference for the optional publication service on `delivery_edge`. One VM owns acquisition,
 gating, HTTPS and its attached local disks. The optional timer schedules the same worker.
 Nginx serves only the public tree.*
-In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/model/software-intake/SoftwareIntakeProductArchitecture.sysml)
 and select **Stage 2 | Verified software publication**.
 
-See the [typed publication arrangement](../../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+See the [typed publication arrangement](../../../architecture/model/software-intake/SoftwareIntakeProductArchitecture.sysml)
 for acquisition, storage and reader boundaries.
 
 **Owner:** `<prefix>-tier-1`; [VM inputs](../../../tier-1/terraform/deployments/intake/terraform.tfvars.example),

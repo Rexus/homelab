@@ -73,6 +73,21 @@ freshness check. Site recovery and commissioning retain their separate verificat
 
 ### Current native and figure verification
 
+On 2026-12-15 the pinned native parser accepted all 100 sources with zero project or
+library findings for `e61fbc49fb7cc2d744c8cad9a421fe7076350d61b9e4af80337a0177eff969df`.
+The [Stage 1 cache](../03-deployment/stage-01-software-intake/README.md#cache-guest-realization)
+references Platform's External edge. That network owns the shared VIP and the selected
+member address assignments. Each OS binds its assignment to the corresponding NIC port.
+The [site checks](software-intake-readback.md) for effective DNS, attachment, address
+ownership and failover remain open. The prepared VNet is an alternative to the starter bridge.
+[Foundation and Platform](../../architecture/README.md#foundation-and-platform) now use
+the Software Intake file structure. The selected configuration passed its native assessment.
+The [stakeholder cases](verification.md#stakeholder-validation) are plans. They leave independent
+recovery, delegated guest use and maintenance on a constrained link open for owner assessment.
+The [publication manifest](../../architecture/generated/manifest.json) identifies the rendered baseline.
+
+### Previous managed template checks
+
 On 2026-12-15 the pinned native parser accepted 91 sources with zero project or
 library findings for `d90dff9e63a68e97b0ee9296c7b0c63ea84982feaee59e2749525e6fd78262fe`.
 The selected evaluator resolved both intake references to `HL-PLATFORM-MANAGED-LINUX`.
@@ -85,8 +100,9 @@ different template of the same type, a copied agent, a linked clone and a member
 feature. Review the [profile and consumers](implementation-binding.md#reusable-vm-templates)
 against each tier's effective plan. Site approval, running agents, disk independence,
 drift and time to readiness require [separate evidence](verification.md#reusable-vm-templates).
-The [SkyView endpoint issue](skyview-backlog-handover.md#beta2-development-check-for-inherited-template-and-guest-parts)
-still limits connections between inherited devices.
+The tested development builds rendered whole-VM clone dependencies but missed inherited
+device endpoints ([SkyView #157](https://github.com/Rexus/SkyView/issues/157)).
+Check the source and guest disk identities in the native bindings.
 
 ### Previous cache full-clone checks
 
@@ -96,8 +112,8 @@ The selected evaluator found the same ten declared features on both `VirtualCach
 usages, including the OS, cache I/O, boot disk and full-clone setting. The two
 [solution and deployment views](../03-deployment/stage-01-software-intake/README.md#cache-full-clone-deployment)
 use distinct member paths. [Guest detail](../03-deployment/stage-01-software-intake/README.md#cache-guest-realization)
-draws their local connections once due to the
-[SkyView endpoint limitation](skyview-backlog-handover.md#cache-connections-and-member-count).
+draws local connections once. The v0.14.0 and v0.16.0 renderers showed both members' OS
+and disk but rejected their inherited I/O connection when selected under a member.
 
 The [five cache Terraform tests](../../tests/test_tier_cache_compute.py) passed offline
 with Terraform 1.14.8 and mocked Proxmox 0.106.0 and external 2.4.2 providers. Both
@@ -167,7 +183,7 @@ references across 32 changed Markdown files.
 | Are the parents genuine parts? | The native ownership test accepted four network zones with 17 networks, three aligned SDN zones with ten optional VNets, four gateway policy roles and both cache guests. Moving a selected VNet or NIC to the wrong parent failed. Changing Squid to a reference passed language validation but failed the ownership check. | The check covers these owners and selected views. Network permission, site membership and activation need separate evidence. |
 | Does the runner use its intended network? | The [runner test](implementation-binding.md#check-the-runners-management-nic) passed with the starter's key, subnet and inventory. In a negative control the address and Terraform key agreed with a different network. The native evaluator rejected the key through both the runner reference and the provider. | The plan, effective site inventory, actual route and gateway policy remain open. |
 | Can two clients reuse an update? | [Squid source and generated tests](verification.md#current-requirement-coverage) observed one origin request per eligible representation. | No site bandwidth, TLS tunnel, scanner or outage result follows. |
-| Can a reviewer find the parts? | In the local unofficial v0.16.0 workbench, the Homelab logical scope led to Software Intake and the solution folder. The cache OS showed Squid, keepalived and the guest agent. The plan showed the three Edge networks and the Services SDN zone showed its four VNets. | The server folder exposed the default model diagram. The Git panel could not read the checkout and the workbench reported [projection diagnostics](skyview-backlog-handover.md#optional-selections-and-null-checks-in-the-local-workbench). The saved layouts travel with the review ZIP. |
+| Can a reviewer find the parts? | In the local unofficial v0.16.0 workbench, the Homelab logical scope led to Software Intake and the solution folder. The cache OS showed Squid, keepalived and the guest agent. The plan showed the three Edge networks and the Services SDN zone showed its four VNets. | The server folder exposed the default model diagram. The Git panel could not read the checkout. The workbench flagged [optional-value and null comparisons](https://github.com/Rexus/SkyView/issues/158) that passed native validation. The review ZIP included the saved layouts. |
 
 ### Previous 132-view baseline
 
@@ -223,8 +239,8 @@ The guide restoration retains 174 visible figure placements. The pinned SkyView 
 validated 53 native files with zero project or library findings and generated 41 SVGs. Five focused
 views accompany their existing guide figures for visual review. The previous 36 views retain their
 saved coordinates and selections. The [manifest](../../architecture/generated/manifest.json) records
-the exact rendering inputs. Native sequence and chart exports remain open in the
-[SkyView handover](skyview-backlog-handover.md#diagrams-that-require-additional-renderer-support).
+the exact rendering inputs. The [figure register](legacy-migration.md#current-figure-disposition)
+identifies retained originals where native exports could not preserve sequence or chart meaning.
 
 ### Previous figure migration gate
 
@@ -330,9 +346,10 @@ two pre-existing Ceph label expansions on the live configuration view. The first
 before writes on that label difference. The successful preflight qualified the exact artifacts
 and verified strict live before/after preservation. Evidence:
 `.tmp/skyview/receipt-refresh-20261206T130623.824734Z/report.json`.
-The generated reference test and the changed-document link/anchor checks passed. The
-[projection follow-up](skyview-backlog-handover.md#2026-12-06-audit-receipt-projection-follow-up)
-records the app's focused-source diagnostics separately from the native pass.
+The generated reference test and the changed-document link/anchor checks passed.
+SkyView v0.12.0 reported 15 projection warnings in the receipt contract and four additional
+diagnostics in the requirements source. It skipped the comma between the two receipt supertypes.
+The 31-file native check and nine synthetic receipt cases passed separately.
 
 The preceding four-gap publication passed the same 31-file native and selected three-host
 checks and reproduced all four SVGs against its prior publication. Its evidence is under
@@ -346,8 +363,9 @@ matched the validated bundle byte for byte. The app identity, all eight non-mode
 and all four live SVGs were byte-identical across that refresh. Its API/CLI difference was limited
 to 176 bytes of unused CSS. Evidence is under
 `.tmp/skyview/four-gaps-refresh-20261206T121254.627071Z/report.json`.
-The [SkyView handover](skyview-backlog-handover.md#2026-12-06-service-access-and-artifact-follow-up)
-records the focused-source projection findings separately.
+SkyView v0.11.0 reported 72 warnings and one notice for service access, eight warnings
+for artifacts and three new project entry warnings. Projection issues included ambiguous
+allocation endpoints and missing guarded transitions. The native check passed.
 
 The preceding change-model project refresh changed three native files and preserved all eight
 non-model files, the app identity and all four live SVGs byte for byte. Evidence is under
@@ -375,7 +393,6 @@ SkyView's current System Overall still shows three subset-parser warnings for th
 native gate. The source-wide projection inventory is retained in the refresh reports (initially
 126 warnings/17 errors; first closure refresh 183 warnings/the same 17 errors). Those subset results
 must not be represented as native SysML failures, silently suppressed or fixed by deleting semantics.
-See the [backlog handovers](skyview-backlog-handover.md) for affected constructs and bounded reproductions.
 Read-only post-UI verification also confirmed all 28 target sources, every saved project file and
 the app identity remained unchanged after opening/fitting System Overall:
 `.tmp/skyview/whole-system-port-refinement/post-ui-preservation.json`.
@@ -415,8 +432,8 @@ their vectors. Generic analytical examples still do not establish arbitrary conf
 - The pull-request workflow runs the pinned publication, figure and selected IaC checks in the
   [publication guide](publication.md). Local results leave the hosted run unverified.
 - Graphical source preservation, native validity, selected-view fidelity and safe graphical editing
-  are separate claims. [SkyView handover](skyview-backlog-handover.md) retains verified tool limits;
-  this task does not authorize an application change or assert automatic Git synchronization.
+  are separate claims. The [publication limits](publication.md#supported-scope-and-remaining-work)
+  still apply. The checks do not authorize an application change or establish automatic Git synchronization.
 - All 19 deployment-view tests passed in this revision. [Migration](legacy-migration.md#limits-and-follow-up)
   records the earlier figure failures and the separate runtime fixture limits. The focused run
   leaves other repository checks unassessed.

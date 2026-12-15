@@ -18,13 +18,13 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 RENDER_SOURCE = MODEL_ROOT / "HomelabLogicalArchitecture.sysml"
 PLACEMENT_SOURCE = MODEL_ROOT / "views/HomelabPlacementViews.sysml"
-CONFIGURATION_SOURCE = MODEL_ROOT / "platform/PlatformConfiguration.sysml"
+CONFIGURATION_SOURCE = MODEL_ROOT / "platform/hosting/PlatformConfiguration.sysml"
 OUTPUT = ROOT / "architecture/generated"
 WORK = ROOT / ".tmp/skyview"
 CONFIG = HERE / "Homelab.views.json"
 PLACEMENT_CONFIG = HERE / "HomelabPlacement.views.json"
 CONFIGURATION_CONFIG = HERE / "HomelabConfiguration.views.json"
-INTAKE_SOURCE = MODEL_ROOT / "software-intake/solution/SoftwareIntakeProductArchitecture.sysml"
+INTAKE_SOURCE = MODEL_ROOT / "software-intake/SoftwareIntakeProductArchitecture.sysml"
 INTAKE_CONFIG = HERE / "SoftwareIntakeProxyPair.views.json"
 LOCK = HERE / "toolchain.lock.json"
 PROVENANCE = ROOT / "third-party/sysmod/source.json"
@@ -44,8 +44,8 @@ NAMES = {"system-context": "HomelabSystemContext.svg", "system-overall": "Homela
          "intake-commissioning": "deployment/SoftwareIntakeCommissioning.svg",
          "intake-continuity": "software-intake/SoftwareIntakeContinuity.svg",
          "infrastructure-issuer-obligations": "trust/HomelabIssuerObligations.svg",
-         "proxmox-dual-network-underlay": "platform/ProxmoxSwitchedHostNetworking.svg",
-         "proxmox-direct-ceph-fabric": "platform/ProxmoxDirectCephFabric.svg",
+         "proxmox-dual-network-underlay": "platform/networking/ProxmoxSwitchedHostNetworking.svg",
+         "proxmox-direct-ceph-fabric": "platform/networking/ProxmoxDirectCephFabric.svg",
          "vault-persistence-and-placement": "control-services/VaultPersistenceAndPlacement.svg",
          "vault-audit-delivery-and-acceptance": "control-services/VaultAuditDeliveryAndAcceptance.svg",
          "public-edge-guest-realization": "service-access/PublicEdgeGuestRealization.svg",
@@ -63,16 +63,16 @@ NAMES = {"system-context": "HomelabSystemContext.svg", "system-overall": "Homela
          "original-infrastructure-issuer-recovery": "trust/OriginalIssuerRecovery.svg",
          "infrastructure-trust-chain": "trust/HomelabInfrastructureTrustChain.svg",
          "software-intake-obligations": "software-intake/SoftwareIntakeObligations.svg",
-         "cache-guest-realization": "software-intake/solution/SoftwareIntakeCacheGuestRealization.svg",
-         "platform-reference-attachments": "platform/PlatformReferenceNetworkAttachments.svg",
-         "platform-reference-network-plan": "platform/PlatformReferenceNetworkPlan.svg",
+         "cache-guest-realization": "software-intake/SoftwareIntakeCacheGuestRealization.svg",
+         "platform-reference-attachments": "platform/networking/PlatformReferenceNetworkAttachments.svg",
+         "platform-reference-network-plan": "platform/networking/PlatformReferenceNetworkPlan.svg",
          "configuration-design": "HomelabConfigurationDesign.svg",
          "deployment-reference-order": "deployment/HomelabDeploymentOrder.svg",
-         "foundation-bootstrap-reference": "deployment/HomelabFoundationReference.svg",
-         "cache-full-clones": "software-intake/solution/SoftwareIntakeCacheFullClones.svg",
-         "managed-linux-template": "platform/ManagedLinuxTemplate.svg",
-         "cache-service": "software-intake/solution/SoftwareIntakeCacheService.svg",
-         "controlled-proxy-pair": "software-intake/solution/SoftwareIntakeControlledProxyPair.svg",
+         "foundation-bootstrap-reference": "foundation/HomelabFoundationReference.svg",
+         "cache-full-clones": "software-intake/SoftwareIntakeCacheFullClones.svg",
+         "managed-linux-template": "platform/hosting/ManagedLinuxTemplate.svg",
+         "cache-service": "software-intake/SoftwareIntakeCacheService.svg",
+         "controlled-proxy-pair": "software-intake/SoftwareIntakeControlledProxyPair.svg",
          "software-intake-logical": "software-intake/SoftwareIntakeLogicalView.svg",
          "hsm-client-path": "trust/HomelabHsmAccess.svg",
          "usb-hsm-internals": "trust/HomelabUsbHsm.svg",
@@ -96,13 +96,13 @@ NAMES = {"system-context": "HomelabSystemContext.svg", "system-overall": "Homela
          "control-write-coverage": "resilience/HomelabControlWriteCoverage.svg",
          "protected-evidence-receipt": "trust-and-evidence/HomelabProtectedEvidenceReceipt.svg",
          "logging-and-telemetry": "trust-and-evidence/HomelabLoggingAndTelemetry.svg",
-         "verified-software-publication": "software-intake/solution/VerifiedSoftwarePublication.svg",
-         "verified-publication-guest-realization": "software-intake/solution/VerifiedPublicationGuestRealization.svg",
+         "verified-software-publication": "software-intake/VerifiedSoftwarePublication.svg",
+         "verified-publication-guest-realization": "software-intake/VerifiedPublicationGuestRealization.svg",
          "approved-artifact-delivery": "software-delivery/ApprovedArtifactDelivery.svg",
          "registry-publication-retrieval": "software-delivery/ArtifactRegistryAuthority.svg",
          "identity-reference-deployment": "control-services/IdentityReferenceDeployment.svg",
-         "private-kubernetes-api-endpoint": "platform/HomelabPrivateApiEndpoint.svg",
-         "private-api-gateway-backing": "platform/PrivateApiGatewayBacking.svg",
+         "private-kubernetes-api-endpoint": "platform/kubernetes/HomelabPrivateApiEndpoint.svg",
+         "private-api-gateway-backing": "platform/kubernetes/PrivateApiGatewayBacking.svg",
          "published-service-reference": "service-access/PublicEdgeReference.svg",
          "lab-application-access": "service-access/PrivateLabApplication.svg",
          "public-certificate-distribution": "service-access/PublicCertificateDistribution.svg",
@@ -121,8 +121,8 @@ NAMES = {"system-context": "HomelabSystemContext.svg", "system-overall": "Homela
          "observability-reader-paths": "trust-and-evidence/ObservabilityReaderPaths.svg",
          "log-and-trace-queries": "trust-and-evidence/ObservabilityLogAndTraceQueries.svg",
          "observability-workload-export": "trust-and-evidence/ObservabilityWorkloadExport.svg",
-         "foundation-network-commissioning-path": "platform/FoundationNetworkCommissioning.svg",
-         "foundation-network-commissioning-order": "platform/FoundationNetworkCommissioningOrder.svg",
+         "foundation-network-commissioning-path": "platform/networking/FoundationNetworkCommissioning.svg",
+         "foundation-network-commissioning-order": "platform/networking/FoundationNetworkCommissioningOrder.svg",
          "vmid-full-clone-cutover": "change-management/VmidFullCloneCutover.svg",
          "gitlab-standalone-vm": "software-delivery/GitLabStandaloneVm.svg",
          "observability-deployment-profiles": "trust-and-evidence/ObservabilityDeploymentProfiles.svg",
@@ -140,11 +140,11 @@ NAMES = {"system-context": "HomelabSystemContext.svg", "system-overall": "Homela
          "offsite-recovery-path": "resilience/OffsiteRecoveryPath.svg",
          "keycloak-files-recovery": "control-services/KeycloakFilesRecovery.svg",
          "netbox-paired-recovery": "control-services/NetBoxPairedRecovery.svg",
-         "control-basic-platform": "platform/ControlBasicPlatform.svg",
-         "control-talos-vm-realization": "platform/ControlKaasTalosVmRealization.svg",
+         "control-basic-platform": "platform/kubernetes/ControlBasicPlatform.svg",
+         "control-talos-vm-realization": "platform/kubernetes/ControlKaasTalosVmRealization.svg",
          "control-application-reference": "control-services/ControlApplicationReference.svg",
          "tier-repository-ownership": "change-management/HomelabTierOwnership.svg",
-         "foundation-bootstrap-guest-realization": "deployment/HomelabBootstrapExecutionRealization.svg",
+         "foundation-bootstrap-guest-realization": "foundation/HomelabBootstrapExecutionRealization.svg",
          "general-podman-runner-vm": "software-delivery/GeneralPodmanRunnerVm.svg",
          "logging-certificate-enrollment": "trust/LoggingCertificateEnrollment.svg",
          "delivery-argocd-scoped-application": "software-delivery/ArgoCdApplicationRealization.svg",
@@ -169,7 +169,7 @@ NAMES = {"system-context": "HomelabSystemContext.svg", "system-overall": "Homela
          "software-issuer-key-custody": "trust/SoftwareIssuerKeyRealization.svg",
          "observability-dedicated-vm-initial-placement": "trust-and-evidence/ObservabilityInitialPlacementReference.svg",
          "platform-recovery-cutover": "resilience/PlatformRecoveryCutover.svg",
-         "proxmox-host-management-ssh": "platform/ProxmoxHostManagementReference.svg",
+         "proxmox-host-management-ssh": "platform/hosting/ProxmoxHostManagementReference.svg",
          "linux-guest-deployment-state": "deployment/LinuxGuestDeploymentState.svg",
          "local-usb-issuer": "trust/LocalUsbIssuerRealization.svg",
          "independent-openbao-signing": "trust/OpenBaoSigningReference.svg",
@@ -215,16 +215,16 @@ VIEW_INPUTS = {"system-context": (RENDER_SOURCE, CONFIG), "system-overall": (REN
                "software-intake-obligations": (MODEL_ROOT / "software-intake/SoftwareIntakeRequirements.sysml", HERE / "SoftwareIntakeRequirements.views.json"),
                "intake-continuity": (MODEL_ROOT / "software-intake/SoftwareIntakeFunctionalArchitecture.sysml",
                                      HERE / "SoftwareIntakeFunctionalArchitecture.views.json"),
-               "cache-guest-realization": (MODEL_ROOT / "software-intake/solution/SoftwareIntakeProductArchitecture.sysml", HERE / "SoftwareIntakeProxyPair.views.json"),
+               "cache-guest-realization": (INTAKE_SOURCE, INTAKE_CONFIG),
                "platform-reference-attachments": (MODEL_ROOT / "platform/networking/PlatformNetworkArchitecture.sysml", HERE / "PlatformNetworkArchitecture.views.json"),
                "platform-reference-network-plan": (MODEL_ROOT / "platform/networking/PlatformNetworkArchitecture.sysml", HERE / "PlatformNetworkArchitecture.views.json"),
                "configuration-design": (CONFIGURATION_SOURCE, CONFIGURATION_CONFIG),
                "deployment-reference-order": (MODEL_ROOT / "deployment/HomelabDeploymentLifecycle.sysml",
                                               HERE / "HomelabDeploymentLifecycle.views.json"),
-               "foundation-bootstrap-reference": (MODEL_ROOT / "deployment/HomelabFoundationReference.sysml",
+               "foundation-bootstrap-reference": (MODEL_ROOT / "foundation/FoundationProductArchitecture.sysml",
                                                 HERE / "HomelabFoundationReference.views.json"),
                "cache-full-clones": (INTAKE_SOURCE, INTAKE_CONFIG),
-               "managed-linux-template": (MODEL_ROOT / "platform/PlatformGuestTemplates.sysml", HERE / "PlatformGuestTemplates.views.json"),
+               "managed-linux-template": (MODEL_ROOT / "platform/hosting/PlatformGuestTemplates.sysml", HERE / "PlatformGuestTemplates.views.json"),
                "cache-service": (INTAKE_SOURCE, INTAKE_CONFIG),
                "controlled-proxy-pair": (INTAKE_SOURCE, INTAKE_CONFIG),
                "software-intake-logical": (RENDER_SOURCE, CONFIG),
@@ -258,19 +258,17 @@ VIEW_INPUTS = {"system-context": (RENDER_SOURCE, CONFIG), "system-overall": (REN
                                                HERE / "HomelabProtectedEvidenceReceipt.views.json"),
                "logging-and-telemetry": (MODEL_ROOT / "HomelabCapabilityArchitecture.sysml",
                                           HERE / "HomelabLoggingAndTelemetry.views.json"),
-               "verified-publication-guest-realization": (MODEL_ROOT / "software-intake/solution/SoftwareIntakeProductArchitecture.sysml",
-                   HERE / "SoftwareIntakeProxyPair.views.json"),
-               "verified-software-publication": (MODEL_ROOT / "software-intake/solution/SoftwareIntakeProductArchitecture.sysml",
-                                                  HERE / "SoftwareIntakeProxyPair.views.json"),
+               "verified-publication-guest-realization": (INTAKE_SOURCE, INTAKE_CONFIG),
+               "verified-software-publication": (INTAKE_SOURCE, INTAKE_CONFIG),
                "approved-artifact-delivery": (MODEL_ROOT / "software-delivery/HomelabArtifactSupply.sysml",
                                                HERE / "ApprovedArtifactDelivery.views.json"),
                "registry-publication-retrieval": (MODEL_ROOT / "software-delivery/HomelabArtifactSupply.sysml",
                    HERE / "ApprovedArtifactDelivery.views.json"),
                "identity-reference-deployment": (MODEL_ROOT / "control-services/IdentityProductArchitecture.sysml",
                    HERE / "IdentityProductArchitecture.views.json"),
-               "private-kubernetes-api-endpoint": (MODEL_ROOT / "platform/HomelabPrivateApiEndpoint.sysml",
+               "private-kubernetes-api-endpoint": (MODEL_ROOT / "platform/kubernetes/HomelabPrivateApiEndpoint.sysml",
                    HERE / "HomelabPrivateApiEndpoint.views.json"),
-               "private-api-gateway-backing": (MODEL_ROOT / "platform/HomelabPrivateApiEndpoint.sysml",
+               "private-api-gateway-backing": (MODEL_ROOT / "platform/kubernetes/HomelabPrivateApiEndpoint.sysml",
                    HERE / "HomelabPrivateApiEndpoint.views.json"),
                "published-service-reference": (MODEL_ROOT / "service-access/HomelabAccessProductArchitecture.sysml",
                    HERE / "HomelabAccessProductArchitecture.views.json"),
@@ -354,7 +352,7 @@ VIEW_INPUTS = {"system-context": (RENDER_SOURCE, CONFIG), "system-overall": (REN
                    HERE / "ControlApplicationsReference.views.json"),
                "tier-repository-ownership": (MODEL_ROOT / "change-management/HomelabTierOwnership.sysml",
                                              HERE / "HomelabTierOwnership.views.json"),
-               "foundation-bootstrap-guest-realization": (MODEL_ROOT / "deployment/HomelabFoundationReference.sysml", HERE / "HomelabFoundationReference.views.json"),
+               "foundation-bootstrap-guest-realization": (MODEL_ROOT / "foundation/FoundationProductArchitecture.sysml", HERE / "HomelabFoundationReference.views.json"),
                "general-podman-runner-vm": (MODEL_ROOT / "software-delivery/PodmanRunnerVmRealization.sysml", HERE / "PodmanRunnerVmRealization.views.json"),
                "logging-certificate-enrollment": (MODEL_ROOT / "trust/HomelabCertificateEnrollment.sysml", HERE / "HomelabCertificateEnrollment.views.json"),
                "delivery-argocd-scoped-application": (MODEL_ROOT / "software-delivery/ArgoCdApplicationRealization.sysml", HERE / "ArgoCdApplicationRealization.views.json"),
@@ -384,7 +382,7 @@ VIEW_INPUTS = {"system-context": (RENDER_SOURCE, CONFIG), "system-overall": (REN
                "software-issuer-key-custody": (MODEL_ROOT / "trust/SoftwareIssuerKeyRealization.sysml", HERE / "SoftwareIssuerKeyRealization.views.json"),
                "observability-dedicated-vm-initial-placement": (MODEL_ROOT / "trust-and-evidence/ObservabilityInitialPlacementReference.sysml", HERE / "ObservabilityInitialPlacementReference.views.json"),
                "platform-recovery-cutover": (MODEL_ROOT / "resilience/PlatformRecoveryCutover.sysml", HERE / "PlatformRecoveryCutover.views.json"),
-               "proxmox-host-management-ssh": (MODEL_ROOT / "deployment/ProxmoxHostManagementReference.sysml", HERE / "ProxmoxHostManagementReference.views.json"),
+               "proxmox-host-management-ssh": (MODEL_ROOT / "platform/hosting/ProxmoxHostManagementReference.sysml", HERE / "ProxmoxHostManagementReference.views.json"),
                "linux-guest-deployment-state": (MODEL_ROOT / "deployment/GuestProvisioningInputs.sysml", HERE / "GuestProvisioningInputs.views.json"),
                "local-usb-issuer": (MODEL_ROOT / "trust/LocalUsbIssuerRealization.sysml", HERE / "LocalUsbIssuerRealization.views.json"),
                "independent-openbao-signing": (MODEL_ROOT / "trust/OpenBaoSigningReference.sysml", HERE / "OpenBaoSigningReference.views.json"),
@@ -394,7 +392,7 @@ VIEW_INPUTS = {"system-context": (RENDER_SOURCE, CONFIG), "system-overall": (REN
                    HERE / "ObservabilityProductArchitecture.views.json")}
 
 PROJECT_SCOPED_VIEWS = {
-    "managed-linux-template", "cache-full-clones", "cache-guest-realization",
+    "managed-linux-template", "controlled-proxy-pair", "cache-full-clones", "cache-guest-realization",
     "private-api-gateway-backing",
     "proxmox-direct-ceph-fabric",
     "infrastructure-issuer-routine-public-objects",
@@ -682,6 +680,10 @@ NATIVE_PROBES = {
         "AvailabilityProbe", 24,
         "Cache populations, single-loss margins and synthetic SLA outcomes. No site recovery time is selected or measured.",
     ),
+    "foundationHandoffAssessment": (
+        "FoundationHandoffProbe", 12,
+        "Synthetic connected and offline handoffs, template selection and recovery refusals. Site findings remain open.",
+    ),
 }
 
 
@@ -736,10 +738,13 @@ CACHE_SERVICE = "HL-CACHE-SERVICE"
 CACHE_GUESTS = {f"HL-PRODUCT-CACHE-{n}" for n in (1, 2)}
 CACHE_DEFINITION = "HL-CACHE-GUEST"
 CACHE_OS = "HL-CACHE-OS"
+CACHE_NETWORK = "HL-CACHE-EXTERNAL-EDGE"
+CACHE_VIP = "HL-PRODUCT-CACHE-LISTENER"
 SDN_PROFILE = "HL-PROXMOX-REFERENCE-SDN-GROUPS"
 SDN_ZONES = {f"HL-PROXMOX-REFERENCE-SDN-{name}" for name in ("DMZ", "SERVICES", "CONTROL")}
 GATEWAY = "HL-NET-COMMISSIONING-GATEWAY"
 PART_OWNERS = {NETWORK_PLAN, *NETWORK_ZONES, CACHE_SERVICE, CACHE_PAIR, CACHE_DEFINITION, CACHE_OS,
+               CACHE_NETWORK, "HL-CACHE-EDGE-VNET",
                "HL-MANAGED-LINUX-TEMPLATE", "HL-MANAGED-LINUX-OS", "HL-MANAGED-LINUX-VM",
                SDN_PROFILE, *SDN_ZONES, GATEWAY}
 
@@ -787,9 +792,16 @@ def assess_containment(parts, views):
         raise RuntimeError("SDN view must include the reference profile's native VNets")
     check_view(variants["id"], SDN_ZONES | vnets)
 
-    for role in ("HL-CACHE-SHARED-VIP", "HL-CACHE-MEMBERS"):
-        require_owner(role, CACHE_SERVICE)
-        check_view("cache-service", {role})
+    require_owner("HL-CACHE-MEMBERS", CACHE_SERVICE)
+    # Each deployment refers to a network, and each service refers to its endpoint.
+    for role, owner in (("HL-CACHE-SHARED-VIP", CACHE_SERVICE), (CACHE_NETWORK, CACHE_PAIR),
+                        ("HL-CACHE-VNET", "HL-CACHE-EDGE-VNET")):
+        fact = parts.get(role, {})
+        if fact.get("owner") != owner or fact.get("composite") is not False:
+            raise RuntimeError(f"Expected native reference {role} under {owner}, got {fact}")
+    check_view("cache-service", {"HL-CACHE-MEMBERS", "HL-CACHE-SHARED-VIP"})
+    require_owner(CACHE_VIP, CACHE_NETWORK)
+    check_view("controlled-proxy-pair", {CACHE_VIP})
     devices = {CACHE_OS, "HL-CACHE-NIC", "HL-CACHE-BOOT-DISK", "HL-CACHE-DATA-DISK",
                "HL-CACHE-INIT", "HL-CACHE-TPM", "HL-CACHE-TPM-STATE"}
     services = {"HL-CACHE-SQUID", "HL-CACHE-KEEPALIVED"}
@@ -831,7 +843,7 @@ def assess_containment(parts, views):
     for guest in CACHE_GUESTS:
         require_owner(guest, CACHE_PAIR)
         check_occurrences("controlled-proxy-pair", guest, "Linux%20guest%20OS", "Linux%20guest%20OS/Squid",
-                          "Linux%20guest%20OS/keepalived", "scsi1", "scsi1/Cached%20content")
+                          "Linux%20guest%20OS/keepalived", "VirtIO%20NIC", "scsi1", "scsi1/Cached%20content")
         check_occurrences("cache-full-clones", guest, "scsi0%20%C2%B7%20OS%20disk", "scsi1", "VirtIO%20NIC",
                           "CloudInit%20drive", "Fresh%20vTPM%202.0", "vTPM%20state")
     return {"status": "passed", "cacheGuests": len(CACHE_GUESTS), "networkZones": len(NETWORK_ZONES),

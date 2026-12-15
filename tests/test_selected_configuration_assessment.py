@@ -14,7 +14,9 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts/skyview"))
 from selected_configurations import MODEL_ROOT, assess_selected
-from workflow import PART_OWNERS, VIEW_INPUTS, assess_containment
+from workflow import INTAKE_SOURCE, PART_OWNERS, VIEW_INPUTS, assess_containment
+
+INTAKE_PRODUCT = INTAKE_SOURCE.relative_to(MODEL_ROOT)
 
 NATIVE = sys.platform == "linux" and all(os.environ.get(key) for key in
                                        ("SKYVIEW_BIN", "SKYVIEW_SYSML_HOME", "SKYVIEW_NATIVE_ADAPTER"))
@@ -68,12 +70,18 @@ class SelectedConfigurationAssessment(unittest.TestCase):
         self.assertEqual(summary["placementConsistency"]["collectionSizes"]["physical"], 3)
         self.assertEqual(summary["placementConsistency"]["observedVoterVectors"]["lab"], [1, 1, 1])
         consumers = summary["placementConsistency"]["managedLinuxReuse"]
+        manual = summary["placementConsistency"]["manualLinuxClone"]
+        self.assertEqual(manual["guest"]["id"], "HL-BOOT1-VM")
+        self.assertEqual(manual["target"]["id"], "HL-BOOT1-TEMPLATE")
+        self.assertEqual(manual["sourceDisk"]["id"], "HL-BOOT1-TEMPLATE-SCSI0")
+        self.assertEqual(manual["cloneMode"]["name"], "PlatformProductArchitecture::TemplateDerivedLinuxGuest::fullClone")
         self.assertEqual(set(consumers), {"cache", "publication"})
         for selected in consumers.values():
             self.assertEqual(list(selected), sorted(selected), "Stable managed profile order in the manifest")
             self.assertEqual(selected["target"]["id"], "HL-PLATFORM-MANAGED-LINUX")
             self.assertEqual(selected["agent"]["id"], "HL-MANAGED-LINUX-AGENT")
-            self.assertEqual(selected["cloneMode"]["name"], "PlatformGuestTemplates::ManagedLinuxGuest::fullClone")
+            self.assertEqual(selected["cloneMode"], manual["cloneMode"])
+            self.assertEqual(selected["sourceDisk"]["id"], "HL-MANAGED-LINUX-SOURCE-DISK")
         self.assertNotEqual(consumers["cache"]["os"], consumers["publication"]["os"])
         self.assertEqual(summary["selectedParameters"]["postgresMemberCount"], [3])
         for database in ("identityDatabase", "inventoryDatabase"):
@@ -210,6 +218,9 @@ class SelectedConfigurationAssessment(unittest.TestCase):
         self.assertEqual((observed["networks"], observed["vnets"]), (17, 10))
         for name, child, replacement in (("controlled-proxy-pair",
                                           "occurrence:HL-PRODUCT-CACHE-1#Linux%20guest%20OS/Squid", "tier-2-cache"),
+                                         ("controlled-proxy-pair", "HL-PRODUCT-CACHE-LISTENER", "tier-2-cache"),
+                                         ("controlled-proxy-pair", "occurrence:HL-PRODUCT-CACHE-2#VirtIO%20NIC",
+                                          "HL-PRODUCT-CACHE-1"),
                                          ("cache-full-clones", "occurrence:HL-PRODUCT-CACHE-2#scsi1", "HL-CACHE-TEMPLATE"),
                                          ("managed-linux-template", "HL-MANAGED-LINUX-AGENT", "HL-MANAGED-LINUX-VM"),
                                          ("cache-full-clones", "occurrence:HL-CACHE-TEMPLATE#Template%20scsi0",
@@ -229,9 +240,15 @@ class SelectedConfigurationAssessment(unittest.TestCase):
                     assess_containment(parts, views)
                 node["parent"] = original_parent
 
+        for role in ("HL-CACHE-EXTERNAL-EDGE", "HL-CACHE-SHARED-VIP", "HL-CACHE-VNET"):
+            with self.subTest(copied=role):
+                copied = {**parts, role: {**parts[role], "composite": True}}
+                with self.assertRaisesRegex(RuntimeError, "Expected native reference " + role):
+                    assess_containment(copied, views)
+
         # Keep the original selectors, names and nesting. Only the native ownership changes.
         original = "part <'HL-CACHE-SQUID'> Squid"
-        self.replace_one(models / "software-intake/solution/SoftwareIntakeProductArchitecture.sysml",
+        self.replace_one(models / INTAKE_PRODUCT,
                          original, "ref " + original)
         changed = self.assess(models, "containment-reference", part_owners=PART_OWNERS)
         self.assertEqual(changed["status"], "passed")
@@ -240,7 +257,7 @@ class SelectedConfigurationAssessment(unittest.TestCase):
 
     def test_10_shared_guest_change_reaches_both_keys_and_refuses_local_copies(self):
         models = self.project("shared-cache-guest")
-        source = models / "software-intake/solution/SoftwareIntakeProductArchitecture.sysml"
+        source = models / INTAKE_PRODUCT
         nic = "part <'HL-CACHE-NIC'> 'VirtIO NIC'"
         self.replace_one(source, nic, "part sharedTestDisk : VirtualGuestDisk;\n        " + nic)
         changed = self.assess(models, "shared-feature")
@@ -258,17 +275,45 @@ class SelectedConfigurationAssessment(unittest.TestCase):
         report = json.loads((self.evidence / "local-feature.json").read_bytes())
         self.assertIn("Unexpected local feature", report["error"])
 
+    def test_cache_members_cannot_share_a_static_address_assignment(self):
+        models = self.project("copied-cache-address")
+        self.replace_one(models / INTAKE_PRODUCT,
+                         "'Static IPv4' = 'External edge'.'cache-2 address';",
+                         "'Static IPv4' = 'External edge'.'cache-1 address';")
+        result = self.assess(models, "copied-cache-address")
+        self.assertEqual(result["status"], "failed")
+        report = json.loads((self.evidence / "copied-cache-address.json").read_bytes())
+        self.assertIn("wrong cache network binding", report["error"])
+
     def test_11_linked_clone_selection_is_rejected(self):
         models = self.project("linked-guest")
-        self.replace_one(models / "platform/PlatformGuestTemplates.sysml",
+        self.replace_one(models / "platform/PlatformProductArchitecture.sysml",
                          "attribute :>> fullClone = true;", "attribute :>> fullClone = false;")
         self.assertEqual(self.assess(models, "linked-guest")["status"], "failed")
         report = json.loads((self.evidence / "linked-guest.json").read_bytes())
-        self.assertIn("Every managed Linux guest must inherit the full-clone selection", report["error"])
+        self.assertIn("Every selected template-derived Linux guest must inherit the full-clone selection", report["error"])
+
+    def test_bootstrap_cannot_depend_on_later_catalog_publication(self):
+        models = self.project("bootstrap-catalog")
+        self.replace_one(models / "foundation/FoundationProductArchitecture.sysml",
+                         "ref item :>> sourceTemplate = 'Bootstrap execution host realization'.'Approved manual Linux template';",
+                         "ref item :>> sourceTemplate = PlatformGuestTemplates::'Approved managed Linux template';")
+        self.assertEqual(self.assess(models, "bootstrap-catalog")["status"], "failed")
+        report = json.loads((self.evidence / "bootstrap-catalog.json").read_bytes())
+        self.assertIn("Incorrect clone source", report["error"])
+
+    def test_bootstrap_cannot_override_the_shared_clone_mode(self):
+        models = self.project("bootstrap-linked")
+        source = "ref item :>> sourceTemplate = "
+        self.replace_one(models / "foundation/FoundationProductArchitecture.sysml",
+                         source, "attribute :>> fullClone = false;\n            " + source)
+        self.assertEqual(self.assess(models, "bootstrap-linked")["status"], "failed")
+        report = json.loads((self.evidence / "bootstrap-linked.json").read_bytes())
+        self.assertIn("Expected inherited platform clone mode", report["error"])
 
     def test_12_same_type_different_template_is_rejected(self):
         models = self.project("alternate-template")
-        source = models / "software-intake/solution/SoftwareIntakeProductArchitecture.sysml"
+        source = models / INTAKE_PRODUCT
         original = "ref item <'HL-CACHE-TEMPLATE'> 'Approved Linux clone source' : ManagedLinuxTemplate"
         self.replace_one(source, original + " =\n            PlatformGuestTemplates::'Approved managed Linux template';",
                          "item alternate : ManagedLinuxTemplate;\n        " + original + " = alternate;")
@@ -278,7 +323,7 @@ class SelectedConfigurationAssessment(unittest.TestCase):
 
     def test_13_copied_guest_agent_is_rejected(self):
         models = self.project("copied-agent")
-        source = models / "software-intake/solution/SoftwareIntakeProductArchitecture.sysml"
+        source = models / INTAKE_PRODUCT
         original = "part <'HL-VERIFIED-PUBLICATION-JOB'> 'intake.service'"
         self.replace_one(source, original,
                          "part 'QEMU guest agent'[1] : PlatformProductArchitecture::QemuGuestAgent "

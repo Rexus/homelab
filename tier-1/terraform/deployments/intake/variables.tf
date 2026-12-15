@@ -180,6 +180,11 @@ variable "vm_instances" {
     tags             = optional(list(string))
   }))
   default = {}
+
+  validation {
+    condition     = alltrue([for vm in var.vm_instances : vm.full_clone])
+    error_message = "Intake VMs require independent full clones. Omit full_clone or set it to true."
+  }
 }
 
 variable "lxc_instances" {

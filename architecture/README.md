@@ -34,7 +34,7 @@ resources and verification. These common starting points open the portable SVG f
 | System Overall area | Focused design views |
 | --- | --- |
 | Shared platform | [Providers and physical backing](generated/platform/SharedPlatformProviders.svg) · [Delegated provisioning](generated/platform/DelegatedProvisioning.svg) |
-| Software Intake | [Controlled retrieval](generated/software-intake/SoftwareIntakeLogicalView.svg) · [Cache solution](generated/software-intake/solution/SoftwareIntakeControlledProxyPair.svg) · [Full clones](generated/software-intake/solution/SoftwareIntakeCacheFullClones.svg) · [Tier 1 verified publication](generated/software-intake/solution/VerifiedSoftwarePublication.svg) |
+| Software Intake | [Controlled retrieval](generated/software-intake/SoftwareIntakeLogicalView.svg) · [Cache solution](generated/software-intake/SoftwareIntakeControlledProxyPair.svg) · [Full clones](generated/software-intake/SoftwareIntakeCacheFullClones.svg) · [Tier 1 verified publication](generated/software-intake/VerifiedSoftwarePublication.svg) |
 | Software delivery | [Approved artifact delivery](generated/software-delivery/ApprovedArtifactDelivery.svg) |
 | Trust and custody | [Offline CA ceremony](generated/trust/HomelabOfflineCertificateAuthority.svg) · [HSM client access](generated/trust/HomelabHsmAccess.svg) · [USB HSM internals](generated/trust/HomelabUsbHsm.svg) · [Runtime TLS](generated/service-access/HomelabRuntimeTrust.svg) |
 | Control and operations | [Control write coverage](generated/resilience/HomelabControlWriteCoverage.svg) · [Independent audit receipt](generated/trust-and-evidence/HomelabProtectedEvidenceReceipt.svg) · [Logging and telemetry](generated/trust-and-evidence/HomelabLoggingAndTelemetry.svg) |
@@ -44,7 +44,7 @@ The [historical figure register](../docs/engineering/legacy-migration.md#novembe
 | What to review | Native owners |
 | --- | --- |
 | Operating purpose and platform boundary | [Concept](model/HomelabConcept.sysml), [System Overall source](model/HomelabLogicalArchitecture.sysml) |
-| Shared hosting, network boundaries and Lab ownership | [Platform roles](model/platform/PlatformLogicalArchitecture.sysml), [network admission](model/platform/HomelabNetworkPolicy.sysml), [Lab environments](model/lab-environments/HomelabLabEnvironmentSpecification.sysml) |
+| Shared hosting, network boundaries and Lab ownership | [Platform roles](model/platform/PlatformLogicalArchitecture.sysml), [network admission](model/platform/networking/HomelabNetworkPolicy.sysml), [Lab environments](model/lab-environments/HomelabLabEnvironmentSpecification.sysml) |
 | Service use and trusted access | [Published service access](model/service-access/HomelabServiceAccess.sysml), [certificate enrollment](model/trust/HomelabCertificateEnrollment.sysml), [service TLS identity](model/service-access/HomelabRuntimeTrust.sysml), [secret access](model/trust/HomelabSecretAccess.sysml) |
 | Key providers and offline root custody | [HSM client access](model/trust/HomelabHsmAccess.sysml), [USB HSM](model/trust/HomelabUsbHsm.sysml), [offline CA ceremony](model/trust/HomelabOfflineCertificateAuthority.sysml) |
 | Approved supply, change and actual release outcome | [Software intake](model/software-intake/SoftwareIntakeUseCases.sysml), [guarded change](model/change-management/HomelabChangeFunctionalArchitecture.sysml), [artifact supply](model/software-delivery/HomelabArtifactSupply.sysml), [release feedback](model/software-delivery/HomelabDeliveryIntegration.sysml) |
@@ -65,7 +65,32 @@ The [logical structure](model/HomelabLogicalArchitecture.sysml) and
 [capability definitions](model/HomelabCapabilityArchitecture.sysml) show who does the work.
 The [native viewpoints](model/views/HomelabViews.sysml) explain the questions behind the drawings.
 
+### Foundation and Platform
+
+**Foundation** is the work to commission or recover control. **Platform** supplies the shared
+resources used during that work and afterwards. Both follow the
+[Software Intake file pattern](../docs/engineering/conventions.md#subsystem-source-files).
+
+| Follow one question | Foundation | Platform |
+| --- | --- | --- |
+| Who needs the outcome? | [An administrator regains control](model/foundation/FoundationUseCases.sysml) | [A service owner requests capacity](model/platform/PlatformUseCases.sysml) |
+| What must hold? | [Readiness before Stage 1](model/foundation/FoundationRequirements.sysml) | [Guest independence from its template](model/platform/PlatformRequirements.sysml) |
+| What happens? | [Assess the selected route](model/foundation/FoundationFunctionalArchitecture.sysml) | [Check, create, inspect or withhold](model/platform/PlatformFunctionalArchitecture.sysml) |
+| Who is responsible? | [Administrator, execution host and control](model/foundation/FoundationLogicalArchitecture.sysml) | [Control, execution, storage and network providers](model/platform/PlatformLogicalArchitecture.sysml) |
+| What realizes the design? | [Bootstrap VM or approved existing host](model/foundation/FoundationProductArchitecture.sysml) | [Proxmox, guest devices and storage](model/platform/PlatformProductArchitecture.sysml) |
+| How will we judge it? | [Handoff checks and recovery walkthrough](model/foundation/FoundationVerificationCases.sysml) | [Clone checks and service-owner exercise](model/platform/PlatformVerificationCases.sysml) |
+
+The [deployment sequence](model/deployment/HomelabDeploymentLifecycle.sysml) uses Foundation's
+decision. A manual bootstrap VM and a managed guest share the Platform full-clone rule.
+They can use different template revisions. The [managed profile](model/platform/hosting/PlatformGuestTemplates.sysml)
+also serves both Software Intake deployments. See [stakeholder validation](../docs/engineering/verification.md#stakeholder-validation)
+for the decision each owner still needs to make.
+
 ### Example — Software Intake
+
+Use this subsystem as the reference when adding or extending a design. The
+[six source files](../docs/engineering/conventions.md#subsystem-source-files) show where to
+make each kind of change. Follow one request through them below.
 
 Two machines need the same update. The first request should populate a reusable response.
 The second must pass policy again. If it requests the same fresh, shareable representation,
@@ -75,22 +100,23 @@ the origin should receive no new request. An HTTPS tunnel gives the proxy no suc
    [behavior](model/software-intake/SoftwareIntakeFunctionalArchitecture.sysml).
    Follow `HL-SC-HTTP-HIT` and the denial path to the
    [obligations](model/software-intake/SoftwareIntakeRequirements.sysml).
-2. Follow the [logical service](model/software-intake/SoftwareIntakeLogicalArchitecture.sysml)
-   into the [selected solution](model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml).
-   [Cache members and recovery](generated/software-intake/solution/SoftwareIntakeCacheService.svg)
-   shows the group and its failure obligations. The [solution](generated/software-intake/solution/SoftwareIntakeControlledProxyPair.svg)
-   and [deployment](generated/software-intake/solution/SoftwareIntakeCacheFullClones.svg)
+2. Follow the [logical architecture](model/software-intake/SoftwareIntakeLogicalArchitecture.sysml)
+   into the [product architecture](model/software-intake/SoftwareIntakeProductArchitecture.sysml)
+   to see the selected solution.
+   [Cache members and recovery](generated/software-intake/SoftwareIntakeCacheService.svg)
+   shows the group and its failure obligations. The [solution](generated/software-intake/SoftwareIntakeControlledProxyPair.svg)
+   and [deployment](generated/software-intake/SoftwareIntakeCacheFullClones.svg)
    both expand `cache-1` and `cache-2` from **one** `VirtualCacheGuest` definition.
    Edit that definition to change both cache members. Edit
-   [PlatformGuestTemplates.sysml](model/platform/PlatformGuestTemplates.sysml) for the
-   [managed Linux profile](generated/platform/ManagedLinuxTemplate.svg) shared with `intake-1`.
+   [PlatformGuestTemplates.sysml](model/platform/hosting/PlatformGuestTemplates.sysml) for the
+   [managed Linux profile](generated/platform/hosting/ManagedLinuxTemplate.svg) shared with `intake-1`.
    The template supplies each boot disk at creation.
    Later template updates leave existing full clones independent. Trace the [VM-loss use case](model/HomelabSystemSpecification.sysml)
    through the [common obligations](model/resilience/HomelabRecoveryRequirements.sysml)
    to the [cache case](model/software-intake/SoftwareIntakeVerificationCases.sysml).
-   In the [guest detail](generated/software-intake/solution/SoftwareIntakeCacheGuestRealization.svg),
+   In the [guest detail](generated/software-intake/SoftwareIntakeCacheGuestRealization.svg),
    the VM owns its OS, NIC and disks. The OS owns Squid, keepalived and the guest agent.
-   Follow the NIC to the [shared network](generated/platform/PlatformReferenceNetworkPlan.svg).
+   Follow the NIC to the [shared network](generated/platform/networking/PlatformReferenceNetworkPlan.svg).
 3. Compare the [policy template](../tier-2/ansible/roles/cache_proxy/templates/squid.conf.j2)
    with [the case](model/software-intake/SoftwareIntakeVerificationCases.sysml) and
    [the offline test](../tests/test_tier_cache_policy.py). A replacement must preserve the same

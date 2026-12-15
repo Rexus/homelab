@@ -8,6 +8,7 @@ inventory. It tailors architecture-description practice without claiming ISO 420
 
 - [Scope and status](#scope-and-status)
 - [Structure and names](#structure-and-names)
+  - [Subsystem source files](#subsystem-source-files)
 - [Trace the connected model](#trace-the-connected-model)
 - [Reusable definitions and baseline configuration](#reusable-definitions-and-baseline-configuration)
 - [Semantics and traceability](#semantics-and-traceability)
@@ -37,25 +38,47 @@ or views according to their role. `architecture/model/` is the established sourc
 `architecture/model/HomelabProject.sysml` is the project entry. The five system entry files
 listed in [AGENTS.md](../../AGENTS.md#language-method-and-ownership) form the first navigation level.
 Keep the detailed system-wide concerns beside their related definitions and cases, such as the Control
-write obligation and its assessment in `resilience/`. Keep subsystem material together by owner,
-such as `software-intake/` or `platform/`. Aim for about five files per owner and keep a larger
-coherent group together where useful. Native views live in `views/`, cross-owner configurations
+write obligation and its assessment in `resilience/`. Native views live in `views/`, cross-owner configurations
 in `configurations/`, and vendored language libraries in `libraries/`.
 
 Use PascalCase filenames combining subject and artifact, such as `HomelabRecoveryRequirements.sysml`
-or `SoftwareIntakeFunctionalArchitecture.sysml`, and kebab-case folders. A small file may cover
-closely related artifacts. Create a file or subfolder when it improves navigation for an actual
-engineering question. System-level views and verification select or reference the native owners.
+or `SoftwareIntakeFunctionalArchitecture.sysml`, and kebab-case folders.
 Only `.sysml` belongs in the native source tree.
-
-For example, [Software Intake](../../architecture/README.md#example--software-intake) keeps use
-cases, requirements, behavior, logical roles and verification together. Its `solution/` child
-selects products and deployment profiles. Keep a shared network, template or physical host
-with its provider. Reference it from each consumer. Mirror this ownership under `architecture/generated/`.
 
 Use stable short names such as `HL-INTAKE` and `HL-REQ-TIER0-INDEPENDENCE`; preserve them across file
 renames. Qualified names and owning contexts still matter: short names alone do not turn usages of
 one definition into the same deployed instance. External tool UUIDs are not architecture identities.
+
+### Subsystem source files
+
+Use [Software Intake](../../architecture/model/software-intake/) as the reference for new and
+extended subsystems. Keep these six files side by side when all six concerns apply. Replace
+`SoftwareIntake` with the subsystem name. The three architecture concerns follow
+[SYSMOD](methodology.md#method-and-language-baseline). Homelab chooses the filenames and layout.
+
+| Source file | Question it answers | Example from the same cache request |
+| --- | --- | --- |
+| [SoftwareIntakeUseCases.sysml](../../architecture/model/software-intake/SoftwareIntakeUseCases.sysml) | Who needs what outcome, and under which scenarios? | A second client requests the same update in `httpHit`. |
+| [SoftwareIntakeRequirements.sysml](../../architecture/model/software-intake/SoftwareIntakeRequirements.sysml) | Which obligations must any solution meet? | `avoidRepeatDownload` requires the proxy to return an eligible match without another upstream request. |
+| [SoftwareIntakeFunctionalArchitecture.sysml](../../architecture/model/software-intake/SoftwareIntakeFunctionalArchitecture.sysml) | What behavior and exchanges produce the outcome? | `HttpRetrieval` checks admission before lookup and returns a fresh match. |
+| [SoftwareIntakeLogicalArchitecture.sysml](../../architecture/model/software-intake/SoftwareIntakeLogicalArchitecture.sysml) | Which technology-independent roles and interfaces carry that behavior? | `PolicyProxy` has ports for incoming requests, upstream requests and cache access. |
+| [SoftwareIntakeProductArchitecture.sysml](../../architecture/model/software-intake/SoftwareIntakeProductArchitecture.sysml) | Which concrete elements realize those roles, and how are they connected? | The proxy role is allocated to Squid on both members of the selected cache pair. |
+| [SoftwareIntakeVerificationCases.sysml](../../architecture/model/software-intake/SoftwareIntakeVerificationCases.sysml) | How do we check obligations and assess intended use? | `admittedHttpHit` checks bytes and origin requests. `validateSharedUpdates` asks whether the operator's maintenance workload benefits. |
+
+Use `<Subsystem>ProductArchitecture.sysml` for the selected solution. The three architecture
+files describe the same subsystem, so avoid a separate `solution/` or `product/` folder.
+Add a child folder when a narrower responsibility needs its own design. Combine closely related
+material for a small scope and omit empty placeholders. Keep shared networks, templates and
+hosts with their providers and reference them from consumers. Follow the
+[worked example](../../architecture/README.md#example--software-intake) to review the native
+relationships. Mirror ownership in [generated views](../../architecture/generated/software-intake/).
+
+[Foundation and Platform](../../architecture/README.md#foundation-and-platform) use the same six
+files. Foundation owns commissioning and recovery decisions. Deployment owns the order in which
+they are used. Platform keeps its shared hosting contracts, boot protection, host management and
+template profiles in `hosting/`, network admission in `networking/` and private cluster access
+in `kubernetes/`. The selected site-independent baseline stays in `configurations/`.
+Keep [stakeholder validation](verification.md#stakeholder-validation) beside the checks it draws on.
 
 ## Trace the connected model
 
@@ -84,9 +107,9 @@ The ownership tree gives each element a home. Shared providers connect different
    link alone cannot close a gap. Leave unused library members and unselected options outside
    the selected design.
 
-For example, follow `HL-INTAKE` through [`HL-INTAKE-CACHE-REALIZATION`](../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+For example, follow `HL-INTAKE` through [`HL-INTAKE-CACHE-REALIZATION`](../../architecture/model/software-intake/SoftwareIntakeProductArchitecture.sysml)
 to `referenceExample`. Both cache VMs use the same guest definition. Their clone source
-and the Tier 1 publication worker's source both bind to [one approved Platform item](../../architecture/model/platform/PlatformGuestTemplates.sysml).
+and the Tier 1 publication worker's source both bind to [one approved Platform item](../../architecture/model/platform/hosting/PlatformGuestTemplates.sysml).
 Follow its publication action to [Shared platform Control](../../architecture/model/change-management/HomelabChangeFunctionalArchitecture.sysml).
 Starting at that item must reveal both consumers and their [verification obligations](verification.md#reusable-vm-templates).
 Checking only the two cache VMs would miss the worker.
@@ -97,7 +120,7 @@ Generic definitions describe responsibilities, interfaces and admissible structu
 host/member/disk counts, A/B/C design slots and concrete placements in a separate native baseline
 configuration. Baseline identifiers remain stable references to that accepted selection; they are
 not a reason to embed its topology in a reusable type.
-The current owners are [PlatformConfiguration](../../architecture/model/platform/PlatformConfiguration.sysml)
+The current owners are [PlatformConfiguration](../../architecture/model/platform/hosting/PlatformConfiguration.sysml)
 for the reusable contract and [ThreeHostBaseline](../../architecture/model/configurations/ThreeHostBaseline.sysml)
 for accepted values, named subsets and contextual specialization. Generic logical/product types
 consume those parameters through native collection multiplicities and bindings.
@@ -184,7 +207,8 @@ service processes. An approved VM template is a provisioning input, and the clon
 its own operating-system instance. Use a full clone for each template-derived VM. Trace the
 image import, source disk and independent guest boot disk separately. A published successor
 changes the source for new guests. Existing guests require their own authorized changes.
-The [platform requirement and verification case](../../architecture/model/platform/PlatformLogicalArchitecture.sysml)
+The [Platform requirement](../../architecture/model/platform/PlatformRequirements.sysml)
+and [verification case](../../architecture/model/platform/PlatformVerificationCases.sysml)
 apply to each selected guest. A NIC attaches to a separately owned network. A virtual disk
 uses external storage backing through a datastore. Model the service access point and the service
 that publishes or owns it separately when there is a failover decision. Select one proven physical
@@ -192,7 +216,7 @@ owner only when the configuration supplies it.
 
 ### Shared template and guest definitions
 
-Use [PlatformGuestTemplates.sysml](../../architecture/model/platform/PlatformGuestTemplates.sysml)
+Use [PlatformGuestTemplates.sysml](../../architecture/model/platform/hosting/PlatformGuestTemplates.sysml)
 for the managed Linux profile. `ref item` declares a non-owning usage. A colon gives its
 type and `=` binds it to a particular value. An import makes a name available. None of
 these choices depends on file placement.

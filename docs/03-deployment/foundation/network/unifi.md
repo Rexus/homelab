@@ -5,12 +5,12 @@ The controller and recovery path remain available independently of hosted platfo
 
 <a id="figure-1-network-commissioning-path"></a>
 
-The [native network-admission requirement](../../../../architecture/model/platform/HomelabNetworkPolicy.sysml) supplies the acceptance boundary
+The [native network-admission requirement](../../../../architecture/model/platform/networking/HomelabNetworkPolicy.sysml) supplies the acceptance boundary
 for UniFi rules. This setup example describes zone membership; the procedure applies a
 new-connection permission only after approving the exact source, destination and listener.
 
 
-[![Independent control and separate client and Proxmox commissioning paths](../../../../architecture/generated/platform/FoundationNetworkCommissioning.svg)](../../../../architecture/generated/platform/FoundationNetworkCommissioning.svg)
+[![Independent control and separate client and Proxmox commissioning paths](../../../../architecture/generated/platform/networking/FoundationNetworkCommissioning.svg)](../../../../architecture/generated/platform/networking/FoundationNetworkCommissioning.svg)
 
 **Design view:** *Figure: A privileged local workstation uses independent gateway control. Tier 0 prepares separate paths for ordinary wired clients, optional access points and explicitly tagged Proxmox uplinks. Proxmox retains host management. The site can select UniFi or a qualified equivalent.*
 In SkyView, open [FoundationNetworkCommissioning.sysml](../../../../architecture/model/platform/networking/FoundationNetworkCommissioning.sysml)
@@ -102,7 +102,7 @@ Native traffic on an intentional client access port is not the same as an accide
 native VLAN on a server trunk. Do not copy a tagged-only server profile onto the
 only current controller or workstation path without a tested cutover.
 
-[![Foundation commissioning and verification sequence](../../../../architecture/generated/platform/FoundationNetworkCommissioningOrder.svg)](../../../../architecture/generated/platform/FoundationNetworkCommissioningOrder.svg)
+[![Foundation commissioning and verification sequence](../../../../architecture/generated/platform/networking/FoundationNetworkCommissioningOrder.svg)](../../../../architecture/generated/platform/networking/FoundationNetworkCommissioningOrder.svg)
 
 **Design view:** *Figure: Establish gateway control, prepare managed devices, and then prepare the networks and ports. Assign zones and scope the rules before verifying and retaining evidence.*
 In SkyView, open [FoundationNetworkCommissioning.sysml](../../../../architecture/model/platform/networking/FoundationNetworkCommissioning.sysml)

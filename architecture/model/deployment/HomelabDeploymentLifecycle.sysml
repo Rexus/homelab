@@ -1,4 +1,6 @@
 package HomelabDeploymentLifecycle {
+    private import FoundationFunctionalArchitecture::AssessFoundationHandoff;
+
     action def <'HL-DEPLOY-INTAKE-INCREMENTS'> CommissionVerifiedIntake {
         doc /* Selected path through Foundation, Stage 1 and Stage 2 step 15b. Select
             this extension only when verified publication is needed. A site with an
@@ -6,11 +8,14 @@ package HomelabDeploymentLifecycle {
             Each succession assumes the previous check passed. Stop at a failed check,
             retain the accepted version and withhold the new release. These actions
             describe commissioning, not a startup chain for lower-tier services. */
-        action <'HL-INCREMENT-BOOTSTRAP'> 'Foundation' {
+        action <'HL-INCREMENT-BOOTSTRAP'> 'Foundation' : AssessFoundationHandoff {
             doc /* Verify independent supply and host access */
         }
         action <'HL-INCREMENT-ROUTE'> 'Stage 1' {
             doc /* Admit clients and approved sources */
+            assert constraint <'HL-INCREMENT-FOUNDATION-READY'> {
+                CommissionVerifiedIntake::'Foundation'.ready
+            }
         }
         action <'HL-INCREMENT-PROBE'> 'Check retrieval' {
             doc /* Test reuse and denied requests */
@@ -59,11 +64,14 @@ package HomelabDeploymentLifecycle {
             this installation guide. Runtime dependencies, automation scope, installed inventory
             and commissioning evidence remain with their respective owners. */
 
-        action <'HL-DEPLOY-FOUNDATION'> 'Foundation' {
+        action <'HL-DEPLOY-FOUNDATION'> 'Foundation' : AssessFoundationHandoff {
             doc /* Hosts, access and templates */
         }
         action <'HL-DEPLOY-INTAKE'> '1. Software intake' {
             doc /* Controlled update access */
+            assert constraint <'HL-DEPLOY-FOUNDATION-READY'> {
+                CommissionReferenceInstallation::'Foundation'.ready
+            }
         }
         action <'HL-DEPLOY-TRUST'> '2. Cryptographic trust' {
             doc /* Offline custody and issuance */
@@ -117,7 +125,7 @@ package HomelabDeploymentLifecycle {
 
     dependency <'HL-DEPLOY-TRACE-FOUNDATION'>
         from CommissionReferenceInstallation::'Foundation'
-        to HomelabSystemSpecification::commissionFoundation;
+        to FoundationUseCases::commissionFoundation;
     dependency <'HL-DEPLOY-TRACE-INTAKE'>
         from CommissionReferenceInstallation::'1. Software intake'
         to SoftwareIntakeUseCases::retrieveAndVerify;

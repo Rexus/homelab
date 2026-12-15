@@ -96,7 +96,7 @@ In SkyView, open [HomelabRuntimeTrust.sysml](../../../../architecture/model/serv
 and select **Trust | Service certificates and client peer verification**.
 
 The original layered figure below keeps the boot, storage and recovery controls in context.
-The [boot integrity and recovery model](../../../../architecture/model/platform/PlatformBootIntegrity.sysml)
+The [boot integrity and recovery model](../../../../architecture/model/platform/hosting/PlatformBootIntegrity.sysml)
 owns signed-boot admission, optional TPM-enrolled volume unlock and the planned restore checks.
 
 <a id="figure-boot-integrity"></a>
@@ -120,7 +120,7 @@ the same issuing authority receiving public signed objects via the authorized cu
 In SkyView, open [HomelabLogicalArchitecture.sysml](../../../../architecture/model/HomelabLogicalArchitecture.sysml)
 and select **Trust | Boot integrity, service trust and protected keys**.
 
-The [Talos guest realization](../../../../architecture/generated/platform/ControlKaasTalosVmRealization.svg)
+The [Talos guest realization](../../../../architecture/generated/platform/kubernetes/ControlKaasTalosVmRealization.svg)
 shows the VM's EFI state, system disk and vTPM. The [issuer placement](../../../../architecture/generated/trust/HomelabIssuerProductArchitecture.svg)
 shows how OpenXPKI uses the selected signing provider. The [offline custody view](../../../../architecture/generated/trust/OrcaOriginalStateCustody.svg)
 shows where the ceremony's original state is retained.

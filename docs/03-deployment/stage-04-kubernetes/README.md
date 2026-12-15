@@ -64,7 +64,7 @@ and select **Homelab | Three-host placement — proposed solution**.
 </details>
 
 
-[![Signed Talos Control VM with its boot, network and storage dependencies](../../../architecture/generated/platform/ControlKaasTalosVmRealization.svg)](../../../architecture/generated/platform/ControlKaasTalosVmRealization.svg)
+[![Signed Talos Control VM with its boot, network and storage dependencies](../../../architecture/generated/platform/kubernetes/ControlKaasTalosVmRealization.svg)](../../../architecture/generated/platform/kubernetes/ControlKaasTalosVmRealization.svg)
 
 **Design view:** *Figure: The signed Talos reference uses one VM per Control member. Each VM owns
 its `scsi0` system disk, fresh EFI variables and vTPM state. VirtIO attaches to the Control network.
@@ -338,7 +338,7 @@ Flux reads the approved Git source; the accepted CSI driver uses the existing bl
 NFS CSI for later backup/shared-file claims and Barman Cloud for object/WAL
 backups are separate selections, not installed by this pictured main path.
 
-[![Stage 4 Control platform, storage choices and independent Flux source](../../../architecture/generated/platform/ControlBasicPlatform.svg)](../../../architecture/generated/platform/ControlBasicPlatform.svg)
+[![Stage 4 Control platform, storage choices and independent Flux source](../../../architecture/generated/platform/kubernetes/ControlBasicPlatform.svg)](../../../architecture/generated/platform/kubernetes/ControlBasicPlatform.svg)
 
 **Design view:** *Figure: Control KaaS hosts Cilium, cert-manager, private Traefik ingress,
 CloudNativePG and Flux. The selected live block class accepts an externally managed CSI driver or

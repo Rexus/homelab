@@ -150,6 +150,12 @@ package FoundationNetworkCommissioning {
         objective { doc /* Assess local control, physical attachment and the network policy handoff. */ }
         doc Method /* Planned inspection and controlled test-port cutover before relying on the
             network for Foundation guests. Run the existing network-admission case for policy. */
+        doc Placement /* For each selected guest network and every eligible destination, trace
+            the NIC through its tagged bridge or prepared VNet to the host uplink and switch.
+            For a VNet require active membership and no second guest tag. Across all SDN zones
+            reject two different VNets with the same bridge and VLAN. Apply the same check in
+            the consolidated guest zone. An absent destination path blocks that placement.
+            Verify management, quorum and storage transport separately on the Fabric paths. */
         doc Acceptance /* Record reachable local recovery independent of hosted identity and
             Kubernetes. Inspect the selected wired access, optional AP and Proxmox uplink roles
             end to end. Observe allowed listeners and established replies, same-zone and admin
@@ -161,13 +167,15 @@ package FoundationNetworkCommissioning {
         'Foundation network commissioning'.commissionNetwork
         to 'Foundation network commissioning'.'Privileged local workstation';
     dependency <'HL-NET-COMMISSIONING-SCENARIO'> 'Foundation commissioning path'
-        from 'Foundation network commissioning'::commissionNetwork to HomelabSystemSpecification::commissionFoundation;
+        from 'Foundation network commissioning'::commissionNetwork to FoundationUseCases::commissionFoundation;
     dependency <'HL-NET-COMMISSIONING-CONTRACT'> 'Uses exact network admission'
         from CommissionFoundationNetwork::'Assign zones and scope rules' to HomelabNetworkPolicy::networkAdmission;
     dependency <'HL-NET-COMMISSIONING-ASSESSMENT'> 'Commissioning evidence check'
         from CommissionFoundationNetwork::'Verify and retain evidence' to assessNetworkCommissioning;
     dependency <'HL-NET-COMMISSIONING-POLICY-VERIFY'> 'Reuses network-admission verification'
         from assessNetworkCommissioning to HomelabNetworkPolicy::assessNetworkAdmission;
+    dependency <'HL-NET-COMMISSIONING-ATTACHMENT'> 'Check the selected attachment on every destination'
+        from assessNetworkCommissioning to PlatformProductArchitecture::guestAttachmentProfile;
     dependency <'HL-NET-COMMISSIONING-UNDERLAY'> 'Continues to the accepted Proxmox underlay'
         from 'Foundation network commissioning'::'Proxmox uplink profile'
         to ProxmoxHostNetworkRealization::underlayProfile;

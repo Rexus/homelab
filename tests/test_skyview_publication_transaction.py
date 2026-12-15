@@ -66,7 +66,7 @@ class PublicationTransaction(unittest.TestCase):
 
         self.render_source = models / 'HomelabLogicalArchitecture.sysml'
         placement_source = models / 'views/HomelabPlacementViews.sysml'
-        configuration_source = models / 'platform/PlatformConfiguration.sysml'
+        configuration_source = models / 'platform/hosting/PlatformConfiguration.sysml'
         view_inputs = {
             view: tuple(self.root / path.relative_to(self.workflow.ROOT) for path in paths)
             for view, paths in self.workflow.VIEW_INPUTS.items()

@@ -86,5 +86,5 @@ package ProxmoxHostManagementReference {
             host changes. Stop on any unexpected target or failed host check. */
     }
     dependency <'HL-PROXMOX-HOST-MGMT-FOUNDATION'> 'Check the prepared Tier 0 controller path'
-        from HomelabVerificationCases::assessFoundationBootstrap to assessDirectHostManagement;
+        from FoundationVerificationCases::assessFoundationBootstrap to assessDirectHostManagement;
 }

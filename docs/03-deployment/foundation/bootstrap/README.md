@@ -12,14 +12,14 @@ because this repository provisions Proxmox resources, not because bootstrap requ
 <a id="figure-1-bootstrap-execution-host"></a>
 
 
-[![Manual bootstrap guest, Proxmox providers and independent recovery](../../../../architecture/generated/deployment/HomelabBootstrapExecutionRealization.svg)](../../../../architecture/generated/deployment/HomelabBootstrapExecutionRealization.svg)
+[![Manual bootstrap guest, Proxmox providers and independent recovery](../../../../architecture/generated/foundation/HomelabBootstrapExecutionRealization.svg)](../../../../architecture/generated/foundation/HomelabBootstrapExecutionRealization.svg)
 
 **Design view:** The privileged workstation reaches the bootstrap tools over SSH. The manual
 `boot-1` full clone boots from its own `scsi0`, copied from the approved Linux template.
 For the separate filesystem, the operator attaches a workspace disk as `scsi1` if one is missing.
 Both guest disks use selected live storage. The tools use the scoped Proxmox API over verified TLS.
 Encrypted recovery copies and keys stay outside the guest and its storage.
-In SkyView, open [HomelabFoundationReference.sysml](../../../../architecture/model/deployment/HomelabFoundationReference.sysml)
+In SkyView, open [FoundationProductArchitecture.sysml](../../../../architecture/model/foundation/FoundationProductArchitecture.sysml)
 and select **Foundation bootstrap | boot-1 guest realization**.
 
 <a id="reference-bootstrap-execution-host"></a>
@@ -124,9 +124,17 @@ then verify sudo and prepare its workspace below.
 1. In the Proxmox GUI, select the tested Linux template, then **Clone > Full Clone**.
    A full clone removes the template/base-disk dependency; do not use a linked clone
    for this recovery execution host.
+   Record the approved image revision and digest, source node, VMID and disk, and the
+   completed clone task. Check the resulting `scsi0` identity and backing chain on the
+   selected storage. Stop if the disk still depends on the source or you cannot verify it.
 2. Enter the settings below; configure the clone's **Cloud-Init** before starting it.
 3. Start the clone. Verify its SSH host key through the console, then log in as
    `automation` and [verify sudo access](#verify-sudo-access) before continuing.
+
+The [shared Linux guest definition](../../../../architecture/model/platform/PlatformProductArchitecture.sysml)
+also supplies the full-clone setting for the cache and publication VMs. The first manual
+template can later be adopted into the catalog or superseded by another approved revision.
+Keep the original source record for `boot-1` in either case.
 
 An existing protected Linux workstation can satisfy Steps 2–4 instead. Do not use
 Talos as this general-purpose execution host. Export an accepted VM backup with both

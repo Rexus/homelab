@@ -124,9 +124,9 @@ package PlatformProductArchitecture {
     item def ApprovedLinuxGuestTemplate {
         item bootImage : ApprovedLinuxBootImage;
         item deviceDefaults : LinuxCloneDeviceDefaults;
-        doc /* The authorized Tier 0 clone source selected through the shared catalog. A clone
-            has its own running operating system, disks, and guest identity. The source template's
-            host does not determine the placement of the clone. */
+        doc /* Tier 0 qualifies the first source manually. Later deployments select an approved
+            revision through the shared catalog. A clone has its own running operating system,
+            disks and guest identity. The source host does not determine clone placement. */
     }
     part def ProxmoxVirtualNic {
         port attachment : PlatformNetworkArchitecture::GuestNetworkLink;
@@ -166,7 +166,22 @@ package PlatformProductArchitecture {
             source and separately selects resource placement and datastore. */
     }
 
-    part def TemplateDerivedLinuxGuest specializes LinuxVirtualGuest, PlatformLogicalArchitecture::TemplateDerivedGuest;
+    item def <'HL-LINUX-SCSI-TEMPLATE'> LinuxScsiTemplate specializes ApprovedLinuxGuestTemplate {
+        part sourceDisk : VirtualGuestDisk;
+        doc /* The stopped template owns scsi0 populated from its approved boot image.
+            Bootstrap and managed deployments can use different qualified revisions. */
+    }
+    part def <'HL-TEMPLATE-DERIVED-LINUX-GUEST'> TemplateDerivedLinuxGuest
+        specializes LinuxVirtualGuest, PlatformLogicalArchitecture::TemplateDerivedGuest {
+        attribute :>> fullClone = true;
+        ref item sourceTemplate : LinuxScsiTemplate;
+        doc /* Provisioning records the source. The inherited guest boot disk is an independent
+            copy of sourceTemplate.sourceDisk. Rebuilding requires an approved source again. */
+    }
+    dependency <'HL-LINUX-TEMPLATE-BASIS'> 'Shared template profile'
+        from LinuxScsiTemplate to HomelabSystemSpecification::reusableGuestTemplates;
+    dependency <'HL-LINUX-GUEST-INDEPENDENCE'> 'Independent boot disk'
+        from TemplateDerivedLinuxGuest to PlatformRequirements::independentTemplateClone;
 
     part def ProxmoxVirtualization {
         doc /* Supplies the selected execution provider. Terraform's qemu_agent selects the
@@ -186,6 +201,11 @@ package PlatformProductArchitecture {
         }
     }
     part <'HL-PRODUCT-PROXMOX'> virtualization : ThreeHostBaseline::ProxmoxTopology;
+    ref part <'HL-SDN-ALIGNED-REFERENCE'> 'Aligned guest SDN'[0..1] : ProxmoxProtectionAlignedSdnGroups
+        subsets virtualization.guestSdn {
+        doc /* Typed access to the selected SDN when its zones follow the protection plan.
+            No zones or VNets are created by this reference. A tagged bridge needs none. */
+    }
     part def ProxmoxHostRuntime {
         doc /* Proxmox execution on one tangible host, not another equipment instance.
             Logical control-plane member allocations designate distinct VMs on this runtime.

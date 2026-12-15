@@ -16,7 +16,7 @@ from tier_repo_test_support import TierRepositoryTestCase, UPSTREAM
 
 
 DEPLOYMENT = Path("terraform/deployments/intake")
-PRODUCT_MODEL = Path("architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml")
+PRODUCT_MODEL = Path("architecture/model/software-intake/SoftwareIntakeProductArchitecture.sysml")
 COMMON_INPUTS = Path("terraform/common.tfvars.example")
 
 
@@ -141,7 +141,7 @@ class IntakeCompute(TierRepositoryTestCase):
 
     @unittest.skipUnless(os.name != "nt" and shutil.which("terraform"), "Requires native Terraform >=1.7")
     def test_native_mocked_generated_vm_uses_catalog_network_and_data_disk(self):
-        self.generate()
+        self.generate("--repo", "shared", "--repo", "tier-1")
         self.check_native_vm(self.root / "verify-tier-1")
 
     def check_native_vm(self, owner):
@@ -163,12 +163,13 @@ class IntakeCompute(TierRepositoryTestCase):
             "proxmox_api_token_secret": "disposable-fixture-value",
             "default_platform_node_name": "guest-node",
             "default_linux_vm_template_id": 9101,
-            "proxmox_template_catalog": {"9101": {"title": "approved-linux", "family": "el",
-                                                   "node_name": "template-node", "tags": ["el10"],
-                                                   "bios": "ovmf", "machine": "q35",
-                                                   "scsi_hardware": "virtio-scsi-single",
-                                                   "efi_pre_enrolled_keys": False,
-                                                   "tpm_state_present": False}},
+            "proxmox_template_catalog": {
+                vmid: {"title": "approved-linux", "family": "el", "node_name": "template-node",
+                       "tags": ["el10"], "bios": "ovmf", "machine": "q35",
+                       "scsi_hardware": "virtio-scsi-single", "efi_pre_enrolled_keys": False,
+                       "tpm_state_present": False}
+                for vmid in ("9101", "9102")
+            },
             "proxmox_storage_classes": {"local": {"vm_disk": "fixture-zfs", "cloud_init_drive": "fixture-init"}},
             "ansible_inventory_path": str(inventory),
             "ansible_group_vars_paths": [str(ips)],
@@ -177,6 +178,7 @@ class IntakeCompute(TierRepositoryTestCase):
         variables = root / "intake.fixture.tfvars.json"
         variables.write_text(json.dumps(inputs))
         (fixtures / "intake.tftest.hcl").write_text('''mock_provider "proxmox" {}
+mock_provider "external" {}
 run "intake_compute" {
   command = apply
   assert {
@@ -187,12 +189,39 @@ run "intake_compute" {
     condition = module.environment.vm_instances["intake-1"].template_vm_id == 9101
     error_message = "The consumer must resolve the shared default Linux template."
   }
+  assert {
+    condition = module.environment.vm_instances["intake-1"].full_clone
+    error_message = "The starter must default to a full clone."
+  }
+}
+run "select_successor_template" {
+  command = plan
+  variables {
+    default_linux_vm_template_id = 9102
+  }
+  assert {
+    condition = module.environment.vm_instances["intake-1"].template_vm_id == 9102
+    error_message = "The selected source for new clones must follow the catalog."
+  }
+}
+run "reject_linked_clone" {
+  command = plan
+  variables {
+    vm_instances = {
+      "intake-1" = {
+        disk_size_gb = STARTER_BOOT_DISK
+        network_zone_key = "delivery_edge"
+        full_clone = false
+      }
+    }
+  }
+  expect_failures = [var.vm_instances]
 }
 run "explicit_overrides" {
   command = apply
   assert {
-    condition = module.environment.vm_instances["intake-1"].full_clone == false
-    error_message = "The resolver must retain an explicit clone mode for future creation."
+    condition = module.environment.vm_instances["intake-1"].full_clone
+    error_message = "The resolver must retain an explicit full clone."
   }
   variables {
     vm_instances = {
@@ -202,7 +231,7 @@ run "explicit_overrides" {
         storage_class = "local"
         disk_size_gb = STARTER_BOOT_DISK
         network_zone_key = "delivery_edge"
-        full_clone = false
+        full_clone = true
         firmware = {
           bios = "ovmf"
           machine = "q35"
@@ -235,6 +264,11 @@ run "explicit_overrides" {
         diagnostics = [event["diagnostic"]["summary"] for event in events
                        if event.get("type") == "diagnostic"]
         self.assertEqual(tested.returncode, 0, diagnostics)
+        plan, = [event["test_plan"] for event in events
+                 if event.get("type") == "test_plan" and event["@testrun"] == "select_successor_template"]
+        changes = {row["address"]: row["change"]["actions"] for row in plan["resource_changes"]
+                   if row["mode"] == "managed"}
+        self.assertEqual(changes, {'module.vms["intake-1"].proxmox_virtual_environment_vm.this': ["no-op"]})
         states = [event["test_state"] for event in events if event.get("type") == "test_state"]
         self.assertEqual(len(states), 2, diagnostics)
         self.check_guest_state(states[0], reference_disks, reference_network, reference_address, override=False)

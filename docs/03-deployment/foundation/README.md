@@ -57,12 +57,12 @@ an accepted external execution host instead needs its approved route to the same
 The workstation arrow reaches only the authorized execution-host SSH interface. Recovery inputs
 are separately retained and qualified; the preparation path does not install a backup service.
 
-[![Foundation execution host, authorized management connections and separate recovery inputs](../../../architecture/generated/deployment/HomelabFoundationReference.svg)](../../../architecture/generated/deployment/HomelabFoundationReference.svg)
+[![Foundation execution host, authorized management connections and separate recovery inputs](../../../architecture/generated/foundation/HomelabFoundationReference.svg)](../../../architecture/generated/foundation/HomelabFoundationReference.svg)
 
 **Workflow:** *Figure: The privileged workstation opens an authorized SSH session with the execution host.
 The host manages repositories, artifacts, and state. Verified HTTPS reaches the scoped Proxmox API.
 Independent recovery inputs stay outside the connected management network.*
-In SkyView, open [HomelabFoundationReference.sysml](../../../architecture/model/deployment/HomelabFoundationReference.sysml)
+In SkyView, open [FoundationProductArchitecture.sysml](../../../architecture/model/foundation/FoundationProductArchitecture.sysml)
 and select **Foundation ready for IaC | Execution and recovery**.
 
 For planned teardown and a new installation, use [resource retirement](../../05-operations/01-hosting/provisioning.md).
@@ -391,6 +391,12 @@ stage; later identity, Vault and protected logging are not prerequisites for clo
 <a id="capability-available"></a>
 
 ## Foundation ready
+
+Check the selected execution host and acquisition route. A connected download cannot
+qualify an offline bundle. Verify the approved revision, source and digest behind the
+tested clone, then compare its source VMID with `default_linux_vm_template_id` in Shared.
+The earlier `boot-1` source may differ. If any result is missing, stale or unsuccessful,
+withhold the [Stage 1 handoff](../../engineering/verification.md#foundation-handoff).
 
 - [ ] Hosts/networks are reachable through protected, tested paths.
 - [ ] Proxmox host security, observed Secure Boot/TPM state and any hardware exceptions are recorded.

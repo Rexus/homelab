@@ -37,7 +37,7 @@ and select **Homelab | Three-host placement — proposed solution**.
 
 *Figure: Platform, KaaS, and Ceph configuration parameters separate selected counts and per-host
 placement from the reusable eligibility predicates. Use this view when evaluating a different host count.*
-In SkyView, open [PlatformConfiguration.sysml](../../../architecture/model/platform/PlatformConfiguration.sysml)
+In SkyView, open [PlatformConfiguration.sysml](../../../architecture/model/platform/hosting/PlatformConfiguration.sysml)
 and select **Homelab | Reusable configuration design**.
 
 </details>
@@ -53,7 +53,7 @@ expand the individual native roles. This reference figure keeps the wider Proxmo
 Follow the Tier 0 placements through their focused views.
 
 - The [Control applications](../../../architecture/generated/control-services/ControlApplicationReference.svg)
-  share the Control KaaS role. The [network attachment view](../../../architecture/generated/platform/PlatformReferenceNetworkAttachments.svg)
+  share the Control KaaS role. The [network attachment view](../../../architecture/generated/platform/networking/PlatformReferenceNetworkAttachments.svg)
   shows its nodes attached to `control_cluster`.
 - The [dedicated FreeIPA guests](../../../architecture/generated/control-services/IdentityGuestRealization.svg)
   attach to the directory authority network (`identity`). The [OpenXPKI issuer guest](../../../architecture/generated/trust/HomelabIssuerProductArchitecture.svg)

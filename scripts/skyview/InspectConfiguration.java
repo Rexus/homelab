@@ -115,12 +115,39 @@ public class InspectConfiguration {
         return shared;
     }
 
+    // Both guest profiles inherit one full-copy selection. Resolve the contextual source,
+    // including the reference through the bootstrap realization, to its actual declaration.
+    static Map<String,Object> checkClone(Type guest, ItemUsage template, AttributeUsage mode,
+                                         Feature sourceRole, Feature diskRole) {
+        if (feature(guest, mode.effectiveName()) != mode)
+            throw new IllegalArgumentException("Expected inherited platform clone mode on " + guest.getQualifiedName());
+        var source = contextual(guest, sourceRole);
+        var selected = values(source, new HashSet<>());
+        if (!(source instanceof ItemUsage reference) || !reference.isReference()
+            || selected == null || selected.size() != 1
+            || !(selected.getFirst() instanceof Feature target)
+            || (target != template && (target.getChainingFeature().isEmpty()
+                || target.getChainingFeature().getLast() != template)))
+            throw new IllegalArgumentException("Incorrect clone source on " + guest.getQualifiedName());
+        var disk = contextual(template, diskRole);
+        if (!(disk instanceof PartUsage part) || !part.isComposite() || part.isReference())
+            throw new IllegalArgumentException("Expected owned template disk on " + template.getQualifiedName());
+        return new TreeMap<>(Map.of("cloneMode", symbol(mode), "target", symbol(template), "sourceDisk", symbol(disk)));
+    }
+
     // Compare the bound source occurrence and the inherited service declaration separately.
     // The two operating systems have their own running agents, not a shared service instance.
-    static Map<String,Object> sharedGuestProfile(SysMLInteractive engine, JsonObject query) {
+    static void sharedGuestProfile(SysMLInteractive engine, JsonObject query, Map<String,Object> result) {
         var templateType = (ItemDefinition)engine.resolve(query.get("templateType").getAsString());
         var template = (ItemUsage)engine.resolve(query.get("template").getAsString());
         var cloneMode = (AttributeUsage)engine.resolve(query.get("cloneMode").getAsString());
+        var sourceRole = (ItemUsage)engine.resolve(query.get("sourceRole").getAsString());
+        var diskRole = (PartUsage)engine.resolve(query.get("diskRole").getAsString());
+        var manualGuest = (PartUsage)engine.resolve(query.get("manualGuest").getAsString());
+        var manualSource = (ItemUsage)engine.resolve(query.get("manualSource").getAsString());
+        var manual = checkClone(manualGuest, manualSource, cloneMode, sourceRole, diskRole);
+        manual.put("guest", symbol(manualGuest));
+        result.put("manualClone", manual);
         var osType = (PartDefinition)engine.resolve(query.get("osType").getAsString());
         var service = feature(osType, query.get("service").getAsString());
         if (!(service instanceof PartUsage agent) || agent.getOwningType() != osType
@@ -140,13 +167,14 @@ public class InspectConfiguration {
             sharedFeatures(source, templateType);
             if (!os.getType().contains(osType) || feature(os, agent.effectiveName()) != agent)
                 throw new IllegalArgumentException("Expected inherited platform guest agent on " + entry.getKey());
-            if (feature(os.getOwningType(), cloneMode.effectiveName()) != cloneMode)
-                throw new IllegalArgumentException("Expected inherited platform clone mode on " + entry.getKey());
+            var profile = checkClone(os.getOwningType(), template, cloneMode, sourceRole, diskRole);
             // These nested fields are serialized directly into the reproducible publication manifest.
-            consumers.put(entry.getKey(), new TreeMap<>(Map.of("source", symbol(source), "target", symbol(template),
-                "os", symbol(os), "agent", symbol(agent), "cloneMode", symbol(cloneMode))));
+            profile.put("source", symbol(source));
+            profile.put("os", symbol(os));
+            profile.put("agent", symbol(agent));
+            consumers.put(entry.getKey(), profile);
         }
-        return consumers;
+        result.put("guestProfile", consumers);
     }
 
     static Map<String,Object> collection(Type owner, String name, JsonObject query) {
@@ -247,7 +275,7 @@ public class InspectConfiguration {
         }
         result.put("collections", collections);
         if (request.has("guestProfile"))
-            result.put("guestProfile", sharedGuestProfile(engine, request.getAsJsonObject("guestProfile")));
+            sharedGuestProfile(engine, request.getAsJsonObject("guestProfile"), result);
         var multiplicities = new LinkedHashMap<String,Object>();
         if (request.has("multiplicities")) for (var query : request.getAsJsonObject("multiplicities").entrySet()) {
             var item = query.getValue().getAsJsonObject();

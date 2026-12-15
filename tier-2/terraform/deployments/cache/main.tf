@@ -1,5 +1,5 @@
 # Review architecture impact from the upstream kit checkout:
-# Model: architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml
+# Model: architecture/model/software-intake/SoftwareIntakeProductArchitecture.sysml
 locals {
   effective_default_platform_node_name = try(coalesce(
     var.default_platform_node_name,

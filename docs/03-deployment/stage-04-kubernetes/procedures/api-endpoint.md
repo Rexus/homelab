@@ -13,21 +13,21 @@ they do not prove API readiness or etcd quorum. [1][2]
 
 <a id="figure-1-independent-api-gateways"></a>
 
-[![Private Control Kubernetes API Endpoint](../../../../architecture/generated/platform/HomelabPrivateApiEndpoint.svg)](../../../../architecture/generated/platform/HomelabPrivateApiEndpoint.svg)
+[![Private Control Kubernetes API Endpoint](../../../../architecture/generated/platform/kubernetes/HomelabPrivateApiEndpoint.svg)](../../../../architecture/generated/platform/kubernetes/HomelabPrivateApiEndpoint.svg)
 
 **Design view:** The private Control API path can traverse either configured gateway VM.
 The realization figure below records example placement. Confirm host independence and
-cluster readiness separately. [SysML source](../../../../architecture/model/platform/HomelabPrivateApiEndpoint.sysml).
-In SkyView, open [HomelabPrivateApiEndpoint.sysml](../../../../architecture/model/platform/HomelabPrivateApiEndpoint.sysml)
+cluster readiness separately. [SysML source](../../../../architecture/model/platform/kubernetes/HomelabPrivateApiEndpoint.sysml).
+In SkyView, open [HomelabPrivateApiEndpoint.sysml](../../../../architecture/model/platform/kubernetes/HomelabPrivateApiEndpoint.sysml)
 and select **Private Control Kubernetes API Endpoint**.
 
-[![Separate physical gateway placements and the private VIP single-owner recovery check](../../../../architecture/generated/platform/PrivateApiGatewayBacking.svg)](../../../../architecture/generated/platform/PrivateApiGatewayBacking.svg)
+[![Separate physical gateway placements and the private VIP single-owner recovery check](../../../../architecture/generated/platform/kubernetes/PrivateApiGatewayBacking.svg)](../../../../architecture/generated/platform/kubernetes/PrivateApiGatewayBacking.svg)
 
 **Design view:** *Both Linux gateways use the management network and start on the separate example hosts. After losing
 an active gateway, the surviving peer must hold the same VIP and serve new authenticated API requests.
 After both gateways return, verify one owner again. Inspect actual host separation, API readiness and
 backend quorum before accepting the endpoint.*
-In SkyView, open [HomelabPrivateApiEndpoint.sysml](../../../../architecture/model/platform/HomelabPrivateApiEndpoint.sysml)
+In SkyView, open [HomelabPrivateApiEndpoint.sysml](../../../../architecture/model/platform/kubernetes/HomelabPrivateApiEndpoint.sysml)
 and select **Private Control API | Gateway placement and VIP recovery**.
 
 

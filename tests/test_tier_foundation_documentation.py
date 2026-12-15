@@ -15,12 +15,12 @@ class FoundationDocumentation(TierRepositoryTestCase):
         for relative in ('architecture/model/HomelabProject.sysml',
                          'architecture/model/views/HomelabPlacementViews.sysml',
                          'architecture/model/configurations/ThreeHostBaseline.sysml',
-                         'architecture/model/platform/PlatformConfiguration.sysml',
+                         'architecture/model/platform/hosting/PlatformConfiguration.sysml',
                          'architecture/generated/HomelabSystemOverall.svg',
                          'architecture/generated/HomelabSystemContext.svg',
                          'architecture/generated/HomelabThreeHostPlacement.svg',
                          'architecture/generated/HomelabConfigurationDesign.svg',
-                         'architecture/generated/software-intake/solution/SoftwareIntakeControlledProxyPair.svg',
+                         'architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg',
                          'third-party/sysmod/LICENSE', 'third-party/sysmod/source.json',
                          'third-party/sysmod/PercentageReferentialConstraint.patch'):
             self.assertEqual((manual / relative).read_bytes(), (UPSTREAM / relative).read_bytes())
