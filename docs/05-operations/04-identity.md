@@ -31,7 +31,7 @@ own the selected realization; the [recovery set](06-resilience/backups/recovery-
 [![Keycloak, PostgreSQL and the separate FreeIPA directory members](../../architecture/generated/control-services/IdentityReferenceDeployment.svg)](../../architecture/generated/control-services/IdentityReferenceDeployment.svg)
 
 *Figure: Keycloak uses the primary directory connection and its configured fallback. Its Kubernetes database and the dedicated directory members have separate runtime boundaries.*
-In SkyView, open [IdentityProductArchitecture.sysml](../../architecture/models/control-services/IdentityProductArchitecture.sysml)
+In SkyView, open [IdentityProductArchitecture.sysml](../../architecture/model/control-services/IdentityProductArchitecture.sysml)
 and select **Identity Reference Deployment**.
 
 </details>

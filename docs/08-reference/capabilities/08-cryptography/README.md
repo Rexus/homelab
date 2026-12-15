@@ -72,7 +72,7 @@ seal dependency. Optional application and lab CAs have their own trust scopes.*
 [![Offline root signing, infrastructure and directory issuers, and public-object handoffs](../../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg)](../../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg)
 
 *Figure: The offline root authorizes the infrastructure and directory issuers through separately controlled public-object handoffs.*
-In SkyView, open [HomelabOfflineCertificateAuthority.sysml](../../../../architecture/models/trust/HomelabOfflineCertificateAuthority.sysml)
+In SkyView, open [HomelabOfflineCertificateAuthority.sysml](../../../../architecture/model/trust/HomelabOfflineCertificateAuthority.sysml)
 and select **Trust | Offline CA ceremony**.
 
 </details>

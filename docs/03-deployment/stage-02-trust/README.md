@@ -18,8 +18,8 @@ token or hardware device, not an additional VM. [Editable figure and rendering](
 
 [![Offline root signing, infrastructure and directory issuers, and public-object handoffs](../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg)](../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg)
 
-**Design view:** *Figure: This stage uses the infrastructure issuer and ORCA handoff. The separately owned FreeIPA issuer is added in Stage 5.* [Offline CA model](../../../architecture/models/trust/HomelabOfflineCertificateAuthority.sysml).
-In SkyView, open [HomelabOfflineCertificateAuthority.sysml](../../../architecture/models/trust/HomelabOfflineCertificateAuthority.sysml)
+**Design view:** *Figure: This stage uses the infrastructure issuer and ORCA handoff. The separately owned FreeIPA issuer is added in Stage 5.* [Offline CA model](../../../architecture/model/trust/HomelabOfflineCertificateAuthority.sysml).
+In SkyView, open [HomelabOfflineCertificateAuthority.sysml](../../../architecture/model/trust/HomelabOfflineCertificateAuthority.sysml)
 and select **Trust | Offline CA ceremony**.
 
 </details>
@@ -213,7 +213,7 @@ before this first Terraform apply. Software custody leaves them absent.
 services network and its boot and issuer data disks to local Proxmox storage. Debian hosts OpenXPKI,
 MariaDB and the separate public-object endpoint. The exact host, datastore and signing provider
 follow the [issuer inputs](procedures/issuer.md). The guest vTPM represents the fresh guest profile.*
-In SkyView, open [HomelabIssuerProductArchitecture.sysml](../../../architecture/models/trust/HomelabIssuerProductArchitecture.sysml)
+In SkyView, open [HomelabIssuerProductArchitecture.sysml](../../../architecture/model/trust/HomelabIssuerProductArchitecture.sysml)
 and select **Trust | Infrastructure issuer placement**.
 
 Run from **`<prefix>-tier-0/`**:
@@ -558,7 +558,7 @@ not a second host/runtime installation. Keep the root offline throughout routine
 [![Issuing authority, OpenXPKI, MariaDB and the independent receipt requirement](../../../architecture/generated/trust/HomelabIssuerObligations.svg)](../../../architecture/generated/trust/HomelabIssuerObligations.svg)
 
 **Design view:** *Figure: The infrastructure authority is allocated to OpenXPKI inside Debian on `ca-1`. MariaDB retains workflow state. A separate provider supplies the original issuer signing key. An audit-required Control write needs the independent receipt for its committed terminal event before success.*
-In SkyView, open [HomelabLogicalArchitecture.sysml](../../../architecture/models/HomelabLogicalArchitecture.sysml)
+In SkyView, open [HomelabLogicalArchitecture.sysml](../../../architecture/model/HomelabLogicalArchitecture.sysml)
 and select **Trust | Infrastructure issuer roles and obligations**.
 
 Pass the [CA acceptance matrix](../../05-operations/03-cryptography/certificate-authority.md#acceptance-evidence):

@@ -3,12 +3,12 @@
 SysML owns accepted intent; IaC and configuration own realization; checks own observed evidence.
 A binding connects those owners without generating expected design from the implementation.
 
-[Reference certificate profile qualification](../../architecture/models/trust/HomelabCertificateEnrollment.sysml)
+[Reference certificate profile qualification](../../architecture/model/trust/HomelabCertificateEnrollment.sysml)
 ties `HL-ENROLL-SELECTED-CRYPTO-PROFILE` to enrollment acceptance. Compare the effective
 issuer realm and public certificates with the [reference policy and source owners](../08-reference/capabilities/08-cryptography/02-algorithm-selection.md#apply-the-baseline).
 The CSR signature, the subject keys and the certificate signature profiles are separate readbacks.
 
-[Post-rejoin placement qualification](../../architecture/models/resilience/PlatformAvailabilityScenarios.sysml)
+[Post-rejoin placement qualification](../../architecture/model/resilience/PlatformAvailabilityScenarios.sysml)
 combines installed-version checks and actual Proxmox resource, affinity and CRS readback.
 The [hosting operation](../05-operations/01-hosting/proxmox-ha.md#scheduling) owns the exact
 procedure and the selected operating configuration owns its values.
@@ -16,6 +16,8 @@ procedure and the selected operating configuration owns its values.
 ## Contents
 
 - [Initial bindings](#initial-bindings)
+- [Reusable VM templates](#reusable-vm-templates)
+- [Software Intake guest networks](#software-intake-guest-networks)
 - [Verify the selected Control KaaS topology](#verify-the-selected-control-kaas-topology)
 - [Project the Control database count into Ansible](#project-the-control-database-count-into-ansible)
 - [Verify rendered Control database counts](#verify-rendered-control-database-counts)
@@ -38,7 +40,7 @@ procedure and the selected operating configuration owns its values.
 | `HL-PRODUCT-PUBLICATION` | Tier 1 [acquisition](../../tier-1/ansible/roles/software_intake/files/runtime/tasks/source.yml), [scan](../../tier-1/ansible/roles/software_intake/files/runtime/tasks/scan.yml), [publication](../../tier-1/ansible/roles/software_intake/files/runtime/tasks/publish.yml) and [quarantine](../../tier-1/ansible/roles/software_intake/files/runtime/tasks/quarantine.yml) | Distinct optional verified-publication implementation; its gates are not features of the Tier 2 proxy or proof of current malware-definition qualification |
 | `HL-PLATFORM`, `HL-PRODUCT-PROXMOX`, `HL-HARDWARE` | [Guest VM module](../../tier-2/terraform/modules/vm/main.tf), [foundation procedure](../03-deployment/foundation/README.md) | Repository-selected execution, disk and attachment owners; the native accepted three-host allocation is to-be intent, not discovered devices, commissioned capacity or failure-domain proof |
 | `HL-KAAS-LAB`, `HL-KAAS-SERVICES`, `HL-KAAS-CONTROL` | [Kubernetes authority](../08-reference/capabilities/04-hosting/03-kubernetes.md), tier-local node roots in [Tier 0](../../tier-0/terraform/deployments/kubernetes/machines.tf), [Tier 1](../../tier-1/terraform/deployments/kubernetes/machines.tf) and [Tier 2](../../tier-2/terraform/deployments/kubernetes/machines.tf) | Existing separate-authority inputs support the accepted three-member topology; native placement allocates nine members across three hosts, while migration enforcement, endpoints and surviving capacity remain unqualified |
-| `HL-CFG-PLATFORM-TYPE`, `HL-THREE-HOST-CONFIGURATION` | [Configuration contract](../../architecture/models/platform/PlatformConfiguration.sysml), [selected baseline](../../architecture/models/configurations/ThreeHostBaseline.sysml), [Tier 0 example](../../tier-0/terraform/deployments/kubernetes/terraform.tfvars.example) | [Control topology](#verify-the-selected-control-kaas-topology) is checked against a supplied Terraform plan. [PostgreSQL counts](#project-the-control-database-count-into-ansible) feed Ansible. Worker and OSD selections remain open. |
+| `HL-CFG-PLATFORM-TYPE`, `HL-THREE-HOST-CONFIGURATION` | [Configuration contract](../../architecture/model/platform/PlatformConfiguration.sysml), [selected baseline](../../architecture/model/configurations/ThreeHostBaseline.sysml), [Tier 0 example](../../tier-0/terraform/deployments/kubernetes/terraform.tfvars.example) | [Control topology](#verify-the-selected-control-kaas-topology) is checked against a supplied Terraform plan. [PostgreSQL counts](#project-the-control-database-count-into-ansible) feed Ansible. Worker and OSD selections remain open. |
 | `HL-PRODUCT-CEPH` | [RBD CSI profile](../../shared/ansible/roles/cluster_platform/templates/ceph-rbd.yml.j2), [storage qualification](../../shared/ansible/roles/cluster_platform/tasks/storage.yml) | Consumers of an existing Ceph pool; they do not commission the proposed replicated block service or establish its pool settings, host placement, durable flushes or degraded capacity |
 | `HL-PRODUCT-IDP-DB`, `HL-PRODUCT-INVENTORY-DB` | [Control CNPG template](../../tier-0/ansible/roles/control_applications/templates/database.yml.j2), [defaults](../../tier-0/ansible/roles/control_applications/defaults/main.yml) | Per-product databases share a generated count default. The template sets Kubernetes-host anti-affinity. Synchronous durability, failover quorum, physical placement, fencing and client commit behavior remain unqualified. |
 | `HL-PRODUCT-VAULT-RAFT` | [Control Vault values](../../tier-0/ansible/roles/control_applications/templates/vault-values.yml.j2), [seal guards](../../tier-0/ansible/roles/control_applications/tasks/vault-seal.yml) | Existing Raft and three-replica defaults with selectable seal inputs; dedicated member volumes, physical separation, flush/quorum behavior and independent unseal still require qualification; no seal migration is selected |
@@ -70,29 +72,29 @@ procedure and the selected operating configuration owns its values.
 | `HL-UC-CAPACITY`, `HL-UC-PLATFORM-BASELINE`, `HL-UC-NODE-MAINTENANCE` | [Provisioning authority](../08-reference/capabilities/04-hosting/02-provisioning.md), [cluster authority](../08-reference/capabilities/04-hosting/03-kubernetes.md), [Tier 1 node root](../../tier-1/terraform/deployments/kubernetes/machines.tf) | Source-backed change responsibilities plus accepted consumer sizing and protected-baseline boundaries. Existing combined VM/Talos roots are operator paths, not a qualified delegated interface; capacity-policy enforcement and restricted credentials remain implementation work |
 | `HL-UC-RELEASE`, `HL-REQ-CHANGE-AUTHORITY`, `HL-REQ-CHANGE-STATE` | [Controller responsibilities](../08-reference/capabilities/10-delivery/02-controllers.md), [approval binding](../08-reference/capabilities/10-delivery/04-approval-controls.md) | Exact-content/target/base/identity authorization, single writer and accepted-state custody are design contracts; the reference procedure does not prove commissioned enforcement or an executed denial/recovery test |
 | `HL-TRUST-PUBLICATION` | [Public trust publication](../08-reference/capabilities/08-cryptography/01-certificate-authority.md#revocation-and-publication-availability), [issuer role](../../tier-0/ansible/roles/openxpki/tasks/main.yml) | Separate issuance and signed-public-object availability/freshness responsibilities; no new CA, qualified public endpoint or runtime result is inferred |
-| `HL-ISSUER-ROUTINE-CA-PUBLICATION`, `HL-ISSUER-ROUTINE-CRL-PUBLICATION` | [Native workflow selection](../../tier-0/ansible/roles/openxpki/tasks/token.yml), [public write configuration](../../tier-0/ansible/roles/openxpki_bundle/templates/publishing.yaml.j2), [Apache reader configuration](../../tier-0/ansible/roles/openxpki/templates/apache.conf.j2), [public trust assessment](../../architecture/models/trust-and-evidence/HomelabTrustAndEvidenceVerification.sysml) | Configured same-host supply to the existing publication role. Actual workflow completion, expected bytes, stable retrieval, reader enforcement, freshness and any independent publication availability require site evidence. |
+| `HL-ISSUER-ROUTINE-CA-PUBLICATION`, `HL-ISSUER-ROUTINE-CRL-PUBLICATION` | [Native workflow selection](../../tier-0/ansible/roles/openxpki/tasks/token.yml), [public write configuration](../../tier-0/ansible/roles/openxpki_bundle/templates/publishing.yaml.j2), [Apache reader configuration](../../tier-0/ansible/roles/openxpki/templates/apache.conf.j2), [public trust assessment](../../architecture/model/trust-and-evidence/HomelabTrustAndEvidenceVerification.sysml) | Configured same-host supply to the existing publication role. Actual workflow completion, expected bytes, stable retrieval, reader enforcement, freshness and any independent publication availability require site evidence. |
 
 These are external navigation bindings, not another semantic inventory. Native allocations own the
 function/logical/product mappings. The preserved `HL-PRODUCT-SQUID` is a generic selected-product role;
 its separate reference-example context does not create an additional commissioned proxy or change
 that role's identity. Do not combine those selection contexts into a claimed running inventory.
 
-The [platform product model](../../architecture/models/platform/PlatformProductArchitecture.sysml)
+The [platform product model](../../architecture/model/platform/PlatformProductArchitecture.sysml)
 owns host/member allocations and the Ceph proposal; the
-[Control product model](../../architecture/models/control-services/ControlServicesProductArchitecture.sysml)
+[Control product model](../../architecture/model/control-services/ControlServicesProductArchitecture.sysml)
 owns the per-service persistence realization and its gaps. Existing local guest-disk observations
 remain distinct from that proposal. Neither a shared volume backend nor the Tier 1 Grafana database's
 settings establish the Control databases' native commit contract.
 
 Generic logical/product populations consume native parameters rather than A/B/C constants.
-[ThreeHostBaseline](../../architecture/models/configurations/ThreeHostBaseline.sysml) owns the
+[ThreeHostBaseline](../../architecture/model/configurations/ThreeHostBaseline.sysml) owns the
 selected counts, named subsets and baseline stateful placements; product allocations preserve their
 existing identities. Ceph host selection uses ascending `storageHostIndices`, with aligned OSD/copy
 vectors and per-host OSD collections. The selected OSD and worker counts remain unknown. Illustrative
 twenty-host eligibility and two-host rejection are analytical screens, not commissioned alternatives
 or evidence that existing Terraform/Ansible inputs implement the full configuration contract.
 
-For [`HL-REQ-INTAKE-REUSE`](../../architecture/models/software-intake/SoftwareIntakeRequirements.sysml),
+For [`HL-REQ-INTAKE-REUSE`](../../architecture/model/software-intake/SoftwareIntakeRequirements.sysml),
 `HL-VC-INTAKE-HIT` names the policy proxy as subject. In the [proxy policy tests](../../tests/test_tier_cache_policy.py),
 `NativeCachePolicy.test_source_policy` and `test_generated_policy` exercise the
 [Squid template](../../tier-2/ansible/roles/cache_proxy/templates/squid.conf.j2) with
@@ -100,14 +102,14 @@ For [`HL-REQ-INTAKE-REUSE`](../../architecture/models/software-intake/SoftwareIn
 Site traffic and bandwidth savings still need measurement.
 Related fixtures cover [Squid/APT retrieval](../../tests/test_tier_intake_product.py)
 and [package policy](../../tests/test_tier_package_policy.py).
-The [native cases](../../architecture/models/software-intake/SoftwareIntakeVerificationCases.sysml) own
+The [native cases](../../architecture/model/software-intake/SoftwareIntakeVerificationCases.sysml) own
 their subjects, objectives and acceptance variants. Fixture paths do not establish an executable
 case binding or a fresh result. [Publication-worker fixtures](../../tests/test_tier_intake_pipeline.py)
 and [repository fixtures](../../tests/test_tier_intake_repositories.py) similarly exercise a bounded
 implementation scope, not deployed isolation, general malware coverage or the complete logical supply chain.
 
-The [operating](../../architecture/models/resilience/HomelabVerificationCases.sysml) and
-[recovery](../../architecture/models/resilience/HomelabRecoveryVerificationCases.sysml) case families
+The [operating](../../architecture/model/resilience/HomelabVerificationCases.sysml) and
+[recovery](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml) case families
 remain planned site assessments without runner/evidence bindings. Introduce a machine-readable
 binding only when a real check consumes it, preserving the exact native target and coverage. Do not
 duplicate model allocations or acceptance text in that adapter, or treat path existence as verification.
@@ -122,9 +124,115 @@ JSON supplies examples and expected outcomes, not another policy model. Current 
 in [verification](verification.md#configuration-screening), not an inferred pass from example IaC or
 the generated configuration view.
 
+## Reusable VM templates
+
+Tier 0 owns [`publishPlatformBaseline`](../../architecture/model/change-management/HomelabChangeUseCases.sysml)
+for [HL-REQ-REUSABLE-TEMPLATES](../../architecture/model/HomelabSystemSpecification.sysml).
+Both [Software Intake selections](../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+reference one [Approved managed Linux template](../../architecture/model/platform/PlatformGuestTemplates.sysml).
+`ManagedLinuxTemplate` supplies the image, agent package and device defaults.
+`ManagedLinuxGuestOperatingSystem` owns the running agent in each guest.
+The cache and publication worker can use different approved revisions of this profile.
+
+1. **Tier 0 prepares the candidate.** The [template module](../../tier-0/terraform/modules/proxmox_templates/main.tf)
+   checks the local image against the [build catalog](../../tier-0/templates/proxmox.yml.example)
+   SHA-256, imports it into `scsi0` and configures the virtual devices.
+   Retain the approved image digest, build revision and resulting VMID
+   together. Enabling the QEMU channel cannot install the agent inside the image.
+2. **Shared distributes references.** After policy checks and state refresh, the
+   [publisher](../../tier-0/scripts/proxmox-templates.sh) can [synchronize](../../tier-0/scripts/lib/template-catalog.py)
+   the VMID, source node, boot settings and TPM evidence. The [catalog](../../shared/templates/proxmox-catalog.tfvars)
+   starts empty. Synchronization preserves the default. The publisher's `verify` checks
+   only fixed RAM and cleared CloudInit accounts. [Test disposable clones](../05-operations/01-hosting/templates/template-lifecycle.md#how-is-a-tested-image-promoted-or-rolled-back)
+   before promoting a new default.
+3. **Each tier selects a source.** The [deploy helper](../../shared/scripts/deploy.sh) loads
+   Shared before tier and setup overrides. In [Tier 1 intake](../../tier-1/terraform/deployments/intake/main.tf)
+   and [Tier 2 cache](../../tier-2/terraform/deployments/cache/main.tf), compare the effective
+   `template_vm_id` or Linux default with the approved revision. The
+   [tag alias](../../tier-1/terraform/modules/environment_guests/template-catalog.tf) cannot select
+   the clone source. Fresh guest TPMs require `tpm_state_present = false` on that source.
+   [Intake](../../tier-1/terraform/deployments/intake/variables.tf) defaults to a full clone.
+   Cache also rejects an explicit linked clone.
+
+Use the [cross-tier assessment](verification.md#reusable-vm-templates) to check actual reuse.
+Catalog membership alone cannot establish approval or guest compliance.
+
+## Software Intake guest networks
+
+The [VM loss scenario](../../architecture/model/HomelabSystemSpecification.sysml)
+leads to the shared [VM deployment rule](../../architecture/model/resilience/HomelabRecoveryRequirements.sysml).
+The selected `referenceExample` binds exactly two named occurrences of `VirtualCacheGuest`
+to `CacheService.members[memberCount]`. Publication checks the resolved collection, IDs,
+keys, count, redundancy selection and nesting. Only the reference uses those two fixed keys.
+Both the solution and the [full-clone deployment](../03-deployment/stage-01-software-intake/README.md#cache-full-clone-deployment)
+show the same two guests. Change `VirtualCacheGuest` for their shared structure. The
+[SkyView compatibility note](skyview-backlog-handover.md#cache-connections-and-member-count)
+explains why the shared guest view draws local boot, health and I/O relationships once.
+
+[HL-REQ-INDEPENDENT-CLONE](../../architecture/model/platform/PlatformLogicalArchitecture.sysml)
+applies to template-derived VMs. The selected cache profile sets `fullClone = true`. Cases
+`HL-VC-CACHE-CLONE-1` and `HL-VC-CACHE-CLONE-2` apply the same platform test to the two keys.
+
+| Decision | Authoritative input and consumer | Check |
+| --- | --- | --- |
+| Approved source | `vm_instances[key].template_vm_id` overrides `default_linux_vm_template_id`. The [resolver](../../tier-2/terraform/modules/environment_guests/main.tf) uses the Shared catalog for the source node. | Match the reviewed source on creation. Check the original creation record separately for retained guests. |
+| Copy mode | [Cache variables](../../tier-2/terraform/deployments/cache/variables.tf) reject false in both the group and individual inputs. The [VM module](../../tier-2/terraform/modules/vm/main.tf) passes the resolved `full_clone` to `clone.full`. | [Offline tests](../../tests/test_tier_cache_compute.py) check refusal and a template change. [Plan and readback](software-intake-readback.md) cover each selected key. |
+| Boot and service state | The template's imported OS disk supplies a full copy for each guest. Terraform attaches separate data storage. Ansible configures Squid and keepalived. | Prove distinct guest disks with no parent dependency. Check the UUID mount and preservation of existing data separately. |
+
+The VM lifecycle ignores later clone changes. Source rotation alone cannot recopy the OS,
+patch a running guest or repair a linked clone. Other VM roots need their own enforcement
+review before claiming platform-wide conformance.
+
+The [cache root](../../tier-2/terraform/deployments/cache/main.tf) applies
+`cache_vm_defaults` under each explicit guest override before iterating the same VM module.
+Keep VMIDs, guest addresses, placement and storage settings with their IaC owners.
+The [group](../../tier-2/ansible/inventory/hosts.yml.example) drives one cache role
+and [peer enumeration](../../shared/ansible/roles/shared/templates/keepalived.conf.j2).
+For a different population, provide the independent reviewed keys to the binding
+and [readback checks](software-intake-readback.md#capture-and-check-the-plan).
+Both compare exact membership. Neither creates resources or resizes the reference diagram.
+
+Follow the [selected guests](../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+to the [owning networks](../../architecture/model/platform/networking/PlatformNetworkArchitecture.sysml).
+Both networks belong to Edge / DMZ. A guest's tier controls administration independently of that membership.
+
+| Consumer and guest reference | Provider and selector | Owners of concrete inputs |
+| --- | --- | --- |
+| Tier 2 cache pair, `HL-CACHE-EXTERNAL-EDGE` | `HL-NET-EXTERNAL-EDGE`, `external_edge` | [Cache deployment](../../tier-2/terraform/deployments/cache/terraform.tfvars.example), [tier networks](../../tier-2/terraform/common.tfvars.example), [addresses and VIP](../../tier-2/ansible/group_vars/cache.yml.example), [inventory](../../tier-2/ansible/inventory/hosts.yml.example) |
+| Tier 1 publication worker, `HL-VERIFIED-PUBLICATION-NETWORK` | `HL-NET-DELIVERY-EDGE`, `delivery_edge` | [Intake deployment](../../tier-1/terraform/deployments/intake/terraform.tfvars.example), [tier networks](../../tier-1/terraform/common.tfvars.example), [address](../../tier-1/ansible/group_vars/intake.yml.example), [inventory](../../tier-1/ansible/inventory/hosts.yml.example) |
+
+The [binding check](../../scripts/skyview/check_edge_disk_binding.py) resolves the VM selector
+or deployment default, then compares it with both native `inputKey` values. Tier network entries
+replace a complete [shared entry](../../shared/config/platform.tfvars). The chosen CIDR supplies
+the prefix. Trace the Ansible target into the guest module, NIC and cloud-init arguments.
+A different network can be internally consistent across Terraform and Ansible and still fail
+the native comparison. VLAN-aware bridges and prepared VNets have different tag rules.
+
+Use the [pinned publication environment](publication.md#publish-and-check) and the Python
+dependencies in the [workflow](../../.github/workflows/skyview-publication.yml) from the upstream root.
+
+```bash
+python3 scripts/skyview/check_edge_disk_binding.py --profile all --native
+python3 -m unittest discover -s tests -p test_guest_iac_bindings.py
+python3 -m unittest discover -s tests -p test_cache_readback.py
+```
+
+`all` includes the edge boot disk and the runner, cache and intake network checks. For an
+initialized base deployment, use `--profile cache` or `--profile intake`, `--native`,
+`--initialized`, `--tier-root` and `--shared-inputs`. For the cache pair, compare the
+[saved plan and independent observations](software-intake-readback.md) with the same binding.
+Provider-resolved addresses, DHCP leases, overlays and effective site routing need their
+own evidence. A valid attachment never establishes firewall permission.
+
+For the optional generated-repository cross-check, install Terraform and `ansible-playbook`
+and set `HOMELAB_TF_MIRROR` to an absolute filesystem mirror of the locked `hashicorp/external`
+provider. The guest tests run `terraform console -plan` on each generated resolver without
+managed resources or Proxmox configuration and compare controller-only Ansible assertions.
+The standard publication job leaves this separate tool check out.
+
 ## Verify the selected Control KaaS topology
 
-The [selected native configuration](../../architecture/models/configurations/ThreeHostBaseline.sysml)
+The [selected native configuration](../../architecture/model/configurations/ThreeHostBaseline.sysml)
 supplies the Control voter count, quorum, one-host failure budget and voter distribution across
 physical slots. The Tier 0 Terraform root supplies the resource keys, VMIDs and concrete site settings.
 Apply the comparison to the full final resource set from the saved plan. A plan with no changes can
@@ -160,7 +268,7 @@ hosts. A controlled host-loss rehearsal separately qualifies availability and ac
 
 ## Project the Control database count into Ansible
 
-[ThreeHostBaseline](../../architecture/models/configurations/ThreeHostBaseline.sysml) owns
+[ThreeHostBaseline](../../architecture/model/configurations/ThreeHostBaseline.sysml) owns
 `postgresMemberCount`. [Publication](publication.md) checks both logical databases, the selected
 PostgreSQL instances and their separate host allocations. A count change without matching members
 fails that assessment. The [Tier 0 role](../../tier-0/ansible/roles/control_applications/defaults/main.yml)
@@ -189,7 +297,7 @@ Review the actual instance change and data protection before any authorized roll
 
 ## Verify rendered Control database counts
 
-The selected [Control product model](../../architecture/models/control-services/ControlServicesProductArchitecture.sysml)
+The selected [Control product model](../../architecture/model/control-services/ControlServicesProductArchitecture.sysml)
 supplies the member counts for `HL-PRODUCT-IDP-DB` (Keycloak) and `HL-PRODUCT-INVENTORY-DB` (NetBox).
 The [Stage 6 Control Applications procedure](../03-deployment/stage-06-secrets/procedures/control-applications.md#render-and-apply)
 links to the owning render steps for each product. Use the `keycloak-before.yml` and `netbox-before.yml`
@@ -213,7 +321,7 @@ Site evidence separately records live members, placement, readiness and recovery
 
 ## Check the NetBox workload and network paths
 
-The [selected Control workload model](../../architecture/models/control-services/kubernetes/ControlWorkloadArchitecture.sysml)
+The [selected Control workload model](../../architecture/model/control-services/kubernetes/ControlWorkloadArchitecture.sysml)
 links NetBox to its namespaces, cache Pods, Service DNS, private ingress and the cluster's platform providers.
 Run the [role render contracts](../../tests/test_tier_control_applications.py) to compare the authored
 cache Service and StatefulSet selectors, TLS port and data mount, and the declared ingress and CNPG writer inputs.
@@ -231,7 +339,7 @@ the private client HTTPS ingress have separate acceptance paths.
 
 ## Ceph device backing and protected execution
 
-- The [Ceph product model](../../architecture/models/platform/PlatformProductArchitecture.sysml)
+- The [Ceph product model](../../architecture/model/platform/PlatformProductArchitecture.sysml)
   owns the OSD extent and media roles. The checked-in
   [RBD CSI profile](../../shared/ansible/roles/cluster_platform/templates/ceph-rbd.yml.j2)
   consumes an existing pool. Use selected site inventory, OSD-to-device mappings, CRUSH rule and
@@ -239,7 +347,7 @@ the private client HTTPS ingress have separate acceptance paths.
   as independent evidence for the host, device and remaining-capacity assignments.
   The native publication gate exercises multi-device extents, shared media, and refusal of a
   foreign backing device using the model’s own host-membership rule.
-- The [protected runner model](../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+- The [protected runner model](../../architecture/model/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
   binds the runner's storage, management network, original workspace and scoped secret interface.
   The [Tier 0 runner starter](../../tier-0/terraform/deployments/infrastructure-runner/terraform.tfvars.example)
   supplies the `scsi0` capacity and the NIC's `network_zone_key`. The
@@ -259,7 +367,7 @@ the private client HTTPS ingress have separate acceptance paths.
 ### Check the runner's management NIC
 
 Follow `HL-NET-HOST-MANAGEMENT` under Fabric in the
-[network plan](../../architecture/models/platform/networking/PlatformNetworkArchitecture.sysml).
+[network plan](../../architecture/model/platform/networking/PlatformNetworkArchitecture.sysml).
 The runner selects `management`. Terraform merges shared inputs with tier overrides.
 [Group variables](../../tier-0/ansible/group_vars/infrastructure_runner.yml.example) supply
 `platform_host_ips["iac-1"]` to the [inventory](../../tier-0/ansible/inventory/hosts.yml.example).
@@ -287,7 +395,7 @@ actual NIC, address and route before accepting the attachment.
 
 ## Edge boot disk
 
-The [edge guest model](../../architecture/models/service-access/HomelabAccessProductArchitecture.sysml)
+The [edge guest model](../../architecture/model/service-access/HomelabAccessProductArchitecture.sysml)
 identifies `HL-EDGE-GUEST-OS-DISK` and its deployment input. Tier 2 owns the selected size in
 `vm_instances[*].disk_size_gb` in the
 [Edge starter](../../tier-2/terraform/deployments/edge/terraform.tfvars.example).
@@ -308,7 +416,7 @@ approved template minimum needs a separately owned criterion.
   [recovery-set checks](../05-operations/06-resilience/backups/recovery-set.md) require the complete
   selected set and independently accessible recovery material. Provisioning and actual recovery
   rely on the site's approved transport and evidence.
-- The [GitLab component model](../../architecture/models/software-delivery/GitLabDataBackupRealization.sysml)
+- The [GitLab component model](../../architecture/model/software-delivery/GitLabDataBackupRealization.sysml)
   references the existing PostgreSQL, Redis and Gitaly instances. The
   [Tier 1 backup inputs](../../tier-1/ansible/group_vars/development_data.yml.example) own destination,
   schedule and approved settings. The
@@ -335,20 +443,20 @@ approved template minimum needs a separately owned criterion.
 
 ## Bootstrap, general Podman execution, enrollment and HA
 
-The [bootstrap guest model](../../architecture/models/deployment/HomelabFoundationReference.sysml)
+The [bootstrap guest model](../../architecture/model/deployment/HomelabFoundationReference.sysml)
 binds a manually created guest and its approved existing-host alternative to the same execution
 role. The [procedure](../03-deployment/foundation/bootstrap/README.md#figure-1-bootstrap-execution-host)
 owns the guest inputs, retained files and independent access. Tier 0 deployment roots run from
 this workspace without owning its VM.
 
-The [general Podman runner model](../../architecture/models/software-delivery/PodmanRunnerVmRealization.sysml)
+The [general Podman runner model](../../architecture/model/software-delivery/PodmanRunnerVmRealization.sysml)
 binds `runner-1` to the Tier 1 guest root and tagged Delivery edge attachment. The
 [runner procedure](../03-deployment/stage-09-development/step-14b-podman-runner.md)
-owns registration, scope and output checks. The [logging enrollment model](../../architecture/models/trust/HomelabCertificateEnrollment.sysml)
+owns registration, scope and output checks. The [logging enrollment model](../../architecture/model/trust/HomelabCertificateEnrollment.sysml)
 binds its producer path to the [Stage 3 enrollment procedure](../03-deployment/stage-03-logging/README.md#figure-4-logging-enrollment)
 and the [logging PKI role](../../tier-0/ansible/roles/logging_pki/tasks/main.yml).
 
-[Proxmox HA behavior](../../architecture/models/resilience/ProxmoxHaBehavior.sysml) uses live
+[Proxmox HA behavior](../../architecture/model/resilience/ProxmoxHaBehavior.sysml) uses live
 enrollment, resource ownership, retry settings and protection readback as inputs. The
 [operations guide](../05-operations/01-hosting/proxmox-ha.md) identifies selected IaC inputs and
 controller evidence. The synthetic predicate probe does not set site values.

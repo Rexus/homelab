@@ -17,7 +17,7 @@ storage and spare capacity supplied by the wider deployment. They omit the compl
 [Foundation installation](../../03-deployment/foundation/proxmox/step-1b-cluster-ha.md) ·
 [Exact GUI and API fields](../../08-reference/proxmox-ha.md)
 
-[Native availability scenarios](../../../architecture/models/resilience/PlatformAvailabilityScenarios.sysml)
+[Native availability scenarios](../../../architecture/model/resilience/PlatformAvailabilityScenarios.sysml)
 trace the three mechanisms and the target placement qualification.
 
 The [before, during and after behavior views](../../08-reference/capabilities/04-hosting/05-availability.md#availability-behavior-views)
@@ -164,7 +164,7 @@ record after migration and inspect its Terraform preview for unexpected replacem
 
 <a id="figure-fenced-recovery"></a>
 
-The [platform realization model](../../../architecture/models/platform/PlatformProductArchitecture.sysml) requires safe fencing and the complete
+The [platform realization model](../../../architecture/model/platform/PlatformProductArchitecture.sysml) requires safe fencing and the complete
 resource set before another host can restart the guest. The figure below shows what to check
 before and after that transfer.
 
@@ -188,12 +188,12 @@ sequenceDiagram
 An unreachable host can still have storage access. Let HA establish safe ownership before
 starting the original disks elsewhere. [Fencing and status implementation][2]
 
-The planned [fenced restart readback case](../../../architecture/models/resilience/ProxmoxHaBehavior.sysml)
+The planned [fenced restart readback case](../../../architecture/model/resilience/ProxmoxHaBehavior.sysml)
 checks current CRM assignment and target LRM state against the original VMID and a single active
 instance. Use the independent client and data probes to qualify service recovery.
 
 The model requires positive fencing evidence and an eligible target with all original resources before starting the same guest elsewhere.
-[Proxmox HA behavior and planned assessment](../../../architecture/models/resilience/ProxmoxHaBehavior.sysml).
+[Proxmox HA behavior and planned assessment](../../../architecture/model/resilience/ProxmoxHaBehavior.sysml).
 
 <a id="resource-policy"></a>
 
@@ -225,7 +225,7 @@ flowchart LR
 the time spent on a persistent failure. [Resource schema and exact state meanings](../../08-reference/proxmox-ha.md#resources)
 
 The model distinguishes an initial fenced transfer from retries after a failed start. A retry or relocation still needs safe ownership and the applicable attempt budget.
-[Proxmox HA behavior and planned assessment](../../../architecture/models/resilience/ProxmoxHaBehavior.sysml).
+[Proxmox HA behavior and planned assessment](../../../architecture/model/resilience/ProxmoxHaBehavior.sysml).
 
 To stop an enrolled guest for service work, set **Request State = stopped** and wait
 for observed `stopped`. Set `started` when ready. Use `disabled` during HA error repair.
@@ -271,9 +271,9 @@ fails, recovery waits. [Node-affinity field reference](../../08-reference/proxmo
 
 <a id="resource-affinity"></a>
 
-[Target eligibility case](../../../architecture/models/resilience/PlatformAvailabilityScenarios.sysml)
+[Target eligibility case](../../../architecture/model/resilience/PlatformAvailabilityScenarios.sysml)
 records how actual rule readback, original resources and capacity affect a target.
-The [native HA decision checks](../../../architecture/models/resilience/ProxmoxHaBehavior.sysml)
+The [native HA decision checks](../../../architecture/model/resilience/ProxmoxHaBehavior.sysml)
 distinguish soft preference or avoidance from strict node limits and verify Keep Together or
 Keep Separate against the observed physical hosts.
 
@@ -399,7 +399,7 @@ Each move must satisfy affinity and mobility requirements.
 Periodic CRS rebalancing can move allowed resources when the load conditions are met.
 Both depend on effective affinity, available resources and an eligible destination.
 Record the selected controls after reading them back on the actual cluster.
-In SkyView, open [PlatformAvailabilityScenarios.sysml](../../../architecture/models/resilience/PlatformAvailabilityScenarios.sysml)
+In SkyView, open [PlatformAvailabilityScenarios.sysml](../../../architecture/model/resilience/PlatformAvailabilityScenarios.sysml)
 and select **Availability | Placement after a host rejoins**.
 
 <a id="live-migration"></a>
@@ -478,7 +478,7 @@ The observed state determines when the disarm window starts and ends.
 [Arming and resource-mode contract](../../08-reference/proxmox-ha.md#scheduling-and-maintenance)
 
 The model qualifies observed disarm, completed HA work, watchdog release and independent console access before maintenance, then checks health and armed readback.
-[Proxmox HA behavior and planned assessment](../../../architecture/models/resilience/ProxmoxHaBehavior.sysml).
+[Proxmox HA behavior and planned assessment](../../../architecture/model/resilience/ProxmoxHaBehavior.sysml).
 
 [![Qualified cluster HA disarm, maintenance and armed readback path](../../../architecture/generated/resilience/ClusterHaMaintenanceAcceptance.svg)](../../../architecture/generated/resilience/ClusterHaMaintenanceAcceptance.svg)
 
@@ -486,7 +486,7 @@ The model qualifies observed disarm, completed HA work, watchdog release and ind
 after confirmed disarm, completion of active HA work, watchdog release and independent console
 access. Request arm after the health checks, then confirm armed protection and resource and local
 manager readback. A failed gate keeps its step open.*
-In SkyView, open [ProxmoxHaBehavior.sysml](../../../architecture/models/resilience/ProxmoxHaBehavior.sysml)
+In SkyView, open [ProxmoxHaBehavior.sysml](../../../architecture/model/resilience/ProxmoxHaBehavior.sysml)
 and select **Availability | Qualified HA maintenance path**.
 
 1. Select **Datacenter > HA > Disarm HA** and choose `freeze` to retain resource

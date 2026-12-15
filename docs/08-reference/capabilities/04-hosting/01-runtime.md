@@ -10,12 +10,12 @@ replacing it. Tier ownership remains separate from physical placement.
 [![Shared Platform guest providers and physical equipment](../../../../architecture/generated/platform/SharedPlatformProviders.svg)](../../../../architecture/generated/platform/SharedPlatformProviders.svg)
 
 **Logical view.** The Tier 0 hosting, storage and network providers support separately owned guests.
-The equipment row shows the reference server-to-network attachment. See the [provider model](../../../../architecture/models/platform/PlatformLogicalArchitecture.sysml),
+The equipment row shows the reference server-to-network attachment. See the [provider model](../../../../architecture/model/platform/PlatformLogicalArchitecture.sysml),
 [System Overall](../../../../architecture/generated/HomelabSystemOverall.svg) for consumer-to-provider
 and equipment-backing dependencies, and [Three-host placement](../../../../architecture/generated/HomelabThreeHostPlacement.svg)
 for the proposed Proxmox, Ceph and KaaS placement. The reference realization below describes the
 additional VM-to-Kubernetes nesting and workload ownership.
-In SkyView, open [PlatformLogicalArchitecture.sysml](../../../../architecture/models/platform/PlatformLogicalArchitecture.sysml)
+In SkyView, open [PlatformLogicalArchitecture.sysml](../../../../architecture/model/platform/PlatformLogicalArchitecture.sysml)
 and select **Shared Platform | Guest providers and physical equipment**.
 
 **Reference realization:** Proxmox supplies connected VM execution across the tiers. A service can run in a
@@ -91,12 +91,12 @@ connections and restricted administration. These controls protect different part
 *Figure: The service installs the issued leaf and chain at its TLS endpoint. The client
 checks the presented identity against the requested service name and accepted trust. The HSM
 option protects the issuer key used during enrollment, and the offline root authorizes the issuer
-through a separate ceremony.* [Native runtime trust model](../../../../architecture/models/service-access/HomelabRuntimeTrust.sysml).
-In SkyView, open [HomelabRuntimeTrust.sysml](../../../../architecture/models/service-access/HomelabRuntimeTrust.sysml)
+through a separate ceremony.* [Native runtime trust model](../../../../architecture/model/service-access/HomelabRuntimeTrust.sysml).
+In SkyView, open [HomelabRuntimeTrust.sysml](../../../../architecture/model/service-access/HomelabRuntimeTrust.sysml)
 and select **Trust | Service certificates and client peer verification**.
 
 The original layered figure below keeps the boot, storage and recovery controls in context.
-The [boot integrity and recovery model](../../../../architecture/models/platform/PlatformBootIntegrity.sysml)
+The [boot integrity and recovery model](../../../../architecture/model/platform/PlatformBootIntegrity.sysml)
 owns signed-boot admission, optional TPM-enrolled volume unlock and the planned restore checks.
 
 <a id="figure-boot-integrity"></a>
@@ -117,7 +117,7 @@ Enrollment is a certificate-lifecycle operation, not a lookup on every client re
 Dashed arrows point to prerequisites. A selected encrypted volume uses its machine's enrolled TPM
 policy. The service presents its TLS peer evidence to the client. The OpenXPKI ceremony card shows
 the same issuing authority receiving public signed objects via the authorized custodian.*
-In SkyView, open [HomelabLogicalArchitecture.sysml](../../../../architecture/models/HomelabLogicalArchitecture.sysml)
+In SkyView, open [HomelabLogicalArchitecture.sysml](../../../../architecture/model/HomelabLogicalArchitecture.sysml)
 and select **Trust | Boot integrity, service trust and protected keys**.
 
 The [Talos guest realization](../../../../architecture/generated/platform/ControlKaasTalosVmRealization.svg)
@@ -161,7 +161,7 @@ in the [cryptography design](../08-cryptography/README.md).
 *Figure: An approved offline public root and subordinate result anchors the selected infrastructure
 issuer and published chain. The service presents its own leaf and the client verifies that peer.
 Boot admission, guest key release and offline custody have separate evidence and failure boundaries.*
-In SkyView, open [HomelabInfrastructureTrustChain.sysml](../../../../architecture/models/trust/HomelabInfrastructureTrustChain.sysml)
+In SkyView, open [HomelabInfrastructureTrustChain.sysml](../../../../architecture/model/trust/HomelabInfrastructureTrustChain.sysml)
 and select **Trust | Infrastructure PKI chain evidence**.
 
 ## Scaling and host capacity

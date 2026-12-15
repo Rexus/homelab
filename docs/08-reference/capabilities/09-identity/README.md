@@ -13,7 +13,7 @@ which remains outside the cluster it helps administrators access.
 
 The [Identity Reference Deployment view](../../../../architecture/generated/control-services/IdentityReferenceDeployment.svg) connects the Stage 5 FreeIPA
 VMs, Keycloak and its verified TLS database path. The overview below also shows sign-in roles and
-network rules. The [service-access model](../../../../architecture/models/service-access/HomelabServiceAccess.sysml) owns local authorization.
+network rules. The [service-access model](../../../../architecture/model/service-access/HomelabServiceAccess.sysml) owns local authorization.
 
 
 <a id="reference-completed-design"></a>
@@ -92,7 +92,7 @@ Identity services is a functional grouping, not a network or a shared runtime.
 [![Keycloak, PostgreSQL and the separate FreeIPA directory members](../../../../architecture/generated/control-services/IdentityReferenceDeployment.svg)](../../../../architecture/generated/control-services/IdentityReferenceDeployment.svg)
 
 *Figure: Keycloak and its verified TLS database path run in Control KaaS while dedicated FreeIPA members retain directory authority.*
-In SkyView, open [IdentityProductArchitecture.sysml](../../../../architecture/models/control-services/IdentityProductArchitecture.sysml)
+In SkyView, open [IdentityProductArchitecture.sysml](../../../../architecture/model/control-services/IdentityProductArchitecture.sysml)
 and select **Identity Reference Deployment**.
 
 </details>
@@ -141,7 +141,7 @@ authentication to another IdP, such as an upstream OIDC or SAML provider. [4]
 
 ## Service access
 
-The [native service-access contract](../../../../architecture/models/service-access/HomelabServiceAccess.sysml)
+The [native service-access contract](../../../../architecture/model/service-access/HomelabServiceAccess.sysml)
 separates route admission, fresh login, directory lookup and operation authorization.
 The client completes the selected login for the same attempt and protected request. The
 service still validates the identity evidence and its own permission for the operation.

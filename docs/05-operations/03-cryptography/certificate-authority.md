@@ -31,7 +31,7 @@ and [protected audit path](../06-resilience/protected-logging.md) for the accept
 [![Offline root signing, infrastructure and directory issuers, and public-object handoffs](../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg)](../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg)
 
 *Figure: The separately administered infrastructure and directory issuers exchange only public signing material with ORCA. The operating reference gives the portal and CA-state placement.*
-In SkyView, open [HomelabOfflineCertificateAuthority.sysml](../../../architecture/models/trust/HomelabOfflineCertificateAuthority.sysml)
+In SkyView, open [HomelabOfflineCertificateAuthority.sysml](../../../architecture/model/trust/HomelabOfflineCertificateAuthority.sysml)
 and select **Trust | Offline CA ceremony**.
 
 </details>

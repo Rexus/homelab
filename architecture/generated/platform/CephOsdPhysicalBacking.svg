@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1485 865" role="img" aria-labelledby="title" data-view-id="ceph-osd-physical-backing">
 <title id="title">Shared Platform | Ceph OSD backing and physical media</title>
-<metadata>renderer=skyview-svg-12; source-sha256=5434844c5eac4bbe38db9c484e007a01c5f5f060b47d073bec35ad8613b42947; view-sha256=df1eeb50c2d517878ae8a162c95cbc9b9c98a41f6347ddc9f7cbf1eb28da26cc</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=09748b98d285be574204bae17c8261133268c73fd2e4ee76832a0fcd17c2d519; view-sha256=df1eeb50c2d517878ae8a162c95cbc9b9c98a41f6347ddc9f7cbf1eb28da26cc</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

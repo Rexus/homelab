@@ -27,7 +27,7 @@ Retain PINs separately. Restoring only this logical archive cannot recreate a lo
 
 [![Original issuer backup, independent custody and isolated restore](../../../architecture/generated/trust/OriginalIssuerRecovery.svg)](../../../architecture/generated/trust/OriginalIssuerRecovery.svg)
 
-**Design view:** Capture the quiesced OpenXPKI application state and retain the encrypted copy independently. Restore the selected compatible set on a clean, inactive target with the original signing identity and separately held recovery inputs. Activate only the approved Tier 0 writer after independent identity and history checks. In SkyView, open [HomelabIssuerProductArchitecture.sysml](../../../architecture/models/trust/HomelabIssuerProductArchitecture.sysml) and select **Trust | Original issuer recovery**.
+**Design view:** Capture the quiesced OpenXPKI application state and retain the encrypted copy independently. Restore the selected compatible set on a clean, inactive target with the original signing identity and separately held recovery inputs. Activate only the approved Tier 0 writer after independent identity and history checks. In SkyView, open [HomelabIssuerProductArchitecture.sysml](../../../architecture/model/trust/HomelabIssuerProductArchitecture.sysml) and select **Trust | Original issuer recovery**.
 
 
 <a id="contents"></a>

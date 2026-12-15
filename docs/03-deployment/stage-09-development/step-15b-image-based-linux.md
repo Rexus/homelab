@@ -74,7 +74,7 @@ CI/image publication is an existing prerequisite or project integration, not ins
 
 **Design view:** *Figure: The mutable builder produces the qcow2, checksum and publication manifest. An independent Tier 0
 publisher registers the approved disk as a separate template.*
-In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../architecture/model/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
 and select **Development | Optional bootable image publication**.
 
 </details>

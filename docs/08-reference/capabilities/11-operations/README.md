@@ -67,7 +67,7 @@ submissions reach Tier 0 directly; critical visibility has a path outside Tier 1
 
 *Figure: Tier 0 retains protected originals. Tier 1 accepts scoped telemetry and approved query
 copies. Recovery uses a separately retained copy.*
-In SkyView, open [HomelabCapabilityArchitecture.sysml](../../../../architecture/models/HomelabCapabilityArchitecture.sysml)
+In SkyView, open [HomelabCapabilityArchitecture.sysml](../../../../architecture/model/HomelabCapabilityArchitecture.sysml)
 and select **Operations | Evidence, telemetry and recovery**.
 
 </details>

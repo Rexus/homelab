@@ -24,6 +24,7 @@ Never let two Terraform states manage the same VMID or image file.
 
 ## Contents
 
+- [Shared managed Linux profile](#shared-managed-linux-profile)
 - [Step 1: Select the image](#step-1-select-the-image)
 - [Step 2: Verify the download](#step-2-verify-the-download)
 - [Step 3: Unpack and hash the image](#step-3-unpack-and-hash-the-image)
@@ -36,6 +37,28 @@ Never let two Terraform states manage the same VMID or image file.
 - [Clone and guest-control checks](#clone-and-guest-control-checks)
 - [Cluster handoff](#cluster-handoff)
 - [References](#references)
+
+## Shared managed Linux profile
+
+[![The Tier 0 Linux image, template disk, guest OS and QEMU channel](../../../../architecture/generated/platform/ManagedLinuxTemplate.svg)](../../../../architecture/generated/platform/ManagedLinuxTemplate.svg)
+
+**Design view:** Tier 0 imports an approved Linux image into the template's `scsi0`. The
+image contains the QEMU guest-agent package. Each full clone runs its own agent inside
+its OS and needs a separately enabled Proxmox channel. The VM and OS definitions on the
+left describe the same guest at two levels of detail.
+In SkyView, open [PlatformGuestTemplates.sysml](../../../../architecture/model/platform/PlatformGuestTemplates.sysml)
+and select **Platform | Reusable Linux template and guest**.
+
+The [cache pair](../../stage-01-software-intake/README.md#cache-full-clone-deployment) and
+[publication worker](../../stage-02-trust/step-15b-verified-intake.md#figure-2-intake-worker-and-disks)
+use this profile. Each tier selects an approved revision from the catalog. Keep the image digest,
+template VMID and source node with each deployment record. Changing the catalog default
+affects future clones. Existing guests keep their own boot disks and need separate updates.
+
+The [system requirement](../../../../architecture/model/HomelabSystemSpecification.sysml)
+`HL-REQ-REUSABLE-TEMPLATES` puts approval and versioning under Tier 0. Check the
+[publication and guest evidence](../../../engineering/verification.md#reusable-vm-templates)
+before accepting a revision. Qualify other OS families and boot paths separately.
 
 <a id="select-the-image"></a>
 

@@ -113,7 +113,7 @@ for the requested setup and environment. In the saved-plan path it compares the 
 configuration context before applying. If Terraform succeeded and configuration was
 interrupted, a matching checkpoint lets Ansible retry without another apply. Guest readiness
 and correct resource bindings still require their own checks.
-In SkyView, open [GuestProvisioningInputs.sysml](../../architecture/models/deployment/GuestProvisioningInputs.sysml)
+In SkyView, open [GuestProvisioningInputs.sysml](../../architecture/model/deployment/GuestProvisioningInputs.sysml)
 and select **Linux guest deployment | State and configuration handoff**.
 
 ## Ansible configuration path

@@ -53,7 +53,7 @@ implies neither common ownership nor a network route.*
 [![Shared platform execution, storage and network providers](../../../../architecture/generated/platform/SharedPlatformProviders.svg)](../../../../architecture/generated/platform/SharedPlatformProviders.svg)
 
 *Figure: The platform provides hosting, storage and networking across tier ownership.*
-In SkyView, open [PlatformLogicalArchitecture.sysml](../../../../architecture/models/platform/PlatformLogicalArchitecture.sysml)
+In SkyView, open [PlatformLogicalArchitecture.sysml](../../../../architecture/model/platform/PlatformLogicalArchitecture.sysml)
 and select **Shared Platform | Guest providers and physical equipment**.
 
 </details>

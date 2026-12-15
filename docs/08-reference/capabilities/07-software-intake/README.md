@@ -21,9 +21,9 @@ artifact or replaces a retained repository mirror.
 
 *Figure: Separately owned update clients connect to the Tier 2 listener. The listener connects
 to the policy proxy, which accesses approved sources and disposable response storage. The
-connections show the access points in the [logical contract](../../../../architecture/models/software-intake/SoftwareIntakeLogicalArchitecture.sysml).
+connections show the access points in the [logical contract](../../../../architecture/model/software-intake/SoftwareIntakeLogicalArchitecture.sysml).
 Clients retain responsibility for artifact verification and approval.*
-In SkyView, open [HomelabLogicalArchitecture.sysml](../../../../architecture/models/HomelabLogicalArchitecture.sysml)
+In SkyView, open [HomelabLogicalArchitecture.sysml](../../../../architecture/model/HomelabLogicalArchitecture.sysml)
 and select **Software Intake | Logical service boundary**.
 
 Use the [Stage 1 reference pair](../../../../architecture/generated/software-intake/solution/SoftwareIntakeControlledProxyPair.svg)
@@ -63,8 +63,8 @@ Domain access is not repository-path, package or version approval. [1]
 The proxy checks each request before it reuses a fresh, shareable HTTP response. Two clients
 requesting the same eligible representation should cause one upstream fetch on a warm member.
 The client still verifies authenticity. Network enforcement blocks bypass, and recovery uses
-independently retained material. See the [verification cases](../../../../architecture/models/software-intake/SoftwareIntakeVerificationCases.sysml).
-In SkyView, open [SoftwareIntakeRequirements.sysml](../../../../architecture/models/software-intake/SoftwareIntakeRequirements.sysml)
+independently retained material. See the [verification cases](../../../../architecture/model/software-intake/SoftwareIntakeVerificationCases.sysml).
+In SkyView, open [SoftwareIntakeRequirements.sysml](../../../../architecture/model/software-intake/SoftwareIntakeRequirements.sysml)
 and select **Software Intake | Roles and obligations**.
 
 <a id="figure-intake-use-case-coverage"></a>
@@ -74,10 +74,10 @@ and select **Software Intake | Roles and obligations**.
 *Figure. Software maintenance uses controlled retrieval. The bootstrap Git checkout uses an
 admitted CONNECT path. Separate checks cover encrypted relay and refusal at the Squid boundary.
 Clients verify the source and publisher under their own policy.*
-In SkyView, open [SoftwareIntakeUseCases.sysml](../../../../architecture/models/software-intake/SoftwareIntakeUseCases.sysml)
+In SkyView, open [SoftwareIntakeUseCases.sysml](../../../../architecture/model/software-intake/SoftwareIntakeUseCases.sysml)
 and select **Software Intake | Retrieval goals and proxy checks**.
 
-The planned [bootstrap checkout verification](../../../../architecture/models/software-intake/SoftwareIntakeVerificationCases.sysml) checks the
+The planned [bootstrap checkout verification](../../../../architecture/model/software-intake/SoftwareIntakeVerificationCases.sysml) checks the
 selected Stage 1 route and TLS peer, then compares the actual Git origin, ref and commit with the
 reviewed kit revision. Signer acceptance requires a separately approved policy and evidence.
 
@@ -86,7 +86,7 @@ reviewed kit revision. Signer acceptance requires a separately approved policy a
 The client is any machine using approved software supply; it need not belong to
 one tier or run a specific package manager. The transport determines what can be cached.
 HTTPS CONNECT tunnels forward encrypted bytes and do not provide object caching or scanning.
-The [native retrieval behavior](../../../../architecture/models/software-intake/SoftwareIntakeFunctionalArchitecture.sysml)
+The [native retrieval behavior](../../../../architecture/model/software-intake/SoftwareIntakeFunctionalArchitecture.sysml)
 defines `HL-BEHAVIOR-CONNECT` and `HL-BEHAVIOR-HTTP`, including refusal and client verification.
 The sequence figures preserve the ordering and branches. The
 [Stage 1 realization](../../../../architecture/generated/software-intake/solution/SoftwareIntakeControlledProxyPair.svg)
@@ -242,9 +242,12 @@ A clean malware scan cannot establish a publisher's identity or prove the absenc
 
 ## Authority and recovery
 
+Follow [operating without Tier 2](../../../05-operations/02-software-intake/README.md#operating-without-tier-2)
+for the loss scenario, recovery inputs and conditions for restoring the route.
+
 - Tier 2 owns the ordinary proxy/cache and its rebuildable data, not Tier 0 credentials.
 - Tier 1 owns authoritative shared mirrors and artifact services, with scoped publication rights.
-- Tier 0 authorizes and executes its updates. Lower tiers may supply approved bytes,
+- Tier 0 authorizes and executes its updates. Higher tiers may supply approved bytes,
   never initiate privileged installations or gain management access through this path.
 - A proxy setting is client configuration, not firewall enforcement or an update scheduler.
 - Bootstrap and recovery retain approved tools, packages/images and verification material

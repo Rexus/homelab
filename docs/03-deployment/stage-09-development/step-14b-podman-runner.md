@@ -78,7 +78,7 @@ separate from the [shared application network](../../../shared/config/platform.t
 GitLab Runner polls an accepted GitLab endpoint, and the job uses Podman tools to publish OCI
 candidates to an approved registry. The starter leaves runner registration off. GitLab owns the
 allowed jobs, the registry owns push scope, and protected Tier 0 execution remains separate.
-In SkyView, open [PodmanRunnerVmRealization.sysml](../../../architecture/models/software-delivery/PodmanRunnerVmRealization.sysml)
+In SkyView, open [PodmanRunnerVmRealization.sysml](../../../architecture/model/software-delivery/PodmanRunnerVmRealization.sysml)
 and select **General Podman runner VM | Job and artifact boundaries**.
 
 <details>
@@ -88,7 +88,7 @@ and select **General Podman runner VM | Job and artifact boundaries**.
 
 **Design view:** *Figure: The selected Tier 1 Podman VM publishes candidates to the artifact registry. Kubernetes jobs are
 a separate general-build option. Tier 0 protected execution owns its own Vault credentials.*
-In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../architecture/model/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
 and select **Development | General CI and optional trusted infrastructure execution**.
 
 </details>

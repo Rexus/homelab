@@ -64,7 +64,7 @@ backends; only one gateway owns the VIP. This starter has no workers.*
 [![Private Control API VIP, HAProxy and Keepalived gateways, and Control KaaS](../../../architecture/generated/platform/HomelabPrivateApiEndpoint.svg)](../../../architecture/generated/platform/HomelabPrivateApiEndpoint.svg)
 
 *Figure: The private VIP and either independent gateway reach Control KaaS. The operating reference provides the capacity and management tools for the tier.*
-In SkyView, open [HomelabPrivateApiEndpoint.sysml](../../../architecture/models/platform/HomelabPrivateApiEndpoint.sysml)
+In SkyView, open [HomelabPrivateApiEndpoint.sysml](../../../architecture/model/platform/HomelabPrivateApiEndpoint.sysml)
 and select **Private Control Kubernetes API Endpoint**.
 
 </details>

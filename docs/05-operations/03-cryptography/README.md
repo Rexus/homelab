@@ -31,7 +31,7 @@ This is the main-path reference selection; use the project's completion records 
 [![Offline root signing, infrastructure and directory issuers, and public-object handoffs](../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg)](../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg)
 
 *Figure: ORCA, the connected issuers and public-object handoffs have separate ownership and custody. The software-backed operating selection adds exact network and Vault placement.*
-In SkyView, open [HomelabOfflineCertificateAuthority.sysml](../../../architecture/models/trust/HomelabOfflineCertificateAuthority.sysml)
+In SkyView, open [HomelabOfflineCertificateAuthority.sysml](../../../architecture/model/trust/HomelabOfflineCertificateAuthority.sysml)
 and select **Trust | Offline CA ceremony**.
 
 </details>

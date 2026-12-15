@@ -18,7 +18,7 @@ Applications keep their own release and recovery checks after the controller is 
 
 ## Expected outcome: scoped application GitOps
 
-[D-041](../../07-decisions/README.md#d-041) selects the [Flux and Spinnaker delivery route](../../../architecture/generated/software-delivery/TierOneDeliveryAuthority.svg). The [delivery reference model](../../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml) captures Argo CD as a separately qualified alternative for an explicitly selected scope. Transfer runtime ownership before it takes over the same resources.
+[D-041](../../07-decisions/README.md#d-041) selects the [Flux and Spinnaker delivery route](../../../architecture/generated/software-delivery/TierOneDeliveryAuthority.svg). The [delivery reference model](../../../architecture/model/software-delivery/HomelabDeliveryReferenceConfigurations.sysml) captures Argo CD as a separately qualified alternative for an explicitly selected scope. Transfer runtime ownership before it takes over the same resources.
 
 
 <a id="reference-expected-outcome-scoped-application-gitops"></a>
@@ -68,7 +68,7 @@ Cluster, ingress, Keycloak, TLS and Secrets already exist. No new cluster or Tie
 endpoint and Keycloak. The Helm release reads approved Git sources and syncs only into the local
 namespaces allowed by the `platform` AppProject. The default project has no approved source or
 destination. Application sync follows the scoped transfer of ownership and its own acceptance.
-In SkyView, open [ArgoCdApplicationRealization.sysml](../../../architecture/models/software-delivery/ArgoCdApplicationRealization.sysml)
+In SkyView, open [ArgoCdApplicationRealization.sysml](../../../architecture/model/software-delivery/ArgoCdApplicationRealization.sysml)
 and select **Tier 1 Delivery | Argo CD scoped application alternative**.
 
 **Prerequisites:** accepted Tier 1 cluster, reviewed controller release, TLS,

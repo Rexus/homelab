@@ -55,8 +55,8 @@ maintains the selected rule through the Proxmox API.
 
 [![Proposed placement of Lab, Services and Control KaaS on three Proxmox hosts](../../../architecture/generated/HomelabThreeHostPlacement.svg)](../../../architecture/generated/HomelabThreeHostPlacement.svg)
 
-**Design view:** *Figure: The Control voters occupy different physical hosts in the selected design. The procedure applies the Keep Separate rule to the existing guest identities.* [Selected placement model](../../../architecture/models/configurations/ThreeHostBaseline.sysml).
-In SkyView, open [HomelabPlacementViews.sysml](../../../architecture/models/views/HomelabPlacementViews.sysml)
+**Design view:** *Figure: The Control voters occupy different physical hosts in the selected design. The procedure applies the Keep Separate rule to the existing guest identities.* [Selected placement model](../../../architecture/model/configurations/ThreeHostBaseline.sysml).
+In SkyView, open [HomelabPlacementViews.sysml](../../../architecture/model/views/HomelabPlacementViews.sysml)
 and select **Homelab | Three-host placement — proposed solution**.
 
 </details>

@@ -136,6 +136,33 @@ variable "default_lxc_network_zone_key" {
   default     = "external_edge"
 }
 
+variable "cache_vm_defaults" {
+  description = "Optional cache hardware and tags inherited by members with omitted or null fields."
+  type = object({
+    size          = optional(string)
+    storage_class = optional(string)
+    tags          = optional(list(string))
+    # Keep this key visible to validation. Terraform discards undeclared object attributes.
+    full_clone = optional(bool)
+    extra_disks = optional(list(object({
+      interface     = string
+      size_gb       = number
+      storage_class = optional(string)
+      datastore_id  = optional(string)
+      iothread      = optional(bool)
+      discard       = optional(string)
+      ssd           = optional(bool)
+    })))
+  })
+  default  = {}
+  nullable = false
+
+  validation {
+    condition     = var.cache_vm_defaults.full_clone != false
+    error_message = "Cache VMs require independent full clones. Remove full_clone = false from cache_vm_defaults."
+  }
+}
+
 variable "vm_instances" {
   description = "VM hardware definitions keyed by logical Ansible inventory hostname."
   type = map(object({
@@ -180,6 +207,11 @@ variable "vm_instances" {
     tags             = optional(list(string))
   }))
   default = {}
+
+  validation {
+    condition     = alltrue([for vm in var.vm_instances : vm.full_clone])
+    error_message = "Cache VMs require independent full clones. Omit full_clone or set it to true for every cache member."
+  }
 }
 
 variable "lxc_instances" {

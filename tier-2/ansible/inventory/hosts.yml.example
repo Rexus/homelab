@@ -24,10 +24,11 @@ all:
         lb-2: {}
         lb-3: {}
     cache:
+      # Match Terraform and platform_host_ips. Inventory order sets VIP priority.
+      # For one member keep only cache-1. Additional peers need distinct addresses.
       hosts:
         cache-1: {}
         cache-2: {}
-        # Optional replica from the cache setup.
         # cache-3: {}
     lab:
       hosts:

@@ -83,7 +83,7 @@ under project control. Avoid new DSA, MD5 and SHA-1 signatures. [1][4][6]
 
 ## Apply the baseline
 
-The [native enrollment profile check](../../../../architecture/models/trust/HomelabCertificateEnrollment.sysml)
+The [native enrollment profile check](../../../../architecture/model/trust/HomelabCertificateEnrollment.sysml)
 distinguishes the root, issuer and leaf subject keys, the issued certificate signatures,
 and the subordinate CSR signature. Read effective values from the configuration owners
 and verify the actual public artifacts for the selected profile.

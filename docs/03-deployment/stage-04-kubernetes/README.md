@@ -57,8 +57,8 @@ No workers are active in this starter; application and add-on manifests are sepa
 
 [![Proposed placement of Lab, Services and Control KaaS on three Proxmox hosts](../../../architecture/generated/HomelabThreeHostPlacement.svg)](../../../architecture/generated/HomelabThreeHostPlacement.svg)
 
-**Design view:** *Figure: The proposed three-host design separates the Control voters across Proxmox hosts. The Stage 4 reference identifies the Talos guests and network used here.* [Selected placement model](../../../architecture/models/configurations/ThreeHostBaseline.sysml).
-In SkyView, open [HomelabPlacementViews.sysml](../../../architecture/models/views/HomelabPlacementViews.sysml)
+**Design view:** *Figure: The proposed three-host design separates the Control voters across Proxmox hosts. The Stage 4 reference identifies the Talos guests and network used here.* [Selected placement model](../../../architecture/model/configurations/ThreeHostBaseline.sysml).
+In SkyView, open [HomelabPlacementViews.sysml](../../../architecture/model/views/HomelabPlacementViews.sysml)
 and select **Homelab | Three-host placement — proposed solution**.
 
 </details>
@@ -70,7 +70,7 @@ and select **Homelab | Three-host placement — proposed solution**.
 its `scsi0` system disk, fresh EFI variables and vTPM state. VirtIO attaches to the Control network.
 Read the [signed installation procedure](procedures/secure-boot.md) for the approved ISO, installer,
 and the native boot and disk checks.*
-In SkyView, open [ControlKaasTalosReference.sysml](../../../architecture/models/platform/kubernetes/ControlKaasTalosReference.sysml)
+In SkyView, open [ControlKaasTalosReference.sysml](../../../architecture/model/platform/kubernetes/ControlKaasTalosReference.sysml)
 and select **Control KaaS | Signed Talos VM realization**.
 
 The starter maps `k8ctl-1`, `k8ctl-2`, and `k8ctl-3` to `pve01`, `pve02`, and `pve03` respectively.
@@ -345,7 +345,7 @@ CloudNativePG and Flux. The selected live block class accepts an externally mana
 uses the optional Ceph RBD CSI installation against an existing pool. Flux uses a pinned independent
 Git source and a SOPS-enabled Kustomization. The reference leaves the site class, pool, source and
 qualification evidence open.*
-In SkyView, open [ControlPlatformProductArchitecture.sysml](../../../architecture/models/platform/kubernetes/ControlPlatformProductArchitecture.sysml)
+In SkyView, open [ControlPlatformProductArchitecture.sysml](../../../architecture/model/platform/kubernetes/ControlPlatformProductArchitecture.sysml)
 and select **Control KaaS | Basic platform reference deployment**.
 
 Run from **`<prefix>-tier-0/`**, retaining the selected lifecycle's existing kubeconfig:
@@ -449,7 +449,7 @@ Each collector owns its node-local queue; collectors do not replicate queue cont
 **Design view:** Each selected Talos guest has a node-pinned collector for local records, queue and
 cursors. The collector sends authenticated RFC 5424 over TLS to the existing
 `log-1` receiver. This asynchronous forwarding provides no Control write receipt.
-In SkyView, open [ProtectedLogProducerRealization.sysml](../../../architecture/models/trust-and-evidence/ProtectedLogProducerRealization.sysml)
+In SkyView, open [ProtectedLogProducerRealization.sysml](../../../architecture/model/trust-and-evidence/ProtectedLogProducerRealization.sysml)
 and select **Protected logging | Control node collectors**.
 
 <details>
@@ -457,8 +457,8 @@ and select **Protected logging | Control node collectors**.
 
 [![Protected intake, retained records and asynchronous NAS checkpoints](../../../architecture/generated/trust-and-evidence/ProtectedLoggingReferencePath.svg)](../../../architecture/generated/trust-and-evidence/ProtectedLoggingReferencePath.svg)
 
-**Design view:** *Figure: The protected Tier 0 receiver owns retained originals. The node collection figure shows the per-node agents, cursors and endpoint configured in this step.* [Protected logging model](../../../architecture/models/trust-and-evidence/IndependentOperationsProductArchitecture.sysml).
-In SkyView, open [IndependentOperationsProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/IndependentOperationsProductArchitecture.sysml)
+**Design view:** *Figure: The protected Tier 0 receiver owns retained originals. The node collection figure shows the per-node agents, cursors and endpoint configured in this step.* [Protected logging model](../../../architecture/model/trust-and-evidence/IndependentOperationsProductArchitecture.sysml).
+In SkyView, open [IndependentOperationsProductArchitecture.sysml](../../../architecture/model/trust-and-evidence/IndependentOperationsProductArchitecture.sysml)
 and select **Protected logging | Retained reference path**.
 
 </details>

@@ -85,7 +85,7 @@ backup/restore before ordinary use.
 
 **Design view:** *Figure: GitLab in Services KaaS uses dedicated Gitaly, PostgreSQL and Redis VMs with existing scoped object
 storage and Keycloak OIDC. The dedicated GitLab VM is a separate placement option.*
-In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../architecture/model/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
 and select **Development | GitLab and external data services**.
 
 </details>
@@ -553,7 +553,7 @@ and cleanup after failure. Untrusted builds may require dedicated nodes or clust
 
 **Design view:** *Figure: Choose the Kubernetes job-pod profile or the Podman VM for general builds. The optional trusted
 Tier 0 runner uses a separate approved project and scoped credentials.*
-In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../architecture/model/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
 and select **Development | General CI and optional trusted infrastructure execution**.
 
 </details>
@@ -632,7 +632,7 @@ or secret values. Preserve this root's original state. Real job-token tests wait
 
 The [build execution view](../../../architecture/generated/software-delivery/BuildExecutionBoundaries.svg) shows the optional Tier 0 trusted runner, its retained source and credential boundaries, and independent recovery.
 
-The [native trusted-job behavior](../../../architecture/models/software-delivery/HomelabDeliveryReferenceBehavior.sysml) models protected job and credential decisions before execution.
+The [native trusted-job behavior](../../../architecture/model/software-delivery/HomelabDeliveryReferenceBehavior.sysml) models protected job and credential decisions before execution.
 
 <a id="figure-infrastructure-handover"></a>
 

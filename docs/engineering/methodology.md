@@ -20,7 +20,7 @@ The profile is a project working agreement, not a standardized SysML profile or 
 This is Homelab's systems engineering management plan (SEMP). It adapts the core, systems,
 infrastructure, native MBSE and verification practices reviewed in CodeOOf Engineering Principles
 v0.3.0 (signed tag verified on 2026-12-13 at `00e8e87bdd2d265d9790e28f9b98ab7fd9d8bdfb`).
-The working agreement, models, checks and review criteria live here. Contributors can use them
+The working agreement, model, checks and review criteria live here. Contributors can use them
 without installing the framework. Revisit this tailoring when scope, authority or risk changes.
 
 One person can fill several roles. Record who made each decision, what it covers and what could
@@ -44,8 +44,8 @@ subsystem. A child folder narrows responsibility. Shared providers keep one home
 | Order | What exists now | Next decision and completion check |
 | --- | --- | --- |
 | 1. System | The five entry files cover purpose, scenario, obligations, structure and capability roles. The review map addresses 13 overview paths. | Walk service use, delegated change and recovery with their owners. Agree the probes and windows for lower-tier independence. |
-| 2. Software Intake | Five product-neutral files cover goals, requirements, behavior, roles and verification. [The solution](../../architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml) selects a proxy pair and a later verification worker. | Keep working retrieval separate from later publication. Demonstrate permitted reuse, denial, authenticity, failed publication and recovery for the chosen implementation. |
-| 3. Shared infrastructure | Platform, networking and Kubernetes own reusable resources. The selected topology lives in [configurations](../../architecture/models/configurations/ThreeHostBaseline.sysml). | Trace each new VM from template through its own devices and services. Extend the runner address and database count checks to remaining consuming roots, resolved plans and site readback. |
+| 2. Software Intake | Five product-neutral files cover goals, requirements, behavior, roles and verification. [The solution](../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml) selects a proxy pair and a later verification worker. | Evaluate the [isolation cases](verification.md#software-intake-during-isolation) against the commissioned services. Review independent supply, failed publication and the conditions for resuming acquisition. |
+| 3. Shared infrastructure | Platform, networking and Kubernetes own reusable resources. The selected topology lives in [configurations](../../architecture/model/configurations/ThreeHostBaseline.sysml). | Trace each new VM from template through its own devices and services. Extend the runner address and database count checks to remaining consuming roots, resolved plans and site readback. |
 | 4. Other owners | Change, delivery, access, trust, independent operations and recovery already have native contracts and guide material. | Prioritize signing and startup dependencies, then protected writes, recovery and growth. Split a solution below its subsystem when its selection changes independently. Preserve IDs and review the affected guide before retiring a figure. |
 
 Keep the design, installation, development and operations paths pointed at those same parts.
@@ -63,7 +63,8 @@ model, implementation binding and verification route before expanding the invent
 2. Express the actor's goal and normal, failure and recovery scenarios. Record assumptions and questions.
 3. Identify the few obligations alternatives must preserve. Keep an observable subject, criterion and
    rationale for each requirement; goals and chosen products need not become requirements.
-4. Refine functions and logical responsibilities, select a product realization where evidence permits,
+4. [Trace the connected model](conventions.md#trace-the-connected-model) before adding definitions.
+   Refine functions and logical responsibilities, select a product realization where evidence permits,
    and connect those elements with native typed relationships. Examine alternatives and affected consumers.
 5. Define verification intent before implementation: setup, action, method and observable pass criterion.
    Define validation against the stakeholder need separately from verification against a requirement.
@@ -86,8 +87,8 @@ still says `v5.1.7`; that version label is retained. A documented local compatib
 its Percentage bounds assertion referential without changing the bounds or weakening validation.
 The release tag, commit, upstream and patched source hashes identify the adopted dependency. [1][2]
 
-The vendored [core library](../../architecture/models/libraries/sysmod/SYSMOD.sysml) and its required
-[process-reference dependency](../../architecture/models/libraries/sysmod/SYSMOD15288.sysml) are imported
+The vendored [core library](../../architecture/model/libraries/sysmod/SYSMOD.sysml) and its required
+[process-reference dependency](../../architecture/model/libraries/sysmod/SYSMOD15288.sysml) are imported
 together. The core supplies `Project`,
 `SystemContext`, `ExtendedStakeholder`, `ExtendedConcern`, `ExtendedRequirement` and `SystemUseCase`.
 Its project features connect brownfield, system idea, specification, functional, logical and product
@@ -132,7 +133,7 @@ unmodified. [2][5]
 | Concept | Keep problem, stakeholders, needs, brownfield, system idea and objectives discoverable in native model documentation. Separate desired state from source-observed state. | New stakeholders, purpose or boundary |
 | Specification | Use native use cases and behavior for scenarios. Reserve requirements for actual guardrails. Do not invent availability or security thresholds. | Accepted new obligation or failure scenario |
 | Architecture | Functional, logical and product concerns refine one connected design. Logical design is technology independent; product/solution design records selected deployable and tangible elements. | Responsibility, interface or realization change |
-| Decomposition | Start with the five system entry files. Keep deeper models together by accountable owner or cross-system concern. Use about five files per owner as a navigation target. Tiers and protection zones remain separate classifications. | Readability or independent ownership |
+| Decomposition | Start with the five system entry files. Group detailed packages by accountable owner or cross-system concern. Use about five files per owner as a navigation target. Tiers and protection zones remain separate classifications. | Readability or independent ownership |
 | Analysis | Add a native analysis case and reproducible calculation/simulation only to resolve a real question. No empty analysis packages. | Quantitative trade-off or dynamic behavior |
 | Verification | Keep planned verification cases separate from observed results. Native parsing checks model consistency, not live service behavior. | Requirement, tool or implementation change |
 | Validation | Review stakeholder scenarios and intended outcomes; runtime acceptance remains open until exercised in the declared environment. | Changed need or operational feedback |
@@ -165,12 +166,12 @@ catalogues do not substitute for assessing every applicable provision of the com
   request, capacity and usage records. The [scope guide](../08-reference/capabilities/01-background/README.md#where-this-repository-fits)
   identifies when a dedicated cloud control plane may be justified.
 - Apply [NIST SP 800-207](https://csrc.nist.gov/pubs/sp/800/207/final) to the resource being
-  requested. For [service access](../../architecture/models/service-access/HomelabServiceAccess.sysml),
+  requested. For [service access](../../architecture/model/service-access/HomelabServiceAccess.sysml),
   follow `HL-REQ-SERVICE-ACCESS` to `HL-VC-SERVICE-ACCESS`. Check the authorized path and
   rejection of unauthorized access even from an attached network.
 - Relate segmentation, least privilege and availability in
   [CIS Controls v8.1 safeguard 12.2](https://cas.docs.cisecurity.org/en/latest/source/Controls12/)
-  to [network admission](../../architecture/models/platform/HomelabNetworkPolicy.sysml).
+  to [network admission](../../architecture/model/platform/HomelabNetworkPolicy.sysml).
   Check `HL-REQ-NETWORK-ADMISSION` with `HL-VC-NETWORK-ADMISSION` and review independence
   on loss of a higher tier. Neither a VLAN nor a zone name grants permission.
 - [CIS safeguard 2.5](https://cas.docs.cisecurity.org/en/latest/source/Controls2/) concerns

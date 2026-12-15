@@ -7,7 +7,7 @@ from ipaddress import IPv4Address
 import json
 from pathlib import Path
 
-from selected_configurations import CONFIGURATION, HERE, ROOT, sha, snapshot
+from selected_configurations import CONFIGURATION, HERE, MODEL_ROOT, ROOT, sha, snapshot
 
 
 class Rejected(ValueError):
@@ -32,7 +32,7 @@ def valid_id(value):
 
 
 def current_model_sources():
-    return {path: sha(text.encode()) for path, text in snapshot(ROOT / "architecture/models").items()}
+    return {path: sha(text.encode()) for path, text in snapshot(MODEL_ROOT).items()}
 
 
 def checked_selection(receipt, sources, lock):

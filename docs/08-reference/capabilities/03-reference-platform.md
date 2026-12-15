@@ -25,7 +25,7 @@ services. Vertical placement identifies ownership, while foundational authoritie
 
 *Figure: The accepted three-host design places a member of each KaaS role on each Proxmox host.
 It shows the selected Control stateful members and volumes, and the proposed Ceph services.*
-In SkyView, open [HomelabPlacementViews.sysml](../../../architecture/models/views/HomelabPlacementViews.sysml)
+In SkyView, open [HomelabPlacementViews.sysml](../../../architecture/model/views/HomelabPlacementViews.sysml)
 and select **Homelab | Three-host placement — proposed solution**.
 
 </details>
@@ -37,7 +37,7 @@ and select **Homelab | Three-host placement — proposed solution**.
 
 *Figure: Platform, KaaS, and Ceph configuration parameters separate selected counts and per-host
 placement from the reusable eligibility predicates. Use this view when evaluating a different host count.*
-In SkyView, open [PlatformConfiguration.sysml](../../../architecture/models/platform/PlatformConfiguration.sysml)
+In SkyView, open [PlatformConfiguration.sysml](../../../architecture/model/platform/PlatformConfiguration.sysml)
 and select **Homelab | Reusable configuration design**.
 
 </details>

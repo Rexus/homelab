@@ -97,14 +97,14 @@ before marking this site's v1.0 Spinnaker path ready.
 
 ### Application and backup interfaces
 
-The [native backup behavior](../../../architecture/models/software-delivery/HomelabDeliveryReferenceBehavior.sysml) models the SQL/RDB export and independent NAS handoff.
+The [native backup behavior](../../../architecture/model/software-delivery/HomelabDeliveryReferenceBehavior.sysml) models the SQL/RDB export and independent NAS handoff.
 
 
 [![Spinnaker, MySQL, Redis and the independent NAS backup repository](../../../architecture/generated/software-delivery/SpinnakerRuntimeAndRecovery.svg)](../../../architecture/generated/software-delivery/SpinnakerRuntimeAndRecovery.svg)
 
 **Design view:** *Figure: Spinnaker uses separate MySQL and Redis state. Backup jobs export files to an existing
 independent NAS repository. Temporary staging is inside the workload's recovery boundary.*
-In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../architecture/model/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
 and select **Tier 1 Delivery | Spinnaker runtime and file recovery**.
 
 <a id="reference-application-and-backup-interfaces"></a>

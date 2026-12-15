@@ -29,7 +29,7 @@ settings and test them; tags alone are not access control. [1]
 [![The protected iac-1 guest, scoped job and secret paths, and an independent recovery workstation](../../../../architecture/generated/software-delivery/ProtectedInfrastructureRunner.svg)](../../../../architecture/generated/software-delivery/ProtectedInfrastructureRunner.svg)
 
 **Design view:** *Figure: The selected Tier 0 runner’s VirtIO NIC attaches to Host management through the tagged bridge selected in the Tier 0 starter. Its workspace uses the VM-owned `scsi0` copied from the approved template during a full clone. The approved job uses the scoped Vault interface. Its workspace takes the original bindings at the fenced handover. The separate workstation restores from independently retained inputs.*
-In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../../architecture/model/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
 and select **Development | Protected infrastructure runner and recovery**.
 The [clone provenance view](../../../../architecture/generated/service-access/PublicEdgeCloneProvenance.svg)
 illustrates how a full clone receives an independent boot disk from the template.

@@ -19,7 +19,7 @@ because this repository provisions Proxmox resources, not because bootstrap requ
 For the separate filesystem, the operator attaches a workspace disk as `scsi1` if one is missing.
 Both guest disks use selected live storage. The tools use the scoped Proxmox API over verified TLS.
 Encrypted recovery copies and keys stay outside the guest and its storage.
-In SkyView, open [HomelabFoundationReference.sysml](../../../../architecture/models/deployment/HomelabFoundationReference.sysml)
+In SkyView, open [HomelabFoundationReference.sysml](../../../../architecture/model/deployment/HomelabFoundationReference.sysml)
 and select **Foundation bootstrap | boot-1 guest realization**.
 
 <a id="reference-bootstrap-execution-host"></a>

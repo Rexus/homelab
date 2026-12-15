@@ -84,7 +84,7 @@ Keep the current single-target configuration until the selected routing IaC is i
 With a separately qualified sender integration, producers can use direct TLS peers. With a
 separately qualified VIP, producers retain `logs` and its DNS record identifies the VIP.
 The optional second receiver has separate keys and retained originals.*
-In SkyView, open [IndependentOperationsProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/IndependentOperationsProductArchitecture.sysml)
+In SkyView, open [IndependentOperationsProductArchitecture.sysml](../../../architecture/model/trust-and-evidence/IndependentOperationsProductArchitecture.sysml)
 and select **Protected logging | Receiver and routing choices**.
 
 ### 3a. Sender-based redundancy

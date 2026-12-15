@@ -81,7 +81,7 @@ The chart supplies no Dragonfly deployment or independent backup service.
 
 **Design view:** *Figure: Approved OCI clients reach Harbor over private HTTPS. The chart retains PostgreSQL and Redis state
 and serves registry routes separately from its core and portal routes.*
-In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../../architecture/model/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
 and select **Tier 1 Delivery | Independent Harbor registry**.
 
 </details>

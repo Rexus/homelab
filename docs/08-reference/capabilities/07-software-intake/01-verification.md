@@ -26,7 +26,7 @@ recovery supply below its connected consumer.*
 
 *Figure: The optional Stage 2 publisher has a gated worker, private staging and an HTTPS publication
 surface for the selected reader.*
-In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../../architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
 and select **Stage 2 | Verified software publication**.
 
 </details>
@@ -94,7 +94,7 @@ flowchart LR
 cannot replace the last accepted version.*
 
 Read this gate from candidate to publication. The
-[native worker contract](../../../../architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+[native worker contract](../../../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
 keeps the assessment attached to the same sealed bytes. The flowchart records acceptance
 and refusal ordering alongside the structural view. Rejection or an incomplete check takes the hold path rather than
 making a partial release visible. The vulnerability-assessment extension is not

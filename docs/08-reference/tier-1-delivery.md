@@ -33,21 +33,21 @@ This is a selected technical view, not a live deployment inventory or acceptance
 verified HTTPS. The authority in `delivery-promotion-authority` holds the Git write and signing
 credentials and publishes only the approved application revision. Tier 1 Flux reads that revision.
 The ownership figure above also shows independent platform bootstrap and recovery.*
-In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../architecture/model/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
 and select **Tier 1 Delivery | Promotion credential boundary**.
 
 [![Services KaaS | Promotion workload ownership](../../architecture/generated/software-delivery/kubernetes/ServicesPromotionWorkloadOwnership.svg)](../../architecture/generated/software-delivery/kubernetes/ServicesPromotionWorkloadOwnership.svg)
 
 *The Services cluster scopes the Orca, promotion-job and writer resources in their actual namespaces.
 Deployments manage ReplicaSets, while each Job or ReplicaSet owns its Pods. The Service selects endpoints.*
-In SkyView, open [ServicesWorkloadArchitecture.sysml](../../architecture/models/software-delivery/kubernetes/ServicesWorkloadArchitecture.sysml)
+In SkyView, open [ServicesWorkloadArchitecture.sysml](../../architecture/model/software-delivery/kubernetes/ServicesWorkloadArchitecture.sysml)
 and select **Services KaaS | Promotion workload ownership**.
 
 [![Services KaaS | Promotion network dependencies](../../architecture/generated/software-delivery/kubernetes/ServicesPromotionNetworkDependencies.svg)](../../architecture/generated/software-delivery/kubernetes/ServicesPromotionNetworkDependencies.svg)
 
 *Orca uses Clouddriver to submit scoped Kubernetes Jobs. The job Pods reach the isolated authority over
 HTTPS. The authority separately uses the Kubernetes API for TokenReview.*
-In SkyView, open [ServicesWorkloadArchitecture.sysml](../../architecture/models/software-delivery/kubernetes/ServicesWorkloadArchitecture.sysml)
+In SkyView, open [ServicesWorkloadArchitecture.sysml](../../architecture/model/software-delivery/kubernetes/ServicesWorkloadArchitecture.sysml)
 and select **Services KaaS | Promotion network dependencies**.
 
 
@@ -58,7 +58,7 @@ and select **Services KaaS | Promotion network dependencies**.
 
 *Figure: Tier 1 Flux reads the bootstrap, platform and accepted application revisions. Spinnaker requests
 promotion and the scoped writer advances application Git. Tier 0 retains separate Flux.*
-In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../architecture/model/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
 and select **Tier 1 Delivery | Flux and Spinnaker authority**.
 
 </details>

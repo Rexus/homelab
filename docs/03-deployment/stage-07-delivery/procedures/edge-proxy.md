@@ -14,8 +14,8 @@ when the website needs a new pool.
 
 **Design view:** One configured listener VIP reaches an approved origin through the HAProxy/Keepalived
 pool. The deployment figure below describes the full configured VIP set and
-its placement assumptions. [SysML source](../../../../architecture/models/service-access/HomelabAccessProductArchitecture.sysml).
-In SkyView, open [HomelabAccessProductArchitecture.sysml](../../../../architecture/models/service-access/HomelabAccessProductArchitecture.sysml)
+its placement assumptions. [SysML source](../../../../architecture/model/service-access/HomelabAccessProductArchitecture.sysml).
+In SkyView, open [HomelabAccessProductArchitecture.sysml](../../../../architecture/model/service-access/HomelabAccessProductArchitecture.sysml)
 and select **Public Edge Reference Deployment**.
 
 
@@ -70,7 +70,7 @@ The drawn client/backend traffic exists only after reviewed listener, TLS and fi
 [![A public edge guest with its Linux services, one network attachment, disk and Proxmox backing](../../../../architecture/generated/service-access/PublicEdgeGuestRealization.svg)](../../../../architecture/generated/service-access/PublicEdgeGuestRealization.svg)
 
 **Design view:** *Figure: HAProxy and Keepalived run inside each example Linux VM. A single VirtIO NIC attaches to `external_edge`. The `scsi0` system disk and fresh vTPM state use the local VM-image datastore. The site still selects the host, backing devices, approved clone source, application listener and origin.*
-In SkyView, open [HomelabAccessProductArchitecture.sysml](../../../../architecture/models/service-access/HomelabAccessProductArchitecture.sysml)
+In SkyView, open [HomelabAccessProductArchitecture.sysml](../../../../architecture/model/service-access/HomelabAccessProductArchitecture.sysml)
 and select **Public Edge | Load-balancer guest and platform backing**.
 
 The example disk size follows the [Edge capacity binding](../../../engineering/implementation-binding.md#edge-boot-disk).
@@ -78,13 +78,13 @@ The example disk size follows the [Edge capacity binding](../../../engineering/i
 [![Approved Linux template boot image and virtual hardware defaults linked to the cloned guest](../../../../architecture/generated/service-access/PublicEdgeCloneProvenance.svg)](../../../../architecture/generated/service-access/PublicEdgeCloneProvenance.svg)
 
 **Design view:** *Figure: The guest OS boots from its own `scsi0`, copied from the stopped template's `scsi0`. The template disk holds the approved Enterprise Linux image. The template supplies the first VirtIO NIC and CloudInit device defaults. The guest detail shows where the clone runs and how it attaches to storage and the network.*
-In SkyView, open [HomelabAccessProductArchitecture.sysml](../../../../architecture/models/service-access/HomelabAccessProductArchitecture.sysml)
+In SkyView, open [HomelabAccessProductArchitecture.sysml](../../../../architecture/model/service-access/HomelabAccessProductArchitecture.sysml)
 and select **Public Edge | Approved template and cloned guest**.
 
 [![Approved Enterprise Linux template disk, OS contents and the QEMU guest-agent package](../../../../architecture/generated/service-access/PublicEdgeTemplateContents.svg)](../../../../architecture/generated/service-access/PublicEdgeTemplateContents.svg)
 
 **Design view:** *Figure: The stopped Proxmox template holds the approved Enterprise Linux image. The QEMU guest-agent package belongs to that selected OS image. The running guest service and its Proxmox channel are shown in the guest detail.*
-In SkyView, open [HomelabAccessProductArchitecture.sysml](../../../../architecture/models/service-access/HomelabAccessProductArchitecture.sysml)
+In SkyView, open [HomelabAccessProductArchitecture.sysml](../../../../architecture/model/service-access/HomelabAccessProductArchitecture.sysml)
 and select **Public Edge | Approved Linux template contents**.
 
 **Working repository:** `<prefix>-tier-2` (source: `tier-2/`).

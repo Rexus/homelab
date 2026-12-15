@@ -1,7 +1,7 @@
 # Homelab engineering instructions
 
 This is the repository's working contract for people and agents. Start at [README](README.md),
-then the [architecture entry](architecture/README.md) and the affected native model.
+then the [architecture entry](architecture/README.md) and the affected part of the native model.
 Personal instructions supplied by the user still apply. `.ai/` retains supporting context;
 this file owns the project workflow when older notes disagree.
 
@@ -22,7 +22,10 @@ Use the [Homelab engineering plan](docs/engineering/methodology.md#engineering-p
 project's own responsibilities, change paths and acceptance criteria. All working rules and
 checks are available in this repository. No external engineering framework checkout is needed.
 
-1. Select the affected scenario/concern and boundary; read its `.sysml`, implementation and consumers.
+1. Select the affected scenario and boundary. Read the relevant model elements, implementation and consumers.
+   Before adding a declaration, [trace the connected model](docs/engineering/conventions.md#trace-the-connected-model)
+   from the project root. Find existing definitions, shared occurrences and indirect providers across
+   owners. Import or qualify their names and use the appropriate native relationships.
 2. Record whether each statement is accepted to-be intent, as-is repository observation, assumption,
    unknown or measured evidence. Repository code does not establish a deployed site.
 3. Reconstruct the affected whole-system story from the retained capability guides, old Git sources
@@ -31,7 +34,7 @@ checks are available in this repository. No external engineering framework check
    Model behavior and roles before choosing products. Add requirements for actual accepted
    obligations, not every function or box.
 4. Propose/edit the design in SkyView using the repository model and saved layout. Native `.sysml`
-   in `architecture/models/` owns semantic meaning; SkyView is the design tool and projection.
+   in `architecture/model/` owns semantic meaning; SkyView is the design tool and projection.
    Reconcile exported proposals with their Git baseline before replacing authoritative sources.
 5. Walk each changed path from System Overall through the need, scenario, obligation and
    behavior to its selected realization, resource providers and physical or site boundary. Walk
@@ -42,7 +45,9 @@ checks are available in this repository. No external engineering framework check
    and retained state separately from steady-state operation. Repair the native link and update
    its affected owners and bindings.
 6. Validate the entire model and imports with the pinned native parser. Review typing, subjects,
-   direction and meaning. Rendering or text matching cannot substitute for native validation.
+   direction and meaning. Trace every changed selection back to the system root and check all
+   affected uses of each shared definition or provider. Record any broken path at its owner.
+   Rendering or text matching cannot substitute for native validation.
 7. Regenerate selected views with the pinned SkyView CLI. Check stale output, semantic selection,
    layout and the actual reader path. Try the overview-to-detail route in SkyView when available.
    Compare any replacement to its existing guide figure. Run affected implementation checks
@@ -53,7 +58,7 @@ checks are available in this repository. No external engineering framework check
 Use [methodology](docs/engineering/methodology.md), [conventions](docs/engineering/conventions.md),
 [verification](docs/engineering/verification.md), [bindings](docs/engineering/implementation-binding.md)
 and [publication](docs/engineering/publication.md). Record material decisions and review triggers there
-or in the owning model's native documentation; do not rely on chat history.
+or in the owning element's native documentation. Do not rely on chat history.
 
 ## Language, method and ownership
 
@@ -65,8 +70,8 @@ or in the owning model's native documentation; do not rely on chat history.
   definitions. Drive native collection multiplicities from count parameters; express admissible
   placement, quorum and failure bounds as native constraints. Use explicit variants for structural
   choices. Follow [reusable modeling](docs/engineering/conventions.md#reusable-definitions-and-baseline-configuration).
-  The selected [three-host configuration](architecture/models/configurations/ThreeHostBaseline.sysml)
-  refines the reusable [platform contracts](architecture/models/platform/PlatformConfiguration.sysml);
+  The selected [three-host configuration](architecture/model/configurations/ThreeHostBaseline.sysml)
+  refines the reusable [platform contracts](architecture/model/platform/PlatformConfiguration.sysml);
   a different topology gets its own selection rather than edits to the three-host baseline slots.
   Keep host, voter, worker, disk and replica counts independent. Check the accepted baseline,
   a materially different eligible case and an ineligible boundary. Put product input limits
@@ -74,8 +79,12 @@ or in the owning model's native documentation; do not rely on chat history.
 - SYSMOD v5 is a tailored method/library, not an assurance certificate. Use the pinned release;
   preserve its license and attribution. Follow the engineering profile's explicit omissions.
   Claim alignment with lifecycle/architecture/requirements standards only to the documented scope.
-- Start at `architecture/models/HomelabProject.sysml` and System Overall. Keep the five
-  system entry files together under `architecture/models/`. They are `HomelabProject.sysml`,
+- Homelab has **one connected system model**. Its packages divide responsibility, its files
+  organize the source and its views select what to show. A chain of meaningful relationships
+  through intermediate elements is sufficient for traceability. Add a direct link to the root
+  only when it expresses an independent engineering fact.
+- Start at `architecture/model/HomelabProject.sysml` and System Overall. Keep the five
+  system entry files together under `architecture/model/`. They are `HomelabProject.sysml`,
   `HomelabConcept.sysml`, `HomelabSystemSpecification.sysml`, `HomelabLogicalArchitecture.sysml`,
   and `HomelabCapabilityArchitecture.sysml`.
 - Group a subsystem's related requirements, behavior, design and verification under its owner.
@@ -83,7 +92,7 @@ or in the owning model's native documentation; do not rely on chat history.
   Aim for about five source files per owner as a navigation target. Keep a larger set together when
   it answers one coherent engineering scope. Split when responsibility or review scope warrants it.
   Keep native viewpoint definitions and placement projections under `views/`.
-- Put shared contracts and providers in their owning model. Connect subsystem contributions to
+- Put shared contracts and providers in their owning package. Connect subsystem contributions to
   system requirements and verification with typed native relationships and stable identifiers.
   Keep cross-owner system baselines in `configurations/` and vendored native libraries in `libraries/`.
 - Keep every selected System Overall part on the [connected review map](docs/engineering/connected-architecture.md).
@@ -145,7 +154,7 @@ or in the owning model's native documentation; do not rely on chat history.
   Update all references, view inputs, procedures that link to the model and automated checks.
 - Use SkyView's standard saved-view files to select and arrange those native identities. Keep the
   versioned selections under `scripts/skyview/`. The repo-root review ZIP places editable copies
-  beside their owning models. Preserve existing layouts and use default colours.
+  beside their native source files. Preserve existing layouts and use default colours.
 - Publish SVGs and the manifest under `architecture/generated/` and link to them from guides.
   Embed the matching SkyView SVG beside the result or step it explains. Every SkyView caption
   explains the figure, links the exact rendering `.sysml` file, and names the saved view recorded
@@ -156,14 +165,14 @@ or in the owning model's native documentation; do not rely on chat history.
   renderer cannot preserve the required sequence, data plot or visual boundaries, keep the
   original diagram visible and record which native view or renderer feature is still needed.
   Organize new subsystem outputs by owner. Keep a single authoritative model and regenerate its
-  outputs. The review ZIP preserves repository paths and limits native inputs to `architecture/models/`.
+  outputs. The review ZIP preserves repository paths and limits native inputs to `architecture/model/`.
 - Reconcile replaced architecture figures against the [historical figure register](docs/engineering/legacy-migration.md#november-27-figure-coverage).
   Compare the rendered replacement with the original reader's question, named parts, key paths,
   reading order and links. Keep reusable roles in logical views and name source-backed selected products
   and resource choices in deployment views. Record the owning SysML identities, saved view and
   verified scope. A related structural view can accompany an original sequence or deployment
   figure. Treat it as a successor only after the actual rendered view meets the original purpose.
-  Link reference analyses and operating procedures from their owning model or case and leave
+  Link reference analyses and operating procedures from their owning element or case and leave
   measurement evidence with its source.
 - Isolate renderer workarounds in typed native view references bound to the existing occurrences.
   Preserve general model semantics, accepted baseline identities and guarantees; never clone an
@@ -189,6 +198,12 @@ or in the owning model's native documentation; do not rely on chat history.
 - Reuse the collection and member type across these views. Use variants for design choices such as
   tagged bridge versus prepared SDN VNet. Keep named baseline roles available for allocation,
   fault scenarios and operator steps that depend on the identity of a particular member.
+- Derive common failure obligations once from the system scenario. Apply them to each selected
+  service with a justified design assertion and service-specific checks. Separate a supported
+  standalone selection from a redundant deployment. Name the failure unit and re-evaluate
+  remaining protection after a loss. Follow [failure scope and restoration](docs/engineering/conventions.md#failure-scope-and-restoration).
+  Every failure requires a restoration plan with an accountable owner and SLA-defined timing.
+  Record return of service and requalification of the selected protection separately.
 - For Kubernetes, follow [API scope and runtime](docs/engineering/conventions.md#kubernetes-api-scope-and-runtime).
   Keep logical service realization, API scope, controller ownership, Service selection and
   Pod scheduling separate. Trace workload objects from their selected cluster and applicable

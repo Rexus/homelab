@@ -43,6 +43,22 @@ Configure and deploy through [Stage 1, Steps 2 to 5](../03-deployment/stage-01-s
 
 ## Service shape
 
+The [Stage 1 example](../../tier-2/terraform/deployments/cache/terraform.tfvars.example)
+sets the group's network through `default_vm_network_zone_key`. Each member can override
+it with its own `network_zone_key`. The optional `cache_vm_defaults` shares size, storage
+class, tags and extra disks. A member can override these fields. A list replaces the
+whole default list. Retain the stable key, VMID, required OS disk size and explicit TPM
+choice for each guest. Existing deployments with individual settings can keep them.
+
+Give the VIP and every member a different static address. The
+[shared template](../../shared/ansible/roles/shared/templates/keepalived.conf.j2)
+uses inventory order to calculate `base - index × step`, starting at index zero.
+With the example base 110 and step 10, the eleventh priority is 10 and the twelfth
+would be zero. Select a positive step and keep every result within 1–254.
+The [preflight](../../tier-2/ansible/roles/cache_proxy/tasks/preflight.yml) checks the
+group before installation. One guest has no unicast peers. Only groups with multiple
+members can exercise takeover.
+
 | Component | Contract |
 | --- | --- |
 | Squid | Explicit repository proxy on `cache_squid_http_port`; scoped clients and source hostnames |
@@ -85,7 +101,7 @@ Shrinking is not automated.
 
 | Setting | Purpose |
 | --- | --- |
-| `vm_instances.<cache>.extra_disks[*].size_gb` | Attached Proxmox data-disk capacity |
+| `cache_vm_defaults.extra_disks[*].size_gb` or `vm_instances.<cache>.extra_disks[*].size_gb` | Attached Proxmox data-disk capacity on each guest |
 | `cache_squid_data_device` | Guest device selected for the cache filesystem |
 | `cache_squid_data_uuid` | Optional expected UUID for an existing cache filesystem |
 | `cache_squid_cache_dir` | Persistent mount and Squid cache directory |

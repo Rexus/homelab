@@ -35,7 +35,7 @@ keeps its existing ownership with either Tier 1 profile.
 
 **IaC / Integration:** *Figure: Grafana, OpenSearch Dashboards and Netdata each have a separate authorization scope and
 backend. Grafana keeps its own database.*
-In SkyView, open [ObservabilityProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/ObservabilityProductArchitecture.sysml)
+In SkyView, open [ObservabilityProductArchitecture.sysml](../../../architecture/model/trust-and-evidence/ObservabilityProductArchitecture.sysml)
 and select **Observability | Authorized readers**.
 
 </details>
@@ -82,7 +82,7 @@ It also installs two Netdata parents on `otel-1/2` and children on the five metr
 [![Seven Tier 1 observability guests with their own runtime services and local data disks](../../../architecture/generated/trust-and-evidence/ObservabilityDedicatedVms.svg)](../../../architecture/generated/trust-and-evidence/ObservabilityDedicatedVms.svg)
 
 **Design view:** *Figure: In the dedicated Proxmox profile, the two otel guests host signal and query services, and two metrics and three search guests host the backends. Each guest owns a separate scsi1 data disk. Grafana and its local SQLite state have one selected owner. The virtual disks consume Proxmox local storage.*
-In SkyView, open [ObservabilityVmRealization.sysml](../../../architecture/models/trust-and-evidence/ObservabilityVmRealization.sysml)
+In SkyView, open [ObservabilityVmRealization.sysml](../../../architecture/model/trust-and-evidence/ObservabilityVmRealization.sysml)
 and select **Dedicated observability VMs | Runtime and local state**.
 
 <a id="reference-how-are-dedicated-vms-reconciled"></a>
@@ -125,7 +125,7 @@ The single Grafana/SQLite instance on `otel-1` and per-store metrics copies reta
 [![Both observability gateways write to both metrics stores and can index through all search members](../../../architecture/generated/trust-and-evidence/ObservabilityDedicatedDelivery.svg)](../../../architecture/generated/trust-and-evidence/ObservabilityDedicatedDelivery.svg)
 
 **Design view:** *Figure: Each gateway writes metrics to both stores. It can submit scoped log and trace output through any of the three configured endpoints of one OpenSearch cluster. Delivery, consistency and recovery checks still apply to the queues and stores.*
-In SkyView, open [ObservabilityVmRealization.sysml](../../../architecture/models/trust-and-evidence/ObservabilityVmRealization.sysml)
+In SkyView, open [ObservabilityVmRealization.sysml](../../../architecture/model/trust-and-evidence/ObservabilityVmRealization.sysml)
 and select **Dedicated observability VMs | Metrics and search delivery**.
 
 Review the existing VM inputs and private file; keep `observability_vm_search_bootstrap: false`
@@ -223,7 +223,7 @@ The model-derived [approved signal paths](../../../architecture/generated/trust-
 
 *Figure: Approved producers send scoped telemetry to the gateways. Metric samples reach both stores;
 logs and traces pass through Data Prepper to OpenSearch.*
-In SkyView, open [ObservabilityProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/ObservabilityProductArchitecture.sysml)
+In SkyView, open [ObservabilityProductArchitecture.sysml](../../../architecture/model/trust-and-evidence/ObservabilityProductArchitecture.sysml)
 and select **Observability | Approved signal paths**.
 
 ### Signal ingestion
@@ -299,7 +299,7 @@ flowchart LR
 [![Dashboards queries OpenSearch through its scoped read path](../../../architecture/generated/trust-and-evidence/ObservabilityLogAndTraceQueries.svg)](../../../architecture/generated/trust-and-evidence/ObservabilityLogAndTraceQueries.svg)
 
 **Figure.** Dashboards queries approved OpenSearch indices. This scoped read path is separate from ingestion.
-In SkyView, open [ObservabilityProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/ObservabilityProductArchitecture.sysml)
+In SkyView, open [ObservabilityProductArchitecture.sysml](../../../architecture/model/trust-and-evidence/ObservabilityProductArchitecture.sysml)
 and select **Observability | Log and trace queries**.
 
 ### Diagnostic metric export
@@ -337,5 +337,5 @@ their ordered destination list. The parents peer-stream using a distinct credent
 When enabled, the bridge scrapes one approved parent, shown as the default netdata-1,
 and forwards the allowlist to otel-gateway. Its independent queues write to metrics-1
 and metrics-2. Each parent keeps its own short-term diagnostic history.
-In SkyView, open [KubernetesDiagnosticRealization.sysml](../../../architecture/models/trust-and-evidence/KubernetesDiagnosticRealization.sysml)
+In SkyView, open [KubernetesDiagnosticRealization.sysml](../../../architecture/model/trust-and-evidence/KubernetesDiagnosticRealization.sysml)
 and select **Observability | Kubernetes diagnostic metric export**.

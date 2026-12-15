@@ -67,7 +67,7 @@ hosts; its offline custody sits outside every connected runtime.*
 [![Proposed placement of Lab, Services and Control KaaS on three Proxmox hosts](../../../../architecture/generated/HomelabThreeHostPlacement.svg)](../../../../architecture/generated/HomelabThreeHostPlacement.svg)
 
 *Figure: Independent Lab, Services and Control KaaS members consume shared Proxmox capacity. The cluster reference describes control-plane, worker and add-on roles.*
-In SkyView, open [HomelabPlacementViews.sysml](../../../../architecture/models/views/HomelabPlacementViews.sysml)
+In SkyView, open [HomelabPlacementViews.sysml](../../../../architecture/model/views/HomelabPlacementViews.sysml)
 and select **Homelab | Three-host placement — proposed solution**.
 
 </details>

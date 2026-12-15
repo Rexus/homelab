@@ -9,7 +9,7 @@ service or its login path is unavailable.
 
 ![Secret access and independent recovery](../../diagrams/secrets-context.svg)
 
-The [SysML secret access contract](../../../../architecture/models/trust/HomelabSecretAccess.sysml) covers request authorization and denial. The model-derived [authorized restore inputs](../../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg) show independent input custody and the approved recovery writer.
+The [SysML secret access contract](../../../../architecture/model/trust/HomelabSecretAccess.sysml) covers request authorization and denial. The model-derived [authorized restore inputs](../../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg) show independent input custody and the approved recovery writer.
 
 <details>
 <summary>SkyView design view</summary>
@@ -17,7 +17,7 @@ The [SysML secret access contract](../../../../architecture/models/trust/Homelab
 [![Approved recovery writer, isolated restore target and separately held recovery inputs](../../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg)](../../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg)
 
 *Figure: Authorized recovery requires a qualified independent copy, an isolated destination, the approved writer and separately held inputs.*
-In SkyView, open [RecoveryAccessArchitecture.sysml](../../../../architecture/models/resilience/RecoveryAccessArchitecture.sysml)
+In SkyView, open [RecoveryAccessArchitecture.sysml](../../../../architecture/model/resilience/RecoveryAccessArchitecture.sysml)
 and select **Recovery | Authorized restore inputs**.
 
 </details>
@@ -36,7 +36,7 @@ action also models denial and access audit. The Control KaaS Vault design keeps 
 claims, with one member shown here. Configured stdout audit is forwarded to the independent protected receiver.
 Audit-required persistent writes wait for a separate durable receipt. The approved recovery writer combines a
 compatible retained copy with independent custody inputs for isolated restore.*
-In SkyView, open [HomelabSecretAccess.sysml](../../../../architecture/models/trust/HomelabSecretAccess.sysml)
+In SkyView, open [HomelabSecretAccess.sysml](../../../../architecture/model/trust/HomelabSecretAccess.sysml)
 and select **Trust | Scoped secret access and independent recovery**.
 
 </details>

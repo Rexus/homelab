@@ -50,7 +50,7 @@ not physical hosting; the SSH arrow reaches the hosts, while console recovery re
 SSH identity to contact each registered Proxmox host and run Ansible tasks through
 remote Python. The existing independent console is used to authorize the public key
 and check the host fingerprint. The task request and host result use the same SSH session.
-In SkyView, open [ProxmoxHostManagementReference.sysml](../../../architecture/models/deployment/ProxmoxHostManagementReference.sysml)
+In SkyView, open [ProxmoxHostManagementReference.sysml](../../../architecture/model/deployment/ProxmoxHostManagementReference.sysml)
 and select **Shared platform | Direct Proxmox host management**.
 
 **Owner:** `<prefix>-tier-0`; [inventory](../../../tier-0/ansible/inventory/hosts.yml.example),

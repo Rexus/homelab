@@ -55,7 +55,7 @@ are ordered recovery actions, rather than deployed resources.*
 
 *Figure: The approved tier writer needs a compatible independent copy and separately custodied inputs
 to restore the isolated target.*
-In SkyView, open [RecoveryAccessArchitecture.sysml](../../../../architecture/models/resilience/RecoveryAccessArchitecture.sysml)
+In SkyView, open [RecoveryAccessArchitecture.sysml](../../../../architecture/model/resilience/RecoveryAccessArchitecture.sysml)
 and select **Recovery | Authorized restore inputs**.
 
 [![Six ordered manual recovery checkpoints from independent access to a proven new backup](../../../../architecture/generated/resilience/PlatformCompleteHostLossRecovery.svg)](../../../../architecture/generated/resilience/PlatformCompleteHostLossRecovery.svg)
@@ -63,7 +63,7 @@ and select **Recovery | Authorized restore inputs**.
 *Figure. After complete host loss, qualify a replacement foundation, restore original records and
 early dependencies, then recover the selected tiers in order. Compare actual state before resuming
 the approved writer for each scope and prove a new backup through an isolated restore.*
-In SkyView, open [RecoveryAccessArchitecture.sysml](../../../../architecture/models/resilience/RecoveryAccessArchitecture.sysml)
+In SkyView, open [RecoveryAccessArchitecture.sysml](../../../../architecture/model/resilience/RecoveryAccessArchitecture.sysml)
 and select **Recovery | Complete host loss**.
 
 </details>

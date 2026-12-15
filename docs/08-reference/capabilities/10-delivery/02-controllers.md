@@ -63,7 +63,7 @@ Tier 0 retains independent reconciliation and recovery. The boxes are logical ro
 Spinnaker requests promotion and the separate promotion authority advances only the approved application
 revision. Services Flux reads approved intent and reconciles its own scope. Tier 2 integration requires
 separate authorization.*
-In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../../architecture/model/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
 and select **Delivery | Independent reconciliation and release scope**.
 
 ## Contents

@@ -50,7 +50,7 @@ to a separate NAS claim. Live database volumes stay on Proxmox/Ceph block storag
 [![Keycloak PostgreSQL backup to a backup-only NAS claim apart from live database block storage](../../../../architecture/generated/control-services/KeycloakFilesBackup.svg)](../../../../architecture/generated/control-services/KeycloakFilesBackup.svg)
 
 **Design view:** *Figure: The file-mode job reads Keycloak’s existing PostgreSQL database over scoped mTLS and writes verified complete sets through the backup-only NFS claim. Live data stays on block storage. For recovery the approved writer selects one complete verified backup set and qualifies an isolated target.*
-In SkyView, open [ControlApplicationsReference.sysml](../../../../architecture/models/control-services/ControlApplicationsReference.sysml)
+In SkyView, open [ControlApplicationsReference.sysml](../../../../architecture/model/control-services/ControlApplicationsReference.sysml)
 and select **Control | Keycloak database file backup**.
 
 **IaC + commissioned storage:** Tier 0 [product inputs](../../../../tier-0/ansible/group_vars/control_applications.yml.example)

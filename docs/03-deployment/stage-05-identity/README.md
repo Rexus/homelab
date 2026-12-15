@@ -12,8 +12,8 @@ FreeIPA on dedicated VMs; the accepted Tier 0 Kubernetes platform hosts the iden
 [![Identity Reference Deployment](../../../architecture/generated/control-services/IdentityReferenceDeployment.svg)](../../../architecture/generated/control-services/IdentityReferenceDeployment.svg)
 
 **Design view:** FreeIPA directory members support the Control KaaS sign-in path.
-The deployment figure below identifies the existing issuer on its own network. [SysML source](../../../architecture/models/control-services/IdentityProductArchitecture.sysml).
-In SkyView, open [IdentityProductArchitecture.sysml](../../../architecture/models/control-services/IdentityProductArchitecture.sysml)
+The deployment figure below identifies the existing issuer on its own network. [SysML source](../../../architecture/model/control-services/IdentityProductArchitecture.sysml).
+In SkyView, open [IdentityProductArchitecture.sysml](../../../architecture/model/control-services/IdentityProductArchitecture.sysml)
 and select **Identity Reference Deployment**.
 
 
@@ -151,7 +151,7 @@ OS and placement, without realm installation or changes to the existing issuer.
 [![idm-1 and idm-2 with separate guest OS disks, vTPM state and the Directory network](../../../architecture/generated/control-services/IdentityGuestRealization.svg)](../../../architecture/generated/control-services/IdentityGuestRealization.svg)
 
 **Design view:** *Figure: The Enterprise Linux FreeIPA primary and CA replica each own an OS disk and vTPM. Both attach to the same Directory authority network and use Proxmox and local disk providers. Verify the approved template, physical placement and datastore when commissioning.*
-In SkyView, open [HomelabLogicalArchitecture.sysml](../../../architecture/models/HomelabLogicalArchitecture.sysml)
+In SkyView, open [HomelabLogicalArchitecture.sysml](../../../architecture/model/HomelabLogicalArchitecture.sysml)
 and select **Identity | Dedicated FreeIPA guests**.
 
 ## Step 4: Connect the new directory hosts to protected logging

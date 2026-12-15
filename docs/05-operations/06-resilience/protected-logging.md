@@ -22,7 +22,7 @@ The producer aggregate retains each source's tier ownership; the outer box scope
 
 **IaC / Manual:** *Figure: Enrolled sources submit authenticated records to log-1. Completed checkpoints move
 asynchronously to the qualified NAS.*
-In SkyView, open [IndependentOperationsProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/IndependentOperationsProductArchitecture.sysml)
+In SkyView, open [IndependentOperationsProductArchitecture.sysml](../../../architecture/model/trust-and-evidence/IndependentOperationsProductArchitecture.sysml)
 and select **Protected logging | Retained reference path**.
 
 </details>
@@ -101,7 +101,7 @@ can suppress its success ping without discarding the checkpoint. A separate reco
 verifies the read-only source, creates the encrypted backup and checks the repository
 before reporting its own success. An external watchdog tracks the two deadlines.
 NAS snapshots, restored evidence and Control write acknowledgments have separate checks.
-In SkyView, open [ProtectedLoggingJobHealth.sysml](../../../architecture/models/trust-and-evidence/ProtectedLoggingJobHealth.sysml)
+In SkyView, open [ProtectedLoggingJobHealth.sysml](../../../architecture/model/trust-and-evidence/ProtectedLoggingJobHealth.sysml)
 and select **Protected logging | Checkpoint and backup health**.
 
 1. On the receiver, inspect the dedicated service and archive timer; the OS logger is separate:
@@ -265,7 +265,7 @@ Never clear data, queues, cursors or original authority material to force a retr
 [![Local protected originals, asynchronous NAS checkpoints, and independent restic recovery](../../../architecture/generated/trust-and-evidence/ProtectedLoggingCheckpointRecovery.svg)](../../../architecture/generated/trust-and-evidence/ProtectedLoggingCheckpointRecovery.svg)
 
 **Design view:** *Figure: Log-1 retains the originals. The qualified NAS receives completed asynchronous checkpoints, and the independent restic receiver pulls those copies. The separate Control receipt requirement applies before audit-required write success.*
-In SkyView, open [IndependentOperationsProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/IndependentOperationsProductArchitecture.sysml)
+In SkyView, open [IndependentOperationsProductArchitecture.sysml](../../../architecture/model/trust-and-evidence/IndependentOperationsProductArchitecture.sysml)
 and select **Protected logging | Original custody and checkpoint recovery**.
 
 ## How is an independent NAS backup restored?

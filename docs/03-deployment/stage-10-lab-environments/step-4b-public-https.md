@@ -17,8 +17,8 @@ This optional path uses the existing Tier 2 HAProxy/keepalived pool.
 [![Optional Public Certificate Distribution](../../../architecture/generated/service-access/PublicCertificateDistribution.svg)](../../../architecture/generated/service-access/PublicCertificateDistribution.svg)
 
 **Design view:** The Tier 2 controller uses the public ACME authority and the selected edge pool.
-The deployment figure below includes the public and backend TLS trust paths. [SysML source](../../../architecture/models/service-access/HomelabAccessProductArchitecture.sysml).
-In SkyView, open [HomelabAccessProductArchitecture.sysml](../../../architecture/models/service-access/HomelabAccessProductArchitecture.sysml)
+The deployment figure below includes the public and backend TLS trust paths. [SysML source](../../../architecture/model/service-access/HomelabAccessProductArchitecture.sysml).
+In SkyView, open [HomelabAccessProductArchitecture.sysml](../../../architecture/model/service-access/HomelabAccessProductArchitecture.sysml)
 and select **Optional Public Certificate Distribution**.
 
 

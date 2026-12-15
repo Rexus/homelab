@@ -43,7 +43,7 @@ one-member maintenance; no lifecycle hook initializes or unseals members. [1][2]
 [![Vault Raft and local audit claims, the selected block class and proposed Ceph-backed physical slots](../../../../architecture/generated/control-services/VaultPersistenceAndPlacement.svg)](../../../../architecture/generated/control-services/VaultPersistenceAndPlacement.svg)
 
 **Design view:** *Figure: Each Vault member has separate Raft data and local file audit claims using the same qualified StorageClass. Member A shows the claim pair. The proposed Ceph backing for Raft data follows the declared A/B/C host allocations. The site still selects and qualifies the actual class, driver, pool and devices.*
-In SkyView, open [ControlServicesProductArchitecture.sysml](../../../../architecture/models/control-services/ControlServicesProductArchitecture.sysml)
+In SkyView, open [ControlServicesProductArchitecture.sysml](../../../../architecture/model/control-services/ControlServicesProductArchitecture.sysml)
 and select **Vault | Claims, CSI and proposed physical placement**.
 
 ## Authorized operator ceremony
@@ -113,7 +113,7 @@ reach intake through the pod collector. There is no PVC-reading sidecar in Vault
 [![Vault file audit, stdout forwarding to protected intake, and the independent receipt requirement](../../../../architecture/generated/control-services/VaultAuditDeliveryAndAcceptance.svg)](../../../../architecture/generated/control-services/VaultAuditDeliveryAndAcceptance.svg)
 
 **Design view:** *Figure: Vault's file audit uses its member claim. The configured stdout route reaches `log-1` through Fluent Bit. The proposed acceptance contract separately requires an independent durable receipt for the exact committed outcome before acknowledging an audit-required write.*
-In SkyView, open [ControlServicesProductArchitecture.sysml](../../../../architecture/models/control-services/ControlServicesProductArchitecture.sysml)
+In SkyView, open [ControlServicesProductArchitecture.sysml](../../../../architecture/model/control-services/ControlServicesProductArchitecture.sysml)
 and select **Vault | Audit delivery and independent acceptance**.
 
 ## Recovery acceptance contract

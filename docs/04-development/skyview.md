@@ -12,31 +12,37 @@ For example, open `platform/networking/PlatformNetworkArchitecture.sysml` and se
 Open `platform/PlatformProductArchitecture.sysml` and inspect **ProxmoxProtectionAlignedSdnGroups**
 for the optional VNet hierarchy.
 
-1. For **System Overall**, expand **architecture → models**, then **HomelabLogicalArchitecture.sysml → Diagrams**.
+1. For **System Overall**, expand **architecture → model**, then **HomelabLogicalArchitecture.sysml → Diagrams**.
    Choose **Homelab | System overall — to-be logical foundation**. Use **Fit diagram to window** to see all tiers and offline custody.
    Double-click **Software Intake** for the logical service boundary or **Trust** for the combined
    boot, service and recovery view. Follow the [connected review map](../engineering/connected-architecture.md#from-system-overall)
    to open other focused views under their owners.
 2. For [three-host placement](../../architecture/generated/HomelabThreeHostPlacement.svg),
-   use **models → views → HomelabPlacementViews.sysml → Diagrams → Homelab | Three-host placement**.
+   use **model → views → HomelabPlacementViews.sysml → Diagrams → Homelab | Three-host placement**.
 3. For [reusable configuration design](../../architecture/generated/HomelabConfigurationDesign.svg),
-   use **models → platform → PlatformConfiguration.sysml → Diagrams**.
+   use **model → platform → PlatformConfiguration.sysml → Diagrams**.
 4. For the [Stage 1 proxy pair](../../architecture/generated/software-intake/solution/SoftwareIntakeControlledProxyPair.svg), use
-   **models → software-intake → solution → SoftwareIntakeProductArchitecture.sysml → Diagrams**.
-   Select **Stage 1 | Software Intake reference deployment**.
+   **model → software-intake → solution → SoftwareIntakeProductArchitecture.sysml → Diagrams**.
+   Select **Stage 1 | Cache solution** to compare both servers, **Stage 1 | Cache full-clone deployment**
+   for template provenance and **Stage 1 | Cache guest realization** for their shared structure.
+   Change `VirtualCacheGuest` once for both. The two named usages select the Terraform keys.
+   For settings shared with `intake-1`, open **model → platform → PlatformGuestTemplates.sysml
+   → Diagrams → Platform | Reusable Linux template and guest**. The approved item supplies
+   the source. The managed OS supplies the agent for each VM.
+   An imported ZIP is a snapshot. Import the latest bundle as a new project to keep local edits.
 5. For [reusable Software Intake roles](../../architecture/generated/software-intake/SoftwareIntakeLogicalView.svg),
    use **HomelabLogicalArchitecture.sysml → Diagrams → Software Intake | Logical service boundary**.
-   The reusable logical definition is in **models → software-intake → SoftwareIntakeLogicalArchitecture.sysml**.
-   For boot trust and recovery, open **models → platform → PlatformBootIntegrity.sysml** in **Code**.
-6. Under **models → trust**, open the **Diagrams** branch of `HomelabHsmAccess.sysml`,
+   The reusable logical definition is in **model → software-intake → SoftwareIntakeLogicalArchitecture.sysml**.
+   For boot trust and recovery, open **model → platform → PlatformBootIntegrity.sysml** in **Code**.
+6. Under **model → trust**, open the **Diagrams** branch of `HomelabHsmAccess.sysml`,
    `HomelabUsbHsm.sysml`, or `HomelabOfflineCertificateAuthority.sysml` for the
    [focused trust views](../08-reference/capabilities/08-cryptography/README.md#focused-trust-views).
-7. Under **models → service-access → HomelabRuntimeTrust.sysml → Diagrams**, open
+7. Under **model → service-access → HomelabRuntimeTrust.sysml → Diagrams**, open
    **Trust | Service certificates and client peer verification** for the separate runtime path.
 
 Open the **Diagrams** branch of these sources for the additional saved views.
 
-| Saved view | Project file under `architecture/models/` |
+| Saved view | Project file under `architecture/model/` |
 | --- | --- |
 | [Homelab \| One organization and its service boundary](../../architecture/generated/HomelabPrivateCloudBoundary.svg) | `HomelabLogicalArchitecture.sysml` |
 | [Deployment \| Return to Software Intake after trust](../../architecture/generated/deployment/SoftwareIntakeCommissioning.svg) | `deployment/HomelabDeploymentLifecycle.sysml` |
@@ -60,6 +66,10 @@ Open the **Diagrams** branch of these sources for the additional saved views.
 | [Trust \| Infrastructure PKI chain evidence](../../architecture/generated/trust/HomelabInfrastructureTrustChain.svg) | `trust/HomelabInfrastructureTrustChain.sysml` |
 | [Trust \| Logging certificate enrollment](../../architecture/generated/trust/LoggingCertificateEnrollment.svg) | `trust/HomelabCertificateEnrollment.sysml` |
 | [Software Intake \| Roles and obligations](../../architecture/generated/software-intake/SoftwareIntakeObligations.svg) | `software-intake/SoftwareIntakeRequirements.sysml` |
+| [Software Intake \| Operating without Tier 2](../../architecture/generated/software-intake/SoftwareIntakeContinuity.svg) | `software-intake/SoftwareIntakeFunctionalArchitecture.sysml` |
+| [Stage 1 \| Cache members and recovery](../../architecture/generated/software-intake/solution/SoftwareIntakeCacheService.svg) | `software-intake/solution/SoftwareIntakeProductArchitecture.sysml` |
+| [Platform \| Reusable Linux template and guest](../../architecture/generated/platform/ManagedLinuxTemplate.svg) | `platform/PlatformGuestTemplates.sysml` |
+| [Stage 1 \| Cache full-clone deployment](../../architecture/generated/software-intake/solution/SoftwareIntakeCacheFullClones.svg) | `software-intake/solution/SoftwareIntakeProductArchitecture.sysml` |
 | [Stage 1 \| Cache guest realization](../../architecture/generated/software-intake/solution/SoftwareIntakeCacheGuestRealization.svg) | `software-intake/solution/SoftwareIntakeProductArchitecture.sysml` |
 | [Shared Platform \| Selected network attachments across tiers](../../architecture/generated/platform/PlatformReferenceNetworkAttachments.svg) | `platform/networking/PlatformNetworkArchitecture.sysml` |
 | [Shared Platform \| Reference networks by protection zone](../../architecture/generated/platform/PlatformReferenceNetworkPlan.svg) | `platform/networking/PlatformNetworkArchitecture.sysml` |
@@ -144,7 +154,7 @@ Open the **Diagrams** branch of these sources for the additional saved views.
 | [Control application reference placement](../../architecture/generated/control-services/ControlApplicationReference.svg) | `control-services/ControlApplicationsReference.sysml` |
 | [Approved Tier 0 telemetry exports](../../architecture/generated/trust-and-evidence/ObservabilityApprovedSidePaths.svg) | `trust-and-evidence/ObservabilityProductArchitecture.sysml` |
 
-`architecture/models/views/HomelabViews.sysml` contains the native viewpoint and view declarations. Opening
+`architecture/model/views/HomelabViews.sysml` contains the native viewpoint and view declarations. Opening
 its automatic **Model diagram** shows those declarations; the saved architecture overview belongs
 to the logical model file above. The placement file instead contains typed references bound to
 existing occurrences, with its own saved sidecar. They remain part of the same project.
@@ -154,7 +164,7 @@ project ZIP, import a fresh project into the local workbench, edit saved layout,
 validate and regenerate the selected views. Git owns the accepted native model and standard
 saved layouts. The project uses SkyView's default colours.
 
-`architecture/models/configurations/ThreeHostBaseline.sysml` selects the accepted counts and A/B/C slots.
+`architecture/model/configurations/ThreeHostBaseline.sysml` selects the accepted counts and A/B/C slots.
 Generic definitions use count-driven collections and placement predicates; worker and per-host OSD
 values remain unknown. Illustrative twenty-host eligibility and two-host rejection are analytical
 screens, not deployed configurations or runtime resilience results.
@@ -166,7 +176,7 @@ repository-relative model path and `view` to the saved view ID. For System Overa
 two navigation parameters are:
 
 ```text
-file=architecture%2Fmodels%2FHomelabLogicalArchitecture.sysml&view=system-overall
+file=architecture%2Fmodel%2FHomelabLogicalArchitecture.sysml&view=system-overall
 ```
 
 For another diagram, use `renderInput.path` and `id` from the
@@ -179,7 +189,7 @@ Start with System Overall, then follow these owning native files in the same pro
 to read the exact contracts and planned assessment criteria; the curated views select their
 own structural questions and do not display every behavior or obligation.
 
-| Review question | Project file under `architecture/models/` |
+| Review question | Project file under `architecture/model/` |
 | --- | --- |
 | What does the private cloud provide, and whose authority is preserved? | `HomelabConcept.sysml` |
 | How does a client reach a named service, sign in and receive an authorized response or refusal? | `service-access/HomelabServiceAccess.sysml` |

@@ -98,6 +98,57 @@ public class InspectConfiguration {
         return result;
     }
 
+    // Compare the actual selected occurrences against the definition by native object identity.
+    // A usage-local shadow or a copied structure with the same labels must not pass.
+    static Map<String,Object> sharedFeatures(Feature member, Type definition) {
+        if (!member.getType().contains(definition))
+            throw new IllegalArgumentException("Expected shared definition on " + member.getQualifiedName());
+        var shared = new TreeMap<String,Object>();
+        for (var field : definition.getFeature()) {
+            if (field.getOwningType() != definition || field.effectiveName() == null) continue;
+            if (feature(member, field.effectiveName()) != field)
+                throw new IllegalArgumentException("Shadowed shared feature: " + field.getQualifiedName());
+            shared.put(field.effectiveName(), symbol(field));
+        }
+        if (member.getFeature().stream().anyMatch(f -> f.getOwningType() == member && !(f instanceof Multiplicity)))
+            throw new IllegalArgumentException("Unexpected local feature on " + member.getQualifiedName());
+        return shared;
+    }
+
+    // Compare the bound source occurrence and the inherited service declaration separately.
+    // The two operating systems have their own running agents, not a shared service instance.
+    static Map<String,Object> sharedGuestProfile(SysMLInteractive engine, JsonObject query) {
+        var templateType = (ItemDefinition)engine.resolve(query.get("templateType").getAsString());
+        var template = (ItemUsage)engine.resolve(query.get("template").getAsString());
+        var cloneMode = (AttributeUsage)engine.resolve(query.get("cloneMode").getAsString());
+        var osType = (PartDefinition)engine.resolve(query.get("osType").getAsString());
+        var service = feature(osType, query.get("service").getAsString());
+        if (!(service instanceof PartUsage agent) || agent.getOwningType() != osType
+            || !agent.isComposite() || agent.isReference()
+            || !(agent.getMultiplicity() instanceof MultiplicityRange range) || !range.hasBounds(1, 1))
+            throw new IllegalArgumentException("Expected one owned service in the selected guest OS profile");
+        sharedFeatures(template, templateType);
+        var consumers = new TreeMap<String,Object>();
+        for (var entry : query.getAsJsonObject("consumers").entrySet()) {
+            var selection = entry.getValue().getAsJsonObject();
+            var source = (ItemUsage)engine.resolve(selection.get("source").getAsString());
+            var os = (PartUsage)engine.resolve(selection.get("os").getAsString());
+            var expression = FeatureUtil.getValueExpressionFor(source);
+            var targets = expression == null ? null : ExpressionEvaluator.INSTANCE.evaluate(expression, null);
+            if (!source.isReference() || targets == null || targets.size() != 1 || targets.getFirst() != template)
+                throw new IllegalArgumentException("Expected shared platform template reference on " + entry.getKey());
+            sharedFeatures(source, templateType);
+            if (!os.getType().contains(osType) || feature(os, agent.effectiveName()) != agent)
+                throw new IllegalArgumentException("Expected inherited platform guest agent on " + entry.getKey());
+            if (feature(os.getOwningType(), cloneMode.effectiveName()) != cloneMode)
+                throw new IllegalArgumentException("Expected inherited platform clone mode on " + entry.getKey());
+            // These nested fields are serialized directly into the reproducible publication manifest.
+            consumers.put(entry.getKey(), new TreeMap<>(Map.of("source", symbol(source), "target", symbol(template),
+                "os", symbol(os), "agent", symbol(agent), "cloneMode", symbol(cloneMode))));
+        }
+        return consumers;
+    }
+
     static Map<String,Object> collection(Type owner, String name, JsonObject query) {
         var collection = feature(owner, name);
         var expression = FeatureUtil.getValueExpressionFor(collection);
@@ -182,10 +233,21 @@ public class InspectConfiguration {
             var selected = engine.resolve(item.get("owner").getAsString());
             if (!(selected instanceof Type owner)) throw new IllegalArgumentException("Unresolved collection owner");
             var projected = collection(owner, item.get("feature").getAsString(), item);
+            if (item.has("sharedDefinition")) {
+                var definition = (Type)engine.resolve(item.get("sharedDefinition").getAsString());
+                var fields = new TreeMap<String,Object>();
+                for (var value : values(feature(owner, item.get("feature").getAsString()), new HashSet<>())) {
+                    var member = contextual(owner, (Feature)value);
+                    fields.put(member.getDeclaredShortName(), sharedFeatures(member, definition));
+                }
+                projected.put("sharedFeatures", fields);
+            }
             projected.put("ownerChain", ownerChain(engine, item.get("owner").getAsString()));
             collections.put(query.getKey(), projected);
         }
         result.put("collections", collections);
+        if (request.has("guestProfile"))
+            result.put("guestProfile", sharedGuestProfile(engine, request.getAsJsonObject("guestProfile")));
         var multiplicities = new LinkedHashMap<String,Object>();
         if (request.has("multiplicities")) for (var query : request.getAsJsonObject("multiplicities").entrySet()) {
             var item = query.getValue().getAsJsonObject();

@@ -20,7 +20,7 @@ dependencies, controlled egress and privileged administration. Each connection
 below represents a named endpoint contract, not access to an entire zone.
 
 The [Shared Platform Providers view](../../../../architecture/generated/platform/SharedPlatformProviders.svg) locates the guest-attachment role.
-The [network-admission requirement](../../../../architecture/models/platform/HomelabNetworkPolicy.sysml) gates each new connection with an
+The [network-admission requirement](../../../../architecture/model/platform/HomelabNetworkPolicy.sysml) gates each new connection with an
 explicit route, listener and firewall rule. This topology summarizes the zones and
 boundaries without establishing site wiring or application reachability.
 
@@ -81,7 +81,7 @@ infrastructure administration. The caller group is not a shared network or autho
 [![Shared platform execution, storage and network providers](../../../../architecture/generated/platform/SharedPlatformProviders.svg)](../../../../architecture/generated/platform/SharedPlatformProviders.svg)
 
 *Figure: Shared platform provides guest network attachments alongside storage and execution. Admission for each new connection remains a separate policy decision.*
-In SkyView, open [PlatformLogicalArchitecture.sysml](../../../../architecture/models/platform/PlatformLogicalArchitecture.sysml)
+In SkyView, open [PlatformLogicalArchitecture.sysml](../../../../architecture/model/platform/PlatformLogicalArchitecture.sysml)
 and select **Shared Platform | Guest providers and physical equipment**.
 
 </details>
@@ -167,7 +167,7 @@ backend response does not grant permission to initiate arbitrary reverse connect
 [![Public service listener VIP, edge proxy pool and verified origin TLS](../../../../architecture/generated/service-access/PublicEdgeReference.svg)](../../../../architecture/generated/service-access/PublicEdgeReference.svg)
 
 *Figure: Public service traffic reaches an approved origin through the named edge proxy path.*
-In SkyView, open [HomelabAccessProductArchitecture.sysml](../../../../architecture/models/service-access/HomelabAccessProductArchitecture.sysml)
+In SkyView, open [HomelabAccessProductArchitecture.sysml](../../../../architecture/model/service-access/HomelabAccessProductArchitecture.sysml)
 and select **Public Edge Reference Deployment**.
 
 </details>
@@ -178,7 +178,7 @@ and select **Public Edge Reference Deployment**.
 [![Private Control API VIP, HAProxy and Keepalived gateways, and Control KaaS](../../../../architecture/generated/platform/HomelabPrivateApiEndpoint.svg)](../../../../architecture/generated/platform/HomelabPrivateApiEndpoint.svg)
 
 *Figure: Control administration reaches the private API through its independent gateway and VIP.*
-In SkyView, open [HomelabPrivateApiEndpoint.sysml](../../../../architecture/models/platform/HomelabPrivateApiEndpoint.sysml)
+In SkyView, open [HomelabPrivateApiEndpoint.sysml](../../../../architecture/model/platform/HomelabPrivateApiEndpoint.sysml)
 and select **Private Control Kubernetes API Endpoint**.
 
 </details>

@@ -28,6 +28,45 @@
       Set cache_proxy_vip_cidr/cache_keepalived_vip_cidr to the selected IPv4 VIP and explicit
       prefix, for example 192.0.2.22/27. A missing or /0 prefix is not accepted.
 
+- name: Keep cache members and the floating VIP distinct
+  vars:
+    cache_members: "{{ groups[cache_keepalived_group] }}"
+    cache_member_addresses: "{{ cache_members | map('extract', platform_host_ips) | list }}"
+    cache_vip_address: "{{ cache_keepalived_vip_cidr | ansible.utils.ipv4('address') }}"
+  ansible.builtin.assert:
+    that:
+      - inventory_hostname in cache_members
+      - cache_members | unique | length == cache_members | length
+      - cache_member_addresses | ansible.utils.ipv4('address') == cache_member_addresses
+      - cache_member_addresses | unique | length == cache_members | length
+      - cache_vip_address not in cache_member_addresses
+      - cache_proxy_vip_cidr | default(cache_keepalived_vip_cidr) == cache_keepalived_vip_cidr
+      - cache_proxy_vip | default(cache_vip_address) == cache_vip_address
+    fail_msg: >-
+      Give every cache member a unique name and static IPv4 address. Use one separate
+      VIP for keepalived, proxy clients and validation.
+  when: cache_keepalived_enabled | bool
+
+# The shared template subtracts one step per inventory position. This floating
+# address has no permanent owner, so RFC 9568 section 5.2.4 reserves 0 and 255.
+- name: Check the entire cache group's VRRP priority range
+  ansible.builtin.assert:
+    that:
+      - cache_keepalived_virtual_router_id is integer
+      - 1 <= cache_keepalived_virtual_router_id <= 255
+      - cache_keepalived_priority_base is integer
+      - cache_keepalived_priority_step is integer
+      - cache_keepalived_priority_step > 0
+      - cache_keepalived_priority_base <= 254
+      - >-
+        cache_keepalived_priority_base -
+        (groups[cache_keepalived_group] | length - 1) * cache_keepalived_priority_step >= 1
+    fail_msg: >-
+      Choose an integer VRID from 1 to 255 and integer cache_keepalived_priority_base
+      and cache_keepalived_priority_step values. Use a positive step and keep every
+      priority from 1 to 254 in inventory order.
+  when: cache_keepalived_enabled | bool
+
 - name: Require explicit software-source hostnames
   ansible.builtin.assert:
     that:

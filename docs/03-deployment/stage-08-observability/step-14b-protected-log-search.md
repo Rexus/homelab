@@ -80,7 +80,7 @@ the read-only copy mount and indexing; the sequence below shows the cross-tier p
 
 **Design view:** *Figure: The operations projection carries a read-only copy from log-1 to the fixed search index. The
 metric bridge has a separate allowlisted path.*
-In SkyView, open [ObservabilityProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/ObservabilityProductArchitecture.sysml)
+In SkyView, open [ObservabilityProductArchitecture.sysml](../../../architecture/model/trust-and-evidence/ObservabilityProductArchitecture.sysml)
 and select **Observability | Tier 0 approved exports**.
 
 </details>

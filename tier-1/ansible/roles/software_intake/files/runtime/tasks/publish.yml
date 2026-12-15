@@ -100,6 +100,15 @@
   ansible.builtin.set_fact:
     intake_published: true
 
+- name: Require a regular receipt inside the version before reading it
+  ansible.builtin.stat:
+    path: "{{ intake_data_dir }}/public/{{ intake_source.name }}/{{ intake_version }}/receipt.json"
+    follow: false
+    get_checksum: false
+    get_mime: false
+  register: intake_receipt_file
+  failed_when: not intake_receipt_file.stat.isreg | default(false)
+
 - name: Read the committed receipt, including an already retained version
   ansible.builtin.slurp:
     src: "{{ intake_data_dir }}/public/{{ intake_source.name }}/{{ intake_version }}/receipt.json"
@@ -108,10 +117,19 @@
 - name: Require the retained version to have the expected identity
   ansible.builtin.assert:
     that:
-      - (intake_committed_receipt.content | b64decode | from_json).version == intake_version
-      - (intake_committed_receipt.content | b64decode | from_json).files == intake_manifest
-      - (intake_committed_receipt.content | b64decode | from_json).policy_sha256 == intake_policy_sha256
+      - receipt is mapping
+      - receipt.schema is integer and receipt.schema == 1
+      - receipt.verdict == 'approved'
+      - receipt.source == intake_source.name
+      - receipt.kind == intake_source.kind
+      - receipt.source_host == intake_source.url | urlsplit('hostname')
+      - receipt.publisher_fingerprint == intake_source.key_fingerprint | default('')
+      - receipt.version == intake_version
+      - receipt.files == intake_manifest
+      - receipt.policy_sha256 == intake_policy_sha256
     fail_msg: A retained version disagrees with its identity; do not replace it or select it.
+  vars:
+    receipt: "{{ intake_committed_receipt.content | b64decode | from_json }}"
 
 - name: Rehash the published payload instead of trusting its retained receipt alone
   ansible.builtin.include_tasks: manifest.yml

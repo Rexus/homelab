@@ -17,8 +17,8 @@ The complete deployment supplies cluster quorum, fencing, accessible disks and r
 
 [![Proposed placement of Lab, Services and Control KaaS on three Proxmox hosts](../../../../architecture/generated/HomelabThreeHostPlacement.svg)](../../../../architecture/generated/HomelabThreeHostPlacement.svg)
 
-**Design view:** *Figure: The selected host placement shows the failure domains on which the separate migration, VM restart and application failover mechanisms act.* [Selected placement model](../../../../architecture/models/configurations/ThreeHostBaseline.sysml).
-In SkyView, open [HomelabPlacementViews.sysml](../../../../architecture/models/views/HomelabPlacementViews.sysml)
+**Design view:** *Figure: The selected host placement shows the failure domains on which the separate migration, VM restart and application failover mechanisms act.* [Selected placement model](../../../../architecture/model/configurations/ThreeHostBaseline.sysml).
+In SkyView, open [HomelabPlacementViews.sysml](../../../../architecture/model/views/HomelabPlacementViews.sysml)
 and select **Homelab | Three-host placement — proposed solution**.
 
 </details>
@@ -76,7 +76,7 @@ failure domains; the two figures here illustrate example placement before and af
 **Design view:** *The illustrated `idm-1` and `idm-2` run separately on pve01 and pve02.
 pve03 retains recovery capacity. The Keep Separate example depends on qualified capacity and
 mobile access to the complete original guest resources. Follow the [same guests after fencing](#when-pve01-fails).*
-In SkyView, open [ProxmoxHaBehavior.sysml](../../../../architecture/models/resilience/ProxmoxHaBehavior.sysml)
+In SkyView, open [ProxmoxHaBehavior.sysml](../../../../architecture/model/resilience/ProxmoxHaBehavior.sysml)
 and select **Availability | Illustrative directory placement before failure**.
 
 <a id="reference-read-the-directory-example"></a>
@@ -158,7 +158,7 @@ idm-1 guest.* The host-failure sequence acts on the same resources in
 `idm-2` running on pve02. The same `idm-1` VMID restarts on pve03 only once the target is eligible and
 all of the guest's original resources are accessible. The directory starter requires a separately
 qualified storage profile for this restart. Confirm directory recovery and client access separately.*
-In SkyView, open [ProxmoxHaBehavior.sysml](../../../../architecture/models/resilience/ProxmoxHaBehavior.sysml)
+In SkyView, open [ProxmoxHaBehavior.sysml](../../../../architecture/model/resilience/ProxmoxHaBehavior.sysml)
 and select **Availability | Illustrative directory placement after fencing**.
 
 <a id="constrained-recovery"></a>

@@ -57,7 +57,7 @@ view groups consumers from every tier; each receiving interface enforces its own
 
 *Figure: Tier 1 receives approved telemetry. Metrics reach both stores; logs and traces reach
 OpenSearch through Data Prepper.*
-In SkyView, open [ObservabilityProductArchitecture.sysml](../../../../architecture/models/trust-and-evidence/ObservabilityProductArchitecture.sysml)
+In SkyView, open [ObservabilityProductArchitecture.sysml](../../../../architecture/model/trust-and-evidence/ObservabilityProductArchitecture.sysml)
 and select **Observability | Approved signal paths**.
 
 </details>
@@ -247,7 +247,7 @@ Test cross-tenant isolation using hostile labels and direct API queries, not onl
 
 *Figure: Metrics, search and native diagnostics use separately approved interfaces. Grafana retains
 its own database.*
-In SkyView, open [ObservabilityProductArchitecture.sysml](../../../../architecture/models/trust-and-evidence/ObservabilityProductArchitecture.sysml)
+In SkyView, open [ObservabilityProductArchitecture.sysml](../../../../architecture/model/trust-and-evidence/ObservabilityProductArchitecture.sysml)
 and select **Observability | Authorized readers**.
 
 ## Realization

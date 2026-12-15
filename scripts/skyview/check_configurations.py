@@ -15,7 +15,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from selected_configurations import assess_selected
+from selected_configurations import MODEL_ROOT, assess_selected
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
@@ -66,7 +66,8 @@ def check(args):
     specification = json.loads(case_bytes)
     require(specification["version"] == 1 and specification["cases"], "Expected versioned nonempty test cases")
     source = (ROOT / specification["source"]).resolve()
-    require(source.is_relative_to((ROOT / "architecture/models").resolve()), "Policy source must be in architecture/models")
+    require(source.is_relative_to(MODEL_ROOT.resolve()),
+            f"Policy source must be in {MODEL_ROOT.relative_to(ROOT).as_posix()}")
     authored = source.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
     policy_hash = sha(authored.encode("utf-8"))
     driver_hash = sha(Path(__file__).read_bytes())

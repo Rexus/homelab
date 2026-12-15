@@ -8,7 +8,7 @@ requests use bounded profiles and explicit authorization. Application delivery
 remains separate from hypervisor and cluster lifecycle authority.
 
 For the ownership boundary, see [Delegated VM lifecycle authority](../../../architecture/generated/platform/DelegatedProvisioning.svg)
-and the [native Lab contract](../../../architecture/models/lab-environments/HomelabLabEnvironmentSpecification.sysml).
+and the [native Lab contract](../../../architecture/model/lab-environments/HomelabLabEnvironmentSpecification.sysml).
 The placement and procedure figures below describe the concrete lab VM, LXC and cluster choices.
 
 <a id="figure-workload-runtimes"></a>
@@ -21,7 +21,7 @@ The placement and procedure figures below describe the concrete lab VM, LXC and 
 `util-1` to the application network. The Talos root uses the separate Lab workload network. An
 authorized Tier 0 operator handles provisioning. Qualify a dedicated Tier 2 attachment before
 provisioning untrusted direct guests.*
-In SkyView, open [HomelabLabEnvironmentSpecification.sysml](../../../architecture/models/lab-environments/HomelabLabEnvironmentSpecification.sysml)
+In SkyView, open [HomelabLabEnvironmentSpecification.sysml](../../../architecture/model/lab-environments/HomelabLabEnvironmentSpecification.sysml)
 and select **Lab | Independent workload deployment roots**.
 
 
@@ -175,7 +175,7 @@ feed a [Shared plan executor](../../../shared/scripts/deploy.sh); automated Tier
 
 **Design view:** *Figure: The requesting tier chooses capacity within approved limits. Tier 0 owns
 the guest baseline, lifecycle execution and the admission decision.*
-In SkyView, open [PlatformLogicalArchitecture.sysml](../../../architecture/models/platform/PlatformLogicalArchitecture.sysml)
+In SkyView, open [PlatformLogicalArchitecture.sysml](../../../architecture/model/platform/PlatformLogicalArchitecture.sysml)
 and select **Shared Platform | Delegated VM lifecycle authority**.
 
 </details>

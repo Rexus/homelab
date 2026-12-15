@@ -15,7 +15,7 @@ stays reserved. Groups 3 and 4 retain Tier 2 ownership. Categories 7–9 keep th
 Other / Reserved classification and require an owner’s decision for any allocation.
 New templates use the Tier 0 `9xxx` catalog. Both paths need a cluster-wide reservation
 check. Existing and adopted IDs keep their state, and a cutover has its own approval.
-In SkyView, open [HomelabVmidAllocationReference.sysml](../../architecture/models/change-management/HomelabVmidAllocationReference.sysml)
+In SkyView, open [HomelabVmidAllocationReference.sysml](../../architecture/model/change-management/HomelabVmidAllocationReference.sysml)
 and select **Shared platform | VMID allocation and retained identity**.
 
 ## Contents

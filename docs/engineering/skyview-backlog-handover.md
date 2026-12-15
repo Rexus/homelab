@@ -1,10 +1,11 @@
 # SkyView modeling and native evaluation findings
 
-Placement findings 1–6 were verified against SkyView **v0.10.1**, clean revision
+The original placement findings 1–6 were verified against SkyView **v0.10.1**, clean revision
 `824d4ba6e0c64e299f6165d974920c3d0d355e5b` (Linux executable SHA256
 `6f2a2de0bd7e7046f277ae66fadaa3488481fae9ad421b884bca3d3214bcd2f8`).
-Offline comparison uses the unchanged v0.9.0/`4e362c6` publication pin. No SkyView
-application change is requested or included in the Homelab work.
+The original offline comparison used the v0.9.0/`4e362c6` publication pin.
+Later checks identify the versions they tested. The Homelab work includes no
+SkyView application changes.
 
 Configuration findings 7–10 distinguish the partial SkyView projection parser from
 the official 2026-04 Pilot evaluator used by the pinned adapter. Before that work,
@@ -20,6 +21,7 @@ instances, replace allocations with dependencies, or flatten contextual paths.
 
 - [Figure adoption handover](#figure-adoption-handover)
 - [Contextual inherited members](#1-saved-views-cannot-select-contextual-inherited-members)
+- [Beta.2 development check for guest and template endpoints](#beta2-development-check-for-inherited-template-and-guest-parts)
 - [Sibling-file declarations](#2-saved-views-cannot-select-sibling-file-declarations)
 - [Allocation endpoints and edges](#3-native-allocation-syntax-loses-endpoints-and-cannot-render-allocation-edges)
 - [Ineffective presentation fields](#4-accepted-presentation-fields-are-silently-ineffective)
@@ -36,48 +38,324 @@ instances, replace allocations with dependencies, or flatten contextual paths.
 - [Explicit flow payload types](#15-explicit-flow-payload-types-are-not-projected)
 - [Existing working controls](#what-already-works)
 
-## 1. Saved views cannot select contextual inherited members
+<a id="1-saved-views-cannot-select-contextual-inherited-members"></a>
 
-**Finding in the original model before explicit contextual refinements:** Three KaaS usages of one
-`KubernetesService` definition each have
-`memberA/B/C`. The native model has nine contextual members, while SkyView exposes
-only the three member declarations on the definition. `Model.Select` matches
-literal short names/QNames in `Elements`; it does not resolve an inherited usage path.
+## 1. Inherited members render but their internal connectors lose the usage context
 
-**Reproduce:** In a saved view, select the existing contextual path
-`HomelabLogicalArchitecture::context::homelab::'Lab KaaS'::memberA`. The selector is
-not found. Selecting `HL-KAAS-MEMBER-A` selects the shared definition declaration;
-trying to use that declaration for Lab/Services/Control three times is rejected as
-a duplicate native selection.
+**Current scope.** The original v0.10.1 finding was that three KaaS usages of one
+`KubernetesService` exposed only the three shared `memberA/B/C` declarations. Selecting
+the same declaration three times gave a duplicate selection. The original path
+`HomelabLogicalArchitecture::context::homelab::'Lab KaaS'::memberA` was unresolved.
+The KaaS placement view uses typed, bound references to the existing occurrences.
 
-**Acceptance:** Resolve contextual usage paths through typing, specialization and
-redefinition; preserve distinct Lab/Services/Control identities and source navigation.
-Do not collapse nine contextual occurrences into three declarations or turn an
-invalid dependency dot spelling into valid syntax. Preserve ambiguity/shadowing
-checks. Keep this selector feature distinct from the existing inherited qualified
-relationship-reference resolver backlog.
+The pinned v0.14.0 CLI supports **distinct inherited member cards**. Select the usage,
+then use **Browse members** in the [workbench](https://github.com/Rexus/SkyView/blob/v0.14.0/docs/help/README.md)
+or use the occurrence key below. A declaration ID still selects the declaration itself.
+For example, the 2026-12-13 `private-cloud-boundary` check rejected placing the declaration
+`HL-APPLICATIONS` under `HL-SYSTEM`. The [published selection](../../scripts/skyview/Homelab.views.json)
+uses its declaring `HL-SYSTEM-TYPE` for the six roles. That ownership check says nothing
+about an occurrence key.
 
-**Current workaround:** A dedicated view context contains explicitly typed, bound
-`ref part` usages denoting the existing occurrences. This avoids extra instances.
+### Cache connections and member count
 
-**Private cloud boundary follow-up, 2026-12-13.** SkyView v0.14.0, revision
-`33bbad69c8b4f99f173f9a9e8347a8b8a91f805a`, Linux SHA-256
-`15370849cdc8b02e5424338fe52bd0b2523069e91486d8610b3c75e26dc7dbd6`.
-In an isolated copy of [the saved selection](../../scripts/skyview/Homelab.views.json), set the
-parent of `HL-APPLICATIONS` to `HL-SYSTEM` in `private-cloud-boundary`. Render the copy with
-`skyview render -in architecture/models/HomelabLogicalArchitecture.sysml -views copy.json -view private-cloud-boundary -out preview.svg`.
-The renderer rejects the declaration as not owned by native container `HL-SYSTEM`.
-This is correct for direct ownership. To display the occurrence there would require an explicit
-contextual selector for the inherited member. The published view uses the declaring
-`HL-SYSTEM-TYPE` for the six roles and keeps the selected usage distinct.
+On 2026-12-15 the same one-file example gave the results below with both official
+Linux amd64 CLIs. The publication pin remains v0.14.0.
 
-## 2. Saved views cannot select sibling-file declarations
+| CLI | Clean revision | Executable SHA-256 |
+| --- | --- | --- |
+| v0.14.0 | `33bbad69c8b4f99f173f9a9e8347a8b8a91f805a` | `15370849cdc8b02e5424338fe52bd0b2523069e91486d8610b3c75e26dc7dbd6` |
+| v0.16.0 | `0c3e57444834a23d37de0f2bb7ec8b5c4ee3256d` | `8d523b3bd882ff4810f3de8ed3c52f5bc4745b0d13bd6f8bb272d22ff4627a3c` |
 
-**Finding:** Project parsing resolves external types/references, but view selectors
-search only the active file's `Elements`, not the project `External` declarations.
+**Reproduce** in an empty Linux scratch directory with Python 3 and the
+[publication environment](publication.md#publish-and-check). The script keeps one
+selection file per case and prints each render's exit code.
+
+```bash
+cat > IntakeProbe.sysml <<'SYSML'
+package IntakeProbe {
+    port def CachePort;
+    part def CacheOS { port mount : CachePort; }
+    part def Volume { port access : CachePort; }
+    part def <'GUEST'> Guest {
+        part <'HL-CACHE-OS'> 'Linux guest OS' : CacheOS;
+        part <'DISK'> disk : Volume;
+        connection <'IO'> cacheIo connect 'Linux guest OS'.mount to disk.access;
+    }
+    part <'A'> 'cache-1' : Guest;
+    part <'B'> 'cache-2' : Guest;
+}
+SYSML
+"$SKYVIEW_BIN" lint -project-dir . -toolchain "$SKYVIEW_SYSML_HOME" -report lint.json
+python3 - <<'PY'
+import json, os, subprocess
+from pathlib import Path
+
+def card(key, x, y, width, height, parent=None):
+    node = dict(element=key, x=x, y=y, width=width, height=height)
+    if parent:
+        node['parent'] = parent
+    return node
+
+def render(name, members, edge=None):
+    nodes = []
+    for row, (vm, system, disk) in enumerate(members):
+        y = 40 + row * 260
+        nodes += [card(vm, 20, y, 770, 230), card(system, 55, y+70, 260, 120, vm),
+                  card(disk, 510, y+70, 240, 120, vm)]
+    edges = [] if edge is None else [{
+        'element': edge, 'from': members[0][1], 'to': members[0][2],
+        'points': [[315,170],[510,170]], 'label': [412,150]}]
+    view = dict(id='test', title='Guest', owner='.', subject='IntakeProbe',
+                presentation=True, width=820, height=570, nodes=nodes, edges=edges)
+    Path(name+'.json').write_text(json.dumps(dict(version=2, views=[view])))
+    result = subprocess.run([os.environ['SKYVIEW_BIN'], 'render', '-in', 'IntakeProbe.sysml',
+                             '-views', name+'.json', '-view', 'test', '-out', name+'.svg'])
+    print(name, result.returncode)
+
+pair = [(vm, f'occurrence:{vm}#Linux%20guest%20OS', f'occurrence:{vm}#disk') for vm in 'AB']
+render('pair', pair)
+render('definition', [('GUEST', 'HL-CACHE-OS', 'DISK')], 'IO')
+render('inherited', pair, 'occurrence:A#cacheIo')
+render('member-id', [('A', 'occurrence:A#HL-CACHE-OS', 'occurrence:A#disk')])
+render('literal', [('A', 'occurrence:A#Linux guest OS', 'occurrence:A#disk')])
+render('quotes', [('A', "occurrence:A#'Linux guest OS'", 'occurrence:A#disk')])
+PY
+```
+
+The pinned 2026-04 native check passed for this file with zero diagnostics.
+Both release CLIs returned the following render results.
+
+| Selection | Observed outcome |
+| --- | --- |
+| `pair` | 0. Both VMs contain their own inherited OS and disk. |
+| `definition` | 0. The defining guest shows the OS-to-disk connection. |
+| `inherited` | 1. `edge occurrence:A#cacheIo endpoints differ from native model`. |
+| `member-id` | 1. `member "HL-CACHE-OS" not found in IntakeProbe::cache-1`. |
+| `literal` and `quotes` | Literal spaces work. Adding the SysML name's single quotes causes a member lookup failure. |
+
+The [selector](https://github.com/Rexus/SkyView/blob/v0.14.0/internal/sysml/view_identity.go)
+accepts a unique short ID for the **anchor** before `#`. Each subsequent segment is a
+member **name**, URL-escaped and separated by `/`. For a nested service the same test
+with a `Squid` part in `CacheOS` uses `occurrence:A#Linux%20guest%20OS/Squid`.
+Keep the OS occurrence as the parent. Use the actual declared names after any rename.
+
+**Expected correction.** Resolve both endpoints of `occurrence:A#cacheIo` under A,
+retain their declaration links and draw the edge between A's two cards. Repeat for B.
+Reject an edge from A's OS to B's disk. The
+[presentation check](https://github.com/Rexus/SkyView/blob/v0.14.0/internal/views/presentation.go)
+should continue to require exact endpoint identity.
+
+**Homelab scope.** In an isolated [guest model](../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+copy with two plain typed VM usages, the [pair view](../../scripts/skyview/SoftwareIntakeProxyPair.views.json)
+rendered the member cards and five external connections on the pinned CLI. Selecting
+`cacheVolume/contents` inherited from the logical model needed `-project-dir` to include
+that file. The contextual `cacheIo` edge failed in both modes. Keep the two usages and
+their distinct external connections in `controlled-proxy-pair`. Show the common internal
+connections once on the VM definition. Check the selected member count and bindings
+in the native gate.
+
+**Earlier workaround.** A named connection redefinition inside each selected VM,
+`connection <'HL-PRODUCT-CACHE-IO-1'> 'Cache I/O' :>> VirtualCacheGuest::cacheIo connect 'Linux guest OS'.cacheMount to scsi1.access;`,
+passed native validation at fingerprint
+`cf33c2318e7c1fa68e78bbf17613adbdc69100c91aa5832dd43c0a2e2706a02d`. The pinned CLI
+reported `model identity "HL-PRODUCT-CACHE-IO-1" not found` in both `controlled-proxy-pair`
+and `cache-guest-realization`. The earlier drawing bound separate drawable connections to
+the inherited ones.
+
+The separate `cache-service` constraint limitation remains. In an isolated copy replace
+the `HL-REQ-VM-LOSS` node with `HL-VM-DEPLOYMENT-ALLOWED` and omit its incident edges.
+Project rendering reports `node kind "constraint" not supported by presentation renderer`.
+Use the native requirement and `members[memberCount]` in the view and evaluate the
+predicate in the native gate.
+
+### Two direct supertypes hide a guest's own OS in saved views
+
+On 2026-12-15 both [official Linux builds listed above](#cache-connections-and-member-count)
+failed to select a member declared inside a type with two direct supertypes. This case
+requires no connector, external package or redefinition.
+
+In an empty Linux scratch directory with the [publication environment](publication.md#publish-and-check),
+run the following comparison. The first render is expected to fail on the affected builds.
+
+```bash
+mkdir direct named
+cat > direct/Guest.sysml <<'SYSML'
+package Probe {
+    part def Base;
+    part def Derivation;
+    part def Guest specializes Base, Derivation { part 'Linux guest OS'; }
+    part <'A'> 'cache-1' : Guest;
+}
+SYSML
+cat > direct/vm.json <<'JSON'
+{"version":2,"views":[{"id":"vm","title":"VM","owner":".","subject":"Probe",
+  "presentation":true,"width":450,"height":340,"nodes":[
+    {"element":"A","x":20,"y":40,"width":410,"height":270},
+    {"element":"occurrence:A#Linux%20guest%20OS","parent":"A","x":65,"y":125,"width":315,"height":120}
+  ],"edges":[]}]}
+JSON
+sed 's/part def Guest specializes Base, Derivation/part def Shared specializes Base, Derivation;\n    part def Guest specializes Shared/' \
+  direct/Guest.sysml > named/Guest.sysml
+cp direct/vm.json named/vm.json
+for variant in direct named
+do
+  (
+    cd "$variant" || exit 1
+    "$SKYVIEW_BIN" lint -project-dir . -toolchain "$SKYVIEW_SYSML_HOME" -report lint.json &&
+      "$SKYVIEW_BIN" render -in Guest.sysml -views vm.json -view vm -out vm.svg
+  ) || printf 'Check failed in %s\n' "$variant"
+done
+```
+
+**Expected.** Both variants show the OS inside `cache-1` and preserve both specializations.
+**Observed.** Both passed the pinned 2026-04 native check with zero diagnostics.
+The direct render returned `member "Linux guest OS" not found in Probe::cache-1`.
+The named variant rendered the OS. Adding `-project-dir .` to the v0.14.0 render kept
+the same outcomes. Replacing the OS name with plain `linux` in the direct model and
+selector still failed.
+
+To test the workaround's limit, give `Base` a member `part one;` and `Derivation` a
+member `part two;`. In each view try `occurrence:A#one`, then `occurrence:A#two`.
+On v0.14.0 both variants found `one` and neither found `two`. A fix should preserve
+the guest's own members and the unambiguous members of both supertypes.
+
+**Homelab impact.** Making [VirtualCacheGuest](../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+specialize `PlatformProductArchitecture::LinuxVirtualGuest` and
+`PlatformLogicalArchitecture::TemplateDerivedGuest` directly caused `controlled-proxy-pair`
+to report `member "Linux guest OS" not found in SoftwareIntakeProductArchitecture::referenceExample::cache-1`.
+The [shared TemplateDerivedLinuxGuest type](../../architecture/model/platform/PlatformProductArchitecture.sysml)
+retains both specializations. Its cache subtype declares the OS once for both VM usages.
+Check both supertypes in the native model even when the pair renders.
+
+### Beta.2 development check for inherited template and guest parts
+
+**Build checked on 2026-12-15 at 14:01 UTC.** The Linux amd64 executable serving
+`127.0.0.1:8081` came from `development-builds/beta2-155.ISrG2oSB`. Its own version
+was `v1.0.0-beta.1`, channel `beta`, `official=false`, modified revision
+`b68b3f703012f882a2f831f19066f4b58268d973`, built at `2026-12-15T13:15:25Z` with Go 1.27.5.
+Executable SHA-256 was `d911beefd0a53c8128045c14899d425324949111fb20e2a7b43b0b1e2d5529ea`.
+These are offline CLI results for that development build. See the separate
+[workbench observations](#selected-cache-membership-in-the-local-workbench).
+
+**Retest at 14:16 UTC.** The server changed to `development-builds/beta2-guide.itIbUaHq`.
+The new Linux amd64 executable reports the same unofficial version, modified revision
+and Go version, built at `2026-12-15T14:08:27Z`. Its SHA-256 is
+`fd62260e80d9caa7451d1095fa62ead1bf5c234a725bdea964d566d778147a95`.
+Replaying the same ten selections on both executables produced the same results.
+The two outer clone dependencies, pair cards, definition connector and named
+supertype rendered. The two inner clone dependencies, inherited cache connection,
+direct two-supertype member and nested port did not. The five native inputs passed
+the 2026-04 check. The clone input fingerprint is
+`08b0d41e30f67b00e74e5ec55b2da8711893b4b5c4d0986904b7d4bcba0bef91`.
+
+**Third build.** The same ten CLI selections reproduced all five failures and all
+five controls on `beta2-guide-actions.uDlXNVVn`, built at `2026-12-15T14:27:22Z`.
+This Linux amd64 executable also reported unofficial `v1.0.0-beta.1`, the same modified
+revision and Go version. Its SHA-256 was
+`c5ae3848b1e77509698f9c4786dcfcc0a15fafa4492157e9ddf4437b4e09d92e`.
+
+In a fresh Linux shell with the [native toolchain](publication.md#publish-and-check),
+identify the running process and substitute the PID shown by `ss` for `8045`.
+Keep the publication shell on its pinned CLI.
+
+```bash
+ss -ltnp sport = :8081
+export SKYVIEW_BIN=/proc/8045/exe
+readlink "$SKYVIEW_BIN"
+"$SKYVIEW_BIN" version -json
+sha256sum "$SKYVIEW_BIN"
+```
+
+Rerun the two examples above in separate empty directories. All three native inputs
+passed the 2026-04 check with zero diagnostics. The [pair and definition](#cache-connections-and-member-count)
+controls rendered. All lookup results matched the release table, including the
+`occurrence:A#cacheIo` endpoint failure. The [two-supertype example](#two-direct-supertypes-hide-a-guests-own-os-in-saved-views)
+still lost the OS in the direct variant. The named variant restored the OS. Both could
+select `one` and neither could select `two` in the additional member check.
+The separate [nested port example](#route-a-native-feature-chain-connector-to-its-selected-nested-part)
+still failed with `edge WIRE endpoints differ from native model`.
+
+**Clone dependency test.** Run in a third empty directory to distinguish a dependency
+declared outside both types from an inherited connector declared inside a type.
+
+```bash
+cat > CloneProbe.sysml <<'SYSML'
+package CloneProbe {
+    part def OS { part agent; }
+    item def Image { item software; }
+    part def Guest { part os : OS; part disk; }
+    item def Template { item image : Image; part disk; }
+    part <'VM'> vm : Guest;
+    item <'TPL'> gold : Template;
+    dependency <'COPY'> cloneBoot from vm::disk to gold::disk;
+    dependency <'INSTALL'> provisioned from vm::os::agent to gold::image::software;
+}
+SYSML
+"$SKYVIEW_BIN" lint -project-dir . -toolchain "$SKYVIEW_SYSML_HOME" -report lint.json
+python3 - <<'PY'
+import json, os, subprocess
+from pathlib import Path
+
+nodes = []
+for root, member, leaf, x in [('VM', 'os', 'agent', 20), ('TPL', 'image', 'software', 690)]:
+    path = 'occurrence:' + root + '#'
+    nodes.append(dict(element=root, x=x, y=40, width=420, height=460))
+    nodes.append(dict(element=path+'disk', parent=root, x=x+40, y=112, width=330, height=92))
+    nodes.append(dict(element=path+member, parent=root, x=x+40, y=225, width=330, height=230))
+    nodes.append(dict(element=path+member+'/'+leaf, parent=path+member,
+                      x=x+70, y=303, width=260, height=110))
+
+for name, key, a, b, y in [('disk', 'COPY', 1, 5, 157), ('agent', 'INSTALL', 3, 7, 356),
+                           ('outer', 'COPY', 0, 4, 157), ('outer-agent', 'INSTALL', 0, 4, 356)]:
+    src, dst = nodes[a], nodes[b]
+    edge = {'element': key, 'from': src['element'], 'to': dst['element'],
+            'points': [[src['x']+src['width'], y], [dst['x'], y]], 'label': [562,y-20]}
+    view = dict(id='vm', title='Clone', owner='.', subject='CloneProbe',
+                presentation=True, width=1200, height=560, nodes=nodes, edges=[edge])
+    Path(name+'.json').write_text(json.dumps(dict(version=2, views=[view])))
+    result = subprocess.run([os.environ['SKYVIEW_BIN'], 'render', '-project-dir', '.',
+                             '-in', 'CloneProbe.sysml', '-views', name+'.json',
+                             '-view', 'vm', '-out', name+'.svg'])
+    print(name, result.returncode)
+PY
+```
+
+The native check passed with zero diagnostics. The renderer rejected `disk` and
+`agent` with `edge COPY endpoints differ from native model` and
+`edge INSTALL endpoints differ from native model`. Both outer controls rendered
+all eight cards but drew the dependency between the VM and template borders.
+Single-file rendering gave the same results. Selecting just one disk and the opposite
+container also failed.
+
+**Acceptance.** Draw `COPY` from the VM disk to the template disk and `INSTALL` from
+the guest OS agent to the image software. Keep each endpoint's containing usage.
+In [the intake views](../../scripts/skyview/SoftwareIntakeProxyPair.views.json)
+keep the whole-VM clone links in `cache-full-clones` and the shared guest internals
+in `cache-guest-realization`. Inspect the individual disk and device dependencies in
+[the native solution](../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml).
+An outer arrow alone cannot establish which device was copied.
+In `verified-publication-guest-realization` the guest disk points at the source
+template border even when its inherited disk is visible. Compare the direct
+declarations in [the Platform view](../../scripts/skyview/PlatformGuestTemplates.views.json)
+and `cache-guest-realization`, which can show their actual endpoints. Keep those
+declarations shared across both intake tiers.
+
+<a id="2-saved-views-cannot-select-sibling-file-declarations"></a>
+
+## 2. Sibling declarations need project context
+
+**Pinned CLI, 2026-12-15.** In an isolated intake project, add the node
+`SoftwareIntakeLogicalArchitecture::DisposableCache` to a saved view in
+`SoftwareIntakeProductArchitecture.sysml`. With both files in the project,
+v0.14.0 `render -project-dir .` selected that declaration. Rendering just the
+product file reported `model identity "SoftwareIntakeLogicalArchitecture::DisposableCache" not found`.
+This check covers offline selection. The original API result follows.
+
+**Original v0.10.1 finding.** Project parsing resolved external types and references.
+View selectors searched only the active file's `Elements`.
 
 **Reproduce:** Anchor a non-saving view preview in
-`models/platform/PlatformProductArchitecture.sysml`, selecting
+`architecture/model/platform/PlatformProductArchitecture.sysml`, selecting
 `HL-PROXMOX-HOST-A` and `HL-PRODUCT-IDP-DB`. Actual API result: **422**,
 `model identity "HL-PRODUCT-IDP-DB" not found`. The latter exists in
 `ControlServicesProductArchitecture.sysml` in the same project.
@@ -87,7 +365,7 @@ including qualified names and unique short names. Preserve each element's owning
 source file, native identity and navigation; foreign-file editing must still respect
 ownership/revision checks. Match offline project rendering.
 
-**Current workaround:** Bound references declared together in the owning view file.
+**Earlier workaround.** The owning view file declared bound references together.
 
 ## 3. Native allocation syntax loses endpoints and cannot render allocation edges
 
@@ -235,7 +513,7 @@ osdCountsByHost : Integer[storageHostCount] ordered nonunique
 
 The pinned v0.9.0 export emits only the attribute names and `Integer` types. Compare the
 `HL-CFG-CEPH-TYPE` card of the same `configuration-design` selection in these two builds.
-The [source declaration](../../architecture/models/platform/PlatformConfiguration.sysml)
+The [source declaration](../../architecture/model/platform/PlatformConfiguration.sysml)
 contains both qualifiers. The two expanded text nodes add 62 bytes beyond the pre-existing CSS
 difference. Other content and geometry agree. The receipt refresh preflight retained the raw
 parity failure, qualified only that exact existing artifact pair, and separately checked the
@@ -406,7 +684,7 @@ source/tool provenance, reject code injection, and distinguish true/false/not-ev
 Keep the supported thin-wrapper route available.
 
 **Current workaround:** Generated test resources contain only literal invocations of
-the wrappers in [PlatformConfiguration.sysml](../../architecture/models/platform/PlatformConfiguration.sysml).
+the wrappers in [PlatformConfiguration.sysml](../../architecture/model/platform/PlatformConfiguration.sysml).
 The existing pinned adapter executes them. JSON is test data, not another model or
 an implementation of quorum/storage policy. These examples select no worker/OSD
 inventory, accepted site variant or runtime result. See [publication](publication.md)
@@ -418,7 +696,7 @@ for the separate complete-project gate.
 Pilot's execution issues above. The owning native source validates with zero findings.
 
 **Reproduce:** Run `skyview inspect -in
-architecture/models/platform/PlatformConfiguration.sysml`.
+architecture/model/platform/PlatformConfiguration.sysml`.
 Both the pinned `4e362c6` CLI and the then-local v0.10.1 CLI report **35 projection
 diagnostics (3 errors and 32 warnings) and 22 unsupported ranges**, projecting 57 elements from source SHA256
 `8e1fe69db41878e13697e2f33283dcdea424cab59c3492a1aebe6be8764933bb`.
@@ -477,13 +755,13 @@ revision `0c3e57444834a23d37de0f2bb7ec8b5c4ee3256d`, executable SHA-256
 This observation concerns the workbench's saved-file projection. Publication uses the
 independently pinned v0.14.0 CLI and 2026-04 native validator.
 
-1. Open [the selected intake solution](../../architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+1. Open [the selected intake solution](../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
    and inspect **Issues**. Compare the first `if publisherFinding === null ? false else`
    branch at 375:35 with its source. Seven optional-value comparisons at lines 375, 381, 392,
    398, 411, 419 and 423 report `Expected an expression operand`. Line 439 reports an
    unresolved `null`. The current 90-source native check has zero findings for model hash
    `16801a1f2fad9606fbc29e7e246e2cc2bd8ae50d963039120903d34e164b3f24`.
-2. Open [the platform provider](../../architecture/models/platform/PlatformProductArchitecture.sysml).
+2. Open [the platform provider](../../architecture/model/platform/PlatformProductArchitecture.sysml).
    The checker skips `guestSdn` in `variation part guestSdn[0..1] : ProxmoxSdnGroups` at 173:24
    and reports `Expected ')' in expression` on the existing range/iteration at 276:15.
    The related network plan reports an unresolved `Parts::Part` at 191:77, matching the
@@ -493,6 +771,83 @@ independently pinned v0.14.0 CLI and 2026-04 native validator.
    Model scope still exposes the services under the cache OS and the four VNets under Services.
    Use the pinned native check and the saved `cache-guest-realization` and
    `guest-attachment-variants` views for the release review.
+
+### Selected cache membership in the local workbench
+
+On 2026-12-15 the same [local v0.16.0 workbench](#optional-selections-and-null-checks-in-the-local-workbench)
+on Linux amd64 reproduced an additional tuple parsing problem. Import the review ZIP, expand
+[the selected intake solution](../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+and open `cache-service` followed by `controlled-proxy-pair`. Inspect the saved-file issues
+for this member binding in `referenceExample`.
+
+```sysml
+part :>> members = ('cache-1', 'cache-2');
+```
+
+Expect the two named subsets to form the selected collection. The workbench reports
+`Expected ')' in expression` at 112:38 on the comma. Its other seven errors and one warning
+are the optional-value cases above, now at lines 412, 418, 429, 435, 448, 456, 460 and 476.
+The pinned native validator accepted all 90 sources at fingerprint
+`d87d4e8a5203f8a2328484d82c1ee0c118468080c1cde8f9ad3a0b04ab5dc9e2`. The selection check
+resolved both member IDs, keys and the count parameter. The native fixture returned two
+for the selected collection size. Both diagrams opened with their intended contents.
+Keep the tuple and check the native selection before accepting a change. Retest the tuple
+and optional expressions independently when the workbench changes.
+
+**Full-clone review on 2026-12-15.** The local Linux amd64 server on port 8081 identified
+itself as unofficial `v1.0.0-beta.1`, modified `b68b3f703012f882a2f831f19066f4b58268d973`,
+executable SHA-256 `d911beefd0a53c8128045c14899d425324949111fb20e2a7b43b0b1e2d5529ea`.
+In the imported project open `controlled-proxy-pair`, `cache-guest-realization` and
+`cache-full-clones` under the same file. The saved-file check reports the comma at 137:38,
+seven operand errors on lines 399, 405, 416, 422, 435, 443 and 447 and a `null` warning
+at 463:107. Native validation returned zero findings for 90 files at
+`619bdaaf7bf0e6c25685dbba4811b5914c598053b0437e1289e43ac4d58185f6`. Both Squid cards
+identified the same declaration under `VirtualCacheGuest`. Both full-clone links and both
+guest disk sets rendered. Preserve the shared declaration and test contextual edge rendering
+separately from these expression diagnostics.
+
+**Shared Platform template review on 2026-12-15.** The local service changed between
+the second and third [development builds](#beta2-development-check-for-inherited-template-and-guest-parts)
+during the browser review. Retest the saved-file diagnostics in a fresh session on
+one identified build. With the 91-source project at native fingerprint
+`d90dff9e63a68e97b0ee9296c7b0c63ea84982feaee59e2749525e6fd78262fe`,
+open `cache-full-clones` and the Issues menu. The tuple error is now at 129:38,
+the operand errors at lines 374, 380, 391, 397, 410, 418 and 422, and the `null`
+warning at 438:107. Native validation reported zero findings. Both cache cards
+resolved Squid and keepalived through `VirtualCacheGuest`. Both tiers' guest views
+resolved `PlatformGuestTemplates::ManagedLinuxGuestOperatingSystem::'QEMU guest agent'`.
+The new `managed-linux-template` view opened without projection issues.
+
+### Software Intake messages and conditional branches
+
+Observed 2026-12-15 with the [local v0.16.0 build above](#optional-selections-and-null-checks-in-the-local-workbench)
+on Linux amd64, clean revision `0c3e57444834a23d37de0f2bb7ec8b5c4ee3256d`, executable SHA-256
+`251909cb29e380b36ee49afccbf4aea944f5bd31de32ce29161ef85fd0aa487b`.
+
+1. Import the Homelab review ZIP. From System Overall open **Software Intake | Logical
+   service boundary**, then expand [SoftwareIntakeFunctionalArchitecture.sysml](../../architecture/model/software-intake/SoftwareIntakeFunctionalArchitecture.sysml).
+   Open **Software Intake | Operating without Tier 2** (`intake-continuity`) and inspect
+   **Issues** for the saved file. Locate this passage inside the HTTP action.
+
+   ```sysml
+   first start;
+   then message <'HL-HTTP-CLIENT-REQUEST'> httpRepositoryRequest of IntakeRetrievalRequest
+       from updateClient.requestSent to policyProxy.requestReceived;
+   then action checkAdmission;
+   ```
+
+2. Expect the message and both event endpoints to survive the succession. The workbench
+   reports `Expected ';' or a body after succession` at 154:22 and 244:22 for the HTTP
+   and CONNECT messages. Both passages already exist in `5474f3f`. Of 24 warnings, two
+   concern the new constraint input at 6:9 and 6:12. The others concern message endpoints,
+   conditional branches and references into those branches. Check the input and nested
+   allocations separately when reducing this case. A common cause remains unconfirmed.
+3. The 2026-04 native check passed all 90 sources with zero findings for model fingerprint
+   `446b523d7750686dbe94d8a30a52dc98a6093195b1865f1629c45b9406713043`.
+   The [pinned v0.14.0 export](../../architecture/generated/software-intake/SoftwareIntakeContinuity.svg)
+   and workbench both show the nine selected nodes and eight dependencies. Use this view
+   for the four operating decisions. Keep the native messages, guards and allocations for
+   protocol review. Recheck both transports and the constraint input before closing this case.
 
 ## 11. Quoted outer bindings create false elements and break edges
 

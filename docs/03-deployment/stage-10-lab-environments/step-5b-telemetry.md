@@ -19,7 +19,7 @@ this recipe creates neither another syslog server nor an authoritative archive.
 **Design view:** *In the selected lab-demo namespace, the otel-agent Service selects one eligible Collector per OTLP/gRPC
 connection. Each admitted submission uses that connection's selected Collector. Each StatefulSet replica mounts its own queue PVC. Metrics
 and application signals use distinct mTLS endpoints at the existing Tier 1 gateway.*
-In SkyView, open [ObservabilityProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/ObservabilityProductArchitecture.sysml)
+In SkyView, open [ObservabilityProductArchitecture.sysml](../../../architecture/model/trust-and-evidence/ObservabilityProductArchitecture.sysml)
 and select **Lab | Workload telemetry placement**.
 
 ![Namespace-local collection and tier-owned telemetry](../../08-reference/diagrams/workload-telemetry-placement.svg)
@@ -43,7 +43,7 @@ Tier 2 [Collector recipe](../../../tier-2/ansible/playbooks/deployment/workload-
 [native chart values](../../../tier-2/ansible/roles/workload_telemetry/templates/values.yml.j2).
 Scope: two application-namespace Collector replicas, their queue PVCs and network policies.
 The application SDK, cluster, CSI class and Tier 1 gateway already exist.
-In SkyView, open [ObservabilityProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/ObservabilityProductArchitecture.sysml)
+In SkyView, open [ObservabilityProductArchitecture.sysml](../../../architecture/model/trust-and-evidence/ObservabilityProductArchitecture.sysml)
 and select **Lab | Scoped workload telemetry**.
 
 </details>

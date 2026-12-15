@@ -10,9 +10,12 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
+MODEL_ROOT = ROOT / "architecture/model"
 HERE = Path(__file__).resolve().parent
 CONFIGURATION = "ThreeHostBaseline::configuration"
 SYSTEM = "HomelabLogicalArchitecture::context::homelab"
+CACHE_REFERENCE = "SoftwareIntakeProductArchitecture::referenceExample"
+PUBLICATION_REFERENCE = "SoftwareIntakeProductArchitecture::'Verified publication reference'"
 CONTROL_DATABASES = {
     "identityDatabase": SYSTEM + "::Identity::'Identity provider'::database",
     "inventoryDatabase": SYSTEM + "::'Operations and recovery'::Inventory::database",
@@ -63,11 +66,30 @@ def queries(configuration=CONFIGURATION, placements=True):
         for name in (*CONTROL_DATABASES, "secretService"):
             collections[name] = {"owner": "ControlServicesProductArchitecture::" + name, "feature": "members"}
         values["postgresMemberCount"] = "ThreeHostBaseline::postgresMemberCount"
+        collections["cache"] = {"owner": CACHE_REFERENCE, "feature": "members",
+                                "sharedDefinition": "SoftwareIntakeProductArchitecture::VirtualCacheGuest"}
+        values["cache.fullClone"] = "PlatformGuestTemplates::ManagedLinuxGuest::fullClone"
+        values["cache.memberCount"] = CACHE_REFERENCE + "::memberCount"
         for name, owner in CONTROL_DATABASES.items():
             collections[name + "Logical"] = {"owner": owner, "feature": "members"}
             for subject in (name, name + "Logical"):
                 values[subject + ".memberCount"] = collections[subject]["owner"] + "::memberCount"
-    return {"values": values, "collections": collections}
+    request = {"values": values, "collections": collections}
+    if placements:
+        request["guestProfile"] = {
+            "templateType": "PlatformGuestTemplates::ManagedLinuxTemplate",
+            "template": "PlatformGuestTemplates::'Approved managed Linux template'",
+            "cloneMode": values["cache.fullClone"],
+            "osType": "PlatformGuestTemplates::ManagedLinuxGuestOperatingSystem",
+            "service": "QEMU guest agent",
+            "consumers": {
+                "cache": {"source": CACHE_REFERENCE + "::'Approved Linux clone source'",
+                          "os": "SoftwareIntakeProductArchitecture::VirtualCacheGuest::'Linux guest OS'"},
+                "publication": {"source": PUBLICATION_REFERENCE + "::'Approved Linux clone source'",
+                                "os": PUBLICATION_REFERENCE + "::'intake-1'::'Linux guest OS'"},
+            },
+        }
+    return request
 
 
 def parameter(inspection, name, sequence=False):
@@ -86,6 +108,12 @@ def obligations(inspection=None, configuration=CONFIGURATION):
     result = {"platformCounts": "PlatformConfiguration::PlatformCounts(" + configuration
               + ".hostCount, " + configuration + ".oneHostFailureBudget)"}
     pending = []
+    if configuration == CONFIGURATION:
+        result["hostHaPopulation"] = f"HomelabRecoveryRequirements::HighAvailabilityPopulation({configuration}.hostCount)"
+        result["cacheDeployment"] = (
+            f"{CACHE_REFERENCE}.requireVmRedundancy and "
+            f"HomelabRecoveryRequirements::VmDeploymentAllowed({CACHE_REFERENCE}.memberCount, "
+            f"{CACHE_REFERENCE}.requireVmRedundancy)")
     for role in ("lab", "services", "control"):
         subject = configuration + "." + role
         result[role + "QuorumPlacement"] = "PlatformConfiguration::EvaluateQuorumPlacement(" + ", ".join(
@@ -124,7 +152,20 @@ def placement_consistency(inspection):
     require(collections["storage"]["ordered"], "Storage host slots must have native ordered semantics")
     require(len(physical) == parameter(inspection, "hostCount"), "Physical membership/count mismatch")
     require(len(members["runtime"]) == len(physical), "Runtime/physical membership mismatch")
+    require(len(members["cache"]) == parameter(inspection, "cache.memberCount"),
+            "Cache membership/count mismatch")
+    cache_ids = [member["id"] for member in collections["cache"]["members"]]
+    keyed = {item["id"]: item["name"] for item in collections["cache"]["members"]}
+    require(keyed == {f"HL-PRODUCT-CACHE-{index}": f"{CACHE_REFERENCE}::'cache-{index}'"
+                      for index in (1, 2)}, "Cache reference keys or IDs differ from the selected pair")
+    shared = collections["cache"]["sharedFeatures"]
+    require(set(inspection["guestProfile"]) == {"cache", "publication"}, "Missing managed Linux consumer")
+    mode = inspection["parameters"]["cache.fullClone"]
+    require(set(shared) == set(cache_ids) and mode["selected"] and len(mode["values"]) == 1
+            and mode["values"][0] is True,
+            "Every managed Linux guest must inherit the full-clone selection")
     count_features = {"physical": "ServerEquipmentGroup::hostCount", "runtime": "ProxmoxVirtualization::hostCount",
+                      "cache": "VmBackedService::memberCount",
                       "storage": "CephReplicatedBlockService::storageHostCount", "monitors": "CephReplicatedBlockService::monitorCount",
                       **{role: "KubernetesService::controlPlaneMemberCount" for role in ("lab", "services", "control")}}
     for role in CONTROL_DATABASES:
@@ -195,7 +236,10 @@ def placement_consistency(inspection):
             mapping[member] = member_hosts[target[-1]["name"]]
         require(len(set(mapping.values())) == len(mapping), "Selected stateful members share a physical host: " + role)
         stateful[role] = len(mapping)
-    return {"status": "passed", "scope": "Declared named ThreeHostBaseline collections and contextual allocations only",
+    return {"status": "passed", "scope": "ThreeHostBaseline collections and allocations, cache membership and managed Linux reuse",
+            "managedLinuxReuse": inspection["guestProfile"],
+            "cacheMemberIds": sorted(cache_ids),
+            "cacheSharedFeatures": {key: sorted(fields) for key, fields in shared.items()},
             "collectionSizes": {key: len(value) for key, value in sorted(members.items())},
             "observedVoterVectors": vectors, "observedStorageHostIndices": indices,
             "nativeMultiplicityUpperBoundReferences": {role: collections[role]["multiplicityUpperBoundReferences"]
@@ -252,7 +296,7 @@ def assess_selected(args, *, part_owners=()):
         require(sha(adapter.read_bytes()) == standards["adapterSHA256"], "Wrong native adapter source pin")
         code_paths = (Path(__file__), HERE / "check_configurations.py", HERE / "InspectConfiguration.java", adapter)
         code_hashes = {path.name: sha(path.read_bytes()) for path in code_paths}
-        models = Path(getattr(args, "models", None) or ROOT / "architecture/models")
+        models = Path(getattr(args, "models", None) or MODEL_ROOT)
         files = snapshot(models)
         hashes = {path: sha(text.encode()) for path, text in files.items()}
         source_hash = sha(json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode())

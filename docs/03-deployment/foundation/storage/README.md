@@ -56,7 +56,7 @@ and recovery custody remain the storage owner's work; guest IaC consumes those a
 [![Ceph OSD data, optional DB and WAL, and physical backing roles](../../../../architecture/generated/platform/CephOsdPhysicalBacking.svg)](../../../../architecture/generated/platform/CephOsdPhysicalBacking.svg)
 
 **Design view:** *Figure: Where Ceph provides shared guest storage, trace each OSD’s required data extent and optional separate DB and WAL extents to the host’s configured media. Multiple extents can share one device. Confirm actual media, correlated failures and the CRUSH rule during storage qualification.*
-In SkyView, open [PlatformProductArchitecture.sysml](../../../../architecture/models/platform/PlatformProductArchitecture.sysml)
+In SkyView, open [PlatformProductArchitecture.sysml](../../../../architecture/model/platform/PlatformProductArchitecture.sysml)
 and select **Shared Platform | Ceph OSD backing and physical media**.
 
 | Consumer | Interface used by the supplied implementation | Procedure |

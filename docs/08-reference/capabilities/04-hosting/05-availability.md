@@ -14,7 +14,7 @@ Application failover directs requests to a member that was already running. Only
 destination hosts are shown, not a complete cluster or quorum topology. The application remains
 degraded until its failed member is repaired and any required data synchronization completes.* [1][2]
 
-[Availability scenarios and acceptance cases](../../../../architecture/models/resilience/PlatformAvailabilityScenarios.sysml)
+[Availability scenarios and acceptance cases](../../../../architecture/model/resilience/PlatformAvailabilityScenarios.sysml)
 connect these three mechanisms to the shared Proxmox provider, fenced guest restart and service
 recovery. The linked cases retain each mechanism's specific evidence and timing scope.
 
@@ -23,7 +23,7 @@ recovery. The linked cases retain each mechanism's specific evidence and timing 
 *Figure. Each scenario references the provider it depends on. Planned migration transfers one
 running guest. A fenced recovery restarts the original guest with its available resources.
 Application failover serves requests from members that are already running.*
-In SkyView, open [PlatformAvailabilityScenarios.sysml](../../../../architecture/models/resilience/PlatformAvailabilityScenarios.sysml)
+In SkyView, open [PlatformAvailabilityScenarios.sysml](../../../../architecture/model/resilience/PlatformAvailabilityScenarios.sysml)
 and select **Availability | Live migration, fenced restart and service failover**.
 
 <a id="availability-behavior-views"></a>
@@ -34,21 +34,21 @@ The focused checks show what to observe before, during and after each mechanism.
 
 *Figure. Record the original VM and destination, transfer execution while the source runs, and verify
 the same VMID, one active guest and its service after the switch.*
-In SkyView, open [PlatformAvailabilityScenarios.sysml](../../../../architecture/models/resilience/PlatformAvailabilityScenarios.sysml)
+In SkyView, open [PlatformAvailabilityScenarios.sysml](../../../../architecture/model/resilience/PlatformAvailabilityScenarios.sysml)
 and select **Availability | Planned live migration**.
 
 [![Qualification order for a fenced restart of an existing guest](../../../../architecture/generated/resilience/PlatformFencedVmRestart.svg)](../../../../architecture/generated/resilience/PlatformFencedVmRestart.svg)
 
 *Figure. Establish a confirmed fence and verify the eligible survivor can access the original disks.
 Then boot one instance of the same guest and check service recovery.*
-In SkyView, open [PlatformAvailabilityScenarios.sysml](../../../../architecture/models/resilience/PlatformAvailabilityScenarios.sysml)
+In SkyView, open [PlatformAvailabilityScenarios.sysml](../../../../architecture/model/resilience/PlatformAvailabilityScenarios.sysml)
 and select **Availability | Fenced VM restart**.
 
 [![Qualification order for failover to a running Control member](../../../../architecture/generated/resilience/PlatformRunningMemberFailover.svg)](../../../../architecture/generated/resilience/PlatformRunningMemberFailover.svg)
 
 *Figure. Observe the existing endpoint and independent members, qualify the surviving backend,
 and retry through the same endpoint while the service runs with degraded membership.*
-In SkyView, open [PlatformAvailabilityScenarios.sysml](../../../../architecture/models/resilience/PlatformAvailabilityScenarios.sysml)
+In SkyView, open [PlatformAvailabilityScenarios.sysml](../../../../architecture/model/resilience/PlatformAvailabilityScenarios.sysml)
 and select **Availability | Running-member failover**.
 
 ## Contents
@@ -103,7 +103,7 @@ that cannot migrate because of local devices, storage or placement constraints. 
 
 ### Unexpected host loss
 
-The [native recovery requirements](../../../../architecture/models/resilience/HomelabRecoveryRequirements.sysml) distinguish host-loss recovery, accepted writer authority and independent restore. The sequence below describes the fenced VM restart path.
+The [native recovery requirements](../../../../architecture/model/resilience/HomelabRecoveryRequirements.sysml) distinguish host-loss recovery, accepted writer authority and independent restore. The sequence below describes the fenced VM restart path.
 
 The second row requires a decision about safe ownership before a restart. Starting the same
 disk on two uncontrolled writers risks corruption; an unreachable host is not proof it stopped. [2]

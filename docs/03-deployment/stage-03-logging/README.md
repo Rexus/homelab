@@ -10,7 +10,7 @@ Complete the actions below; the normal path requires no guest SSH session or man
 **Design view:** *Log-1 retains the original records. Completed checkpoints travel asynchronously to the
 qualified NAS. The independent recovery host pulls verified checkpoints read-only and writes its
 encrypted restic copy. The separate Control receipt governs audit-required write success.*
-In SkyView, open [IndependentOperationsProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/IndependentOperationsProductArchitecture.sysml)
+In SkyView, open [IndependentOperationsProductArchitecture.sysml](../../../architecture/model/trust-and-evidence/IndependentOperationsProductArchitecture.sysml)
 and select **Protected logging | Original custody and checkpoint recovery**.
 
 ![Protected logging retention and independent recovery](../../08-reference/diagrams/protected-logging.svg)
@@ -177,7 +177,7 @@ a stock EPEL source alone does not establish the required syslog-ng version.
 [![log-1 with its guest OS, syslog-ng, management connection and separate originals disk](../../../architecture/generated/trust-and-evidence/ProtectedLoggingReceiverRealization.svg)](../../../architecture/generated/trust-and-evidence/ProtectedLoggingReceiverRealization.svg)
 
 **Design view:** *Figure: The reference uses log-1 for authenticated intake. The VM attaches to the management network. Its OS disk and guarded originals disk have distinct roles and use selected local Proxmox storage. Verify the actual host, datastore, mount and independent access.*
-In SkyView, open [IndependentOperationsProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/IndependentOperationsProductArchitecture.sysml)
+In SkyView, open [IndependentOperationsProductArchitecture.sysml](../../../architecture/model/trust-and-evidence/IndependentOperationsProductArchitecture.sysml)
 and select **Protected logging | Receiver guest realization**.
 
 ## Step 3: Select producers
@@ -290,7 +290,7 @@ The run prepares keys, submits requests, installs approved TLS material and test
 **Design view:** Enrolled Proxmox and network-device producers submit through approved certificate
 and source-address scopes. The existing `log-1` receiver routes the records into
 retained originals that only authorized readers may access.
-In SkyView, open [ProtectedLogProducerRealization.sysml](../../../architecture/models/trust-and-evidence/ProtectedLogProducerRealization.sysml)
+In SkyView, open [ProtectedLogProducerRealization.sysml](../../../architecture/model/trust-and-evidence/ProtectedLogProducerRealization.sysml)
 and select **Protected logging | Authenticated producers and readers**.
 
 <a id="figure-4-logging-enrollment"></a>
@@ -327,7 +327,7 @@ The separate RA Operator owns certificate approval; retries resume the printed r
 existing OpenXPKI issuer. A separate RA Operator reviews the exact request. Retrying resumes
 the same retained workflow. The controller installs public material only after all selected
 leaves are verified. This is the infrastructure-issuer example.
-In SkyView, open [HomelabCertificateEnrollment.sysml](../../../architecture/models/trust/HomelabCertificateEnrollment.sysml)
+In SkyView, open [HomelabCertificateEnrollment.sysml](../../../architecture/model/trust/HomelabCertificateEnrollment.sysml)
 and select **Trust | Logging certificate enrollment**.
 
 Run in **`<prefix>-tier-0/`**:

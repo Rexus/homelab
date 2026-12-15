@@ -51,10 +51,10 @@ flowchart LR
 *Figure: IaC reference for the optional publication service on `delivery_edge`. One VM owns acquisition,
 gating, HTTPS and its attached local disks. The optional timer schedules the same worker.
 Nginx serves only the public tree.*
-In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
 and select **Stage 2 | Verified software publication**.
 
-See the [typed publication arrangement](../../../architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+See the [typed publication arrangement](../../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
 for acquisition, storage and reader boundaries.
 
 **Owner:** `<prefix>-tier-1`; [VM inputs](../../../tier-1/terraform/deployments/intake/terraform.tfvars.example),
@@ -71,6 +71,7 @@ locates existing supply and readers; trust, protected forwarding and independent
 - [How is intake run or scheduled?](#how-is-intake-run-or-scheduled)
 - [How is the data volume managed or expanded?](#how-is-the-data-volume-managed-or-expanded)
 - [Why was a candidate rejected?](#why-was-a-candidate-rejected)
+- [What if Tier 2 or the publisher is unavailable?](#what-if-tier-2-or-the-publisher-is-unavailable)
 - [How is an incident retained or cleared?](#how-is-an-incident-retained-or-cleared)
 - [How is a consumer rolled back?](#how-is-a-consumer-rolled-back)
 - [What must be backed up and restored?](#what-must-be-backed-up-and-restored)
@@ -142,17 +143,44 @@ and partition/LVM resizing need a separate migration plan; replace lost data thr
 | Missing/stale database or scanner error | Restore current approved definitions/engine; an engine error is not a clean result |
 | Low disk space or lost mount | Recover the original data volume or grow it through the deployment inputs; inspect retained incident/history usage before retrying |
 | Worker timeout/interruption | Confirm the service is stopped; private staging/publishing remnants were never served. Preserve evidence, then remove only the abandoned job directories |
-| Reporting/discovery failure | Inspect the actual version and `latest.json`; a committed publication can exist even if later reporting failed |
+| Retained receipt or payload mismatch | Keep the consumer pin unchanged. Isolate the disputed version and compare it with independent records. Preserve both the history and the private incident |
+| Reporting/discovery failure | Read the actual `latest.json` and that version's receipt before retrying. Match the source, version, policy and manifest to the attempted selection |
+
+A complete version can exist before discovery changes. If discovery still identifies the previous
+version, keep that selection. If it identifies the new approved version, investigate the failed
+reporting or cleanup without republishing. If discovery is unreadable or conflicts with the
+receipt, leave the outcome unresolved and pause changes until the records agree.
 
 Structured local syslog events use ident `software-intake`, facility `local6`, and sanitized
 source/verdict/reason/policy fields. Commission [protected forwarding](../../03-deployment/stage-03-logging/procedures/sources.md)
-and verify delivery to Tier 0. Nginx's local access records omit request 06-paths/queries.
+and verify delivery to Tier 0. Nginx's local access records omit request paths and queries.
 Neither a successful job nor a local journal proves independent archive delivery.
 An unchanged content/policy version reuses its immutable first-acceptance receipt; subsequent
 assessment times and scanner/database versions belong to the decision events.
 Native logrotate retains 14 rotated Nginx logs, checking daily and at a 20 MB size threshold.
 That threshold is evaluated when logrotate runs, not a hard disk quota; monitor OS capacity and
 protect required records through Tier 0 forwarding before local rotation removes them.
+
+## What if Tier 2 or the publisher is unavailable?
+
+1. On the **affected consumer**, identify the approved immutable version in its owning inputs.
+   Keep that pin. If the Tier 2 proxy or the external supplier is unavailable, pause new acquisition
+   that needs it. Keep direct WAN fallback denied.
+2. If **Tier 1 publication** is reachable, use the existing approved internal HTTPS route. For
+   [RPM and APT consumers](../../03-deployment/stage-02-trust/step-15b-verified-consumers.md#2-select-native-repositories),
+   check every required feed and its proxy exception. Verify metadata, package signatures and
+   freshness with the consumer's native tools. For an artifact, verify the pinned digest and
+   required detached signature with the independently trusted publisher key. A cached response
+   or receipt alone cannot establish trust.
+3. If publication is also down, use the [independent recovery set](../06-resilience/backups/recovery-set.md)
+   and its retained verification tools, approved inputs and public keys. Repeat the same checks
+   offline. Stop the affected update or recovery step if a required file, current trust decision
+   or verification result is missing, expired or invalid. Record the gap and keep the running
+   system on its current version when safe.
+4. On return, confirm the approved route, retained selection and scanner readiness.
+   [Run intake](#how-is-intake-run-or-scheduled) for the affected source and reconcile the
+   result. Confirm the original pinned URL still serves the same bytes. A new approved version
+   needs a separate [consumer cutover](../../03-deployment/stage-02-trust/step-15b-verified-consumers.md#1-record-the-selected-version).
 
 ## How is an incident retained or cleared?
 
@@ -216,6 +244,8 @@ Record source/policy/receipt identities, command results and Tier 0 event IDs.
 | Harmless EICAR test, encrypted/oversized/unsupported input | No publication; explicit detection/limit/unsupported verdict |
 | Definitions missing/expired, scanner crash or interrupted acquisition | Failure, no clean verdict and no partial public version |
 | Lose mount, fill reserve or fail publication | Previous selected URL/bytes unchanged; clear failure |
+| Reassess retained bytes with a mismatched source or quarantined receipt | Publication refuses reselection even when the file and policy hashes match. History and discovery stay unchanged |
+| Lose Tier 2 and origin access, then Tier 1 publication, on a disposable reader | The pinned release verifies over the approved internal route, then from independent supply. A damaged copy fails verification. Restoring acquisition leaves the consumer pin unchanged |
 | Fetch/scanner/web account tries to modify approved content | Denied; private/quarantine content cannot be read over HTTPS |
 | Denied reader, PUT/DELETE, HTTP or direct WAN bypass | Denied by the appropriate HTTPS/network control |
 | Reboot with the real systemd sandbox and EL SELinux enforcing | HTTPS and scheduled clean/rejected jobs work without weakening isolation |

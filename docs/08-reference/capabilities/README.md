@@ -9,7 +9,7 @@ Their capability figures are implementation-owned illustrations unless listed in
 
 *Figure: Model-derived logical design view. The baseline is deliberately bounded; this chapter's existing
 implementation detail is not evidence that every capability has been modeled or deployed.*
-In SkyView, open [HomelabLogicalArchitecture.sysml](../../../architecture/models/HomelabLogicalArchitecture.sysml)
+In SkyView, open [HomelabLogicalArchitecture.sysml](../../../architecture/model/HomelabLogicalArchitecture.sysml)
 and select **Homelab | System overall — to-be logical foundation**.
 
 [Follow a responsibility](../../../architecture/README.md#follow-a-responsibility) from this

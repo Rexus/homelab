@@ -68,14 +68,14 @@ Same-zone rules still require explicit review. [1]
 *Each protection zone owns its purpose networks. DMZ separates External edge,
 Delivery edge and ordinary clients. Services and Control retain their individual application and
 privileged networks. Fabric separates host management from quorum and storage transport.*
-In SkyView, open [PlatformNetworkArchitecture.sysml](../../architecture/models/platform/networking/PlatformNetworkArchitecture.sysml)
+In SkyView, open [PlatformNetworkArchitecture.sysml](../../architecture/model/platform/networking/PlatformNetworkArchitecture.sysml)
 and select **Shared Platform | Reference networks by protection zone**.
 
 Follow a network in either direction. For example, External edge belongs to Edge / DMZ.
-The [gateway policy zone](../../architecture/models/platform/networking/FoundationNetworkCommissioning.sysml)
-references that scope. In the [aligned SDN option](../../architecture/models/platform/PlatformProductArchitecture.sysml)
+The [gateway policy zone](../../architecture/model/platform/networking/FoundationNetworkCommissioning.sysml)
+references that scope. In the [aligned SDN option](../../architecture/model/platform/PlatformProductArchitecture.sysml)
 the Edge / DMZ SDN zone owns an optional VNet that presents External edge. The
-[cache VM](../../architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+[cache VM](../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
 owns its NIC and connects it to that same shared network. The direct-bridge option needs no VNet.
 Check the selected attachment, resolved subnet and gateway, then review admitted traffic separately.
 
@@ -142,7 +142,7 @@ selected intake policy needs it; no default attachment or subnet is supplied.
 edge in the same protection zone. Lab and Services KaaS nodes use separate networks in Services.
 Control KaaS nodes use the Control cluster network. These reference attachments identify resource dependencies. The
 [admission contract](../08-reference/capabilities/05-networking/01-firewall-policy.md) governs traffic.*
-In SkyView, open [PlatformNetworkArchitecture.sysml](../../architecture/models/platform/networking/PlatformNetworkArchitecture.sysml)
+In SkyView, open [PlatformNetworkArchitecture.sysml](../../architecture/model/platform/networking/PlatformNetworkArchitecture.sysml)
 and select **Shared Platform | Selected network attachments across tiers**.
 
 The following rows describe **current starter inputs**, including direct bridge

@@ -23,7 +23,7 @@ or recovery executable. Its server owner must already have installed the declare
 network. Each guest keeps local Raft state and signs through the approved PKCS#11 provider.
 Independent custody keeps the original service snapshot and the original hardware key recoverable
 through separate mechanisms. Placement and failover require observed site evidence.*
-In SkyView, open [OpenBaoSigningReference.sysml](../../../architecture/models/trust/OpenBaoSigningReference.sysml)
+In SkyView, open [OpenBaoSigningReference.sysml](../../../architecture/model/trust/OpenBaoSigningReference.sysml)
 and select **Trust | Independent OpenBao signing**.
 
 

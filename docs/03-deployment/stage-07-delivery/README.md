@@ -30,7 +30,7 @@ does not assign pods to individual VMs or establish high availability.*
 
 **Design view:** *Figure: Tier 1 Flux reads the approved sources. Spinnaker requests promotion and the scoped writer advances
 application Git. Tier 0 keeps its own Flux.*
-In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../architecture/model/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
 and select **Tier 1 Delivery | Flux and Spinnaker authority**.
 
 </details>

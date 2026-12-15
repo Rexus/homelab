@@ -16,7 +16,7 @@ from tier_repo_test_support import TierRepositoryTestCase, UPSTREAM
 
 
 DEPLOYMENT = Path("terraform/deployments/intake")
-PRODUCT_MODEL = Path("architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml")
+PRODUCT_MODEL = Path("architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml")
 COMMON_INPUTS = Path("terraform/common.tfvars.example")
 
 

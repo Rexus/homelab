@@ -1,10 +1,17 @@
 # Review architecture impact from the upstream kit checkout:
-# Model: architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml
+# Model: architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml
 locals {
   effective_default_platform_node_name = try(coalesce(
     var.default_platform_node_name,
     var.default_proxmox_node_name,
   ), null)
+
+  # Apply only the cache defaults the member leaves unset. Explicit lists replace the whole list.
+  cache_vm_instances = {
+    for key, vm in var.vm_instances : key => merge(vm, {
+      for field, value in var.cache_vm_defaults : field => value if vm[field] == null
+    })
+  }
 }
 
 # Tier-local modules own inventory and resources; shared supplies platform/image references.
@@ -22,7 +29,7 @@ module "environment" {
   default_lxc_network_zone_key = var.default_lxc_network_zone_key
   ansible_inventory_path       = var.ansible_inventory_path
   ansible_group_vars_paths     = var.ansible_group_vars_paths
-  vm_instances                 = var.vm_instances
+  vm_instances                 = local.cache_vm_instances
   lxc_instances                = var.lxc_instances
 }
 

@@ -37,7 +37,7 @@ Independent monitoring is a separate [selected integration](procedures/independe
 **IaC:** *Figure: Vault, NetBox and Headlamp use distinct services and storage. The existing CA, directory and
 protected logging keep their separate runtimes.*
 [Control-application recipe](../../../tier-0/ansible/playbooks/deployment/control-applications.yml).
-In SkyView, open [ControlApplicationsReference.sysml](../../../architecture/models/control-services/ControlApplicationsReference.sysml)
+In SkyView, open [ControlApplicationsReference.sysml](../../../architecture/model/control-services/ControlApplicationsReference.sysml)
 and select **Control | Application reference placement**.
 
 </details>

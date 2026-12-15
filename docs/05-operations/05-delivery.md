@@ -12,7 +12,7 @@ approves/promotes application Git; external authorized maintenance advances plat
 repairs Flux independently. Terraform/Ansible retain infrastructure and non-Kubernetes services.
 
 Review [accepted artifact supply](../../architecture/generated/software-delivery/ApprovedArtifactDelivery.svg)
-for candidate publication and exact-digest retrieval. The [native change workflow](../../architecture/models/change-management/HomelabChangeFunctionalArchitecture.sysml)
+for candidate publication and exact-digest retrieval. The [native change workflow](../../architecture/model/change-management/HomelabChangeFunctionalArchitecture.sysml)
 preserves the last accepted revision on denial and resumes through the approved writer after recovery.
 
 <a id="figure-delivery-operating-scope"></a>
@@ -92,7 +92,7 @@ and infrastructure authority; Argo CD/direct Spinnaker and standalone GitLab rem
 
 *Figure: Tier 1 Flux reads the selected sources, and the scoped promotion authority changes application Git.
 Tier 0 retains independent reconciliation.*
-In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../architecture/model/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
 and select **Tier 1 Delivery | Flux and Spinnaker authority**.
 
 </details>
@@ -140,7 +140,7 @@ does not move those data services into Kubernetes or recover their contents.
 [![GitLab's Tier 1 data VMs and independent service boundaries](../../architecture/generated/software-delivery/GitLabReferencePlacement.svg)](../../architecture/generated/software-delivery/GitLabReferencePlacement.svg)
 
 *Figure: Gitaly, PostgreSQL and Redis retain separate roles. The GitLab VM option has its own lifecycle.*
-In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../architecture/model/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
 and select **Development | GitLab and external data services**.
 
 ## Inspect accepted revisions
@@ -355,7 +355,7 @@ qualification separately from rendered manifests and API-double tests.
 
 *Figure: Application state resides in MySQL and Redis. Backup exports must reach the independently recoverable
 NAS repository.*
-In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../architecture/model/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
 and select **Tier 1 Delivery | Spinnaker runtime and file recovery**.
 
 ## Operate promotions and pipeline definitions

@@ -11,7 +11,7 @@ within the [Tier 1 delivery implementation](tier-1-delivery.md), including versi
 license evidence and qualification requirements.
 
 
-The [native selected promotion behavior](../../architecture/models/software-delivery/HomelabDeliveryReferenceBehavior.sysml)
+The [native selected promotion behavior](../../architecture/model/software-delivery/HomelabDeliveryReferenceBehavior.sysml)
 links the verified judgment and the fenced branch update to the independent release observation.
 The [promotion credential boundary](tier-1-delivery.md#figure-promotion-credential-boundary)
 shows the selected Job and sole application writer. The sequence below follows preview, judgment,

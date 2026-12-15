@@ -12,7 +12,7 @@ capacity, and administrators operate the platform. An external provider particip
 an accepted contract. The definition below expands the same system's roles. The first deployment
 can be administrator-operated. Check [the scope](#what-cloud-means-here) before assuming self-service,
 elasticity or measured usage.
-In SkyView, open [HomelabLogicalArchitecture.sysml](../../../../architecture/models/HomelabLogicalArchitecture.sysml)
+In SkyView, open [HomelabLogicalArchitecture.sysml](../../../../architecture/model/HomelabLogicalArchitecture.sysml)
 and select **Homelab | One organization and its service boundary**.
 
 <a id="reference-private-cloud-model"></a>
@@ -54,7 +54,7 @@ public-cloud installer or network permission.*
 
 *Figure: The context identifies the clients, operators and external supply roles that use
 the private platform's interfaces. System Overall expands the roles inside the platform.*
-In SkyView, open [HomelabLogicalArchitecture.sysml](../../../../architecture/models/HomelabLogicalArchitecture.sysml)
+In SkyView, open [HomelabLogicalArchitecture.sysml](../../../../architecture/model/HomelabLogicalArchitecture.sysml)
 and select **Homelab | System context — to-be logical foundation**.
 
 </details>
@@ -62,7 +62,7 @@ and select **Homelab | System context — to-be logical foundation**.
 
 [System Context](../../../../architecture/generated/HomelabSystemContext.svg) identifies the
 adopted external roles. [System Overall](../../../../architecture/generated/HomelabSystemOverall.svg)
-shows their operating foundation. The [operating purpose](../../../../architecture/models/HomelabConcept.sysml)
+shows their operating foundation. The [operating purpose](../../../../architecture/model/HomelabConcept.sysml)
 allows a qualified external service contract where one is selected.
 
 ## Table of contents

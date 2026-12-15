@@ -59,7 +59,7 @@ This creates one service VM; runners, registry alternatives and public edge are 
 [![Standalone GitLab in Podman with approved client interfaces and persistent state](../../../architecture/generated/software-delivery/GitLabStandaloneVm.svg)](../../../architecture/generated/software-delivery/GitLabStandaloneVm.svg)
 
 **Design view:** *Figure: The Tier 1 `git-1` VM runs GitLab CE in Podman on the Application services network. Approved clients use private HTTPS or its separate Git SSH interface. Configuration, logs, and live repository and database data use separate bind mounts. The starter keeps these on the OS disk. The optional data disk needs a qualified device and filesystem identity.*
-In SkyView, open [GitLabStandaloneVmRealization.sysml](../../../architecture/models/software-delivery/GitLabStandaloneVmRealization.sysml)
+In SkyView, open [GitLabStandaloneVmRealization.sysml](../../../architecture/model/software-delivery/GitLabStandaloneVmRealization.sysml)
 and select **Standalone GitLab VM | Service and live data**.
 
 <details>
@@ -69,7 +69,7 @@ and select **Standalone GitLab VM | Service and live data**.
 
 **Design view:** *Figure: The `git-1` option is shown beside the alternative Services KaaS profile. The external Gitaly,
 Redis and PostgreSQL VMs serve the clustered profile.*
-In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../architecture/model/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
 and select **Development | GitLab and external data services**.
 
 </details>

@@ -23,7 +23,7 @@ import test_tier_control_applications as applications
 def counts_fixture(keycloak_count=3, netbox_count=3):
     receipt, sources, _ = selection_for_test()
     lock = gate.read_json(SCRIPTS / "toolchain.lock.json")
-    receipt["sources"] = {"architecture/models/" + name: digest for name, digest in sources.items()}
+    receipt["sources"] = {"architecture/model/" + name: digest for name, digest in sources.items()}
     receipt["nativeValidation"]["filesChecked"] = len(sources)
     selection = receipt["configurationAssessment"]
     selection["tool"] = lock["skyview"]

@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1580 800" role="img" aria-labelledby="title" data-view-id="cache-full-clones">
+<title id="title">Stage 1 | Cache full-clone deployment</title>
+<metadata>renderer=skyview-svg-12; source-sha256=9a9a2dae1d25741dbe4135b0774be7913634dfb6753e6d71fe829399a04acf13; view-sha256=805ab4793008c05bef2f2abeb6db5760e16c411e0d36c22ed9ba7103d4dd954b</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1580" height="800" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-model="HL-PRODUCT-CACHE-1" data-parent=""><title>SoftwareIntakeProductArchitecture::referenceExample::cache-1</title>
+<g transform="translate(24 24)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 625 350" width="625" height="350"><title>SoftwareIntakeProductArchitecture::referenceExample::cache-1</title><rect class="diagram-card-paper" x=".75" y=".75" width="623.5" height="348.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H620.5 A3 3 0 0 1 623.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="623.5" height="348.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">cache-1</text></svg></g></g>
+<g data-model="occurrence:HL-PRODUCT-CACHE-1#scsi0%20%C2%B7%20OS%20disk" data-parent="HL-PRODUCT-CACHE-1"><title>SoftwareIntakeProductArchitecture::referenceExample::cache-1::scsi0 · OS disk</title>
+<g transform="translate(48 78)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 267 77" width="267" height="77"><title>SoftwareIntakeProductArchitecture::referenceExample::cache-1::scsi0 · OS disk</title><rect class="diagram-card-outline" x=".75" y=".75" width="265.5" height="75.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">scsi0 · OS disk</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VirtualGuestDisk</text></svg></g></g>
+<g data-model="occurrence:HL-PRODUCT-CACHE-1#scsi1" data-parent="HL-PRODUCT-CACHE-1"><title>SoftwareIntakeProductArchitecture::referenceExample::cache-1::scsi1</title>
+<g transform="translate(337 78)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 77" width="288" height="77"><title>SoftwareIntakeProductArchitecture::referenceExample::cache-1::scsi1</title><rect class="diagram-card-outline" x=".75" y=".75" width="286.5" height="75.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">scsi1</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: DedicatedCacheVolume</text></svg></g></g>
+<g data-model="occurrence:HL-PRODUCT-CACHE-1#VirtIO%20NIC" data-parent="HL-PRODUCT-CACHE-1"><title>SoftwareIntakeProductArchitecture::referenceExample::cache-1::VirtIO NIC</title>
+<g transform="translate(48 176)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 267 77" width="267" height="77"><title>SoftwareIntakeProductArchitecture::referenceExample::cache-1::VirtIO NIC</title><rect class="diagram-card-outline" x=".75" y=".75" width="265.5" height="75.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">VirtIO NIC</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProxmoxVirtualNic</text></svg></g></g>
+<g data-model="occurrence:HL-PRODUCT-CACHE-1#CloudInit%20drive" data-parent="HL-PRODUCT-CACHE-1"><title>SoftwareIntakeProductArchitecture::referenceExample::cache-1::CloudInit drive</title>
+<g transform="translate(337 176)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 77" width="288" height="77"><title>SoftwareIntakeProductArchitecture::referenceExample::cache-1::CloudInit drive</title><rect class="diagram-card-outline" x=".75" y=".75" width="286.5" height="75.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">CloudInit drive</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VirtualGuestDisk</text></svg></g></g>
+<g data-model="occurrence:HL-PRODUCT-CACHE-1#Fresh%20vTPM%202.0" data-parent="HL-PRODUCT-CACHE-1"><title>SoftwareIntakeProductArchitecture::referenceExample::cache-1::Fresh vTPM 2.0</title>
+<g transform="translate(48 274)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 267 77" width="267" height="77"><title>SoftwareIntakeProductArchitecture::referenceExample::cache-1::Fresh vTPM 2.0</title><rect class="diagram-card-outline" x=".75" y=".75" width="265.5" height="75.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Fresh vTPM 2.0</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VirtualTpm</text></svg></g></g>
+<g data-model="occurrence:HL-PRODUCT-CACHE-1#vTPM%20state" data-parent="HL-PRODUCT-CACHE-1"><title>SoftwareIntakeProductArchitecture::referenceExample::cache-1::vTPM state</title>
+<g transform="translate(337 274)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 77" width="288" height="77"><title>SoftwareIntakeProductArchitecture::referenceExample::cache-1::vTPM state</title><rect class="diagram-card-outline" x=".75" y=".75" width="286.5" height="75.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">vTPM state</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VirtualGuestDisk</text></svg></g></g>
+<g data-model="HL-PRODUCT-CACHE-2" data-parent=""><title>SoftwareIntakeProductArchitecture::referenceExample::cache-2</title>
+<g transform="translate(24 430)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 625 350" width="625" height="350"><title>SoftwareIntakeProductArchitecture::referenceExample::cache-2</title><rect class="diagram-card-paper" x=".75" y=".75" width="623.5" height="348.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H620.5 A3 3 0 0 1 623.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="623.5" height="348.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">cache-2</text></svg></g></g>
+<g data-model="occurrence:HL-PRODUCT-CACHE-2#scsi0%20%C2%B7%20OS%20disk" data-parent="HL-PRODUCT-CACHE-2"><title>SoftwareIntakeProductArchitecture::referenceExample::cache-2::scsi0 · OS disk</title>
+<g transform="translate(48 484)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 267 77" width="267" height="77"><title>SoftwareIntakeProductArchitecture::referenceExample::cache-2::scsi0 · OS disk</title><rect class="diagram-card-outline" x=".75" y=".75" width="265.5" height="75.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">scsi0 · OS disk</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VirtualGuestDisk</text></svg></g></g>
+<g data-model="occurrence:HL-PRODUCT-CACHE-2#scsi1" data-parent="HL-PRODUCT-CACHE-2"><title>SoftwareIntakeProductArchitecture::referenceExample::cache-2::scsi1</title>
+<g transform="translate(337 484)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 77" width="288" height="77"><title>SoftwareIntakeProductArchitecture::referenceExample::cache-2::scsi1</title><rect class="diagram-card-outline" x=".75" y=".75" width="286.5" height="75.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">scsi1</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: DedicatedCacheVolume</text></svg></g></g>
+<g data-model="occurrence:HL-PRODUCT-CACHE-2#VirtIO%20NIC" data-parent="HL-PRODUCT-CACHE-2"><title>SoftwareIntakeProductArchitecture::referenceExample::cache-2::VirtIO NIC</title>
+<g transform="translate(48 582)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 267 77" width="267" height="77"><title>SoftwareIntakeProductArchitecture::referenceExample::cache-2::VirtIO NIC</title><rect class="diagram-card-outline" x=".75" y=".75" width="265.5" height="75.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">VirtIO NIC</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProxmoxVirtualNic</text></svg></g></g>
+<g data-model="occurrence:HL-PRODUCT-CACHE-2#CloudInit%20drive" data-parent="HL-PRODUCT-CACHE-2"><title>SoftwareIntakeProductArchitecture::referenceExample::cache-2::CloudInit drive</title>
+<g transform="translate(337 582)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 77" width="288" height="77"><title>SoftwareIntakeProductArchitecture::referenceExample::cache-2::CloudInit drive</title><rect class="diagram-card-outline" x=".75" y=".75" width="286.5" height="75.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">CloudInit drive</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VirtualGuestDisk</text></svg></g></g>
+<g data-model="occurrence:HL-PRODUCT-CACHE-2#Fresh%20vTPM%202.0" data-parent="HL-PRODUCT-CACHE-2"><title>SoftwareIntakeProductArchitecture::referenceExample::cache-2::Fresh vTPM 2.0</title>
+<g transform="translate(48 680)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 267 77" width="267" height="77"><title>SoftwareIntakeProductArchitecture::referenceExample::cache-2::Fresh vTPM 2.0</title><rect class="diagram-card-outline" x=".75" y=".75" width="265.5" height="75.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Fresh vTPM 2.0</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VirtualTpm</text></svg></g></g>
+<g data-model="occurrence:HL-PRODUCT-CACHE-2#vTPM%20state" data-parent="HL-PRODUCT-CACHE-2"><title>SoftwareIntakeProductArchitecture::referenceExample::cache-2::vTPM state</title>
+<g transform="translate(337 680)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 77" width="288" height="77"><title>SoftwareIntakeProductArchitecture::referenceExample::cache-2::vTPM state</title><rect class="diagram-card-outline" x=".75" y=".75" width="286.5" height="75.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">vTPM state</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VirtualGuestDisk</text></svg></g></g>
+<g data-model="HL-CACHE-EXTERNAL-EDGE" data-parent=""><title>SoftwareIntakeProductArchitecture::referenceExample::External edge</title>
+<g transform="translate(1134 24)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 419 78" width="419" height="78"><title>SoftwareIntakeProductArchitecture::referenceExample::External edge</title><rect class="diagram-card-outline" x=".75" y=".75" width="417.5" height="76.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">External edge</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: GuestNetworkSegment</text></svg></g></g>
+<g data-model="HL-CACHE-TEMPLATE" data-parent=""><title>SoftwareIntakeProductArchitecture::referenceExample::Approved Linux clone source</title>
+<g transform="translate(1117 132)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 453 533" width="453" height="533"><title>SoftwareIntakeProductArchitecture::referenceExample::Approved Linux clone source</title><rect class="diagram-card-paper" x=".75" y=".75" width="451.5" height="531.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 33.25 V3 A3 3 0 0 1 3 0 H448.5 A3 3 0 0 1 451.5 3 V33.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="451.5" height="531.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="12" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="29" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved Linux clone source</text></svg></g></g>
+<g data-model="occurrence:HL-CACHE-TEMPLATE#Approved%20boot%20image" data-parent="HL-CACHE-TEMPLATE"><title>SoftwareIntakeProductArchitecture::referenceExample::Approved Linux clone source::Approved boot image</title>
+<g transform="translate(1141 179)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 405 218" width="405" height="218"><title>SoftwareIntakeProductArchitecture::referenceExample::Approved Linux clone source::Approved boot image</title><rect class="diagram-card-paper" x=".75" y=".75" width="403.5" height="216.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 33.25 V3 A3 3 0 0 1 3 0 H400.5 A3 3 0 0 1 403.5 3 V33.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="403.5" height="216.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="12" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="29" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved boot image</text></svg></g></g>
+<g data-model="occurrence:HL-CACHE-TEMPLATE#Approved%20boot%20image/Linux%20OS%20contents" data-parent="occurrence:HL-CACHE-TEMPLATE#Approved%20boot%20image"><title>SoftwareIntakeProductArchitecture::referenceExample::Approved Linux clone source::Approved boot image::Linux OS contents</title>
+<g transform="translate(1163 225)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 361 150" width="361" height="150"><title>SoftwareIntakeProductArchitecture::referenceExample::Approved Linux clone source::Approved boot image::Linux OS contents</title><rect class="diagram-card-paper" x=".75" y=".75" width="359.5" height="148.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 33.25 V3 A3 3 0 0 1 3 0 H356.5 A3 3 0 0 1 359.5 3 V33.25 Z" fill="#d3f4fb"/><rect class="diagram-card-outline" x=".75" y=".75" width="359.5" height="148.5" rx="3" fill="none" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="12" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="29" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Linux OS contents</text></svg></g></g>
+<g data-model="occurrence:HL-CACHE-TEMPLATE#Approved%20boot%20image/Linux%20OS%20contents/QEMU%20guest-agent%20package" data-parent="occurrence:HL-CACHE-TEMPLATE#Approved%20boot%20image/Linux%20OS%20contents"><title>SoftwareIntakeProductArchitecture::referenceExample::Approved Linux clone source::Approved boot image::Linux OS contents::QEMU guest-agent package</title>
+<g transform="translate(1181 273)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 325 80" width="325" height="80"><title>SoftwareIntakeProductArchitecture::referenceExample::Approved Linux clone source::Approved boot image::Linux OS contents::QEMU guest-agent package</title><rect class="diagram-card-outline" x=".75" y=".75" width="323.5" height="78.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">QEMU guest-agent package</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: QemuGuestAgentPackage</text></svg></g></g>
+<g data-model="occurrence:HL-CACHE-TEMPLATE#Template%20scsi0" data-parent="HL-CACHE-TEMPLATE"><title>SoftwareIntakeProductArchitecture::referenceExample::Approved Linux clone source::Template scsi0</title>
+<g transform="translate(1141 427)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 405 100" width="405" height="100"><title>SoftwareIntakeProductArchitecture::referenceExample::Approved Linux clone source::Template scsi0</title><rect class="diagram-card-outline" x=".75" y=".75" width="403.5" height="98.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Template scsi0</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VirtualGuestDisk</text></svg></g></g>
+<g data-model="occurrence:HL-CACHE-TEMPLATE#Initial%20NIC%20and%20CloudInit%20defaults" data-parent="HL-CACHE-TEMPLATE"><title>SoftwareIntakeProductArchitecture::referenceExample::Approved Linux clone source::Initial NIC and CloudInit defaults</title>
+<g transform="translate(1141 557)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 405 78" width="405" height="78"><title>SoftwareIntakeProductArchitecture::referenceExample::Approved Linux clone source::Initial NIC and CloudInit defaults</title><rect class="diagram-card-outline" x=".75" y=".75" width="403.5" height="76.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Initial NIC and CloudInit defaults</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: LinuxCloneDeviceDefaults</text></svg></g></g>
+<g data-model="HL-CACHE-PROXMOX" data-parent=""><title>SoftwareIntakeProductArchitecture::referenceExample::Proxmox virtual execution</title>
+<g transform="translate(1134 698)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 419 78" width="419" height="78"><title>SoftwareIntakeProductArchitecture::referenceExample::Proxmox virtual execution</title><rect class="diagram-card-outline" x=".75" y=".75" width="417.5" height="76.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Proxmox virtual execution</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProxmoxVirtualization</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CACHE-1-CLONE-SOURCE" data-kind="dependency" data-from="HL-PRODUCT-CACHE-1" data-to="HL-CACHE-TEMPLATE"><title>SoftwareIntakeProductArchitecture::referenceExample::Full clone · cache-1</title><polyline class="relationship-line" points="649,255 1117,255 "/>
+<text x="882" y="239" class="relationship-label">Full clone · cache-1</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CACHE-1-EDGE-ATTACHMENT" data-kind="connection" data-from="HL-PRODUCT-CACHE-1" data-to="HL-CACHE-EXTERNAL-EDGE"><title>SoftwareIntakeProductArchitecture::referenceExample::cache-1 NIC</title><polyline class="relationship-line" points="649,82 1134,82 "/>
+<text x="890" y="102" class="relationship-label">cache-1 NIC · cache-1.VirtIO NIC.attachment · External edge.guests</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CACHE-1-HOSTING" data-kind="dependency" data-from="HL-PRODUCT-CACHE-1" data-to="HL-CACHE-PROXMOX"><title>SoftwareIntakeProductArchitecture::Uses virtual execution: cache-1</title><polyline class="relationship-line" points="649,344 700,344 700,747 1134,747 "/>
+<text x="899" y="769" class="relationship-label">Uses virtual execution: cache-1</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CACHE-2-CLONE-SOURCE" data-kind="dependency" data-from="HL-PRODUCT-CACHE-2" data-to="HL-CACHE-TEMPLATE"><title>SoftwareIntakeProductArchitecture::referenceExample::Full clone · cache-2</title><polyline class="relationship-line" points="649,546 1117,546 "/>
+<text x="882" y="530" class="relationship-label">Full clone · cache-2</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CACHE-2-EDGE-ATTACHMENT" data-kind="connection" data-from="HL-PRODUCT-CACHE-2" data-to="HL-CACHE-EXTERNAL-EDGE"><title>SoftwareIntakeProductArchitecture::referenceExample::cache-2 NIC</title><polyline class="relationship-line" points="649,461 674,461 674,54 1134,54 "/>
+<text x="893" y="38" class="relationship-label">cache-2 NIC · cache-2.VirtIO NIC.attachment · External edge.guests</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CACHE-2-HOSTING" data-kind="dependency" data-from="HL-PRODUCT-CACHE-2" data-to="HL-CACHE-PROXMOX"><title>SoftwareIntakeProductArchitecture::Uses virtual execution: cache-2</title><polyline class="relationship-line" points="649,712 1134,712 "/>
+<text x="891" y="694" class="relationship-label">Uses virtual execution: cache-2</text></g>
+</svg>

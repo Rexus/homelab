@@ -59,7 +59,7 @@ inventory and state remain within Tier 0.*
 [![GitLab and its separate source, data and identity services](../../../../architecture/generated/software-delivery/GitLabReferencePlacement.svg)](../../../../architecture/generated/software-delivery/GitLabReferencePlacement.svg)
 
 *Figure: GitLab consumes existing identity and object storage and dedicated development data services.*
-In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../../architecture/model/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
 and select **Development | GitLab and external data services**.
 
 </details>
@@ -71,7 +71,7 @@ and select **Development | GitLab and external data services**.
 
 *Figure: Tier 1 general CI uses bounded job pods or a Podman runner. The Tier 0 trusted runner owns a
 separate protected execution path.*
-In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../../architecture/model/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
 and select **Development | General CI and optional trusted infrastructure execution**.
 
 </details>
@@ -112,7 +112,7 @@ not merely this runner installation. A source-control deployment is not a provis
 
 The [build execution view](../../../../architecture/generated/software-delivery/BuildExecutionBoundaries.svg) identifies the manager and job pods used by this sequence.
 
-The [native job lifecycle](../../../../architecture/models/software-delivery/HomelabDeliveryReferenceBehavior.sysml) models the authorized path, result reporting and cleanup.
+The [native job lifecycle](../../../../architecture/model/software-delivery/HomelabDeliveryReferenceBehavior.sysml) models the authorized path, result reporting and cleanup.
 
 The runner manager controls job-pod lifecycle. The job receives only its selected
 source and artifact access; the manager's Kubernetes permissions are not job credentials.
@@ -125,7 +125,7 @@ source and artifact access; the manager's Kubernetes permissions are not job cre
 *Figure. In the Kubernetes executor profile, the runner manager creates the bounded job pod
 and the existing Tier 1 Services KaaS starts its approved image. The sequence below follows
 the job through checkout, reporting, and cleanup.*
-In SkyView, open [HomelabDeliveryReferenceBehavior.sysml](../../../../architecture/models/software-delivery/HomelabDeliveryReferenceBehavior.sysml)
+In SkyView, open [HomelabDeliveryReferenceBehavior.sysml](../../../../architecture/model/software-delivery/HomelabDeliveryReferenceBehavior.sysml)
 and select **Kubernetes runner | Job image startup**.
 
 <a id="reference-build-job-communication"></a>

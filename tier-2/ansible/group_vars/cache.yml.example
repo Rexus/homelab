@@ -3,10 +3,12 @@
 # Guide: docs/03-deployment/stage-01-software-intake/README.md
 # Settings: docs/08-reference/proxy-cache.md
 
+# Match the selected Terraform guests and inventory. Keep the VIP separate
+# even with a single member. The supplied pair allows a peer to take over.
 platform_host_ips:
   cache-1: 10.30.30.20
   cache-2: 10.30.30.21
-  # cache-3: 10.30.30.22
+  # cache-3: 10.30.30.23
 
 # Cache hosts build the repository proxy, so they do not consume the shared
 # all.yml repository_proxy_url by default. If they need an existing upstream
@@ -37,6 +39,7 @@ cache_proxy_vip: >-
   }}
 cache_proxy_url: "http://{{ cache_proxy_fqdn }}:{{ cache_proxy_port }}"
 cache_keepalived_vip_cidr: "{{ cache_proxy_vip_cidr }}"
+# Inventory order sets priority. Keep base - (member count - 1) * step >= 1.
 cache_keepalived_priority_base: 110
 cache_keepalived_priority_step: 10
 
@@ -138,6 +141,7 @@ cache_squid_refresh_patterns:
 # Keep this URL aligned with cache_squid_allowed_domains and reachable from the
 # cache nodes or their upstream mirror/proxy.
 cache_validation_enabled: true
+# A single member still gets ownership and port checks. Takeover needs a peer.
 cache_validation_failover_enabled: true
 cache_validation_url: https://dl.fedoraproject.org/pub/epel/
 # Must remain outside the approved sources; a successful negative check returns HTTP 403.

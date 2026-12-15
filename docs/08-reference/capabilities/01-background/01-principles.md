@@ -33,9 +33,9 @@ flowchart LR
 *Figure 1 - A request reaches a resource through a constrained path; the resource authorizes it and records
 evidence.*
 
-The [native operating concern](../../../../architecture/models/HomelabConcept.sysml) connects
-[network admission](../../../../architecture/models/platform/HomelabNetworkPolicy.sysml),
-[resource authorization](../../../../architecture/models/service-access/HomelabServiceAccess.sysml)
+The [native operating concern](../../../../architecture/model/HomelabConcept.sysml) connects
+[network admission](../../../../architecture/model/platform/HomelabNetworkPolicy.sysml),
+[resource authorization](../../../../architecture/model/service-access/HomelabServiceAccess.sysml)
 and the [scoped Control audit receipt](../../../../architecture/generated/trust-and-evidence/HomelabProtectedEvidenceReceipt.svg).
 The receipt applies where the Control write requires audit acceptance.
 
@@ -45,7 +45,7 @@ The receipt applies where the Control write requires audit acceptance.
 path and verifies identity evidence before making its own authorization decision. It
 retains audit evidence where the operation requires it. This view leads to the native
 access use case and its network, authorization and evidence contracts.
-In SkyView, open [HomelabServiceAccess.sysml](../../../../architecture/models/service-access/HomelabServiceAccess.sysml)
+In SkyView, open [HomelabServiceAccess.sysml](../../../../architecture/model/service-access/HomelabServiceAccess.sysml)
 and select **Service access | Resource authorization boundaries**.
 
 ## Table of contents

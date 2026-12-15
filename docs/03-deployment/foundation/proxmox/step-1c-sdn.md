@@ -33,7 +33,7 @@ before template IaC and Foundation completion.
 **Design view:** *The upper section compares guest tagging on a VLAN-aware bridge with a prepared
 VNet that owns its tagging. Below, three Proxmox zones own the optional VNets. Each points to
 one shared network. Terraform selects the actual bridge or VNet ID, guest tag and addressing.*
-In SkyView, open [PlatformProductArchitecture.sysml](../../../../architecture/models/platform/PlatformProductArchitecture.sysml)
+In SkyView, open [PlatformProductArchitecture.sysml](../../../../architecture/model/platform/PlatformProductArchitecture.sysml)
 and select **Shared Platform | Tagged bridge and SDN VNet**.
 
 ## Before starting

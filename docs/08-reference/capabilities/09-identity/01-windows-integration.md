@@ -6,7 +6,7 @@ Windows integration extends the primary identity model for Windows clients.
 It is an optional compatibility function, not an alternative owner for the
 platform's DNS, PKI or secret-service foundations.
 
-The [identity capability model](../../../../architecture/models/HomelabCapabilityArchitecture.sysml) keeps Windows compatibility optional
+The [identity capability model](../../../../architecture/model/HomelabCapabilityArchitecture.sysml) keeps Windows compatibility optional
 and distinguishes the native support contract from the alternate integration choices below.
 
 
@@ -51,7 +51,7 @@ interoperability covers access to selected services under the existing directory
 The optional Samba AD extension covers qualified domain join, domain logon or
 Group Policy behavior. Qualify identity alignment separately and retain ownership
 of the primary directory and Control startup.
-In SkyView, open [WindowsIdentityCompatibilityReference.sysml](../../../../architecture/models/control-services/WindowsIdentityCompatibilityReference.sysml)
+In SkyView, open [WindowsIdentityCompatibilityReference.sysml](../../../../architecture/model/control-services/WindowsIdentityCompatibilityReference.sysml)
 and select **Identity | Optional Windows compatibility**.
 
 ## Table of contents

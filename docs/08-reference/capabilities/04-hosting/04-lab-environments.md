@@ -19,7 +19,7 @@ the lifecycle arrow reaches the node-VM scope of protected execution.*
 [![Private Lab application ingress, namespace and delivery boundary](../../../../architecture/generated/service-access/PrivateLabApplication.svg)](../../../../architecture/generated/service-access/PrivateLabApplication.svg)
 
 *Figure: The approved private ingress reaches the scoped application inside its Lab namespace. The lifecycle reference shows the distinct protected path for provisioning the cluster.*
-In SkyView, open [HomelabAccessProductArchitecture.sysml](../../../../architecture/models/service-access/HomelabAccessProductArchitecture.sysml)
+In SkyView, open [HomelabAccessProductArchitecture.sysml](../../../../architecture/model/service-access/HomelabAccessProductArchitecture.sysml)
 and select **Private Lab Application**.
 
 </details>

@@ -3,6 +3,8 @@
 Recover Tier 0 independently, preserve evidence before rebuilding, then restore
 platform services and workloads. Offline investigation does not require a running platform.
 The [service-boundary design](../../08-reference/capabilities/02-organization/README.md) explains this recovery independence.
+For each failure, agree the [service return and protection restoration plan](recovery/README.md#plan-for-every-failure)
+with the service owner before accepting the scenario.
 
 **Design:** [Operations and resilience](../../08-reference/capabilities/11-operations/README.md).
 
@@ -99,7 +101,7 @@ the [recovery-set record](backups/recovery-set.md) identifies actual coverage, i
 
 **IaC / Manual:** *Figure: The affected tier's approved writer receives a compatible recovery set and custodied inputs
 before restoring the isolated target.*
-In SkyView, open [RecoveryAccessArchitecture.sysml](../../../architecture/models/resilience/RecoveryAccessArchitecture.sysml)
+In SkyView, open [RecoveryAccessArchitecture.sysml](../../../architecture/model/resilience/RecoveryAccessArchitecture.sysml)
 and select **Recovery | Authorized restore inputs**.
 
 </details>

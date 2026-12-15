@@ -142,7 +142,7 @@ The [lab recipe](../../tier-2/ansible/playbooks/deployment/lab-vms.yml) applies 
 and the Terraform hardware map. Terraform resolves those inputs with the Shared platform
 references and plans the VM. Ansible reads the same inventory and ordered data variables,
 checks guest readiness, and applies the Shared baseline. The example uses its guide network
-and local guest-disk provider. In SkyView, open [GuestProvisioningInputs.sysml](../../architecture/models/deployment/GuestProvisioningInputs.sysml)
+and local guest-disk provider. In SkyView, open [GuestProvisioningInputs.sysml](../../architecture/model/deployment/GuestProvisioningInputs.sysml)
 and select **Guest provisioning | One tier-owned input set**.
 
 ## Step 3: Inspect the extension

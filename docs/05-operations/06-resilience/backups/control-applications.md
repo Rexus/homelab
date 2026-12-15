@@ -61,7 +61,7 @@ and pinned repository identity before every write; failed mounts cannot fall bac
 *NetBox uses separate database block storage and shared RWX media. The recovery plan names
 an accepted database set and a compatible media snapshot. Verify the isolated database and restored
 media together before authorizing application cutover.*
-In SkyView, open [ControlApplicationsReference.sysml](../../../../architecture/models/control-services/ControlApplicationsReference.sysml)
+In SkyView, open [ControlApplicationsReference.sysml](../../../../architecture/model/control-services/ControlApplicationsReference.sysml)
 and select **Control | NetBox database and media recovery**.
 
 <a id="commission-snapshot-authentication"></a>

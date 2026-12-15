@@ -1,5 +1,6 @@
 """Focused native runtime boundaries; no installer, services or live infrastructure."""
 
+import base64
 import hashlib
 import json
 import os
@@ -106,6 +107,67 @@ class NativeRuntimeGates(unittest.TestCase):
             self.assertEqual(record['definition.max_age_days'], 2)
             self.assertNotIn('/private/', output.read_text())
             self.assertNotIn('https://', output.read_text())
+
+    def test_unreadable_discovery_stops_reconciliation_before_classification(self):
+        record = self.root / 'public/fixture/latest.json'
+        record.parent.mkdir(parents=True)
+        quarantine = self.root / 'quarantine'
+        quarantine.mkdir()
+        record.write_text(json.dumps({'schema': 1, 'source': 'fixture', 'version': 'a' * 64}))
+        before = record.read_bytes()
+        record.chmod(0)
+        if os.access(record, os.R_OK):
+            self.skipTest('Run unprivileged to exercise an actual read denial on latest.json')
+        values = {'intake_data_dir': str(self.root), 'intake_source': {'name': 'fixture'},
+                  'intake_selection_started': True, 'intake_committed': False, 'intake_published': True,
+                  'intake_phase': 'publication', 'intake_version': 'b' * 64,
+                  'intake_failed_sources': [], 'intake_reporting_errors': []}
+        result = self.run_tasks([{'ansible.builtin.include_tasks': 'tasks/quarantine.yml'}], values)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Read only a real discovery file after the attempted write', result.stdout)
+        self.assertRegex(result.stdout, 'not readable|[Pp]ermission denied')
+        self.assertNotIn('Record the source requiring operator review', result.stdout)
+        self.assertFalse(any(quarantine.iterdir()))
+        record.chmod(0o600)
+        self.assertEqual(record.read_bytes(), before)
+
+    def test_receipt_must_be_a_regular_file_inside_the_retained_version(self):
+        gate = next(task for task in yaml.safe_load((self.runtime / 'tasks/publish.yml').read_text())
+                    if task['name'] == 'Require a regular receipt inside the version before reading it')
+        version = 'a' * 64
+        folder = self.root / 'public/fixture' / version
+        folder.mkdir(parents=True)
+        receipt = folder / 'receipt.json'
+        values = {'intake_data_dir': str(self.root), 'intake_source': {'name': 'fixture'},
+                  'intake_version': version}
+        receipt.write_text('{}')
+        result = self.run_tasks([gate], values)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        outside = receipt.rename(self.root / 'outside.json')
+        for kind in ('missing', 'symlink'):
+            with self.subTest(kind=kind):
+                if kind == 'symlink':
+                    receipt.symlink_to(outside)
+                result = self.run_tasks([gate], values)
+                self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_retained_receipt_must_describe_the_selected_approval(self):
+        gate = next(task for task in yaml.safe_load((self.runtime / 'tasks/publish.yml').read_text())
+                    if task['name'] == 'Require the retained version to have the expected identity')
+        source = {'name': 'fixture', 'kind': 'artifact', 'url': 'https://vendor.test/file',
+                  'key_fingerprint': 'A' * 40}
+        receipt = {'schema': 1, 'source': 'fixture', 'kind': 'artifact', 'source_host': 'vendor.test',
+                   'publisher_fingerprint': source['key_fingerprint'], 'verdict': 'approved',
+                   'version': 'a' * 64, 'files': {'file': 'b' * 64}, 'policy_sha256': 'c' * 64}
+        values = {'intake_source': source, 'intake_version': receipt['version'],
+                  'intake_manifest': receipt['files'], 'intake_policy_sha256': receipt['policy_sha256']}
+        for change in ({}, {'source': 'other'}, {'verdict': 'quarantined'}, {'kind': 'rpm'},
+                       {'source_host': 'other.test'}, {'publisher_fingerprint': 'B' * 40},
+                       {'schema': 2}, {'schema': True}, {'schema': 1.0}):
+            with self.subTest(change=change):
+                content = base64.b64encode(json.dumps(receipt | change).encode()).decode()
+                result = self.run_tasks([gate], values | {'intake_committed_receipt': {'content': content}})
+                self.assertEqual(result.returncode == 0, not change, result.stdout + result.stderr)
 
     def test_receipt_preserves_native_repository_limits_without_private_fields(self):
         receipt_task = next(task for task in yaml.safe_load((self.runtime / 'tasks/publish.yml').read_text())

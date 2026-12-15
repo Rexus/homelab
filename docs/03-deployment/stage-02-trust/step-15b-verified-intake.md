@@ -67,7 +67,7 @@ flowchart TB
 ```
 
 **Design view:** *Figure: The Tier 1 publication VM acquires approved upstream content through the selected Tier 2 cache route. Separate consumers verify and use the accepted public output.*
-[Native publication design](../../../architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml).
+[Native publication design](../../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml).
 
 [![Tier 1 intake-1 with scheduled verified publication, private storage, Nginx and the selected reader](../../../architecture/generated/software-intake/solution/VerifiedSoftwarePublication.svg)](../../../architecture/generated/software-intake/solution/VerifiedSoftwarePublication.svg)
 
@@ -77,7 +77,7 @@ flowchart TB
 The [intake VM](../../../tier-1/terraform/deployments/intake/terraform.tfvars.example)
 uses `delivery_edge`; the existing [cache VMs](../../../tier-2/terraform/deployments/cache/terraform.tfvars.example)
 use `external_edge`. These remain distinct networks across their tier boundaries.
-The [connected realization](../../../architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+The [connected realization](../../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
 shows the optional Stage 1 Cache VIP route, `intake.service`, the scheduled option,
 Nginx's public read scope and the Tier 0 reader's separate verification responsibility.
 The job aggregates `intake-fetch`, `intake-scan` and root publication. OS storage holds policy,
@@ -85,7 +85,7 @@ TLS and ClamAV definitions, with optional native FreshClam updating them. The se
 shows ordering for acquisition through the proxy and for consumer retrieval.
 Proxmox, selected supply, trust and firewall policy are commissioned prerequisites. Retain local logs
 through commissioning; protected forwarding follows in Stage 3.
-In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
 and select **Stage 2 | Verified software publication**.
 
 <a id="figure-verified-intake-requests"></a>
@@ -315,13 +315,19 @@ One VM is not HA; its outage pauses both new intake and its publication endpoint
 
 [![The intake-1 full clone, its Delivery edge NIC and its separately backed OS and data disks](../../../architecture/generated/software-intake/solution/VerifiedPublicationGuestRealization.svg)](../../../architecture/generated/software-intake/solution/VerifiedPublicationGuestRealization.svg)
 
-**Design view:** *Figure: `intake-1` is a full clone of the approved Linux image. Its one VirtIO NIC
+**Design view:** *Figure: `intake-1` takes a full copy of the approved template's `scsi0`. Its one VirtIO NIC
 attaches to Delivery edge. Both the `scsi0` boot disk and `scsi1` data disk use the local datastore
 class. The [Tier 1 starter inputs](../../../tier-1/terraform/deployments/intake/terraform.tfvars.example)
 specify the disk capacities. Ansible checks and mounts the qualified XFS data filesystem at
 `/srv/intake` by UUID. The actual host, datastore, clone source and UUID are site inputs.*
-In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
 and select **Verified Publication | Intake guest and platform backing**.
+
+The [Platform template view](../foundation/proxmox/templates.md#shared-managed-linux-profile)
+shows the common OS, agent package and VM channel. The publication worker inherits that
+profile and adds the `/srv/intake` filesystem. The copy line ends on the template border
+in SkyView. Its [native source](../../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+is the template disk shown inside it.
 
 Provision the worker and attached storage in [Figure 2](#figure-2-intake-worker-and-disks).
 
@@ -401,9 +407,12 @@ Run from **`<prefix>-tier-1/`**:
 bash scripts/deploy.sh intake --recipe maintenance
 ```
 
-This starts the serialized native service with the configured policy. Acquisition, private-copy
-verification, scanning and publication run in order. A failed source is quarantined; the command
-fails, while independently successful sources can publish. There is no all-sources transaction.
+This starts the serialized native service with the configured policy. Each source goes through
+acquisition, private-copy verification, scanning and publication. A rejected candidate goes
+to private quarantine and leaves that source's prior selection in place. Other sources can
+publish independently. A reporting or cleanup failure can also fail the command **after**
+selection. [Reconcile discovery](../../05-operations/02-software-intake/verified-publication.md#why-was-a-candidate-rejected)
+before retrying or changing a consumer.
 
 From an allowed client with the publisher CA trusted, enter its real DNS name and source ID:
 
@@ -413,10 +422,12 @@ read -r -p 'Source name: ' SOURCE
 curl --fail --show-error "https://$INTAKE_HOST/approved/$SOURCE/latest.json"
 ```
 
-**Expected:** a version, immutable content URL and receipt URL. Read that receipt and a selected
-file using the returned URLs. A new source stays 404 until accepted; rejected bytes never appear
-under `/approved/`. Complete the [failure checks](../../05-operations/02-software-intake/verified-publication.md#how-is-the-publication-gate-tested)
-in a disposable test source before selecting production consumers.
+`latest.json` should return the source, version and two paths on that same HTTPS host.
+Read `receipt_path` and a selected file under `content_path`. Check the approved verdict,
+source, version, policy and file digest against the reviewed selection. Verify the file
+independently with the consumer's trusted publisher material. A new source has no discovery
+record until selection. Complete the [failure checks](../../05-operations/02-software-intake/verified-publication.md#how-is-the-publication-gate-tested)
+with a disposable source before selecting production consumers.
 
 <a id="8-connect-consumers-and-schedule-intake"></a>
 
@@ -431,6 +442,10 @@ Follow the copyable [RPM/APT consumer cutover](step-15b-verified-consumers.md) f
 Tier 0 operators select and verify these versions, retain recovery supply independently and deny
 live-source bypass. The worker holds no Tier 0 credentials. Artifact consumers retain the approved
 SHA256/signature alongside their pinned URL; a scan receipt is not a vendor signature.
+
+On an isolated consumer, [check the pinned version without Tier 2](../../05-operations/02-software-intake/verified-publication.md#what-if-tier-2-or-the-publisher-is-unavailable).
+Include all enabled feeds and the separate recovery copy. Record which inputs the consumer
+actually used and whether it refused untrusted or unavailable material.
 
 After first-publication and failure acceptance, set `software_intake_timer_enabled: true` and
 the desired `software_intake_schedule` in Tier 1 `intake.yml`; repeat Step 3. Retain the deployment

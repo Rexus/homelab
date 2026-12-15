@@ -15,7 +15,7 @@ refresh records are retained for comparison.
 
 ## Ownership and stable links
 
-Native files under `architecture/models/` own design intent and typed relationships. The versioned
+Native files under `architecture/model/` own design intent and typed relationships. The versioned
 [overview and Intake drill-down layout](../../scripts/skyview/Homelab.views.json),
 [placement layout](../../scripts/skyview/HomelabPlacement.views.json),
 [configuration layout](../../scripts/skyview/HomelabConfiguration.views.json),
@@ -60,7 +60,9 @@ native view filters.
 | `infrastructure-trust-chain` | `HL-VIEW-INFRASTRUCTURE-TRUST-CHAIN` | [Trust \| Infrastructure PKI chain evidence](../../architecture/generated/trust/HomelabInfrastructureTrustChain.svg) | How does the accepted offline infrastructure CA chain support the leaf observed by a TLS client? |
 | `logging-certificate-enrollment` | `HL-VIEW-LOG-CERTIFICATE-ENROLLMENT` | [Trust \| Logging certificate enrollment](../../architecture/generated/trust/LoggingCertificateEnrollment.svg) | How do protected logging producers enroll through the independent RA and existing issuer? |
 | `software-intake-obligations` | `HL-VIEW-SOFTWARE-INTAKE-OBLIGATIONS` | [Software Intake \| Roles and obligations](../../architecture/generated/software-intake/SoftwareIntakeObligations.svg) | Who owns admission, publisher verification, independent recovery and independent network enforcement? |
-| `cache-guest-realization` | `HL-VIEW-CACHE-GUEST-REALIZATION` | [Stage 1 \| Cache guest realization](../../architecture/generated/software-intake/solution/SoftwareIntakeCacheGuestRealization.svg) | How are the selected cache guest, processes, disks, network and VIP connected to platform providers? |
+| `managed-linux-template` | `HL-VIEW-MANAGED-LINUX` | [Platform \| Reusable Linux template and guest](../../architecture/generated/platform/ManagedLinuxTemplate.svg) | Which parts belong to the approved source and which belong to each managed guest? |
+| `cache-full-clones` | `HL-VIEW-CACHE-CLONES` | [Stage 1 \| Cache full-clone deployment](../../architecture/generated/software-intake/solution/SoftwareIntakeCacheFullClones.svg) | Which template supplies the two independent VM boot disks and what does each VM own? |
+| `cache-guest-realization` | `HL-VIEW-CACHE-GUEST-REALIZATION` | [Stage 1 \| Cache guest realization](../../architecture/generated/software-intake/solution/SoftwareIntakeCacheGuestRealization.svg) | What shared structure, local service wiring, initialization and disk backing does each cache VM use? |
 | `platform-reference-attachments` | `HL-VIEW-PLATFORM-NETWORK-ATTACHMENTS` | [Shared Platform \| Selected network attachments across tiers](../../architecture/generated/platform/PlatformReferenceNetworkAttachments.svg) | Which networks do selected guest and cluster deployments consume? |
 | `platform-reference-network-plan` | `HL-VIEW-PLATFORM-NETWORK-PLAN` | [Shared Platform \| Reference networks by protection zone](../../architecture/generated/platform/PlatformReferenceNetworkPlan.svg) | Which named networks belong to each protection zone? |
 | `foundation-network-commissioning-order` | `HL-VIEW-FOUNDATION-NETWORK-COMMISSIONING-ORDER` | [Foundation network \| Commissioning and verification order](../../architecture/generated/platform/FoundationNetworkCommissioningOrder.svg) | What is the Tier 0 commissioning and verification sequence? |
@@ -69,11 +71,13 @@ native view filters.
 | `configuration-design` | `HL-VIEW-CONFIGURATION` | [HomelabConfigurationDesign.svg](../../architecture/generated/HomelabConfigurationDesign.svg) | Which independent counts, placement vectors and resilience predicates define an eligible configuration? |
 | `deployment-reference-order` | `HL-VIEW-DEPLOYMENT-ORDER` | [Deployment order](../../architecture/generated/deployment/HomelabDeploymentOrder.svg) | What does Foundation and each numbered stage make available, and in what order? |
 | `intake-commissioning` | `HL-VIEW-INTAKE-INCREMENTS` | [Return to Software Intake after trust](../../architecture/generated/deployment/SoftwareIntakeCommissioning.svg) | When can retrieval start and which later checks allow verified publication? |
+| `intake-continuity` | `HL-VIEW-INTAKE-CONTINUITY` | [Software Intake \| Operating without Tier 2](../../architecture/generated/software-intake/SoftwareIntakeContinuity.svg) | What keeps operating, what must wait and what does a restore or return to service require? |
 | `foundation-bootstrap-reference` | `HL-VIEW-FOUNDATION-REFERENCE` | [Foundation ready for IaC](../../architecture/generated/deployment/HomelabFoundationReference.svg) | How does an authorized workstation prepare the platform through the execution host? |
 | `foundation-bootstrap-guest-realization` | `HL-VIEW-FOUNDATION-BOOTSTRAP-GUEST-REALIZATION` | [Foundation bootstrap \| boot-1 guest realization](../../architecture/generated/deployment/HomelabBootstrapExecutionRealization.svg) | How does the manually cloned bootstrap guest reach platform services and retain independent recovery? |
 | `tier-repository-ownership` | `HL-VIEW-TIER-OWNERSHIP` | [Tier repository ownership](../../architecture/generated/change-management/HomelabTierOwnership.svg) | Which tier repositories own resources and state, and what can shared code do? |
 | `software-intake-logical` | `HL-VIEW-SOFTWARE-INTAKE-LOGICAL` | [SoftwareIntakeLogicalView.svg](../../architecture/generated/software-intake/SoftwareIntakeLogicalView.svg) | Which reusable roles and interfaces provide controlled retrieval? |
-| `controlled-proxy-pair` | `HL-VIEW-CONTROLLED-PROXY-PAIR` | [SoftwareIntakeControlledProxyPair.svg](../../architecture/generated/software-intake/solution/SoftwareIntakeControlledProxyPair.svg) | How do clients reach the Cache VIP, and where do Squid, keepalived and the local cache volumes run in the Stage 1 example? |
+| `cache-service` | `HL-VIEW-CACHE-SERVICE` | [Stage 1 \| Cache members and recovery](../../architecture/generated/software-intake/solution/SoftwareIntakeCacheService.svg) | Which failure and recovery obligations govern the reusable cache group? |
+| `controlled-proxy-pair` | `HL-VIEW-CONTROLLED-PROXY-PAIR` | [Stage 1 \| Cache solution](../../architecture/generated/software-intake/solution/SoftwareIntakeControlledProxyPair.svg) | How do clients reach the Cache VIP, and where do Squid, keepalived and the local cache volumes run in the Stage 1 example? |
 | `hsm-client-path` | `HL-VIEW-HSM-CLIENT-PATH` | [HomelabHsmAccess.svg](../../architecture/generated/trust/HomelabHsmAccess.svg) | How does an authorized client reach a host-bound PKCS#11 provider? |
 | `usb-provider-members-and-recovery` | `HL-VIEW-USB-PROVIDER-MEMBERS-AND-RECOVERY` | [Trust \| USB provider members and recovery](../../architecture/generated/trust/HomelabHsmRecovery.svg) | Which provider and custody relationships qualify use of a recovered or alternate endpoint? |
 | `local-usb-issuer` | `HL-VIEW-LOCAL-USB-ISSUER` | [Trust \| Single local USB issuer](../../architecture/generated/trust/LocalUsbIssuerRealization.svg) | How does the existing issuer use one local USB token and recover its original key and issuer state? |
@@ -171,7 +175,7 @@ For example, from a file directly under `docs/04-development/`:
 [![Homelab system context](../../architecture/generated/HomelabSystemContext.svg)](../../architecture/generated/HomelabSystemContext.svg)
 
 *Figure: External roles interact with Homelab through scoped interfaces.*
-In SkyView, open [HomelabLogicalArchitecture.sysml](../../architecture/models/HomelabLogicalArchitecture.sysml)
+In SkyView, open [HomelabLogicalArchitecture.sysml](../../architecture/model/HomelabLogicalArchitecture.sysml)
 and select **Homelab | System context — to-be logical foundation**.
 ```
 
@@ -236,7 +240,7 @@ For a fresh Linux environment, use the release's documented JDK and
 bundle before verifying it. See the [standards setup guide](https://github.com/Rexus/SkyView/blob/33bbad69c8b4f99f173f9a9e8347a8b8a91f805a/docs/standards.md).
 
 Publication first verifies the executable and standards installation, then runs the actual native
-project validator on every `.sysml`/`.kerml` input under `architecture/models/`, including SYSMOD.
+project validator on every `.sysml`/`.kerml` input under `architecture/model/`, including SYSMOD.
 It validates an exact normalized temporary copy on Linux storage and rejects changed source inputs
 before publication. This avoids slow validator I/O on the Windows-mounted checkout; the copy is
 temporary tool input, and native source authority stays in Git. Native validation has a bounded
@@ -258,7 +262,7 @@ The upstream pull-request workflow in `.github/workflows/skyview-publication.yml
 Linux toolchain and runs both the guide check and `publish --check`.
 
 Publication passes the owning source file to SkyView. Context and Overall select native elements from
-`architecture/models/HomelabLogicalArchitecture.sysml`, so that exact file is
+`architecture/model/HomelabLogicalArchitecture.sysml`, so that exact file is
 the rendering input for both CLI and browser. The published boundary explicitly refines its inherited
 public supply port; the complete project retains the owning capability definitions in separate files.
 Trust similarly refines the same inherited `offlinePublicObjects` interface. Without that native
@@ -274,7 +278,7 @@ projection parser to invent a duplicate role and lose dependency endpoints. Loca
 the same native targets, types and semantic identities; they add no view-only system elements.
 See the [backlog handover](skyview-backlog-handover.md) for reproduction and native/projection evidence.
 
-The placement view uses [HomelabPlacementViews.sysml](../../architecture/models/views/HomelabPlacementViews.sysml)
+The placement view uses [HomelabPlacementViews.sysml](../../architecture/model/views/HomelabPlacementViews.sysml)
 as its single rendering input, with subject `HL-PLACEMENT-CONTEXT`. Its typed references and volume
 redefinitions bind existing contextual occurrences across the logical/product files; they do not
 create another host, member or operational volume. Complete native validation resolves those bindings.
@@ -286,9 +290,9 @@ runtime trust and offline ceremony remain in their owning files. The saved selec
 viewpoint record the review concern. They do not model an additional runtime system.
 
 Configuration design uses
-[PlatformConfiguration.sysml](../../architecture/models/platform/PlatformConfiguration.sysml),
+[PlatformConfiguration.sysml](../../architecture/model/platform/PlatformConfiguration.sysml),
 subject `HL-CFG-PLATFORM-TYPE`, as its rendering input. It shows reusable contracts, while
-[ThreeHostBaseline.sysml](../../architecture/models/configurations/ThreeHostBaseline.sysml) selects
+[ThreeHostBaseline.sysml](../../architecture/model/configurations/ThreeHostBaseline.sysml) selects
 concrete values and named subsets. It is not another host inventory or a picture of runtime state.
 
 The real SkyView renderer resolves the saved
@@ -297,9 +301,10 @@ regenerates into scratch and compares the SVGs and manifest without modifying pu
 It also prepares `.tmp/skyview/Homelab.skyview.zip`, rooted at Homelab with reviewable
 Git-tracked sources, guides, code and IaC. It keeps the original repository paths, includes the
 freshly rendered outputs and manifest, and places editable saved selections alongside their
-owning model files in the ZIP. The connected review map and retained intake SVGs are included
-during pre-commit review. Git metadata and other untracked local files are outside the ZIP.
-The project contains only the validated native files from `architecture/models/`. Native evaluation
+owning model files in the ZIP. The connected review map, retained intake SVGs and the named
+intake readback and recovery files are included during pre-commit review. Git metadata
+and other untracked local files are outside the ZIP.
+The project contains only the validated native files from `architecture/model/`. Native evaluation
 fixtures under `tests/` remain available in the checkout for the tests that own them.
 
 These exports are the publication baseline. The pinned Linux check verifies native SysML, screens
@@ -307,9 +312,17 @@ the selected three-host configuration, and compares regenerated SVGs and the man
 The guide check verifies published embeds and their exact native captions. It also checks that
 the original reader figures remain visible in order unless covered by a recorded replacement.
 
-The manifest's `proxmoxHaAssessment` runs the pinned native evaluator against 26
+The publisher evaluates all ten native fixtures in one load of the validated source set.
+Each fixture keeps its own `Prove()` calculation. Only an exact match for every case bit
+sets its suite bit in `.tmp/skyview/PublicationProbes.json`. A missing suite, diagnostic,
+invalid result or source change blocks publication. The manifest retains each fixture hash,
+case count and scope. `intakeContinuityAssessment` covers 16 synthetic cases for lower-tier
+dependencies and retained software. `availabilityAssessment` checks VM populations, host
+loss margins and synthetic SLA outcomes. See the [intake verification scope](verification.md#current-requirement-coverage).
+
+The manifest's `proxmoxHaAssessment` covers 26
 synthetic cases for original-guest restart, bounded retry and safe maintenance. The
-[HA case](../../architecture/models/resilience/ProxmoxHaBehavior.sysml) owns the planned
+[HA case](../../architecture/model/resilience/ProxmoxHaBehavior.sysml) owns the planned
 site acceptance. The synthetic result establishes no site operation or Control write durability.
 
 ## Use SkyView
@@ -424,9 +437,9 @@ stated one-host-loss contract. Selected worker and OSD values remain unknown; se
 The placement view selects 36 native elements: nine KaaS members, nine selected Control stateful
 members, nine exclusive volumes and three each of Ceph host services, Proxmox runtimes and physical
 hosts. The renderer cannot draw native allocation edges. Those allocations stay authoritative in
-the [platform product](../../architecture/models/platform/PlatformProductArchitecture.sysml)
-and [Control product](../../architecture/models/control-services/ControlServicesProductArchitecture.sysml)
-models; host frames are presentation annotations, not composition or new allocation semantics.
+the [platform product](../../architecture/model/platform/PlatformProductArchitecture.sysml)
+and [Control product](../../architecture/model/control-services/ControlServicesProductArchitecture.sysml)
+packages. Host frames group elements visually without changing composition or allocation.
 Tier bands repeat inside each host because overlapping cross-cutting frames are unsupported.
 Ceph remains proposed, and PostgreSQL primary/Vault leader authority is dynamic. Each selected
 stateful member owns its volume; KaaS boot disks may remain local. This bounded solution view does

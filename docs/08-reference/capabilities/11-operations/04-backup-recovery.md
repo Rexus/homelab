@@ -15,7 +15,7 @@ failover; this page owns independent recovery after the live service or its data
 target. The approved tier writer needs that authorization, a compatible independent or offsite
 copy, and keys and tools from separate custody. Use the complete offsite copy when the first
 repository is unavailable.*
-In SkyView, open [RecoveryAccessArchitecture.sysml](../../../../architecture/models/resilience/RecoveryAccessArchitecture.sysml)
+In SkyView, open [RecoveryAccessArchitecture.sysml](../../../../architecture/model/resilience/RecoveryAccessArchitecture.sysml)
 and select **Recovery | Independent and offsite copies**.
 
 ![Independent copies and authorized recovery](../../diagrams/backup-recovery-context.svg)
@@ -29,7 +29,7 @@ Recovery also requires operator authority and separately held keys, credentials 
 [![Independent copies and authorized restore inputs](../../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg)](../../../../architecture/generated/resilience/AuthorizedRecoveryPath.svg)
 
 *Figure: The selected restore path separates the authorized request, independent backup, isolated target and completion checks.*
-In SkyView, open [RecoveryAccessArchitecture.sysml](../../../../architecture/models/resilience/RecoveryAccessArchitecture.sysml)
+In SkyView, open [RecoveryAccessArchitecture.sysml](../../../../architecture/model/resilience/RecoveryAccessArchitecture.sysml)
 and select **Recovery | Authorized restore inputs**.
 
 </details>

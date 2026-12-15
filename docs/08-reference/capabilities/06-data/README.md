@@ -44,7 +44,7 @@ are distinct contracts; an available file share cannot stand in for a required o
 
 *Figure: Each selected Control dataset has a success boundary. Audit-required operations also require
 a durable independent receipt.*
-In SkyView, open [HomelabControlWriteCoverage.sysml](../../../../architecture/models/resilience/HomelabControlWriteCoverage.sysml)
+In SkyView, open [HomelabControlWriteCoverage.sysml](../../../../architecture/model/resilience/HomelabControlWriteCoverage.sysml)
 and select **Control | One-host write coverage**.
 
 [![Reference state backing for the Control API, directory and issuer](../../../../architecture/generated/resilience/HomelabControlStateBacking.svg)](../../../../architecture/generated/resilience/HomelabControlStateBacking.svg)
@@ -52,7 +52,7 @@ and select **Control | One-host write coverage**.
 *Figure. The three Talos etcd voters use the starter datastore reference. The two FreeIPA services
 have their own directory state disks. OpenXPKI uses MariaDB and the issuer data disk. A host-loss
 trial still checks the effective site backing and compares actual acknowledged operations.*
-In SkyView, open [HomelabControlWriteCoverage.sysml](../../../../architecture/models/resilience/HomelabControlWriteCoverage.sysml)
+In SkyView, open [HomelabControlWriteCoverage.sysml](../../../../architecture/model/resilience/HomelabControlWriteCoverage.sysml)
 and select **Control | State backing for API, directory and issuer**.
 
 </details>

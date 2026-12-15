@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1350 400" role="img" aria-labelledby="title" data-view-id="cache-service">
+<title id="title">Stage 1 | Cache members and recovery</title>
+<metadata>renderer=skyview-svg-12; source-sha256=9a9a2dae1d25741dbe4135b0774be7913634dfb6753e6d71fe829399a04acf13; view-sha256=196930a04be4245f473ca1a13a7d50b3bbb5c09641d1d95edf4d935476cb8787</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1350" height="400" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-model="HL-CACHE-SERVICE" data-parent=""><title>SoftwareIntakeProductArchitecture::CacheService</title>
+<g transform="translate(24 45)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 405 320" width="405" height="320"><title>SoftwareIntakeProductArchitecture::CacheService</title><rect class="diagram-card-paper" x=".75" y=".75" width="403.5" height="318.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H400.5 A3 3 0 0 1 403.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="403.5" height="318.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part def»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">CacheService</text></svg></g></g>
+<g data-model="HL-CACHE-SHARED-VIP" data-parent="HL-CACHE-SERVICE"><title>SoftwareIntakeProductArchitecture::CacheService::listener</title>
+<g transform="translate(55 102)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 343 84" width="343" height="84"><title>SoftwareIntakeProductArchitecture::CacheService::listener</title><rect class="diagram-card-outline" x=".75" y=".75" width="341.5" height="82.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">listener</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ActiveOwnerListener</text></svg></g></g>
+<g data-model="HL-CACHE-MEMBERS" data-parent="HL-CACHE-SERVICE"><title>SoftwareIntakeProductArchitecture::CacheService::members</title>
+<g transform="translate(55 260)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 343 84" width="343" height="84"><title>SoftwareIntakeProductArchitecture::CacheService::members</title><rect class="diagram-card-outline" x=".75" y=".75" width="341.5" height="82.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">members</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VirtualCacheGuest[memberCount]</text></svg></g></g>
+<g data-model="HL-REQ-CACHE-LISTENER" data-parent=""><title>SoftwareIntakeRequirements::stableCacheListener</title>
+<g transform="translate(590 260)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 278 84" width="278" height="84"><title>SoftwareIntakeRequirements::stableCacheListener</title><rect class="diagram-card-outline" x=".75" y=".75" width="276.5" height="82.5" rx="3" fill="#e8e4f3" stroke="#7a6089" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«requirement»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">stableCacheListener</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::ExtendedRequirement</text></svg></g></g>
+<g data-model="HL-REQ-VM-LOSS" data-parent=""><title>HomelabRecoveryRequirements::vmLoss</title>
+<g transform="translate(590 102)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 278 84" width="278" height="84"><title>HomelabRecoveryRequirements::vmLoss</title><rect class="diagram-card-outline" x=".75" y=".75" width="276.5" height="82.5" rx="3" fill="#e8e4f3" stroke="#7a6089" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«requirement»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">vmLoss</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::ExtendedRequirement</text></svg></g></g>
+<g data-model="HL-UC-VM-LOSS" data-parent=""><title>HomelabSystemSpecification::continueAfterVmLoss</title>
+<g transform="translate(1073 102)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 84" width="252" height="84"><title>HomelabSystemSpecification::continueAfterVmLoss</title><rect class="diagram-card-outline" x=".75" y=".75" width="250.5" height="82.5" rx="3" fill="#f3ecd9" stroke="#7d6b4b" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«use case»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">continueAfterVmLoss</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::SystemUseCase</text></svg></g></g>
+<g data-model="HL-REQ-FAILURE-RESTORATION" data-parent=""><title>HomelabRecoveryRequirements::failureRestoration</title>
+<g transform="translate(1073 260)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 84" width="252" height="84"><title>HomelabRecoveryRequirements::failureRestoration</title><rect class="diagram-card-outline" x=".75" y=".75" width="250.5" height="82.5" rx="3" fill="#e8e4f3" stroke="#7a6089" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«requirement»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">failureRestoration</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::ExtendedRequirement</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CACHE-VIP-ELIGIBILITY" data-kind="dependency" data-from="HL-CACHE-SHARED-VIP" data-to="HL-CACHE-MEMBERS"><title>SoftwareIntakeProductArchitecture::One active owner</title><polyline class="relationship-line" points="226,186 226,260 "/>
+<text x="306" y="223" class="relationship-label">One active owner</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CACHE-VM-ELIGIBILITY" data-kind="dependency" data-from="HL-CACHE-MEMBERS" data-to="HL-REQ-CACHE-LISTENER"><title>SoftwareIntakeProductArchitecture::One or more VMs</title><polyline class="relationship-line" points="398,302 590,302 "/>
+<text x="505" y="286" class="relationship-label">One or more VMs</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-INTAKE-REDUNDANCY" data-kind="dependency" data-from="HL-REQ-CACHE-LISTENER" data-to="HL-REQ-VM-LOSS"><title>SoftwareIntakeRequirements::Redundant from 2 VMs</title><polyline class="relationship-line" points="729,260 729,186 "/>
+<text x="854" y="221" class="relationship-label">Redundant from 2 VMs</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VM-LOSS-ORIGIN" data-kind="dependency" data-from="HL-REQ-VM-LOSS" data-to="HL-UC-VM-LOSS"><title>HomelabRecoveryRequirements::Derived from VM loss scenario</title><polyline class="relationship-line" points="868,144 1073,144 "/>
+<text x="970" y="128" class="relationship-label">Derived from VM loss scenario</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CACHE-VM-RESTORATION" data-kind="dependency" data-from="HL-REQ-CACHE-LISTENER" data-to="HL-REQ-FAILURE-RESTORATION"><title>SoftwareIntakeProductArchitecture::Restore against the SLA</title><polyline class="relationship-line" points="868,302 1073,302 "/>
+<text x="970" y="286" class="relationship-label">Restore against the SLA</text></g>
+</svg>

@@ -9,7 +9,7 @@
   "upstreamNotice": null,
   "source": {
     "upstreamPath": "SYSMOD.sysml",
-    "localPath": "architecture/models/libraries/sysmod/SYSMOD.sysml",
+    "localPath": "architecture/model/libraries/sysmod/SYSMOD.sysml",
     "upstreamGitBlob": "74e1a143686fcbe4343831422a2b77246a28b522",
     "upstreamSHA256": "1c6160d24424be63d4bd1624da1d2f37bd91e74c99c4639a89fbcc7bac5ca907",
     "gitBlob": "6d99c22fa4778b9bc97504e6a686231199378798",
@@ -26,7 +26,7 @@
   },
   "requiredProcessLibrary": {
     "upstreamPath": "SYSMOD15288.sysml",
-    "localPath": "architecture/models/libraries/sysmod/SYSMOD15288.sysml",
+    "localPath": "architecture/model/libraries/sysmod/SYSMOD15288.sysml",
     "gitBlob": "c12970252dc65437302c814713f095c858980f62",
     "sha256": "32f9309460a91cc4c9a4ddeca3765e59c32a67d8c3a44a350e86481fdff77329",
     "headerVersion": "5.1.7",

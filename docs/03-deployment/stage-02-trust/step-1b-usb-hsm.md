@@ -69,8 +69,8 @@ for provider access choices and the two independent recovery responsibilities.
 
 [![Host-bound USB HSM protection, key interfaces and separate recovery custody](../../../architecture/generated/trust/HomelabUsbHsm.svg)](../../../architecture/generated/trust/HomelabUsbHsm.svg)
 
-**Design view:** *Figure: The device, provider hosts and independent custody illustrate the supported attachment options. Use the reference placement to identify the two provider guests for this branch.* [USB HSM model](../../../architecture/models/trust/HomelabUsbHsm.sysml).
-In SkyView, open [HomelabUsbHsm.sysml](../../../architecture/models/trust/HomelabUsbHsm.sysml)
+**Design view:** *Figure: The device, provider hosts and independent custody illustrate the supported attachment options. Use the reference placement to identify the two provider guests for this branch.* [USB HSM model](../../../architecture/model/trust/HomelabUsbHsm.sysml).
+In SkyView, open [HomelabUsbHsm.sysml](../../../architecture/model/trust/HomelabUsbHsm.sysml)
 and select **USB HSM | Provider placement and access options**.
 
 </details>

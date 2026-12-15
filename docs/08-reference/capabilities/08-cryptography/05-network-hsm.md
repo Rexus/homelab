@@ -62,7 +62,7 @@ controlled authority rather than the application's ordinary credentials.
 client to reach its authorized partition on a private appliance. Routine key access,
 appliance administration and independent offline recovery have separate authority.
 Any vendor HA members require qualification on the selected product.
-In SkyView, open [NetworkHsmIssuerRealization.sysml](../../../../architecture/models/trust/NetworkHsmIssuerRealization.sysml)
+In SkyView, open [NetworkHsmIssuerRealization.sysml](../../../../architecture/model/trust/NetworkHsmIssuerRealization.sysml)
 and select **Trust | Optional network HSM issuer path**.
 
 ## Contents

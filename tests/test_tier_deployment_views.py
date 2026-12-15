@@ -39,6 +39,10 @@ def mermaid_after_anchor(content, anchor):
     return FENCES.search(content, start)[1]
 
 
+def visible_label(element):
+    return " ".join(text.text or "" for text in element.iter("{http://www.w3.org/2000/svg}text"))
+
+
 class DeploymentViews(unittest.TestCase):
     def test_stage_one_and_operations_share_the_focused_proxy_pair_view(self):
         historical_svg = "../../08-reference/diagrams/legacy-model/SoftwareIntakeSolutionDesign.svg"
@@ -71,9 +75,6 @@ class DeploymentViews(unittest.TestCase):
         relationships = {(edge.get("data-from"), edge.get("data-to")): edge
                          for edge in svg.iter() if edge.get("data-relation")}
 
-        def visible_label(element):
-            return " ".join(text.text or "" for text in element.iter("{http://www.w3.org/2000/svg}text"))
-
         def center_x(node):
             return node["x"] + node["width"] / 2
 
@@ -90,9 +91,9 @@ class DeploymentViews(unittest.TestCase):
         for slot in (1, 2):
             with self.subTest(guest=f"cache-{slot}"):
                 guest_id = f"HL-PRODUCT-CACHE-{slot}"
-                squid_id = f"HL-PRODUCT-SQUID-{slot}"
-                os_id = f"HL-CACHE-{slot}-OS"
-                volume_id = f"HL-PRODUCT-CACHE-{slot}-DISK"
+                os_id = f"occurrence:{guest_id}#Linux%20guest%20OS"
+                squid_id = os_id + "/Squid"
+                volume_id = f"occurrence:{guest_id}#scsi1"
                 self.assertLessEqual(vip["x"] + vip["width"], layout[guest_id]["x"])
                 self.assertIn(f"cache-{slot}", visible_label(rendered[guest_id]))
                 self.assertIn("Squid", visible_label(rendered[squid_id]))
@@ -110,9 +111,59 @@ class DeploymentViews(unittest.TestCase):
                     self.assertEqual(len(matching), 1, f"{label} visible under {parent_id}")
                     self.assertEqual(layout[matching[0]]["parent"], parent_id)
 
-                cache_io = relationships[os_id, volume_id]
-                self.assertEqual(cache_io.get("data-kind"), "connection")
-                self.assertIn("Cache I/O", visible_label(cache_io))
+                self.assertIn((vip_id, guest_id), relationships)
+                self.assertIn((guest_id, "HL-PRODUCT-CACHE-SOURCES"), relationships)
+
+        # The connector belongs to the shared VM definition and has one native identity.
+        detail = ET.parse(svg_file.with_name("SoftwareIntakeCacheGuestRealization.svg")).getroot()
+        cache_io = [edge for edge in detail.iter() if edge.get("data-relation") == "HL-CACHE-IO"]
+        self.assertEqual(len(cache_io), 1)
+        self.assertEqual(cache_io[0].get("data-kind"), "connection")
+        self.assertEqual(cache_io[0].get("data-from"), "HL-CACHE-OS")
+        self.assertEqual(cache_io[0].get("data-to"), "HL-CACHE-DATA-DISK")
+        self.assertIn("Cache I/O", visible_label(cache_io[0]))
+
+    def test_both_guests_are_full_clones_of_one_template(self):
+        svg = ET.parse(UPSTREAM / "architecture/generated/software-intake/solution/SoftwareIntakeCacheFullClones.svg")
+        nodes = {node.get("data-model"): node.get("data-parent") for node in svg.iter() if node.get("data-model")}
+        edges = {edge.get("data-relation"): edge for edge in svg.iter() if edge.get("data-relation")}
+        source = "occurrence:HL-CACHE-TEMPLATE#"
+        image = source + "Approved%20boot%20image"
+        contents = image + "/Linux%20OS%20contents"
+        self.assertEqual(nodes[source + "Template%20scsi0"], "HL-CACHE-TEMPLATE")
+        self.assertEqual(nodes[image], "HL-CACHE-TEMPLATE")
+        self.assertEqual(nodes[contents], image)
+        self.assertEqual(nodes[contents + "/QEMU%20guest-agent%20package"], contents)
+        for slot in (1, 2):
+            guest = f"HL-PRODUCT-CACHE-{slot}"
+            edge = edges[f"HL-CACHE-{slot}-CLONE-SOURCE"]
+            self.assertEqual(edge.get("data-from"), guest)
+            self.assertEqual(edge.get("data-to"), "HL-CACHE-TEMPLATE")
+            self.assertIn("Full clone", "".join(edge.itertext()))
+            for device in ("scsi0%20%C2%B7%20OS%20disk", "scsi1", "VirtIO%20NIC", "CloudInit%20drive",
+                           "Fresh%20vTPM%202.0", "vTPM%20state"):
+                self.assertEqual(nodes[f"occurrence:{guest}#{device}"], guest)
+
+    def test_platform_template_supplies_both_managed_guest_profiles(self):
+        generated = UPSTREAM / "architecture/generated"
+        platform = ET.parse(generated / "platform/ManagedLinuxTemplate.svg")
+        edges = {e.get("data-relation"): (e.get("data-from"), e.get("data-to"))
+                 for e in platform.iter() if e.get("data-relation")}
+        self.assertEqual(edges["HL-MANAGED-LINUX-IMPORT"],
+                         ("HL-MANAGED-LINUX-SOURCE-DISK", "HL-MANAGED-LINUX-IMAGE"))
+        self.assertEqual(edges["HL-MANAGED-LINUX-INSTALL"],
+                         ("HL-MANAGED-LINUX-AGENT", "HL-MANAGED-LINUX-PACKAGE"))
+        self.assertEqual(edges["HL-MANAGED-LINUX-PROVISION"],
+                         ("HL-MANAGED-LINUX-VM", "HL-PLATFORM-MANAGED-LINUX"))
+        for filename, owner in (("SoftwareIntakeCacheGuestRealization.svg", "HL-CACHE-OS"),
+                                ("VerifiedPublicationGuestRealization.svg", "HL-VERIFIED-PUBLICATION-LINUX")):
+            with self.subTest(view=filename):
+                guest = ET.parse(generated / "software-intake/solution" / filename)
+                agent = f"occurrence:{owner}#QEMU%20guest%20agent"
+                rendered = [n for n in guest.iter() if n.get("data-model") == agent]
+                self.assertEqual(len(rendered), 1)
+                self.assertEqual(rendered[0].get("data-parent"), owner)
+                self.assertIn("QEMU guest agent", visible_label(rendered[0]))
 
     def test_trust_guides_show_focused_views_and_keep_historical_details(self):
         cryptography = "08-reference/capabilities/08-cryptography"

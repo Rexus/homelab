@@ -1,7 +1,7 @@
-diff --git a/architecture/models/libraries/sysmod/SYSMOD.sysml b/architecture/models/libraries/sysmod/SYSMOD.sysml
+diff --git a/architecture/model/libraries/sysmod/SYSMOD.sysml b/architecture/model/libraries/sysmod/SYSMOD.sysml
 index 74e1a14..6d99c22 100644
---- a/architecture/models/libraries/sysmod/SYSMOD.sysml
-+++ b/architecture/models/libraries/sysmod/SYSMOD.sysml
+--- a/architecture/model/libraries/sysmod/SYSMOD.sysml
++++ b/architecture/model/libraries/sysmod/SYSMOD.sysml
 @@ -4,6 +4,8 @@ library package SYSMOD {
       * Definition of SYSMOD v5 for SysML v2
       *

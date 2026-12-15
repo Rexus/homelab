@@ -45,7 +45,7 @@ The live disks remain hosted by Proxmox/Ceph; backup custody is independently co
 [![GitLab PostgreSQL, Redis and Gitaly cold component copies and independent NAS repositories](../../../../architecture/generated/software-delivery/GitLabDataFilesystemBackup.svg)](../../../../architecture/generated/software-delivery/GitLabDataFilesystemBackup.svg)
 
 **Design view:** *Figure: With filesystem mode selected, each GitLab data VM quiesces its own component and saves an encrypted restic snapshot to its separate NAS repository. The approved writer selects a retained component copy for isolated recovery. The checked-in starter selects SFTP.*
-In SkyView, open [GitLabDataBackupRealization.sysml](../../../../architecture/models/software-delivery/GitLabDataBackupRealization.sysml)
+In SkyView, open [GitLabDataBackupRealization.sysml](../../../../architecture/model/software-delivery/GitLabDataBackupRealization.sysml)
 and select **GitLab data VMs | Cold component copies to NAS**.
 
 **IaC + commissioned storage:** Tier 1 [backup tasks](../../../../tier-1/ansible/roles/development_data/tasks/backup.yml),

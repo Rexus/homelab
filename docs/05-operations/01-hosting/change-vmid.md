@@ -13,7 +13,7 @@ are restored before first boot. Only the replacement runs with that network iden
 [![Stopped source, full-clone replacement and owning-tier handoff](../../../architecture/generated/change-management/VmidFullCloneCutover.svg)](../../../architecture/generated/change-management/VmidFullCloneCutover.svg)
 
 **Design view:** *Figure: The stopped source and its replacement use the same Proxmox host. The full clone copies attached Proxmox-managed disks. The replacement starts after inspection of the copies and the restored NIC settings. When TPM-bound, preserve the original TPM and EFI state. Keep the stopped original available for rollback and verify the replacement before resuming the approved writer.*
-In SkyView, open [HomelabVmidCutoverReference.sysml](../../../architecture/models/change-management/HomelabVmidCutoverReference.sysml)
+In SkyView, open [HomelabVmidCutoverReference.sysml](../../../architecture/model/change-management/HomelabVmidCutoverReference.sysml)
 and select **Platform | VMID full-clone cutover**.
 
 **Run on:** the source Proxmox host's root Bash shell, opened from an independent workstation or console.

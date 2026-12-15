@@ -7,7 +7,7 @@ the verified `vmbr0` attachment described in Step 1.
 <a id="figure-1-separated-fabric-and-storage-paths"></a>
 
 The [Shared Platform Providers view](../../../../architecture/generated/platform/SharedPlatformProviders.svg) identifies guest network
-attachment. The [network-admission requirement](../../../../architecture/models/platform/HomelabNetworkPolicy.sysml) separately controls
+attachment. The [network-admission requirement](../../../../architecture/model/platform/HomelabNetworkPolicy.sysml) separately controls
 connections. The diagram below expands the sample trunk, bridge and storage-fabric wiring.
 
 
@@ -66,8 +66,8 @@ reference prepared bridges; guest Terraform does not create these bonds or host 
 
 [![Shared platform execution, storage and network providers](../../../../architecture/generated/platform/SharedPlatformProviders.svg)](../../../../architecture/generated/platform/SharedPlatformProviders.svg)
 
-**Design view:** *Figure: The reusable host foundation separates guest attachments from execution and storage. The wiring option below names the bridges, bonds and fabric paths.* [Shared platform model](../../../../architecture/models/platform/PlatformLogicalArchitecture.sysml).
-In SkyView, open [PlatformLogicalArchitecture.sysml](../../../../architecture/models/platform/PlatformLogicalArchitecture.sysml)
+**Design view:** *Figure: The reusable host foundation separates guest attachments from execution and storage. The wiring option below names the bridges, bonds and fabric paths.* [Shared platform model](../../../../architecture/model/platform/PlatformLogicalArchitecture.sysml).
+In SkyView, open [PlatformLogicalArchitecture.sysml](../../../../architecture/model/platform/PlatformLogicalArchitecture.sysml)
 and select **Shared Platform | Guest providers and physical equipment**.
 
 </details>
@@ -98,7 +98,7 @@ and select **Shared Platform | Guest providers and physical equipment**.
 [![Physical switch ports through Proxmox NICs and bonds to the guest and storage bridges](../../../../architecture/generated/platform/ProxmoxSwitchedHostNetworking.svg)](../../../../architecture/generated/platform/ProxmoxSwitchedHostNetworking.svg)
 
 **Design view:** *Figure: The optional switched layout uses the 1500-MTU `bond0` and `vmbr0` fabric for management, guest VLANs and the first Corosync link. The 9000-MTU `bond1` and `vmbr1` fabric carries Ceph client and replication traffic, with a second Corosync link when selected. The site qualifies actual ports, MTU and migration transport.*
-In SkyView, open [ProxmoxHostNetworkRealization.sysml](../../../../architecture/models/platform/networking/ProxmoxHostNetworkRealization.sysml)
+In SkyView, open [ProxmoxHostNetworkRealization.sysml](../../../../architecture/model/platform/networking/ProxmoxHostNetworkRealization.sysml)
 and select **Shared Platform | Proxmox switched host networking**.
 
 ## Step 1: Prepare the guest trunk
@@ -250,7 +250,7 @@ Use this for the storage side only:
 
 [![Optional three-host direct Ceph storage fabric](../../../../architecture/generated/platform/ProxmoxDirectCephFabric.svg)](../../../../architecture/generated/platform/ProxmoxDirectCephFabric.svg)
 
-**Design view:** Each of the three Proxmox hosts supplies two dedicated peer NICs to an Open vSwitch storage bridge with RSTP. The three cables form a physical triangle. Qualify `ceph_public` client access and `ceph_cluster` OSD replication and recovery separately over the candidate fabric. Site port identities, addressing, MTU and spanning-tree settings require verification. In SkyView, open [ProxmoxHostNetworkRealization.sysml](../../../../architecture/models/platform/networking/ProxmoxHostNetworkRealization.sysml) and select **Shared Platform | Optional direct Ceph storage fabric**.
+**Design view:** Each of the three Proxmox hosts supplies two dedicated peer NICs to an Open vSwitch storage bridge with RSTP. The three cables form a physical triangle. Qualify `ceph_public` client access and `ceph_cluster` OSD replication and recovery separately over the candidate fabric. Site port identities, addressing, MTU and spanning-tree settings require verification. In SkyView, open [ProxmoxHostNetworkRealization.sysml](../../../../architecture/model/platform/networking/ProxmoxHostNetworkRealization.sysml) and select **Shared Platform | Optional direct Ceph storage fabric**.
 
 
 Minimal storage-fabric shape:

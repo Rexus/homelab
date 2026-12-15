@@ -20,7 +20,7 @@ The model-derived [independent health runtime](../../../../architecture/generate
 [![Independent monitor VM and storage on management, separate from the Control cluster network](../../../../architecture/generated/trust-and-evidence/IndependentMonitoringPlacement.svg)](../../../../architecture/generated/trust-and-evidence/IndependentMonitoringPlacement.svg)
 
 **Design view:** *Figure: The managed mon-1 VM uses the management network and keeps Netdata history on its local OS disk. The protected log VM is a separate guest on the same management network. Control KaaS uses the cluster network. An approved existing host remains an alternative, with physical placement and failure domains qualified at the site.*
-In SkyView, open [IndependentOperationsProductArchitecture.sysml](../../../../architecture/models/trust-and-evidence/IndependentOperationsProductArchitecture.sysml)
+In SkyView, open [IndependentOperationsProductArchitecture.sysml](../../../../architecture/model/trust-and-evidence/IndependentOperationsProductArchitecture.sysml)
 and select **Independent monitoring | Guest and network placement**.
 
 <a id="reference-expected-outcome-independent-monitoring-runtime"></a>
@@ -85,7 +85,7 @@ This shows runtime independence. Physical failure domains require their own plac
 
 **Design view:** *Figure: The Tier 0 management monitor keeps bounded health history, sends native target alerts and
 emits a heartbeat. An external observer detects a missing heartbeat.*
-In SkyView, open [IndependentOperationsProductArchitecture.sysml](../../../../architecture/models/trust-and-evidence/IndependentOperationsProductArchitecture.sysml)
+In SkyView, open [IndependentOperationsProductArchitecture.sysml](../../../../architecture/model/trust-and-evidence/IndependentOperationsProductArchitecture.sysml)
 and select **Independent health | Detection and notification**.
 
 </details>

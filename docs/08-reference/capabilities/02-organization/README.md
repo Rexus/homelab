@@ -41,15 +41,15 @@ trust and evidence contracts; the group is functional, not a common runtime or o
 [![Shared platform execution, storage and network providers](../../../../architecture/generated/platform/SharedPlatformProviders.svg)](../../../../architecture/generated/platform/SharedPlatformProviders.svg)
 
 *Figure: The platform exposes scoped execution, storage and network interfaces to tier-owned consumers.*
-In SkyView, open [PlatformLogicalArchitecture.sysml](../../../../architecture/models/platform/PlatformLogicalArchitecture.sysml)
+In SkyView, open [PlatformLogicalArchitecture.sysml](../../../../architecture/model/platform/PlatformLogicalArchitecture.sysml)
 and select **Shared Platform | Guest providers and physical equipment**.
 
 </details>
 
 
 [Shared platform providers](../../../../architecture/generated/platform/SharedPlatformProviders.svg)
-shows the reusable resources. The [native access contract](../../../../architecture/models/service-access/HomelabServiceAccess.sysml)
-and [trust and evidence](../../../../architecture/models/trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml)
+shows the reusable resources. The [native access contract](../../../../architecture/model/service-access/HomelabServiceAccess.sysml)
+and [trust and evidence](../../../../architecture/model/trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml)
 define admission, ownership and the separate protected handoffs.
 
 ## Contents

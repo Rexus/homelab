@@ -19,12 +19,12 @@ and the [independent audit receipt](../../../../architecture/generated/trust-and
 for a persistent Control write classified as audit-required. Its success depends on a durable terminal
 outcome and the matching receipt. A missing or untrusted receipt leaves the result pending or uncertain.
 Reconcile the same operation and event after a timeout. The
-[native guard](../../../../architecture/models/resilience/HomelabRecoveryRequirements.sysml)
-and [planned verification](../../../../architecture/models/resilience/HomelabRecoveryVerificationCases.sysml)
+[native guard](../../../../architecture/model/resilience/HomelabRecoveryRequirements.sysml)
+and [planned verification](../../../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml)
 own the exact correlation and host-loss cases. The authority map below still shows the producer,
 reader and retention-custodian scopes. In the model view, the dependencies point from the consumer
 of an approved copy or checkpoint to its evidence provider. The retained figures explain delivery direction.
-In SkyView, open [HomelabCapabilityArchitecture.sysml](../../../../architecture/models/HomelabCapabilityArchitecture.sysml)
+In SkyView, open [HomelabCapabilityArchitecture.sysml](../../../../architecture/model/HomelabCapabilityArchitecture.sysml)
 and select **Operations | Evidence, telemetry and recovery**.
 
 
@@ -93,7 +93,7 @@ investigate originals. Independent retention custody remains inside Tier 0 owner
 
 *Figure: An audit-required Control write waits for a matching terminal-event receipt from independent
 protected logging.*
-In SkyView, open [HomelabTrustAndEvidenceContracts.sysml](../../../../architecture/models/trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml)
+In SkyView, open [HomelabTrustAndEvidenceContracts.sysml](../../../../architecture/model/trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml)
 and select **Control | Independent audit receipt**.
 
 </details>

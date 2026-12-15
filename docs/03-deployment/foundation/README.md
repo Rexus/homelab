@@ -62,7 +62,7 @@ are separately retained and qualified; the preparation path does not install a b
 **Workflow:** *Figure: The privileged workstation opens an authorized SSH session with the execution host.
 The host manages repositories, artifacts, and state. Verified HTTPS reaches the scoped Proxmox API.
 Independent recovery inputs stay outside the connected management network.*
-In SkyView, open [HomelabFoundationReference.sysml](../../../architecture/models/deployment/HomelabFoundationReference.sysml)
+In SkyView, open [HomelabFoundationReference.sysml](../../../architecture/model/deployment/HomelabFoundationReference.sysml)
 and select **Foundation ready for IaC | Execution and recovery**.
 
 For planned teardown and a new installation, use [resource retirement](../../05-operations/01-hosting/provisioning.md).

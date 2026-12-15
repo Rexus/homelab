@@ -58,11 +58,11 @@ does not combine FreeIPA's certificate inventory or administration with that por
 *Figure: The protected controller and ceremony custodian transfer each approved public CSR
 to ORCA and return the matching signed chain. The labelled paths are manual material handoffs near the
 offline boundary. The root and each issuer retain their own private key and history.*
-The [native ceremony model](../../../../architecture/models/trust/HomelabOfflineCertificateAuthority.sysml)
+The [native ceremony model](../../../../architecture/model/trust/HomelabOfflineCertificateAuthority.sysml)
 binds the reference authorities and the approval, signing and recipient checks. See the
 [signing exchange sequence](#figure-root-signing-exchange) for order, separate issuer publication and
 independent relying-party trust verification.
-In SkyView, open [HomelabOfflineCertificateAuthority.sysml](../../../../architecture/models/trust/HomelabOfflineCertificateAuthority.sysml)
+In SkyView, open [HomelabOfflineCertificateAuthority.sysml](../../../../architecture/model/trust/HomelabOfflineCertificateAuthority.sysml)
 and select **Trust | Offline CA ceremony**.
 
 ## Contents
@@ -163,7 +163,7 @@ existing publication input. The arrows leave the `ca-1` frame and each names its
 port. The allocation locates the read-only Apache endpoint on that same guest. This view covers
 public-object supply. Signing custody, the offline root transfer and individual leaf enrollment
 are shown in the broader trust figures.*
-In SkyView, open [HomelabIssuerProductArchitecture.sysml](../../../../architecture/models/trust/HomelabIssuerProductArchitecture.sysml)
+In SkyView, open [HomelabIssuerProductArchitecture.sysml](../../../../architecture/model/trust/HomelabIssuerProductArchitecture.sysml)
 and select **Trust | Routine issuer public objects**.
 
 <a id="reference-routine-online-issuance"></a>
@@ -234,7 +234,7 @@ Each tier's enrollment clients contact the infrastructure issuer directly. Renew
 follows the selected enrollment contract; it does not grant broader names or profiles.
 Verifiers retrieve published CA certificates and fresh certificate revocation lists
 (CRLs) independently of this issuance exchange.
-The [issuer product model](../../../../architecture/models/trust/HomelabIssuerProductArchitecture.sysml)
+The [issuer product model](../../../../architecture/model/trust/HomelabIssuerProductArchitecture.sysml)
 traces the existing public issuer CA certificate and the signed issuer CRL into the public-object
 publication input. The [publication operations guide](../../../05-operations/03-cryptography/certificate-authority.md#where-are-root-and-issuer-crls-served)
 documents the configured delivery and independent reader checks.

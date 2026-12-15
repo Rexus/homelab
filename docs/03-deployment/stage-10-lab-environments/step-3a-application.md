@@ -12,8 +12,8 @@ then choose exposure at Step 4 and collection at Step 5 before recovery.
 [![Private Lab Application](../../../architecture/generated/service-access/PrivateLabApplication.svg)](../../../architecture/generated/service-access/PrivateLabApplication.svg)
 
 **Design view:** The approved private ingress, release and namespace controls apply to this application.
-The deployment figure below identifies the reference inputs and manifests. [SysML source](../../../architecture/models/service-access/HomelabAccessProductArchitecture.sysml).
-In SkyView, open [HomelabAccessProductArchitecture.sysml](../../../architecture/models/service-access/HomelabAccessProductArchitecture.sysml)
+The deployment figure below identifies the reference inputs and manifests. [SysML source](../../../architecture/model/service-access/HomelabAccessProductArchitecture.sysml).
+In SkyView, open [HomelabAccessProductArchitecture.sysml](../../../architecture/model/service-access/HomelabAccessProductArchitecture.sysml)
 and select **Private Lab Application**.
 
 

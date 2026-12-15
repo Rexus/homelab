@@ -131,10 +131,10 @@ its accepted installation rejoins at Action 13. Neither path creates a second cl
 [![Two Stage 08 runtime variants for the same operational telemetry responsibilities](../../../architecture/generated/trust-and-evidence/ObservabilityDeploymentProfiles.svg)](../../../architecture/generated/trust-and-evidence/ObservabilityDeploymentProfiles.svg)
 
 **Design view:** *Figure: For this Stage 08 deployment scope the Services KaaS and dedicated Proxmox VM profiles are alternatives. Each profile links to its own realization of central telemetry and needs its own acceptance evidence.*
-In SkyView, open [ObservabilityDeploymentProfiles.sysml](../../../architecture/models/trust-and-evidence/ObservabilityDeploymentProfiles.sysml)
+In SkyView, open [ObservabilityDeploymentProfiles.sysml](../../../architecture/model/trust-and-evidence/ObservabilityDeploymentProfiles.sysml)
 and select **Observability | Deployment profiles**.
 
-The [SysML deployment profiles](../../../architecture/models/trust-and-evidence/ObservabilityDeploymentProfiles.sysml)
+The [SysML deployment profiles](../../../architecture/model/trust-and-evidence/ObservabilityDeploymentProfiles.sysml)
 bind both choices to the same Tier 1 ingestion and analysis responsibilities. Action 1a is the normal
 Services KaaS design. Action 1b provides the dedicated Proxmox VM alternative. Qualify the selected
 runtime using its own storage, admission, scoped read and recovery evidence. The two paths rejoin at
@@ -348,7 +348,7 @@ its own queue PVC. The metrics stream writes to both `metrics-1` and `metrics-2`
 go through `data-prepper` for indexing in `opensearch`. The backend legs verify TLS. The graph
 shows reference minima for gateway and processor replicas and search members. The deployment
 inputs select the effective counts.*
-In SkyView, open [ObservabilityProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/ObservabilityProductArchitecture.sysml)
+In SkyView, open [ObservabilityProductArchitecture.sysml](../../../architecture/model/trust-and-evidence/ObservabilityProductArchitecture.sysml)
 and select **Observability | Signal pipelines and queue placement**.
 
 ![Scoped telemetry ingestion and backend pipelines](../../08-reference/diagrams/signal-pipelines.svg)
@@ -552,7 +552,7 @@ Physical infrastructure is on the right; metric delivery to collectors points le
 
 **Design view:** *Figure: Only allowlisted metrics cross the monitoring boundary. The optional protected-log
 projection uses its own authenticated listener and fixed search index.*
-In SkyView, open [ObservabilityProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/ObservabilityProductArchitecture.sysml)
+In SkyView, open [ObservabilityProductArchitecture.sysml](../../../architecture/model/trust-and-evidence/ObservabilityProductArchitecture.sysml)
 and select **Observability | Tier 0 approved exports**.
 
 </details>
@@ -603,7 +603,7 @@ The model-derived [authorized readers](../../../architecture/generated/trust-and
 **Design view:** *Figure: Each reader reaches a separately authorized surface. Grafana uses a scoped metrics route and
 its own database. Dashboards reaches the selected search indexes. The independent
 operator uses the approved route to the two Netdata diagnostics hosts.*
-In SkyView, open [ObservabilityProductArchitecture.sysml](../../../architecture/models/trust-and-evidence/ObservabilityProductArchitecture.sysml)
+In SkyView, open [ObservabilityProductArchitecture.sysml](../../../architecture/model/trust-and-evidence/ObservabilityProductArchitecture.sysml)
 and select **Observability | Authorized readers**.
 
 <a id="reference-step-15-verify-readers-continuity-and-recovery"></a>

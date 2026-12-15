@@ -16,7 +16,7 @@ contracts, even when they use the same hardware.
 A consumer selects either direct PKCS#11 or an optional signing API. Additional members require
 qualified application reconnect or failover. Device keys and API state have separate recovery paths.
 Independent offline custody is outside the Tier 0 service boundary.*
-In SkyView, open [HomelabUsbHsm.sysml](../../../../architecture/models/trust/HomelabUsbHsm.sysml)
+In SkyView, open [HomelabUsbHsm.sysml](../../../../architecture/model/trust/HomelabUsbHsm.sysml)
 and select **USB HSM | Provider placement and access options**.
 
 ![USB key services and consumer authorization](../../diagrams/usb-key-service-context.svg)
@@ -25,7 +25,7 @@ and select **USB HSM | Provider placement and access options**.
 The API selects a pool member for qualified application failover. Each device retains its own keys.
 Device backups remain separate from signing-API state.*
 
-The [native model](../../../../architecture/models/trust/HomelabUsbHsm.sysml) owns the reference
+The [native model](../../../../architecture/model/trust/HomelabUsbHsm.sysml) owns the reference
 and its access selection. The [earlier context figure](../../diagrams/usb-key-service-context.svg)
 and the [request sequence](#request-and-response) retain the consumer policy and runtime behavior detail.
 
@@ -53,7 +53,7 @@ The retained [ingress scaffold](../../../../tier-0/ansible/roles/hsm_proxy_ingre
 an opt-in backend only; it installs neither that application nor a complete VIP/frontend.
 Its health and session checks must follow that application's supported HA model.
 The supplied SSH remoting path uses pinned member endpoints rather than this scaffold.
-The [planned remote-access case](../../../../architecture/models/trust/HomelabHsmAccess.sysml)
+The [planned remote-access case](../../../../architecture/model/trust/HomelabHsmAccess.sysml)
 records how to qualify restricted sessions and measure the selected path under normal and
 declared degraded load. The [vendor timing examples](../../yubihsm-performance.md) provide
 planning context for an otherwise idle device.

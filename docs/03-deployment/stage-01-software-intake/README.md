@@ -3,12 +3,35 @@
 Establish approved update access, then connect the existing bootstrap and Proxmox hosts.
 The main path creates a Tier 2 policy proxy/cache; an existing approved proxy or native mirror is also valid.
 
+### Choose the cache population
+
+[![One shared VIP, a configurable collection of cache VMs and the VM loss and restoration obligations](../../../architecture/generated/software-intake/solution/SoftwareIntakeCacheService.svg)](../../../architecture/generated/software-intake/solution/SoftwareIntakeCacheService.svg)
+
+**Design view:** Each member uses one guest definition. One VM can serve the VIP. The redundant
+selection needs at least two eligible VMs and a surviving route after loss of any one.
+In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+and select **Stage 1 | Cache members and recovery**.
+
+The instructions below use the selected pair. Match the same stable keys in Terraform
+`vm_instances`, the Ansible `cache` group and `platform_host_ips`. Choose the population
+before the first plan. Changing an existing population needs a reviewed resource plan.
+
+| Selection | What changes | Acceptance after VM loss |
+| --- | --- | --- |
+| One VM | Supply one key and one static address. Keep the VIP and keepalived. | Restore the single guest. No peer can take over. |
+| Reference pair | Retain `cache-1` and `cache-2` and give each its own VMID and address. | Verify service through the surviving VM and repair the failed member. |
+| Larger redundant group | Add unique keys, IDs and addresses. Check the [priority range](../../08-reference/proxy-cache.md#service-shape). | Check the loss of each VM separately. One VIP still has one active owner. |
+
+Review the [selection and saved plan](../../engineering/software-intake-readback.md) and
+[restoration plan](../../05-operations/06-resilience/recovery/README.md#plan-for-every-failure).
+Physical host loss requires separate placement and provider evidence.
+
 <a id="figure-1-controlled-proxy-pair"></a>
 
 [![Cache clients below Tier 2 and approved upstream sources to its left](../../08-reference/diagrams/legacy-model/SoftwareIntakeSolutionDesign.svg)](https://github.com/Rexus/homelab/blob/f69366a60e9c97d07e34c0b159f9cf1ca28b3915/architecture/generated/software-intake/solution/SoftwareIntakeSolutionDesign.svg)
 
 **Design view:** *Figure: The original Stage 1 placement groups both cache VMs in Tier 2 and separates
-client networks, upstreams and per-VM disks. The [current native model](../../../architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+client networks, upstreams and per-VM disks. The [current native model](../../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
 defines the proxy-pair realization shown in the following view.*
 
 [![Stage 1 reference deployment with a Cache VIP, two Squid and keepalived guests, and independent cache disks](../../../architecture/generated/software-intake/solution/SoftwareIntakeControlledProxyPair.svg)](../../../architecture/generated/software-intake/solution/SoftwareIntakeControlledProxyPair.svg)
@@ -17,10 +40,10 @@ defines the proxy-pair realization shown in the following view.*
 On the `external_edge` network, `cache-1` and `cache-2` each run **Squid** and **keepalived**.
 Keepalived advertises the VIP from one member at a time and tracks its local Squid service.
 Each Squid instance uses its own `scsi1` volume at `/var/spool/squid` and retrieves from approved upstreams.
-Select the figure to open the full-size SVG. Review the [typed realization](../../../architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml),
-the [editable SkyView layout](../../04-development/skyview.md).
-In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
-and select **Stage 1 | Software Intake reference deployment**.
+Both server names come from Terraform. Edit their common structure once in `VirtualCacheGuest`.
+The [shared guest detail](#cache-guest-realization) shows the internal connections for both.
+In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+and select **Stage 1 | Cache solution**.
 
 **IaC:** Tier 2 [cache inputs](../../../tier-2/terraform/deployments/cache/terraform.tfvars.example)
 and [cache recipe](../../../tier-2/ansible/playbooks/deployment/outbound-cache.yml).
@@ -51,16 +74,39 @@ See [coverage](../../08-reference/implementation-support.md#stage-coverage).
 > [Reapply cache configuration or troubleshoot access](../../05-operations/02-software-intake/README.md) or
 > [recover a cache](../../05-operations/02-software-intake/README.md#how-is-a-cache-recovered).
 
+## Cache full-clone deployment
+
+[![One approved Linux template supplies full clones for cache-1 and cache-2](../../../architecture/generated/software-intake/solution/SoftwareIntakeCacheFullClones.svg)](../../../architecture/generated/software-intake/solution/SoftwareIntakeCacheFullClones.svg)
+
+**Design view:** The reference pair uses one approved Linux template. Tier 0 imports the boot
+image into the template's `scsi0`. Terraform makes a full copy for each VM, selects the NIC
+attachment and guest initialization, and adds a separate `scsi1` for Squid. The starter profile
+requests fresh vTPM state on each new VM and needs a TPM-free source.
+In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+and select **Stage 1 | Cache full-clone deployment**.
+
+The [Platform template view](../foundation/proxmox/templates.md#shared-managed-linux-profile)
+shows the image import and the installed package shared with the Tier 1 publication profile.
+Both cache guests inherit their OS and agent from Platform. The cache definition adds
+Squid, keepalived and the cache volume.
+
+Changing the approved template selects the source for future creations and rebuilds.
+Existing VMs boot from their own disks. Update installed guests through a separate reviewed
+change. The [cache root](../../../tier-2/terraform/deployments/cache/variables.tf) rejects
+`full_clone = false`. That rule cannot convert an existing linked clone. Before retiring a
+source, [verify the backing chain](../../engineering/software-intake-readback.md#interpret-the-result)
+of each existing VM and preserve an approved rebuild path.
+
 ## Cache guest realization
 
-[![One Stage 1 cache guest and the platform resources it uses](../../../architecture/generated/software-intake/solution/SoftwareIntakeCacheGuestRealization.svg)](../../../architecture/generated/software-intake/solution/SoftwareIntakeCacheGuestRealization.svg)
+[![Shared cache VM definition with guest services, boot disk copy and separate cache storage](../../../architecture/generated/software-intake/solution/SoftwareIntakeCacheGuestRealization.svg)](../../../architecture/generated/software-intake/solution/SoftwareIntakeCacheGuestRealization.svg)
 
-**Design view:** *Figure: The `cache-1` reference guest runs Squid and keepalived inside its Linux OS.
-Proxmox enables the QEMU guest-agent channel, which requires the agent in the approved template.
-A VirtIO NIC attaches to External edge, where the eligible keepalived
-member advertises the Cache VIP. `scsi0` holds the cloned OS, and `scsi1` backs the disposable
-Squid cache. Each resolves to a local datastore through the Tier 2 [reference deployment](../../../tier-2/terraform/deployments/cache/terraform.tfvars.example).*
-In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+**Design view:** The same `VirtualCacheGuest` definition applies to both Terraform keys.
+Linux boots from its own `scsi0`. The OS runs Squid, keepalived and the guest agent.
+Ansible configures the services and mounts the dedicated `scsi1` at `/var/spool/squid`.
+The cache contents stay local to each VM. The agent needs its package in the image and a
+separately enabled Proxmox channel.
+In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
 and select **Stage 1 | Cache guest realization**.
 
 Follow the [Shared Platform provider view](../../../architecture/generated/platform/SharedPlatformProviders.svg)
@@ -282,6 +328,10 @@ Run from **`<prefix>-tier-2/`**:
 ```bash
 bash scripts/deploy.sh cache
 ```
+
+For the static two-VM reference, use the [cache network check](../../engineering/software-intake-readback.md)
+on the saved plan before approval. After an authorized apply, compare fresh provider and guest
+observations with the same plan and binding. Keep service and failover checks separate.
 
 Review Terraform's displayed plan and enter `yes` to create the resources and run Ansible,
 or `no` to stop. Optional preview: add `--plan-only`. Approved unattended CI can use

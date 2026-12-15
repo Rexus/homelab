@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1980 1028" role="img" aria-labelledby="title" data-view-id="software-intake-use-case-coverage">
 <title id="title">Software Intake | Retrieval goals and proxy checks</title>
-<metadata>renderer=skyview-svg-12; source-sha256=6b387f1858eae54ed9e4db3e072c0f4ec7ffa4b97320e3a33ee326de82b559fa; view-sha256=61a3176caf799d3e4bcec1985a643eb5c4006c715dbff7baafadf0bd153e0353</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=da416a987dba61cf8fa2ec62fd26bc11bb8e5c0363039a622ccc1d625b7d8811; view-sha256=61a3176caf799d3e4bcec1985a643eb5c4006c715dbff7baafadf0bd153e0353</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

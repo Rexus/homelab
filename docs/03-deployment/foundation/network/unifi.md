@@ -5,7 +5,7 @@ The controller and recovery path remain available independently of hosted platfo
 
 <a id="figure-1-network-commissioning-path"></a>
 
-The [native network-admission requirement](../../../../architecture/models/platform/HomelabNetworkPolicy.sysml) supplies the acceptance boundary
+The [native network-admission requirement](../../../../architecture/model/platform/HomelabNetworkPolicy.sysml) supplies the acceptance boundary
 for UniFi rules. This setup example describes zone membership; the procedure applies a
 new-connection permission only after approving the exact source, destination and listener.
 
@@ -13,7 +13,7 @@ new-connection permission only after approving the exact source, destination and
 [![Independent control and separate client and Proxmox commissioning paths](../../../../architecture/generated/platform/FoundationNetworkCommissioning.svg)](../../../../architecture/generated/platform/FoundationNetworkCommissioning.svg)
 
 **Design view:** *Figure: A privileged local workstation uses independent gateway control. Tier 0 prepares separate paths for ordinary wired clients, optional access points and explicitly tagged Proxmox uplinks. Proxmox retains host management. The site can select UniFi or a qualified equivalent.*
-In SkyView, open [FoundationNetworkCommissioning.sysml](../../../../architecture/models/platform/networking/FoundationNetworkCommissioning.sysml)
+In SkyView, open [FoundationNetworkCommissioning.sysml](../../../../architecture/model/platform/networking/FoundationNetworkCommissioning.sysml)
 and select **Foundation network | Commissioning paths**.
 
 <a id="reference-unifi-zone-firewall"></a>
@@ -105,7 +105,7 @@ only current controller or workstation path without a tested cutover.
 [![Foundation commissioning and verification sequence](../../../../architecture/generated/platform/FoundationNetworkCommissioningOrder.svg)](../../../../architecture/generated/platform/FoundationNetworkCommissioningOrder.svg)
 
 **Design view:** *Figure: Establish gateway control, prepare managed devices, and then prepare the networks and ports. Assign zones and scope the rules before verifying and retaining evidence.*
-In SkyView, open [FoundationNetworkCommissioning.sysml](../../../../architecture/models/platform/networking/FoundationNetworkCommissioning.sysml)
+In SkyView, open [FoundationNetworkCommissioning.sysml](../../../../architecture/model/platform/networking/FoundationNetworkCommissioning.sysml)
 and select **Foundation network | Commissioning and verification order**.
 
 <a id="map-the-architecture"></a>

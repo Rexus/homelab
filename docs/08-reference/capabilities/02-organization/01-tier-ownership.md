@@ -37,7 +37,7 @@ block-beta
 [![Tier repositories and shared execution code](../../../../architecture/generated/change-management/HomelabTierOwnership.svg)](../../../../architecture/generated/change-management/HomelabTierOwnership.svg)
 
 **Figure.** Tier 2 owns workload resources and state, Tier 1 owns platform resources and state, and Tier 0 owns protected resources and state. Shared execution code supports the tiers while each tier retains its inventory and state.
-In SkyView, open [HomelabTierOwnership.sysml](../../../../architecture/models/change-management/HomelabTierOwnership.sysml)
+In SkyView, open [HomelabTierOwnership.sysml](../../../../architecture/model/change-management/HomelabTierOwnership.sysml)
 and select **Organization | Tier repository ownership**.
 
 <details>
@@ -46,7 +46,7 @@ and select **Organization | Tier repository ownership**.
 [![Homelab tier ownership and shared dependencies](../../../../architecture/generated/HomelabSystemOverall.svg)](../../../../architecture/generated/HomelabSystemOverall.svg)
 
 *Figure: The native overview locates the Lab, Services and Control responsibilities and the shared services each consumes.*
-In SkyView, open [HomelabLogicalArchitecture.sysml](../../../../architecture/models/HomelabLogicalArchitecture.sysml)
+In SkyView, open [HomelabLogicalArchitecture.sysml](../../../../architecture/model/HomelabLogicalArchitecture.sysml)
 and select **Homelab | System overall — to-be logical foundation**.
 
 </details>
@@ -54,7 +54,7 @@ and select **Homelab | System overall — to-be logical foundation**.
 
 Review tier responsibilities in [System Overall](../../../../architecture/generated/HomelabSystemOverall.svg)
 and VM request authority in [Delegated provisioning](../../../../architecture/generated/platform/DelegatedProvisioning.svg).
-The [native state-custody and guest-baseline requirements](../../../../architecture/models/HomelabSystemSpecification.sysml)
+The [native state-custody and guest-baseline requirements](../../../../architecture/model/HomelabSystemSpecification.sysml)
 govern the writer and the protected settings.
 
 ## Table of contents

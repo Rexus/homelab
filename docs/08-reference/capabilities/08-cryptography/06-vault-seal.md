@@ -52,7 +52,7 @@ The service's persistent state and its unseal material have separate custody and
 recovery responsibilities. A data restore still needs the selected startup material;
 holding shares alone does not restore lost service data. The seal also does not
 replace application authentication, access policy or audit. See the [protected service and
-recovery contracts](../../../../architecture/models/HomelabCapabilityArchitecture.sysml)
+recovery contracts](../../../../architecture/model/HomelabCapabilityArchitecture.sysml)
 for the startup and custody authorities shared by the VM and cluster options.
 
 ## Table of contents
@@ -118,7 +118,7 @@ A must already be usable through an independent startup and recovery path.*
 It verifies the provider identity and uses a credential scoped to the named key. It unseals
 only after the matching operation succeeds. Recovery keeps the original provider key and the
 consumer's original state available separately.
-In SkyView, open [VaultTransitUnsealRealization.sysml](../../../../architecture/models/control-services/VaultTransitUnsealRealization.sysml)
+In SkyView, open [VaultTransitUnsealRealization.sysml](../../../../architecture/model/control-services/VaultTransitUnsealRealization.sysml)
 and select **Vault | Independent Transit unseal alternative**.
 
 A has a narrowly scoped purpose, audit and independent recovery. B's restart

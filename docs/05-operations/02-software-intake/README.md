@@ -16,8 +16,8 @@ local disks. The current SkyView deployment follows.*
 
 *Figure: The Stage 1 reference deployment. Select the figure to open the full-size SVG.*
 [Model and editable layout](../../engineering/publication.md#ownership-and-stable-links).
-In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/models/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
-and select **Stage 1 | Software Intake reference deployment**.
+In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+and select **Stage 1 | Cache solution**.
 
 In the supplied implementation, approved clients request the Cache VIP, and the proxy requests
 approved sources. Each instance has its own cache disk; one member owns the VIP. Failover does not
@@ -50,6 +50,7 @@ or use a separate working upstream proxy. Preserve independent bootstrap and rec
 - [How is configuration reconciled?](#how-is-configuration-reconciled)
 - [How is the service validated?](#how-is-the-service-validated)
 - [What should I check when it fails?](#what-should-i-check-when-it-fails)
+- [Operating without Tier 2](#operating-without-tier-2)
 - [How is a cache recovered?](#how-is-a-cache-recovered)
 - [How is cache storage managed safely?](#how-is-cache-storage-managed-safely)
 
@@ -181,15 +182,54 @@ See [consumer failures and policy](../../08-reference/proxy-cache.md#consumer-ve
 and [APT diagnostics](apt-refresh.md). The cache has one active VIP owner, not active-active
 load balancing; peers have independent cache data.
 
+## Operating without Tier 2
+
+When the proxy is unavailable or suspected of compromise, hold new acquisition through it.
+Keep the affected route withdrawn under the incident owner’s authority. Record the last
+accepted revision and the affected clients before deciding whether any restore is needed.
+
+[![Operating with intake withheld, checking service independence, acquisition, retained inputs and re-entry](../../../architecture/generated/software-intake/SoftwareIntakeContinuity.svg)](../../../architecture/generated/software-intake/SoftwareIntakeContinuity.svg)
+
+*The four branches answer different questions. Lower tiers continue using their existing
+state. Acquisition waits, restoration needs independent material, and the rebuilt route
+must pass admission and refusal checks before use.*
+In SkyView, open [SoftwareIntakeFunctionalArchitecture.sysml](../../../architecture/model/software-intake/SoftwareIntakeFunctionalArchitecture.sysml)
+and select **Software Intake | Operating without Tier 2**.
+
+| Decision | Check | If the check fails |
+| --- | --- | --- |
+| Can commissioned services continue? | Review normal use, startup and authorized administration for each service. Include DNS, clock, credentials, state, images and tools. Tier 0 must work without both higher tiers. Tier 1 must work without Tier 2. | Record the required call and its provider. Keep the affected independence claim open and use the owning recovery procedure. |
+| Can a client use an existing version? | Check the pinned version, approved source, receipt, actual bytes and publisher evidence under the consumer’s current policy. | Hold the change. Never turn off verification or permit direct egress to complete a download. |
+| Does restoration need software? | The approved tier writer checks the complete required list against the independent copy. Match each target, revision and digest to separately accepted records. Verify tools and trust independently. | Stop the affected restore before use. A cache hit or a live Tier 1 reader cannot qualify a Tier 0 recovery set. |
+| Can acquisition resume? | Reconcile the authorized build, [both guests and the VIP](../../engineering/software-intake-readback.md), client TLS and artifact checks. Confirm an admitted request, a denied request for warm content and independent denial of direct egress. | Keep the route withheld and record the failing boundary. A responding listener alone is insufficient. |
+
+Use the [verified publication procedure](verified-publication.md) for Tier 1. For a restore,
+follow [platform recovery](../06-resilience/recovery/platform.md#4-recover-the-early-prerequisites).
+The [offline preparation guide](../../03-deployment/foundation/bootstrap/step-3e-bootstrap-offline.md#6-verify-the-transferred-bundle)
+covers matching tools and archive checks. Existing site state, keys and credentials require
+their own recovery set. Preserve them under their original authority.
+
+Record the service, accepted probe, window, observed calls, result and evidence revision for
+each path. A normal read cannot establish restart or recovery. Perform disruptive checks
+only in a separately authorized isolated exercise. See the
+[verification cases](../../../architecture/model/software-intake/SoftwareIntakeVerificationCases.sysml).
+
 ## How is a cache recovered?
 
-1. Identify the failed host and confirm the remaining owner and consumer access. Preserve logs and
+Use the [restoration plan and SLA](../06-resilience/recovery/README.md#plan-for-every-failure).
+Record the start event, return of approved client traffic and return of the selected protection.
+For loss of a physical host, start with [host recovery](../06-resilience/recovery/host.md).
+
+1. Identify the failed VM. In a redundant deployment verify exactly one surviving VIP owner,
+   an approved cold retrieval and denial of a disallowed request. A standalone cache has
+   no peer. Record the outage and retain the same VIP for its return. Preserve logs and
    inputs; do not silently switch consumers to direct WAN. Use independent recovery supply if needed.
 2. Restore or rebuild the failed VM using the [VM recovery runbook](../06-resilience/recovery/virtual-machines.md)
    and the retained Tier 2 inputs and state. Cache objects are rebuildable; peers do not replicate them.
    For an unexpected disk or identity, stop and investigate using the storage checks below.
-3. Reconcile the restored configuration, then repeat service and consumer validation. Test failover
-   during an appropriate window; record the results. A warm cache or successful proxy request alone
+3. Reconcile the restored configuration, then repeat service and consumer validation. Check the
+   selected member set and one VIP owner. Only test takeover with peers and separate authorization.
+   Record both SLA results. A warm cache or successful proxy request alone
    does not establish retained offline supply or package approval.
 
 ## How is cache storage managed safely?

@@ -18,7 +18,7 @@ Run repository scripts from this root; paths below are repository-relative.
 
 [![Dedicated Vault VM on the Cryptographic services network](../../../architecture/generated/control-services/VaultDedicatedVm.svg)](../../../architecture/generated/control-services/VaultDedicatedVm.svg)
 
-**Design view:** Authorized operators verify the Vault TLS endpoint before initializing or unsealing the dedicated Tier 0 VM. Vault stores its starter Raft state on the VM's local system disk. Proxmox and the Cryptographic services network are shared providers. Unseal shares and recovery copies stay under independent custody. In SkyView, open [VaultServerDeploymentProfiles.sysml](../../../architecture/models/control-services/VaultServerDeploymentProfiles.sysml) and select **Vault | Dedicated VM runtime**.
+**Design view:** Authorized operators verify the Vault TLS endpoint before initializing or unsealing the dedicated Tier 0 VM. Vault stores its starter Raft state on the VM's local system disk. Proxmox and the Cryptographic services network are shared providers. Unseal shares and recovery copies stay under independent custody. In SkyView, open [VaultServerDeploymentProfiles.sysml](../../../architecture/model/control-services/VaultServerDeploymentProfiles.sysml) and select **Vault | Dedicated VM runtime**.
 
 <a id="reference-expected-outcome-dedicated-vault-runtime"></a>
 
@@ -63,7 +63,7 @@ unseal it using independently retained recovery material.*
 Tier 0 [VM inputs](../../../tier-0/terraform/deployments/vault/terraform.tfvars.example)
 and [Vault recipe](../../../tier-0/ansible/playbooks/deployment/vault-vm.yml).
 Initialization, unseal and independent share custody are manual operations after installation.
-The [Stage 06 server deployment model](../../../architecture/models/control-services/VaultServerDeploymentProfiles.sysml) follows the VM alternative from the existing Secrets
+The [Stage 06 server deployment model](../../../architecture/model/control-services/VaultServerDeploymentProfiles.sysml) follows the VM alternative from the existing Secrets
 responsibility to its Proxmox guest and local Raft disk.
 The [seal architecture](../../08-reference/capabilities/08-cryptography/06-vault-seal.md#seal-placement)
 shows the shared separation between service state and startup custody.

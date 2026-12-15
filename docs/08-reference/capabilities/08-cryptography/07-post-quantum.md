@@ -43,7 +43,7 @@ That is a scoped transport property, rather than a fully PQ certificate hierarch
 **Design view:** Each hop records its own endpoints and negotiated result. The public listener and
 the approved origin also have separate certificate-chain evidence. This review follows existing
 public edge connections and keeps all future profile choices and site results open.
-In SkyView, open [PublishedTlsQualification.sysml](../../../../architecture/models/service-access/PublishedTlsQualification.sysml)
+In SkyView, open [PublishedTlsQualification.sysml](../../../../architecture/model/service-access/PublishedTlsQualification.sysml)
 and select **Public edge | Qualify both TLS hops and signature paths**.
 
 ## Contents

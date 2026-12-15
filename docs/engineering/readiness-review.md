@@ -40,18 +40,18 @@ The links locate the actual semantics; this review does not duplicate their obli
 
 | Prior gap | Current native owner | Closure and remaining limit |
 | --- | --- | --- |
-| Operating purpose was only an engineering-project objective | [HomelabConcept](../../architecture/models/HomelabConcept.sysml) | Separate operating purpose, needs and objectives connect to existing operating/recovery guardrails. The project's engineering objective remains separate; no performance targets or new stakeholder population are invented. |
-| Authorized change and state custody lacked connected workflows | [Change scenarios](../../architecture/models/change-management/HomelabChangeUseCases.sysml), [functions](../../architecture/models/change-management/HomelabChangeFunctionalArchitecture.sysml), [system guardrails](../../architecture/models/HomelabSystemSpecification.sysml) | Capacity, platform-baseline publication, consumer maintenance and release now have typed proposals/decisions, admission/refusal, accepted-state and recovery handoffs. Existing authority/security boundaries and original state ownership remain controlling; no new controller is selected. |
-| Runtime/provider relationships were mostly prose | [Capability architecture](../../architecture/models/HomelabCapabilityArchitecture.sysml), [runtime contracts](../../architecture/models/trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml) | Only IdP, Inventory and Secrets are allocated to Control KaaS. Directory/issuer have dedicated VM execution references; logging/health remain outside the observed cluster. These are intended runtime boundaries, not guest counts or independent physical failure domains. |
-| Signed public objects lacked a distinct publication contract | [Trust/evidence contracts](../../architecture/models/trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml), [typed custody handoff](../../architecture/models/HomelabLogicalArchitecture.sysml) | Existing Trust now separates publication from signing and preserves public-object identity/freshness/retrieval responsibilities. The manual offline handoff carries public signed objects, not keys or a new online route. |
-| Protected evidence and compatible recovery were role placeholders | [Trust/evidence contracts](../../architecture/models/trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml), [existing capability usages](../../architecture/models/HomelabCapabilityArchitecture.sysml) | Authenticated submissions, originals/copies, checkpoint interpretation, custody and compatible dataset recovery sets are typed contracts. The asynchronous NAS profile remains an explicit implementation gap against the broader acknowledged-Control-write target. |
+| Operating purpose was only an engineering-project objective | [HomelabConcept](../../architecture/model/HomelabConcept.sysml) | Separate operating purpose, needs and objectives connect to existing operating/recovery guardrails. The project's engineering objective remains separate; no performance targets or new stakeholder population are invented. |
+| Authorized change and state custody lacked connected workflows | [Change scenarios](../../architecture/model/change-management/HomelabChangeUseCases.sysml), [functions](../../architecture/model/change-management/HomelabChangeFunctionalArchitecture.sysml), [system guardrails](../../architecture/model/HomelabSystemSpecification.sysml) | Capacity, platform-baseline publication, consumer maintenance and release now have typed proposals/decisions, admission/refusal, accepted-state and recovery handoffs. Existing authority/security boundaries and original state ownership remain controlling; no new controller is selected. |
+| Runtime/provider relationships were mostly prose | [Capability architecture](../../architecture/model/HomelabCapabilityArchitecture.sysml), [runtime contracts](../../architecture/model/trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml) | Only IdP, Inventory and Secrets are allocated to Control KaaS. Directory/issuer have dedicated VM execution references; logging/health remain outside the observed cluster. These are intended runtime boundaries, not guest counts or independent physical failure domains. |
+| Signed public objects lacked a distinct publication contract | [Trust/evidence contracts](../../architecture/model/trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml), [typed custody handoff](../../architecture/model/HomelabLogicalArchitecture.sysml) | Existing Trust now separates publication from signing and preserves public-object identity/freshness/retrieval responsibilities. The manual offline handoff carries public signed objects, not keys or a new online route. |
+| Protected evidence and compatible recovery were role placeholders | [Trust/evidence contracts](../../architecture/model/trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml), [existing capability usages](../../architecture/model/HomelabCapabilityArchitecture.sysml) | Authenticated submissions, originals/copies, checkpoint interpretation, custody and compatible dataset recovery sets are typed contracts. The asynchronous NAS profile remains an explicit implementation gap against the broader acknowledged-Control-write target. |
 
-[HomelabChangeVerification](../../architecture/models/change-management/HomelabChangeVerification.sysml)
+[HomelabChangeVerification](../../architecture/model/change-management/HomelabChangeVerification.sysml)
 adds four **planned, unexecuted** assessments: `HL-VC-CHANGE-AUTHORITY`, `HL-VC-CHANGE-STATE`,
 `HL-VC-CHANGE-MAINTENANCE` and `HL-VC-CHANGE-RECOVERY`. Native `verify` targets and scenario coverage
 remain distinct; bounded change-state recovery does not claim whole-tier or data-durability coverage.
 
-[HomelabTrustAndEvidenceVerification](../../architecture/models/trust-and-evidence/HomelabTrustAndEvidenceVerification.sysml)
+[HomelabTrustAndEvidenceVerification](../../architecture/model/trust-and-evidence/HomelabTrustAndEvidenceVerification.sysml)
 adds five **planned, unexecuted** contract assessments: `HL-VC-TRUST-PUBLICATION`,
 `HL-VC-PROTECTED-EVIDENCE`, `HL-VC-EVIDENCE-CHECKPOINT`, `HL-VC-COMPATIBLE-RECOVERY` and
 `HL-VC-TIER0-RUNTIME-SEPARATION`. Their objectives/subjects identify the assessed contracts without
@@ -72,6 +72,83 @@ The pull-request workflow checks visible figure retention and runs the pinned na
 freshness check. Site recovery and commissioning retain their separate verification gates.
 
 ### Current native and figure verification
+
+On 2026-12-15 the pinned native parser accepted 91 sources with zero project or
+library findings for `d90dff9e63a68e97b0ee9296c7b0c63ea84982feaee59e2749525e6fd78262fe`.
+The selected evaluator resolved both intake references to `HL-PLATFORM-MANAGED-LINUX`.
+The cache and publication OS each inherit the same agent declaration. Each guest owns
+its own running instance. Both profiles now inherit the full-clone setting from Platform,
+leaving nine directly declared features shared by the two cache usages.
+
+The [mutation tests](../../tests/test_selected_configuration_assessment.py) rejected a
+different template of the same type, a copied agent, a linked clone and a member-local
+feature. Review the [profile and consumers](implementation-binding.md#reusable-vm-templates)
+against each tier's effective plan. Site approval, running agents, disk independence,
+drift and time to readiness require [separate evidence](verification.md#reusable-vm-templates).
+The [SkyView endpoint issue](skyview-backlog-handover.md#beta2-development-check-for-inherited-template-and-guest-parts)
+still limits connections between inherited devices.
+
+### Previous cache full-clone checks
+
+The pinned native parser accepted 90 files with zero project or library findings for
+`619bdaaf7bf0e6c25685dbba4811b5914c598053b0437e1289e43ac4d58185f6` on 2026-12-15.
+The selected evaluator found the same ten declared features on both `VirtualCacheGuest`
+usages, including the OS, cache I/O, boot disk and full-clone setting. The two
+[solution and deployment views](../03-deployment/stage-01-software-intake/README.md#cache-full-clone-deployment)
+use distinct member paths. [Guest detail](../03-deployment/stage-01-software-intake/README.md#cache-guest-realization)
+draws their local connections once due to the
+[SkyView endpoint limitation](skyview-backlog-handover.md#cache-connections-and-member-count).
+
+The [five cache Terraform tests](../../tests/test_tier_cache_compute.py) passed offline
+with Terraform 1.14.8 and mocked Proxmox 0.106.0 and external 2.4.2 providers. Both
+guests requested full copies of fixture 9101. Removing 9101 from the catalog, selecting
+9102 and adding `cache-3` left `cache-1` and `cache-2` unchanged. Only the new VM
+requested a full copy of 9102. Explicit linked requests at group and
+member level failed validation. The [platform requirement](verification.md#template-changes-and-cache-guests)
+also needs guest-specific evidence of disk independence, restart and service after
+source retirement. Enforcement outside the cache root remains open.
+
+### Previous cache population and loss checks
+
+On 2026-12-15 the pinned native parser accepted all 90 sources with zero findings for
+`d87d4e8a5203f8a2328484d82c1ee0c118468080c1cde8f9ad3a0b04ab5dc9e2`.
+The selected assessment resolved both cache keys and IDs, the member count binding,
+the VM redundancy target and the three-host HA minimum. The
+[new cases](verification.md#vm-and-host-loss) apply the shared VM-loss contract to the
+named cache pair. Every accepted failure requires a
+[restoration plan and SLA](../05-operations/06-resilience/recovery/README.md#plan-for-every-failure).
+Site plans, deadlines, measured return times and other service implementations remain open.
+
+| Selection or check | Expected and observed result | Limit |
+| --- | --- | --- |
+| Native population and timing | All 24 synthetic cases passed. The evaluator resolved one, two and three members. Zero members and a redundant singleton failed eligibility. Three hosts met the HA floor, two did not. Missing plans, missing SLA, unverified milestones and late results failed. | No site targets selected. A two-host remainder does not prove another loss is tolerable. |
+| Terraform and Ansible | The reviewed singleton, reference pair and three-member inputs passed the native eligibility and network checks. The default and expanded examples kept the same resolved guest settings with shared defaults. The role generated no peers for one VM and every other peer for two and three. | Generated inputs and isolated checks only. Native keepalived, real VM loss and service restoration remain untested. |
+| Binding and readback | 17 guest binding and 15 offline plan and observation tests passed. A changed membership, target or observation must be checked against the reviewed selection. | Simulated plans and observations. Physical placement, provider data and actual VIP transfer remain open. |
+| Broader repository checks | VM contract checks encountered 17 roots against a fixed expectation of 16. The VMID check missed the existing `ceremony_sessions` collection. | Both are pre-existing cross-root test gaps. The full generation suite was not completed. |
+
+### Previous intake continuity check
+
+The intake continuity revision follows `5474f3f`. The pinned parser accepted all 90 sources
+with zero findings at `446b523d7750686dbe94d8a30a52dc98a6093195b1865f1629c45b9406713043`.
+The selected three-host configuration passed. The [intake case review](verification.md#software-intake-during-isolation)
+separates the native checks, isolated implementations and open site trials. No service loss was
+induced at a site. See [the readback procedure](software-intake-readback.md) for private plan
+and inventory evidence.
+
+The publisher produced 135 views. The guide check covered 182 captions, all 174 historical
+placements and all 13 System Overall paths. Nine native fixtures passed 114 synthetic cases.
+The 16 new cases cover transitive tier requirements, missing dependency evidence and the
+identity and independent usability of retained software. Scope these results to the tested
+predicates and the recorded fingerprint.
+
+| What changed | Observed in the offline checks | Still needs site evidence |
+| --- | --- | --- |
+| Intake guest networks | The runner, cache pair and publication worker agreed with their six native guest and provider key comparisons. Selecting a different, internally consistent network failed. Generated Terraform resolver outputs and Ansible addresses agreed for four guests. | A real provider plan, any effective overlays, installed VM identities, routes and independent network enforcement. |
+| Cache plan and observation | A synthetic plan and observation joined both guest MACs to provider records, with one VIP owner. Thirteen tests exercised tagged and lookup-based attachment, invalid input and readback. | Placement, time-correlated observations, client reachability and takeover. |
+| Source loss and TLS | Squid 6.10 refused uncached and expired content when the peer refused TCP. Two CONNECT requests reached the loopback origin separately. The client rejected an unknown certificate and an incorrect hostname. | Deployed routes, client package-manager policy, actual publisher validation and bandwidth. |
+| Tier 1 publication | The original retained-version check accepted a mismatched source or quarantined verdict. The revised assertion rejects both. Isolated Ansible and signed-file fixtures tested refusal, an unchanged prior selection, independent verification of a pinned copy and reconciliation after a discovery write reported failure. | Native scanning, repository-specific validation, service-account separation, a commissioned reader and complete restoration. |
+
+### Previous 134-view baseline
 
 On 2026-12-15 the pinned native validator checked 90 files with zero project or library findings.
 The source fingerprint is `16801a1f2fad9606fbc29e7e246e2cc2bd8ae50d963039120903d34e164b3f24`.
@@ -220,16 +297,16 @@ reported errors on parenthesized conditionals in two focused sources; a standalo
 reproduced the diagnostic. The pinned external native check passed the full model. The scoped
 projection inventory is in the refresh evidence.
 
-The 2026-12-06 [change-model follow-up](../../architecture/models/change-management/HomelabChangeFunctionalArchitecture.sysml)
+The 2026-12-06 [change-model follow-up](../../architecture/model/change-management/HomelabChangeFunctionalArchitecture.sysml)
 separates the denied outcome from the newly committed revision delivered to the reconciler. It also
 routes recovered state to the approved executor for the original scope. The
-[planned checks](../../architecture/models/change-management/HomelabChangeVerification.sysml) cover revision
+[planned checks](../../architecture/model/change-management/HomelabChangeVerification.sysml) cover revision
 preservation, absent publication after denial and blocked resumption for a mismatched writer.
 
 The owner accepted the independent receipt boundary for audit-required Control writes on
-2026-12-06. The [requirement and success predicate](../../architecture/models/resilience/HomelabRecoveryRequirements.sysml)
+2026-12-06. The [requirement and success predicate](../../architecture/model/resilience/HomelabRecoveryRequirements.sysml)
 connect the service's durable terminal outcome to its corresponding independent Tier 0 receipt.
-A short wait is acceptable. The [planned case](../../architecture/models/resilience/HomelabRecoveryVerificationCases.sysml)
+A short wait is acceptable. The [planned case](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml)
 covers interruption, lost replies and reconciliation across host loss. Selecting and qualifying
 durable intake, service integration and actual successful-write observations remain open.
 
@@ -355,10 +432,10 @@ The four gaps from the earlier System Overall review have focused native owners:
 
 | Review path | Design closure and open evidence |
 | --- | --- |
-| [Ordinary service access](../../architecture/models/service-access/HomelabServiceAccess.sysml) | The named route, configured identity provider and service-local permission checks share one scenario. The planned case covers successful access and refusal at route, authentication, identity validation and permission boundaries. [Existing access design](../08-reference/capabilities/09-identity/README.md#service-access) |
-| [Artifact distribution](../../architecture/models/software-delivery/HomelabArtifactSupply.sysml) | The registry retains immutable publications and the scoped consumer validates the exact revision selected by the reconciler. The single-instance Harbor installer is observed IaC. Registry HA, accelerated retrieval and site behavior remain open. [Artifact supply design](../08-reference/capabilities/10-delivery/01-artifact-supply.md) |
-| [Telemetry placement](../../architecture/models/HomelabCapabilityArchitecture.sysml) | Central Tier 1 ingestion and analysis are allocated to Services KaaS. Tier-local collection and independent Tier 0 logging and health remain in their owning scopes. [Observability design](../08-reference/capabilities/11-operations/03-observability.md) |
-| [Control write coverage](../../architecture/models/resilience/HomelabControlWriteCoverage.sysml) | Eight reference datasets have an owner, an acknowledgment boundary and a planned host-loss observation. The accepted audit receipt design closes the success-boundary decision. The existing asynchronous logging profile and service integration still need implementation and qualification under the zero-loss target. [Data and recovery design](../08-reference/capabilities/03-reference-platform.md#data-and-recovery) |
+| [Ordinary service access](../../architecture/model/service-access/HomelabServiceAccess.sysml) | The named route, configured identity provider and service-local permission checks share one scenario. The planned case covers successful access and refusal at route, authentication, identity validation and permission boundaries. [Existing access design](../08-reference/capabilities/09-identity/README.md#service-access) |
+| [Artifact distribution](../../architecture/model/software-delivery/HomelabArtifactSupply.sysml) | The registry retains immutable publications and the scoped consumer validates the exact revision selected by the reconciler. The single-instance Harbor installer is observed IaC. Registry HA, accelerated retrieval and site behavior remain open. [Artifact supply design](../08-reference/capabilities/10-delivery/01-artifact-supply.md) |
+| [Telemetry placement](../../architecture/model/HomelabCapabilityArchitecture.sysml) | Central Tier 1 ingestion and analysis are allocated to Services KaaS. Tier-local collection and independent Tier 0 logging and health remain in their owning scopes. [Observability design](../08-reference/capabilities/11-operations/03-observability.md) |
+| [Control write coverage](../../architecture/model/resilience/HomelabControlWriteCoverage.sysml) | Eight reference datasets have an owner, an acknowledgment boundary and a planned host-loss observation. The accepted audit receipt design closes the success-boundary decision. The existing asynchronous logging profile and service integration still need implementation and qualification under the zero-loss target. [Data and recovery design](../08-reference/capabilities/03-reference-platform.md#data-and-recovery) |
 
 The adoption commit covers the native model, published views, supporting references and retirement
 of the former architecture tooling. It keeps the deployment reference-link fixes. The preserved

@@ -33,12 +33,12 @@ SSH endpoint for that session. The provider interfaces use `cryptography`, and e
 only its assigned USB token on the corresponding physical host. These paths do not grant network
 permission, send requests to both endpoints, or automatically replay an interrupted operation.
 Offline custody retains the original-key backup and approved public-key record separately.
-In SkyView, open [HomelabHsmAccess.sysml](../../../../architecture/models/trust/HomelabHsmAccess.sysml)
+In SkyView, open [HomelabHsmAccess.sysml](../../../../architecture/model/trust/HomelabHsmAccess.sysml)
 and select **Trust | Restricted PKCS#11 provider endpoints**.
 
 </details>
 
-[Native PKCS#11 access model](../../../../architecture/models/trust/HomelabHsmAccess.sysml) ·
+[Native PKCS#11 access model](../../../../architecture/model/trust/HomelabHsmAccess.sysml) ·
 [provider placement reference](../../../08-reference/diagrams/pkcs11-provider-placement.svg)
 
 ## Contents

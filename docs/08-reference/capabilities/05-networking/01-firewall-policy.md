@@ -26,7 +26,7 @@ protocol, and listener, following default-deny guidance. [1]
 
 ## Connected-zone matrix
 
-The [native network admission contract](../../../../architecture/models/platform/HomelabNetworkPolicy.sysml)
+The [native network admission contract](../../../../architecture/model/platform/HomelabNetworkPolicy.sysml)
 owns the exact default-deny rule. The matrix and figure below guide zone-by-zone review; the
 [Shared Platform view](../../../../architecture/generated/platform/SharedPlatformProviders.svg)
 locates logical transport and network enforcement as separate roles.

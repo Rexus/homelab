@@ -73,7 +73,7 @@ Tier 0 retains separate control-service delivery and infrastructure authority; t
 [![Scoped release acceptance and delivery of the exact approved OCI digest](../../../../architecture/generated/software-delivery/ApprovedArtifactDelivery.svg)](../../../../architecture/generated/software-delivery/ApprovedArtifactDelivery.svg)
 
 *Figure: Scoped publication and release approval precede target-owned reconciliation and retrieval by exact digest.*
-In SkyView, open [HomelabArtifactSupply.sysml](../../../../architecture/models/software-delivery/HomelabArtifactSupply.sysml)
+In SkyView, open [HomelabArtifactSupply.sysml](../../../../architecture/model/software-delivery/HomelabArtifactSupply.sysml)
 and select **Software Delivery | Approval and exact OCI pull**.
 
 </details>
@@ -195,5 +195,5 @@ roles to the chosen products, their configuration and verification limits.
 
 *Figure: Independent Tier 1 Flux consumes the accepted desired state. Spinnaker requests promotion and
 the scoped writer advances the application revision.*
-In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../../architecture/models/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
+In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../../architecture/model/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
 and select **Tier 1 Delivery | Flux and Spinnaker authority**.

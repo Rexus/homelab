@@ -7,7 +7,7 @@ administration or offline root work. Keep those sessions separate from bootstrap
 
 [![Ceremony image preparation, local administration and offline root custody](../../../../architecture/generated/trust/CeremonyEnvironmentReference.svg)](../../../../architecture/generated/trust/CeremonyEnvironmentReference.svg)
 
-**Design view:** `boot-1` provisions the connected public image builder. The reviewed ISO and its build records supply the tools for separate local HSM administration and offline ORCA sessions. The HSM and its independent recovery material remain separate from ORCA's encrypted working volume, public transfer medium and encrypted backup. In SkyView, open [CeremonyEnvironmentReference.sysml](../../../../architecture/models/trust/ceremony/CeremonyEnvironmentReference.sysml) and select **Trust | Ceremony environment and custody**.
+**Design view:** `boot-1` provisions the connected public image builder. The reviewed ISO and its build records supply the tools for separate local HSM administration and offline ORCA sessions. The HSM and its independent recovery material remain separate from ORCA's encrypted working volume, public transfer medium and encrypted backup. In SkyView, open [CeremonyEnvironmentReference.sysml](../../../../architecture/model/trust/ceremony/CeremonyEnvironmentReference.sysml) and select **Trust | Ceremony environment and custody**.
 
 
 ![Public image preparation, device administration and separate offline root custody](../../../08-reference/diagrams/ceremony-environment.svg)
@@ -67,7 +67,7 @@ The root private key stays in custody; public certificates and signed CRLs are r
 [![Separate custody for volume unlock, original encrypted root key and original-state recovery](../../../../architecture/generated/trust/OrcaOriginalStateCustody.svg)](../../../../architecture/generated/trust/OrcaOriginalStateCustody.svg)
 
 **Design view:** *Figure: The local credentials open the LUKS2 working volume. clca/OpenSSL then needs the separate root-key passphrase. A private age identity is held separately from the retained archive and opens it only in isolated recovery. The recovery copy retains the original encrypted PEM and still requires its root-key passphrase. A public age recipient can be included in the kit.*
-In SkyView, open [HomelabOfflineCertificateAuthority.sysml](../../../../architecture/models/trust/HomelabOfflineCertificateAuthority.sysml)
+In SkyView, open [HomelabOfflineCertificateAuthority.sysml](../../../../architecture/model/trust/HomelabOfflineCertificateAuthority.sysml)
 and select **Trust | ORCA original-state custody**.
 
 ![Disk unlock, root signing authorization and independent backup recovery](../../../08-reference/diagrams/orca-key-custody.svg)

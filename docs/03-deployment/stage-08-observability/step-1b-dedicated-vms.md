@@ -82,7 +82,7 @@ guest and one search guest. `pve03` receives the third search guest. The Tier 1 
 use the observability network and their own local disks on the Tier 0-operated platform.
 The [VM runtime and diagnostics view](../../../architecture/generated/trust-and-evidence/ObservabilityDedicatedVms.svg)
 shows the Netdata parents and children on these same guests.
-In SkyView, open [ObservabilityInitialPlacementReference.sysml](../../../architecture/models/trust-and-evidence/ObservabilityInitialPlacementReference.sysml)
+In SkyView, open [ObservabilityInitialPlacementReference.sysml](../../../architecture/model/trust-and-evidence/ObservabilityInitialPlacementReference.sysml)
 and select **Observability | Dedicated VM initial placement**.
 
 The supported guest platforms

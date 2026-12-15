@@ -22,11 +22,12 @@ SCRIPTS = Path(__file__).resolve().parents[1] / 'scripts/skyview'
 
 def load_workflow():
     # Import the real publication transaction without loading any native/evaluator adapter.
-    dependency = ModuleType('check_configurations')
+    dependency = ModuleType('selected_configurations')
+    dependency.MODEL_ROOT = SCRIPTS.parents[1] / 'architecture/model'
     dependency.assess_selected = None
     spec = importlib.util.spec_from_file_location('publication_transaction_under_test', SCRIPTS / 'workflow.py')
     module = importlib.util.module_from_spec(spec)
-    with patch.dict(sys.modules, {'check_configurations': dependency}):
+    with patch.dict(sys.modules, {'selected_configurations': dependency}):
         spec.loader.exec_module(module)
     return module
 
@@ -57,9 +58,9 @@ class PublicationTransaction(unittest.TestCase):
             reader_asset.parent.mkdir(parents=True, exist_ok=True)
             reader_asset.write_bytes(relative.encode())
         (self.root / "docs/local-notes.md").write_text("Untracked local notes")
-        models = self.root / 'architecture/models'
+        models = self.root / 'architecture/model'
         here = self.root / 'scripts/skyview'
-        here.mkdir(parents=True)
+        here.mkdir(parents=True, exist_ok=True)
         for name in ('workflow.py', 'check_configurations.py', 'selected_configurations.py', 'InspectConfiguration.java'):
             shutil.copyfile(SCRIPTS / name, here / name)
 
@@ -97,10 +98,8 @@ class PublicationTransaction(unittest.TestCase):
             'license': {'localPath': license_path.relative_to(self.root).as_posix(),
                         'sha256': hashlib.sha256(license_path.read_bytes()).hexdigest()}}))
         work = self.root / '.tmp/skyview'
-        (self.root / "tests/fixtures/ControlAuditReceiptProbe.sysml").write_text("package ReceiptFixture;\n")
-        (self.root / "tests/fixtures/VaultTransitStartupProbe.sysml").write_text("package TransitFixture;\n")
-        (self.root / "tests/fixtures/VmidAllocationFormatProbe.sysml").write_text("package VmidFixture;\n")
-        (self.root / "tests/fixtures/SoftwareIssuerIdentityProbe.sysml").write_text("package IssuerFixture;\n")
+        for name, _, _ in self.workflow.NATIVE_PROBES.values():
+            (self.root / f"tests/fixtures/{name}.sysml").write_text(f"package {name};\n")
         output = self.root / 'architecture/generated'
         work.mkdir(parents=True)
         output.mkdir(parents=True)
@@ -113,7 +112,7 @@ class PublicationTransaction(unittest.TestCase):
         self.published_before = {path: path.read_bytes()
                                  for path in (*output.rglob('*'), self.bundle) if path.is_file()}
         paths = {
-            'ROOT': self.root, 'HERE': here, 'MODELS': models, 'RENDER_SOURCE': self.render_source,
+            'ROOT': self.root, 'HERE': here, 'MODEL_ROOT': models, 'RENDER_SOURCE': self.render_source,
             'PLACEMENT_SOURCE': placement_source, 'CONFIGURATION_SOURCE': configuration_source,
             'WORK': work, 'OUTPUT': output, 'CONFIG': self.layout, 'PLACEMENT_CONFIG': placement,
             'CONFIGURATION_CONFIG': configuration, 'LOCK': lock,
@@ -150,16 +149,11 @@ class PublicationTransaction(unittest.TestCase):
             return ''
 
         with patch.object(self.workflow, 'validate', side_effect=validate), \
-             patch.object(self.workflow, 'assess_selected', return_value={'status': assessment}), \
+             patch.object(self.workflow, 'assess_selected', return_value={
+                 'status': assessment, 'placementConsistency': {'cacheMemberIds': sorted(self.workflow.CACHE_GUESTS)}}), \
              patch.object(self.workflow, 'assess_containment', return_value={'status': 'passed'}), \
-             patch.object(self.workflow, 'assess_trust_chain', return_value={'status': 'passed'}), \
-             patch.object(self.workflow, 'assess_boot_protection', return_value={'status': 'passed'}), \
-             patch.object(self.workflow, 'assess_ceph_host_media', return_value={'status': 'passed'}), \
-             patch.object(self.workflow, 'assess_proxmox_ha', return_value={'status': 'passed'}), \
-             patch.object(self.workflow, 'assess_control_audit_receipt', return_value={'status': 'passed'}), \
-             patch.object(self.workflow, 'assess_vault_transit_startup', return_value={'status': 'passed'}), \
-             patch.object(self.workflow, 'assess_vmid_allocation_format', return_value={'status': 'passed'}), \
-             patch.object(self.workflow, 'assess_software_issuer_identity', return_value={'status': 'passed'}), \
+             patch.object(self.workflow, 'assess_native_probes',
+                          return_value={key: {'status': 'passed'} for key in self.workflow.NATIVE_PROBES}), \
              patch.object(self.workflow, 'invoke', side_effect=render) as invocation, \
              patch('sys.stdout', new=io.StringIO()):
             self.workflow.publish(self.args)
@@ -167,6 +161,36 @@ class PublicationTransaction(unittest.TestCase):
 
     def assert_prior_publication_unchanged(self):
         self.assertEqual({path: path.read_bytes() for path in self.published_before}, self.published_before)
+
+    def test_complete_native_masks_and_per_suite_failure(self):
+        adapter = self.root / "Mock.java"
+        adapter.write_bytes(b"fixture")
+        args = argparse.Namespace(adapter=adapter, toolchain=self.root)
+        suites = self.workflow.NATIVE_PROBES
+        outputs = {"value": (1 << len(suites)) - 1, "filesChecked": len(suites) + 1, "diagnostics": []}
+
+        def run(command, **kwargs):
+            files = json.loads(kwargs["input"])["files"]
+            self.assertEqual(len(files), outputs["filesChecked"])
+            for index, (name, count, _) in enumerate(suites.values()):
+                self.assertIn(f"{name}.sysml", files)
+                self.assertIn(f"{name}::Prove() == {(1 << count) - 1} ? {1 << index} else 0",
+                              files["PublicationProbes.sysml"])
+            return subprocess.CompletedProcess(command, 0, json.dumps(outputs), "")
+
+        def evaluate():
+            return self.workflow.assess_native_probes(args, {"adapterSHA256": hashlib.sha256(b"fixture").hexdigest()}, {})
+
+        with patch.object(self.workflow.subprocess, "run", side_effect=run):
+            self.assertEqual(evaluate()["intakeContinuityAssessment"]["casesChecked"], 16)
+            for i, (name, _, _) in enumerate(suites.values()):
+                with self.subTest(missing=name), self.assertRaisesRegex(RuntimeError, name):
+                    outputs["value"] = ((1 << len(suites)) - 1) ^ (1 << i)
+                    evaluate()
+            outputs["value"] = (1 << len(suites)) - 1
+            outputs["diagnostics"] = ["fixture failed to resolve"]
+            with self.assertRaisesRegex(RuntimeError, "incomplete"):
+                evaluate()
 
     def test_svg_with_matched_ids_and_wrong_parent_fails_containment(self):
         view = {"id": "scoped", "nodes": [{"element": "cluster"},
@@ -223,6 +247,7 @@ class PublicationTransaction(unittest.TestCase):
         self.assertEqual(manifest['vaultTransitStartupAssessment']['status'], 'passed')
         self.assertEqual(manifest['vmidAllocationFormatAssessment']['status'], 'passed')
         self.assertEqual(manifest['softwareIssuerIdentityAssessment']['status'], 'passed')
+        self.assertEqual(manifest['intakeContinuityAssessment']['status'], 'passed')
         self.assertNotIn('scripts/skyview/skyview.palette.json', manifest['presentation'])
         with ZipFile(self.bundle) as bundle:
             self.assertEqual(bundle.read(relative), original)
@@ -234,8 +259,8 @@ class PublicationTransaction(unittest.TestCase):
             self.assertEqual(bundle.read(placement_path), placement_source.read_bytes())
             self.assertEqual(bundle.read(placement_sidecar.relative_to(self.root).as_posix()),
                              self.workflow.PLACEMENT_CONFIG.read_bytes())
-            self.assertNotIn("architecture/models/HomelabPlacementViews.sysml", bundle.namelist())
-            self.assertNotIn("architecture/models/.HomelabPlacementViews.views.json", bundle.namelist())
+            self.assertNotIn("architecture/model/HomelabPlacementViews.sysml", bundle.namelist())
+            self.assertNotIn("architecture/model/.HomelabPlacementViews.views.json", bundle.namelist())
             self.assertEqual(bundle.read("docs/guide.md"), b"Working tree guide")
             self.assertEqual(bundle.read("architecture/generated/manifest.json"),
                              (self.root / "architecture/generated/manifest.json").read_bytes())
@@ -252,7 +277,10 @@ class PublicationTransaction(unittest.TestCase):
             self.assertNotIn("docs/local-notes.md", bundle.namelist())
             for relative in self.workflow.REVIEW_READER_FILES:
                 self.assertEqual(bundle.read(relative), relative.encode())
-            self.assertNotIn("models/HomelabProject.sysml", bundle.namelist())
+            self.assertIn("architecture/model/HomelabProject.sysml", bundle.namelist())
+            for name in bundle.namelist():
+                if name.endswith((".sysml", ".kerml")):
+                    self.assertTrue(name.startswith("architecture/model/"), name)
             self.assertNotIn('.skyview.palette.json', bundle.namelist())
             self.assertNotIn('skyview.palette.json', bundle.namelist())
 

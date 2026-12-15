@@ -8,6 +8,7 @@ inventory. It tailors architecture-description practice without claiming ISO 420
 
 - [Scope and status](#scope-and-status)
 - [Structure and names](#structure-and-names)
+- [Trace the connected model](#trace-the-connected-model)
 - [Reusable definitions and baseline configuration](#reusable-definitions-and-baseline-configuration)
 - [Semantics and traceability](#semantics-and-traceability)
 - [Kubernetes API scope and runtime](#kubernetes-api-scope-and-runtime)
@@ -31,9 +32,11 @@ responsibilities. Do not read an allocation across those scopes as evidence of i
 
 ## Structure and names
 
-`architecture/models/HomelabProject.sysml` is the project entry. The five system entry files
+Use **the Homelab model** for the whole system. Call its subdivisions packages, source files
+or views according to their role. `architecture/model/` is the established source directory.
+`architecture/model/HomelabProject.sysml` is the project entry. The five system entry files
 listed in [AGENTS.md](../../AGENTS.md#language-method-and-ownership) form the first navigation level.
-Keep the detailed system-wide concerns beside their related models and cases, such as the Control
+Keep the detailed system-wide concerns beside their related definitions and cases, such as the Control
 write obligation and its assessment in `resilience/`. Keep subsystem material together by owner,
 such as `software-intake/` or `platform/`. Aim for about five files per owner and keep a larger
 coherent group together where useful. Native views live in `views/`, cross-owner configurations
@@ -54,14 +57,48 @@ Use stable short names such as `HL-INTAKE` and `HL-REQ-TIER0-INDEPENDENCE`; pres
 renames. Qualified names and owning contexts still matter: short names alone do not turn usages of
 one definition into the same deployed instance. External tool UUIDs are not architecture identities.
 
+## Trace the connected model
+
+Start at [HomelabProject.sysml](../../architecture/model/HomelabProject.sysml).
+The project's logical context binds to [`context.homelab`](../../architecture/model/HomelabLogicalArchitecture.sysml)
+(`HL-SYSTEM`), the system behind [System Overall](connected-architecture.md#from-system-overall).
+The ownership tree gives each element a home. Shared providers connect different branches.
+
+1. **Find the owner first.** Before adding an element, follow the selected usage, its type and
+   inherited members. Look for an existing provider, contract or definition across packages.
+   Import the names you need or use qualified names. Imports make names visible. The actual
+   typing, binding, connection, allocation or other native relationship explains the design.
+2. **Follow each dependency.** Trace the required inputs of each provider in turn, including
+   provisioning, startup, normal operation, change and recovery where applicable. Stop at an
+   owned source, physical backing or a declared external boundary. Inspect each distinct usage
+   even when several share a type. Reuse an existing path when branches meet.
+3. **Check the return path.** From each changed selection, show how it reaches `HL-SYSTEM`.
+   A chain through intermediate elements is sufficient. For example, trace Squid through
+   the guest OS, cache VM, cache service and Software Intake to Homelab. That path needs
+   no extra dependency from Squid to the system root. Check the meaning of each link
+   separately. An indirect path does not imply a direct allocation or satisfaction claim.
+   Inspect incoming uses across the whole model to find affected consumers, requirements,
+   implementation bindings and verification cases. Preserve the direction of each relationship.
+   Check for a missing link, a local copy or a reference bound to the wrong occurrence.
+   Repair gaps in scope and record any open path at its owner. A package import or diagram
+   link alone cannot close a gap. Leave unused library members and unselected options outside
+   the selected design.
+
+For example, follow `HL-INTAKE` through [`HL-INTAKE-CACHE-REALIZATION`](../../architecture/model/software-intake/solution/SoftwareIntakeProductArchitecture.sysml)
+to `referenceExample`. Both cache VMs use the same guest definition. Their clone source
+and the Tier 1 publication worker's source both bind to [one approved Platform item](../../architecture/model/platform/PlatformGuestTemplates.sysml).
+Follow its publication action to [Shared platform Control](../../architecture/model/change-management/HomelabChangeFunctionalArchitecture.sysml).
+Starting at that item must reveal both consumers and their [verification obligations](verification.md#reusable-vm-templates).
+Checking only the two cache VMs would miss the worker.
+
 ## Reusable definitions and baseline configuration
 
 Generic definitions describe responsibilities, interfaces and admissible structure. Keep the selected
 host/member/disk counts, A/B/C design slots and concrete placements in a separate native baseline
 configuration. Baseline identifiers remain stable references to that accepted selection; they are
 not a reason to embed its topology in a reusable type.
-The current owners are [PlatformConfiguration](../../architecture/models/platform/PlatformConfiguration.sysml)
-for the reusable contract and [ThreeHostBaseline](../../architecture/models/configurations/ThreeHostBaseline.sysml)
+The current owners are [PlatformConfiguration](../../architecture/model/platform/PlatformConfiguration.sysml)
+for the reusable contract and [ThreeHostBaseline](../../architecture/model/configurations/ThreeHostBaseline.sysml)
 for accepted values, named subsets and contextual specialization. Generic logical/product types
 consume those parameters through native collection multiplicities and bindings.
 
@@ -96,6 +133,30 @@ evaluated, record that exact open gate and do not claim configurability is compl
 and provenance with the owning model/evidence record; do not introduce a parallel JSON inventory or
 an implementation-derived expectation merely to make the check pass.
 
+### Failure scope and restoration
+
+Model the failure once at the level where the goal applies. For example, start at
+[`continueAfterVmLoss`](../../architecture/model/HomelabSystemSpecification.sysml).
+The [shared resilience requirements](../../architecture/model/resilience/HomelabRecoveryRequirements.sysml)
+own the failure unit, minimum population and restoration obligations. Each solution adds
+only its own contract and verification. Reuse the same service type for the members in
+a selected deployment. Expand named occurrences when comparing the actual IaC keys,
+attachments, placement or failure paths. Repeating a deployment symbol must not create
+another copy of the member policy.
+
+| Term in Homelab | Design minimum | Check separately |
+| --- | --- | --- |
+| Standalone | One functioning unit | Recovery after loss, with an outage allowed by the SLA. |
+| Redundant | At least two independent units at the specified boundary | Loss of any one from healthy operation leaves a safe path with sufficient capacity. |
+| Highly available host cluster | At least three independent hosts, with at least two after one loss | Verify placement, service survival, quorum, state and the applicable deadlines. |
+
+Classify the selected design and current condition separately. At three hosts a loss can
+leave a two-host population. Withdraw HA at two. Recalculate each service's ability to lose
+another unit using its actual survivor requirement. The size of a quorum never follows the
+number of reachable voters. Two VMs on one host do not provide two host failure domains.
+Record [a restoration plan](../05-operations/06-resilience/recovery/README.md#plan-for-every-failure)
+for every failure, including when a standby took over. The SLA supplies the timing.
+
 ## Semantics and traceability
 
 | Native construct | Meaning in this baseline |
@@ -120,10 +181,33 @@ implementation bindings remain distinct from native composition or physical host
 
 A guest composes its virtual devices and running operating system. The operating system hosts
 service processes. An approved VM template is a provisioning input, and the cloned guest retains
-its own operating-system instance. A NIC attaches to a separately owned network. A virtual disk
+its own operating-system instance. Use a full clone for each template-derived VM. Trace the
+image import, source disk and independent guest boot disk separately. A published successor
+changes the source for new guests. Existing guests require their own authorized changes.
+The [platform requirement and verification case](../../architecture/model/platform/PlatformLogicalArchitecture.sysml)
+apply to each selected guest. A NIC attaches to a separately owned network. A virtual disk
 uses external storage backing through a datastore. Model the service access point and the service
 that publishes or owns it separately when there is a failover decision. Select one proven physical
 owner only when the configuration supplies it.
+
+### Shared template and guest definitions
+
+Use [PlatformGuestTemplates.sysml](../../architecture/model/platform/PlatformGuestTemplates.sysml)
+for the managed Linux profile. `ref item` declares a non-owning usage. A colon gives its
+type and `=` binds it to a particular value. An import makes a name available. None of
+these choices depends on file placement.
+
+```sysml
+ref item 'Approved Linux clone source' : ManagedLinuxTemplate =
+    PlatformGuestTemplates::'Approved managed Linux template';
+```
+
+Define image contents and common defaults on `ManagedLinuxTemplate`. The approved item
+selects that profile. A catalog entry resolves the revision for each deployment. The
+package in the image supplies each guest's own agent. Put common guest services on
+`ManagedLinuxGuestOperatingSystem` and the channel on `ManagedLinuxGuest`. Specialize or
+type a workload with that guest, then refine only its own devices and services. Keep the
+generic OS suitable for guests with different management choices.
 
 ## Kubernetes API scope and runtime
 
@@ -173,7 +257,7 @@ See [Kubernetes Service DNS](https://kubernetes.io/docs/concepts/services-networ
 
 Saved SkyView selections reference the same native identities. Use native parts for containment.
 A VM owns its OS, NIC and disks. The guest OS owns its services. Each network belongs to one
-[network zone](../../architecture/models/platform/networking/PlatformNetworkArchitecture.sysml).
+[network zone](../../architecture/model/platform/networking/PlatformNetworkArchitecture.sysml).
 The gateway owns policy zones. Proxmox can own SDN zones containing VNets. Both refer to the
 network plan. A shared network stays outside the guest and connects at the NIC port.
 Frames can mark tier bands or alternatives and carry no engineering relationship.

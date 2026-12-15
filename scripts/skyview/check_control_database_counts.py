@@ -9,6 +9,7 @@ import yaml
 
 from check_control_plan import (HERE, ROOT, Rejected, checked_selection, current_model_sources, read_json,
                                 require, sha, valid_id)
+from selected_configurations import MODEL_ROOT
 
 
 DATABASES = {
@@ -34,7 +35,8 @@ class ManifestLoader(yaml.SafeLoader):
 def selected_database_counts(receipt, sources, lock):
     selection = checked_selection(receipt, sources, lock)
     if "configurationAssessment" in receipt:
-        require(receipt.get("sources") == {"architecture/models/" + path: digest for path, digest in sources.items()}
+        native_root = MODEL_ROOT.relative_to(ROOT)
+        require(receipt.get("sources") == {(native_root / path).as_posix(): digest for path, digest in sources.items()}
                 and receipt["nativeValidation"].get("filesChecked") == len(sources),
                 "native-publication-source-mismatch")
     for filename, key in (("selected_configurations.py", "driverSHA256"),

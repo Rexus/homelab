@@ -9,13 +9,13 @@ class FoundationDocumentation(TierRepositoryTestCase):
         repository = self.root / 'verify-architecture'
         manual = repository / 'docs/auto-docs'
         # A newly added contract/case must reach the generated manual unchanged too.
-        for source in (UPSTREAM / 'architecture/models').rglob('*.sysml'):
+        for source in (UPSTREAM / 'architecture/model').rglob('*.sysml'):
             relative = source.relative_to(UPSTREAM)
             self.assertEqual((manual / relative).read_bytes(), source.read_bytes())
-        for relative in ('architecture/models/HomelabProject.sysml',
-                         'architecture/models/views/HomelabPlacementViews.sysml',
-                         'architecture/models/configurations/ThreeHostBaseline.sysml',
-                         'architecture/models/platform/PlatformConfiguration.sysml',
+        for relative in ('architecture/model/HomelabProject.sysml',
+                         'architecture/model/views/HomelabPlacementViews.sysml',
+                         'architecture/model/configurations/ThreeHostBaseline.sysml',
+                         'architecture/model/platform/PlatformConfiguration.sysml',
                          'architecture/generated/HomelabSystemOverall.svg',
                          'architecture/generated/HomelabSystemContext.svg',
                          'architecture/generated/HomelabThreeHostPlacement.svg',
@@ -40,7 +40,7 @@ class FoundationDocumentation(TierRepositoryTestCase):
                          (UPSTREAM / configuration_layout).read_bytes())
         compatibility = (manual / 'third-party/sysmod/Compatibility.md').read_text()
         self.assertIn('UPSTREAM REFERENCE — DO NOT EDIT', compatibility)
-        self.assertFalse((manual / 'architecture/models/HomelabSystemDesign.sysml').exists())
+        self.assertFalse((manual / 'architecture/model/HomelabSystemDesign.sysml').exists())
         self.assertFalse((manual / 'artifacts/architecture/catalog.json').exists())
         self.assertTrue((manual / '08-reference/capabilities/README.md').is_file())
         self.assertFalse((manual / '01-architecture').exists())

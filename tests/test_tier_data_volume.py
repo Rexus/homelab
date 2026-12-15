@@ -39,7 +39,10 @@ class DataVolumeOwnership(TierRepositoryTestCase):
                     values = hcl2.loads(example.read_text(), serialization_options=hcl2.SerializationOptions(
                         strip_string_quotes=True, with_comments=False))
                     for guest, settings in values.get('vm_instances', {}).items():
-                        for disk in settings.get('extra_disks', []):
+                        disks = settings.get('extra_disks')
+                        if disks is None:
+                            disks = values.get('cache_vm_defaults', {}).get('extra_disks')
+                        for disk in disks or []:
                             key = (tier, example.parent.name)
                             self.assertIn(key, bindings, f'Add a service-device correspondence for {example}: {guest}')
                             inputs, field = bindings[key]

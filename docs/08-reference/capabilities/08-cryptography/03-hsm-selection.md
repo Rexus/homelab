@@ -69,7 +69,7 @@ hardware isolation. [1]
 the local provider on Debian and retains its original signing token on the separate
 scsi1 data disk. Recovery needs the stopped full-VM archive and independently held
 PINs. The encrypted PEM profile keeps its own original key and recovery path.
-In SkyView, open [SoftwareIssuerKeyRealization.sysml](../../../../architecture/models/trust/SoftwareIssuerKeyRealization.sysml)
+In SkyView, open [SoftwareIssuerKeyRealization.sysml](../../../../architecture/model/trust/SoftwareIssuerKeyRealization.sysml)
 and select **Trust | Software issuer key custody**.
 The [issuer placement view](../../../../architecture/generated/trust/HomelabIssuerProductArchitecture.svg) shows the actual VM, OS and disk containment.
 
@@ -121,7 +121,7 @@ PKCS#11 provider inside ca-1. Proxmox connects the one approved physical USB tok
 the selected node. Independent custody preserves both the original device key recovery
 material and the issuer's application state. Losing the node or device interrupts this path
 until recovery is complete.
-In SkyView, open [LocalUsbIssuerRealization.sysml](../../../../architecture/models/trust/LocalUsbIssuerRealization.sysml)
+In SkyView, open [LocalUsbIssuerRealization.sysml](../../../../architecture/model/trust/LocalUsbIssuerRealization.sysml)
 and select **Trust | Single local USB issuer**.
 
 ### C: Replicated USB gateways
@@ -186,7 +186,7 @@ to hsm-1 and hsm-2. Each provider uses its own locally attached token on its sel
 Proxmox host. Independent custody retains original-key and wrapping material. Use of an
 alternate endpoint depends on qualification of the exact consumer, accepted key and
 surviving capacity.
-In SkyView, open [HomelabHsmAccess.sysml](../../../../architecture/models/trust/HomelabHsmAccess.sysml)
+In SkyView, open [HomelabHsmAccess.sysml](../../../../architecture/model/trust/HomelabHsmAccess.sysml)
 and select **Trust | USB provider members and recovery**.
 
 ### D: Network HSM

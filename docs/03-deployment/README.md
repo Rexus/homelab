@@ -21,9 +21,9 @@ for supported Secure Boot/vTPM choices, later capacity changes and updates.
 **Workflow:** Follow the numbered stages across the top row, back across the next row and on
 to Lab environments. Each stage hands a usable capability to the next. An accepted existing service
 can satisfy a prerequisite. The [IaC capability map](#iac-capability-map) links the implementation
-and the [native commissioning path](../../architecture/models/deployment/HomelabDeploymentLifecycle.sysml)
+and the [native commissioning path](../../architecture/model/deployment/HomelabDeploymentLifecycle.sysml)
 records this installation order.
-In SkyView, open [HomelabDeploymentLifecycle.sysml](../../architecture/models/deployment/HomelabDeploymentLifecycle.sysml)
+In SkyView, open [HomelabDeploymentLifecycle.sysml](../../architecture/model/deployment/HomelabDeploymentLifecycle.sysml)
 and select **Deployment | Reference installation order**.
 
 Verify the unnumbered [foundation prerequisites](foundation/README.md), then choose
@@ -41,7 +41,7 @@ a Tier 1 verification and publication worker. Follow the top row to the right, t
 If a check fails, withhold the new version and preserve the accepted one. The
 [worker](../../tier-1/ansible/roles/software_intake/files/runtime/intake.yml) owns publication.
 The [consumer](../05-operations/02-software-intake/verified-publication.md) checks the selected result.
-In SkyView, open [HomelabDeploymentLifecycle.sysml](../../architecture/models/deployment/HomelabDeploymentLifecycle.sysml)
+In SkyView, open [HomelabDeploymentLifecycle.sysml](../../architecture/model/deployment/HomelabDeploymentLifecycle.sysml)
 and select **Deployment | Return to Software Intake after trust**.
 
 **Before starting:** this is a staged installation with explicit commissioning prerequisites. Read the

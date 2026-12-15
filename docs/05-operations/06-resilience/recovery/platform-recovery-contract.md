@@ -3,7 +3,7 @@
 Use the Tier 1 recovery entry point on an independent Linux bootstrap or execution host.
 The [platform sequence](platform.md#recovery-sequence) shows the dependency order.
 The retained package supplies Git bundles and artifacts. Native backups supply the selected data.
-The [native recovery and approved-writer contract](../../../../architecture/models/change-management/HomelabChangeFunctionalArchitecture.sysml)
+The [native recovery and approved-writer contract](../../../../architecture/model/change-management/HomelabChangeFunctionalArchitecture.sysml)
 owns the resumption guard. Compare the [Control write boundaries](../../../../architecture/generated/resilience/HomelabControlWriteCoverage.svg)
 when validating restored state. Keep the sequence for the operator's recovery order.
 
@@ -38,7 +38,7 @@ selected native datasets and verifies normal service before network cutover. The
 
 *Figure: The approved writer receives the retained recovery set and independently custodied inputs
 before initiating the isolated restore.*
-In SkyView, open [RecoveryAccessArchitecture.sysml](../../../../architecture/models/resilience/RecoveryAccessArchitecture.sysml)
+In SkyView, open [RecoveryAccessArchitecture.sysml](../../../../architecture/model/resilience/RecoveryAccessArchitecture.sysml)
 and select **Recovery | Authorized restore inputs**.
 
 [![The accepted plan, isolated restore, approved tier writer, and checks that gate production networking](../../../../architecture/generated/resilience/PlatformRecoveryCutover.svg)](../../../../architecture/generated/resilience/PlatformRecoveryCutover.svg)
@@ -48,7 +48,7 @@ recovery fences. The selected cluster verifies restored products using current n
 identities and resumes only its approved Git and Flux scope. The runner reconnects selected
 Proxmox interfaces only after operating health and repeated content and access checks pass.
 It then restores the selected guests’ original HA supervision and records the cutover.
-In SkyView, open [PlatformRecoveryCutover.sysml](../../../../architecture/models/resilience/PlatformRecoveryCutover.sysml)
+In SkyView, open [PlatformRecoveryCutover.sysml](../../../../architecture/model/resilience/PlatformRecoveryCutover.sysml)
 and select **Recovery | Verified restore and controlled cutover**.
 
 </details>

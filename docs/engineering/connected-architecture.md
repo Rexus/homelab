@@ -36,27 +36,44 @@ Use the [SkyView link format](../04-development/skyview.md#open-a-saved-diagram-
    shows the service listener, policy proxy and disposable response cache, plus the client and
    approved-source roles. Their links show client connection, dispatch, upstream access and cache I/O.
 2. Start with [retrieval goals and proxy checks](../../architecture/generated/software-intake/SoftwareIntakeUseCaseCoverage.svg).
-   Follow the [retrieval use cases](../../architecture/models/software-intake/SoftwareIntakeUseCases.sysml)
-   and [functional architecture](../../architecture/models/software-intake/SoftwareIntakeFunctionalArchitecture.sysml)
+   Follow the [retrieval use cases](../../architecture/model/software-intake/SoftwareIntakeUseCases.sysml)
+   and [functional architecture](../../architecture/model/software-intake/SoftwareIntakeFunctionalArchitecture.sysml)
    for accepted admission, denied requests, HTTP response reuse and HTTPS CONNECT. The
    [roles and obligations](../../architecture/generated/software-intake/SoftwareIntakeObligations.svg)
-   view and its [requirements](../../architecture/models/software-intake/SoftwareIntakeRequirements.sysml)
+   view and its [requirements](../../architecture/model/software-intake/SoftwareIntakeRequirements.sysml)
    identify the guardrails the service, client or independent recovery path must meet.
-3. [The Stage 1 reference pair](../../architecture/generated/software-intake/solution/SoftwareIntakeControlledProxyPair.svg)
+3. [Cache members and recovery](../../architecture/generated/software-intake/solution/SoftwareIntakeCacheService.svg)
+   connects the reusable guest collection to the common VM-loss scenario and SLA obligation.
+   [The Stage 1 reference pair](../../architecture/generated/software-intake/solution/SoftwareIntakeControlledProxyPair.svg)
    allocates the logical roles to the Cache VIP, Squid and per-guest disks. The
    [deployment guide](../03-deployment/stage-01-software-intake/README.md#figure-1-controlled-proxy-pair)
    identifies the Terraform inputs and Ansible configuration for the selected reference.
 4. Open [cache guest realization](../../architecture/generated/software-intake/solution/SoftwareIntakeCacheGuestRealization.svg)
-   for the actual `cache-1` reference. Continue to the [platform providers](#shared-platform-and-network-attachment) and
+   for the single `VirtualCacheGuest` definition. The [full-clone deployment](../../architecture/generated/software-intake/solution/SoftwareIntakeCacheFullClones.svg)
+   shows its two usages against one approved source. Follow the [Platform profile](../../architecture/generated/platform/ManagedLinuxTemplate.svg)
+   back to [HL-REQ-REUSABLE-TEMPLATES](../../architecture/model/HomelabSystemSpecification.sysml)
+   and [Tier 0 publication](implementation-binding.md#reusable-vm-templates). Trace the
+   approved image to the template disk and each guest's private copy. Follow the same
+   managed OS definition into [the Tier 1 worker](../../architecture/generated/software-intake/solution/VerifiedPublicationGuestRealization.svg).
+   Review [HL-REQ-INDEPENDENT-CLONE](../../architecture/model/platform/PlatformLogicalArchitecture.sysml)
+   against both selected guests, including after a source change. Continue to the
+   [platform providers](#shared-platform-and-network-attachment) and
    [physical backing](#physical-backing). VM provision, guest network attachment, operating-system
    and cache storage have distinct providers. The actual host and datastore are site inputs.
-5. The [verification cases](../../architecture/models/software-intake/SoftwareIntakeVerificationCases.sysml)
+5. The [verification cases](../../architecture/model/software-intake/SoftwareIntakeVerificationCases.sysml)
    identify the independent checks for the accepted obligations. A product allocation alone does
    not establish no-bypass, publisher trust, recovery, or a passing deployment.
    For limited upstream bandwidth, trace `HL-REQ-INTAKE-REUSE` to `HL-VC-INTAKE-HIT` and the
    [two-client test](../../tests/test_tier_cache_policy.py). A second permitted request for the
    same fresh, shareable variant on the same member should cause no further origin fetch.
    When changing Squid policy, recheck admission, denied requests and representation separation.
+6. Follow the [cache and publication VM bindings](implementation-binding.md#software-intake-guest-networks)
+   through the zone, Terraform inputs, Ansible targets and selected interface. Reverse the trace
+   from [provider and guest observations](software-intake-readback.md) for the cache pair.
+7. Walk [operating without Tier 2](../05-operations/02-software-intake/README.md#operating-without-tier-2).
+   Start with `HL-UC-INTAKE-WITHHELD`. Use `HL-VC-INTAKE-WITHHELD` for operating independence
+   and `HL-VC-INTAKE-RECOVERY` for restoration. The Tier 1 reader may still serve pinned
+   versions. Its availability cannot be a prerequisite for Tier 0.
 
 ### Public edge and applications
 
@@ -67,7 +84,7 @@ Use the [SkyView link format](../04-development/skyview.md#open-a-saved-diagram-
 - [Public Edge Reference Deployment](../../architecture/generated/service-access/PublicEdgeReference.svg)
   follows the ingress listener to a selected application route. [Private Lab Application](../../architecture/generated/service-access/PrivateLabApplication.svg)
   covers the internal application and its release and isolation boundaries. The native
-  [access scenario](../../architecture/models/service-access/HomelabServiceAccess.sysml) provides
+  [access scenario](../../architecture/model/service-access/HomelabServiceAccess.sysml) provides
   the authorized and refused outcomes. Follow the [runtime trust path](#boot-cryptography-and-service-trust)
   for peer identity and the Lab role for execution. [Public edge guest backing](../../architecture/generated/service-access/PublicEdgeGuestRealization.svg)
   follows the existing edge member type through HAProxy, Keepalived, the single External edge
@@ -103,12 +120,12 @@ Use the [SkyView link format](../04-development/skyview.md#open-a-saved-diagram-
   owns repeatable host and member counts and resilience constraints.
   [Three-host placement](../../architecture/generated/HomelabThreeHostPlacement.svg) shows the accepted
   A/B/C member placements for **Lab**, **Services** and **Control** on the shared physical platform.
-  The [Talos realization](../../architecture/models/platform/kubernetes/TalosKaasMemberRealization.sysml)
+  The [Talos realization](../../architecture/model/platform/kubernetes/TalosKaasMemberRealization.sysml)
   records each tier's current Terraform input contract, including 1, 3 or 5 control-plane members per
   cluster. Physical host count and the quorum and storage checks belong to the reusable configuration.
   The signed boot image and installer schematic supply the matching guest-agent extension.
   Proxmox separately enables the agent channel for the selected VM.
-  The [Lab and Services starter member mappings](../../architecture/models/platform/kubernetes/TalosKaasMemberRealization.sysml)
+  The [Lab and Services starter member mappings](../../architecture/model/platform/kubernetes/TalosKaasMemberRealization.sysml)
   bind `wctl-1/2/3` and `pctl-1/2/3` to their existing A/B/C member and Proxmox runtime
   slots. Each mapping selects a guest already in its Talos collection. Confirm actual per-root
   placement against the resolved plan and site readback before qualifying host loss.
@@ -131,7 +148,7 @@ Use the [SkyView link format](../04-development/skyview.md#open-a-saved-diagram-
 - The [Control write coverage](../../architecture/generated/resilience/HomelabControlWriteCoverage.svg)
   and [protected receipt](../../architecture/generated/trust-and-evidence/HomelabProtectedEvidenceReceipt.svg)
   describe one-host loss obligations and independent logging. Use the
-  [recovery cases](../../architecture/models/resilience/HomelabRecoveryVerificationCases.sysml)
+  [recovery cases](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml)
   for qualification. The proposed Control storage realization still needs operational evidence.
   The [synthetic receipt probe](verification.md#control-audit-receipt-predicate) exercises the acknowledgment decision.
   [Reference state backing](../../architecture/generated/resilience/HomelabControlStateBacking.svg) maps the API, directory and issuer
@@ -151,7 +168,7 @@ Use the [SkyView link format](../04-development/skyview.md#open-a-saved-diagram-
   [Vault audit delivery and acceptance](../../architecture/generated/control-services/VaultAuditDeliveryAndAcceptance.svg)
   shows where the file audit stays, where stdout is forwarded, and which independent receipt
   a classified write has to wait for. Follow the [Vault acceptance procedure](../03-deployment/stage-06-secrets/procedures/vault-kubernetes.md#audit-and-access-contract)
-  for the configured path and the [Control recovery cases](../../architecture/models/resilience/HomelabRecoveryVerificationCases.sysml)
+  for the configured path and the [Control recovery cases](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml)
   for the planned host-loss and acknowledgment checks.
 
 - [Independent Transit unseal alternative](../../architecture/generated/control-services/VaultTransitUnsealRealization.svg)
@@ -168,7 +185,7 @@ Use the [SkyView link format](../04-development/skyview.md#open-a-saved-diagram-
 
 - [Approval and exact OCI pull](../../architecture/generated/software-delivery/ApprovedArtifactDelivery.svg)
   follows candidate publication, accepted release and target-owned reconciliation. The
-  [delivery integration model](../../architecture/models/software-delivery/HomelabDeliveryIntegration.sysml)
+  [delivery integration model](../../architecture/model/software-delivery/HomelabDeliveryIntegration.sysml)
   describes the release feedback and refusal boundary. Follow
   [Tier 1 delivery authority](../../architecture/generated/software-delivery/TierOneDeliveryAuthority.svg),
   [Harbor placement](../../architecture/generated/software-delivery/HarborRegistryReference.svg), and
@@ -214,14 +231,14 @@ Use the [SkyView link format](../04-development/skyview.md#open-a-saved-diagram-
 
 ### Boot, cryptography and service trust
 
-The [optional native PKCS#11 seal profile](../../architecture/models/control-services/VaultServerDeploymentProfiles.sysml)
+The [optional native PKCS#11 seal profile](../../architecture/model/control-services/VaultServerDeploymentProfiles.sysml)
 identifies the Enterprise runtime, approved seal provider and separate provider and Vault-data recovery
 inputs. Provider access, startup and recovery require qualification before selecting this option.
 
-The [optional trust scopes](../../architecture/models/HomelabLogicalArchitecture.sysml) identify the
-shared Tier 1 application CA and the local Tier 2 lab CA. Their [scope and enrollment controls](../../architecture/models/trust/HomelabCertificateEnrollment.sysml)
+The [optional trust scopes](../../architecture/model/HomelabLogicalArchitecture.sysml) identify the
+shared Tier 1 application CA and the local Tier 2 lab CA. Their [scope and enrollment controls](../../architecture/model/trust/HomelabCertificateEnrollment.sysml)
 require accepted consumer, name, trust-store and custody boundaries before any delegated chain is chosen.
-[Offline root maintenance](../../architecture/models/trust/HomelabOfflineCertificateAuthority.sysml)
+[Offline root maintenance](../../architecture/model/trust/HomelabOfflineCertificateAuthority.sysml)
 traces local CRL renewal and verification, the encrypted backup and matching receipt, then separate
 approval for connected public publication.
 
@@ -244,10 +261,10 @@ certificate enrollment, and routine service use.
   The three bands connect owner-scoped signed boot, runtime trust, optional TPM-enrolled storage,
   and independent recovery with the manual public CA return.
 - Follow [Scoped secret access and independent recovery](../../architecture/generated/trust/ScopedSecretAccessAndRecovery.svg)
-  from **Trust → Secrets**. Open [HomelabSecretAccess.sysml](../../architecture/models/trust/HomelabSecretAccess.sysml)
+  from **Trust → Secrets**. Open [HomelabSecretAccess.sysml](../../architecture/model/trust/HomelabSecretAccess.sysml)
   in SkyView for the scoped request, allow/refuse behavior and planned verification. Follow the selected Vault
   state, independent protected logging and the approved recovery writer through their existing owners.
-- The [boot model](../../architecture/models/platform/PlatformBootIntegrity.sysml) separates image
+- The [boot model](../../architecture/model/platform/PlatformBootIntegrity.sysml) separates image
   admission, firmware verification, guest key release and recovery. The existing
   [boot and key-protection figure](../08-reference/diagrams/boot-integrity-key-protection.svg) shows
   what the focused views need to preserve across these layers.
@@ -261,9 +278,9 @@ certificate enrollment, and routine service use.
   independently qualified public issuer certificate.
 - [Infrastructure issuer placement](../../architecture/generated/trust/HomelabIssuerProductArchitecture.svg) traces
   the selected `ca-1` VM, Debian, OpenXPKI, MariaDB and public endpoint to external platform resources.
-- The [enrollment](../../architecture/models/trust/HomelabCertificateEnrollment.sysml),
-  [runtime trust](../../architecture/models/service-access/HomelabRuntimeTrust.sysml) and
-  [verification contracts](../../architecture/models/trust-and-evidence/HomelabTrustAndEvidenceVerification.sysml)
+- The [enrollment](../../architecture/model/trust/HomelabCertificateEnrollment.sysml),
+  [runtime trust](../../architecture/model/service-access/HomelabRuntimeTrust.sysml) and
+  [verification contracts](../../architecture/model/trust-and-evidence/HomelabTrustAndEvidenceVerification.sysml)
   describe the evidence needed to connect configured trust, issuance and client acceptance.
 
 - [Logging certificate enrollment](../../architecture/generated/trust/LoggingCertificateEnrollment.svg)
@@ -286,9 +303,9 @@ Control writes. Continue to the product placement for VM disks, network and exec
 | Follow | Model and meaning |
 | --- | --- |
 | Responsibility | Trust owns the infrastructure **Certificate issuance** role. That authority approves and issues within its scope and retains its own original state. |
-| Behavior and obligation | [Certificate enrollment](../../architecture/models/trust/HomelabCertificateEnrollment.sysml) describes the client/operator scenario, its workflow, the permitted-request and completion requirement, and the planned verification case. The issuing authority owns policy and completion. Applicable Control writes also need an independent protected logging receipt. The signing action belongs to the accepted key provider. |
-| Selected implementation | The [issuer product model](../../architecture/models/trust/HomelabIssuerProductArchitecture.sysml) allocates the issuing role, policy assessment and workflow commit to **OpenXPKI** inside **Debian** inside **ca-1**. In the [placement view](../../architecture/generated/trust/HomelabIssuerProductArchitecture.svg), follow OpenXPKI to **MariaDB** for state and to the selected key provider. Apache serves approved public objects as a distinct responsibility. |
-| Platform and evidence | The same VM attaches its NIC to the cryptographic-services network and uses Proxmox execution and disk backing. It binds the [platform boot contract](../../architecture/models/platform/PlatformBootIntegrity.sysml) to its own boot boundary and vTPM. The host and datastore are site selections. Boot enforcement and any enrolled unlock require observations. |
+| Behavior and obligation | [Certificate enrollment](../../architecture/model/trust/HomelabCertificateEnrollment.sysml) describes the client/operator scenario, its workflow, the permitted-request and completion requirement, and the planned verification case. The issuing authority owns policy and completion. Applicable Control writes also need an independent protected logging receipt. The signing action belongs to the accepted key provider. |
+| Selected implementation | The [issuer product model](../../architecture/model/trust/HomelabIssuerProductArchitecture.sysml) allocates the issuing role, policy assessment and workflow commit to **OpenXPKI** inside **Debian** inside **ca-1**. In the [placement view](../../architecture/generated/trust/HomelabIssuerProductArchitecture.svg), follow OpenXPKI to **MariaDB** for state and to the selected key provider. Apache serves approved public objects as a distinct responsibility. |
+| Platform and evidence | The same VM attaches its NIC to the cryptographic-services network and uses Proxmox execution and disk backing. It binds the [platform boot contract](../../architecture/model/platform/PlatformBootIntegrity.sysml) to its own boot boundary and vTPM. The host and datastore are site selections. Boot enforcement and any enrolled unlock require observations. |
 
 In the fresh `ca-1` example, the VM owns its vTPM state. The signed boot path checks the
 components against the VM firmware's enrolled trust before startup. A selected encrypted volume
@@ -318,9 +335,9 @@ expose only the details needed at that level.
 
 ### Shared platform and network attachment
 
-Start at [the network plan](../../architecture/models/platform/networking/PlatformNetworkArchitecture.sysml).
+Start at [the network plan](../../architecture/model/platform/networking/PlatformNetworkArchitecture.sysml).
 Each of its four zones owns its network parts. A network can have subnets with a CIDR and an
-optional gateway. The [gateway](../../architecture/models/platform/networking/FoundationNetworkCommissioning.sysml)
+optional gateway. The [gateway](../../architecture/model/platform/networking/FoundationNetworkCommissioning.sysml)
 owns policy zones that reference the same scopes. Only routed Fabric traffic needs the corresponding
 gateway path. Check switching and host-local paths at their own enforcement points.
 For a management change, follow Fabric → Host management → the runner NIC and
@@ -344,11 +361,11 @@ storage purposes to the unselected OVS/RSTP design; commissioning requires indep
 - Open [reference networks by zone](../../architecture/generated/platform/PlatformReferenceNetworkPlan.svg) and
   [selected attachments across tiers](../../architecture/generated/platform/PlatformReferenceNetworkAttachments.svg).
   Follow the [network plan](../02-conventions/network-plan.md) for named networks, zones and
-  implementation choices, then [network admission](../../architecture/models/platform/HomelabNetworkPolicy.sysml)
+  implementation choices, then [network admission](../../architecture/model/platform/HomelabNetworkPolicy.sysml)
   for authorization. Protection zones group networks by exposure. Tier ownership and deployment
   dependencies use a separate axis. A virtual NIC's attachment describes connectivity, while admission
   describes whether a selected communication is allowed.
-  The [platform product model](../../architecture/models/platform/PlatformProductArchitecture.sysml)
+  The [platform product model](../../architecture/model/platform/PlatformProductArchitecture.sysml)
   explains the [tagged bridge and prepared SDN VNet alternatives](../../architecture/generated/platform/ProxmoxGuestAttachmentVariants.svg). In the SDN path the Proxmox zone
   owns the VNet and the VNet presents the shared network. The guest NIC points to the chosen
   attachment. [SDN preparation](../03-deployment/foundation/proxmox/step-1c-sdn.md)
@@ -390,7 +407,7 @@ storage purposes to the unselected OVS/RSTP design; commissioning requires indep
   follows the optional dual-fabric reference from switch port choices and physical NICs to Linux bonds,
   the guest bridge and the Ceph host links. [Foundation networking](../03-deployment/foundation/proxmox/network.md)
   distinguishes the initial trunk, switched and direct-mesh storage choices, and site qualification.
-- [Platform product architecture](../../architecture/models/platform/PlatformProductArchitecture.sysml)
+- [Platform product architecture](../../architecture/model/platform/PlatformProductArchitecture.sysml)
   connects Proxmox compute and storage services to physical equipment.
   [Three-host placement](../../architecture/generated/HomelabThreeHostPlacement.svg) identifies the
   selected cluster slots and physical failure domains. For a guest without a selected physical
@@ -406,7 +423,7 @@ storage purposes to the unselected OVS/RSTP design; commissioning requires indep
   [cutover runbook](../05-operations/01-hosting/change-vmid.md#figure-vmid-cutover)
   owns the implementation steps and rollback.
 
-- [Availability scenarios](../../architecture/models/resilience/PlatformAvailabilityScenarios.sysml)
+- [Availability scenarios](../../architecture/model/resilience/PlatformAvailabilityScenarios.sysml)
   distinguish a live transfer, fenced restart and failover to surviving application members.
   The [availability guide](../08-reference/capabilities/04-hosting/05-availability.md#figure-availability-cases)
   retains the comparative timelines and service-specific acceptance context.
@@ -415,7 +432,7 @@ storage purposes to the unselected OVS/RSTP design; commissioning requires indep
 - [Placement after a host rejoins](../../architecture/generated/resilience/PlatformPostRejoinPlacement.svg) connects resource
   priority and automatic CRS rebalancing to the same eligibility check. The operations
   guide identifies the actual policy and migration readback.
-- [Proxmox HA behavior](../../architecture/models/resilience/ProxmoxHaBehavior.sysml) distinguishes
+- [Proxmox HA behavior](../../architecture/model/resilience/ProxmoxHaBehavior.sysml) distinguishes
   a fenced transfer of an original guest from failed-start retries and planned cluster maintenance.
   The [operations guide](../05-operations/01-hosting/proxmox-ha.md#figure-fenced-recovery) orders the
   evidence for those gates. Control writers and acknowledgment need their separate checks.
@@ -424,9 +441,9 @@ storage purposes to the unselected OVS/RSTP design; commissioning requires indep
 
 ### Independent operations and recovery
 
-The [Control write coverage](../../architecture/models/resilience/HomelabControlWriteCoverage.sysml)
+The [Control write coverage](../../architecture/model/resilience/HomelabControlWriteCoverage.sysml)
 identifies where the live NetBox media path, original Tier 0 IaC state and protected logging
-need qualified success readback. The [planned recovery cases](../../architecture/models/resilience/HomelabRecoveryVerificationCases.sysml)
+need qualified success readback. The [planned recovery cases](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml)
 keep that readback distinct from isolated restore and from the independent audit receipt.
 
 - [Complete host loss](../../architecture/generated/resilience/PlatformCompleteHostLossRecovery.svg) follows independent access,
@@ -445,7 +462,7 @@ keep that readback distinct from isolated restore and from the independent audit
   to the relevant providers and retained resources.
 - Follow the [independent monitor guest](../../architecture/generated/trust-and-evidence/IndependentMonitoringPlacement.svg)
   to the management NIC, its local disk for boot and history, and the optional existing-host path.
-- The [Stage 08 native deployment choice](../../architecture/models/trust-and-evidence/ObservabilityDeploymentProfiles.sysml)
+- The [Stage 08 native deployment choice](../../architecture/model/trust-and-evidence/ObservabilityDeploymentProfiles.sysml)
   selects one central telemetry runtime for each adopted deployment. Both variants take the same Tier 1
   responsibilities and share recovery and original-evidence boundaries. The site records the selected variant
   and its own acceptance evidence.

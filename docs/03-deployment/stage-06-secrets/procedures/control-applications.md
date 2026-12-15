@@ -58,7 +58,7 @@ retain one reconciliation owner per resource.
 
 **Design view:** *The `netbox` namespace contains the cache Service, StatefulSet and its reconciled Pods. The Service
 selects Pod endpoints. The StatefulSet owns the Pod lifecycle and declares the per-Pod data claim.*
-In SkyView, open [ControlWorkloadArchitecture.sysml](../../../../architecture/models/control-services/kubernetes/ControlWorkloadArchitecture.sysml)
+In SkyView, open [ControlWorkloadArchitecture.sysml](../../../../architecture/model/control-services/kubernetes/ControlWorkloadArchitecture.sysml)
 and select **Control | NetBox cache workload**.
 
 [![Control | NetBox network dependencies](../../../../architecture/generated/control-services/kubernetes/ControlNetBoxNetworkDependencies.svg)](../../../../architecture/generated/control-services/kubernetes/ControlNetBoxNetworkDependencies.svg)
@@ -66,7 +66,7 @@ and select **Control | NetBox cache workload**.
 **Design view:** *The private HTTPS hostname routes through the declared Traefik Ingress to the web Service. NetBox
 uses internal DNS, cache TLS and the PostgreSQL writer endpoint. Cilium uses a separate node-local
 Kubernetes API path. Site DNS, routing, ready endpoints and client trust need independent checks.*
-In SkyView, open [ControlWorkloadArchitecture.sysml](../../../../architecture/models/control-services/kubernetes/ControlWorkloadArchitecture.sysml)
+In SkyView, open [ControlWorkloadArchitecture.sysml](../../../../architecture/model/control-services/kubernetes/ControlWorkloadArchitecture.sysml)
 and select **Control | NetBox network dependencies**.
 
 
@@ -76,7 +76,7 @@ and select **Control | NetBox network dependencies**.
 Each cluster uses the instance collection from the selected baseline. One primary and two standbys
 are expected in normal operation. Each instance has its own data claim. The check on the right
 qualifies each cluster's effective class and verifies its claim and actual backing.*
-In SkyView, open [ControlServicesProductArchitecture.sysml](../../../../architecture/models/control-services/ControlServicesProductArchitecture.sysml)
+In SkyView, open [ControlServicesProductArchitecture.sysml](../../../../architecture/model/control-services/ControlServicesProductArchitecture.sysml)
 and select **Control | PostgreSQL databases, instances and claims**.
 
 The detailed claims view below lists the individual references for per-claim readback.
@@ -87,7 +87,7 @@ The detailed claims view below lists the individual references for per-claim rea
 override takes precedence over the application StorageClass. Planned readback checks the class
 selected by each cluster and its actual claims and backing. The proposed Ceph RBD design still
 needs site qualification.
-In SkyView, open [ControlServicesProductArchitecture.sysml](../../../../architecture/models/control-services/ControlServicesProductArchitecture.sysml)
+In SkyView, open [ControlServicesProductArchitecture.sysml](../../../../architecture/model/control-services/ControlServicesProductArchitecture.sysml)
 and select **Control | Database claims and backing**.
 
 Follow the [three-host placement](../../../../architecture/generated/HomelabThreeHostPlacement.svg)

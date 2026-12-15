@@ -22,7 +22,7 @@ are selected capabilities, not consequences of enabling Secure Boot.*
 Dashed arrows point to prerequisites. A selected encrypted volume uses its machine's enrolled TPM
 policy. The service presents its TLS peer evidence to the client. The OpenXPKI ceremony card shows
 the same issuing authority receiving public signed objects via the authorized custodian.*
-In SkyView, open [HomelabLogicalArchitecture.sysml](../../../architecture/models/HomelabLogicalArchitecture.sysml)
+In SkyView, open [HomelabLogicalArchitecture.sysml](../../../architecture/model/HomelabLogicalArchitecture.sysml)
 and select **Trust | Boot integrity, service trust and protected keys**.
 
 **Work from:** the owning tier's original inputs/state and the selected host or guest console.
