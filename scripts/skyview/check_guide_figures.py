@@ -102,6 +102,7 @@ READER_BASELINE = "4eca4a105297b140ae65e7182c4ee39e6463fbce"
 
 FOUNDATION = "docs/deployment/foundation/README.md"
 BOOTSTRAP = "docs/deployment/foundation/bootstrap/README.md"
+PLATFORM = "docs/deployment/foundation/proxmox/README.md"
 FOUNDATION_OVERVIEW = "skyview:foundation/HomelabFoundationReference.svg"
 BOOTSTRAP_OVERVIEW = "skyview:foundation/HomelabBootstrapExecutionRealization.svg"
 
@@ -128,6 +129,7 @@ RETIRED_SOLUTION = "svg:docs/reference/diagrams/legacy-model/SoftwareIntakeSolut
 OPENING_VIEWS = {
     FOUNDATION: (FOUNDATION_OVERVIEW, "foundation-bootstrap-reference"),
     BOOTSTRAP: (BOOTSTRAP_OVERVIEW, "foundation-bootstrap-guest-realization"),
+    PLATFORM: ("skyview:platform/SharedPlatformSolution.svg", "shared-platform-solution"),
     INTAKE_STAGE: (INTAKE_SOLUTION, "controlled-proxy-pair"),
     INTAKE_OPERATIONS: (INTAKE_SOLUTION, "controlled-proxy-pair"),
 }
@@ -139,6 +141,7 @@ READER_PLACEMENTS = {
         "managed-linux-template": ("Step 4:",),
     },
     BOOTSTRAP: {"foundation-bootstrap-guest-realization": ()},
+    PLATFORM: {"shared-platform-solution": ()},
     INTAKE_STAGE: {
         "controlled-proxy-pair": (),
         "cache-full-clones": ("Step 3:", "Cache full-clone deployment"),

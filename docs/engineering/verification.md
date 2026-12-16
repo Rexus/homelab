@@ -9,6 +9,7 @@ claims. This foundation supplies design intent and a verification plan; it does 
 - [Stakeholder validation](#stakeholder-validation)
 - [Current requirement coverage](#current-requirement-coverage)
   - [Foundation handoff](#foundation-handoff)
+  - [Platform guest handoff](#platform-guest-handoff)
   - [Reusable VM templates](#reusable-vm-templates)
   - [Template changes and cache guests](#template-changes-and-cache-guests)
   - [VM and host loss](#vm-and-host-loss)
@@ -48,7 +49,8 @@ One exercise can supply evidence for both. Keep the two conclusions separate.
 | --- | --- | --- |
 | [Foundation](../../architecture/model/cloud-service-management/foundation/FoundationVerificationCases.sysml) | `HL-VC-FOUNDATION` checks the preconditions for handing over to Stage 1. | `HL-VAL-FOUNDATION` asks whether the administrator can regain control without the failed execution path. |
 | [Bootstrap](../../architecture/model/cloud-service-management/bootstrap/BootstrapVerificationCases.sysml) | `HL-VC-BOOTSTRAP-ACCESS` checks the selected execution host and acquisition route. | Supply the results to `HL-VAL-FOUNDATION` for the same recovery walkthrough. |
-| [Platform](../../architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml) | `HL-VC-INDEPENDENT-CLONE` checks disk and source independence for each guest. | `HL-VAL-PLATFORM` asks whether a service owner can use new capacity while existing services and authority boundaries survive a baseline change. |
+| [Guest provisioning](../../architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml) | Check [guest handoff](#platform-guest-handoff) and [disk independence](#reusable-vm-templates) separately. | `HL-VAL-PLATFORM` asks whether a service owner can use new capacity while existing services and authority boundaries survive a baseline change. |
+| [Protected capacity](../../architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml) | `HL-VC-PLATFORM-VM-PROTECTION` checks [group membership and placement](#vm-and-host-loss). | `HL-VAL-PROTECTED-CAPACITY` asks whether the owner and operator can identify the surviving service, choose a safe recovery action and tell when protection returns. |
 | [Software Intake](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeVerificationCases.sysml) | `HL-VC-INTAKE-HIT` checks one eligible repeated request. | `HL-VAL-INTAKE` asks whether reuse helps the operator's actual workload on the constrained link. |
 
 Each validation case binds its subject and actors, frames the
@@ -83,6 +85,7 @@ does not restate requirement text or maintain a separate trace inventory.
 | Control/Lab independence, `HL-REQ-CONTROL-LAB-INDEPENDENCE` | [Recovery requirements](../../architecture/model/resilience/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml), `HL-VC-CONTROL-LAB-LOSS` | Not executed; commissioned Control probes and independent startup/recovery inputs remain unqualified |
 | Foundation handoff, `HL-REQ-FOUNDATION-HANDOFF` | [Foundation requirements](../../architecture/model/cloud-service-management/foundation/FoundationRequirements.sysml) | [HL-VC-FOUNDATION](../../architecture/model/cloud-service-management/foundation/FoundationVerificationCases.sysml) | [Synthetic decisions](#foundation-handoff) exercise readiness logic. Independent recovery and site handoff remain open. |
 | Bootstrap access, `HL-REQ-BOOTSTRAP-ACCESS` | [Bootstrap requirements](../../architecture/model/cloud-service-management/bootstrap/BootstrapRequirements.sysml) | [HL-VC-BOOTSTRAP-ACCESS](../../architecture/model/cloud-service-management/bootstrap/BootstrapVerificationCases.sysml) | The [handoff fixture](#foundation-handoff) checks route selection. Actual host access and recovery remain open. |
+| Guest handoff, `HL-REQ-PLATFORM-GUEST-HANDOFF` | [Platform requirements](../../architecture/model/cloud-infrastructure/shared-platform/PlatformRequirements.sysml) | [HL-VC-PLATFORM-GUEST-HANDOFF](../../architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml) | [Synthetic findings](#platform-guest-handoff) exercise release and refusal. Provider observations and enforced handoff remain open. |
 | Independent guest disks, `HL-REQ-INDEPENDENT-CLONE` | [Platform requirements](../../architecture/model/cloud-infrastructure/shared-platform/PlatformRequirements.sysml) | [HL-VC-INDEPENDENT-CLONE](../../architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml) | Check [each selected guest](#reusable-vm-templates). Disk backing and independence at the site remain open. |
 | Reusable VM templates, `HL-REQ-REUSABLE-TEMPLATES` | [System specification](../../architecture/model/HomelabSystemSpecification.sysml) | [HL-VC-REUSABLE-TEMPLATES](../../architecture/model/cloud-service-management/change-management/HomelabChangeVerification.sysml) | [Cross-tier checks](#reusable-vm-templates) cover separate steps. Site approval, observed reuse and benefits remain open. |
 | Avoid repeated downloads, `HL-REQ-INTAKE-REUSE` | [Intake requirements](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeRequirements.sysml) | [HL-VC-INTAKE-HIT](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeVerificationCases.sysml) | [Isolated Squid check](../../tests/test_tier_cache_policy.py) passed for eligible HTTP variants on one member. Site savings remain unmeasured. |
@@ -119,6 +122,20 @@ Use the [Bootstrap cases](../../architecture/model/cloud-service-management/boot
 to check access on either host. Check the source disk and independent full copy only when the
 manual VM is selected. On host loss, apply the service and protection deadlines to regained
 control and independent recovery respectively.
+
+### Platform guest handoff
+
+For `HL-VC-PLATFORM-GUEST-HANDOFF`, compare a newly created guest with the accepted request.
+The [native probe](../../tests/fixtures/PlatformGuestHandoffProbe.sysml) exercises
+[`GuestHandoffAllowed`](../../architecture/model/cloud-infrastructure/shared-platform/PlatformRequirements.sysml)
+with seven synthetic cases. Expect release when the evidence is current and the identity,
+placement, disks, network attachment and protected profile all match. Then fail one input at a
+time and expect six refusals. Publication records `platformGuestHandoffAssessment` in the manifest.
+
+At the site, inspect the [actual guest and providers](implementation-binding.md#platform-guest-handoff).
+For a mismatch after creation, check that the writer preserves the result for reconciliation
+and withholds configuration. The probe tests the decision alone. It leaves enforcement,
+service readiness and the [owner's assessment](#stakeholder-validation) open.
 
 ### Reusable VM templates
 

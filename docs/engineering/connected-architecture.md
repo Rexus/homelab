@@ -40,7 +40,7 @@ Use the [SkyView link format](../development/skyview.md#open-a-saved-diagram-by-
 | `HL-IDENTITY` | Identity | [Identity](#identity) | [Identity reference deployment](../../architecture/generated/control-services/IdentityReferenceDeployment.svg) |
 | `HL-TRUST` | Trust | [Boot, cryptography and service trust](#boot-cryptography-and-service-trust) | [Boot and key protection](../../architecture/generated/trust/HomelabBootIntegrityAndKeyProtection.svg) |
 | `HL-KAAS-CONTROL` | Control KaaS | [The three Kubernetes roles](#the-three-kubernetes-roles) | [Control Talos VM realization](../../architecture/generated/platform/kubernetes/ControlKaasTalosVmRealization.svg) |
-| `HL-PLATFORM` | Shared platform | [Shared platform and network attachment](#shared-platform-and-network-attachment) | [Shared platform providers](../../architecture/generated/platform/SharedPlatformProviders.svg) |
+| `HL-PLATFORM` | Shared platform | [Shared platform and network attachment](#shared-platform-and-network-attachment) | [Platform solution](../../architecture/generated/platform/SharedPlatformSolution.svg) |
 | `HL-HARDWARE` | Hardware | [Physical backing](#physical-backing) | [Proxmox host networking](../../architecture/generated/platform/networking/ProxmoxSwitchedHostNetworking.svg) |
 | `HL-DELEGATED-PROVISIONING` | Delegated provisioning | [Management and protection](#management-and-protection) | [Delegated provisioning](../../architecture/generated/platform/DelegatedProvisioning.svg) |
 | `HL-BOOTSTRAP-EXECUTION` | Bootstrap execution | [Management and protection](#management-and-protection) | [Bootstrap execution](../../architecture/generated/foundation/HomelabBootstrapExecutionRealization.svg) |
@@ -423,14 +423,29 @@ expose only the details needed at that level.
 
 ### Shared platform and network attachment
 
-Start at the **Shared platform** usage in System Overall. For a new guest, follow the
-[service owner's request](../../architecture/model/cloud-infrastructure/shared-platform/PlatformUseCases.sysml) into
-[creation and refusal](../../architecture/model/cloud-infrastructure/shared-platform/PlatformFunctionalArchitecture.sysml).
-Trace the allocated roles to [the selected providers](../../architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml).
-Review the [clone and operational cases](../../architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml)
-against each applicable route. A successful creation still needs guest and service checks.
+From **Shared platform** in System Overall, open the [Platform solution](../../architecture/generated/platform/SharedPlatformSolution.svg).
+Follow a consumer such as [Software Intake](#software-intake) through Proxmox to its
+[physical backing](#physical-backing). The [installation guide](../deployment/foundation/proxmox/README.md#figure-platform-solution)
+explains which resources to prepare for the chosen site.
 
-Start at [the network plan](../../architecture/model/cloud-infrastructure/shared-platform/networking/PlatformNetworkArchitecture.sysml).
+1. **Request capacity.** Follow the [service owner's request](../../architecture/model/cloud-infrastructure/shared-platform/PlatformUseCases.sysml)
+   through [creation or refusal](../../architecture/model/cloud-infrastructure/shared-platform/PlatformFunctionalArchitecture.sysml).
+   The consuming tier chooses the number and size of guests within policy. Tier 0 controls admission,
+   privileged execution, templates and host settings. Verify the [delegated authority](../reference/capabilities/04-hosting/02-provisioning.md)
+   before offering self-service.
+2. **Hand over a guest.** Trace the [provider roles](../../architecture/model/cloud-infrastructure/shared-platform/PlatformLogicalArchitecture.sysml)
+   to [the selected resources](../../architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml).
+   Apply the [Platform requirements](../../architecture/model/cloud-infrastructure/shared-platform/PlatformRequirements.sysml)
+   before releasing a guest for configuration. A [mismatch after creation](implementation-binding.md#platform-guest-handoff)
+   requires reconciliation. The service owner checks the application separately.
+3. **Maintain protection.** For a protected group, check [every member](implementation-binding.md#platform-vm-protection)
+   after a change. On host loss, the owner checks the surviving service and its
+   [restoration deadlines](../operations/06-resilience/recovery/README.md#plan-for-every-failure).
+   Tier 0 rechecks eligibility and placement before renewing the protection claim.
+   Record [verification results and the service owner's decision](../../architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml)
+   separately.
+
+For a guest attachment, start at [the network plan](../../architecture/model/cloud-infrastructure/shared-platform/networking/PlatformNetworkArchitecture.sysml).
 Each of its four zones owns its network parts. A network can have subnets with a CIDR and an
 optional gateway. The [gateway](../../architecture/model/cloud-infrastructure/shared-platform/networking/FoundationNetworkCommissioning.sysml)
 owns policy zones that reference the same scopes. Only routed Fabric traffic needs the corresponding

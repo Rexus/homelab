@@ -1,4 +1,46 @@
 package PlatformRequirements {
+    private import ScalarValues::Boolean;
+
+    requirement <'HL-REQ-PLATFORM-GUEST-HANDOFF'> confirmedGuestHandoff : SYSMOD::ExtendedRequirement {
+        subject control : PlatformLogicalArchitecture::InfrastructureControl;
+        frame HomelabConcept::operationalNeeds;
+        require constraint {
+            doc /* Infrastructure Control shall release a newly provisioned template guest
+                for configuration only when current provider and guest observations confirm
+                the authorized identity, placement, disk backing, network attachment and
+                protected profile for that guest. */
+        }
+        doc Scope /* Apply per guest in the delegated creation path. A plan, an apply marker
+            or a previously successful readback cannot establish the resulting guest.
+            Foundation owns its initial commissioning decision. This handoff grants no
+            traffic permission, service readiness verdict or group protection claim. */
+        doc Source /* Refines the accepted inspectGuest decision in PlatformFunctionalArchitecture
+            at dcb1f00 and the state boundary in docs/reference/capabilities/04-hosting/02-provisioning.md.
+            Review the comparison inputs when a guest profile or provider changes. */
+    }
+    dependency <'HL-PLATFORM-HANDOFF-ORIGIN'> from confirmedGuestHandoff
+        to PlatformUseCases::provisionTemplateGuest;
+    dependency <'HL-PLATFORM-HANDOFF-AUTHORITY'> from confirmedGuestHandoff
+        to HomelabSystemSpecification::changeAuthority;
+    dependency <'HL-PLATFORM-HANDOFF-STATE'> from confirmedGuestHandoff
+        to HomelabSystemSpecification::changeStateCustody;
+    dependency <'HL-PLATFORM-HANDOFF-CRITERIA'> from confirmedGuestHandoff to GuestHandoffAllowed;
+    satisfy confirmedGuestHandoff by HomelabLogicalArchitecture::context.homelab.'Shared platform'.Control {
+        doc /* The selected control role guards the configuration handoff. Effective
+            credential separation and site readback still need qualification. */
+    }
+
+    constraint def <'HL-PLATFORM-GUEST-HANDOFF-ALLOWED'> GuestHandoffAllowed {
+        in attribute currentEvidence : Boolean;
+        in attribute identityMatches : Boolean;
+        in attribute placementMatches : Boolean;
+        in attribute disksMatch : Boolean;
+        in attribute attachmentMatches : Boolean;
+        in attribute profileMatches : Boolean;
+        currentEvidence and identityMatches and placementMatches and
+            disksMatch and attachmentMatches and profileMatches
+    }
+
     requirement <'HL-REQ-PLATFORM-VM-PROTECTION'> protectVmGroup : SYSMOD::ExtendedRequirement {
         subject group : ProxmoxHaBehavior::KeepSeparateRule;
         require constraint {

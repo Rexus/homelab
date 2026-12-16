@@ -1,4 +1,30 @@
 package PlatformVerificationCases {
+    verification def <'HL-VC-PLATFORM-GUEST-HANDOFF'> assessGuestHandoff {
+        subject control : PlatformLogicalArchitecture::InfrastructureControl =
+            HomelabLogicalArchitecture::context.homelab.'Shared platform'.Control;
+        objective { verify PlatformRequirements::confirmedGuestHandoff; }
+        doc Setup /* In an authorized isolated environment, retain the approved revision,
+            guest key, selected profile, target and original writer and state bindings.
+            Establish a matching provider inventory and an independent guest observation
+            under the agreed freshness policy. */
+        doc Method /* Compare guest and provider identities, actual host, boot and data
+            disks and their backing, NIC attachment and effective protected settings to
+            the approved selection. Exercise a match, then vary each result separately.
+            Include missing evidence, stale observations and evidence from another guest.
+            Inspect the configuration handoff and original bindings on every branch. */
+        doc Acceptance /* Only the complete match reaches the scoped configuration path.
+            Withhold each mismatch or incomplete result and preserve partial state for
+            reconciliation without automatically creating, replacing or deleting a guest.
+            Recheck corrected observations before releasing the same guest. Record the
+            refusal before creation and any failed service check separately. */
+    }
+    dependency <'HL-VC-PLATFORM-HANDOFF-DECISION'> from assessGuestHandoff
+        to PlatformFunctionalArchitecture::provisionTemplateGuest::inspectGuest;
+    dependency <'HL-VC-PLATFORM-HANDOFF-STATE'> from assessGuestHandoff
+        to HomelabChangeVerification::assessChangeStateCustody;
+    dependency <'HL-VC-PLATFORM-HANDOFF-LINUX'> 'Commissioning needs independent guest readback'
+        from GuestProvisioningInputs::assessLinuxGuestDeploymentStateHandoff to assessGuestHandoff;
+
     verification def <'HL-VC-PLATFORM-VM-PROTECTION'> assessProtectedVmGroup {
         subject group : ProxmoxHaBehavior::KeepSeparateRule;
         objective { verify PlatformRequirements::protectVmGroup; }
@@ -64,8 +90,43 @@ package PlatformVerificationCases {
     }
     dependency <'HL-VAL-PLATFORM-SCENARIO'> from validateGuestProvisioning
         to PlatformUseCases::provisionTemplateGuest;
+    dependency <'HL-VAL-PLATFORM-HANDOFF'> from validateGuestProvisioning to assessGuestHandoff;
     dependency <'HL-VAL-PLATFORM-CLONES'> from validateGuestProvisioning to assessIndependentTemplateClone;
     dependency <'HL-VAL-PLATFORM-PROTECTION'> from validateGuestProvisioning to assessProtectedVmGroup;
     dependency <'HL-VAL-PLATFORM-PUBLICATION'> from validateGuestProvisioning
         to HomelabChangeVerification::assessReusableTemplates;
+
+    case <'HL-VAL-PROTECTED-CAPACITY'> validateProtectedCapacity {
+        subject platform : HomelabLogicalArchitecture::SharedPlatformService =
+            HomelabLogicalArchitecture::context.homelab.'Shared platform';
+        actor operator : HomelabLogicalArchitecture::Administrator =
+            HomelabLogicalArchitecture::context.Administrators;
+        actor owner : HomelabLogicalArchitecture::ServiceOwner =
+            HomelabLogicalArchitecture::context.'Service owners';
+        objective {
+            frame HomelabConcept::operationalNeeds;
+            doc /* Can both roles tell which service remains usable after a host loss,
+                which recovery action is safe and when protection has returned? */
+        }
+        doc Scenario /* Walk through an accepted placement and an ineligible move.
+            For a separately authorized exercise, compare a group with an eligible
+            spare to one with no separate restart target. Have the service owner probe
+            the surviving function while the operator checks the original guest, reports
+            degraded capacity and follows the approved repair or escalation path. */
+        doc Decision /* Record whether each participant can identify safe next actions,
+            outstanding risks and the two SLA milestones. Retain their reasons and any
+            unresolved needs separately from the technical results. A walkthrough alone
+            leaves operational acceptance open. */
+    }
+    dependency <'HL-VAL-PROTECTION-CHANGE'> from validateProtectedCapacity
+        to PlatformUseCases::maintainProtectedCapacity;
+    dependency <'HL-VAL-PROTECTION-RESTORE'> from validateProtectedCapacity
+        to PlatformUseCases::restoreProtectedCapacity;
+    dependency <'HL-VAL-PROTECTION-GROUP'> from validateProtectedCapacity to assessProtectedVmGroup;
+    dependency <'HL-VAL-PROTECTION-REJOIN'> from validateProtectedCapacity
+        to PlatformAvailabilityScenarios::assessPostRejoinPlacementPolicy;
+    dependency <'HL-VAL-PROTECTION-HOST'> 'For a selected HA cluster'
+        from validateProtectedCapacity to HomelabRecoveryVerificationCases::assessHostDegradation;
+    dependency <'HL-VAL-PROTECTION-SLA'> from validateProtectedCapacity
+        to HomelabRecoveryVerificationCases::assessFailureRestoration;
 }

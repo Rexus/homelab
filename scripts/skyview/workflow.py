@@ -118,6 +118,7 @@ NAMES = {"system-context": "HomelabSystemContext.svg", "system-overall": "Homela
          "software-intake-use-case-coverage": "software-intake/SoftwareIntakeUseCaseCoverage.svg",
          "runtime-service-trust": "service-access/HomelabRuntimeTrust.svg",
          "shared-platform-providers": "platform/SharedPlatformProviders.svg",
+         "shared-platform-solution": "platform/SharedPlatformSolution.svg",
          "delegated-provisioning": "platform/DelegatedProvisioning.svg",
          "control-write-coverage": "resilience/HomelabControlWriteCoverage.svg",
          "protected-evidence-receipt": "trust-and-evidence/HomelabProtectedEvidenceReceipt.svg",
@@ -277,6 +278,8 @@ VIEW_INPUTS = {"system-context": (RENDER_SOURCE, CONFIG), "system-overall": (REN
                                          HERE / "HomelabRuntimeTrust.views.json"),
                "shared-platform-providers": (SHARED_PLATFORM_ROOT / "PlatformLogicalArchitecture.sysml",
                                               HERE / "PlatformProviderViews.views.json"),
+               "shared-platform-solution": (SHARED_PLATFORM_ROOT / "PlatformProductArchitecture.sysml",
+                                             HERE / "PlatformProductArchitecture.views.json"),
                "delegated-provisioning": (SHARED_PLATFORM_ROOT / "PlatformLogicalArchitecture.sysml",
                                            HERE / "PlatformProviderViews.views.json"),
                "control-write-coverage": (MODEL_ROOT / "resilience/HomelabControlWriteCoverage.sysml",
@@ -310,9 +313,9 @@ VIEW_INPUTS = {"system-context": (RENDER_SOURCE, CONFIG), "system-overall": (REN
                "delivery-gitlab-runtime": (DELIVERY_ROOT / "HomelabDeliveryReferenceConfigurations.sysml",
                    HERE / "DeliveryReferenceConfigurations.views.json"),
                "guest-attachment-variants": (SHARED_PLATFORM_ROOT / "PlatformProductArchitecture.sysml",
-                   HERE / "CephBacking.views.json"),
+                   HERE / "PlatformProductArchitecture.views.json"),
                "ceph-osd-physical-backing": (SHARED_PLATFORM_ROOT / "PlatformProductArchitecture.sysml",
-                   HERE / "CephBacking.views.json"),
+                   HERE / "PlatformProductArchitecture.views.json"),
                "protected-infrastructure-runner": (DELIVERY_ROOT / "HomelabDeliveryReferenceConfigurations.sysml",
                    HERE / "DeliveryReferenceConfigurations.views.json"),
                "delivery-ci-execution": (DELIVERY_ROOT / "HomelabDeliveryReferenceConfigurations.sysml",
@@ -422,6 +425,7 @@ VIEW_INPUTS = {"system-context": (RENDER_SOURCE, CONFIG), "system-overall": (REN
 
 PROJECT_SCOPED_VIEWS = {
     "system-overall",
+    "shared-platform-solution",
     "managed-linux-template", "controlled-proxy-pair", "cache-full-clones", "cache-guest-realization", "cache-host-placement",
     "private-api-gateway-backing",
     "proxmox-direct-ceph-fabric",
@@ -722,6 +726,10 @@ NATIVE_PROBES = {
         "FoundationHandoffProbe", 12,
         "Synthetic connected and offline handoffs, template selection and recovery refusals. Site findings remain open.",
     ),
+    "platformGuestHandoffAssessment": (
+        "PlatformGuestHandoffProbe", 7,
+        "Template guest release with current matching findings and six independent refusals. Site readback remains open.",
+    ),
 }
 
 
@@ -868,6 +876,17 @@ def assess_containment(parts, views):
             if parent not in nodes or nodes.get(key) != parent:
                 raise RuntimeError(f"{name} must show {key} inside its native owner {parent}")
 
+    # Keep logical providers, virtual runtimes and tangible servers with their
+    # respective owners. The three named slots belong to this selection only.
+    solution = "shared-platform-solution"
+    check_occurrences(solution, "HL-SYSTEM", "Shared%20platform/Control", "Shared%20platform/Hosting",
+                      "Shared%20platform/Guest%20network", "Shared%20platform/Guest%20storage",
+                      "Shared%20platform/Guest%20storage/local", "Shared%20platform/Guest%20storage/replicated",
+                      "Hardware/Physical%20servers", "Hardware/Storage%20devices", "Hardware/Network%20equipment")
+    check_occurrences(solution, "HL-PRODUCT-PROXMOX", "protectedGroups", "Guest%20attachment",
+                      "Local%20guest%20disks", "hostA", "hostB", "hostC")
+    check_occurrences(solution, "HL-SYSTEM", *(f"Hardware/Physical%20servers/host{s}" for s in "ABC"))
+
     image = "Approved%20boot%20image"
     content = image + "/Linux%20OS%20contents"
     check_occurrences("cache-full-clones", "HL-CACHE-TEMPLATE", image, content,
@@ -886,7 +905,7 @@ def assess_containment(parts, views):
                           "CloudInit%20drive", "Fresh%20vTPM%202.0", "vTPM%20state")
     return {"status": "passed", "cacheGuests": len(CACHE_GUESTS), "networkZones": len(NETWORK_ZONES),
             "networks": len(networks), "sdnZones": len(SDN_ZONES), "vnets": len(vnets),
-            "scope": "Managed template, reference guest, gateway, network and SDN composition and selected view nesting"}
+            "scope": "Template, guest, gateway, network and SDN composition, plus selected platform and guest view nesting"}
 
 
 def publish(args):

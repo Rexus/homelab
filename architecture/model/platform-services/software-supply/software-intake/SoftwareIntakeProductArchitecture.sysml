@@ -276,6 +276,16 @@ package SoftwareIntakeProductArchitecture {
             inspects/validates before stopping Squid or preparing a device. Defaults alone allow
             data_disk_enabled=false; dedicated disks are this explicit example selection. */
     }
+    dependency <'HL-CACHE-CREATION-PATH'> 'Create each VM'
+        from referenceExample to PlatformFunctionalArchitecture::provisionTemplateGuest {
+        doc /* Each selected cache VM needs its own confirmed provisioning result before
+            configuration. The running proxy does not call provisioning to serve a request. */
+    }
+    dependency <'HL-CACHE-PROTECTION-PATH'> 'Qualify the pair'
+        from referenceExample to PlatformFunctionalArchitecture::protectVmGroup {
+        doc /* Submit both identities for the selected pair. A protected handoff requires
+            Tier 0 to reconcile the whole group. VIP continuity is a separate service check. */
+    }
     allocation <'HL-CACHE-INITIAL-1'> 'Initial placement' allocate
         referenceExample.'cache-1' to PlatformProductArchitecture::virtualization.hostA;
     allocation <'HL-CACHE-INITIAL-2'> 'Initial placement of peer' allocate

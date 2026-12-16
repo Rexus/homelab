@@ -246,6 +246,10 @@ class SelectedConfigurationAssessment(unittest.TestCase):
                                           "occurrence:HL-VERIFIED-PUBLICATION-LINUX#QEMU%20guest%20agent",
                                           "HL-VERIFIED-PUBLICATION-GUEST"),
                                          ("cache-guest-realization", "HL-CACHE-NIC", "HL-CACHE-OS"),
+                                         ("shared-platform-solution", "occurrence:HL-PRODUCT-PROXMOX#hostA",
+                                          "occurrence:HL-SYSTEM#Hardware/Physical%20servers"),
+                                         ("shared-platform-solution", "occurrence:HL-SYSTEM#Hardware/Storage%20devices",
+                                          "HL-PRODUCT-PROXMOX"),
                                          ("guest-attachment-variants", "HL-SDN-EDGE-VNET", "HL-PROXMOX-REFERENCE-SDN-CONTROL"),
                                          ("platform-reference-attachments", "HL-NET-EXTERNAL-EDGE", "tier2")):
             with self.subTest(view=name):

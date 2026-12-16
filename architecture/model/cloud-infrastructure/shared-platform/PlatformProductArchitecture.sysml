@@ -222,11 +222,11 @@ package PlatformProductArchitecture {
             Logical control-plane member allocations designate distinct VMs on this runtime.
             Capacity, placement enforcement, quorum and fencing remain unverified. */
     }
-    allocation <'HL-PLACE-PROXMOX-A'> allocate virtualization.hostA
+    allocation <'HL-PLACE-PROXMOX-A'> 'Runtime on server A' allocate virtualization.hostA
         to HomelabLogicalArchitecture::context.homelab.Hardware.'Physical servers'.hostA;
-    allocation <'HL-PLACE-PROXMOX-B'> allocate virtualization.hostB
+    allocation <'HL-PLACE-PROXMOX-B'> 'Runtime on server B' allocate virtualization.hostB
         to HomelabLogicalArchitecture::context.homelab.Hardware.'Physical servers'.hostB;
-    allocation <'HL-PLACE-PROXMOX-C'> allocate virtualization.hostC
+    allocation <'HL-PLACE-PROXMOX-C'> 'Runtime on server C' allocate virtualization.hostC
         to HomelabLogicalArchitecture::context.homelab.Hardware.'Physical servers'.hostC;
     allocation <'HL-PLACE-LAB-A'> allocate
         HomelabLogicalArchitecture::context.homelab.'Lab KaaS'.memberA to virtualization.hostA;
@@ -345,16 +345,16 @@ package PlatformProductArchitecture {
         from replicatedBlock
         to HomelabLogicalArchitecture::context::homelab::Hardware::'Storage devices';
 
-    allocation <'HL-ALLOC-HOSTING-PRODUCT'> allocate
+    allocation <'HL-ALLOC-HOSTING-PRODUCT'> 'VM execution' allocate
         HomelabLogicalArchitecture::context.homelab.'Shared platform'.Hosting
         to virtualization;
-    allocation <'HL-ALLOC-STORAGE-PRODUCT'> allocate
+    allocation <'HL-ALLOC-STORAGE-PRODUCT'> 'Local disks' allocate
         HomelabLogicalArchitecture::context.homelab.'Shared platform'.'Guest storage'.local
         to virtualization.'Local guest disks';
-    allocation <'HL-ALLOC-REPLICATED-STORAGE'> allocate
+    allocation <'HL-ALLOC-REPLICATED-STORAGE'> 'Replicated block' allocate
         HomelabLogicalArchitecture::context.homelab.'Shared platform'.'Guest storage'.replicated
         to replicatedBlock;
-    allocation <'HL-ALLOC-NETWORK-PRODUCT'> allocate
+    allocation <'HL-ALLOC-NETWORK-PRODUCT'> 'NIC attachment' allocate
         HomelabLogicalArchitecture::context.homelab.'Shared platform'.'Guest network'
         to virtualization.'Guest attachment';
 

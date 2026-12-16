@@ -17,6 +17,7 @@ procedure and the selected operating configuration owns its values.
 
 - [Initial bindings](#initial-bindings)
 - [Reusable VM templates](#reusable-vm-templates)
+- [Platform guest handoff](#platform-guest-handoff)
 - [Platform VM protection](#platform-vm-protection)
 - [Cache host separation](#cache-host-separation)
 - [Software Intake guest networks](#software-intake-guest-networks)
@@ -167,6 +168,28 @@ The cache and publication worker can use different approved revisions of this pr
 
 Use the [cross-tier assessment](verification.md#reusable-vm-templates) to check actual reuse.
 Catalog membership alone cannot establish approval or guest compliance.
+
+## Platform guest handoff
+
+For [`HL-REQ-PLATFORM-GUEST-HANDOFF`](../../architecture/model/cloud-infrastructure/shared-platform/PlatformRequirements.sysml),
+compare the approved guest request with fresh provider and guest observations before
+releasing the VM for configuration. On a mismatch, retain the owning tier's original state
+bindings, approved plan and partial result for reconciliation.
+Use [the configuration handoff](../../architecture/generated/deployment/LinuxGuestDeploymentState.svg)
+to identify the safe retry point.
+
+For example, the [Tier 2 cache root](../../tier-2/terraform/deployments/cache/main.tf) applies
+`cache_vm_defaults` to missing member settings. The [guest resolver](../../tier-2/terraform/modules/environment_guests/main.tf)
+feeds each `vm_instances` key into the [VM module](../../tier-2/terraform/modules/vm/main.tf).
+Compare `vm_id`, initial `node_name`, `bridge` and `vlan_id` with that guest's actual identity,
+placement and NIC. Trace each disk's `storage_class` and any datastore override to its backing
+volume. Check the effective firmware and TPM settings against
+the [selected boot profile](../../architecture/model/cloud-infrastructure/shared-platform/hosting/PlatformBootIntegrity.sysml).
+
+The [cache observations](software-intake-readback.md#interpret-the-result) cover identity,
+networking and placement for one consumer. They include later service checks. Independent disk
+backing, the protected profile and enforcement of delegated authority still need separate
+evidence. The [handoff assessment](verification.md#platform-guest-handoff) remains open at the site.
 
 ## Platform VM protection
 

@@ -43,6 +43,18 @@ STAGE = f"""# Stage 1
 
 
 class ReaderPlacement(unittest.TestCase):
+    def test_platform_solution_opens_proxmox_guide_before_details(self):
+        page = figures.ROOT / figures.PLATFORM
+        path = figures.GENERATED / "platform" / "SharedPlatformSolution.svg"
+        registered = {path: ("shared-platform-solution", None, None)}
+        picture = "![Platform](../../../../architecture/generated/platform/SharedPlatformSolution.svg)"
+        opening = f"# Proxmox foundation\n{picture}\n## Step 1\n"
+        self.assertEqual(figures.check_reader_placements(page, opening, registered), ({path}, []))
+        for misplaced in (f"![Detail](detail.svg)\n{picture}", f"## Step 1\n{picture}"):
+            with self.subTest(misplaced=misplaced):
+                _, errors = figures.check_reader_placements(page, "# Foundation\n" + misplaced, registered)
+                self.assertTrue(any("shared-platform-solution" in error for error in errors))
+
     def test_new_layout_must_reach_the_manifest(self):
         with tempfile.TemporaryDirectory() as temporary, patch.object(figures, "ROOT", Path(temporary)):
             path = figures.ROOT / "scripts/skyview/Cache.views.json"

@@ -331,7 +331,7 @@ package HomelabChangeFunctionalArchitecture {
 
     allocation <'HL-ALLOC-CAPACITY'> allocate changeCapacity
         to HomelabLogicalArchitecture::context.homelab.'Shared platform'.Control;
-    allocation <'HL-ALLOC-BASELINE'> allocate publishPlatformBaseline
+    allocation <'HL-ALLOC-BASELINE'> 'Baseline publication' allocate publishPlatformBaseline
         to HomelabLogicalArchitecture::context.homelab.'Shared platform'.Control;
     allocation <'HL-ALLOC-MAINTENANCE-LAB'> allocate maintainLabNodes
         to HomelabLogicalArchitecture::context.homelab.'Lab KaaS';

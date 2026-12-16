@@ -1,12 +1,26 @@
 # Proxmox foundation
 
-Install the virtualization hosts and prepare the network/storage that guest IaC consumes.
-Proxmox host administration and every template lifecycle belong to Tier 0.
+Prepare the hosts, storage and networks that will run the first guests. Tier 0 administers
+Proxmox and publishes the approved templates. Each service owner chooses capacity within
+the [limits of their tier](../../../reference/capabilities/04-hosting/02-provisioning.md).
+
+<a id="figure-platform-solution"></a>
+
+[![Shared Platform solution connecting guest workloads to Proxmox and its physical backing](../../../../architecture/generated/platform/SharedPlatformSolution.svg)](../../../../architecture/generated/platform/SharedPlatformSolution.svg)
+
+**Design view:** Figure 1 uses the [Software Intake pair](../../stage-01-software-intake/README.md)
+to show what the platform will provide. Follow the guest requests into Tier 0, then down
+to the three Proxmox runtimes and their physical servers. Record the actual network
+equipment and storage devices in Step 1. A single-host pilot can start with local disks.
+The cache uses local disks in this example. The proposed Ceph service needs separate commissioning.
+In SkyView, open [PlatformProductArchitecture.sysml](../../../../architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml)
+and select **Shared Platform | Platform solution**.
 
 **Expected result — Manual:** independently reachable hosts with an accepted `vmbr0` guest trunk,
 recorded live-storage IDs and a working console recovery path. This prepares the host side of
-[Foundation Figure 1](../README.md#figure-foundation-ready); templates and the execution host follow
-in the caller. Cluster/HA and SDN remain separately selected options below.
+[Foundation Figure 1](../README.md#figure-foundation-ready). Choose clustering, high availability
+(HA) and software-defined networking (SDN) in [Step 5](#step-5-select-optional-branches-before-adding-guests).
+Then return to Foundation for templates and the execution host.
 
 **Working repository:** `<prefix>-tier-0` after generation (source: `tier-0/`).
 **Run on:** an independent workstation and each host's console/GUI.
@@ -78,6 +92,10 @@ activation. Return here at Step 5; the network guide does not require a guest be
 Joining a cluster replaces the joining node's configuration; decide before populating
 it with templates/VMs. HA needs usable shared/replicated storage, fencing, capacity and
 explicit resource enrollment; membership alone is insufficient.
+
+If a service needs redundancy or HA, plan enough eligible hosts to place every member
+of its protected group on a different physical server. After the VMs exist, Tier 0 must
+[enroll the group and verify separation](step-1b-cluster-ha.md#separate-redundant-vms).
 
 <a id="step-4-return-to-the-foundation-path"></a>
 

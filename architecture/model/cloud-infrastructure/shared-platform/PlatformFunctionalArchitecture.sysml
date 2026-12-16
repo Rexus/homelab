@@ -1,14 +1,16 @@
 package PlatformFunctionalArchitecture {
     private import ScalarValues::Boolean;
 
-    action <'HL-FN-PLATFORM-PROTECT-VMS'> protectVmGroup {
+    action def <'HL-BEHAVIOR-PLATFORM-PROTECTION'> VmGroupProtection {
         doc /* Resolve the consumer's whole VM group against approved placement and
             available physical hosts. Refuse an incomplete or co-located plan. After
             provisioning, Tier 0 enrolls the existing identities, applies the group
             rule and reads back effective supervision and actual placements. Reconcile
-            on each change. Withhold a protected handoff until all checks pass. */
+            on each change. Withhold a protected handoff until all checks pass.
+            Requalification alone permits inspection, never a new infrastructure write. */
     }
-    allocation <'HL-ALLOC-PROTECT-VMS'> allocate protectVmGroup
+    action <'HL-FN-PLATFORM-PROTECT-VMS'> protectVmGroup : VmGroupProtection;
+    allocation <'HL-ALLOC-PROTECT-VMS'> 'Group protection' allocate protectVmGroup
         to HomelabLogicalArchitecture::context.homelab.'Shared platform';
     dependency <'HL-FN-PROTECTION-OBLIGATION'> from protectVmGroup to PlatformRequirements::protectVmGroup;
     dependency <'HL-FN-PROTECTION-PLAN'> from protectVmGroup to HomelabChangeFunctionalArchitecture::changeCapacity;
@@ -53,10 +55,19 @@ package PlatformFunctionalArchitecture {
                 start from the guest's own boot disk. */
         }
         action inspectGuest {
-            out attribute confirmed : Boolean;
-            doc /* Compare independent provider and guest observations with the accepted
-                identity, placement, disk backing, attachment and protected profile.
-                Missing observations leave the handoff unconfirmed. */
+            out attribute currentEvidence : Boolean;
+            out attribute identityMatches : Boolean;
+            out attribute placementMatches : Boolean;
+            out attribute disksMatch : Boolean;
+            out attribute attachmentMatches : Boolean;
+            out attribute profileMatches : Boolean;
+            out attribute confirmed : Boolean = PlatformRequirements::GuestHandoffAllowed(
+                currentEvidence, identityMatches, placementMatches, disksMatch,
+                attachmentMatches, profileMatches);
+            doc /* Compare provider and guest observations to the same approved operation,
+                original state and guest key. Require current findings for every selected
+                device and profile setting. Missing, stale or conflicting evidence leaves
+                currentEvidence false. Only a verified match supplies a positive finding. */
         }
         action releaseGuest {
             doc /* Return the confirmed identity and scoped status to the authorized
@@ -82,7 +93,7 @@ package PlatformFunctionalArchitecture {
         in item :>> proposal = HomelabChangeFunctionalArchitecture::changeCapacity.proposal;
         in attribute :>> permitted = HomelabChangeFunctionalArchitecture::changeCapacity.permitted;
     }
-    allocation <'HL-ALLOC-PLATFORM-GUEST'> allocate provisionTemplateGuest
+    allocation <'HL-ALLOC-PLATFORM-GUEST'> 'Guest creation' allocate provisionTemplateGuest
         to HomelabLogicalArchitecture::context.homelab.'Shared platform';
     allocation <'HL-ALLOC-PLATFORM-SELECTION'> allocate provisionTemplateGuest.checkSelection
         to HomelabLogicalArchitecture::context.homelab.'Shared platform'.Control;
@@ -94,6 +105,12 @@ package PlatformFunctionalArchitecture {
         to HomelabLogicalArchitecture::context.homelab.'Shared platform'.Hosting;
     allocation <'HL-ALLOC-PLATFORM-READBACK'> allocate provisionTemplateGuest.inspectGuest
         to HomelabLogicalArchitecture::context.homelab.'Shared platform'.Control;
+    allocation <'HL-ALLOC-PLATFORM-REFUSE'> allocate provisionTemplateGuest.withholdCreation
+        to HomelabLogicalArchitecture::context.homelab.'Shared platform'.Control;
+    allocation <'HL-ALLOC-PLATFORM-RELEASE'> allocate provisionTemplateGuest.releaseGuest
+        to HomelabLogicalArchitecture::context.homelab.'Shared platform'.Control;
+    allocation <'HL-ALLOC-PLATFORM-HOLD'> allocate provisionTemplateGuest.holdForReconciliation
+        to HomelabLogicalArchitecture::context.homelab.'Shared platform'.Control;
 
     dependency <'HL-PLATFORM-GUEST-COPY-RULE'> from provisionTemplateGuest::copyBootDisk
         to PlatformRequirements::independentTemplateClone;
@@ -101,6 +118,8 @@ package PlatformFunctionalArchitecture {
         to HomelabSystemSpecification::protectedGuestBaseline;
     dependency <'HL-PLATFORM-GUEST-NETWORK'> from provisionTemplateGuest::attachGuestNetwork
         to HomelabNetworkPolicy::networkAdmission;
+    dependency <'HL-PLATFORM-GUEST-HANDOFF'> from provisionTemplateGuest::inspectGuest
+        to PlatformRequirements::confirmedGuestHandoff;
     dependency <'HL-PLATFORM-GUEST-STATE'> from provisionTemplateGuest::holdForReconciliation
         to HomelabSystemSpecification::changeStateCustody;
 }

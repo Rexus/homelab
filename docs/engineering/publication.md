@@ -20,7 +20,8 @@ Native files under `architecture/model/` own design intent and typed relationshi
 [placement layout](../../scripts/skyview/HomelabPlacement.views.json),
 [configuration layout](../../scripts/skyview/HomelabConfiguration.views.json),
 [Foundation overview layout](../../scripts/skyview/HomelabFoundationReference.views.json),
-[Bootstrap guest layout](../../scripts/skyview/BootstrapProductArchitecture.views.json) and
+[Bootstrap guest layout](../../scripts/skyview/BootstrapProductArchitecture.views.json),
+[Platform solution and Ceph layouts](../../scripts/skyview/PlatformProductArchitecture.views.json) and
 [proxy-pair layout](../../scripts/skyview/SoftwareIntakeProxyPair.views.json) select those same native identities.
 They may position elements and add tier frames; they must not invent relationships or duplicate obligations.
 Native view usages record viewpoints and exposed subjects. SkyView uses its default colours and
@@ -88,6 +89,7 @@ native view filters.
 | `offline-ca-ceremony` | `HL-VIEW-OFFLINE-CA-CEREMONY` | [HomelabOfflineCertificateAuthority.svg](../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg) | What crosses the offline root boundary during subordinate enrollment? |
 | `runtime-service-trust` | `HL-VIEW-RUNTIME-SERVICE-TRUST` | [HomelabRuntimeTrust.svg](../../architecture/generated/service-access/HomelabRuntimeTrust.svg) | How does the client verify the identity presented by the serving endpoint after enrollment? |
 | `shared-platform-providers` | `HL-VIEW-PLATFORM-PROVIDERS` | [Shared platform providers](../../architecture/generated/platform/SharedPlatformProviders.svg) | Which execution, storage, network and physical backing roles serve the tiers? |
+| `shared-platform-solution` | `HL-VIEW-PLATFORM-SOLUTION` | [Shared Platform \| Platform solution](../../architecture/generated/platform/SharedPlatformSolution.svg) | Which Tier 0 providers and physical hosts support guest provisioning and protection for the reference cache pair? |
 | `delegated-provisioning` | `HL-VIEW-DELEGATED-PROVISIONING` | [Delegated provisioning](../../architecture/generated/platform/DelegatedProvisioning.svg) | Who controls the baseline, guest lifecycle and capacity for each tier? |
 | `vmid-full-clone-cutover` | `HL-VIEW-VMID-FULL-CLONE-CUTOVER` | [Platform \| VMID full-clone cutover](../../architecture/generated/change-management/VmidFullCloneCutover.svg) | How does the owning tier accept a full clone while preserving the original as a rollback target? |
 | `availability-post-rejoin-placement` | `HL-VIEW-AVAILABILITY-POST-REJOIN` | [Availability \| Placement after a host rejoins](../../architecture/generated/resilience/PlatformPostRejoinPlacement.svg) | Which independent controls can move an enrolled guest after a node rejoins? |
@@ -334,7 +336,9 @@ invalid result or source change blocks publication. The manifest retains each fi
 case count and scope. `intakeContinuityAssessment` covers 16 synthetic cases for lower-tier
 dependencies and retained software. `availabilityAssessment` checks VM populations, host
 loss margins and synthetic SLA outcomes. `foundationHandoffAssessment` checks connected
-and offline admission, the tested template and both recovery results. See the
+and offline admission, the tested template and both recovery results.
+`platformGuestHandoffAssessment` checks the [guest release decision](verification.md#platform-guest-handoff)
+with one complete match and six independent reasons to withhold release. See the
 [Foundation handoff](verification.md#foundation-handoff) and
 [intake verification scope](verification.md#current-requirement-coverage).
 
@@ -460,7 +464,9 @@ tier bands and alternatives. A frame cannot own a network or a service.
 The manifest's `containmentAssessment` checks native composite ownership for the two cache guests,
 their OSs, devices and services, network plan zones and networks, gateway policy zones and the
 aligned Proxmox profile's SDN zones and VNets. It compares selected nesting in the proxy, guest,
-network and attachment views with the native parents. The renderer check compares the SVG's
+network and attachment views with the native parents. In the [Platform solution](../deployment/foundation/proxmox/README.md#figure-platform-solution)
+it checks the nesting of the selected provider roles, Proxmox runtimes and physical equipment.
+The renderer check compares the SVG's
 declared parents with the saved view. This is a bounded structural check. A new gateway policy
 or VNet still needs review of its target and the independently enforced traffic rules.
 Supply connections do not specify protocol behavior or directional item flows. Review the saved

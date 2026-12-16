@@ -85,6 +85,9 @@ For [Foundation and Platform](../../architecture/README.md#foundation-and-platfo
   **bootstrap → BootstrapProductArchitecture.sysml → Diagrams → Foundation bootstrap | boot-1 guest realization**.
 - For the shared providers, start at the project root and open **cloud-infrastructure →
   shared-platform → PlatformLogicalArchitecture.sysml → Diagrams → Shared Platform | Guest providers and physical equipment**.
+- For the [Platform solution](../deployment/foundation/proxmox/README.md#figure-platform-solution), open
+  **PlatformProductArchitecture.sysml → Diagrams → Shared Platform | Platform solution** in that same
+  **shared-platform** folder. Follow the guest's disk or network attachment to its provider.
 
 Use **Code** in each owner's `VerificationCases` file for the distinct verification and validation objectives.
 
@@ -96,6 +99,7 @@ Open the **Diagrams** branch of these sources for the additional saved views.
 | [Deployment \| Return to Software Intake after trust](../../architecture/generated/deployment/SoftwareIntakeCommissioning.svg) | `deployment/HomelabDeploymentLifecycle.sysml` |
 | [Trust \| Infrastructure issuer roles and obligations](../../architecture/generated/trust/HomelabIssuerObligations.svg) | `HomelabLogicalArchitecture.sysml` |
 | [Shared Platform \| Proxmox switched host networking](../../architecture/generated/platform/networking/ProxmoxSwitchedHostNetworking.svg) | `cloud-infrastructure/hardware/networking/ProxmoxHostNetworkRealization.sysml` |
+| [Shared Platform \| Platform solution](../../architecture/generated/platform/SharedPlatformSolution.svg) | `cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml` |
 | [Shared Platform \| Ceph OSD backing and physical media](../../architecture/generated/platform/CephOsdPhysicalBacking.svg) | `cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml` |
 | [Shared Platform \| Tagged bridge and SDN VNet](../../architecture/generated/platform/ProxmoxGuestAttachmentVariants.svg) | `cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml` |
 | [Development \| Protected infrastructure runner and recovery](../../architecture/generated/software-delivery/ProtectedInfrastructureRunner.svg) | `platform-services/software-supply/software-delivery/HomelabDeliveryReferenceConfigurations.sysml` |
@@ -240,6 +244,7 @@ own structural questions and do not display every behavior or obligation.
 | How does a client reach a named service, sign in and receive an authorized response or refusal? | `security-and-privacy/service-access/HomelabServiceAccess.sysml` |
 | What admits a new network connection, and which execution and access boundaries protect a Lab environment? | `cloud-infrastructure/shared-platform/networking/HomelabNetworkPolicy.sysml` and `application-services/lab-environments/HomelabLabEnvironmentSpecification.sysml` |
 | How do tiers request capacity, publish baselines, maintain nodes and release software? | `cloud-service-management/change-management/HomelabChangeUseCases.sysml` |
+| When can a guest pass to its owner, and how does the platform protect the group after a change or a host loss? | `cloud-infrastructure/shared-platform/PlatformUseCases.sysml` and `cloud-infrastructure/shared-platform/PlatformRequirements.sysml` |
 | Where are authorization, denial, state custody and recovery handoffs connected? | `cloud-service-management/change-management/HomelabChangeFunctionalArchitecture.sysml` |
 | Who retains approved artifacts, and how does the runtime retrieve the accepted digest? | `platform-services/software-supply/software-delivery/HomelabArtifactSupply.sysml` |
 | Which sources can a publisher change, and what confirms the accepted release actually reached its target? | `platform-services/software-supply/software-delivery/HomelabDeliveryIntegration.sysml` |

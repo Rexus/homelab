@@ -61,6 +61,29 @@ class DeploymentViews(unittest.TestCase):
                 self.assertEqual(page[figure.start() - 1:figure.start()], "[")
                 self.assertTrue(page[figure.end():].startswith(f"]({relative_svg})"))
 
+    def test_platform_solution_connects_the_cache_to_the_selected_providers(self):
+        svg = ET.parse(UPSTREAM / "architecture/generated/platform/SharedPlatformSolution.svg")
+        edges = {e.get("data-relation"): (e.get("data-from"), e.get("data-to"))
+                 for e in svg.iter() if e.get("data-relation")}
+        platform = "occurrence:HL-SYSTEM#Shared%20platform"
+        proxmox = "HL-PRODUCT-PROXMOX"
+        for request, action, assignment in (
+            ("HL-CACHE-CREATION-PATH", "HL-FN-PLATFORM-GUEST", "HL-ALLOC-PLATFORM-GUEST"),
+            ("HL-CACHE-PROTECTION-PATH", "HL-FN-PLATFORM-PROTECT-VMS", "HL-ALLOC-PROTECT-VMS"),
+        ):
+            self.assertEqual(edges[request], ("HL-PRODUCT-CACHE-EXAMPLE", action))
+            self.assertEqual(edges[assignment], (action, platform))
+        self.assertEqual(edges["HL-ALLOC-HOSTING-PRODUCT"], (platform + "/Hosting", proxmox))
+        self.assertEqual(edges["HL-ALLOC-STORAGE-PRODUCT"], (platform + "/Guest%20storage/local",
+                         f"occurrence:{proxmox}#Local%20guest%20disks"))
+        self.assertEqual(edges["HL-ALLOC-REPLICATED-STORAGE"], (platform + "/Guest%20storage/replicated",
+                         "HL-PRODUCT-CEPH"))
+        self.assertEqual(edges["HL-ALLOC-NETWORK-PRODUCT"], (platform + "/Guest%20network",
+                         f"occurrence:{proxmox}#Guest%20attachment"))
+        for slot in "ABC":
+            self.assertEqual(edges[f"HL-PLACE-PROXMOX-{slot}"], (
+                f"occurrence:{proxmox}#host{slot}", f"occurrence:HL-SYSTEM#Hardware/Physical%20servers/host{slot}"))
+
     def test_cache_placement_shows_one_rule_and_two_distinct_physical_paths(self):
         svg = ET.parse(UPSTREAM / "architecture/generated/software-intake/SoftwareIntakeCacheHostPlacement.svg")
         edges = {e.get("data-relation"): (e.get("data-from"), e.get("data-to"))

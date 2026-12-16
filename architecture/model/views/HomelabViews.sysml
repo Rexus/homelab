@@ -201,6 +201,23 @@ package HomelabViews {
         expose PlatformLogicalArchitecture::PlatformServices;
         expose PlatformLogicalArchitecture::EquipmentPlatform;
     }
+    viewpoint def <'HL-VP-PLATFORM-SOLUTION'> SharedPlatformSolutionViewpoint {
+        doc /* How does Tier 0 provision and protect the reference cache pair, and which
+            selected providers and physical hosts supply the shared resources? */
+    }
+    viewpoint sharedPlatformSolutionViewpoint : SharedPlatformSolutionViewpoint;
+    view <'HL-VIEW-PLATFORM-SOLUTION'> sharedPlatformSolution {
+        satisfy sharedPlatformSolutionViewpoint;
+        expose SoftwareIntakeProductArchitecture::referenceExample;
+        expose HomelabLogicalArchitecture::context::homelab::'Shared platform';
+        expose PlatformFunctionalArchitecture::provisionTemplateGuest;
+        expose PlatformFunctionalArchitecture::protectVmGroup;
+        expose HomelabChangeFunctionalArchitecture::publishPlatformBaseline;
+        expose PlatformGuestTemplates::'Approved managed Linux template';
+        expose PlatformProductArchitecture::virtualization;
+        expose PlatformProductArchitecture::replicatedBlock;
+        expose HomelabLogicalArchitecture::context::homelab::Hardware;
+    }
     viewpoint def <'HL-VP-DELEGATED-PROVISIONING'> DelegatedProvisioningViewpoint {
         doc /* Who controls the baseline, guest lifecycle and capacity for each tier? */
     }

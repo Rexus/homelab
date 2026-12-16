@@ -39,7 +39,7 @@ resources and verification. These common starting points open the portable SVG f
 
 | System Overall area | Focused design views |
 | --- | --- |
-| Shared platform | [Providers and physical backing](generated/platform/SharedPlatformProviders.svg) · [Delegated provisioning](generated/platform/DelegatedProvisioning.svg) |
+| Shared platform | [Platform solution](generated/platform/SharedPlatformSolution.svg) · [Providers and physical backing](generated/platform/SharedPlatformProviders.svg) · [Delegated provisioning](generated/platform/DelegatedProvisioning.svg) |
 | Software Intake | [Controlled retrieval](generated/software-intake/SoftwareIntakeLogicalView.svg) · [Cache solution](generated/software-intake/SoftwareIntakeControlledProxyPair.svg) · [Host separation](generated/software-intake/SoftwareIntakeCacheHostPlacement.svg) · [Full clones](generated/software-intake/SoftwareIntakeCacheFullClones.svg) · [Tier 1 verified publication](generated/software-intake/VerifiedSoftwarePublication.svg) |
 | Software delivery | [Approved artifact delivery](generated/software-delivery/ApprovedArtifactDelivery.svg) |
 | Trust and custody | [Offline CA ceremony](generated/trust/HomelabOfflineCertificateAuthority.svg) · [HSM client access](generated/trust/HomelabHsmAccess.svg) · [USB HSM internals](generated/trust/HomelabUsbHsm.svg) · [Runtime TLS](generated/service-access/HomelabRuntimeTrust.svg) |
@@ -94,8 +94,8 @@ Reader guides retain their installation order and existing SVG links. Use the
 ### Foundation and Platform
 
 **Foundation** decides when the administrator can commission the system or regain control.
-**Bootstrap** independently qualifies the execution host. **Platform** supplies shared resources
-during commissioning and normal operation. All three follow the
+**Bootstrap** independently qualifies the execution host. **Shared Platform** supplies guest
+execution, storage and network attachments during provisioning, operation and recovery. All three follow the
 [Software Intake file pattern](../docs/engineering/conventions.md#subsystem-source-files).
 
 Follow the [Foundation overview](generated/foundation/HomelabFoundationReference.svg) into the
@@ -106,14 +106,19 @@ the same execution role and workspace. Change the host design in
 and keep the Stage 1 handoff decision in
 [Foundation](model/cloud-service-management/foundation/FoundationFunctionalArchitecture.sysml).
 
+For **Shared platform** in System Overall, open the [Platform solution](generated/platform/SharedPlatformSolution.svg).
+Follow [a service owner's request](../docs/engineering/connected-architecture.md#shared-platform-and-network-attachment)
+from approved capacity to a guest ready for configuration. For installation, start with the
+[Proxmox foundation](../docs/deployment/foundation/proxmox/README.md#figure-platform-solution).
+
 | Follow one question | Foundation | Bootstrap | Platform |
 | --- | --- | --- | --- |
 | Who needs the outcome? | [Administrator regains control](model/cloud-service-management/foundation/FoundationUseCases.sysml) | [Administrator prepares an execution host](model/cloud-service-management/bootstrap/BootstrapUseCases.sysml) | [Service owner requests capacity](model/cloud-infrastructure/shared-platform/PlatformUseCases.sysml) |
-| What must hold? | [Stage 1 readiness](model/cloud-service-management/foundation/FoundationRequirements.sysml) | [Qualified access](model/cloud-service-management/bootstrap/BootstrapRequirements.sysml) | [Guest independence from its template](model/cloud-infrastructure/shared-platform/PlatformRequirements.sysml) |
+| What must hold? | [Stage 1 readiness](model/cloud-service-management/foundation/FoundationRequirements.sysml) | [Qualified access](model/cloud-service-management/bootstrap/BootstrapRequirements.sysml) | [Guest handoff, clone independence and VM protection](model/cloud-infrastructure/shared-platform/PlatformRequirements.sysml) |
 | What happens? | [Assess handoff](model/cloud-service-management/foundation/FoundationFunctionalArchitecture.sysml) | [Check the chosen access route](model/cloud-service-management/bootstrap/BootstrapFunctionalArchitecture.sysml) | [Check, create, inspect or withhold](model/cloud-infrastructure/shared-platform/PlatformFunctionalArchitecture.sysml) |
 | Who is responsible? | [Commissioning roles](model/cloud-service-management/foundation/FoundationLogicalArchitecture.sysml) | [Execution host and dependencies](model/cloud-service-management/bootstrap/BootstrapLogicalArchitecture.sysml) | [Shared providers](model/cloud-infrastructure/shared-platform/PlatformLogicalArchitecture.sysml) |
 | What realizes the design? | [Workstation to Proxmox API](model/cloud-service-management/foundation/FoundationProductArchitecture.sysml) | [Manual VM or approved Linux host](model/cloud-service-management/bootstrap/BootstrapProductArchitecture.sysml) | [Proxmox, guest devices and storage](model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml) |
-| How is it assessed? | [Handoff and recovery walkthrough](model/cloud-service-management/foundation/FoundationVerificationCases.sysml) | [Access, clone and restoration checks](model/cloud-service-management/bootstrap/BootstrapVerificationCases.sysml) | [Clone checks and service-owner exercise](model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml) |
+| How is it assessed? | [Handoff and recovery walkthrough](model/cloud-service-management/foundation/FoundationVerificationCases.sysml) | [Access, clone and restoration checks](model/cloud-service-management/bootstrap/BootstrapVerificationCases.sysml) | [Guest checks and service-owner exercise](model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml) |
 
 The [deployment sequence](model/deployment/HomelabDeploymentLifecycle.sysml) uses Foundation's
 decision. A manual bootstrap VM and a managed guest share the Platform full-clone rule.

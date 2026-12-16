@@ -1,4 +1,10 @@
 package PlatformUseCases {
+    doc /* Platform supplies virtual execution, disk access, network attachment and
+        protected infrastructure control. The consuming tier chooses capacity within
+        its approved scope and retains workload and data ownership. Tier 0 publishes
+        baselines and enforces the resource and privilege limits. The same provider
+        can support an individual guest or a protected group. */
+
     use case <'HL-UC-PLATFORM-GUEST'> provisionTemplateGuest : SYSMOD::SystemUseCase {
         subject platform : HomelabLogicalArchitecture::SharedPlatformService =
             HomelabLogicalArchitecture::context.homelab.'Shared platform';
@@ -12,7 +18,8 @@ package PlatformUseCases {
             revision. Infrastructure control checks the exact target, image, security profile
             and capacity. The platform creates an independent guest, checks its identity,
             disks and attachment, then returns the scoped result for guest configuration.
-            Lab and Services may request their own capacity. Tier 0 retains execution authority. */
+            Lab and Services may request their own capacity. Tier 0 retains execution authority.
+            The consuming tier configures the guest and checks its service separately. */
         doc Alternatives /* A denied request makes no change. An unknown or linked copy mode
             blocks creation. If the observed guest differs from the accepted request, withhold
             handoff and reconcile against the original state before retrying. Publication of a
@@ -26,4 +33,60 @@ package PlatformUseCases {
         from provisionTemplateGuest to HomelabChangeUseCases::changeDesiredCapacity;
     dependency <'HL-PLATFORM-GUEST-BASELINE'> 'Use a previously qualified revision'
         from provisionTemplateGuest to HomelabChangeUseCases::publishPlatformBaseline;
+
+    use case <'HL-UC-PLATFORM-PROTECTION'> maintainProtectedCapacity : SYSMOD::SystemUseCase {
+        subject platform : HomelabLogicalArchitecture::SharedPlatformService =
+            HomelabLogicalArchitecture::context.homelab.'Shared platform';
+        actor owner : HomelabLogicalArchitecture::ServiceOwner =
+            HomelabLogicalArchitecture::context.'Service owners';
+        actor operator : HomelabLogicalArchitecture::Administrator =
+            HomelabLogicalArchitecture::context.Administrators;
+        objective { doc /* Keep a protected VM group on independent hosts when the
+            service owner changes capacity or the operator moves a member. */ }
+        ref action protection : PlatformFunctionalArchitecture::VmGroupProtection =
+            PlatformFunctionalArchitecture::protectVmGroup;
+        doc Scenario /* The owner identifies all VMs serving one protected function.
+            Before changing the group, Tier 0 checks the full intended population against
+            the eligible physical hosts. After an authorized change it checks the actual
+            membership, supervision and placement. The owner checks the surviving service
+            path and the applicable quorum, state and capacity limits. */
+        doc Alternatives /* Refuse an incomplete plan or an ineligible move. Withhold
+            protection on observed drift until the complete group is requalified.
+            A standalone guest can use the service endpoint without a group claim. */
+    }
+    dependency <'HL-PLATFORM-PROTECTION-CHANGE'> from maintainProtectedCapacity
+        to HomelabChangeUseCases::changeDesiredCapacity;
+    dependency <'HL-PLATFORM-PROTECTION-MOVE'> 'When moving a running guest'
+        from maintainProtectedCapacity to PlatformAvailabilityScenarios::'Planned live VM migration';
+
+    use case <'HL-UC-PLATFORM-RESTORE'> restoreProtectedCapacity : SYSMOD::SystemUseCase {
+        subject platform : HomelabLogicalArchitecture::SharedPlatformService =
+            HomelabLogicalArchitecture::context.homelab.'Shared platform';
+        actor operator : HomelabLogicalArchitecture::Administrator =
+            HomelabLogicalArchitecture::context.Administrators;
+        actor owner : HomelabLogicalArchitecture::ServiceOwner =
+            HomelabLogicalArchitecture::context.'Service owners';
+        objective { doc /* Regain the selected protection after one physical host fails
+            while preserving the original guests, their data and their owning state. */ }
+        ref action requalify : PlatformFunctionalArchitecture::VmGroupProtection =
+            PlatformFunctionalArchitecture::protectVmGroup;
+        doc Scenario /* Tier 0 reassesses surviving capacity and reports the degraded
+            protection. The owner checks service on surviving members. For an enrolled
+            guest, the operator confirms fencing and an eligible destination with all
+            original resources before accepting a restart. After repair and rejoin,
+            confirm the full group and record service return and restored protection
+            separately against each affected service's approved plan and SLA. */
+        doc Alternatives /* Missing fencing, an inaccessible local disk or no separate
+            destination blocks restart elsewhere. Retain the original bindings and
+            escalate through the restoration plan. Never co-locate members to clear
+            the degraded state. Replacement requires separate authorization. */
+    }
+    dependency <'HL-PLATFORM-RESTORE-SCOPE'> from restoreProtectedCapacity
+        to HomelabSystemSpecification::continueAfterHostLoss;
+    dependency <'HL-PLATFORM-RESTORE-RESTART'> 'Conditional recovery of the original guest'
+        from restoreProtectedCapacity to PlatformAvailabilityScenarios::'Fenced restart of original VM';
+    dependency <'HL-PLATFORM-RESTORE-SERVICE'> 'Separate consumer assessment'
+        from restoreProtectedCapacity to PlatformAvailabilityScenarios::'Fail over to running application members';
+    dependency <'HL-PLATFORM-RESTORE-SLA'> from restoreProtectedCapacity
+        to HomelabRecoveryRequirements::failureRestoration;
 }

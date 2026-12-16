@@ -26,6 +26,7 @@ class FoundationDocumentation(TierRepositoryTestCase):
                          'architecture/generated/HomelabSystemContext.svg',
                          'architecture/generated/HomelabThreeHostPlacement.svg',
                          'architecture/generated/HomelabConfigurationDesign.svg',
+                         'architecture/generated/platform/SharedPlatformSolution.svg',
                          'architecture/generated/software-intake/SoftwareIntakeControlledProxyPair.svg',
                          'third-party/sysmod/LICENSE', 'third-party/sysmod/source.json',
                          'third-party/sysmod/PercentageReferentialConstraint.patch'):
@@ -44,16 +45,19 @@ class FoundationDocumentation(TierRepositoryTestCase):
         for name in ('HomelabPlacement', 'HomelabConfiguration'):
             layout = f'scripts/skyview/{name}.views.json'
             self.assertEqual((manual / 'upstream' / layout).read_bytes(), (UPSTREAM / layout).read_bytes())
-        # Foundation exposes the control path. Only the Bootstrap subsystem owns the guest detail.
+        # Follow each opening diagram to its own model and versioned layout.
         manifest = json.loads((manual / 'architecture/generated/manifest.json').read_bytes())
         views = {view['id']: view for view in manifest['views']}
         for view_id, source, layout in (
-            ('foundation-bootstrap-reference', 'foundation/FoundationProductArchitecture', 'HomelabFoundationReference'),
-            ('foundation-bootstrap-guest-realization', 'bootstrap/BootstrapProductArchitecture',
+            ('foundation-bootstrap-reference', 'cloud-service-management/foundation/FoundationProductArchitecture',
+             'HomelabFoundationReference'),
+            ('foundation-bootstrap-guest-realization', 'cloud-service-management/bootstrap/BootstrapProductArchitecture',
              'BootstrapProductArchitecture'),
+            ('shared-platform-solution', 'cloud-infrastructure/shared-platform/PlatformProductArchitecture',
+             'PlatformProductArchitecture'),
         ):
             view = views[view_id]
-            self.assertEqual(view['renderInput']['path'], f'architecture/model/cloud-service-management/{source}.sysml')
+            self.assertEqual(view['renderInput']['path'], f'architecture/model/{source}.sysml')
             selection = f'scripts/skyview/{layout}.views.json'
             self.assertEqual(view['selection'], selection)
             saved = (manual / 'upstream' / selection).read_bytes()
