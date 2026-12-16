@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone
 import io
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -91,6 +92,17 @@ def fixture(count=2):
                                       "ipv4": [cidr, vip] if i == 1 else [cidr],
                                       "defaultRoutes": [{"dev": "ens18", "gateway": gateway}],
                                       "squid": "active", "keepalived": "active", "squidPort": 3128})
+    if count > 1:
+        observation["hosts"] = [{"nodeName": f"node-{i}", "physicalHostId": f"asset-{i}"}
+                                for i in range(1, count + 1)]
+        enrollment = [{"sid": f"vm:{2410 + i}", "node": f"node-{i}", "state": "started", "status": "started"}
+                      for i in range(1, count + 1)]
+        observation["ha"] = {
+            "observedAt": observation["observedAt"], "quorate": True, "crm": "active", "fencing": "armed",
+            "resources": enrollment,
+            "rules": [{"rule": "cache-separate", "type": "resource-affinity", "affinity": "negative",
+                       "disable": False, "effective": True, "resources": [row["sid"] for row in enrollment]}],
+        }
     plan = {"format_version": "1.2", "complete": True, "errored": False,
             "timestamp": (now - timedelta(minutes=5)).isoformat(), "resource_changes": changes,
             "planned_values": {"root_module": {"child_modules": modules}},
@@ -120,6 +132,22 @@ class CacheReadback(unittest.TestCase):
         guests, _ = self.check()
         return gate.check_observation(self.receipt, guests, "plan", "binding",
                                       gate.timestamp(self.plan["timestamp"]), 120)
+
+    def test_tier_zero_rule_in_guide_covers_the_tier_two_starter(self):
+        root = gate.binding.ROOT
+        guide = (root / "docs/deployment/foundation/proxmox/step-1b-cluster-ha.md").read_text()
+        block, = re.findall(r"^```yaml\n(proxmox_ha_resources:.*?)^```", guide, re.M | re.S)
+        desired = yaml.safe_load(block)
+        guests = gate.binding.read_hcl(root / "tier-2/terraform/deployments/cache/terraform.tfvars.example")
+        resources = desired["proxmox_ha_resources"]
+        self.assertEqual({key: entry["vmid"] for key, entry in resources.items()},
+                         {key: vm["vm_id"] for key, vm in guests["vm_instances"].items()})
+        self.assertTrue(all(entry["hastate"] == "started" for entry in resources.values()))
+        rule, = desired["proxmox_ha_rules"].values()
+        self.assertEqual(rule["type"], "resource-affinity")
+        self.assertEqual(rule["affinity"], "negative")
+        self.assertIs(rule["disable"], False)
+        self.assertCountEqual(rule["resources"], resources.keys())
 
     def test_explicit_single_and_three_member_selections_through_plan_and_observation(self):
         for count, mode in ((1, "single"), (3, "redundant")):
@@ -158,6 +186,7 @@ class CacheReadback(unittest.TestCase):
                     self.assertEqual(gate.main(args), 0, output.getvalue())
                 summary = json.loads(output.getvalue())["observation"]
                 self.assertEqual((summary["runningGuests"], summary["vipOwners"]), (count, 1))
+                self.assertEqual(summary["separation"], "observed" if count > 1 else "not-applicable")
                 observed["guests"].pop()
                 readback.write_text(json.dumps(observed))
                 with redirect_stdout(io.StringIO()) as output:
@@ -185,7 +214,8 @@ class CacheReadback(unittest.TestCase):
             guests, actions = self.check()
             self.assertEqual(len(guests), 2)
             self.assertEqual(actions[count], 2 if action == "create" else 1)
-        self.assertEqual(self.observe(), {"runningGuests": 2, "vipOwners": 1, "differentNodeFromPlan": 0})
+        self.assertEqual(self.observe(), {"runningGuests": 2, "vipOwners": 1, "differentNodeFromPlan": 0,
+                                          "separation": "observed"})
 
     def test_every_member_requires_a_known_full_clone_of_the_selected_template(self):
         for count in (1, 2, 3):
@@ -273,8 +303,65 @@ class CacheReadback(unittest.TestCase):
             with patch.dict(variables, change), self.assertRaises(gate.Rejected):
                 gate.check_plan(json.loads(self.capture()), self.expected)
 
+    def test_plan_rejects_colocation_across_the_whole_selection(self):
+        for count in (2, 3):
+            expected, plan, _ = fixture(count)
+            selection = gate.binding.cache_selection(list(expected))
+            last = plan["planned_values"]["root_module"]["child_modules"][-1]["resources"][0]["values"]
+            change = plan["resource_changes"][-1]["change"]
+            last["node_name"] = change["after"]["node_name"] = "NODE-1"
+            for action in ("create", "update", "no-op"):
+                change["actions"] = [action]
+                with self.subTest(count=count, action=action), self.assertRaisesRegex(gate.Rejected, "planned-cache"):
+                    gate.check_plan(plan, expected, selection)
+
+    def test_host_map_requires_distinct_physical_identities_and_current_nodes(self):
+        hosts = self.receipt["hosts"]
+        for bad in (None, hosts[:1], hosts + [hosts[0]], [hosts[0], hosts[0]]):
+            with patch.dict(self.receipt, hosts=bad), self.assertRaises(gate.Rejected):
+                self.observe()
+        for edit in ({"nodeName": "NODE-2"}, {"physicalHostId": "ASSET-2"},
+                     {"nodeName": "elsewhere"}, {"physicalHostId": ""}):
+            with self.subTest(edit=edit), patch.dict(hosts[0], edit), self.assertRaises(gate.Rejected):
+                self.observe()
+        self.vm["node"] = self.receipt["ha"]["resources"][0]["node"] = "node-2"
+        with self.assertRaisesRegex(gate.Rejected, "observed-cache-hosts"):
+            self.observe()
+
+    def test_ha_controller_and_enrollment_must_be_current_and_active(self):
+        ha = self.receipt["ha"]
+        resources = ha["resources"]
+        stale = (datetime.now(timezone.utc) - timedelta(minutes=3)).isoformat()
+        future = (datetime.now(timezone.utc) + timedelta(minutes=1)).isoformat()
+        for field, value in (("quorate", 1), ("crm", "standby"), ("fencing", "disarmed"),
+                             ("observedAt", stale), ("observedAt", future), ("observedAt", None),
+                             ("resources", resources[:1]), ("resources", resources + [resources[0]])):
+            with self.subTest(field=field), patch.dict(ha, {field: value}), self.assertRaises(gate.Rejected):
+                self.observe()
+        for edit in ({"sid": "ct:2411"}, {"sid": "vm:2412"}, {"state": "ignored"},
+                     {"status": "migrate"}, {"node": "elsewhere"}):
+            with self.subTest(edit=edit), patch.dict(resources[0], edit), self.assertRaises(gate.Rejected):
+                self.observe()
+
+    def test_exact_effective_negative_rule_is_required(self):
+        ha = self.receipt["ha"]
+        rule, = ha["rules"]
+        for bad in ([], [rule, rule], [rule, dict(rule, affinity="positive")]):
+            with patch.dict(ha, rules=bad), self.assertRaisesRegex(gate.Rejected, "one-cache-affinity"):
+                self.observe()
+        for edit in ({"rule": ""}, {"type": "node-affinity"}, {"disable": True}, {"disable": 0},
+                     {"effective": False}, {"affinity": "positive"}, {"resources": ["vm:2411"]},
+                     {"resources": ["vm:2411", "vm:2411"]}, {"resources": ["vm:2411", "vm:9999"]},
+                     {"resources": ["vm:2411", "vm:2412", "vm:2411"]}):
+            with self.subTest(edit=edit), patch.dict(rule, edit), self.assertRaises(gate.Rejected):
+                self.observe()
+
     def test_migration_reports_change_and_ownership_can_transfer(self):
         self.vm["node"] = "elsewhere"
+        self.receipt["hosts"][0] = {"nodeName": "elsewhere", "physicalHostId": "asset-3"}
+        self.receipt["ha"]["resources"][0]["node"] = "elsewhere"
+        self.receipt["ha"]["resources"].reverse()
+        self.receipt["ha"]["rules"][0]["resources"].reverse()
         self.receipt["guests"][1]["ipv4"].append(self.guest["ipv4"].pop())
         self.receipt["proxmox"].reverse()
         self.assertEqual(self.observe()["differentNodeFromPlan"], 1)
@@ -396,7 +483,7 @@ class CacheReadback(unittest.TestCase):
                 output = io.StringIO()
                 with redirect_stdout(output), redirect_stderr(output):
                     self.assertEqual(gate.main(args), code)
-                for private in ("192.0.2.", "site-cache", "SENTINEL", "vmbr9"):
+                for private in ("192.0.2.", "site-cache", "SENTINEL", "vmbr9", "asset-1", "cache-separate"):
                     self.assertNotIn(private, output.getvalue())
                 return json.loads(output.getvalue())
 
@@ -412,6 +499,9 @@ class CacheReadback(unittest.TestCase):
             self.assertEqual(run(1)["observation"]["status"], "failed")
             args += ["--max-observation-age", "120"]
             self.assertEqual(run(0)["observation"]["status"], "passed")
+            for key in ("ha", "hosts"):
+                readback.write_text(json.dumps({k: v for k, v in self.receipt.items() if k != key}))
+                self.assertEqual(run(1)["observation"]["status"], "failed")
             readback.write_text('{"SENTINEL": 1, "SENTINEL": 2}')
             self.assertEqual(run(1)["observation"]["reason"], "duplicate-field")
             plan.write_text("SENTINEL")

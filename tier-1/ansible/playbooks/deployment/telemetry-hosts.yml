@@ -5,7 +5,7 @@
     guest_ready_group: telemetry_gateways:security_telemetry:observability:archive
 
 # Legacy selectors keep their previous baseline behavior; new services use observability.
-# Recipe mapping: docs/05-operations/01-hosting/ansible-recipes.md
+# Recipe mapping: docs/operations/01-hosting/ansible-recipes.md
 # Legacy groups remain selectable for existing local inventories, not new syslog services.
 - name: Preserve baseline configuration for legacy telemetry hosts
   hosts: telemetry_gateways:security_telemetry:archive:!observability

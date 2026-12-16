@@ -2,8 +2,8 @@
 # Replace every value before use.
 # This is the production/default settings file. It is used when you run without
 # --env, and it also owns shared derived values used by environment overlays.
-# Reference: docs/04-development/code-layout.md
-# Collection sources: docs/08-reference/control-node-tooling.md#collection-sources
+# Reference: docs/development/code-layout.md
+# Collection sources: docs/reference/control-node-tooling.md#collection-sources
 # Default: pinned Git; optional control_node_collections_source: galaxy.
 # Pins: Shared ansible/playbooks/vars/collection-sources.yml.
 # Private pins: control_node_collection_git_overrides (repository, revision, version).
@@ -31,7 +31,7 @@ platform_hostname_prefix: ""
 platform_hostname_suffix: ""
 # Standalone host and stable internal-service namespace.
 # Either internal.example.com (under your owned domain) or example.internal is valid.
-# Avoid .local: it is reserved for multicast DNS. See docs/02-conventions/service-dns.md.
+# Avoid .local: it is reserved for multicast DNS. See docs/conventions/service-dns.md.
 platform_internal_domain: internal.example.com
 # Directory namespace. Configuring it does not create a directory or enroll a host.
 platform_domain: corp.example.com
@@ -68,7 +68,7 @@ platform_hostname: >-
   }}
 # These settings form numbered machine identities, such as idm-1.
 # Set service URLs/FQDNs in the owning service's inputs.
-# Service DNS: docs/02-conventions/service-dns.md
+# Service DNS: docs/conventions/service-dns.md
 platform_fqdn: "{{ platform_hostname }}.{{ platform_host_domain }}"
 
 # Setup-specific group vars own platform_host_ips. Keep this file focused on
@@ -83,7 +83,7 @@ baseline_manage_hostname: true
 # Baseline defaults applied by Ansible roles.
 baseline_timezone: Europe/Stockholm
 # Time synchronization and SSH policy are verified template/OS prerequisites;
-# the baseline does not configure them. See docs/08-reference/platform-inputs.md.
+# the baseline does not configure them. See docs/reference/platform-inputs.md.
 # IPv6 is disabled by default because this repo currently models IPv4-only
 # guests. Set to false only for environments where IPv6 addressing, DNS,
 # routing, and firewall rules are intentionally managed. External-facing paths

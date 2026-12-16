@@ -39,22 +39,31 @@
       "subject": "HL-PRODUCT-CACHE-EXAMPLE",
       "presentation": true,
       "width": 1915,
-      "height": 930,
+      "height": 1138,
       "boundaries": [
         {
           "id": "tier-2-cache",
           "label": "Tier 2",
-          "x": 1214,
-          "y": 41,
-          "width": 675,
-          "height": 840,
+          "x": 327,
+          "y": 26,
+          "width": 1562,
+          "height": 857,
+          "kind": "tier"
+        },
+        {
+          "id": "lower-tier-clients",
+          "label": "Tier 1 / Tier 0",
+          "x": 361,
+          "y": 916,
+          "width": 380,
+          "height": 164,
           "kind": "tier"
         }
       ],
       "nodes": [
         { "element": "HL-PRODUCT-CACHE-SOURCES", "x": 21, "y": 339, "width": 277, "height": 113 },
-        { "element": "HL-PRODUCT-CACHE-CLIENTS", "x": 402, "y": 735, "width": 298, "height": 94 },
-        { "element": "HL-CACHE-EXTERNAL-EDGE", "x": 361, "y": 231, "width": 380, "height": 311 },
+        { "element": "HL-PRODUCT-CACHE-CLIENTS", "x": 402, "y": 962, "width": 298, "height": 94, "parent": "lower-tier-clients" },
+        { "element": "HL-CACHE-EXTERNAL-EDGE", "x": 361, "y": 231, "width": 380, "height": 311, "parent": "tier-2-cache" },
         { "element": "HL-PRODUCT-CACHE-LISTENER", "x": 380, "y": 395, "width": 342, "height": 126, "parent": "HL-CACHE-EXTERNAL-EDGE" },
         { "element": "HL-PRODUCT-CACHE-1", "x": 1247, "y": 91, "width": 604, "height": 362, "parent": "tier-2-cache" },
         { "element": "occurrence:HL-PRODUCT-CACHE-1#Linux%20guest%20OS", "x": 1266, "y": 236, "width": 239, "height": 203, "parent": "HL-PRODUCT-CACHE-1" },
@@ -72,18 +81,49 @@
         { "element": "occurrence:HL-PRODUCT-CACHE-2#VirtIO%20NIC", "x": 1266, "y": 760, "width": 258, "height": 79, "parent": "HL-PRODUCT-CACHE-2" }
       ],
       "edges": [
-        { "element": "HL-PRODUCT-CACHE-REQUEST", "from": "HL-PRODUCT-CACHE-CLIENTS", "to": "HL-CACHE-EXTERNAL-EDGE", "points": [[551,735],[551,542]], "label": [502,675], "routeMoved": true, "labelMoved": true },
+        { "element": "HL-PRODUCT-CACHE-REQUEST", "from": "HL-PRODUCT-CACHE-CLIENTS", "to": "HL-CACHE-EXTERNAL-EDGE", "points": [[420,962],[420,542]], "label": [667,701], "routeMoved": true, "labelMoved": true },
         { "element": "HL-PRODUCT-CACHE-LISTENER-1", "from": "HL-CACHE-EXTERNAL-EDGE", "to": "HL-PRODUCT-CACHE-1", "points": [[741,425],[938,425],[938,312],[1247,312]], "label": [992,283], "routeMoved": true, "labelMoved": true },
-        { "element": "HL-PRODUCT-CACHE-LISTENER-2", "from": "HL-CACHE-EXTERNAL-EDGE", "to": "HL-PRODUCT-CACHE-2", "points": [[741,505],[969,505],[969,619],[1247,619]], "label": [992,593], "routeMoved": true, "labelMoved": true },
+        { "element": "HL-PRODUCT-CACHE-LISTENER-2", "from": "HL-CACHE-EXTERNAL-EDGE", "to": "HL-PRODUCT-CACHE-2", "points": [[741,505],[969,505],[969,619],[1247,619]], "label": [992,479], "routeMoved": true, "labelMoved": true },
         { "element": "HL-CACHE-1-EDGE-ATTACHMENT", "from": "HL-PRODUCT-CACHE-1", "to": "HL-CACHE-EXTERNAL-EDGE", "points": [[1247,178],[634,178],[634,231]], "label": [992,155], "routeMoved": true, "labelMoved": true },
-        { "element": "HL-CACHE-2-EDGE-ATTACHMENT", "from": "HL-PRODUCT-CACHE-2", "to": "HL-CACHE-EXTERNAL-EDGE", "points": [[1247,801],[760,801],[760,533],[741,533]], "label": [992,779], "routeMoved": true, "labelMoved": true },
+        { "element": "HL-CACHE-2-EDGE-ATTACHMENT", "from": "HL-PRODUCT-CACHE-2", "to": "HL-CACHE-EXTERNAL-EDGE", "points": [[1247,801],[928,801],[928,533],[741,533]], "label": [1054,826], "routeMoved": true, "labelMoved": true },
         { "element": "HL-PRODUCT-CACHE-UPSTREAM-1", "from": "HL-PRODUCT-CACHE-1", "to": "HL-PRODUCT-CACHE-SOURCES", "points": [[1247,121],[159,121],[159,339]], "label": [614,99], "routeMoved": true, "labelMoved": true },
-        { "element": "HL-PRODUCT-CACHE-UPSTREAM-2", "from": "HL-PRODUCT-CACHE-2", "to": "HL-PRODUCT-CACHE-SOURCES", "points": [[1247,843],[839,843],[839,890],[159,890],[159,452]], "label": [474,870], "routeMoved": true, "labelMoved": true }
+        { "element": "HL-PRODUCT-CACHE-UPSTREAM-2", "from": "HL-PRODUCT-CACHE-2", "to": "HL-PRODUCT-CACHE-SOURCES", "points": [[1247,843],[839,843],[839,1119],[159,1119],[159,452]], "label": [499,1101], "routeMoved": true, "labelMoved": true }
       ],
       "compartments": {
         "documentation": "hide",
         "ports": "hide"
       }
+    },
+    {
+      "id": "cache-host-placement",
+      "title": "Stage 1 | Cache host separation",
+      "owner": ".",
+      "subject": "HL-PRODUCT-CACHE-EXAMPLE",
+      "presentation": true,
+      "width": 1562,
+      "height": 607,
+      "compartments": { "documentation": "hide", "ports": "hide", "attributes": "hide" },
+      "nodes": [
+        { "element": "HL-REQ-PLATFORM-VM-PROTECTION", "x": 596, "y": 22, "width": 370, "height": 78 },
+        { "element": "HL-PRODUCT-CACHE-1", "x": 24, "y": 190, "width": 400, "height": 84 },
+        { "element": "HL-CACHE-HA-RULE", "x": 596, "y": 190, "width": 370, "height": 84 },
+        { "element": "HL-PRODUCT-CACHE-2", "x": 1138, "y": 190, "width": 400, "height": 84 },
+        { "element": "occurrence:HL-PRODUCT-PROXMOX#hostA", "x": 24, "y": 358, "width": 400, "height": 80 },
+        { "element": "HL-PROXMOX-HA-REFERENCE", "x": 596, "y": 358, "width": 370, "height": 80 },
+        { "element": "occurrence:HL-PRODUCT-PROXMOX#hostB", "x": 1138, "y": 358, "width": 400, "height": 80 },
+        { "element": "occurrence:HL-SYSTEM#Hardware/Physical%20servers/hostA", "x": 24, "y": 510, "width": 400, "height": 77 },
+        { "element": "occurrence:HL-SYSTEM#Hardware/Physical%20servers/hostB", "x": 1138, "y": 510, "width": 400, "height": 77 }
+      ],
+      "edges": [
+        { "element": "HL-CACHE-HA-INTENT", "from": "HL-CACHE-HA-RULE", "to": "HL-REQ-PLATFORM-VM-PROTECTION", "points": [[781,190],[781,100]], "label": [871,145] },
+        { "element": "HL-CACHE-HA-1", "from": "HL-PRODUCT-CACHE-1", "to": "HL-CACHE-HA-RULE", "points": [[424,232],[596,232]], "label": [510,214] },
+        { "element": "HL-CACHE-HA-2", "from": "HL-PRODUCT-CACHE-2", "to": "HL-CACHE-HA-RULE", "points": [[1138,232],[966,232]], "label": [1052,214] },
+        { "element": "HL-CACHE-HA-SUPERVISION", "from": "HL-CACHE-HA-RULE", "to": "HL-PROXMOX-HA-REFERENCE", "points": [[781,274],[781,358]], "label": [881,316] },
+        { "element": "HL-CACHE-INITIAL-1", "from": "HL-PRODUCT-CACHE-1", "to": "occurrence:HL-PRODUCT-PROXMOX#hostA", "points": [[224,274],[224,358]], "label": [320,316] },
+        { "element": "HL-CACHE-INITIAL-2", "from": "HL-PRODUCT-CACHE-2", "to": "occurrence:HL-PRODUCT-PROXMOX#hostB", "points": [[1338,274],[1338,358]], "label": [1223,316] },
+        { "element": "HL-PLACE-PROXMOX-A", "from": "occurrence:HL-PRODUCT-PROXMOX#hostA", "to": "occurrence:HL-SYSTEM#Hardware/Physical%20servers/hostA", "points": [[224,438],[224,510]], "label": [340,474] },
+        { "element": "HL-PLACE-PROXMOX-B", "from": "occurrence:HL-PRODUCT-PROXMOX#hostB", "to": "occurrence:HL-SYSTEM#Hardware/Physical%20servers/hostB", "points": [[1338,438],[1338,510]], "label": [1222,474] }
+      ]
     },
     {
       "id": "cache-full-clones",

@@ -44,9 +44,26 @@ package HomelabVerificationCases {
             with no retrieval from Tier 2. Any failure, missing observation, skipped probe or
             unagreed probe/window leaves this case incomplete. */
     }
-    dependency <'HL-VC-SCENARIO'> 'Validation scenario coverage'
+    dependency <'HL-VC-SCENARIO'> 'Scenario coverage'
         from assessTier0Independence to HomelabSystemSpecification::maintainSoftware;
     doc /* Validation intent: the owner walks context -> overall -> intake -> implementation and
         assesses whether the model explains the real maintenance/recovery task. This dependency
         records coverage, not a native verify relationship to a use case and not validation evidence. */
+
+    item <'HL-VALIDATION-PLAN'> 'Stakeholder validation plan' {
+        doc /* The owner reviews the usefulness of shared updates, guest provisioning and
+            independent recovery. Record residual risks and the decision per scenario.
+            Verification results inform this review without making the stakeholder decision.
+            See docs/engineering/verification.md#stakeholder-validation. */
+    }
+    dependency <'HL-VALIDATION-PURPOSE'> 'Intended use' from 'Stakeholder validation plan'
+        to HomelabConcept::operationalNeeds;
+    dependency <'HL-VALIDATION-INTAKE'> from 'Stakeholder validation plan'
+        to SoftwareIntakeVerificationCases::validateSharedUpdates;
+    dependency <'HL-VALIDATION-PLATFORM'> from 'Stakeholder validation plan'
+        to PlatformVerificationCases::validateGuestProvisioning;
+    dependency <'HL-VALIDATION-FOUNDATION'> from 'Stakeholder validation plan'
+        to FoundationVerificationCases::validateFoundationRecovery;
+    dependency <'HL-VALIDATION-INDEPENDENCE'> 'Review evidence'
+        from 'Stakeholder validation plan' to assessTier0Independence;
 }

@@ -5,7 +5,7 @@
     guest_ready_group: lab
 
 # Workloads: Stage 10, lab VM baseline.
-# Recipe mapping: docs/05-operations/01-hosting/ansible-recipes.md
+# Recipe mapping: docs/operations/01-hosting/ansible-recipes.md
 - name: Apply lab host baseline
   hosts: lab
   become: true

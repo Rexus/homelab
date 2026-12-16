@@ -25,23 +25,23 @@ class RepositoryDocumentation(TierRepositoryTestCase):
         self.generate()
         manual = self.root / 'verify-architecture/docs/auto-docs'
         for name in ('README.md', '02-controllers.md', '04-approval-controls.md'):
-            document = manual / '08-reference/capabilities/10-delivery' / name
+            document = manual / 'reference/capabilities/10-delivery' / name
             content = document.read_text(encoding='utf-8')
             logical = content.split('## Realization', 1)[0].split('## Selected implementation', 1)[0]
             for product in ('Spinnaker', 'Flux', 'Argo CD'):
                 self.assertNotIn(product, logical, name)
             self.assertIn('```mermaid', logical)
-        roles = (manual / '08-reference/capabilities/10-delivery/02-controllers.md').read_text(encoding='utf-8')
+        roles = (manual / 'reference/capabilities/10-delivery/02-controllers.md').read_text(encoding='utf-8')
         for capability in ('Release orchestration', 'Desired-state reconciliation', 'Dependency ordering',
                            'Change authorization', 'Infrastructure lifecycle and bootstrap'):
             self.assertIn(capability, roles)
-        implementation = (manual / '08-reference/tier-1-delivery.md').read_text(encoding='utf-8')
+        implementation = (manual / 'reference/tier-1-delivery.md').read_text(encoding='utf-8')
         for product in ('Spinnaker', 'Flux Kustomizations and HelmReleases', 'Terraform and Ansible'):
             self.assertIn(product, implementation)
         tier1 = (self.root / 'verify-tier-1/README.md').read_text(encoding='utf-8')
         self.assertIn('Fresh Tier 1 selects independent Flux', tier1)
         self.assertIn('Existing installations require explicit ownership adoption', tier1)
-        approval = (manual / '08-reference/spinnaker-approval.md').read_text(encoding='utf-8')
+        approval = (manual / 'reference/spinnaker-approval.md').read_text(encoding='utf-8')
         for control in ('TokenReview', 'ValidatingAdmissionPolicy', 'lastModified.user',
                         'compare-and-swap', 'self-approval', '42da7f83e7db090429bfa3f2fddeff34f0b124a7'):
             self.assertIn(control, approval)
@@ -53,32 +53,32 @@ class RepositoryDocumentation(TierRepositoryTestCase):
         self.assertEqual(record.read_text(encoding='utf-8'), authored)
         compatibility = (manual / '01-architecture/10-delivery/flux-ownership.md').read_text(encoding='utf-8')
         self.assertIn('Compatibility copy', compatibility)
-        self.assertIn('08-reference/tier-1-delivery.md#three-source-contracts', compatibility)
+        self.assertIn('reference/tier-1-delivery.md#three-source-contracts', compatibility)
 
     def test_generated_storage_design_distinguishes_capability_api_and_hosting(self):
         self.generate()
         docs = self.root / "verify-architecture/docs/auto-docs"
-        design = (docs / "08-reference/capabilities/06-data/README.md").read_text(encoding="utf-8")
+        design = (docs / "reference/capabilities/06-data/README.md").read_text(encoding="utf-8")
         for term in ("**Object storage**", "**S3-compatible API**", "CephFS",
                      "Object Gateway (RGW)", "backups **to**", "independent recovery"):
             self.assertIn(term, design)
         self.assertIn("does not establish that RGW exists", design)
         self.assertIn("Proxmox/Ceph-backed block storage. NAS file areas receive backup copies", design)
-        hosting = (docs / "08-reference/capabilities/04-hosting/01-runtime.md").read_text(encoding="utf-8")
+        hosting = (docs / "reference/capabilities/04-hosting/01-runtime.md").read_text(encoding="utf-8")
         self.assertIn("../06-data/README.md", hosting)
         self.assertNotIn("## Reference realization", hosting)
-        foundation = (docs / "03-deployment/foundation/README.md").read_text(encoding="utf-8")
+        foundation = (docs / "deployment/foundation/README.md").read_text(encoding="utf-8")
         self.assertIn("storage/README.md", foundation)
-        guide = (docs / "03-deployment/foundation/storage/README.md").read_text(encoding="utf-8")
+        guide = (docs / "deployment/foundation/storage/README.md").read_text(encoding="utf-8")
         self.assertIn("06-data/README.md#storage-interfaces", guide)
         self.assertIn("### 2a: Prepare NAS file storage", guide)
         self.assertIn("### 2b: Qualify an object endpoint", guide)
         self.assertIn("does not deploy a storage gateway", guide)
-        backups = (docs / "05-operations/06-resilience/backups/virtual-machines.md").read_text()
+        backups = (docs / "operations/06-resilience/backups/virtual-machines.md").read_text()
         self.assertIn('id="nas-file-target"', backups)
         self.assertIn("Datacenter > Storage > Add > NFS", backups)
         self.assertIn("neither path requires an object-storage API", backups)
-        database_backups = (docs / "05-operations/06-resilience/backups/postgresql.md").read_text()
+        database_backups = (docs / "operations/06-resilience/backups/postgresql.md").read_text()
         inputs = yaml.safe_load((UPSTREAM / "tier-0/ansible/group_vars/control_applications.yml.example").read_text())
         defaults = yaml.safe_load((UPSTREAM / "tier-0/ansible/roles/control_applications/defaults/main.yml").read_text())
         self.assertIn(inputs["control_applications_backup_files"]["keycloak"]["claim"], database_backups)
@@ -90,7 +90,7 @@ class RepositoryDocumentation(TierRepositoryTestCase):
                      "ansible/playbooks/deployment/object-storage.yml",
                      "ansible/group_vars/object_storage.yml.example"):
             self.assertFalse((tier0 / path).exists(), path)
-        data = (docs / "03-deployment/stage-09-development/procedures/data-services.md").read_text()
+        data = (docs / "deployment/stage-09-development/procedures/data-services.md").read_text()
         self.assertIn("Existing Ceph endpoints can also use `preprovisioned`", data)
 
     def test_frontdoors_and_project_templates_are_owned(self):
@@ -103,7 +103,7 @@ class RepositoryDocumentation(TierRepositoryTestCase):
             content = readme.read_text(encoding="utf-8")
             self.assertTrue(content.startswith("# verify "), name)
             self.assertIn("## Getting started", content)
-            self.assertIn("02-conventions/README.md", content)
+            self.assertIn("conventions/README.md", content)
             self.assertNotIn(MARKER, content)
             self.assertNotIn("${", content)
             links = re.findall(r"\[[^\]]*\]\(([^)]+)\)", content)
@@ -159,7 +159,7 @@ class RepositoryDocumentation(TierRepositoryTestCase):
         for tier in range(3):
             self.assertIn(f"../verify-tier-{tier}/README.md", checklist)
         self.assertIn("generation proves no operational result", record)
-        self.assertIn("auto-docs/08-reference/capabilities/README.md", record)
+        self.assertIn("auto-docs/reference/capabilities/README.md", record)
         for name in REPOSITORIES:
             self.assertTrue((self.root / f"verify-{name}/README.md").exists())
 
@@ -199,7 +199,7 @@ class RepositoryDocumentation(TierRepositoryTestCase):
         legacy = repo / previous_path
         manual = "docs/auto-docs" if legacy.parent == repo else "auto-docs"
         original = ("# Local deployment standards\n\nInternal domain: corp.site.invalid\n\n"
-                    f"[VMID rules]({manual}/02-conventions/vmid-convention.md)\n")
+                    f"[VMID rules]({manual}/conventions/vmid-convention.md)\n")
         legacy.write_text(original)
         root_naming.unlink()
         manifest_path = repo / ".generated-files.json"
@@ -277,16 +277,16 @@ class RepositoryDocumentation(TierRepositoryTestCase):
         setup = "bash scripts/init-local-files.sh"
         self.assertIn("Templates before VMs", tier0)
         self.assertIn("capability deployment checklist", tier0)
-        self.assertIn("03-deployment/foundation/README.md", tier0)
-        self.assertIn("03-deployment/stage-03-logging/README.md", tier0)
-        self.assertIn("03-deployment/stage-02-trust/README.md", tier0)
+        self.assertIn("deployment/foundation/README.md", tier0)
+        self.assertIn("deployment/stage-03-logging/README.md", tier0)
+        self.assertIn("deployment/stage-02-trust/README.md", tier0)
         self.assertIn('Steps 1-8', tier0)
         self.assertLess(tier0.index('Stage 2: cryptographic trust'), tier0.index('Stage 3: protected logging'))
         self.assertIn('receiver and selected producers after approval', tier0)
         self.assertIn("FreeIPA runs on two dedicated VMs", tier0)
         self.assertIn("Keycloak is a later service in this cluster", tier0)
-        self.assertIn("03-deployment/stage-04-kubernetes/procedures/talos-terraform.md", tier0)
-        self.assertIn("03-deployment/stage-04-kubernetes/README.md", tier0)
+        self.assertIn("deployment/stage-04-kubernetes/procedures/talos-terraform.md", tier0)
+        self.assertIn("deployment/stage-04-kubernetes/README.md", tier0)
         self.assertIn("Kubernetes control cluster", tier0)
         self.assertIn("[Talos reference]", tier0)
         self.assertLess(tier0.index(publisher), tier0.index("bash scripts/kubernetes-cluster.sh init"))
@@ -320,12 +320,12 @@ class RepositoryDocumentation(TierRepositoryTestCase):
         self.assertIn("<service>.<external-domain>", content)
         self.assertIn("Optional `<service>.<env>.<domain>`", content)
         self.assertIn("Prefer familiar 2–8 character labels", content)
-        self.assertIn("docs/auto-docs/02-conventions/service-dns.md", content)
+        self.assertIn("docs/auto-docs/conventions/service-dns.md", content)
         self.assertIn("numbered VM names identify individual machines", content)
         self.assertNotIn("## VMID ranges", content)
         self.assertNotIn("T C NN", content)
         self.assertNotIn("9000-9999", content)
-        self.assertIn("[VMID convention](docs/auto-docs/02-conventions/vmid-convention.md)", content)
+        self.assertIn("[VMID convention](docs/auto-docs/conventions/vmid-convention.md)", content)
         rows = content.splitlines()
         headers = [rows[index - 1] for index, row in enumerate(rows) if row.startswith("| ---")]
         for header in headers:
@@ -352,7 +352,7 @@ class RepositoryDocumentation(TierRepositoryTestCase):
         for vnet in re.findall(r"^\| `\d+` \| `([^`]+)` \|", content, re.MULTILINE):
             if vnet != "—":
                 self.assertRegex(vnet, r"^[a-z][a-z0-9]{1,7}$")
-        self.assertIn("docs/auto-docs/02-conventions/network-plan.md", content)
+        self.assertIn("docs/auto-docs/conventions/network-plan.md", content)
         for target in re.findall(r"\[[^\]]*\]\(([^)]+)\)", content):
             relative = target.split("#")[0]
             self.assertTrue((naming.parent / relative if relative else naming).is_file(), target)
@@ -375,39 +375,39 @@ class RepositoryDocumentation(TierRepositoryTestCase):
         architecture = self.root / "verify-architecture/docs/auto-docs"
         for tier in ("tier-0", "tier-1", "tier-2", "shared"):
             readme = (self.root / f"verify-{tier}/README.md").read_text()
-            self.assertIn(f"/06-paths/{tier}/README.md", readme)
-            self.assertTrue((architecture / f"06-paths/{tier}/README.md").is_file())
+            self.assertIn(f"/paths/{tier}/README.md", readme)
+            self.assertTrue((architecture / f"paths/{tier}/README.md").is_file())
         for tier in ("tier-0", "tier-1"):
-            path = (architecture / f"06-paths/{tier}/README.md").read_text()
-            self.assertIn("../../03-deployment/stage-04-kubernetes/procedures/kubernetes.md", path)
-        tier0 = (architecture / "06-paths/tier-0/README.md").read_text()
+            path = (architecture / f"paths/{tier}/README.md").read_text()
+            self.assertIn("../../deployment/stage-04-kubernetes/procedures/kubernetes.md", path)
+        tier0 = (architecture / "paths/tier-0/README.md").read_text()
         self.assertLess(tier0.index("cluster-ha.md"), tier0.index("template-lifecycle.md"))
         self.assertLess(tier0.index("step-1c-sdn.md"), tier0.index("template-lifecycle.md"))
         quickstart = tier0.split("## Getting started", 1)[1].split("## Navigation", 1)[0]
         self.assertLess(quickstart.index("template-lifecycle.md"), quickstart.index("kubernetes-cluster.sh init"))
-        self.assertIn("existing owner", (architecture / "03-deployment/stage-04-kubernetes/step-1b-existing-cluster.md").read_text())
+        self.assertIn("existing owner", (architecture / "deployment/stage-04-kubernetes/step-1b-existing-cluster.md").read_text())
         for step in range(1, 11):
             self.assertIn(f"**{step}:", tier0)
-        bootstrap = (architecture / "03-deployment/README.md").read_text()
+        bootstrap = (architecture / "deployment/README.md").read_text()
         self.assertIn("foundation/README.md", bootstrap)
         self.assertIn("stage-03-logging/README.md", bootstrap)
         self.assertIn("Terraform / OpenTofu", bootstrap)
         self.assertIn("Current wrappers call `terraform`", bootstrap)
-        foundation = (architecture / "03-deployment/stage-04-kubernetes/procedures/kubernetes.md").read_text()
+        foundation = (architecture / "deployment/stage-04-kubernetes/procedures/kubernetes.md").read_text()
         for component in ("CNI", "Flux", "SOPS", "Storage", "cert-manager", "ingress", "CloudNativePG"):
             self.assertIn(component, foundation)
         self.assertIn("Immutable AlmaLinux or another node OS", foundation)
         self.assertIn("not a multi-OS installer", foundation)
-        application = (architecture / "03-deployment/stage-07-delivery/procedures/platform-cluster.md").read_text()
+        application = (architecture / "deployment/stage-07-delivery/procedures/platform-cluster.md").read_text()
         self.assertIn("kubernetes.md#cluster-foundation", application)
         self.assertNotIn("| 1. Networking |", application)
 
     def test_ten_capabilities_have_numbered_main_paths_and_adjacent_options(self):
         self.generate("--repo", "architecture")
         docs = self.root / "verify-architecture/docs/auto-docs"
-        stages = sorted((docs / "03-deployment").glob("stage-*/README.md"))
+        stages = sorted((docs / "deployment").glob("stage-*/README.md"))
         self.assertEqual(len(stages), 10)
-        index = (docs / "03-deployment/README.md").read_text()
+        index = (docs / "deployment/README.md").read_text()
         project = (self.root / "verify-architecture/deployments.md").read_text()
         for number, stage in enumerate(stages, 1):
             content = stage.read_text(encoding="utf-8")
@@ -450,9 +450,9 @@ class RepositoryDocumentation(TierRepositoryTestCase):
         intake, trust, logging, cluster, identity, control, delivery, observability, development, workloads = (
             stage.read_text(encoding="utf-8") for stage in stages
         )
-        foundation = (docs / "03-deployment/foundation/README.md").read_text()
+        foundation = (docs / "deployment/foundation/README.md").read_text()
         self.assertIn("bootstrap/README.md", foundation)
-        bootstrap = (docs / "03-deployment/foundation/bootstrap/README.md").read_text()
+        bootstrap = (docs / "deployment/foundation/bootstrap/README.md").read_text()
         self.assertIn("not itself a reachable Flux source", " ".join(bootstrap.split()))
         self.assertIn("## Step 1: Initialize inputs", logging)
         self.assertIn("## Step 4: Deploy and approve certificates", logging)
@@ -489,7 +489,7 @@ class RepositoryDocumentation(TierRepositoryTestCase):
         self.assertEqual(hardware.count("```mermaid"), 1)
         self.assertIn("step-1b-usb-hsm.md", project)
         self.assertIn("Direct-CI trust, Vault and original-state handover", project)
-        design = (docs / "08-reference/capabilities/03-reference-platform.md").read_text()
+        design = (docs / "reference/capabilities/03-reference-platform.md").read_text()
         self.assertIn("not a claim that every service is automated", design)
         self.assertIn("no network route", design)
         self.assertIn("independent recovery/unseal material", design)
@@ -520,7 +520,7 @@ class RepositoryDocumentation(TierRepositoryTestCase):
         overview = (generated / "README.md").read_text()
         self.assertIn("`<prefix>` means the generated repository folder prefix", overview)
         self.assertIn("the default is `homelab`", overview)
-        deployment = (generated / "03-deployment/README.md").read_text()
+        deployment = (generated / "deployment/README.md").read_text()
         self.assertIn("Run from **`verify-tier-2/`**.\n\n```bash\n", deployment)
         self.assertIn("Edit in **`verify-shared/`**.", deployment)
         self.assertNotIn("<prefix>-tier-", deployment)
@@ -545,9 +545,9 @@ class RepositoryDocumentation(TierRepositoryTestCase):
         self.generate()
         readme = self.root / "verify-tier-0/README.md"
         documents = {
-            "06-paths/README.md": "choose-your-repository",
-            "03-deployment/stage-05-identity/procedures/freeipa.md": "what-you-configure",
-            "03-deployment/README.md": "day-2-service-sequence",
+            "paths/README.md": "choose-your-repository",
+            "deployment/stage-05-identity/procedures/freeipa.md": "what-you-configure",
+            "deployment/README.md": "day-2-service-sequence",
         }
         content = "# Project deployment guide\n" + "\n".join(
             f"[Guide](../verify-architecture/docs/auto-docs/{path}#{anchor})"
@@ -564,10 +564,10 @@ class RepositoryDocumentation(TierRepositoryTestCase):
         self.generate()
         architecture = self.root / "verify-architecture"
         manual = architecture / "docs/auto-docs"
-        old = manual / "03-deployment/stage-1-software-intake/README.md"
+        old = manual / "deployment/stage-1-software-intake/README.md"
         old.parent.mkdir(parents=True, exist_ok=True)
         old.write_text('# Previous intake\n\n<a id="previous-intake-choice"></a>\n')
-        unreferenced = manual / "03-deployment/stage-2-logging/README.md"
+        unreferenced = manual / "deployment/stage-2-logging/README.md"
         unreferenced.parent.mkdir(parents=True, exist_ok=True)
         unreferenced.write_text('# Previous logging\n')
         manifest_path = architecture / '.generated-files.json'
@@ -578,7 +578,7 @@ class RepositoryDocumentation(TierRepositoryTestCase):
         manifest_path.write_text(json.dumps(manifest))
         record = architecture / "README.md"
         content = ('# Local deployment record\n\n'
-                   '[Accepted intake](docs/auto-docs/03-deployment/stage-1-software-intake/'
+                   '[Accepted intake](docs/auto-docs/deployment/stage-1-software-intake/'
                    'README.md#previous-intake-choice)\n')
         record.write_text(content)
         original = old.read_bytes()
@@ -593,8 +593,8 @@ class RepositoryDocumentation(TierRepositoryTestCase):
         self.assertIn("../stage-01-software-intake/README.md", compatibility)
         self.assertIn('<a id="previous-intake-choice"></a>', compatibility)
         self.assertFalse(unreferenced.exists())
-        self.assertTrue((manual / "03-deployment/stage-03-logging/README.md").is_file())
-        self.assertTrue((manual / "03-deployment/stage-10-lab-environments/README.md").is_file())
+        self.assertTrue((manual / "deployment/stage-03-logging/README.md").is_file())
+        self.assertTrue((manual / "deployment/stage-10-lab-environments/README.md").is_file())
 
     def test_auto_docs_have_notice_and_project_link_at_every_depth(self):
         self.generate("--repo", "architecture")
@@ -609,7 +609,7 @@ class RepositoryDocumentation(TierRepositoryTestCase):
             self.assertIn("bash scripts/init-tier-repos.sh --refresh", content)
             link = re.search(r"\[project documentation\]\(([^)]+)\)", content)[1]
             self.assertEqual((document.parent / link).resolve(), architecture / "docs/README.md")
-            if source.is_relative_to(UPSTREAM / "docs/03-deployment"):
+            if source.is_relative_to(UPSTREAM / "docs/deployment"):
                 checklist = re.search(r"\[deployment checklist\]\(([^)]+)\)", content)[1]
                 self.assertEqual((document.parent / checklist).resolve(), architecture / "deployments.md")
             self.assertIn(relative, manifest["files"])
@@ -642,10 +642,10 @@ class RepositoryDocumentation(TierRepositoryTestCase):
                    for name in REPOSITORIES if name != "architecture"
                    for relative in ("docs/architecture/README.md", "docs/README.md")]
         edited += [architecture / relative for relative in PROJECT_DOCS]
-        edited += [architecture / "docs/auto-docs/08-reference/capabilities/README.md"]
+        edited += [architecture / "docs/auto-docs/reference/capabilities/README.md"]
         deleted = [edited.pop(0), edited.pop(0), architecture / "platform-standards.md",
                    self.root / "verify-tier-2/docs/architecture/README.md",
-                   architecture / "docs/auto-docs/05-operations/03-cryptography/secret-handling.md"]
+                   architecture / "docs/auto-docs/operations/03-cryptography/secret-handling.md"]
         expected = {path: path.read_bytes() for path in deleted}
         for path in edited:
             path.write_text("# Project-owned changes\n", encoding="utf-8")

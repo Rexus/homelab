@@ -105,7 +105,7 @@ package RecoveryAccessArchitecture {
             doc /* Restore the selected platform and service scopes from compatible, independently
                 retained inputs when no original Proxmox host provides an accepted foundation. */
         }
-        doc Scope /* Manual path in docs/05-operations/06-resilience/recovery/platform.md.
+        doc Scope /* Manual path in docs/operations/06-resilience/recovery/platform.md.
             Authority to restore a scope does not authorize stale automation or a new identity.
             Prepare the minimum replacement foundation before using any otherwise applicable
             accepted-plan automation. The existing automation has its own narrower scope. */
@@ -212,10 +212,10 @@ package RecoveryAccessArchitecture {
         to PlatformLogicalArchitecture::GuestStorageProvider;
     dependency <'HL-MANUAL-RECOVERY-BOOTSTRAP-REALIZATION'> 'Recover the accepted bootstrap execution and disk layout'
         from QualifyCompleteHostLossRecovery::'3. Restore bootstrap and original records'
-        to HomelabFoundationReference::'Bootstrap execution host realization';
+        to BootstrapProductArchitecture::'Bootstrap execution host realization';
     dependency <'HL-MANUAL-RECOVERY-BOOTSTRAP-PROVENANCE'> 'Restore coherent retained originals and tool provenance'
         from QualifyCompleteHostLossRecovery::'3. Restore bootstrap and original records'
-        to HomelabFoundationReference::'Bootstrap execution host realization'::'Versioned tool and image provenance';
+        to BootstrapProductArchitecture::'Bootstrap execution host realization'::'Versioned tool and image provenance';
     dependency <'HL-MANUAL-RECOVERY-BOOTSTRAP-INPUTS'> 'Recover the existing independent bootstrap backup, state and keys'
         from QualifyCompleteHostLossRecovery::'3. Restore bootstrap and original records'
         to HomelabFoundationReference::'Foundation bootstrap reference'::'Independent recovery inputs · Bootstrap backup / state / keys';

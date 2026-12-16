@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1820 1070" role="img" aria-labelledby="title" data-view-id="vmid-full-clone-cutover">
 <title id="title">Platform | VMID full-clone cutover</title>
-<metadata>renderer=skyview-svg-12; source-sha256=59fb3191c528b2008b68c14583fd357cb9ad7b040933925ce272ef6de58b7e88; view-sha256=e9c71f9054ea3f2f575f7dd0eeee1b93ea05d4b221d0d990ae0c662032eb268b</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=2f6685b677367960f46b66c201022a9086a7950847d524ff6baf166574ee4a05; view-sha256=e9c71f9054ea3f2f575f7dd0eeee1b93ea05d4b221d0d990ae0c662032eb268b</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

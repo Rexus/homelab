@@ -1,15 +1,15 @@
 # Variable definitions (this repository): terraform/deployments/kubernetes/variables.tf
-# Service DNS: docs/02-conventions/service-dns.md
+# Service DNS: docs/conventions/service-dns.md
 
 # Cluster-owned hardware/configuration. This root does not load Linux common.tfvars.
-# VMID allocation: docs/02-conventions/vmid-convention.md
+# VMID allocation: docs/conventions/vmid-convention.md
 # IP reservations are in ansible/group_vars/talos.yml, hosts in ansible/inventory/hosts.yml.
 # New permanent nodes select signed ISO boot below. Existing template-based inputs remain valid.
 # Pin the same approved release and schematic in the ISO and signed NoCloud installer.
 # Complete reference path: approved exact Talos 1.13.x image, installer and talosctl.
 # The supplied Stage 5 SSO rollout does not qualify Talos 1.14; generic version validation is not that proof.
 # Configure native proxy/DNS/time or approved mirrors before denying direct egress.
-# Reference: docs/03-deployment/stage-04-kubernetes/procedures/talos-terraform.md#controlled-image-access
+# Reference: docs/deployment/stage-04-kubernetes/procedures/talos-terraform.md#controlled-image-access
 # Linux common.tfvars and Ansible proxy settings do not apply to these nodes.
 machine_config_patches = []
 
@@ -18,11 +18,11 @@ machine_config_patches = []
 # add dns_servers only if a qualified independent bootstrap DNS override is needed.
 # Null retains the earlier DHCP-reservation path for existing clusters.
 # SDN alternative: use sdn_vnet instead of prefix_length/gateway; match all node bridges and omit NIC tags.
-# Reference: docs/08-reference/network-inputs.md#sdn-subnet-lookup
+# Reference: docs/reference/network-inputs.md#sdn-subnet-lookup
 bootstrap_network = { prefix_length = 24, gateway = "10.10.13.1" }
 
 # Stage 4 option 5a: prepare media/hash/storage before provisioning; see the guide below.
-# docs/03-deployment/stage-04-kubernetes/procedures/secure-boot.md
+# docs/deployment/stage-04-kubernetes/procedures/secure-boot.md
 # Retained template option 5b: secure_boot=null and template_vm_id=<approved Talos template ID>.
 # Root defaults preserve existing inputs; never copy this selection over a running cluster.
 template_vm_id = null

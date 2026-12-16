@@ -1,7 +1,7 @@
 ---
 # Local Tier 1 application inputs; not a Terraform setup or shared inventory.
-# Guide: docs/03-deployment/stage-09-development/README.md
-# Service DNS: docs/02-conventions/service-dns.md
+# Guide: docs/deployment/stage-09-development/README.md
+# Service DNS: docs/conventions/service-dns.md
 development_platform_action: render
 development_platform_owner: flux
 # Existing installations select adopt only after disabling the previous Helm/Ansible writer.

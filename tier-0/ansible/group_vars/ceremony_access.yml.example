@@ -1,6 +1,6 @@
 ---
 # Schema: ansible/roles/ceremony_access/defaults/main.yml and tasks/validate.yml.
-# Guide: docs/03-deployment/foundation/proxmox/api-access.md#ceremony-automation-identity
+# Guide: docs/deployment/foundation/proxmox/api-access.md#ceremony-automation-identity
 # Match explicit sessions, pool, node and ISO store to terraform/deployments/ceremony/terraform.tfvars.
 ceremony_access_endpoint: https://pve01.example.internal:8006/
 ceremony_access_audit_host: pve01

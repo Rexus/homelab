@@ -74,7 +74,7 @@ def report_legacy_deployments(writer):
                for path in directory.glob("*" if directory.name != "environments" else "*/*")):
             print(f"Legacy Terraform deployment preserved: {directory}. "
                   "Migrate local inputs and code before running deployment commands; see "
-                  "docs/04-development/generated-repositories.md#terraform-layout-upgrade.")
+                  "docs/development/generated-repositories.md#terraform-layout-upgrade.")
 
 
 def validate_layout(upstream):
@@ -117,7 +117,8 @@ def copy_payload(writer, upstream, name, prefix):
         # Source comment pointers use the kit root; generated pointers use the owning repository root.
         content = re.sub(
             r"(?m)^[ \t]*#[^\n]*",
-            lambda comment: re.sub(r"(?<![\w/.-])docs/(?=[0-9]{2}-)",
+            lambda comment: re.sub(r"(?<![\w/.-])docs/(?=(?:conventions|deployment|development|"
+                                   r"operations|paths|decisions|reference|engineering)/)",
                                    f"../{repo_prefix}-architecture/docs/auto-docs/", comment[0]),
             content,
         )
@@ -168,7 +169,7 @@ def report_legacy_shared(writer, upstream):
     retained = sorted(path for path in candidates if (writer.root / path).exists())
     if retained:
         print("Legacy tier-owned automation preserved in shared. Refresh all repos, review local edits "
-              "and owned CI paths before deployment; see docs/04-development/generated-repositories.md"
+              "and owned CI paths before deployment; see docs/development/generated-repositories.md"
               "#automation-ownership-upgrade.")
 
 
@@ -184,4 +185,4 @@ def report_edge_ownership(writer, tier, registered):
         print("Edge ownership upgrade: public edge and ordinary cache belong to Tier 2; "
               "private HSM ingress belongs to Tier 0. Existing inventory, registrations, code and state "
               "are preserved. Do not apply the new roots before deliberate migration; see "
-              "docs/04-development/generated-repositories.md#edge-ownership-upgrade.")
+              "docs/development/generated-repositories.md#edge-ownership-upgrade.")

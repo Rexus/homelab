@@ -76,7 +76,7 @@
           or local wheels inside the active venv, then retry with CONTROL_NODE_COLLECTIONS_MODE=check.
           Older community.general needs setuptools with pkg_resources (setuptools<82).
           {{ control_node_python_info.msg | default('') }}
-          See docs/08-reference/control-node-tooling.md#ansible-environment.
+          See docs/reference/control-node-tooling.md#ansible-environment.
       when: control_node_collections_mode == 'check' or ansible_check_mode
 
     - name: Prepare missing or incompatible controller Python clients

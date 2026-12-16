@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1420 1016" role="img" aria-labelledby="title" data-view-id="control-acknowledged-state-backing">
 <title id="title">Control | State backing for API, directory and issuer</title>
-<metadata>renderer=skyview-svg-12; source-sha256=b1831e8c041a276d5f2a6713887879dc3ff4f8e25d8a22950173f1af78bcb6b3; view-sha256=7d6b90bfd316e5d98f501d4e632d90d7cc35797738d102ed471334a20e9e5961</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=afd9dd743217eaa15665fe6c3339fa1663bcad354e0e320d814d83fae338fd53; view-sha256=7d6b90bfd316e5d98f501d4e632d90d7cc35797738d102ed471334a20e9e5961</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

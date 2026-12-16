@@ -132,9 +132,9 @@ class VmidConventions(TierRepositoryTestCase):
         self.generate()
         repo = self.root / "verify-architecture"
         manual = repo / "docs/auto-docs"
-        relative = "02-conventions/vmid-convention.md"
-        image = "02-conventions/vmid-convention.svg"
-        renderer = "08-reference/diagrams/render-vmid.cjs"
+        relative = "conventions/vmid-convention.md"
+        image = "conventions/vmid-convention.svg"
+        renderer = "reference/diagrams/render-vmid.cjs"
         reference = (manual / relative).read_text(encoding="utf-8")
         self.assertIn("AUTO-DOCS - DO NOT EDIT", reference)
         self.assertIn("**`2203` = Tier 2, Kubernetes worker, instance 03**", reference)
@@ -159,7 +159,7 @@ class VmidConventions(TierRepositoryTestCase):
         self.assertEqual((manual / renderer).read_bytes(), (UPSTREAM / "docs" / renderer).read_bytes())
         for asset in (relative, image, renderer):
             self.assertIn(f"docs/auto-docs/{asset}", manifest["files"])
-        for name in ("README.md", "docs/04-development/code-layout.md", "docs/03-deployment/foundation/README.md"):
+        for name in ("README.md", "docs/development/code-layout.md", "docs/deployment/foundation/README.md"):
             self.assertIn("vmid-convention.md", (UPSTREAM / name).read_text(), name)
         for tier in range(3):
             self.assertIn(relative, (self.root / f"verify-tier-{tier}/README.md").read_text())
@@ -170,7 +170,7 @@ class VmidConventions(TierRepositoryTestCase):
         self.assertIn("Keep the existing local VMIDs", worksheet.read_text())
 
     def test_visual_reference_has_the_same_categories_and_readable_format(self):
-        path = UPSTREAM / "docs/02-conventions/vmid-convention.svg"
+        path = UPSTREAM / "docs/conventions/vmid-convention.svg"
         diagram = ET.fromstring(path.read_text(encoding="utf-8"))
         self.assertAlmostEqual(float(diagram.attrib["width"]) / float(diagram.attrib["height"]), 4 / 3)
         text = " ".join(diagram.itertext())

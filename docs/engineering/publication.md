@@ -19,6 +19,8 @@ Native files under `architecture/model/` own design intent and typed relationshi
 [overview and Intake drill-down layout](../../scripts/skyview/Homelab.views.json),
 [placement layout](../../scripts/skyview/HomelabPlacement.views.json),
 [configuration layout](../../scripts/skyview/HomelabConfiguration.views.json),
+[Foundation overview layout](../../scripts/skyview/HomelabFoundationReference.views.json),
+[Bootstrap guest layout](../../scripts/skyview/BootstrapProductArchitecture.views.json) and
 [proxy-pair layout](../../scripts/skyview/SoftwareIntakeProxyPair.views.json) select those same native identities.
 They may position elements and add tier frames; they must not invent relationships or duplicate obligations.
 Native view usages record viewpoints and exposed subjects. SkyView uses its default colours and
@@ -29,7 +31,7 @@ native view filters.
 | --- | --- | --- | --- |
 | `system-context` | `HL-VIEW-CONTEXT` | [HomelabSystemContext.svg](../../architecture/generated/HomelabSystemContext.svg) | Which external roles interact with Homelab? |
 | `private-cloud-boundary` | `HL-VIEW-PRIVATE-BOUNDARY` | [One organization and its service boundary](../../architecture/generated/HomelabPrivateCloudBoundary.svg) | Who operates the platform, who consumes its services and where can an external provider participate? |
-| `system-overall` | `HL-VIEW-OVERALL` | [HomelabSystemOverall.svg](../../architecture/generated/HomelabSystemOverall.svg) | How do the modeled capabilities and controlled supply relate? |
+| `system-overall` | `HL-VIEW-OVERALL` | [HomelabSystemOverall.svg](../../architecture/generated/HomelabSystemOverall.svg) | How do consumers, tiered services and shared infrastructure fit together under the cloud's management and security responsibilities? |
 | `complete-host-loss-recovery` | `HL-VIEW-COMPLETE-HOST-LOSS-RECOVERY` | [Recovery \| Complete host loss](../../architecture/generated/resilience/PlatformCompleteHostLossRecovery.svg) | Which independent inputs, tier checks, and writer observations qualify manual recovery and a new backup? |
 | `software-intake-use-case-coverage` | `HL-VIEW-INTAKE-USE-CASE-COVERAGE` | [Software Intake \| Retrieval goals and proxy checks](../../architecture/generated/software-intake/SoftwareIntakeUseCaseCoverage.svg) | Which retrieval cases reach the admission guardrail, Squid and its separate relay and refusal checks? |
 | `cluster-ha-maintenance-acceptance` | `HL-VIEW-HA-MAINTENANCE-ACCEPTANCE` | [Availability \| Qualified HA maintenance path](../../architecture/generated/resilience/ClusterHaMaintenanceAcceptance.svg) | Which observations allow cluster maintenance and qualify restored protection? |
@@ -63,6 +65,7 @@ native view filters.
 | `managed-linux-template` | `HL-VIEW-MANAGED-LINUX` | [Platform \| Reusable Linux template and guest](../../architecture/generated/platform/hosting/ManagedLinuxTemplate.svg) | Which parts belong to the approved source and which belong to each managed guest? |
 | `cache-full-clones` | `HL-VIEW-CACHE-CLONES` | [Stage 1 \| Cache full-clone deployment](../../architecture/generated/software-intake/SoftwareIntakeCacheFullClones.svg) | Which template supplies the two independent VM boot disks and what does each VM own? |
 | `cache-guest-realization` | `HL-VIEW-CACHE-GUEST-REALIZATION` | [Stage 1 \| Cache guest realization](../../architecture/generated/software-intake/SoftwareIntakeCacheGuestRealization.svg) | How does each guest use its services, disks, network settings and optional SDN port? |
+| `cache-host-placement` | `HL-VIEW-CACHE-HOST-PLACEMENT` | [Stage 1 \| Cache host separation](../../architecture/generated/software-intake/SoftwareIntakeCacheHostPlacement.svg) | Which physical hosts initially run the two guests and which Proxmox HA rule keeps them apart? |
 | `platform-reference-attachments` | `HL-VIEW-PLATFORM-NETWORK-ATTACHMENTS` | [Shared Platform \| Selected network attachments across tiers](../../architecture/generated/platform/networking/PlatformReferenceNetworkAttachments.svg) | Which networks do selected guest and cluster deployments consume? |
 | `platform-reference-network-plan` | `HL-VIEW-PLATFORM-NETWORK-PLAN` | [Shared Platform \| Reference networks by protection zone](../../architecture/generated/platform/networking/PlatformReferenceNetworkPlan.svg) | Which named networks belong to each protection zone? |
 | `foundation-network-commissioning-order` | `HL-VIEW-FOUNDATION-NETWORK-COMMISSIONING-ORDER` | [Foundation network \| Commissioning and verification order](../../architecture/generated/platform/networking/FoundationNetworkCommissioningOrder.svg) | What is the Tier 0 commissioning and verification sequence? |
@@ -166,10 +169,21 @@ native view filters.
 | `control-application-reference` | `HL-VIEW-CONTROL-APPLICATION-REFERENCE` | [Control application reference placement](../../architecture/generated/control-services/ControlApplicationReference.svg) | Which named product roles share Control KaaS, and which depend on separate Tier 0 runtime and protected logging? |
 | `observability-approved-side-paths` | `HL-VIEW-OBSERVABILITY-APPROVED-SIDE-PATHS` | [Approved Tier 0 telemetry exports](../../architecture/generated/trust-and-evidence/ObservabilityApprovedSidePaths.svg) | Which protected projections and independent health measurements may cross to Tier 1, and who retains the originals? |
 
+Register each saved view for publication and give it a visible place in a reader guide.
+Start a deployment with the product overview. Place details beside the decision or check
+that needs them. Use operations for diagnosis and recovery, and capability references for
+design choices. An index entry or a collapsed copy alone leaves a view undiscoverable.
+
+In [Stage 1](../deployment/stage-01-software-intake/README.md), the cache overview shows the
+intended result. The installer then sees the clones when choosing a template, the guest when
+choosing a network attachment and the two physical hosts when checking HA. The
+[recovery procedure](../operations/02-software-intake/README.md#how-is-a-cache-recovered)
+uses the member view to explain what remains after a loss.
+
 Embed the scoped SVG in its reader-facing guide. Make it clickable to the full-size SVG. Keep
 the caption's explanation, link the exact SysML render input and give the saved SkyView title.
 The source and selection in the manifest identify the diagram independently of its output filename.
-For example, from a file directly under `docs/04-development/`:
+For example, from a file directly under `docs/development/`:
 
 ```markdown
 [![Homelab system context](../../architecture/generated/HomelabSystemContext.svg)](../../architecture/generated/HomelabSystemContext.svg)
@@ -291,7 +305,7 @@ runtime trust and offline ceremony remain in their owning files. The saved selec
 viewpoint record the review concern. They do not model an additional runtime system.
 
 Configuration design uses
-[PlatformConfiguration.sysml](../../architecture/model/platform/hosting/PlatformConfiguration.sysml),
+[PlatformConfiguration.sysml](../../architecture/model/cloud-infrastructure/shared-platform/hosting/PlatformConfiguration.sysml),
 subject `HL-CFG-PLATFORM-TYPE`, as its rendering input. It shows reusable contracts, while
 [ThreeHostBaseline.sysml](../../architecture/model/configurations/ThreeHostBaseline.sysml) selects
 concrete values and named subsets. It is not another host inventory or a picture of runtime state.
@@ -326,12 +340,12 @@ and offline admission, the tested template and both recovery results. See the
 
 The manifest's `proxmoxHaAssessment` covers 26
 synthetic cases for original-guest restart, bounded retry and safe maintenance. The
-[HA case](../../architecture/model/resilience/ProxmoxHaBehavior.sysml) owns the planned
+[HA case](../../architecture/model/cloud-infrastructure/shared-platform/hosting/ProxmoxHaBehavior.sysml) owns the planned
 site acceptance. The synthetic result establishes no site operation or Control write durability.
 
 ## Use SkyView
 
-Use [the local project](../04-development/skyview.md#open-the-local-project) for normal work.
+Use [the local project](../development/skyview.md#open-the-local-project) for normal work.
 Register this checkout's `architecture/model/` once in **Add project → Local** and reopen the same
 folder for later changes. This scope keeps native test fixtures outside the project. Open
 **HomelabLogicalArchitecture.sysml → Diagrams** for System Overall.
@@ -465,8 +479,8 @@ stated one-host-loss contract. Selected worker and OSD values remain unknown; se
 The placement view selects 36 native elements: nine KaaS members, nine selected Control stateful
 members, nine exclusive volumes and three each of Ceph host services, Proxmox runtimes and physical
 hosts. The renderer cannot draw native allocation edges. Those allocations stay authoritative in
-the [platform product](../../architecture/model/platform/PlatformProductArchitecture.sysml)
-and [Control product](../../architecture/model/control-services/ControlServicesProductArchitecture.sysml)
+the [platform product](../../architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml)
+and [Control product](../../architecture/model/application-services/applications/ControlServicesProductArchitecture.sysml)
 packages. Host frames group elements visually without changing composition or allocation.
 Tier bands repeat inside each host because overlapping cross-cutting frames are unsupported.
 Ceph remains proposed, and PostgreSQL primary/Vault leader authority is dynamic. Each selected

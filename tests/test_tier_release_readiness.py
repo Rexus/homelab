@@ -103,7 +103,7 @@ class ReleasePayload(TierRepositoryTestCase):
         for docs in (UPSTREAM / "docs", self.root / "verify-architecture/docs/auto-docs"):
             for relative in ("README.md", "procedures/platform-cluster.md"):
                 with self.subTest(docs=str(docs), relative=relative):
-                    content = (docs / "03-deployment/stage-07-delivery" / relative).read_text()
+                    content = (docs / "deployment/stage-07-delivery" / relative).read_text()
                     destination = ("step-2b-spinnaker.md" if relative == "README.md" else
                                    "../README.md#step-2-select-and-qualify-delivery")
                     self.assertIn(destination, content)
@@ -143,7 +143,8 @@ class ReleasePayload(TierRepositoryTestCase):
                                       "verify-", expected)
                     expected = re.sub(
                         r"(?m)^[ \t]*#[^\n]*",
-                        lambda comment: re.sub(r"(?<![\w/.-])docs/(?=[0-9]{2}-)",
+                        lambda comment: re.sub(r"(?<![\w/.-])docs/(?=(?:conventions|deployment|development|"
+                                               r"operations|paths|decisions|reference|engineering)/)",
                                                "../verify-architecture/docs/auto-docs/", comment[0]),
                         expected,
                     )

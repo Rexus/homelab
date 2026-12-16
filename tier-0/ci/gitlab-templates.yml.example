@@ -4,7 +4,7 @@
 # Preinstall OS packages in unprivileged images, or provide noninteractive sudo for missing packages.
 # Successful apply updates the writable sibling Shared catalog. For a different existing
 # checkout, export TEMPLATE_SHARED_CATALOG_FILE. Review and commit that repository separately.
-# Reference: docs/05-operations/01-hosting/templates/template-lifecycle.md#how-is-publication-run-in-ci
+# Reference: docs/operations/01-hosting/templates/template-lifecycle.md#how-is-publication-run-in-ci
 stages: [plan, publish]
 
 default:

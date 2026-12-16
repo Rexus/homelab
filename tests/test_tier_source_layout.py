@@ -54,7 +54,8 @@ class SourceLayout(TierRepositoryTestCase):
                                   "verify-", expected)
                 expected = re.sub(
                     r"(?m)^[ \t]*#[^\n]*",
-                    lambda comment: re.sub(r"(?<![\w/.-])docs/(?=[0-9]{2}-)",
+                    lambda comment: re.sub(r"(?<![\w/.-])docs/(?=(?:conventions|deployment|development|"
+                                           r"operations|paths|decisions|reference|engineering)/)",
                                            "../verify-architecture/docs/auto-docs/", comment[0]),
                     expected,
                 )

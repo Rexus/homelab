@@ -1,7 +1,7 @@
 ---
 # Copy to hsm_software.yml; keep PINs in protected controller environment, never here.
 # Schema: ansible/roles/hsm_software/defaults/main.yml
-# Guide: docs/03-deployment/stage-02-trust/step-1a-software-hsm.md
+# Guide: docs/deployment/stage-02-trust/step-1a-software-hsm.md
 hsm_software_token_label: infrastructure-issuer
 hsm_software_key_label: ca-signer
 hsm_software_key_id: '01'

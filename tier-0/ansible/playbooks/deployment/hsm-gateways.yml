@@ -15,7 +15,7 @@
     guest_ready_group: hsm_gateways:crypto_admin
 
 # Cryptography: Trust Step 1b; application endpoints are separately selected integrations.
-# Recipe mapping: docs/05-operations/01-hosting/ansible-recipes.md
+# Recipe mapping: docs/operations/01-hosting/ansible-recipes.md
 - name: Apply HSM host baseline
   hosts: hsm_gateways:crypto_admin
   become: true

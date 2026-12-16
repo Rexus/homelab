@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1430 510" role="img" aria-labelledby="title" data-view-id="runtime-service-trust">
 <title id="title">Trust | Service certificates and client peer verification</title>
-<metadata>renderer=skyview-svg-12; source-sha256=44bde11009036eeb61d29f7dacd67f4cfa7dfc0a4d0d13847be1ee1fc56ab8bd; view-sha256=06c22c6c8214f1fca096fe088cb8fad10e4f3e40b1e9de8bd998ee504413d953</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=8d300d221334bcbc15ec975790bd5802741031f8f8b121489deecb1719144a60; view-sha256=06c22c6c8214f1fca096fe088cb8fad10e4f3e40b1e9de8bd998ee504413d953</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

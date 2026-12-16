@@ -77,7 +77,7 @@ class NativeFirstRun(unittest.TestCase):
             self.assertNotIn('No inventory was parsed', result.stderr)
 
     def test_documented_logging_catalog_reuses_global_setup_and_inventory_without_host_files(self):
-        docs = (UPSTREAM / 'docs/03-deployment/stage-03-logging/README.md').read_text()
+        docs = (UPSTREAM / 'docs/deployment/stage-03-logging/README.md').read_text()
         catalog = next(yaml.safe_load(block) for block in re.findall(r'```yaml\n(.*?)```', docs, re.S)
                        if 'logging_producer_hosts:' in block)
         inventory = self.root / 'ansible/inventory'

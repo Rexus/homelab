@@ -33,7 +33,7 @@ checks are available in this repository. No external engineering framework check
    or missing choices. Preserve newer accepted intent when an older implementation differs.
    Model behavior and roles before choosing products. Add requirements for actual accepted
    obligations, not every function or box.
-4. Use the [local SkyView project](docs/04-development/skyview.md#open-the-local-project)
+4. Use the [local SkyView project](docs/development/skyview.md#open-the-local-project)
    registered against this checkout's `architecture/model/` directory. Reuse that registration.
    Native `.sysml` owns semantic meaning. Saving source edits changes the checkout directly.
    Preserve drafts before refreshing. Confirm the selected source and saved view against the
@@ -73,7 +73,7 @@ or in the owning element's native documentation. Do not rely on chat history.
   placement, quorum and failure bounds as native constraints. Use explicit variants for structural
   choices. Follow [reusable modeling](docs/engineering/conventions.md#reusable-definitions-and-baseline-configuration).
   The selected [three-host configuration](architecture/model/configurations/ThreeHostBaseline.sysml)
-  refines the reusable [platform contracts](architecture/model/platform/hosting/PlatformConfiguration.sysml);
+  refines the reusable [platform contracts](architecture/model/cloud-infrastructure/shared-platform/hosting/PlatformConfiguration.sysml);
   a different topology gets its own selection rather than edits to the three-host baseline slots.
   Keep host, voter, worker, disk and replica counts independent. Check the accepted baseline,
   a materially different eligible case and an ineligible boundary. Put product input limits
@@ -97,7 +97,16 @@ or in the owning element's native documentation. Do not rely on chat history.
   Plan [verification and validation](docs/engineering/verification.md#stakeholder-validation)
   together in VerificationCases. Keep requirement verdicts separate from stakeholder decisions
   about intended use, even when both draw on the same exercise.
-  Group cross-system concerns under named folders such as `resilience/` and `change-management/`.
+  Follow the [model ownership map](architecture/README.md#find-the-responsible-subsystem).
+  Use `application-services/`, `platform-services/`, `cloud-infrastructure/`,
+  `cloud-service-management/` and `security-and-privacy/` for the provider responsibilities.
+  Bootstrap and Foundation are peers under `cloud-service-management/`. Foundation references
+  the reusable execution host and owns the readiness decision. Keep Software Intake and Delivery
+  under `platform-services/software-supply/` and shared Kubernetes roles under
+  `platform-services/workload-execution/kubernetes/`. Keep workload details with their consumer.
+  Place shared hosting and logical network providers in `cloud-infrastructure/shared-platform/`.
+  Keep cross-system resilience under `resilience/` and commissioning order under `deployment/`.
+  Introduce a narrower directory only when it has an actual source owner.
   Keep native viewpoint definitions and placement projections under `views/`.
 - Put shared contracts and providers in their owning package. Connect subsystem contributions to
   system requirements and verification with typed native relationships and stable identifiers.
@@ -162,8 +171,10 @@ or in the owning element's native documentation. Do not rely on chat history.
 - Keep versioned saved views under `scripts/skyview/`. Run `python3 scripts/skyview/local_views.py`
   to prepare ignored copies beside the native files. [Reconcile local layout edits](docs/engineering/publication.md#use-skyview)
   with their owning selections before refreshing or publishing. Preserve layouts and default colours.
-- Publish SVGs and the manifest under `architecture/generated/` and link to them from guides.
-  Embed the matching SkyView SVG beside the result or step it explains. Every SkyView caption
+- Register and publish every saved view under `scripts/skyview/`. Write its SVG and the
+  shared manifest under `architecture/generated/`. Give every published view
+  at least one visible home in a reader guide under `docs/`. A link, index entry, engineering
+  register, hidden comment or collapsed section alone does not count. Every SkyView caption
   explains the figure, links the exact rendering `.sysml` file, and names the saved view recorded
   in the manifest. Keep migration history in the engineering register.
   Keep each reader-facing reference figure visible in its guide until a SkyView replacement has
@@ -173,6 +184,20 @@ or in the owning element's native documentation. Do not rely on chat history.
   original diagram visible and record which native view or renderer feature is still needed.
   Organize new subsystem outputs by owner. Keep a single authoritative model and regenerate its
   outputs. The review ZIP preserves repository paths and limits native inputs to `architecture/model/`.
+- Keep the first level of `docs/` organized by unnumbered purpose. Preserve stage, step and
+  chapter numbers below that level. Express the reading order in the manual's entry page.
+- In every deployment guide, make the first figure the selected product or solution overview.
+  Show what a successful installation will provide, its consumers and its dependencies.
+  Then put each detail beside the first decision, action or acceptance check it helps the
+  installer make. Keep first installation focused. Link to operations for failure handling,
+  maintenance and restoration, and to capability references for design rationale and variants.
+  Reuse the same view in another guide only when it answers a question there.
+- Follow [Stage 1](docs/deployment/stage-01-software-intake/README.md) as the worked example.
+  Start with Cache solution. Show full clones when selecting the template and storage,
+  guest realization when configuring the network, and host separation when enrolling the
+  provisioned VMs in HA. Explain members and recovery in [cache operations](docs/operations/02-software-intake/README.md#how-is-a-cache-recovered).
+  Keep critical prerequisites and links to later checks before the installer commits to a choice.
+  Verify the reading order and captions in both the upstream guide and generated manual.
 - Reconcile replaced architecture figures against the [historical figure register](docs/engineering/legacy-migration.md#november-27-figure-coverage).
   Compare the rendered replacement with the original reader's question, named parts, key paths,
   reading order and links. Keep reusable roles in logical views and name source-backed selected products

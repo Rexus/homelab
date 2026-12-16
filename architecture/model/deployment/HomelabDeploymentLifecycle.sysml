@@ -59,7 +59,7 @@ package HomelabDeploymentLifecycle {
 
     action def <'HL-DEPLOY-REFERENCE-PATH'> CommissionReferenceInstallation {
         doc ReferencePath /* Chronological commissioning path for a new Homelab installation,
-            as shown by figure-deployment-sequence in docs/03-deployment/README.md. An existing
+            as shown by figure-deployment-sequence in docs/deployment/README.md. An existing
             accepted service may satisfy a stage's prerequisites. Successions record order in
             this installation guide. Runtime dependencies, automation scope, installed inventory
             and commissioning evidence remain with their respective owners. */

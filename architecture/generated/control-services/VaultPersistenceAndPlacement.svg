@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1500 842" role="img" aria-labelledby="title" data-view-id="vault-persistence-and-placement">
 <title id="title">Vault | Claims, CSI and proposed physical placement</title>
-<metadata>renderer=skyview-svg-12; source-sha256=c4ea193ecd15848aa05b255386ad4978742b6a5c4a6b6a53fe2e3264909b2539; view-sha256=aba22bfbae74ca1db1c5a663c62a9e5233ae3a8b30baabee9d856dec8a6c975e</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=88fd6920594d37b771aa1bc845c4ed6f9f18fdb380559dc5b611b1b73aa0e5ad; view-sha256=aba22bfbae74ca1db1c5a663c62a9e5233ae3a8b30baabee9d856dec8a6c975e</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

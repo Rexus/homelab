@@ -10,6 +10,7 @@ import unittest
 import yaml
 
 from tier_repo_test_support import TierRepositoryTestCase, UPSTREAM
+from test_tier_diagrams import deployment_successions
 
 
 class SoftwareIntake(TierRepositoryTestCase):
@@ -27,7 +28,7 @@ class SoftwareIntake(TierRepositoryTestCase):
         self.assertFalse((tier0 / ".env.local").exists())
         self.assertFalse((tier0 / "ansible/inventory/hosts.yml").exists())
 
-        guide = (self.root / "verify-architecture/docs/auto-docs/03-deployment/"
+        guide = (self.root / "verify-architecture/docs/auto-docs/deployment/"
                  "stage-01-software-intake/README.md").read_text()
         commands = re.search(r"```bash\n(.*?)```", guide, re.DOTALL).group(1)
         self.assertRegex(guide, r"Run from \*\*`verify-tier-2/`\*\*[^\n]*\n\n```bash\n"
@@ -46,19 +47,19 @@ class SoftwareIntake(TierRepositoryTestCase):
         self.generate()
         for docs in (UPSTREAM / "docs", self.root / "verify-architecture/docs/auto-docs"):
             prefix = "<prefix>" if docs == UPSTREAM / "docs" else "verify"
-            design = " ".join((docs / "08-reference/capabilities/07-software-intake/README.md").read_text().split())
+            design = " ".join((docs / "reference/capabilities/07-software-intake/README.md").read_text().split())
             for expected in ("## Connected proxy design", "## Supply choices", "## Transport and integrity",
                              "requests target the proxy interface", "one common policy", "not supplied",
                              "Tier 0 authorizes and executes its updates", "Internal HTTP mirror",
                              "Tier 1 owns authoritative shared mirrors", "independent of the cache"):
                 self.assertIn(expected, design)
             self.assertNotIn("```bash", design)
-            for source in ("08-reference/capabilities/10-delivery/README.md", "08-reference/capabilities/10-delivery/01-artifact-supply.md",
-                           "05-operations/02-software-intake/host-updates.md"):
+            for source in ("reference/capabilities/10-delivery/README.md", "reference/capabilities/10-delivery/01-artifact-supply.md",
+                           "operations/02-software-intake/host-updates.md"):
                 self.assertIn("software-intake/", (docs / source).read_text(), source)
             self.assertIn("../stage-01-software-intake/README.md",
-                          (docs / "03-deployment/foundation/README.md").read_text())
-            guide = (docs / "08-reference/proxy-cache.md").read_text()
+                          (docs / "deployment/foundation/README.md").read_text())
+            guide = (docs / "reference/proxy-cache.md").read_text()
             for expected in (f"**Working repository:** `{prefix}-tier-2`", "not cached",
                              "no unrestricted", "direct WAN bypass fails", "not a cache hit",
                              "No cache-to-Tier-0 management rule"):
@@ -67,7 +68,7 @@ class SoftwareIntake(TierRepositoryTestCase):
     def test_capability_is_outside_foundation_and_grows_into_later_oci_supply(self):
         self.generate()
         for docs in (UPSTREAM / "docs", self.root / "verify-architecture/docs/auto-docs"):
-            deployment = docs / "03-deployment"
+            deployment = docs / "deployment"
             self.assertFalse((deployment / "foundation/step-3b-outbound-cache.md").exists())
             capability = (deployment / "stage-01-software-intake/README.md").read_text()
             for step in range(1, 4):
@@ -82,9 +83,10 @@ class SoftwareIntake(TierRepositoryTestCase):
             registry = (deployment / "stage-07-delivery/procedures/registry.md").read_text()
             self.assertIn("../../stage-01-software-intake/README.md#extend-the-capability-later", registry)
             self.assertIn("not a replacement", registry)
-            index = (deployment / "README.md").read_text()
-            for connection in ("Base --> Intake", "Intake --> Logs", "Logs --> Trust"):
-                self.assertIn(connection, index)
+            order = deployment_successions(deployment / "README.md")
+            stages = ["Foundation", "1. Software intake", "2. Cryptographic trust", "3. Protected logging"]
+            for connection in zip(stages, stages[1:]):
+                self.assertIn(connection, order)
             self.assertIn("Software intake", (self.root / "verify-tier-2/docs/deployment/README.md").read_text())
 
     @unittest.skipUnless(shutil.which("ansible-playbook"), "Ansible is required for native policy checks")

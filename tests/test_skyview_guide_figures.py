@@ -1,0 +1,95 @@
+"""Reader placement regressions independent of rendering and Git history."""
+
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts/skyview"))
+import check_guide_figures as figures
+
+
+VIEWS = {
+    "controlled-proxy-pair": "SoftwareIntakeControlledProxyPair.svg",
+    "cache-full-clones": "SoftwareIntakeCacheFullClones.svg",
+    "cache-guest-realization": "SoftwareIntakeCacheGuestRealization.svg",
+    "cache-host-placement": "SoftwareIntakeCacheHostPlacement.svg",
+}
+REGISTERED = {
+    figures.GENERATED / "software-intake" / svg: (view_id, None, None)
+    for view_id, svg in VIEWS.items()
+}
+
+
+def image(view_id):
+    uri = "../../../architecture/generated/software-intake/" + VIEWS[view_id]
+    return f"[![{view_id}]({uri})]({uri})"
+
+
+STAGE = f"""# Stage 1
+{image("controlled-proxy-pair")}
+## Step 3: Choose the template
+### Cache full-clone deployment
+{image("cache-full-clones")}
+## Step 5: Set up networking
+### Cache guest realization
+{image("cache-guest-realization")}
+## Step 8: Provision
+### 8a: Configure the pair
+#### Enroll the redundant cache in Proxmox HA
+{image("cache-host-placement")}
+"""
+
+
+class ReaderPlacement(unittest.TestCase):
+    def test_new_layout_must_reach_the_manifest(self):
+        with tempfile.TemporaryDirectory() as temporary, patch.object(figures, "ROOT", Path(temporary)):
+            path = figures.ROOT / "scripts/skyview/Cache.views.json"
+            path.parent.mkdir(parents=True)
+            path.write_text('{"views":[{"id":"cache-overview"}]}', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "cache-overview"):
+                figures.check_saved_selections([])
+            figures.check_saved_selections([{"selection": "scripts/skyview/Cache.views.json",
+                                             "id": "cache-overview"}])
+
+    def test_only_visible_reader_embeds_count(self):
+        page = figures.ROOT / "docs/reference/guide/README.md"
+        embed = image("controlled-proxy-pair")
+        for hidden in (
+            f"<details>\n\n{embed}\n\n</details>",
+            f"<details><details open>{embed}</details></details>",
+            f"<!--\n{embed}\n-->",
+            f"~~~md\n{embed}\n~~~",
+            "    " + embed,
+            embed.replace("!", ""),
+        ):
+            with self.subTest(hidden=hidden):
+                text = "# Reader guide\n" + hidden
+                self.assertEqual(figures.check_reader_placements(page, text, REGISTERED), (set(), []))
+                text += f"\n<details open>\n\n{embed}\n\n</details>"
+                displayed, errors = figures.check_reader_placements(page, text, REGISTERED)
+                self.assertEqual(errors, [])
+                self.assertEqual(len(displayed), 1)
+
+    def test_solution_precedes_details_and_each_detail_follows_its_step(self):
+        page = figures.ROOT / figures.INTAKE_STAGE
+        self.assertEqual(figures.check_reader_placements(page, STAGE, REGISTERED), (set(REGISTERED), []))
+        for before, after, diagnostic in (
+            ("# Stage 1", "# Stage 1\n" + image("cache-full-clones"), "first figure"),
+            ("Step 3:", "Step 4:", "cache-full-clones"),
+            ("Step 5:", "Step 6:", "cache-guest-realization"),
+            ("8a:", "8b:", "cache-host-placement"),
+            ("## Step 3:", "![old](../../reference/diagrams/legacy-model/SoftwareIntakeSolutionDesign.svg)"
+             "\n## Step 3:", "retired G013"),
+        ):
+            with self.subTest(diagnostic=diagnostic):
+                changed = STAGE.replace(before, after)
+                _, errors = figures.check_reader_placements(page, changed, REGISTERED)
+                self.assertTrue(any(diagnostic in error for error in errors), errors)
+
+    def test_reader_baseline_keeps_chapter_and_stage_numbers(self):
+        self.assertEqual(figures.current_path("docs/03-deployment/stage-01-software-intake/README.md"),
+                         figures.INTAKE_STAGE)
+        self.assertEqual(figures.current_path("docs/05-operations/02-software-intake/README.md"),
+                         figures.INTAKE_OPERATIONS)

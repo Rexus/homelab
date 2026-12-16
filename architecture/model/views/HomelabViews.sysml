@@ -40,9 +40,11 @@ package HomelabViews {
             with it? Black-box system context; dependency labels retain their exact meaning. */
     }
     viewpoint def <'HL-VP-OVERALL'> SystemOverallViewpoint {
-        doc /* Owner/architect concern: which main roles belong to the intended tiered system,
-            how do their runtime providers relate, and how can controlled software supply and
-            independent offline recovery cross those boundaries? Logical detail only. */
+        doc /* How do external users and operators reach the private cloud, which services
+            and resources realize it, and how are security, privacy and management addressed
+            across tiers? Trace a maintenance scenario from need to verification and the
+            separate validation plan. Show provider responsibilities without moving authority
+            or treating a reference concept as a runtime component. */
     }
     viewpoint contextViewpoint : SystemContextViewpoint;
     viewpoint overallViewpoint : SystemOverallViewpoint;
@@ -70,7 +72,18 @@ package HomelabViews {
     }
     view <'HL-VIEW-OVERALL'> systemOverall {
         satisfy overallViewpoint;
+        expose HomelabLogicalArchitecture::context;
         expose HomelabLogicalArchitecture::Homelab;
+        expose HomelabConcept::operationalPurpose;
+        expose HomelabConcept::operationalNeeds;
+        expose HomelabCloudReference::*;
+        expose HomelabCloudArchitecture::*;
+        expose HomelabSystemSpecification::maintainSoftware;
+        expose HomelabSystemSpecification::tier0Independence;
+        expose HomelabVerificationCases::assessTier0Independence;
+        expose HomelabVerificationCases::'Stakeholder validation plan';
+        expose BootstrapLogicalArchitecture::execution;
+        expose PlatformLogicalArchitecture::'Delegated provisioning';
     }
     view <'HL-VIEW-PLACEMENT'> threeHostPlacement {
         satisfy placementViewpoint;
@@ -118,6 +131,19 @@ package HomelabViews {
     view <'HL-VIEW-CONTROLLED-PROXY-PAIR'> controlledProxyPair {
         satisfy controlledProxyPairViewpoint;
         expose SoftwareIntakeProductArchitecture::referenceExample;
+    }
+    viewpoint def <'HL-VP-CACHE-HOST-PLACEMENT'> CacheHostPlacementViewpoint {
+        doc /* Which hosts initially run the cache members and who keeps them apart
+            when placement changes? Trace the shared rule to Tier 0 and each guest
+            through its Proxmox runtime to the physical failure boundary. */
+    }
+    viewpoint cacheHostPlacementViewpoint : CacheHostPlacementViewpoint;
+    view <'HL-VIEW-CACHE-HOST-PLACEMENT'> cacheHostPlacement {
+        satisfy cacheHostPlacementViewpoint;
+        expose SoftwareIntakeProductArchitecture::referenceExample;
+        expose PlatformProductArchitecture::virtualization;
+        expose ProxmoxHaBehavior::'Proxmox HA reference operating boundary';
+        expose HomelabLogicalArchitecture::context::homelab::Hardware::'Physical servers';
     }
     viewpoint def <'HL-VP-SOFTWARE-INTAKE-LOGICAL'> SoftwareIntakeLogicalViewpoint {
         doc /* Architect and operator concern. How do separately owned update consumers and
@@ -960,7 +986,7 @@ package HomelabViews {
     viewpoint bootstrapGuestRealizationViewpoint : BootstrapGuestRealizationViewpoint;
     view <'HL-VIEW-FOUNDATION-BOOTSTRAP-GUEST-REALIZATION'> bootstrapGuestRealization {
         satisfy bootstrapGuestRealizationViewpoint;
-        expose HomelabFoundationReference::'Bootstrap execution host realization';
+        expose BootstrapProductArchitecture::'Bootstrap execution host realization';
         expose HomelabFoundationReference::'Foundation bootstrap reference';
     }
     viewpoint def <'HL-VP-PODMAN-RUNNER-VM'> GeneralPodmanRunnerVmViewpoint {

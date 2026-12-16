@@ -122,8 +122,8 @@ def field_links(document, label):
 class DeploymentNavigation(TierRepositoryTestCase):
     def deployment_roots(self):
         self.generate()
-        return (UPSTREAM / "docs/03-deployment",
-                self.root / "verify-architecture/docs/auto-docs/03-deployment")
+        return (UPSTREAM / "docs/deployment",
+                self.root / "verify-architecture/docs/auto-docs/deployment")
 
     def owners(self, deployment):
         stages = sorted(deployment.glob("stage-*/README.md"),
@@ -200,7 +200,7 @@ class DeploymentNavigation(TierRepositoryTestCase):
                 content = document.read_text(encoding="utf-8")
                 for link in links(document, content):
                     if (link.target.name != "README.md" or not link.fragment or
-                            not link.target.is_relative_to((docs / "03-deployment").resolve())):
+                            not link.target.is_relative_to((docs / "deployment").resolve())):
                         continue
                     label = content[link.offset + 1:].split("]", 1)[0]
                     number = re.search(r"\b(?:[Ss]teps?|[Aa]ctions?|[Oo]ption)\s+(\d+)", label)
@@ -253,7 +253,7 @@ class DeploymentNavigation(TierRepositoryTestCase):
             intake = deployment / "stage-01-software-intake"
             self.assertTrue((intake / "procedures/bootstrap-consumer.md").is_file())
             self.assertFalse((intake / "proxy-cache.md").exists())
-            reference = deployment.parent / "08-reference/proxy-cache.md"
+            reference = deployment.parent / "reference/proxy-cache.md"
             self.assertTrue(reference.is_file())
             self.assertNotIn("```bash", reference.read_text(encoding="utf-8"))
             self.assertTrue((deployment / "stage-08-observability/step-13-infrastructure-monitoring.md").is_file())
@@ -286,7 +286,7 @@ class DeploymentNavigation(TierRepositoryTestCase):
 
     def test_every_stage_ends_with_its_hardening_and_handoff_route(self):
         for deployment in self.deployment_roots():
-            hardening = (deployment.parent / '05-operations/01-hosting/guest-hardening.md').resolve()
+            hardening = (deployment.parent / 'operations/01-hosting/guest-hardening.md').resolve()
             self.assertTrue(hardening.is_file())
             for root in self.owners(deployment):
                 content = root.read_text(encoding='utf-8')
@@ -317,7 +317,7 @@ class DeploymentNavigation(TierRepositoryTestCase):
 
     def test_hardening_is_selected_at_first_service_deployment_not_hidden_in_foundation(self):
         for deployment in self.deployment_roots():
-            security = deployment.parent / "05-operations/01-hosting/linux-security.md"
+            security = deployment.parent / "operations/01-hosting/linux-security.md"
             root = deployment / "stage-01-software-intake/README.md"
             content = root.read_text(encoding="utf-8")
             self.assertTrue(security.is_file())

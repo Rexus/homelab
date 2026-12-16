@@ -45,10 +45,10 @@ guide figures; they do not prescribe a separate architecture or override current
   root/signature, expected ceremony interval and expiry, with an independently monitored heartbeat.
   Missed checker heartbeats must escalate too; no timer stores signing/unlock credentials.
 - Foundation and all ten stage owners end with an explicit numbered securing checkpoint linked to
-  docs/05-operations/01-hosting/guest-hardening.md. Baselines apply during deployment; closeout accepts
+  docs/operations/01-hosting/guest-hardening.md. Baselines apply during deployment; closeout accepts
   selected controls, temporary-access cleanup and independent recovery without requiring a later stage.
   Secure Boot, vTPM and encryption are separate qualified choices, not universal late toggles.
-  docs/05-operations/deployment-commands.md owns the compact setup/configuration/command index.
+  docs/operations/deployment-commands.md owns the compact setup/configuration/command index.
 - Foundation Step 11 explicitly commissions the physical Proxmox servers: management/MFA/TLS,
   the accepted signed host boot chain and physical TPM 2.0 where supported. Firmware activation
   is a vendor-console action, preferably before a fresh host install; Tier 0's native host recipe
@@ -116,7 +116,7 @@ guide figures; they do not prescribe a separate architecture or override current
 - Deployment stage folders use zero-padded two-digit numbers (stage-01 through stage-10) so
   lexical/GitHub sorting follows the installation sequence. Update references and migration targets
   together; retain former route keys so project-owned links survive generated-documentation refresh.
-- Availability is explained in docs/08-reference/capabilities/04-hosting/05-availability.md. Distinguish
+- Availability is explained in docs/reference/capabilities/04-hosting/05-availability.md. Distinguish
   active-active, active-passive and automatic VM restart (Proxmox HA); neither topology nor
   the product's HA label proves uninterrupted service. Tie acceptance to measured outage,
   data guarantees, independent failure domains and the scaling/headroom budget.
@@ -142,18 +142,18 @@ guide figures; they do not prescribe a separate architecture or override current
   and split competing placement, request and health/recovery questions. Successful parsing, palette
   matching or collision checks alone do not establish a clear picture. Reuse one editable asset when
   deployment and operations show the same selected scope, so visual repairs reach both reader paths.
-- Step 11's basic platform placement uses docs/08-reference/diagrams/kubernetes-platform.svg.
+- Step 11's basic platform placement uses docs/reference/diagrams/kubernetes-platform.svg.
   Its service stacks, existing dependencies and source links retain one scope. Explicit node stacks
   in platform-cluster-runtime.svg and the control/workload runtime figures illustrate the linked starter
   inputs. Use editable SVG when Mermaid's compound ranks stretch cells or break the required placement;
   keep new assets registered with the generator and checked against actual inventory/module inputs.
 - Static Mermaid block/flowchart figures declare Arial at 14px in both the root fontFamily setting and
   themeVariables; the root setting is required for consistent HTML labels in the reviewed renderer.
-  Keep sequence/plot colours theme-aware. See docs/04-development/diagrams.md for the exact source contract.
+  Keep sequence/plot colours theme-aware. See docs/development/diagrams.md for the exact source contract.
 - Sequence views order participants from consumer to authority and time downward, distinguish
   requests from responses, and group phases with `rect`. Keep service-local authorization separate
   from authentication and choose exchanges for the actual protocol. Reuse the
-  [identity Service access reference](../docs/08-reference/capabilities/09-identity/README.md#service-access).
+  [identity Service access reference](../docs/reference/capabilities/09-identity/README.md#service-access).
 - In tiered placement views, keep Tier 2 as the top ownership row. Internet/upstream sources and external
   clients sit to its left. Tenants and users enter their target owner's listener from the left. Keep actual
   lower-tier consumers below their upper-tier provider. The project diagram guide owns this placement rule.
@@ -162,7 +162,7 @@ guide figures; they do not prescribe a separate architecture or override current
   starts with the selected running deployment. Introduce substantial enhancements at the start of
   their own section, keep alternatives separate, and refer to stable figure anchors from related steps.
   Focused procedures can link the owning overview instead of repeating it.
-- Keep diagram colour roles distinct using docs/08-reference/diagrams/palette.json: pure gray tier shades
+- Keep diagram colour roles distinct using docs/reference/diagrams/palette.json: pure gray tier shades
   (Tier 2 lightest, Tier 1 medium, Tier 0 strongest), independently styled protection zones
   (light rose DMZ/Edge, medium blue Services, stronger green Control),
   blue-gray Kubernetes, gray-rose networks, warm beige traffic interfaces with dark text, mauve policy/access rules,
@@ -175,7 +175,7 @@ guide figures; they do not prescribe a separate architecture or override current
   Actual networks, hosts and Kubernetes runtimes use solid outlines. Preserve violet storage and amber custody.
   Use dotted deploymentGroup boundaries for logical service collections, never label them as networks.
   Keep IdP state below its application; offline custody sits at the bottom outside connected runtimes.
-- Identity deployment and operations share docs/08-reference/diagrams/identity-operations.svg for 4:3 placement:
+- Identity deployment and operations share docs/reference/diagrams/identity-operations.svg for 4:3 placement:
   IdP state below Keycloak, and a full-width offline custody row below connected services.
   The SVG is editable source and a registered generated-documentation asset; its geometry is checked.
 - Identity federation uses native Keycloak ordered LDAPS member URLs in `control_applications_ldap_url`.
@@ -190,7 +190,7 @@ guide figures; they do not prescribe a separate architecture or override current
   Name already completed IaC work explicitly when a later idempotent run verifies/reuses it.
 - Service-facing DNS uses stable, familiar lowercase functional labels, usually 2–8 characters:
   iam/auth/idp/sso, ldap, dc where applicable, smtp/imap/pop/mx, proxy/cache, git, db, nfs,
-  ca/secrets, registry, logs/metrics, cd/release. docs/02-conventions/service-dns.md owns this rule.
+  ca/secrets, registry, logs/metrics, cd/release. docs/conventions/service-dns.md owns this rule.
   Default <service>.<platform_internal_domain>; environment/project scopes are optional. Keep numbered machine
   identities separate and preserve required protocol member names, discovery records, TLS SANs
   and canonical issuer/client URLs. This preference is not a DNS limit or an automatic rename.
@@ -254,7 +254,7 @@ guide figures; they do not prescribe a separate architecture or override current
   Dedicated filenames and titles match that route: step-<number>-<task>.md for main steps,
   step-<number><letter>-<task>.md for options. Companion guides share the path prefix;
   reusable guides spanning several steps or lifecycle operations live under procedures/.
-  Optional lookup material belongs in docs/08-reference/, not beside numbered installation steps.
+  Optional lookup material belongs in docs/reference/, not beside numbered installation steps.
   Renumbering updates filenames, links and refresh-move targets together, not just README labels.
   Complete all selected paths before the next stage. Enhancements are scheduled after their real
   prerequisites, even when they extend earlier capabilities; never send a fresh operator to a future
@@ -264,7 +264,7 @@ guide figures; they do not prescribe a separate architecture or override current
   followed by physical host and retained guest security commissioning in action 11.
   Bootstrap has nineteen sequential actions; template-refresh remains separate later maintenance/state. Select HA/SDN before guests, complete SDN
   authorization after bootstrap, and qualify guest HA/ProxLB before leaving Foundation. Old anchors remain.
-  Linux host security belongs under docs/05-operations/01-hosting/linux-security.md and is first selected at
+  Linux host security belongs under docs/operations/01-hosting/linux-security.md and is first selected at
   Stage 1 option 8b after cache VMs exist, not a pre-guest Foundation deployment.
 - Normal post-bootstrap deployment provisions the complete selected realization through IaC:
   Terraform owns guests, attached disks and state; Ansible owns guest filesystems, persistent mounts
@@ -298,7 +298,7 @@ guide figures; they do not prescribe a separate architecture or override current
   Shared's baseline can install explicitly selected RPM sources and public OS trust anchors;
   custody approval remains separate from controller-driven certificate transfer/token commands.
 - Prefer 3–8 character unqualified guest hostnames, including the instance suffix: boot-1,
-  idm-1, log-1. Keep role abbreviations in docs/02-conventions/proxmox-conventions.md.
+  idm-1, log-1. Keep role abbreviations in docs/conventions/proxmox-conventions.md.
   This is a readability preference, not the DNS limit or SDN VNet's hard naming restriction;
   template/build titles and Kubernetes release/object names have separate contracts.
   Starter key/name changes never rename deployed guests, inventory or Terraform state automatically.
@@ -331,7 +331,7 @@ guide figures; they do not prescribe a separate architecture or override current
   accepted content. OCI/Trivy gates and opaque guest-filesystem scanning remain separate integrations.
   Keep publisher trust, malware assessment and vulnerability policy distinct;
   Tier 0 selects/verifies updates and retains independently usable supply. See
-  docs/08-reference/capabilities/07-software-intake/01-verification.md. Do not reject every OS update for any CVE.
+  docs/reference/capabilities/07-software-intake/01-verification.md. Do not reject every OS update for any CVE.
 - Create boot-1 as a full clone, never a linked clone. Retain an offline VM backup with
   both OS/workspace disks and a tested restore path outside the failed platform. A full
   clone alone is not disaster recovery; original state, keys and approved tooling must survive.
@@ -390,7 +390,7 @@ guide figures; they do not prescribe a separate architecture or override current
 - public cluster entry points are `terraform/deployments/kubernetes/` and
   `scripts/kubernetes-cluster.sh`; retain existing Talos state, inventory, provider,
   and credential contracts. The old script delegates; old roots require deliberate migration
-- `docs/03-deployment/stage-04-kubernetes/procedures/kubernetes.md` owns cluster choices and common readiness;
+- `docs/deployment/stage-04-kubernetes/procedures/kubernetes.md` owns cluster choices and common readiness;
   its `talos-terraform.md` sibling and stage's `step-1b-existing-cluster.md` own implementation procedures
 - The complete supplied human-SSO rollout qualifies Talos 1.13.x and requires the original
   Terraform-owned plan. Manual cluster credentials survive later guides, but that alternative's
@@ -470,10 +470,10 @@ guide figures; they do not prescribe a separate architecture or override current
 - link VMID and other maintained conventions rather than repeating their allocation rules;
   network tables distinguish SDN VNet ID (2-8 lowercase alphanumeric characters, no hyphens/underscores)
   from the readable network label/Alias and VM/DNS names
-- docs/02-conventions/ is the shallow front door for maintained VMID, naming/tag and network-allocation guides;
+- docs/conventions/ is the shallow front door for maintained VMID, naming/tag and network-allocation guides;
   platform-standards.md is the project-owned selection sheet beside the generated architecture README.
   Preserve older naming-conventions.md records on refresh; link them for manual review.
-- docs/02-conventions/vmid-convention.md owns the central VMID quick reference and editable SVG.
+- docs/conventions/vmid-convention.md owns the central VMID quick reference and editable SVG.
   Starter IDs use T C NN with category 0 reserved in every guest allocation group.
   Categories 1-6 are control planes, workers, identity/trust/core services, network/edge,
   observability/logging, and administration/automation. Category is guest function, not criticality
@@ -482,20 +482,20 @@ guide figures; they do not prescribe a separate architecture or override current
   1xx, 2xx, 3xx, 4xx, 5xx, 6xx (manual boot-1 601, runner 611, optional ceremony 621).
   3xxx labs and 4xxx clients remain Tier 2-owned, 9xxx templates/builders Tier 0-owned.
   Existing local IDs/state are never renumbered by refresh; new example IDs are not a migration.
-- docs/05-operations/01-hosting/change-vmid.md owns planned full-clone renumbering with complete
+- docs/operations/01-hosting/change-vmid.md owns planned full-clone renumbering with complete
   NIC/MAC preservation, independent host access, original-off cutover, ownership branches and rollback.
   The linked recovery/terraform-import.md owns single-resource Linux VM rebinding for clones/restores;
   retain logical keys and unrelated state. Select the actual owning setup/resource, not a service-specific recipe.
   Runnable state/VMID maintenance starts a dedicated child Bash shell so terminating checks cannot close
   the operator's SSH session. Prompt labels are navigation only. Shared selection offers the actual
   sibling checkout default and retries mistyped paths before Terraform runs.
-- docs/05-operations/01-hosting/vmid-data-disks.md owns extra-disk choices during VMID cutover:
+- docs/operations/01-hosting/vmid-data-disks.md owns extra-disk choices during VMID cutover:
   preserve full-clone copies, reassign an original managed volume with native Proxmox ownership transfer,
   or deliberately rebuild disposable data through IaC. Preserved filesystems keep UUID pins and matching
   controller/device bindings. Clearing a pin is not a reset or permission to bypass persistent-mount guards.
   A transferred disk must return to the old VM before rollback; a fresh guest prints a new UUID to retain.
   Keep these runbooks service-neutral: old/new VM and actual owning inputs, with no named workload examples.
-- docs/02-conventions/iac-inputs.md owns the public storage-input naming pattern:
+- docs/conventions/iac-inputs.md owns the public storage-input naming pattern:
   <service>_<volume>_uuid for new UUID pins and <service>_<volume>_device for selectors. Use the role's
   actual namespace/schema and printed key; existing expected-qualified inputs remain supported.
   A future public-key rename needs compatibility and evidence that preserved UUID guards still apply.
@@ -585,14 +585,14 @@ guide figures; they do not prescribe a separate architecture or override current
   administrators, or qualified retention locks when privileged deletion must be prevented.
   One homelab operator may hold all roles with separate credentials; same-person custody
   is explicit, not WORM. Growth/access changes trigger review, not an automatic cloud dependency.
-  docs/08-reference/capabilities/11-operations/02-log-retention.md owns this choice; Stage 3 options 7a/7b guide it.
+  docs/reference/capabilities/11-operations/02-log-retention.md owns this choice; Stage 3 options 7a/7b guide it.
 - Logging implementation: Shared owns stateless `log_forwarder`; tier inventories,
   source keys/cursors and selectors stay local. Tier 0 owns reviewed-CSR signing,
   receiver, create-only NAS checkpoints, audited application filesystem views and
   independent restic jobs on a separate recovery host. NAS accounts/snapshots and
   independent storage are commissioned prerequisites, not collector privileges.
   Native sender release is transport-based; expose the unprotected tail explicitly.
-  This bounded-loss main path is not replicated intake or WORM. See `docs/08-reference/logging-pipeline.md`.
+  This bounded-loss main path is not replicated intake or WORM. See `docs/reference/logging-pipeline.md`.
 - All source Linux, template and Kubernetes Terraform roots verify Proxmox TLS. Provisioning
   entry points reject current/legacy insecure environment flags; bootstrap trusts the Proxmox CA.
 - Linux VM, Kubernetes and LXC NIC resources explicitly enable Proxmox firewall participation;
@@ -638,9 +638,9 @@ guide figures; they do not prescribe a separate architecture or override current
 - Tier 0 operates and recovers without Tier 2; request-source loss pauses new
   requests, not control operations, and must not trigger workload deletion
 - delegated provisioning is a design goal, not an implemented controller or API;
-  its authoritative contract is docs/08-reference/capabilities/04-hosting/02-provisioning.md
-- docs/03-deployment/foundation/ contains unnumbered host/network/access/template prerequisites;
-  docs/03-deployment/README.md indexes ten numbered capabilities: software intake, cryptographic trust,
+  its authoritative contract is docs/reference/capabilities/04-hosting/02-provisioning.md
+- docs/deployment/foundation/ contains unnumbered host/network/access/template prerequisites;
+  docs/deployment/README.md indexes ten numbered capabilities: software intake, cryptographic trust,
   protected logging, Kubernetes, Identity, Secrets, Delivery, Observability, Development platform and Lab environments
 - Stage 4 owns control-cluster bootstrap and common add-on/audit/recovery gates;
   Stage 5 owns dedicated directory VMs and federation on the existing cluster;
@@ -726,13 +726,13 @@ guide figures; they do not prescribe a separate architecture or override current
 - administration uses task/FAQ navigation and short operator runbooks: execution host/repository,
   prerequisites, exact inputs, numbered commands, expected result and stop/rollback paths.
   Preserve recovery/custody gates; link design rationale to architecture. Backup theory lives in
-  docs/08-reference/capabilities/11-operations/04-backup-recovery.md; provider field details belong in reference docs.
+  docs/reference/capabilities/11-operations/04-backup-recovery.md; provider field details belong in reference docs.
 - normal Linux deploy.sh calls Terraform apply once, with its native inline plan/approval;
   --plan-only is optional and --auto-approve uses -input=false for approved CI. Dedicated
   template/Kubernetes saved-plan workflows and manual signing/activation gates remain explicit.
 - deployment guides name the working generated repository and upstream source directory near the top;
   IaC tables distinguish tier-owned inputs/resources from Shared helper implementations;
-  docs/03-deployment/README.md#repository-locations owns the checkout/path convention
+  docs/deployment/README.md#repository-locations owns the checkout/path convention
 - optional step-Nb/step-Nc guides sit beside the main README, identify their branch
   and return point; detailed configuration lives in that stage's procedures/ folder
 - Trust Step 1b hardware protection is optional; the USB hsm setup provides VMs and OS baseline,
@@ -749,12 +749,12 @@ guide figures; they do not prescribe a separate architecture or override current
   DMZ membership never allows peer access or unsolicited WAN publication
 - authoritative mirrors and general Internet-facing build runners remain Tier 1 / DMZ,
   using the separate delivery_edge subnet; they hold no Tier 0 credentials
-- controlled software intake is documented in docs/08-reference/capabilities/07-software-intake/README.md;
+- controlled software intake is documented in docs/reference/capabilities/07-software-intake/README.md;
   Squid/VIP supplies the existing explicit proxy/cache, not a mirror or patch controller
 - Stage 1 Steps 14–16 explicitly commission Proxmox host update access using Tier 0's existing
   proxmox-hosts.yml recipe (Datacenter download proxy plus per-host APT), then links controlled
   one-host-at-a-time maintenance. Hosts pull through the proxy; the cache gets no host authority.
-- software intake is a separate early capability at docs/03-deployment/stage-01-software-intake/,
+- software intake is a separate early capability at docs/deployment/stage-01-software-intake/,
   not a foundation option; it is numbered Stage 1 and
   the later Stage 7 Harbor/OCI path extends this capability without becoming a bootstrap dependency
 - connected Tier 0 clients may initiate approved update pulls without granting lower-tier
@@ -804,12 +804,12 @@ guide figures; they do not prescribe a separate architecture or override current
 
 ## Documentation intent
 
-- docs/07-decisions/README.md keeps each decision in one concise table row with choice, status,
+- docs/decisions/README.md keeps each decision in one concise table row with choice, status,
   rationale, consequences and review trigger. Supporting explanations belong in the owning design
   documents and are linked from the row. Keep compatibility anchors in the table entry, consolidate
   overlapping material, and preserve superseded decisions as history. Accepted architecture,
   implementation coverage and measured live qualification remain distinct records.
-- docs/08-reference/capabilities/README.md owns the seven foundational capabilities and reference placement map;
+- docs/reference/capabilities/README.md owns the seven foundational capabilities and reference placement map;
   use named services, tiers vertically (2, 1, 0), and layers horizontally (Edge, Application, Control)
 - domain diagrams expand the same capabilities into components, runtimes and cross-tier consumers;
   product names belong in reference realizations, not the top-level capability map
@@ -831,7 +831,7 @@ guide figures; they do not prescribe a separate architecture or override current
 - hosting/, networking/, data/, identity/, cryptography/, software/ and operations/ own capability designs;
   zero-trust access, scaling, failure domains and recovery constrain all seven rather than form stages
 - architecture is the static intended design: context, components, interfaces, variants and constraints
-- docs/03-deployment/readiness.md owns acceptance criteria; generated deployments.md owns site completion
+- docs/deployment/readiness.md owns acceptance criteria; generated deployments.md owns site completion
   tracking and selected options; the deployment index owns stages
 - use direct IT-domain directories, not intermediate system-design/subsystem-design indexes
 - design records contain required guarantees, never stage-based states or current readiness
@@ -841,7 +841,7 @@ guide figures; they do not prescribe a separate architecture or override current
 - cryptography supports software, single USB, replicated USB and network-HSM designs;
   service seals are separate choices; do not imply every option has an installer
 - deployment/, development/, and administration/ separate installation, code and operations;
-  06-paths/ contains only short repository checklists; 08-reference/ contains exact contracts
+  paths/ contains only short repository checklists; reference/ contains exact contracts
 - development/ opens with a visual repository map and fast edit routes; code-layout.md maps real
   entry points, tier inputs and Shared calls, while adding-service.md and debugging.md give short recipes
 - developer examples name the working repository, distinguish private live inputs from upstream examples,
@@ -871,7 +871,7 @@ guide figures; they do not prescribe a separate architecture or override current
 - prefer diagrams, lists, and tables over long prose
 - make example-to-live-file patterns explicit
 - keep instructions fast to scan and easy to maintain
-- follow [diagram conventions](../docs/04-development/diagrams.md): Tier 2/1/0 top-down,
+- follow [diagram conventions](../docs/development/diagrams.md): Tier 2/1/0 top-down,
   Edge/Services/Control left-to-right; use block grids for placement and nested flowcharts
   for interfaces; validate the shared palette and render both light and dark themes
 - make it easy to do right: avoid encoding tier, zone, VLAN, and IP into names

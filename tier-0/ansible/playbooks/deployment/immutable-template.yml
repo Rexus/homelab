@@ -11,7 +11,7 @@
     guest_ready_group: immutable_template_builders
 
 # Compute: optional image-based Linux builder.
-# Recipe mapping: docs/05-operations/01-hosting/ansible-recipes.md
+# Recipe mapping: docs/operations/01-hosting/ansible-recipes.md
 - name: Prepare image-based Linux template builders
   hosts: immutable_template_builders
   become: true

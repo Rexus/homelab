@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 972 190" role="img" aria-labelledby="title" data-view-id="delivery-kubernetes-job-image-start">
 <title id="title">Kubernetes runner | Job image startup</title>
-<metadata>renderer=skyview-svg-12; source-sha256=666a9ae93dd570ced55a900cf43ac8c8be36241b20f75f04efa08eb38bf80218; view-sha256=9470b31f4be7b90fba6f263b1f82b779fbe0dfe897a01719a099d42a0c78660d</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=858e544c413b15c98afab516c1b5cc6f8904eeeafb5e1732dca1da37a891a894; view-sha256=9470b31f4be7b90fba6f263b1f82b779fbe0dfe897a01719a099d42a0c78660d</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

@@ -667,7 +667,7 @@ refinements were rerendered separately. SVG computed colours matched the semanti
 layouts were visually inspected; these local checks do not qualify hosted rendering or live operations.
 
 Tooling remains Node 24.14.1, Mermaid 11.17.2 and headless Edge 157.0.4341.46. Reproduction and canonical
-source formats are documented in docs/04-development/diagrams.md. No runtime deployment, failover,
+source formats are documented in docs/development/diagrams.md. No runtime deployment, failover,
 restore, remote update, commit or push was performed in this visual follow-up.
 
 ### Complete documentation diagram sweep, 2026-11-14
@@ -701,7 +701,7 @@ backgrounds; SVG computed colours/outlines matched the palette. Rendered correct
 including the two layouts that parsed correctly but still required explicit composition.
 
 Tooling: Node 24.14.1, cached Mermaid 11.17.2, Playwright and headless Edge 157.0.4341.46.
-Source formats and public reproduction commands are documented in docs/04-development/diagrams.md;
+Source formats and public reproduction commands are documented in docs/development/diagrams.md;
 editable SVGs are authoritative vector sources. Small request chains remain naturally wide without
 artificial padding. The right-hand origins in the edge-proxy view are backend dependencies, not
 Internet sources. Hosted-renderer presentation and live deployment/failover/recovery remain unqualified.
@@ -849,7 +849,7 @@ boundaries. Final targeted renders/checks followed visual refinements. A success
 not treated as visual acceptance, and not every screenshot was individually inspected at full size.
 
 Review used Mermaid 11.17.2 and Edge 157.0.4341.46. Editable fences remain authoritative;
-[export instructions](../docs/04-development/diagrams.md#export-a-review-copy) describe portable review.
+[export instructions](../docs/development/diagrams.md#export-a-review-copy) describe portable review.
 No live infrastructure, HA/recovery behavior or hosted GitLab/GitHub renderer was qualified.
 
 ### Logging producer inventory reuse, 2026-11-13
@@ -880,7 +880,7 @@ All 26 focused diagram, architecture-order and source/generated navigation check
 The two runtime figures rendered with Mermaid 11.17.2 on light/dark page backgrounds at
 1100px and 760px; the new capacity figure was visually inspected at both reading widths.
 Its shared grid keeps profile widths comparable across hosts. Editable Markdown remains
-authoritative; [diagram export instructions](../docs/04-development/diagrams.md#export-a-review-copy)
+authoritative; [diagram export instructions](../docs/development/diagrams.md#export-a-review-copy)
 describe reproduction. Local rendering does not establish hosted-renderer parity or live capacity acceptance.
 
 ### Commit preparation, 2026-11-13
@@ -978,7 +978,7 @@ receiver, signing ceremony, failover, retention denial or restore was performed.
 
 ### Service DNS convention, 2026-11-13
 
-`docs/02-conventions/service-dns.md` now owns familiar service labels, optional
+`docs/conventions/service-dns.md` now owns familiar service labels, optional
 environment/project scope and the separation from individual machine identities.
 Architecture, deployment inputs and the generated platform-standards worksheet link
 to that rule. New examples coordinate Git/CI, CA portal, data-service, observability
@@ -1461,7 +1461,7 @@ Validation of the integrated changes:
   Root/mount-namespace backup tests, native rsyslog/GnuTLS sender tests and unavailable-tool cases
   remain explicit exclusions; do not interpret the portable skip count as native acceptance.
 
-The [implementation map](../docs/08-reference/implementation-support.md#stage-coverage)
+The [implementation map](../docs/reference/implementation-support.md#stage-coverage)
 remains the public source of truth. Client-auth certificate issuance is a commissioned
 integration; the default issuer profile supplies server certificates. Kubernetes SSO
 qualifies Talos 1.13, not 1.14. Hardware HSM/ACME and tenant allocation retain their
@@ -1479,7 +1479,7 @@ and [operational verification](operational-verification.md) before checking live
   Keep malware detection, publisher authentication and vulnerability assessment distinct.
 
 The subsequent verified-intake implementation adds the optional Tier 1 `intake` setup and
-source-mapped [deployment guide](../docs/03-deployment/stage-02-trust/step-15b-verified-intake.md).
+source-mapped [deployment guide](../docs/deployment/stage-02-trust/step-15b-verified-intake.md).
 It supplies native RPM/APT acquisition, copied-content verification, ClamAV gates, private quarantine,
 immutable HTTPS publication and scheduling. Terraform supplies its VM/disks; guarded Ansible supplies
 the dedicated filesystem and UUID mount. The single worker still requires approved native tools,
@@ -1489,7 +1489,7 @@ Live acceptance remains [INTAKE-6–9](operational-verification.md#software-inta
 Proposal-completeness review, 2026-11-10: the core staged-intake installer is supplied;
 the following implementation/integration work remains before the entire proposal is covered:
 
-- [x] Supply [tier-owned native consumer recipes](../docs/03-deployment/stage-02-trust/step-15b-verified-consumers.md)
+- [x] Supply [tier-owned native consumer recipes](../docs/deployment/stage-02-trust/step-15b-verified-consumers.md)
   for RPM/APT selections, publisher keyrings, public trust and strict metadata refresh.
   Independent network bypass denial remains a live acceptance check, not an Ansible assertion.
 - [ ] Add intake-specific health metrics and severity-based alerts: definition age, scanner/job
@@ -1572,7 +1572,7 @@ the development platform and a bounded lab application. Empty GitOps directories
 remain adoption points, not the installation executor. Direct infrastructure CI
 explicitly trusts the dedicated GitLab project and its control/hosting authorities.
 
-The [stage coverage](../docs/08-reference/implementation-support.md#stage-coverage)
+The [stage coverage](../docs/reference/implementation-support.md#stage-coverage)
 is the authoritative installation/prerequisite map. Independent API endpoints,
 prepared storage, approved images, certificate custody, external GitLab data services
 and selected product interfaces still require commissioning. Separate API-endpoint and
@@ -1676,7 +1676,7 @@ No live acceptance box is checked by this consistency review.
   credentials, NAS-owned snapshot commissioning contract, independent restic jobs with no prune,
   offline verifier and restore procedure, native raw/view read audit and fixed application-only
   filesystem views. Actual NAS grants/snapshots/audit and physical independence need live proof.
-  [Locked retention](../docs/03-deployment/stage-03-logging/step-7b-retention-lock.md), replicated intake
+  [Locked retention](../docs/deployment/stage-03-logging/step-7b-retention-lock.md), replicated intake
   remain separate variants, not supplied by this NAS implementation. Tier 1 search is
   independently installed; approved projections and their scoped persistent exporter
   have a separate Tier 0 recipe and require live access/replay qualification.
@@ -1691,7 +1691,7 @@ supplied. Their live proof is tracked in the separate
   and storage are explicit pre-bootstrap prerequisites; no public Tier 2 edge dependency.
 - [x] **P1: Cluster services.** Native pinned platform, SOPS/decryption and per-node
   protected collection recipes replace the empty-starter installation gap. The
-  [cluster foundation](../docs/03-deployment/stage-04-kubernetes/procedures/kubernetes.md#cluster-foundation)
+  [cluster foundation](../docs/deployment/stage-04-kubernetes/procedures/kubernetes.md#cluster-foundation)
   still requires live endpoint, persistence, audit and recovery acceptance.
 - [x] **P1: Control application installers.** Native Keycloak, Vault, NetBox and Headlamp
   recipes include data dependencies, scoped authentication and explicit recovery gates.
@@ -1727,64 +1727,67 @@ inspected. Every selected path still needs its own live acceptance evidence.
 
 | Path | Entry | Review outcome / remaining proof |
 | --- | --- | --- |
-| Bootstrap workspace | [Foundation 3a](../docs/03-deployment/foundation/bootstrap/step-3a-bootstrap-storage.md) | Local filesystem, persistent UUID mount and reboot path; independent backup/restore proof remains manual |
-| Bootstrap LVM root | [Foundation 3b](../docs/03-deployment/foundation/bootstrap/step-3b-bootstrap-lvm.md) | Disk/PV/root growth or added PV; verify the real layout and retain every required disk in recovery copies |
-| Bootstrap home bind | [Foundation 3c](../docs/03-deployment/foundation/bootstrap/step-3c-bootstrap-home.md) | Ownership, SSH and SELinux checks before repository/key creation; console/reboot/rollback proof remains manual |
-| Offline bootstrap tooling | [Foundation 3e](../docs/03-deployment/foundation/bootstrap/step-3e-bootstrap-offline.md) | Matching OS/Python/CPU, verified bundle/provider artifacts; does not imply every later stage is disconnected-ready |
-| Alternative balancing | [Foundation 10b](../docs/03-deployment/foundation/proxmox/step-10b-proxlb.md) | ProxLB qualification after API and a movable guest exist; one scheduling owner and live failover proof required |
-| Existing cache update | [Software intake 2b](../docs/03-deployment/stage-01-software-intake/step-2b-adopt-update.md) | Preserve original inputs/state, refresh automation and retest consumers; verified worker installation remains Stage 2 |
-| Windows Update | [Software intake 7b](../docs/03-deployment/stage-01-software-intake/step-7b-windows-update.md) | Review source and client scope, configure the chosen route and validate a representative Windows consumer |
-| Bootstrap intake | [Software intake Steps 10-13](../docs/03-deployment/stage-01-software-intake/procedures/bootstrap-consumer.md) | Apply the accepted endpoint, activate the shell and prove package/tool access before retiring temporary egress |
-| Infrastructure health | [Observability Step 13](../docs/03-deployment/stage-08-observability/step-13-infrastructure-monitoring.md) | Connect Tier 0-owned hardware/host collection and approved Tier 1 metric delivery; verify alerts and isolation |
-| Protected search projections | [Observability 14b](../docs/03-deployment/stage-08-observability/step-14b-protected-log-search.md) | Tier 0-approved copies and scoped ingestion; test denial/replay without granting original-archive authority |
-| Private application | [Lab 3a](../docs/03-deployment/stage-10-lab-environments/step-3a-application.md) | Native namespace/application path; verify access isolation, update/rollback and recovery |
-| Public website | [Lab 4b](../docs/03-deployment/stage-10-lab-environments/step-4b-public-https.md) | Existing edge or explicitly provision it first; real DNS, origin TLS, renewal/failover and denied-route proof required |
-| Workload signals | [Lab 5b](../docs/03-deployment/stage-10-lab-environments/step-5b-telemetry.md) | Scoped Collector, queues and distinct credentials; verify source-to-query delivery and recovery |
-| Foundation | [Preparation](../docs/03-deployment/foundation/README.md) | Network, access, templates and recovery precede capability deployment; live commissioning required |
-| Software intake | [Stage 1](../docs/03-deployment/stage-01-software-intake/README.md) | Early Squid/VIP path; independent bootstrap supply and later repository/Harbor extensions; no complete patch controller |
-| Trust | [Stage 2](../docs/03-deployment/stage-02-trust/README.md) | Software PKI, native YubiHSM/PicoHSM provider and original-key issuer operations supplied; qualify physical mechanisms, CA audit, ceremonies and live recovery |
-| Logging | [Stage 3](../docs/03-deployment/stage-03-logging/README.md) | Linux/NAS recipes supplied; actual NAS custody, devices, bounded-loss fault and restore acceptance outstanding |
-| Kubernetes | [Stage 4](../docs/03-deployment/stage-04-kubernetes/README.md) | Native node/platform/audit recipes; independent endpoint, storage, enrollment and live acceptance required |
-| Identity | [Stage 5](../docs/03-deployment/stage-05-identity/README.md) | Dedicated directory, Keycloak/LDAP and staged Kubernetes SSO; ceremony, accounts and live denial/recovery acceptance required |
-| Secrets | [Stage 6](../docs/03-deployment/stage-06-secrets/README.md) | Native cluster Vault/NetBox/Headlamp and independent monitoring; initialization and qualified recovery custody required |
-| Delivery | [Stage 7](../docs/03-deployment/stage-07-delivery/README.md) | Native platform/Harbor plus Argo CD or complete native Spinnaker; exact selected controller, targets and live acceptance remain explicit |
-| Observability | [Stage 8](../docs/03-deployment/stage-08-observability/README.md) | Native Kubernetes signal backends/UIs and independent Tier 0 polling; scoped projections and live availability/access tests remain required |
-| Development platform | [Stage 9](../docs/03-deployment/stage-09-development/README.md) | Native GitLab/runner charts and separate native data VMs, dedicated infrastructure runner, Vault JWT root and saved-plan handover; data/backup commissioning and live acceptance required |
-| Lab environments | [Stage 10](../docs/03-deployment/stage-10-lab-environments/README.md) | VM/cluster, bounded application/policy/RBAC, scoped telemetry and opt-in HTTPS; profiles are not an allocator; live tenant acceptance required |
-| Proxmox HA | [Foundation 1b](../docs/03-deployment/foundation/proxmox/step-1b-cluster-ha.md) | Quorum/storage/fencing separate from VM creation; physical failure tests outstanding |
-| Guest SDN | [Foundation 1c](../docs/03-deployment/foundation/proxmox/step-1c-sdn.md) | Manual VNet setup; verify every eligible node and one tagging owner |
-| Redundant logging | [Logging 6b](../docs/03-deployment/stage-03-logging/step-6b-redundant-intake.md) | Added hosts do not establish replicated commitment or retention |
-| NAS-backed evidence | [Logging 7a](../docs/03-deployment/stage-03-logging/step-7a-nas-archive.md) | Checkpoint/backup/audit-view recipes supplied; NAS-owned snapshots/accounts and live failure/access proof remain commissioning |
-| Retention-locked evidence | [Logging 7b](../docs/03-deployment/stage-03-logging/step-7b-retention-lock.md) | Stronger deletion boundary documented; actual lock mode, publication, replica and recovery integration still required |
-| Shared USB HSM | [Trust 1b](../docs/03-deployment/stage-02-trust/step-1b-usb-hsm.md) | Native host/provider/remoting installation and original-key checks; physical key copies, application sessions and actual failure recovery remain acceptance |
-| Network HSM | [Trust 1c](../docs/03-deployment/stage-02-trust/step-1c-network-hsm.md) | Vendor commissioning/client/HA procedure required |
-| Single USB device | [Trust 1d](../docs/03-deployment/stage-02-trust/step-1d-single-usb.md) | Custody/backup procedure required; availability is not inferred from a token |
-| Existing managed cluster | [Kubernetes 1b](../docs/03-deployment/stage-04-kubernetes/step-1b-existing-cluster.md) | Existing IaC lifecycle owner; adoption/restore distinct from fresh bootstrap |
-| Vault VM | [Secrets 1b](../docs/03-deployment/stage-06-secrets/step-1b-vault-vm.md) | Supplied host/service recipe; initialization, authorization, audit forwarding and restore remain explicit |
-| Seal choice | [Secrets 1c](../docs/03-deployment/stage-06-secrets/step-1c-seal-integration.md) | Shamir/Transit/PKCS#11 capability and edition checks; no automatic migration |
-| Observability VMs | [Observability 1b](../docs/03-deployment/stage-08-observability/step-1b-dedicated-vms.md) | Native seven-host products, data mounts and two-parent/five-child Netdata; live service/recovery checks remain separate from Tier 0 monitoring |
-| Independent signing API | [Secrets 11b](../docs/03-deployment/stage-06-secrets/step-11b-openbao.md) | Native OpenBao/plugin and original external-key mappings, scoped certificate clients and audit; native software-token integration passed, actual Yubi/Pico/HA/recovery proof remains |
-| Operator hardware authentication | [Secrets 21b](../docs/03-deployment/stage-06-secrets/step-21b-hardware-authentication.md) | Enrollment and lost-token recovery are manual; retain break-glass access |
-| Argo CD | [Delivery 2a](../docs/03-deployment/stage-07-delivery/step-2a-argocd.md) | Native installation guide; restricted projects, SSO, destination and rollback acceptance required |
-| Spinnaker | [Delivery 2b](../docs/03-deployment/stage-07-delivery/step-2b-spinnaker.md) | Native installation guide; storage, service identities and pipeline commissioning required |
-| Source-control VM | [Development 1b](../docs/03-deployment/stage-09-development/step-1b-source-control-vm.md) | Supplied container recipe; pin image, prepare TLS and verify product backup/restore |
-| Kubernetes build runner | [Development 14a](../docs/03-deployment/stage-09-development/step-14a-kubernetes-runners.md) | Native runner manager and bounded job policy; approved runner identity, images, Secret ownership and live denied-job proof required |
-| General build runner | [Development 14b](../docs/03-deployment/stage-09-development/step-14b-podman-runner.md) | Supplied host recipe; registration/credentials/trust required; no Tier 0 authority |
-| Image-based Linux | [Development 15b](../docs/03-deployment/stage-09-development/step-15b-image-based-linux.md) | Conversion is distro/product-specific; retain source image and test rollback |
+| Bootstrap workspace | [Foundation 3a](../docs/deployment/foundation/bootstrap/step-3a-bootstrap-storage.md) | Local filesystem, persistent UUID mount and reboot path; independent backup/restore proof remains manual |
+| Bootstrap LVM root | [Foundation 3b](../docs/deployment/foundation/bootstrap/step-3b-bootstrap-lvm.md) | Disk/PV/root growth or added PV; verify the real layout and retain every required disk in recovery copies |
+| Bootstrap home bind | [Foundation 3c](../docs/deployment/foundation/bootstrap/step-3c-bootstrap-home.md) | Ownership, SSH and SELinux checks before repository/key creation; console/reboot/rollback proof remains manual |
+| Offline bootstrap tooling | [Foundation 3e](../docs/deployment/foundation/bootstrap/step-3e-bootstrap-offline.md) | Matching OS/Python/CPU, verified bundle/provider artifacts; does not imply every later stage is disconnected-ready |
+| Alternative balancing | [Foundation 10b](../docs/deployment/foundation/proxmox/step-10b-proxlb.md) | ProxLB qualification after API and a movable guest exist; one scheduling owner and live failover proof required |
+| Existing cache update | [Software intake 2b](../docs/deployment/stage-01-software-intake/step-2b-adopt-update.md) | Preserve original inputs/state, refresh automation and retest consumers; verified worker installation remains Stage 2 |
+| Windows Update | [Software intake 7b](../docs/deployment/stage-01-software-intake/step-7b-windows-update.md) | Review source and client scope, configure the chosen route and validate a representative Windows consumer |
+| Bootstrap intake | [Software intake Steps 10-13](../docs/deployment/stage-01-software-intake/procedures/bootstrap-consumer.md) | Apply the accepted endpoint, activate the shell and prove package/tool access before retiring temporary egress |
+| Infrastructure health | [Observability Step 13](../docs/deployment/stage-08-observability/step-13-infrastructure-monitoring.md) | Connect Tier 0-owned hardware/host collection and approved Tier 1 metric delivery; verify alerts and isolation |
+| Protected search projections | [Observability 14b](../docs/deployment/stage-08-observability/step-14b-protected-log-search.md) | Tier 0-approved copies and scoped ingestion; test denial/replay without granting original-archive authority |
+| Private application | [Lab 3a](../docs/deployment/stage-10-lab-environments/step-3a-application.md) | Native namespace/application path; verify access isolation, update/rollback and recovery |
+| Public website | [Lab 4b](../docs/deployment/stage-10-lab-environments/step-4b-public-https.md) | Existing edge or explicitly provision it first; real DNS, origin TLS, renewal/failover and denied-route proof required |
+| Workload signals | [Lab 5b](../docs/deployment/stage-10-lab-environments/step-5b-telemetry.md) | Scoped Collector, queues and distinct credentials; verify source-to-query delivery and recovery |
+| Foundation | [Preparation](../docs/deployment/foundation/README.md) | Network, access, templates and recovery precede capability deployment; live commissioning required |
+| Software intake | [Stage 1](../docs/deployment/stage-01-software-intake/README.md) | Early Squid/VIP path; independent bootstrap supply and later repository/Harbor extensions; no complete patch controller |
+| Trust | [Stage 2](../docs/deployment/stage-02-trust/README.md) | Software PKI, native YubiHSM/PicoHSM provider and original-key issuer operations supplied; qualify physical mechanisms, CA audit, ceremonies and live recovery |
+| Logging | [Stage 3](../docs/deployment/stage-03-logging/README.md) | Linux/NAS recipes supplied; actual NAS custody, devices, bounded-loss fault and restore acceptance outstanding |
+| Kubernetes | [Stage 4](../docs/deployment/stage-04-kubernetes/README.md) | Native node/platform/audit recipes; independent endpoint, storage, enrollment and live acceptance required |
+| Identity | [Stage 5](../docs/deployment/stage-05-identity/README.md) | Dedicated directory, Keycloak/LDAP and staged Kubernetes SSO; ceremony, accounts and live denial/recovery acceptance required |
+| Secrets | [Stage 6](../docs/deployment/stage-06-secrets/README.md) | Native cluster Vault/NetBox/Headlamp and independent monitoring; initialization and qualified recovery custody required |
+| Delivery | [Stage 7](../docs/deployment/stage-07-delivery/README.md) | Native platform/Harbor plus Argo CD or complete native Spinnaker; exact selected controller, targets and live acceptance remain explicit |
+| Observability | [Stage 8](../docs/deployment/stage-08-observability/README.md) | Native Kubernetes signal backends/UIs and independent Tier 0 polling; scoped projections and live availability/access tests remain required |
+| Development platform | [Stage 9](../docs/deployment/stage-09-development/README.md) | Native GitLab/runner charts and separate native data VMs, dedicated infrastructure runner, Vault JWT root and saved-plan handover; data/backup commissioning and live acceptance required |
+| Lab environments | [Stage 10](../docs/deployment/stage-10-lab-environments/README.md) | VM/cluster, bounded application/policy/RBAC, scoped telemetry and opt-in HTTPS; profiles are not an allocator; live tenant acceptance required |
+| Proxmox HA | [Foundation 1b](../docs/deployment/foundation/proxmox/step-1b-cluster-ha.md) | Quorum/storage/fencing separate from VM creation; physical failure tests outstanding |
+| Guest SDN | [Foundation 1c](../docs/deployment/foundation/proxmox/step-1c-sdn.md) | Manual VNet setup; verify every eligible node and one tagging owner |
+| Redundant logging | [Logging 6b](../docs/deployment/stage-03-logging/step-6b-redundant-intake.md) | Added hosts do not establish replicated commitment or retention |
+| NAS-backed evidence | [Logging 7a](../docs/deployment/stage-03-logging/step-7a-nas-archive.md) | Checkpoint/backup/audit-view recipes supplied; NAS-owned snapshots/accounts and live failure/access proof remain commissioning |
+| Retention-locked evidence | [Logging 7b](../docs/deployment/stage-03-logging/step-7b-retention-lock.md) | Stronger deletion boundary documented; actual lock mode, publication, replica and recovery integration still required |
+| Shared USB HSM | [Trust 1b](../docs/deployment/stage-02-trust/step-1b-usb-hsm.md) | Native host/provider/remoting installation and original-key checks; physical key copies, application sessions and actual failure recovery remain acceptance |
+| Proxmox host security | [Foundation 11](../docs/deployment/foundation/proxmox/step-11-host-security.md) | Check the host checkpoint before starting Software Intake |
+| Software issuer | [Trust 1a](../docs/deployment/stage-02-trust/step-1a-software-hsm.md) | Check the fresh issuer route and its dedicated storage |
+| Network HSM | [Trust 1c](../docs/deployment/stage-02-trust/step-1c-network-hsm.md) | Vendor commissioning/client/HA procedure required |
+| Single USB device | [Trust 1d](../docs/deployment/stage-02-trust/step-1d-single-usb.md) | Custody/backup procedure required; availability is not inferred from a token |
+| Existing managed cluster | [Kubernetes 1b](../docs/deployment/stage-04-kubernetes/step-1b-existing-cluster.md) | Existing IaC lifecycle owner; adoption/restore distinct from fresh bootstrap |
+| Control-plane separation | [Kubernetes 9b](../docs/deployment/stage-04-kubernetes/step-9b-proxmox-ha.md) | Check the HA resource membership and the physical placement of each voter |
+| Vault VM | [Secrets 1b](../docs/deployment/stage-06-secrets/step-1b-vault-vm.md) | Supplied host/service recipe; initialization, authorization, audit forwarding and restore remain explicit |
+| Seal choice | [Secrets 1c](../docs/deployment/stage-06-secrets/step-1c-seal-integration.md) | Shamir/Transit/PKCS#11 capability and edition checks; no automatic migration |
+| Observability VMs | [Observability 1b](../docs/deployment/stage-08-observability/step-1b-dedicated-vms.md) | Native seven-host products, data mounts and two-parent/five-child Netdata; live service/recovery checks remain separate from Tier 0 monitoring |
+| Independent signing API | [Secrets 11b](../docs/deployment/stage-06-secrets/step-11b-openbao.md) | Native OpenBao/plugin and original external-key mappings, scoped certificate clients and audit; native software-token integration passed, actual Yubi/Pico/HA/recovery proof remains |
+| Operator hardware authentication | [Secrets 21b](../docs/deployment/stage-06-secrets/step-21b-hardware-authentication.md) | Enrollment and lost-token recovery are manual; retain break-glass access |
+| Argo CD | [Delivery 2a](../docs/deployment/stage-07-delivery/step-2a-argocd.md) | Native installation guide; restricted projects, SSO, destination and rollback acceptance required |
+| Spinnaker | [Delivery 2b](../docs/deployment/stage-07-delivery/step-2b-spinnaker.md) | Native installation guide; storage, service identities and pipeline commissioning required |
+| Source-control VM | [Development 1b](../docs/deployment/stage-09-development/step-1b-source-control-vm.md) | Supplied container recipe; pin image, prepare TLS and verify product backup/restore |
+| Kubernetes build runner | [Development 14a](../docs/deployment/stage-09-development/step-14a-kubernetes-runners.md) | Native runner manager and bounded job policy; approved runner identity, images, Secret ownership and live denied-job proof required |
+| General build runner | [Development 14b](../docs/deployment/stage-09-development/step-14b-podman-runner.md) | Supplied host recipe; registration/credentials/trust required; no Tier 0 authority |
+| Image-based Linux | [Development 15b](../docs/deployment/stage-09-development/step-15b-image-based-linux.md) | Conversion is distro/product-specific; retain source image and test rollback |
 
 ## User and operating paths still needed
 
 - [ ] **P2: First useful private app.** Provide one small, complete service example from
   owner/allocation through deployment, authentication, TLS, scoped logs and restoration;
   avoid requiring every optional platform service merely to validate an application.
-- [x] **P2: Household/team procedures.** [Access lifecycle](../docs/05-operations/04-identity.md)
+- [x] **P2: Household/team procedures.** [Access lifecycle](../docs/operations/04-identity.md)
   covers client/guest/IoT networks, outage behavior, role scopes and join/leave duties.
   Actual per-product mappings, session/token withdrawal and denied access remain live checks;
   no automatic cross-product role synchronizer is claimed.
 - [ ] **P2: Remote entry and publication.** Public HTTP-01, origin verification and renewal
   now have a concrete guide/recipes. A chosen VPN/admin-entry path, complete private-app path
   and live DNS/NAT/IPv6, expiry-alert and failover checks are still needed.
-- [x] **P2: Upgrade and hardware procedures.** [Maintenance](../docs/05-operations/01-hosting/maintenance.md)
+- [x] **P2: Upgrade and hardware procedures.** [Maintenance](../docs/operations/01-hosting/maintenance.md)
   defines compatibility, recovery, canary/serial health gates and host replacement.
   No universal automatic patch or rolling-upgrade controller is supplied.
 - [ ] **P2: State and local inputs.** Test OS file permissions, encrypted off-host copies,
@@ -1805,7 +1808,7 @@ inspected. Every selected path still needs its own live acceptance evidence.
   Add tier-owned maintenance recipes, test rings, reboot/health gates and patch-status evidence;
   Tier 1 content services must not acquire Tier 0 execution credentials. Product selection and
   implementation for those additions remain open; transparent/TLS-intercepting proxy modes are not supplied.
-  The [staged verification/quarantine contract](../docs/08-reference/capabilities/07-software-intake/01-verification.md)
+  The [staged verification/quarantine contract](../docs/reference/capabilities/07-software-intake/01-verification.md)
   defines policy, ownership and failure behavior; distinguish its implemented Linux reference from
   unimplemented target types and from site acceptance.
 - [ ] **P3: Reading density.** Split historic generated-repository upgrade detail away from

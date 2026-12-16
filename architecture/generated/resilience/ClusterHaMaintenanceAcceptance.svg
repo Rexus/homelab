@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1438 246" role="img" aria-labelledby="title" data-view-id="cluster-ha-maintenance-acceptance">
 <title id="title">Availability | Qualified HA maintenance path</title>
-<metadata>renderer=skyview-svg-12; source-sha256=909bd2bedecbed71992ba0e5bafe81ae6a8e82a74f0f3c9174047e59818fa9fe; view-sha256=a939929263f061cd37c5cca50e244fdfb22aefaf4500cde31ebfeba34d5e6f62</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=0351143e0b7b4e717ccafbaaea35a346f45dcd7092207daac1e92847881aa115; view-sha256=a939929263f061cd37c5cca50e244fdfb22aefaf4500cde31ebfeba34d5e6f62</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

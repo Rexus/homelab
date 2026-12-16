@@ -12,7 +12,7 @@ package <'HL-CONTROL-WRITE-COVERAGE-PACKAGE'> HomelabControlWriteCoverage {
     private import IndependentOperationsProductArchitecture::SyslogNgReceiver;
     private import Parts::Part;
     doc /* Design coverage for Homelab's selected reference services. Sources: retained
-        docs/08-reference/capabilities/03-reference-platform.md, Data and recovery, its
+        docs/reference/capabilities/03-reference-platform.md, Data and recovery, its
         provider guides and the repository implementations identified below. This inventory
         selects coverage categories. A site must enumerate every actual commissioned Tier 0
         persistent control service and its authoritative datasets under HL-REQ-CONTROL-WRITES.
@@ -117,7 +117,7 @@ package <'HL-CONTROL-WRITE-COVERAGE-PACKAGE'> HomelabControlWriteCoverage {
         doc Success /* Observe a successful durable Kubernetes API state mutation backed by the
             Control cluster's own etcd quorum. An accepted API object and its workload's readiness
             are separate observations. Source: retained 04-hosting/03-kubernetes.md and
-            docs/05-operations/06-resilience/recovery/original-state-etcd.md. */
+            docs/operations/06-resilience/recovery/original-state-etcd.md. */
         doc Assessment /* Record successful object mutations independently. Exercise configured
             voter and API endpoint loss, retain history through rejoin, and check refused or
             uncertain outcomes when durable commitment cannot be established. */

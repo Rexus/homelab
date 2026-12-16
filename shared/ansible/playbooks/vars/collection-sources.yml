@@ -1,5 +1,5 @@
 ---
-# Source-aware references: docs/08-reference/control-node-tooling.md.
+# Source-aware references: docs/reference/control-node-tooling.md.
 # Selected release pins supply collection sources; this is not an installed inventory.
 # Revisions are upstream release commits, with annotated tags resolved to their commits.
 control_node_collection_git_defaults:

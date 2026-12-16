@@ -16,7 +16,7 @@ from tier_repo_test_support import TierRepositoryTestCase, UPSTREAM
 
 
 DEPLOYMENT = Path("terraform/deployments/intake")
-PRODUCT_MODEL = Path("architecture/model/software-intake/SoftwareIntakeProductArchitecture.sysml")
+PRODUCT_MODEL = Path("architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml")
 COMMON_INPUTS = Path("terraform/common.tfvars.example")
 
 
@@ -319,7 +319,7 @@ run "explicit_overrides" {
             self.check_starter_diagram(vm)
 
     def check_starter_diagram(self, vm):
-        guide = UPSTREAM / "docs/03-deployment/stage-02-trust/step-15b-verified-intake.md"
+        guide = UPSTREAM / "docs/deployment/stage-02-trust/step-15b-verified-intake.md"
         diagrams = re.findall(r"```mermaid\n(.*?)\n```", guide.read_text(), re.DOTALL)
         identity = f'VM["{vm["name"]}<br/>'
         drawings = [diagram for diagram in diagrams if identity in diagram and "scsi0" in diagram]

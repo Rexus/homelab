@@ -1,8 +1,8 @@
 # Variable definitions (this repository): terraform/deployments/observability/variables.tf
 
 # Copy to: terraform/deployments/observability/terraform.tfvars
-# Guide: docs/03-deployment/stage-08-observability/step-1b-dedicated-vms.md
-# VMID allocations: docs/02-conventions/vmid-convention.md
+# Guide: docs/deployment/stage-08-observability/step-1b-dedicated-vms.md
+# VMID allocations: docs/conventions/vmid-convention.md
 # Optional dedicated-VM alternative to the Tier 1 Kubernetes observability workloads.
 # Separate gateway, metrics and search roles scale independently.
 # Terraform provisions VM/disks; Ansible installs the native Podman/systemd products.

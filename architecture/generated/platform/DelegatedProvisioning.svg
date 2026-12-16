@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1260 640" role="img" aria-labelledby="title" data-view-id="delegated-provisioning">
 <title id="title">Shared Platform | Delegated VM lifecycle authority</title>
-<metadata>renderer=skyview-svg-12; source-sha256=dbcf2507287359a00d296c17f4148ffce6439628b8400fd5efe3ad19c19165fe; view-sha256=fbbbb51d365e78f6dc8d6c5e47940bb6b27994d3b8ab061b538e2ebb73a56260</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=a4b8e2d9c63f980bd0d8142a5a3fc8ccb07351e437b371cb2f295760a84dfc55; view-sha256=fbbbb51d365e78f6dc8d6c5e47940bb6b27994d3b8ab061b538e2ebb73a56260</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

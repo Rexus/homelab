@@ -4,6 +4,9 @@ import re
 import shutil
 import subprocess
 import unittest
+import xml.etree.ElementTree as ET
+
+from test_tier_diagrams import figure_sources
 
 from tier_repo_test_support import TierRepositoryTestCase, UPSTREAM
 
@@ -12,7 +15,14 @@ class BootstrapGuide(TierRepositoryTestCase):
     def test_foundation_prepares_hosts_and_templates_before_bootstrap_and_iac(self):
         self.generate()
         for docs in (UPSTREAM / 'docs', self.root / 'verify-architecture/docs/auto-docs'):
-            foundation = (docs / '03-deployment/foundation/README.md').read_text()
+            foundation = (docs / 'deployment/foundation/README.md').read_text()
+            for page, order in (
+                ('README.md', ['foundation-bootstrap-reference', 'foundation-bootstrap-guest-realization',
+                               'proxmox-host-management-ssh', 'managed-linux-template']),
+                ('bootstrap/README.md', ['foundation-bootstrap-guest-realization']),
+            ):
+                diagrams = figure_sources(docs / 'deployment/foundation' / page)
+                self.assertEqual([ET.fromstring(svg).get('data-view-id') for svg in diagrams], order)
             steps = ('## Step 1: Prepare hosts and networks',
                      '## Step 2: Create the first Linux template manually',
                      '## Step 3: Prepare the bootstrap execution host',
@@ -29,9 +39,9 @@ class BootstrapGuide(TierRepositoryTestCase):
             self.assertIn('bootstrap/README.md', foundation)
             self.assertIn('Adoption leaves the bootstrap VM outside Terraform', foundation)
             self.assertIn('step-2-protect-provisioning-access-and-state', foundation)
-            path = (docs / '06-paths/tier-0/README.md').read_text()
+            path = (docs / 'paths/tier-0/README.md').read_text()
             self.assertIn('bootstrap execution host', path)
-            handover = (docs / '03-deployment/stage-09-development/procedures/handover.md').read_text()
+            handover = (docs / 'deployment/stage-09-development/procedures/handover.md').read_text()
             self.assertIn('foundation/bootstrap/README.md', handover)
             self.assertIn('`boot-1`', handover)
             self.assertIn('`iac-1`', handover)
@@ -39,19 +49,28 @@ class BootstrapGuide(TierRepositoryTestCase):
         self.assertLess(readme.index('bootstrap execution host'), readme.index('bash scripts/proxmox-templates.sh init'))
 
     def test_manual_profile_is_not_an_invented_terraform_or_inventory_resource(self):
-        guide = (UPSTREAM / 'docs/03-deployment/foundation/bootstrap/README.md').read_text()
+        guide = (UPSTREAM / 'docs/deployment/foundation/bootstrap/README.md').read_text()
         for term in ('**Manual:**', '`boot-1`', 'management', 'example VLAN 10',
                      'Corosync or Ceph', 'not an IaC', 'outside', 'not a CI runner',
                      'one writer per root', 'independent recovery', 'not another name'):
             self.assertIn(term, guide)
-        diagram = re.search(r'```mermaid\n(.*?)```', guide, re.DOTALL)[1]
-        self.assertEqual(diagram.count('subgraph T0['), 1)
-        self.assertLess(diagram.index('subgraph T0['), diagram.index('subgraph Network['))
-        self.assertLess(diagram.index('subgraph Network['), diagram.index('subgraph VM['))
-        self.assertIn('boot-1 / Linux VM', diagram)
-        self.assertIn('Admin -->|SSH to boot-1| Tools', diagram)
-        self.assertIn('Tools -->|API / TLS| API', diagram)
-        self.assertIn('scsi1 / data disk', diagram)
+        page = UPSTREAM / 'docs/deployment/foundation/bootstrap/README.md'
+        diagram = ET.fromstring(figure_sources(page)[0])
+        boxes = {node.get('data-model') or node.get('data-boundary'): node for node in diagram.iter()
+                 if node.get('data-model') or node.get('data-boundary')}
+        for child, parent in (('management', 'tier0'), ('HL-BOOT1-VM', 'management'),
+                              ('HL-BOOT1-OS', 'HL-BOOT1-VM'), ('HL-BOOT1-TOOLS', 'HL-BOOT1-OS'),
+                              ('HL-BOOT1-NIC', 'HL-BOOT1-VM'), ('HL-BOOT1-BOOT-DISK', 'HL-BOOT1-VM'),
+                              ('HL-BOOT1-WORKSPACE-DISK', 'HL-BOOT1-VM')):
+            self.assertEqual(boxes[child].get('data-parent'), parent)
+        for key, label in (('VM', 'boot-1'), ('BOOT-DISK', 'scsi0'), ('WORKSPACE-DISK', 'scsi1'),
+                           ('MGMT', 'GuestNetworkSegment'), ('NIC', 'ProxmoxVirtualNic'),
+                           ('STORAGE', 'GuestStorageProvider'), ('PROVENANCE', 'provenance')):
+            self.assertIn(label, ' '.join(boxes['HL-BOOT1-' + key].itertext()))
+        bindings = {e.get('data-relation'): (e.get('data-from'), e.get('data-to'))
+                    for e in diagram.iter() if e.get('data-kind') == 'dependency'}
+        self.assertEqual(bindings['HL-BOOT1-SSH-BINDING'], ('HL-FOUNDATION-OPERATOR', 'HL-BOOT1-TOOLS'))
+        self.assertEqual(bindings['HL-BOOT1-API-BINDING'], ('HL-BOOT1-TOOLS', 'HL-FOUNDATION-PROXMOX'))
         for tier in range(3):
             root = UPSTREAM / f'tier-{tier}'
             paths = list((root / 'terraform').rglob('*.tfvars.example'))
@@ -60,7 +79,7 @@ class BootstrapGuide(TierRepositoryTestCase):
                 self.assertNotIn('boot-1', path.read_text(), str(path))
 
     def test_tools_artifacts_caller_trust_and_original_state_are_not_skipped(self):
-        guide = (UPSTREAM / 'docs/03-deployment/foundation/bootstrap/README.md').read_text()
+        guide = (UPSTREAM / 'docs/deployment/foundation/bootstrap/README.md').read_text()
         for term in ('control-node-tooling.md#automation-vm-example', 'bash scripts/init-tier-repos.sh',
                      '/srv/tier0/artifacts', 'unpacked', 'original state',
                      'proxmox-tls.md#step-1-trust-the-bootstrap-ca',
@@ -76,7 +95,7 @@ class BootstrapGuide(TierRepositoryTestCase):
             self.assertIn(package, guide)
 
     def test_manual_keys_and_attached_workspace_remain_explicit(self):
-        guide = (UPSTREAM / 'docs/03-deployment/foundation/bootstrap/README.md').read_text()
+        guide = (UPSTREAM / 'docs/deployment/foundation/bootstrap/README.md').read_text()
         for term in ('one OpenSSH key per line', 'one or several approved public keys',
                      'workstation retains its own private key', 'before first boot',
                      'not automatic access from it to later guests', 'findmnt -T /srv/tier0',
@@ -90,15 +109,15 @@ class BootstrapGuide(TierRepositoryTestCase):
             self.assertIn(term, guide)
         self.assertNotIn('$HOME/src', guide)
         self.assertNotIn('mkfs', guide)
-        offline = (UPSTREAM / 'docs/03-deployment/foundation/bootstrap/step-3e-bootstrap-offline.md').read_text()
+        offline = (UPSTREAM / 'docs/deployment/foundation/bootstrap/step-3e-bootstrap-offline.md').read_text()
         self.assertIn('scp ', offline)
 
     @unittest.skipUnless(shutil.which('bash'), 'Requires Bash')
     def test_manual_command_blocks_parse_without_executing_them(self):
-        for relative in ('03-deployment/foundation/bootstrap/README.md',
-                         '03-deployment/foundation/bootstrap/step-3c-bootstrap-home.md',
-                         '03-deployment/foundation/bootstrap/step-3b-bootstrap-lvm.md',
-                         '03-deployment/foundation/bootstrap/step-3e-bootstrap-offline.md', '04-development/local-setup.md'):
+        for relative in ('deployment/foundation/bootstrap/README.md',
+                         'deployment/foundation/bootstrap/step-3c-bootstrap-home.md',
+                         'deployment/foundation/bootstrap/step-3b-bootstrap-lvm.md',
+                         'deployment/foundation/bootstrap/step-3e-bootstrap-offline.md', 'development/local-setup.md'):
             text = (UPSTREAM / 'docs' / relative).read_text()
             for block in re.findall(r'```bash\n(.*?)```', text, re.DOTALL):
                 result = subprocess.run(['bash', '-n'], input=block, capture_output=True, text=True)

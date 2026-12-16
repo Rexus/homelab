@@ -1,6 +1,6 @@
 ---
 # Schema: ../shared/ansible/roles/flux_maintenance/defaults/main.yml
-# Guide: docs/05-operations/05-delivery.md
+# Guide: docs/operations/05-delivery.md
 flux_maintenance_action: render
 flux_maintenance_operation: inspect
 flux_maintenance_kubeconfig: REPLACE_WITH_INDEPENDENT_TIER1_KUBECONFIG

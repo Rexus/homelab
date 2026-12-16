@@ -9,8 +9,8 @@ from tier_repo_test_support import TierRepositoryTestCase, UPSTREAM
 class ReaderRoles(TierRepositoryTestCase):
     def test_deployment_guides_name_working_repositories_in_source_and_generated_docs(self):
         self.generate()
-        source = UPSTREAM / "docs/03-deployment"
-        generated = self.root / "verify-architecture/docs/auto-docs/03-deployment"
+        source = UPSTREAM / "docs/deployment"
+        generated = self.root / "verify-architecture/docs/auto-docs/deployment"
         for root in (source, generated):
             prefix = "<prefix>" if root == source else "verify"
             index = (root / "README.md").read_text(encoding="utf-8")
@@ -34,7 +34,7 @@ class ReaderRoles(TierRepositoryTestCase):
                 self.assertRegex(opening, r"\*\*Working repositor(?:y|ies):\*\*|## Working repositories", str(document))
                 self.assertIn(f"{prefix}-tier-", opening, str(document))
             for relative, owner in (
-                ("../08-reference/proxy-cache.md", "tier-2"),
+                ("../reference/proxy-cache.md", "tier-2"),
                 ("stage-02-trust/step-1b-usb-hsm.md", "tier-0"),
                 ("stage-05-identity/procedures/freeipa.md", "tier-0"),
                 ("stage-06-secrets/step-1b-vault-vm.md", "tier-0"),
@@ -50,14 +50,14 @@ class ReaderRoles(TierRepositoryTestCase):
         for tier in ("tier-0", "tier-1", "tier-2"):
             readme = (self.root / f"verify-{tier}/README.md").read_text(encoding="utf-8")
             self.assertIn(f"All entry points below belong to `verify-{tier}`", readme)
-            self.assertIn("03-deployment/README.md#repository-locations", readme)
+            self.assertIn("deployment/README.md#repository-locations", readme)
 
     def test_deployment_code_links_match_the_named_repository(self):
         self.generate()
         for docs, repos in (
-            (UPSTREAM / "docs/03-deployment", {name: UPSTREAM / name for name in
+            (UPSTREAM / "docs/deployment", {name: UPSTREAM / name for name in
                                            ("tier-0", "tier-1", "tier-2", "shared")}),
-            (self.root / "verify-architecture/docs/auto-docs/03-deployment",
+            (self.root / "verify-architecture/docs/auto-docs/deployment",
              {name: self.root / f"verify-{name}" for name in
               ("tier-0", "tier-1", "tier-2", "shared")}),
         ):
@@ -77,7 +77,7 @@ class ReaderRoles(TierRepositoryTestCase):
             self.assertGreater(checked, 30)
 
     def test_architecture_routes_decisions_to_the_owning_capability(self):
-        root = UPSTREAM / "docs/08-reference/capabilities"
+        root = UPSTREAM / "docs/reference/capabilities"
         overview = (root / "README.md").read_text()
         for target in ("03-reference-platform.md", "01-background/README.md", "02-organization/README.md",
                        "04-hosting/README.md", "06-data/README.md", "10-delivery/README.md"):
@@ -110,7 +110,7 @@ class ReaderRoles(TierRepositoryTestCase):
         self.assertIn("kubernetes.md", (root / "04-hosting/01-runtime.md").read_text())
 
     def test_capability_placement_and_identity_detail_use_the_same_roles(self):
-        root = UPSTREAM / "docs/08-reference/capabilities"
+        root = UPSTREAM / "docs/reference/capabilities"
         overview = (root / "README.md").read_text()
         self.assertIn('HomelabSystemOverall.svg', overview)
         self.assertIn('HomelabLogicalArchitecture.sysml', overview)
@@ -125,7 +125,7 @@ class ReaderRoles(TierRepositoryTestCase):
         self.assertNotIn("identity broker", sequence.lower())
 
     def test_architecture_has_no_installation_sequences_or_shell_examples(self):
-        root = UPSTREAM / "docs/08-reference/capabilities"
+        root = UPSTREAM / "docs/reference/capabilities"
         for document in root.rglob("*.md"):
             content = document.read_text(encoding="utf-8")
             self.assertNotRegex(content, r"(?m)^```(?:bash|sh|shell|powershell|hcl|yaml)", str(document))
@@ -137,7 +137,7 @@ class ReaderRoles(TierRepositoryTestCase):
             self.assertNotRegex(prose, r"(?im)^\d+\. (?:deploy|install|configure|run|start|move)\b", str(document))
 
     def test_domains_define_function_choices_and_constraints(self):
-        root = UPSTREAM / "docs/08-reference/capabilities"
+        root = UPSTREAM / "docs/reference/capabilities"
         for document in ("04-hosting/README.md", "09-identity/README.md", "08-cryptography/README.md",
                          "10-delivery/README.md", "11-operations/README.md"):
             content = (root / document).read_text()
@@ -166,7 +166,8 @@ class ReaderRoles(TierRepositoryTestCase):
                       *repo.glob("templates/*.tfvars")]
             for path in inputs:
                 comments = "\n".join(re.findall(r"(?m)^[ \t]*#[^\n]*", path.read_text(encoding="utf-8")))
-                self.assertNotRegex(comments, r"(?<![\w/.-])docs/[0-9]{2}-", str(path))
+                self.assertNotRegex(comments, r"(?<![\w/.-])docs/(?:[0-9]{2}-|(?:conventions|deployment|development|"
+                                    r"operations|paths|decisions|reference|engineering)/)", str(path))
                 self.assertNotRegex(comments, r"<prefix>-(?:tier-[012]|shared|architecture|iac)\b", str(path))
                 for reference in re.findall(r"\.\./verify-architecture/docs/auto-docs/[\w./#-]+", comments):
                     relative, _, fragment = reference.rstrip(".").partition("#")
@@ -203,7 +204,7 @@ class ReaderRoles(TierRepositoryTestCase):
         expected = {setup for name in ("tier-0", "tier-1", "tier-2")
                     for setup in (UPSTREAM / name / ".deployment-setups").read_text(encoding="utf-8").splitlines()}
         for docs in (UPSTREAM / "docs", self.root / "verify-architecture/docs/auto-docs"):
-            reference = (docs / "08-reference/repository-scripts.md").read_text(encoding="utf-8")
+            reference = (docs / "reference/repository-scripts.md").read_text(encoding="utf-8")
             catalog = reference.split("## Available setups\n", 1)[1].split("## What the deployment wrapper does\n", 1)[0]
             entries = re.findall(r"(?m)^\| `([^`]+)` \|", catalog)
             self.assertEqual(set(entries), expected)
@@ -220,7 +221,7 @@ class ReaderRoles(TierRepositoryTestCase):
             self.assertNotIn("| Current readiness |", design)
             self.assertIn("Current readiness", deployment)
             self.assertIn("Required readiness", deployment)
-            self.assertIn("03-deployment/readiness.md", deployment)
+            self.assertIn("deployment/readiness.md", deployment)
             self.assertIn("Selected variant / local procedure", deployment)
             for stage in ("stage-01-software-intake", "stage-02-trust", "stage-03-logging", "stage-04-kubernetes", "stage-05-identity",
                           "stage-06-secrets",
@@ -228,7 +229,7 @@ class ReaderRoles(TierRepositoryTestCase):
                 self.assertIn(f"{stage}/README.md", deployment)
             self.assertIn("../architecture/README.md", deployment)
             self.assertIn("do not transfer resource or state ownership", deployment)
-        reference = self.root / "verify-architecture/docs/auto-docs/03-deployment"
+        reference = self.root / "verify-architecture/docs/auto-docs/deployment"
         self.assertEqual(sorted((path.parent.name for path in reference.glob("stage-*/README.md")),
                                 key=lambda name: int(name.split("-")[1])),
                          ["stage-01-software-intake", "stage-02-trust", "stage-03-logging", "stage-04-kubernetes", "stage-05-identity",
@@ -245,19 +246,19 @@ class ReaderRoles(TierRepositoryTestCase):
         for old in ("system", "subsystems", "system-design", "subsystem-design"):
             self.assertFalse((architecture / old).exists())
             self.assertFalse((reference.parent / "architecture" / old).exists())
-        self.assertTrue((reference.parent / "08-reference/capabilities/03-reference-platform.md").is_file())
+        self.assertTrue((reference.parent / "reference/capabilities/03-reference-platform.md").is_file())
         for document in ("README.md", "02-organization/README.md", "04-hosting/01-runtime.md",
                          "04-hosting/03-kubernetes.md", "10-delivery/02-controllers.md"):
             self.assertTrue((reference.parent / "architecture" / document).is_file(), document)
         for retired in ("06-reference-platform.md", "07-runtime-flows.md", "08-variants.md",
                         "17-kubernetes/README.md", "13-software-intake/01-design.md"):
-            self.assertFalse((reference.parent / "08-reference/capabilities" / retired).exists(), retired)
+            self.assertFalse((reference.parent / "reference/capabilities" / retired).exists(), retired)
             alias = reference.parent / "architecture" / retired
             self.assertTrue(alias.is_file(), retired)
             self.assertIn("Compatibility copy", alias.read_text())
         platform = (architecture.parent / "README.md").read_text()
-        self.assertIn("auto-docs/08-reference/capabilities/README.md", platform)
-        self.assertIn("auto-docs/08-reference/capabilities/02-organization/README.md", platform)
+        self.assertIn("auto-docs/reference/capabilities/README.md", platform)
+        self.assertIn("auto-docs/reference/capabilities/02-organization/README.md", platform)
         self.assertIn("Tier 2, Tier 1, Tier 0", platform)
         self.assertIn("Edge, Application, Control", platform)
         self.assertIn("[deployments.md](../deployments.md)", platform)

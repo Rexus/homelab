@@ -17,6 +17,7 @@ from selected_configurations import MODEL_ROOT, assess_selected
 from workflow import INTAKE_SOURCE, PART_OWNERS, VIEW_INPUTS, assess_containment
 
 INTAKE_PRODUCT = INTAKE_SOURCE.relative_to(MODEL_ROOT)
+BOOTSTRAP_PRODUCT = VIEW_INPUTS["foundation-bootstrap-guest-realization"][0].relative_to(MODEL_ROOT)
 
 NATIVE = sys.platform == "linux" and all(os.environ.get(key) for key in
                                        ("SKYVIEW_BIN", "SKYVIEW_SYSML_HOME", "SKYVIEW_NATIVE_ADAPTER"))
@@ -68,6 +69,22 @@ class SelectedConfigurationAssessment(unittest.TestCase):
         self.assertTrue(all(summary["nativeOutcomes"].values()))
         self.assertEqual(summary["unselectedFields"], ["ceph.osdCountsByHost", "control.workerCount", "lab.workerCount", "services.workerCount"])
         self.assertEqual(summary["placementConsistency"]["collectionSizes"]["physical"], 3)
+        self.assertTrue(summary["nativeOutcomes"]["cacheHostSeparation"])
+        cache_count = "SoftwareIntakeProductArchitecture::CacheService::memberCount"
+        placement = summary["placementConsistency"]
+        self.assertEqual(placement["cacheCountRefinement"],
+                         [cache_count, "HomelabRecoveryRequirements::VmBackedService::memberCount"])
+        self.assertEqual(placement["nativeMultiplicityUpperBoundReferences"]["cache"], [cache_count])
+        for role in ("lab", "services", "control"):
+            self.assertTrue(summary["nativeOutcomes"][role + "VoterSeparation"])
+            self.assertTrue(summary["nativeOutcomes"][role + "HostSeparation"])
+        self.assertIn("HL-IDM-HA-RULE", summary["placementConsistency"]["platformGroupReferences"])
+        self.assertEqual(list(summary["declaredMultiplicityBindings"]["haResources"]),
+                         ["feature", "upperBoundReferences"])
+        self.assertEqual(summary["placementConsistency"]["cacheInitialPhysicalHosts"], {
+            "HL-PRODUCT-CACHE-1": "ThreeHostBaseline::PhysicalTopology::hostA",
+            "HL-PRODUCT-CACHE-2": "ThreeHostBaseline::PhysicalTopology::hostB",
+        })
         self.assertEqual(summary["placementConsistency"]["observedVoterVectors"]["lab"], [1, 1, 1])
         consumers = summary["placementConsistency"]["managedLinuxReuse"]
         manual = summary["placementConsistency"]["manualLinuxClone"]
@@ -125,7 +142,7 @@ class SelectedConfigurationAssessment(unittest.TestCase):
 
     def test_03_actual_allocation_mismatch_is_rejected_with_valid_parameter_predicates(self):
         models = self.project("wrong-allocation")
-        self.replace_one(models / "platform/PlatformProductArchitecture.sysml",
+        self.replace_one(models / "cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml",
                          "'Lab KaaS'.memberB to virtualization.hostB;",
                          "'Lab KaaS'.memberB to virtualization.hostA;")
         summary = self.assess(models, "wrong-allocation")
@@ -172,7 +189,7 @@ class SelectedConfigurationAssessment(unittest.TestCase):
 
     def test_06_unordered_native_storage_slots_are_rejected(self):
         models = self.project("unordered-storage")
-        self.replace_one(models / "platform/PlatformProductArchitecture.sysml",
+        self.replace_one(models / "cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml",
                          "part storageHosts : CephHostServices[storageHostCount] ordered;",
                          "part storageHosts : CephHostServices[storageHostCount];")
         summary = self.assess(models, "unordered-storage")
@@ -275,6 +292,23 @@ class SelectedConfigurationAssessment(unittest.TestCase):
         report = json.loads((self.evidence / "local-feature.json").read_bytes())
         self.assertIn("Unexpected local feature", report["error"])
 
+    def test_cache_placement_rejects_colocation_and_incomplete_rule(self):
+        for scenario, before, after, reason in (
+            ("shared-host", "'cache-2' to PlatformProductArchitecture::virtualization.hostB;",
+             "'cache-2' to PlatformProductArchitecture::virtualization.hostA;", "share a physical host"),
+            ("unbound-rule", "bind 'Keep Separate'.resources = members;", "", "entire service collection"),
+            ("copied-rule", "ref part <'HL-CACHE-HA-RULE'>", "part <'HL-CACHE-HA-RULE'>",
+             "must reference a Platform-owned rule"),
+            ("detached-rule", "subsets PlatformProductArchitecture::virtualization.protectedGroups;", ";",
+             "must reference a Platform-owned rule"),
+        ):
+            with self.subTest(scenario=scenario):
+                models = self.project(scenario)
+                self.replace_one(models / INTAKE_PRODUCT, before, after)
+                self.assertEqual(self.assess(models, scenario)["status"], "failed")
+                report = json.loads((self.evidence / (scenario + ".json")).read_bytes())
+                self.assertIn(reason, report["error"])
+
     def test_cache_members_cannot_share_a_static_address_assignment(self):
         models = self.project("copied-cache-address")
         self.replace_one(models / INTAKE_PRODUCT,
@@ -287,7 +321,7 @@ class SelectedConfigurationAssessment(unittest.TestCase):
 
     def test_11_linked_clone_selection_is_rejected(self):
         models = self.project("linked-guest")
-        self.replace_one(models / "platform/PlatformProductArchitecture.sysml",
+        self.replace_one(models / "cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml",
                          "attribute :>> fullClone = true;", "attribute :>> fullClone = false;")
         self.assertEqual(self.assess(models, "linked-guest")["status"], "failed")
         report = json.loads((self.evidence / "linked-guest.json").read_bytes())
@@ -295,7 +329,7 @@ class SelectedConfigurationAssessment(unittest.TestCase):
 
     def test_bootstrap_cannot_depend_on_later_catalog_publication(self):
         models = self.project("bootstrap-catalog")
-        self.replace_one(models / "foundation/FoundationProductArchitecture.sysml",
+        self.replace_one(models / BOOTSTRAP_PRODUCT,
                          "ref item :>> sourceTemplate = 'Bootstrap execution host realization'.'Approved manual Linux template';",
                          "ref item :>> sourceTemplate = PlatformGuestTemplates::'Approved managed Linux template';")
         self.assertEqual(self.assess(models, "bootstrap-catalog")["status"], "failed")
@@ -305,7 +339,7 @@ class SelectedConfigurationAssessment(unittest.TestCase):
     def test_bootstrap_cannot_override_the_shared_clone_mode(self):
         models = self.project("bootstrap-linked")
         source = "ref item :>> sourceTemplate = "
-        self.replace_one(models / "foundation/FoundationProductArchitecture.sysml",
+        self.replace_one(models / BOOTSTRAP_PRODUCT,
                          source, "attribute :>> fullClone = false;\n            " + source)
         self.assertEqual(self.assess(models, "bootstrap-linked")["status"], "failed")
         report = json.loads((self.evidence / "bootstrap-linked.json").read_bytes())

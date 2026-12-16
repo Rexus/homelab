@@ -9,19 +9,52 @@ import unittest
 
 from tier_repo_test_support import TierRepositoryTestCase, UPSTREAM
 from documentation_migration import MOVES
-from documentation import MOVED_SOFTWARE_ROUTES, compatibility_paths
+from documentation import compatibility_paths
 from generated_files import MARKER
 from test_tier_deployment_navigation import anchors, links
 
 
 class DocumentationMigration(TierRepositoryTestCase):
+    def test_only_linked_numbered_roots_survive_refresh_without_shadowing_current_guides(self):
+        self.generate()
+        repo = self.root / "verify-architecture"
+        manual = repo / "docs/auto-docs"
+        record = repo / "docs/README.md"
+        routes = {
+            "02-conventions/README.md": "conventions/README.md",
+            "03-deployment/stage-02-trust/README.md": "deployment/stage-02-trust/README.md",
+            "04-development/README.md": "development/README.md",
+            "05-operations/02-software-intake/README.md": "operations/02-software-intake/README.md",
+            "06-paths/README.md": "paths/README.md",
+            "07-decisions/README.md": "decisions/README.md",
+            "08-reference/README.md": "reference/README.md",
+            "deployment/stage-3-trust/README.md": "deployment/stage-02-trust/README.md",
+            "deployment/stage-2-logging/README.md": "deployment/stage-03-logging/README.md",
+        }
+        for old in routes:
+            self.assertFalse((manual / old).exists(), old)
+        original = record.read_text()
+        linked = original + "".join(f"\n[Previous guide](auto-docs/{old})\n" for old in routes)
+        record.write_text(linked)
+        self.generate("--refresh")
+        self.assertEqual(record.read_text(), linked)
+        for old, current in routes.items():
+            canonical = manual / current
+            self.assertNotIn("**Compatibility copy:**", canonical.read_text())
+            self.assertIn(canonical.resolve(), [link.target for link in links(manual / old)])
+        record.write_text(original)
+        self.generate("--refresh")
+        for old, current in routes.items():
+            self.assertFalse((manual / old).exists(), old)
+            self.assertTrue((manual / current).is_file(), current)
+
     def test_trust_and_logging_stage_moves_preserve_existing_project_routes(self):
         self.assert_project_alias(
-            "03-deployment/stage-03-trust/README.md", "03-deployment/stage-02-trust/README.md",
-            "deployment/stage-3-trust/README.md")
+            "03-deployment/stage-03-trust/README.md", "deployment/stage-02-trust/README.md",
+            "02-deployment/stage-03-trust/README.md")
         self.assert_project_alias(
-            "03-deployment/stage-02-logging/README.md", "03-deployment/stage-03-logging/README.md",
-            "deployment/stage-2-logging/README.md")
+            "03-deployment/stage-02-logging/README.md", "deployment/stage-03-logging/README.md",
+            "02-deployment/stage-02-logging/README.md")
 
     def test_all_migration_targets_are_final_after_trust_and_logging_reorder(self):
         for old, current in MOVES.items():
@@ -29,8 +62,8 @@ class DocumentationMigration(TierRepositoryTestCase):
             self.assertTrue((UPSTREAM / "docs" / current).is_file(), current)
         for old, stage in (("03-deployment/stage-03-trust", "stage-02-trust"),
                            ("03-deployment/stage-02-logging", "stage-03-logging")):
-            for current in (UPSTREAM / "docs/03-deployment" / stage).rglob("*.md"):
-                suffix = current.relative_to(UPSTREAM / "docs/03-deployment" / stage).as_posix()
+            for current in (UPSTREAM / "docs/deployment" / stage).rglob("*.md"):
+                suffix = current.relative_to(UPSTREAM / "docs/deployment" / stage).as_posix()
                 # New procedures were never published under the retired stage number.
                 if stage == "stage-02-trust" and suffix in (
                         "step-1a-software-hsm.md", "procedures/ceremony-environment.md",
@@ -43,16 +76,16 @@ class DocumentationMigration(TierRepositoryTestCase):
                     "step-7a-nas-archive.md": "step-15a-nas-archive.md",
                     "step-7b-retention-lock.md": "step-15b-retention-lock.md",
                 }.get(suffix, suffix) if stage == "stage-03-logging" else suffix
-                self.assertEqual(MOVES[f"{old}/{previous_suffix}"], f"03-deployment/{stage}/{suffix}")
+                self.assertEqual(MOVES[f"{old}/{previous_suffix}"], f"deployment/{stage}/{suffix}")
 
     def test_retired_numbered_chapters_are_kept_only_for_owned_project_links(self):
         self.assert_project_alias(
-            "01-architecture/17-kubernetes/README.md", "08-reference/capabilities/04-hosting/03-kubernetes.md",
+            "01-architecture/17-kubernetes/README.md", "reference/capabilities/04-hosting/03-kubernetes.md",
             "architecture/17-kubernetes/README.md")
 
     def test_retired_operations_routes_preserve_owned_records_without_cluttering_fresh_trees(self):
         self.assert_project_alias(
-            "05-operations/cache.md", "05-operations/02-software-intake/README.md",
+            "05-operations/cache.md", "operations/02-software-intake/README.md",
             "administration/cache.md")
 
     def assert_project_alias(self, old, new, legacy):
@@ -90,7 +123,7 @@ class DocumentationMigration(TierRepositoryTestCase):
     def test_alias_targets_preserved_current_headings_after_refresh(self):
         self.generate()
         manual = self.root / "verify-architecture/docs/auto-docs"
-        current = manual / "08-reference/capabilities/04-hosting/README.md"
+        current = manual / "reference/capabilities/04-hosting/README.md"
         alias = manual / "architecture/hosting/README.md"
         current.write_text("# Local hosting design\n\n## Site-specific choices\n", encoding="utf-8")
         self.generate("--refresh")
@@ -108,12 +141,12 @@ class DocumentationMigration(TierRepositoryTestCase):
         generated = self.root / "verify-architecture"
         subprocess.run(["git", "init", "--quiet", str(generated)], check=True, capture_output=True)
         for repo, doc, private in (
-            (UPSTREAM, "docs/08-reference/capabilities/08-cryptography/08-secrets.md", "docs/08-reference/capabilities/19-secrets/private.txt"),
-            (UPSTREAM, "docs/05-operations/03-cryptography/README.md", "docs/05-operations/secrets/private.txt"),
-            (generated, "docs/auto-docs/08-reference/capabilities/08-cryptography/08-secrets.md",
-             "docs/auto-docs/08-reference/capabilities/19-secrets/private.txt"),
-            (generated, "docs/auto-docs/05-operations/03-cryptography/README.md",
-             "docs/auto-docs/05-operations/secrets/private.txt"),
+            (UPSTREAM, "docs/reference/capabilities/08-cryptography/08-secrets.md", "docs/reference/capabilities/19-secrets/private.txt"),
+            (UPSTREAM, "docs/operations/03-cryptography/README.md", "docs/operations/secrets/private.txt"),
+            (generated, "docs/auto-docs/reference/capabilities/08-cryptography/08-secrets.md",
+             "docs/auto-docs/reference/capabilities/19-secrets/private.txt"),
+            (generated, "docs/auto-docs/operations/03-cryptography/README.md",
+             "docs/auto-docs/operations/secrets/private.txt"),
         ):
             for path, ignored in ((doc, False), (private, True), ("secrets/private.txt", True)):
                 result = subprocess.run(["git", "check-ignore", "--no-index", "--quiet", path],
@@ -129,7 +162,8 @@ class DocumentationMigration(TierRepositoryTestCase):
         manifest_path = repo / ".generated-files.json"
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         for area in ("architecture", "01-architecture"):
-            for route in MOVED_SOFTWARE_ROUTES:
+            for route in ("README.md", "software-intake.md", "artifact-verification.md", "controllers.md",
+                          "artifact-supply.md", "development-platform.md", "software-intake/README.md"):
                 old = f"{area}/software/{route}"
                 target = MOVES[old]
                 alias = manual / old
@@ -169,11 +203,11 @@ class DocumentationMigration(TierRepositoryTestCase):
                     "[Previous development](auto-docs/03-development/README.md#old-section)\n"
                     "[Previous administration](auto-docs/04-administration/README.md#old-section)\n"
                     "[Conventions](auto-docs/conventions/README.md)\n"
-                    "[VMID figure](auto-docs/conventions/vmid-convention.svg)\n"
+                    "[VMID figure](auto-docs/02-conventions/vmid-convention.svg)\n"
                     "[Paths](auto-docs/paths/README.md)\n"
                     "[Decisions](auto-docs/decisions/README.md)\n"
                     "[Reference](auto-docs/reference/README.md)\n"
-                    "[Palette](auto-docs/reference/diagrams/palette.json)\n")
+                    "[Palette](auto-docs/08-reference/diagrams/palette.json)\n")
         record.write_text(original, encoding="utf-8")
         old = manual / "deployment/foundation/README.md"
         old.write_text("# Old foundation\n\n## Step 4: Publish and test VM templates\n", encoding="utf-8")
@@ -198,19 +232,16 @@ class DocumentationMigration(TierRepositoryTestCase):
             self.assertTrue(link.target.is_file(), str(link.target))
             if link.fragment:
                 self.assertIn(link.fragment, anchors(link.target.read_text(encoding="utf-8")))
-        for old, current in (("conventions/vmid-convention.svg", "02-conventions/vmid-convention.svg"),
-                             ("reference/diagrams/palette.json", "08-reference/diagrams/palette.json")):
+        for old, current in (("02-conventions/vmid-convention.svg", "conventions/vmid-convention.svg"),
+                             ("08-reference/diagrams/palette.json", "reference/diagrams/palette.json")):
             self.assertEqual((manual / old).read_bytes(), (manual / current).read_bytes())
-        for area, numbered in (("architecture", "08-reference/capabilities"), ("conventions", "02-conventions"),
-                               ("deployment", "03-deployment"), ("02-deployment", "03-deployment"),
-                               ("development", "04-development"), ("03-development", "04-development"),
-                               ("administration", "05-operations"), ("04-administration", "05-operations"),
-                               ("paths", "06-paths"), ("decisions", "07-decisions"),
-                               ("reference", "08-reference")):
-            for canonical in (manual / numbered).rglob("*.md"):
+        for area, current in (("architecture", "reference/capabilities"),
+                              ("02-deployment", "deployment"), ("03-development", "development"),
+                              ("administration", "operations"), ("04-administration", "operations")):
+            for canonical in (manual / current).rglob("*.md"):
                 if "> **Compatibility copy:**" in canonical.read_text(encoding="utf-8"):
                     continue
-                alias = manual / area / canonical.relative_to(manual / numbered)
+                alias = manual / area / canonical.relative_to(manual / current)
                 if alias == edited or alias == manual / "architecture/README.md":
                     continue
                 self.assertTrue(alias.is_file(), str(alias))
@@ -232,7 +263,7 @@ class DocumentationMigration(TierRepositoryTestCase):
                                     capture_output=True)
             self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
 
-    def test_fresh_trees_match_reader_intent_with_numbered_compatibility_copies(self):
+    def test_fresh_trees_use_canonical_guides_and_keep_earlier_compatibility_areas(self):
         self.generate()
         reference = self.root / "verify-architecture/docs/auto-docs"
         for old, new in MOVES.items():
@@ -242,22 +273,21 @@ class DocumentationMigration(TierRepositoryTestCase):
                 self.assertIn("HomelabProject.sysml", (reference / old).read_text())
                 self.assertTrue((reference / new).is_file(), new)
                 continue
-            alias = (Path(old) in compatibility_paths(Path("docs") / new)
-                     and not old.startswith(("01-architecture/", "03-deployment/", "04-development/", "05-operations/")))
+            alias = Path(old) in compatibility_paths(Path("docs") / new)
             self.assertEqual((reference / old).exists(), alias, old)
             self.assertTrue((reference / new).is_file(), new)
         for domain in ("05-networking", "04-hosting", "06-data", "09-identity", "08-cryptography",
                        "07-software-intake", "10-delivery", "11-operations"):
-            self.assertTrue((reference / "08-reference/capabilities" / domain / "README.md").is_file())
-        self.assertTrue((reference / "08-reference/capabilities/10-delivery/README.md").is_file())
-        self.assertTrue((reference / "08-reference/capabilities/10-delivery/02-controllers.md").is_file())
+            self.assertTrue((reference / "reference/capabilities" / domain / "README.md").is_file())
+        self.assertTrue((reference / "reference/capabilities/10-delivery/README.md").is_file())
+        self.assertTrue((reference / "reference/capabilities/10-delivery/02-controllers.md").is_file())
         self.assertFalse((reference / "administration/compute").exists())
         for relative in ("01-hosting/proxmox-tls.md", "01-hosting/templates/template-lifecycle.md",
                          "06-resilience/backups/virtual-machines.md", "06-resilience/backups/recovery-set.md",
                          "01-hosting/terraform-state.md", "06-resilience/recovery/bootstrap.md",
                          "06-resilience/recovery/virtual-machines.md",
                          "06-resilience/recovery/host.md", "06-resilience/recovery/platform.md"):
-            self.assertTrue((reference / "05-operations" / relative).is_file(), relative)
+            self.assertTrue((reference / "operations" / relative).is_file(), relative)
         for repo in self.root.iterdir():
             self.assertFalse((repo / "docs/owned").exists())
             self.assertFalse((repo / "docs/architecture.md").exists())

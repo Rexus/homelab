@@ -1,6 +1,6 @@
 ---
 # Local Tier 1 inputs; run deployment/delivery-platform.yml from this repository.
-# Service DNS: docs/02-conventions/service-dns.md
+# Service DNS: docs/conventions/service-dns.md
 delivery_platform_action: render
 delivery_platform_owner: flux
 # Private checkout of the independently maintained Tier 1 platform source.
@@ -36,7 +36,7 @@ delivery_platform_argocd_repositories: []
 delivery_platform_argocd_repository_certificates: {}
 delivery_platform_argocd_destinations: []
 # Native Spinnaker supplies the pinned upstream base and provisions its dependencies.
-# Installation contract: docs/03-deployment/stage-07-delivery/step-2b-spinnaker.md.
+# Installation contract: docs/deployment/stage-07-delivery/step-2b-spinnaker.md.
 delivery_platform_spinnaker_host: release.internal.example.com
 delivery_platform_spinnaker_mode: native
 delivery_platform_spinnaker_delivery_mode: flux

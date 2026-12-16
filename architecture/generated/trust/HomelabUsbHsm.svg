@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1380 914" role="img" aria-labelledby="title" data-view-id="usb-hsm-internals">
 <title id="title">USB HSM | Provider placement and access options</title>
-<metadata>renderer=skyview-svg-12; source-sha256=21e6ad3a2cbfc299f25063e776a3ea0259394087ce4f40462642ec78884f2544; view-sha256=eb4f55732562104e80fb57df8244d8549855d81d6287353ec04d55e1b0458168</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=59016045b0d91684f28ec5d3b38547716b460e26c4b7f999122add0d010e8d1c; view-sha256=eb4f55732562104e80fb57df8244d8549855d81d6287353ec04d55e1b0458168</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

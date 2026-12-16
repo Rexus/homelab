@@ -9,35 +9,37 @@ from project_docs import owned_template, repository_guides
 
 AUTO_DOCS = "docs/auto-docs"
 
-# Only these retired software routes need aliases beyond the usual area aliases.
-MOVED_SOFTWARE_ROUTES = (
-    "README.md", "software-intake.md", "artifact-verification.md", "controllers.md",
-    "artifact-supply.md", "development-platform.md", "software-intake/README.md",
-)
+# Former manual roots. Stage and chapter numbers below them are unchanged.
+NUMBERED_AREAS = {
+    "conventions": "02-conventions", "deployment": "03-deployment",
+    "development": "04-development", "operations": "05-operations",
+    "paths": "06-paths", "decisions": "07-decisions", "reference": "08-reference",
+}
+LEGACY_AREAS = {
+    "01-architecture": ("architecture",), "03-deployment": ("deployment", "02-deployment"),
+    "04-development": ("development", "03-development"),
+    "05-operations": ("administration", "04-administration"),
+}
 
 
-def compatibility_paths(path):
-    areas = {"01-architecture": ("architecture",), "02-conventions": ("conventions",),
-             "03-deployment": ("deployment", "02-deployment"),
-             "04-development": ("development", "03-development"),
-             "05-operations": ("administration", "04-administration"),
-             "06-paths": ("paths",), "07-decisions": ("decisions",),
-             "08-reference": ("reference",)}
+def compatibility_paths(path, referenced=()):
+    """Keep earlier compatibility areas and only the retired routes still used by a project."""
     relative = path.relative_to("docs")
-    aliases = [Path(area, *relative.parts[1:]) for area in areas.get(relative.parts[0], ())]
-    for route in MOVED_SOFTWARE_ROUTES:
-        for area in ("architecture", "01-architecture"):
-            old = f"{area}/software/{route}"
-            if MOVES[old] == relative.as_posix():
-                aliases.append(Path(old))
-    # Retired numbered routes are retained only for project records that need them;
-    # original area aliases remain available outside the current reading tree.
-    for old, current in MOVES.items():
-        area = Path(old).parts[0]
-        if area in ("01-architecture", "03-deployment", "04-development", "05-operations") and current == relative.as_posix():
-            aliases.append(Path(old))
-            aliases.extend(Path(legacy, *Path(old).parts[1:]) for legacy in areas[area])
-    return list(dict.fromkeys(aliases))
+    current = relative.as_posix()
+    previous = [Path(old) for old, target in MOVES.items() if target == current]
+    area = relative.parts[0]
+    if area in NUMBERED_AREAS:
+        previous.append(Path(NUMBERED_AREAS[area], *relative.parts[1:]))
+    aliases = set()
+    for old in previous:
+        if old in referenced:
+            aliases.add(old)
+        for legacy in LEGACY_AREAS.get(old.parts[0], ()):
+            alias = Path(legacy, *old.parts[1:])
+            # Keep obsolete chapters out of current sections unless a project links to them.
+            if legacy not in NUMBERED_AREAS or alias in referenced:
+                aliases.add(alias)
+    return sorted(aliases - {relative})
 
 
 def tier_readme(writer, tier, prefix, setups):
@@ -65,7 +67,7 @@ def tier_readme(writer, tier, prefix, setups):
     if tier == "tier-0":
         deployments[:0] = [
             "| `ci-auth` | [main.tf](terraform/deployments/ci-auth/main.tf) "
-            "| [Vault CI guide](" + docs + "/03-deployment/stage-09-development/procedures/vault-ci.md) |",
+            "| [Vault CI guide](" + docs + "/deployment/stage-09-development/procedures/vault-ci.md) |",
             "| `templates` | [main.tf](terraform/deployments/templates/main.tf) "
             "| [image recipes](templates/proxmox.yml.example) |",
         ]
@@ -79,21 +81,21 @@ def tier_readme(writer, tier, prefix, setups):
         "```bash\n"
         "bash scripts/kubernetes-cluster.sh init\n"
         "```\n\n"
-        f"Follow the [cluster procedure]({docs}/03-deployment/stage-04-kubernetes/procedures/talos-terraform.md)\n"
+        f"Follow the [cluster procedure]({docs}/deployment/stage-04-kubernetes/procedures/talos-terraform.md)\n"
         "to configure, plan, deploy and verify. Cluster manifests are starters, not installed services.\n"
-        f"Review the [delivery roles]({docs}/08-reference/capabilities/10-delivery/02-controllers.md), then record\n"
-        f"the [selected implementation]({docs}/08-reference/tier-1-delivery.md) separately.\n"
+        f"Review the [delivery roles]({docs}/reference/capabilities/10-delivery/02-controllers.md), then record\n"
+        f"the [selected implementation]({docs}/reference/tier-1-delivery.md) separately.\n"
         "Each tier retains independent reconciliation and recovery authority.\n"
     )
     if tier == "tier-0":
         prerequisites = (
-            f"Follow the [capability deployment checklist]({docs}/06-paths/tier-0/README.md#deployment-order).\n"
-            f"Verify [foundation prerequisites]({docs}/03-deployment/foundation/README.md) first; "
+            f"Follow the [capability deployment checklist]({docs}/paths/tier-0/README.md#deployment-order).\n"
+            f"Verify [foundation prerequisites]({docs}/deployment/foundation/README.md) first; "
             "numbered stages add platform capabilities.\n\n"
-            f"Prepare [Proxmox hosts]({docs}/03-deployment/foundation/proxmox/README.md#first-deployment-order)\n"
+            f"Prepare [Proxmox hosts]({docs}/deployment/foundation/proxmox/README.md#first-deployment-order)\n"
             "first, including optional cluster HA and SDN before important guests.\n\n"
             "For the first installation, create one Linux template manually, then prepare\n"
-            f"the [bootstrap execution host]({docs}/03-deployment/foundation/bootstrap/README.md).\n"
+            f"the [bootstrap execution host]({docs}/deployment/foundation/bootstrap/README.md).\n"
             "Its tools, artifact storage, Proxmox CA trust and API credentials must be ready\n"
             "before the publication command below. An accepted privileged workstation is also valid.\n\n"
             "**Templates before VMs.** Initialize the local image catalog:\n\n"
@@ -102,16 +104,16 @@ def tier_readme(writer, tier, prefix, setups):
             "bash scripts/proxmox-templates.sh init\n"
             "```\n\n"
             "Set local images, placement, checksums and protected API access, then complete\n"
-            f"[Foundation Steps 4-10]({docs}/03-deployment/foundation/README.md#step-4-configure-the-template-catalog).\n"
+            f"[Foundation Steps 4-10]({docs}/deployment/foundation/README.md#step-4-configure-the-template-catalog).\n"
             "That route contains adoption/new-publication commands, apply and clone/recovery acceptance\n"
             "before Stage 1. No hosted CI or control cluster is required.\n"
-            f"Later changes use [template maintenance]({docs}/05-operations/01-hosting/templates/template-lifecycle.md#local-workflow)\n"
-            f"or intentional [boot-disk replacement]({docs}/05-operations/01-hosting/templates/template-disk.md).\n\n"
-            f"Accept [Stage 1: software intake]({docs}/03-deployment/stage-01-software-intake/README.md) first,\n"
+            f"Later changes use [template maintenance]({docs}/operations/01-hosting/templates/template-lifecycle.md#local-workflow)\n"
+            f"or intentional [boot-disk replacement]({docs}/operations/01-hosting/templates/template-disk.md).\n\n"
+            f"Accept [Stage 1: software intake]({docs}/deployment/stage-01-software-intake/README.md) first,\n"
             "using existing approved supply or the Tier 2 proxy/cache path.\n\n"
-            f"Complete [Stage 2: cryptographic trust]({docs}/03-deployment/stage-02-trust/README.md),\n"
+            f"Complete [Stage 2: cryptographic trust]({docs}/deployment/stage-02-trust/README.md),\n"
             "retaining persistent local journal/audit records and independent recovery custody.\n\n"
-            f"Then deploy [Stage 3: protected logging]({docs}/03-deployment/stage-03-logging/README.md), Steps 1-8,\n"
+            f"Then deploy [Stage 3: protected logging]({docs}/deployment/stage-03-logging/README.md), Steps 1-8,\n"
             "outside Kubernetes with this repository's `syslog` setup. The supplied code\n"
             "provisions receiver VMs/disks, prepares storage and certificate requests, and configures\n"
             "the receiver and selected producers after approval. Separate retention recipes configure\n"
@@ -122,24 +124,24 @@ def tier_readme(writer, tier, prefix, setups):
             "```bash\n"
             "bash scripts/kubernetes-cluster.sh init\n"
             "```\n\n"
-            f"Follow the numbered [Stage 4: Kubernetes]({docs}/03-deployment/stage-04-kubernetes/README.md) actions\n"
+            f"Follow the numbered [Stage 4: Kubernetes]({docs}/deployment/stage-04-kubernetes/README.md) actions\n"
             "to configure, review and apply nodes and the basic platform in order. The optional\n"
-            f"[Talos reference]({docs}/03-deployment/stage-04-kubernetes/procedures/talos-terraform.md) explains\n"
+            f"[Talos reference]({docs}/deployment/stage-04-kubernetes/procedures/talos-terraform.md) explains\n"
             "the implementation without restarting the installation. The node OS\n"
             "is an implementation choice; other OS installers are not included.\n"
             "Keycloak is a later service in this cluster.\n"
             "FreeIPA runs on two dedicated VMs through\n"
             "the Linux `foundation` setup, outside Kubernetes. The Linux\n"
             "helper does not create the cluster or install Keycloak.\n"
-            f"The [externally signed CA flow]({docs}/03-deployment/stage-05-identity/procedures/freeipa.md#external-ca-integration-gate)\n"
+            f"The [externally signed CA flow]({docs}/deployment/stage-05-identity/procedures/freeipa.md#external-ca-integration-gate)\n"
             "uses explicit CSR/pause and signed-certificate completion phases; offline signing remains separate.\n"
         )
     elif tier == "tier-1":
         prerequisites += (
             "Fresh Tier 1 selects independent Flux for platform/application reconciliation and Spinnaker\n"
             "for application Git promotion. Existing installations require explicit ownership adoption.\n\n"
-            f"After [Delivery]({docs}/03-deployment/stage-07-delivery/README.md) and Observability,\n"
-            f"follow [Stage 9: Development platform]({docs}/03-deployment/stage-09-development/README.md).\n"
+            f"After [Delivery]({docs}/deployment/stage-07-delivery/README.md) and Observability,\n"
+            f"follow [Stage 9: Development platform]({docs}/deployment/stage-09-development/README.md).\n"
             "Its native renderer exports GitLab and on-demand Kubernetes job runners for Tier 1 Flux.\n"
             "Stage 9 provisions the dedicated data-service VMs before installing GitLab.\n"
             "The Linux VM quick start below is an alternative.\n"
@@ -161,51 +163,53 @@ def shared_readme(writer, prefix):
 
 def copy_documentation(writer, prefix, upstream):
     documents = sorted((upstream / "docs").rglob("*.md"))
-    assets = ("08-reference/diagrams/palette.json", "02-conventions/vmid-convention.svg",
-              "08-reference/diagrams/render-vmid.cjs",
-              "08-reference/diagrams/identity-operations.svg",
-              "08-reference/diagrams/protected-logging.svg",
-              "08-reference/diagrams/logging-receivers.svg",
-              "08-reference/diagrams/logging-sender-routing.svg",
-              "08-reference/diagrams/logging-shared-endpoint.svg",
-              "08-reference/diagrams/render-protected-logging.cjs", "08-reference/diagrams/lab-ownership.svg",
-              "08-reference/diagrams/verified-intake-placement.svg",
-              "08-reference/diagrams/secrets-context.svg",
-              "08-reference/diagrams/backup-recovery-context.svg",
-              "08-reference/diagrams/cryptography-operations.svg",
-              "08-reference/diagrams/certificate-authority-operations.svg",
-              "08-reference/diagrams/infrastructure-runner-placement.svg",
-              "08-reference/diagrams/workload-telemetry-placement.svg",
-              "08-reference/diagrams/reference-platform-placement.svg",
-              "08-reference/diagrams/hosting-runtime-placement.svg",
-              "08-reference/diagrams/boot-integrity-key-protection.svg",
-              "08-reference/diagrams/render-boot-protection.cjs",
-              "08-reference/diagrams/observability-capabilities.svg",
-              "08-reference/diagrams/control-applications-placement.svg",
-              "08-reference/diagrams/observability-operations.svg",
-              "08-reference/diagrams/availability-cases.svg",
-              "08-reference/diagrams/platform-cluster-runtime.svg",
-              "08-reference/diagrams/tier1-flux-ownership.svg",
-              "08-reference/diagrams/tier1-flux-ownership-760-light.png",
-              "08-reference/diagrams/tier1-flux-ownership-760-dark.png",
-              "08-reference/diagrams/tier1-flux-ownership-1100-light.png",
-              "08-reference/diagrams/tier1-flux-ownership-1100-dark.png",
-              "08-reference/diagrams/render-tier1-flux.cjs",
-              "08-reference/diagrams/pkcs11-provider-placement.svg",
-              "08-reference/diagrams/stage2-trust.svg",
-              "08-reference/diagrams/ceremony-environment.svg",
-              "08-reference/diagrams/ceremony-live-cycle.svg",
-              "08-reference/diagrams/orca-key-custody.svg",
-              "08-reference/diagrams/render-trust.cjs",
-              "08-reference/diagrams/usb-key-service-context.svg",
-              "08-reference/diagrams/signal-pipelines.svg",
-              "08-reference/diagrams/kubernetes-platform.svg",
-              "08-reference/diagrams/legacy-model/SoftwareIntakeLogicalDesign.svg",
-              "08-reference/diagrams/legacy-model/SoftwareIntakeSolutionDesign.svg",
-              "08-reference/diagrams/vmid-cutover.svg")
-    # Reference model bundles are generated-manual assets, separate from project-owned models.
+    assets = ("engineering/engineering-plan.svg",
+              "reference/diagrams/palette.json", "conventions/vmid-convention.svg",
+              "reference/diagrams/render-vmid.cjs",
+              "reference/diagrams/identity-operations.svg",
+              "reference/diagrams/protected-logging.svg",
+              "reference/diagrams/logging-receivers.svg",
+              "reference/diagrams/logging-sender-routing.svg",
+              "reference/diagrams/logging-shared-endpoint.svg",
+              "reference/diagrams/render-protected-logging.cjs", "reference/diagrams/lab-ownership.svg",
+              "reference/diagrams/verified-intake-placement.svg",
+              "reference/diagrams/secrets-context.svg",
+              "reference/diagrams/backup-recovery-context.svg",
+              "reference/diagrams/cryptography-operations.svg",
+              "reference/diagrams/certificate-authority-operations.svg",
+              "reference/diagrams/infrastructure-runner-placement.svg",
+              "reference/diagrams/workload-telemetry-placement.svg",
+              "reference/diagrams/reference-platform-placement.svg",
+              "reference/diagrams/hosting-runtime-placement.svg",
+              "reference/diagrams/boot-integrity-key-protection.svg",
+              "reference/diagrams/render-boot-protection.cjs",
+              "reference/diagrams/observability-capabilities.svg",
+              "reference/diagrams/control-applications-placement.svg",
+              "reference/diagrams/observability-operations.svg",
+              "reference/diagrams/availability-cases.svg",
+              "reference/diagrams/platform-cluster-runtime.svg",
+              "reference/diagrams/tier1-flux-ownership.svg",
+              "reference/diagrams/tier1-flux-ownership-760-light.png",
+              "reference/diagrams/tier1-flux-ownership-760-dark.png",
+              "reference/diagrams/tier1-flux-ownership-1100-light.png",
+              "reference/diagrams/tier1-flux-ownership-1100-dark.png",
+              "reference/diagrams/render-tier1-flux.cjs",
+              "reference/diagrams/pkcs11-provider-placement.svg",
+              "reference/diagrams/stage2-trust.svg",
+              "reference/diagrams/ceremony-environment.svg",
+              "reference/diagrams/ceremony-live-cycle.svg",
+              "reference/diagrams/orca-key-custody.svg",
+              "reference/diagrams/render-trust.cjs",
+              "reference/diagrams/usb-key-service-context.svg",
+              "reference/diagrams/signal-pipelines.svg",
+              "reference/diagrams/kubernetes-platform.svg",
+              "reference/diagrams/legacy-model/SoftwareIntakeLogicalDesign.svg",
+              "reference/diagrams/vmid-cutover.svg")
+    # The model snapshot follows each native owner. Adjacent SkyView drafts stay in the checkout.
+    native_root = upstream / "architecture/model"
     model_assets = sorted(path for area in ("architecture", "third-party")
-                          for path in (upstream / area).rglob("*") if path.is_file())
+                          for path in (upstream / area).rglob("*") if path.is_file()
+                          and (not path.is_relative_to(native_root) or path.suffix in (".sysml", ".kerml")))
     # This is an upstream reference snapshot, never a project-owned editable model.
     model_assets.append(upstream / "AGENTS.md")
     # Model prose follows owners into the collection. Upstream-only tools/tests are inspection snapshots.
@@ -228,7 +232,7 @@ def copy_documentation(writer, prefix, upstream):
             # are inspection assets; diagram links use the same ownership rules as model prose.
             if in_docs and source.suffix == ".md" and not any(
                     owner.is_relative_to(upstream.resolve() / area)
-                    for area in ("tests", "scripts", "third-party", "AGENTS.md")):
+                    for area in ("tests", "scripts", "third-party", "AGENTS.md", ".github/workflows")):
                 return href
             if not owner.is_relative_to(upstream.resolve()) or not owner.exists():
                 raise ValueError(f"Missing or escaping model document link: {source}: {href}")
@@ -244,7 +248,7 @@ def copy_documentation(writer, prefix, upstream):
                 destination = writer.root / AUTO_DOCS / Path(*relative.parts[1:])
             elif area in ("shared", "tier-0", "tier-1", "tier-2"):
                 destination = writer.root.parent / f"{prefix.lower()}-{area}" / Path(*relative.parts[1:])
-            elif area in ("tests", "scripts", ".gitlab", ".gitlab-ci.yml") and owner.is_file():
+            elif area in ("tests", "scripts", ".gitlab", ".gitlab-ci.yml", ".github") and owner.is_file():
                 reference_assets.add(owner)
                 destination = writer.root / AUTO_DOCS / "upstream" / relative
             else:
@@ -282,14 +286,12 @@ def copy_documentation(writer, prefix, upstream):
     current_paths.update(f"{AUTO_DOCS}/{path.relative_to(upstream).as_posix()}" for path in model_assets)
     current_paths.update(f"{AUTO_DOCS}/upstream/{path.relative_to(upstream).as_posix()}" for path in reference_assets)
     referenced = referenced_manual_aliases(writer, prefix)
-    model_paths = {path.relative_to(upstream) for path in model_assets}
-    aliases = {path: [alias for alias in compatibility_paths(Path("docs") / path.relative_to(upstream / "docs"))
-                       if alias not in model_paths and
-                       (alias.parts[0] not in ("01-architecture", "03-deployment", "04-development", "05-operations") or alias in referenced)]
+    aliases = {path: [alias for alias in compatibility_paths(path.relative_to(upstream), referenced)
+                      if f"{AUTO_DOCS}/{alias.as_posix()}" not in current_paths]
                for path in documents}
     current_paths.update(f"{AUTO_DOCS}/{alias.as_posix()}" for paths in aliases.values() for alias in paths)
     current_paths.update(f"{AUTO_DOCS}/{asset}" for asset in (*assets, "LICENSE"))
-    asset_aliases = {asset: [alias for alias in compatibility_paths(Path("docs") / asset)
+    asset_aliases = {asset: [alias for alias in compatibility_paths(Path("docs") / asset, referenced)
                               if alias in referenced] for asset in assets}
     current_paths.update(f"{AUTO_DOCS}/{alias.as_posix()}" for aliases_for_asset in asset_aliases.values()
                          for alias in aliases_for_asset)
@@ -324,7 +326,7 @@ def copy_documentation(writer, prefix, upstream):
             "> Reuse this collection's `--prefix` and `--root` flags if customized.\n"
             f"> Keep local decisions in [project documentation]({project_docs}) instead.\n"
         )
-        if path.is_relative_to(upstream / "docs/03-deployment"):
+        if path.is_relative_to(upstream / "docs/deployment"):
             checklist = Path(os.path.relpath(writer.root / "deployments.md",
                                             (writer.root / target).parent)).as_posix()
             notice += (f"> After completing this deployment path, update its entry and selected options in the "

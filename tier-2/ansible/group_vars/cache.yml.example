@@ -1,7 +1,7 @@
 # Copy to: ansible/group_vars/cache.yml
 # Replace every value before use.
-# Guide: docs/03-deployment/stage-01-software-intake/README.md
-# Settings: docs/08-reference/proxy-cache.md
+# Guide: docs/deployment/stage-01-software-intake/README.md
+# Settings: docs/reference/proxy-cache.md
 
 # Match the selected Terraform guests and inventory. Keep the VIP separate
 # even with a single member. The supplied pair allows a peer to take over.

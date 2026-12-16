@@ -126,7 +126,7 @@
         msg: >-
           Physical Proxmox boot acceptance failed: {{ ansible_failed_result.msg | default('native probe failed') }}.
           Use proxmox_host_boot_security_operation=prepare for native tools and boot status, then follow
-          docs/05-operations/01-hosting/proxmox-host-boot-security.md for physical firmware/boot maintenance and rerun check.
+          docs/operations/01-hosting/proxmox-host-boot-security.md for physical firmware/boot maintenance and rerun check.
           This recipe never changes the bootloader, EFI keys, TPM identity or firmware and never reboots.
 
 - name: Report the physical host boot acceptance scope and next step
@@ -142,7 +142,7 @@
         {{ 'Not selected' if not proxmox_host_require_tpm else
            ('Local TPM 2.0 fixed properties verified' if proxmox_host_boot_security_operation == 'check'
             else 'Not accepted during prepare; enable TPM 2.0 in firmware and rerun check') }}
-      guide: docs/05-operations/01-hosting/proxmox-host-boot-security.md
+      guide: docs/operations/01-hosting/proxmox-host-boot-security.md
       scope: >-
         No bootloader installation/conversion, EFI key enrollment, TPM identity change, firmware change or reboot.
         This does not enroll LUKS encryption, seal keys or establish measured-boot attestation.

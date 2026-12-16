@@ -284,9 +284,9 @@ class FluxOwnership(TierRepositoryTestCase):
         source = (UPSTREAM / 'shared/ansible/roles/cluster_platform/templates/flux.yml.j2').read_text()
         self.assertIn('commit: {{ cluster_platform_flux_commit | to_json }}', source)
         architecture = self.root / 'verify-architecture'
-        canonical = architecture / 'docs/auto-docs/08-reference/diagrams/tier1-flux-ownership.svg'
+        canonical = architecture / 'docs/auto-docs/reference/diagrams/tier1-flux-ownership.svg'
         self.assertEqual(canonical.read_bytes(),
-                         (UPSTREAM / 'docs/08-reference/diagrams/tier1-flux-ownership.svg').read_bytes())
+                         (UPSTREAM / 'docs/reference/diagrams/tier1-flux-ownership.svg').read_bytes())
         legacy = architecture / 'docs/auto-docs/reference/diagrams/tier1-flux-ownership.svg'
         self.assertFalse(legacy.exists())
         record = architecture / 'retained-diagram.md'

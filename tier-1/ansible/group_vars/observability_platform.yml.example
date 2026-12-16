@@ -1,6 +1,6 @@
 ---
 # Pass explicitly: -e @ansible/group_vars/observability_platform.yml
-# Service DNS: docs/02-conventions/service-dns.md
+# Service DNS: docs/conventions/service-dns.md
 observability_action: render
 observability_owner: flux
 # Existing installations select adopt only after disabling the previous Helm/Ansible writer.

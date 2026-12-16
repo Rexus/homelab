@@ -20,7 +20,7 @@ class RefreshCleanup(TierRepositoryTestCase):
     @unittest.skipIf(os.name == "nt", "Requires unprivileged symlinks")
     def test_writer_rejects_symlinked_parent_inside_repository(self):
         repo = self.root / "verify-architecture"
-        target = repo / "docs/auto-docs/08-reference/capabilities"
+        target = repo / "docs/auto-docs/reference/capabilities"
         target.mkdir(parents=True)
         sentinel = target / "README.md"
         sentinel.write_text("# Preserved document\n", encoding="utf-8")
@@ -76,7 +76,7 @@ class RefreshCleanup(TierRepositoryTestCase):
         untracked = manual / "extra.bin"
         untracked.write_bytes(b"untracked auto-doc asset")
         manifest_path.write_text(json.dumps(manifest))
-        current = manual / "08-reference/capabilities/README.md"
+        current = manual / "reference/capabilities/README.md"
         current.write_text("# Local edits to a current reference\n")
         protected = [repo / "README.md", repo / "docs/local.md", repo / ".env.local",
                      repo / ".terraform/state/original.tfstate"]

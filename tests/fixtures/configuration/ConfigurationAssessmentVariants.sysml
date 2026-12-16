@@ -10,7 +10,7 @@ package ConfigurationAssessmentVariants {
             attribute :>> controlPlaneMemberCount = 5;
             attribute :>> quorum = 3;
             attribute :>> workerCount = 4;
-            attribute :>> controlPlaneMembersByHost = (2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+            attribute :>> controlPlaneMembersByHost = (1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
         }
         part :>> services {
             attribute :>> controlPlaneMemberCount = 3;

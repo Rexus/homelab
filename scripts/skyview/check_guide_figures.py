@@ -14,16 +14,16 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[2]
 GENERATED = ROOT / "architecture/generated"
-IMAGE = re.compile(r"!\[([^\]\n]+)\]\(([^ )\n]+\.svg)\)")
+IMAGE = re.compile(r"!\[([^\]\n]+)\]\((?P<url>[^ )\n]+\.svg)\)")
 FENCE = re.compile(r"^[ \t]*(?P<fence>" + chr(96) + r"{3,}|~{3,})[ \t]*(?P<language>\w*)")
 DATED = re.compile(r"\b(?:november\s+27|27\s+november)\b", re.I)
 HEADING = re.compile(r"^(#{1,6})[ \t]+(.+?)\s*#*\s*$")
 
 
-def markdown_lines(document):
+def markdown_lines(text):
     """Ignore all fenced blocks when locating published SVG captions."""
     fence = None
-    for number, line in enumerate(document.read_text(encoding="utf-8").splitlines(), 1):
+    for number, line in enumerate(text.splitlines(), 1):
         marker = FENCE.match(line)
         if marker:
             style, language = marker.group("fence", "language")
@@ -50,8 +50,19 @@ def check_cnpg_count_labels(view_id, output, assessment):
             raise ValueError(f"{view_id}: {collection} count label {visible} differs from selected native count {expected}")
 
 
+def check_saved_selections(views):
+    """Detect even a new layout file that the publisher does not yet know about."""
+    published = {(view["selection"], view["id"]) for view in views}
+    for path in sorted((ROOT / "scripts/skyview").rglob("*.views.json")):
+        relative = path.relative_to(ROOT).as_posix()
+        for choice in json.loads(path.read_text(encoding="utf-8"))["views"]:
+            if (relative, choice["id"]) not in published:
+                raise ValueError(f"{relative}: register and publish {choice['id']} before linking its guide")
+
+
 def registered_views():
     manifest = json.loads((GENERATED / "manifest.json").read_text(encoding="utf-8"))
+    check_saved_selections(manifest["views"])
     selections = {}
     registered = {}
     for view in manifest["views"]:
@@ -89,51 +100,92 @@ def caption_after(lines, index):
 # Last signed reader baseline before the inline figures were removed.
 READER_BASELINE = "4eca4a105297b140ae65e7182c4ee39e6463fbce"
 
-# Only the reviewed M056 slot may use this successor. Keep the original section,
-# visibility and ordering checks for both original figures and their successors.
+FOUNDATION = "docs/deployment/foundation/README.md"
+BOOTSTRAP = "docs/deployment/foundation/bootstrap/README.md"
+FOUNDATION_OVERVIEW = "skyview:foundation/HomelabFoundationReference.svg"
+BOOTSTRAP_OVERVIEW = "skyview:foundation/HomelabBootstrapExecutionRealization.svg"
+
+# Reviewed successors retain each original section, visibility and order (M056–M058).
 REPLACEMENTS = {
-    ("docs/03-deployment/README.md",
+    ("docs/deployment/README.md",
      "mermaid:81d386d68650ddf3e4d578c9c10f8f7a0f473be87676670527a992c3187e6fdd"):
         "skyview:deployment/HomelabDeploymentOrder.svg",
+    (FOUNDATION, "mermaid:f6cddb22b0b3d73e10ff8a7d0f496ffa96cc7de3b4a501c854d0e2decb0f0232"):
+        FOUNDATION_OVERVIEW,
+    (BOOTSTRAP, "mermaid:eee30e8d829909ea8e17564f7524af15269620ea36b09fd97c0bde3513758570"):
+        BOOTSTRAP_OVERVIEW,
+}
+
+# G013 was recovered separately from the reader baseline. Its reviewed successor
+# belongs in all three guides, with the details at the point of use.
+INTAKE_STAGE = "docs/deployment/stage-01-software-intake/README.md"
+INTAKE_OPERATIONS = "docs/operations/02-software-intake/README.md"
+INTAKE_REFERENCE = "docs/reference/capabilities/07-software-intake/README.md"
+INTAKE_SOLUTION = "skyview:software-intake/SoftwareIntakeControlledProxyPair.svg"
+RETIRED_SOLUTION = "svg:docs/reference/diagrams/legacy-model/SoftwareIntakeSolutionDesign.svg"
+
+# Reader tasks below the document title. Match step numbers independently of their wording.
+OPENING_VIEWS = {
+    FOUNDATION: (FOUNDATION_OVERVIEW, "foundation-bootstrap-reference"),
+    BOOTSTRAP: (BOOTSTRAP_OVERVIEW, "foundation-bootstrap-guest-realization"),
+    INTAKE_STAGE: (INTAKE_SOLUTION, "controlled-proxy-pair"),
+    INTAKE_OPERATIONS: (INTAKE_SOLUTION, "controlled-proxy-pair"),
+}
+READER_PLACEMENTS = {
+    FOUNDATION: {
+        "foundation-bootstrap-reference": (),
+        "foundation-bootstrap-guest-realization": ("Step 3:",),
+        "proxmox-host-management-ssh": ("Step 3:", "3f:"),
+        "managed-linux-template": ("Step 4:",),
+    },
+    BOOTSTRAP: {"foundation-bootstrap-guest-realization": ()},
+    INTAKE_STAGE: {
+        "controlled-proxy-pair": (),
+        "cache-full-clones": ("Step 3:", "Cache full-clone deployment"),
+        "cache-guest-realization": ("Step 5:", "Cache guest realization"),
+        "cache-host-placement": ("Step 8:", "8a:", "Enroll the redundant cache in Proxmox HA"),
+    },
+    INTAKE_OPERATIONS: {
+        "controlled-proxy-pair": (),
+        "intake-continuity": ("Operating without Tier 2",),
+        "cache-service": ("How is a cache recovered?",),
+    },
+    INTAKE_REFERENCE: {"controlled-proxy-pair": ("Realization",)},
 }
 
 RECOVERED_SLOTS = (
-    ("docs/08-reference/capabilities/10-delivery/01-artifact-supply.md",
+    ("docs/reference/capabilities/10-delivery/01-artifact-supply.md",
      "mermaid:1c7bce82264c00fae3509c455c0be69ce8b6113409ac4ad2ca5e76455d64406e"),
-    ("docs/08-reference/capabilities/README.md",
+    ("docs/reference/capabilities/README.md",
      "mermaid:4de54c192f6ba15fbc5ced4ad65564b2aa13274428d354e0aa6b7faddaacff7e"),
     ("architecture/README.md",
      "mermaid:28637ccae0b76048f3524732ca33decbb3815699969098fe98f84a7b309bf941"),
-    ("docs/03-deployment/stage-02-trust/step-15b-verified-intake.md",
+    ("docs/deployment/stage-02-trust/step-15b-verified-intake.md",
      "mermaid:3f314becb2009debf71840e1861c26cea63041d4eb82c04d5e983b0664fb4909"),
-    ("docs/05-operations/02-software-intake/verified-publication.md",
+    ("docs/operations/02-software-intake/verified-publication.md",
      "mermaid:1f9bea892870440ecb804c7009d6c36049dfe90953b1eb840409471b7f953fdf"),
-    ("docs/08-reference/capabilities/08-cryptography/04-usb-hsm.md",
-     "svg:docs/08-reference/diagrams/usb-key-service-context.svg"),
-    ("docs/03-deployment/stage-02-trust/procedures/pkcs11-remoting.md",
-     "svg:docs/08-reference/diagrams/pkcs11-provider-placement.svg"),
-    ("docs/08-reference/capabilities/11-operations/04-backup-recovery.md",
-     "svg:docs/08-reference/diagrams/backup-recovery-context.svg"),
-    ("docs/03-deployment/stage-08-observability/README.md",
-     "svg:docs/08-reference/diagrams/signal-pipelines.svg"),
-    ("docs/03-deployment/stage-10-lab-environments/step-5b-telemetry.md",
-     "svg:docs/08-reference/diagrams/workload-telemetry-placement.svg"),
-    ("docs/03-deployment/stage-01-software-intake/README.md",
-     "svg:docs/08-reference/diagrams/legacy-model/SoftwareIntakeSolutionDesign.svg"),
-    ("docs/05-operations/02-software-intake/README.md",
-     "svg:docs/08-reference/diagrams/legacy-model/SoftwareIntakeSolutionDesign.svg"),
-    ("docs/08-reference/capabilities/07-software-intake/README.md",
-     "svg:docs/08-reference/diagrams/legacy-model/SoftwareIntakeLogicalDesign.svg"),
-    ("docs/08-reference/capabilities/07-software-intake/README.md",
-     "svg:docs/08-reference/diagrams/legacy-model/SoftwareIntakeSolutionDesign.svg"),
+    ("docs/reference/capabilities/08-cryptography/04-usb-hsm.md",
+     "svg:docs/reference/diagrams/usb-key-service-context.svg"),
+    ("docs/deployment/stage-02-trust/procedures/pkcs11-remoting.md",
+     "svg:docs/reference/diagrams/pkcs11-provider-placement.svg"),
+    ("docs/reference/capabilities/11-operations/04-backup-recovery.md",
+     "svg:docs/reference/diagrams/backup-recovery-context.svg"),
+    ("docs/deployment/stage-08-observability/README.md",
+     "svg:docs/reference/diagrams/signal-pipelines.svg"),
+    ("docs/deployment/stage-10-lab-environments/step-5b-telemetry.md",
+     "svg:docs/reference/diagrams/workload-telemetry-placement.svg"),
+    (INTAKE_STAGE, INTAKE_SOLUTION),
+    (INTAKE_OPERATIONS, INTAKE_SOLUTION),
+    (INTAKE_REFERENCE, "svg:docs/reference/diagrams/legacy-model/SoftwareIntakeLogicalDesign.svg"),
+    (INTAKE_REFERENCE, INTAKE_SOLUTION),
 )
 
-DETAILS = re.compile(r"<(/?)details\b([^>]*)>", re.I)
+FIGURE_MARKUP = re.compile(r"(?i:<(?P<close>/?)details\b(?P<attrs>[^>]*)>)|" + IMAGE.pattern)
 OPEN = re.compile(r"(?:^|\s)open(?:\s*=|\s|$)", re.I)
 COMMENT = re.compile(r"<!--.*?(?:-->|$)")
 
 
-def figure_slots(path, text):
+def figure_slots(path, text, *, historical=False):
     """Read reference figure occurrences, sections and visibility in document order."""
     fence = None
     body = []
@@ -169,19 +221,23 @@ def figure_slots(path, text):
             if body is not None:
                 body.append(line)
             continue
-        for tag in DETAILS.finditer(line):
-            if tag[1]:
-                if details:
-                    details.pop()
-            else:
-                details.append(bool(OPEN.search(tag[2])))
+        if line.startswith(("    ", "\t")):
+            continue
         heading = HEADING.match(line) if not details else None
         if heading:
             level = len(heading[1])
             section = [(depth, title) for depth, title in section if depth < level]
             section.append((level, heading[2]))
-        for match in IMAGE.finditer(line):
-            url = match[2]
+        # A disclosure may open and close on the same line as the figure.
+        for match in FIGURE_MARKUP.finditer(line):
+            url = match["url"]
+            if url is None:
+                if match["close"]:
+                    if details:
+                        details.pop()
+                else:
+                    details.append(bool(OPEN.search(match["attrs"])))
+                continue
             if "://" in url:
                 continue
             target = (path.parent / unquote(url)).resolve()
@@ -189,8 +245,47 @@ def figure_slots(path, text):
                 yield "svg:" + target.relative_to(ROOT).as_posix(), all(details), tuple(section)
             elif target.is_relative_to(GENERATED):
                 key = "skyview:" + target.relative_to(GENERATED).as_posix()
-                if key in REPLACEMENTS.values():
+                if not historical or key in REPLACEMENTS.values():
                     yield key, all(details), tuple(section)
+
+
+def current_path(historical):
+    """Only the top-level guide directories lost their prefixes after the reader baseline."""
+    return re.sub(r"^docs/0[2-8]-", "docs/", historical)
+
+
+def check_reader_placements(path, text, registered):
+    """Count only visible, in-context embeds. A secondary copy may remain collapsible."""
+    filename = path.relative_to(ROOT).as_posix()
+    required = READER_PLACEMENTS.get(filename, {}).copy()
+    slots = list(figure_slots(path, text))
+    errors = []
+    displayed = set()
+    if filename in OPENING_VIEWS:
+        expected_key, view_id = OPENING_VIEWS[filename]
+        if not slots or slots[0][0] != expected_key or not slots[0][1]:
+            errors.append(f"{filename}: show {view_id} as the first figure")
+    for key, visible, section in slots:
+        if key == RETIRED_SOLUTION:
+            errors.append(f"{filename}: replace the retired G013 image with controlled-proxy-pair")
+        if not (key.startswith("skyview:") and visible and section):
+            continue
+        output = GENERATED / key.removeprefix("skyview:")
+        if output not in registered:
+            continue  # The caption check reports the unknown SVG with its line number.
+        displayed.add(output)
+        view_id = registered[output][0]
+        if view_id in required:
+            headings = tuple(title for depth, title in section if depth > 1)
+            expected = required[view_id]
+            if len(headings) == len(expected) and all(
+                title.startswith(prefix) for title, prefix in zip(headings, expected)
+            ):
+                del required[view_id]
+    for view_id, headings in required.items():
+        location = " / ".join(headings) or "the document opening"
+        errors.append(f"{filename}: show {view_id} in {location}")
+    return displayed, errors
 
 
 def check_retained_figures():
@@ -205,9 +300,10 @@ def check_retained_figures():
         for record in archive.infolist():
             if not record.filename.endswith(".md"):
                 continue
-            path = ROOT / record.filename
+            filename = current_path(record.filename)
+            path = ROOT / filename
             original = archive.read(record).decode("utf-8")
-            slots = list(figure_slots(path, original))
+            slots = list(figure_slots(ROOT / record.filename, original, historical=True))
             if not slots:
                 continue
             count += len(slots)
@@ -215,15 +311,17 @@ def check_retained_figures():
             retained = list(figure_slots(path, content))
             offset = 0
             for key, visible, section in slots:
-                key = REPLACEMENTS.get((record.filename, key), key)
+                key = REPLACEMENTS.get((filename, key), key)
                 if key.startswith("svg:"):
-                    images.add(key.removeprefix("svg:"))
+                    image = current_path(key.removeprefix("svg:"))
+                    images.add(image)
+                    key = "svg:" + image
                 found = next((index for index in range(offset, len(retained))
                               if retained[index][0] == key and retained[index][2] == section
                               and (not visible or retained[index][1])), None)
                 if found is None:
                     title = section[-1][1] if section else "document opening"
-                    errors.append(f"{record.filename}: missing visible figure in {title!r} ({key})")
+                    errors.append(f"{filename}: missing visible figure in {title!r} ({key})")
                 else:
                     offset = found + 1
     for filename, key in RECOVERED_SLOTS:
@@ -248,7 +346,7 @@ def check_overall_navigation(registered):
     sections = {}
     section = None
     errors = []
-    for _, line in markdown_lines(guide):
+    for _, line in markdown_lines(guide.read_text(encoding="utf-8")):
         if heading := HEADING.match(line):
             if len(heading[1]) <= 3:
                 slug = re.sub(r"[^a-z0-9 -]", "", heading[2].lower())
@@ -287,7 +385,12 @@ def check():
     errors.extend(navigation_errors)
     count = 0
     for path in guides():
-        content = list(markdown_lines(path))
+        text = path.read_text(encoding="utf-8")
+        if path.is_relative_to(ROOT / "docs") and not path.is_relative_to(ROOT / "docs/engineering"):
+            visible, placement_errors = check_reader_placements(path, text, registered)
+            displayed.update(visible)
+            errors.extend(placement_errors)
+        content = list(markdown_lines(text))
         prose = [line for _, line in content]
         for index, (number, line) in enumerate(content):
             location = f"{path.relative_to(ROOT).as_posix()}:{number}"
@@ -310,11 +413,10 @@ def check():
                     errors.append(f"{location}: link {source.name} and select {title!r} in the caption")
                 if line[image.start()-1:image.start()] != "[" or not line[image.end():].startswith(f"]({uri})"):
                     errors.append(f"{location}: link the figure to its full-size SVG")
-                if path.is_relative_to(ROOT / "docs") and not path.is_relative_to(ROOT / "docs/engineering"):
-                    displayed.add(resolved)
                 count += 1
     for path in sorted(registered.keys() - displayed):
-        errors.append(f"{path.relative_to(ROOT).as_posix()}: embed view {registered[path][0]} in a reader guide")
+        errors.append(f"{path.relative_to(ROOT).as_posix()}: visibly embed {registered[path][0]} "
+                      "under a reader guide heading")
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1

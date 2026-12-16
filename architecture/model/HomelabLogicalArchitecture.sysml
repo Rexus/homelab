@@ -28,7 +28,7 @@ package HomelabLogicalArchitecture {
             does not share a cluster authority. The repository selects etcd/Talos. Counts and
             physical-host voter placement are selected by a configuration, independently of
             total host count. The three-member choice belongs to ThreeHostBaseline.
-            Source: docs/08-reference/capabilities/04-hosting/03-kubernetes.md. */
+            Source: docs/reference/capabilities/04-hosting/03-kubernetes.md. */
         port <'HL-KAAS-API'> api : ClusterApiPort;
         item <'HL-KAAS-STATE'> 'Control state' : ClusterControlState;
         item <'HL-KAAS-CREDENTIALS'> 'Administrative credentials' : ClusterAdministrativeCredentials;
@@ -78,6 +78,10 @@ package HomelabLogicalArchitecture {
             data custody, access, recovery, loss behavior and exit responsibilities. */
     }
     part def SoftwarePublisher;
+    part def ExternalNetwork {
+        doc /* Transport outside the operated system. A network is neither a human actor nor
+            the internal gateway's policy zone. Selecting a path grants no access. */
+    }
     part def ManagementComputer specializes PlatformLogicalArchitecture::BootstrapExecutionHost;
 
     part def <'HL-SYSTEM-TYPE'> Homelab {
@@ -204,12 +208,15 @@ package HomelabLogicalArchitecture {
         ref part <'HL-CLIENTS'> Clients : ExternalClients;
         ref part <'HL-SERVICE-OWNERS'> 'Service owners' : ServiceOwner;
         ref part <'HL-OPTIONAL-PROVIDER'> 'Optional external provider'[0..*] : ExternalProvider;
+        ref part <'HL-EXTERNAL-NETWORKS'> 'Internet and external networks'[0..*] : ExternalNetwork;
         ref part <'HL-ADMIN'> Administrators : Administrator;
         ref part <'HL-PUBLISHER'> 'Software publishers' : SoftwarePublisher;
         ref part <'HL-MANAGEMENT'> 'Management computer' : ManagementComputer;
         dependency <'HL-CLIENT-USE'> 'Consumes services' from Clients to homelab;
         dependency <'HL-SCOPED-CAPACITY'> 'Requests capacity' from 'Service owners' to homelab;
         dependency <'HL-EXTERNAL-CONTRACT'> 'Selected contract' from homelab to 'Optional external provider';
+        dependency <'HL-EXTERNAL-TRANSPORT'> 'Selected external path'
+            from homelab to 'Internet and external networks';
         dependency <'HL-ADMIN-USE'> 'Administers' from Administrators to homelab;
         dependency <'HL-SOURCE-USE'> 'Acquires software from'
             from homelab to 'Software publishers';

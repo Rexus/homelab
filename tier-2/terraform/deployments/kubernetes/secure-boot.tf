@@ -1,5 +1,5 @@
 # Signed media is installed on fresh blank disks: EFI enrollment and TPM identity are per node.
-# Guide: docs/03-deployment/stage-04-kubernetes/procedures/secure-boot.md
+# Guide: docs/deployment/stage-04-kubernetes/procedures/secure-boot.md
 locals {
   secure_boot_nodes = var.secure_boot == null ? toset([]) : toset([for node in var.nodes : node.node_name])
   secure_boot_stores = {

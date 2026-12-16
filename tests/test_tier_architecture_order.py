@@ -15,13 +15,13 @@ class ArchitectureOrder(TierRepositoryTestCase):
     def test_source_and_generated_manual_render_published_views_with_captions(self):
         self.generate()
         generated_root = self.root / "verify-architecture/docs/auto-docs"
-        source = UPSTREAM / "docs/08-reference/capabilities"
+        source = UPSTREAM / "docs/reference/capabilities"
         manifest = json.loads((UPSTREAM / VIEW_DIRECTORY / "manifest.json").read_text(encoding="utf-8"))
         registered = {entry["output"]: entry["id"] for entry in manifest["views"]}
         rendered = set()
         for page in source.rglob("*.md"):
             relative = page.relative_to(source)
-            copies = ((page, UPSTREAM), (generated_root / "08-reference/capabilities" / relative, generated_root))
+            copies = ((page, UPSTREAM), (generated_root / "reference/capabilities" / relative, generated_root))
             results = []
             for document, root in copies:
                 text = document.read_text(encoding="utf-8")
@@ -47,7 +47,7 @@ class ArchitectureOrder(TierRepositoryTestCase):
         self.assertIn("system-overall", rendered)
 
     def test_folders_and_detail_files_expose_a_foundation_first_reading_order(self):
-        root = UPSTREAM / "docs/08-reference/capabilities"
+        root = UPSTREAM / "docs/reference/capabilities"
         folders = sorted(path.name for path in root.iterdir() if path.is_dir())
         entries = sorted(path.name for path in root.iterdir() if path.name != "README.md")
         self.assertEqual([int(name[:2]) for name in entries], list(range(1, 12)))
@@ -63,7 +63,7 @@ class ArchitectureOrder(TierRepositoryTestCase):
                 self.assertRegex(page.name, r"^\d{2}-", str(page))
 
     def test_proxy_sequence_distinguishes_cached_http_and_https_tunnels(self):
-        page = UPSTREAM / "docs/08-reference/capabilities/07-software-intake/README.md"
+        page = UPSTREAM / "docs/reference/capabilities/07-software-intake/README.md"
         text = page.read_text(encoding="utf-8")
         exchanges = re.findall(r"```mermaid\s*\n(?:%%\{init:.*?\}%%\n)?(sequenceDiagram.*?)\n```", text, re.S)
         self.assertEqual(len(exchanges), 2)
@@ -80,7 +80,7 @@ class ArchitectureOrder(TierRepositoryTestCase):
             self.assertIn("Verify trusted metadata / signatures", exchange)
 
     def test_reference_overview_links_current_model_before_capability_navigation(self):
-        text = (UPSTREAM / "docs/08-reference/capabilities/README.md").read_text(encoding="utf-8")
+        text = (UPSTREAM / "docs/reference/capabilities/README.md").read_text(encoding="utf-8")
         self.assertIn("supporting references", text)
         self.assertLess(text.index("../../../architecture/README.md"), text.index("## Capabilities"))
         self.assertLess(text.index("HomelabSystemOverall.svg"), text.index("## Capabilities"))

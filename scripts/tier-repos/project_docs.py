@@ -24,15 +24,15 @@ def workflow_guides(writer, repo, docs, prefix):
     workflows = {
         "development": (
             "Change, review and validation procedures for this repository.",
-            [("Change IaC or documentation", "Record ownership, review and test commands", "04-development/code-layout.md"),
-             ("Add a guest or service", "Record the selected owner, inputs and recipe", "04-development/adding-service.md"),
-             ("Trace a failure", "Record the first error and focused regression check", "04-development/debugging.md"),
-             ("Adopt upstream changes", "Record refresh and compatibility checks", "04-development/generated-repositories.md")],
+            [("Change IaC or documentation", "Record ownership, review and test commands", "development/code-layout.md"),
+             ("Add a guest or service", "Record the selected owner, inputs and recipe", "development/adding-service.md"),
+             ("Trace a failure", "Record the first error and focused regression check", "development/debugging.md"),
+             ("Adopt upstream changes", "Record refresh and compatibility checks", "development/generated-repositories.md")],
         ),
         "administration": (
             "Supported maintenance and recovery procedures for the deployed services.",
-            [("Maintain services", "Record supported operations, scheduling and rollback", "05-operations/README.md"),
-             ("Recover and verify", "Record backup custodians and restore evidence", "05-operations/06-resilience/README.md")],
+            [("Maintain services", "Record supported operations, scheduling and rollback", "operations/README.md"),
+             ("Recover and verify", "Record backup custodians and restore evidence", "operations/06-resilience/README.md")],
         ),
     }
     for area, (purpose, tasks) in workflows.items():
@@ -40,7 +40,7 @@ def workflow_guides(writer, repo, docs, prefix):
                          for task, procedure, reference in tasks)
         if repo == "tier-0" and area == "administration":
             rows += ("\n| Test security logging | [Project evidence record](logging-evidence.md) | "
-                     f"[Fault/restore drill]({docs}/05-operations/06-resilience/logging-drill.md) |")
+                     f"[Fault/restore drill]({docs}/operations/06-resilience/logging-drill.md) |")
         owned_template(writer, "project/workflow.md", f"docs/{area}/README.md",
                        title=title, area_title=area,
                        purpose=purpose, rows=rows)

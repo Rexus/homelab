@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1220 590" role="img" aria-labelledby="title" data-view-id="complete-host-loss-recovery">
 <title id="title">Recovery | Complete host loss</title>
-<metadata>renderer=skyview-svg-12; source-sha256=1f3bbb6e3f206dacc4c52df40b2653e177e1abaf535a696fc5bbbf69461a375c; view-sha256=6abab26a711b2a07243ae4d39f290e00f9bf4d858955af17e892ebcb8146f0ae</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=9c9a4abd0195af9d53324cbdd19085e67f2f7a0beba496fd4ed6de85b4f3d909; view-sha256=6abab26a711b2a07243ae4d39f290e00f9bf4d858955af17e892ebcb8146f0ae</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

@@ -1,8 +1,8 @@
-# Check Stage 1 cache clones and networking
+# Check Stage 1 cache clones, networking and host separation
 
 Use the [offline checker](../../scripts/skyview/check_cache_readback.py) before change review
 and again after an independently authorized installation. It compares the
-[modeled cache pair](../../architecture/model/software-intake/SoftwareIntakeProductArchitecture.sysml)
+[modeled cache pair](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml)
 with selected inputs, a saved plan and current observations. It never connects to a site.
 
 - [Capture and check the plan](#capture-and-check-the-plan)
@@ -18,15 +18,15 @@ Use Linux, the [pinned native tools](publication.md), the guest binding Python e
 (`python-hcl2==8.2.0`, PyYAML and Jinja2), jq and the same Terraform installation as the plan.
 
 The checker reads Shared's `config/platform.tfvars` and
-[template catalog](../08-reference/template-catalog.md#how-consumers-use-it)
+[template catalog](../reference/template-catalog.md#how-consumers-use-it)
 (`templates/proxmox-catalog.tfvars`), then applies Tier 2 common and cache overrides.
 Each member's `template_vm_id` takes precedence over
 `default_linux_vm_template_id`. Each selected VMID needs a Linux catalog entry with
 `tpm_state_present = false` for a fresh guest TPM. The kit examples defer template selection.
 `full_clone` defaults to true. Both cache defaults and member inputs reject false.
 
-Start from an existing [private saved plan](../08-reference/repository-scripts.md) for
-[Stage 1](../03-deployment/stage-01-software-intake/README.md).
+Start from an existing [private saved plan](../reference/repository-scripts.md) for
+[Stage 1](../deployment/stage-01-software-intake/README.md).
 Capture it **before apply**. The deployment wrapper consumes the saved binary after success.
 From the upstream checkout, adjust the collection and plan paths for the reviewed deployment.
 Use Bash for the commands below.
@@ -83,6 +83,9 @@ the [root](../../tier-2/terraform/deployments/cache/main.tf) and
 A [provider-assigned NIC address](https://raw.githubusercontent.com/bpg/terraform-provider-proxmox/v0.106.0/docs/resources/virtual_environment_vm.md)
 can be unknown at creation. The checker compares a known planned MAC with the provider after installation.
 Unknown required fields, incomplete plans, deletions and replacements stop this comparison.
+Each VM must resolve to a different planned node. Two members inheriting the same default
+fail this check. Map the nodes to independent physical hosts before approving placement.
+An initial plan cannot establish ongoing HA enforcement.
 Review the full plan separately, including data, clone and device changes.
 
 For every member, the planned values and change result must agree on one clone with
@@ -112,9 +115,13 @@ with one object per member. Preserve original readings privately. Never derive o
 | Array | Fields in each object | Read from |
 | --- | --- | --- |
 | `proxmox` | Numeric `vmid`, `name`, `node`, `type`, `status`, boolean `template` | Current Proxmox VM inventory. Normalize the provider's template flag to a JSON boolean. |
-| `proxmox` | `network` object containing **all** `netN` keys and their original configuration strings, plus sibling `ipconfig0` string | [Current VM configuration](../05-operations/01-hosting/vmid-data-disks.md) from `qm config "$VMID" --current 1` on its current node. Exclude credentials and unrelated configuration. |
+| `proxmox` | `network` object containing **all** `netN` keys and their original configuration strings, plus sibling `ipconfig0` string | [Current VM configuration](../operations/01-hosting/vmid-data-disks.md) from `qm config "$VMID" --current 1` on its current node. Exclude credentials and unrelated configuration. |
 | `guests` | `inventoryName`, `device`, `mac`, `ipv4` array of every IPv4 address with prefix on that NIC, `defaultRoutes` array with `dev` and `gateway` for every IPv4 default | On each independently identified guest, inspect `ip -j link`, `ip -j -4 address` and `ip -j -4 route show default`. Include the VIP on its actual owner. |
 | `guests` | `squid` and `keepalived` service states, integer `squidPort` | Read `systemctl is-active` for each unit separately. Check the actual Squid TCP listener with `ss -ltnp` under approved access. |
+
+For the redundant cache, include the [Platform host and HA evidence](implementation-binding.md#check-a-protected-vm-group)
+in this same observation. The cache checker delegates placement and rule verification to
+Platform. Retake the complete sample after a move before accepting protection.
 
 ## Compare after installation
 
@@ -138,6 +145,9 @@ A passing `observation` joins VMID and name to Proxmox and the VirtIO MAC to the
 the selected bridge or VNet, guest tag, NIC firewall flag, cloud-init address and gateway,
 actual address and default route, active services, Squid port and exactly one VIP owner.
 `differentNodeFromPlan` counts host changes because Proxmox owns later placement.
+`observation.separation` reports `observed` for an accepted group and `not-applicable`
+for a standalone guest. This is a healthy-state check. A degraded pair with one survivor
+can serve clients but cannot pass restored protection until both guests qualify again.
 
 **Check DNS separately.** Compare each guest's active resolver addresses with the approved
 network settings. From an approved client, query the site DNS service for
@@ -151,9 +161,9 @@ creation record with the current `scsi0` volume ID and storage provider evidence
 that the disk can operate without the template volume or its snapshots. Keep this evidence
 outside `observed.json`. Passing all three checks alone cannot establish disk independence.
 
-Review current physical backing separately. This snapshot leaves firewall enforcement, end-to-end
+Verify the node-to-asset mapping at its source. This snapshot leaves firewall enforcement, end-to-end
 retrieval, cache reuse, client trust, failover and recovery to the
-[owning cases](../../architecture/model/software-intake/SoftwareIntakeVerificationCases.sysml).
+[owning cases](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeVerificationCases.sysml).
 
 Run `python3 -m unittest discover -s tests -p test_cache_readback.py` for
 [synthetic acceptance and refusal cases](../../tests/test_cache_readback.py).

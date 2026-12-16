@@ -10,25 +10,17 @@ from pathlib import Path
 import re
 
 import check_edge_disk_binding as binding
+import check_proxmox_separation as placement
 from check_control_plan import Rejected, current_model_sources, name, require, sha, valid_id
+from check_proxmox_separation import timestamp, unique_fields
 
 
 VM = "proxmox_virtual_environment_vm"
 PROVIDER = "registry.terraform.io/bpg/proxmox"
 
 
-def unique_fields(pairs):
-    fields = {}
-    for key, value in pairs:
-        require(key not in fields, "duplicate-field")
-        fields[key] = value
-    return fields
-
-
-def timestamp(value):
-    instant = datetime.fromisoformat(value.replace("Z", "+00:00"))
-    require(instant.utcoffset() is not None, "missing-time-zone")
-    return instant
+def placement_members(guests):
+    return [{"vmid": guest["vm_id"], "node": guest["node_name"]} for guest in guests.values()]
 
 
 def planned_resources(module):
@@ -182,12 +174,13 @@ def check_plan(plan, expected, cache=None):
             known(change["after_unknown"], ["network_device", 0, "mac_address"])
             require(all(other["mac"] != mac for other in guests.values()), "duplicate-planned-mac")
         guests[key] = {**selected, "node_name": node, "mac": mac}
+    claim = "redundant" if selection.redundant else "standalone"
+    placement.check_plan(placement_members(guests), claim, group="cache")
     return guests, actions
 
 
 def provider_mac(vm, expected):
-    require(vm["name"] == expected["name"] and vm["type"] == "qemu" and vm["template"] is False
-            and vm["status"] == "running" and name(vm["node"]), "provider-identity-or-state")
+    require(vm["name"] == expected["name"], "provider-identity-or-state")
     require(set(vm["network"]) == {"net0"}, "unexpected-provider-nics")
     nic = unique_fields(field.split("=", 1) for field in vm["network"]["net0"].split(","))
     tag = expected["vlan_id"]
@@ -203,22 +196,18 @@ def provider_mac(vm, expected):
 
 
 def check_observation(receipt, guests, plan_sha, binding_sha, planned_at, max_age):
-    require(receipt["planSHA256"] == plan_sha and receipt["bindingSHA256"] == binding_sha,
-            "observation-plan-or-binding-mismatch")
-    observed = timestamp(receipt["observedAt"])
-    age = (datetime.now(timezone.utc) - observed).total_seconds()
-    require(planned_at <= observed and 0 <= age <= max_age, "observation-outside-approved-window")
-    vms = unique_fields((row["vmid"], row) for row in receipt["proxmox"])
+    claim = "redundant" if len(guests) > 1 else "standalone"
+    result = placement.check_observation(receipt, placement_members(guests), claim, plan_sha,
+                                         binding_sha, planned_at, max_age, group="cache")
+    vms = {row["vmid"]: row for row in receipt["proxmox"]}
     hosts = unique_fields((row["inventoryName"], row) for row in receipt["guests"])
-    require(all(valid_id(vmid) for vmid in vms) and set(vms) == {g["vm_id"] for g in guests.values()}
-            and hosts.keys() == guests.keys(), "observation-population-mismatch")
-    owners, moved, macs = 0, 0, set()
+    require(hosts.keys() == guests.keys(), "observation-population-mismatch")
+    owners, macs = 0, set()
     for key, guest in guests.items():
         vm, host = vms[guest["vm_id"]], hosts[key]
         mac = provider_mac(vm, guest)
         require(mac not in macs and host["mac"].lower() == mac, "guest-provider-mac-mismatch")
         macs.add(mac)
-        moved += vm["node"] != guest["node_name"]
         route, = host["defaultRoutes"]
         require(name(host["device"]) and route["dev"] == host["device"]
                 and route["gateway"] == guest["ipv4_gateway"], "guest-default-route-mismatch")
@@ -232,7 +221,7 @@ def check_observation(receipt, guests, plan_sha, binding_sha, planned_at, max_ag
                 "inactive-service-or-wrong-listener")
         owners += vip in addresses
     require(owners == 1, "expected-one-vip-owner")
-    return {"runningGuests": len(guests), "vipOwners": owners, "differentNodeFromPlan": moved}
+    return {**result, "vipOwners": owners}
 
 
 def main(argv=None):

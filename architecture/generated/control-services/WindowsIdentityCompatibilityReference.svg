@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1490 468" role="img" aria-labelledby="title" data-view-id="windows-identity-compatibility-options">
 <title id="title">Identity | Optional Windows compatibility</title>
-<metadata>renderer=skyview-svg-12; source-sha256=f97e6e84dd75bf3960018517c6eba4027260f91537972932029d67a92280328d; view-sha256=8952e37234eb3a5ded5ef51fccdc20a7c6627021d8e61d7364757706a8e40dc0</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=689dd93399765066828033e34991650c6109e841f427c108b3e9339276aeae69; view-sha256=8952e37234eb3a5ded5ef51fccdc20a7c6627021d8e61d7364757706a8e40dc0</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

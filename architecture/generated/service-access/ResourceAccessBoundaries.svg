@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1190 476" role="img" aria-labelledby="title" data-view-id="resource-access-boundaries">
 <title id="title">Service access | Resource authorization boundaries</title>
-<metadata>renderer=skyview-svg-12; source-sha256=6ac2d1699d1f70defa85993b21fd3d939869a9e824e7f4f9f4ab7ae85524db1c; view-sha256=1fc18e1dac1b7502ef565430a44fe151ff69c3d4c6dea303c1f431dec6743f16</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=b9af34a5e0988ab6623c923c5f748af75921e17cca6038e19324a4df67d118ea; view-sha256=1fc18e1dac1b7502ef565430a44fe151ff69c3d4c6dea303c1f431dec6743f16</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

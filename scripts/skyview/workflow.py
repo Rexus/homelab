@@ -5,6 +5,7 @@ import hashlib
 from io import BytesIO
 import json
 import os
+import re
 import stat
 from pathlib import Path
 import subprocess
@@ -16,28 +17,52 @@ from selected_configurations import MODEL_ROOT, assess_selected
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
+# The native owners below share a single model. Published SVG locations remain stable in NAMES.
+APPLICATION_SERVICES_ROOT = MODEL_ROOT / "application-services"
+APPLICATIONS_ROOT = APPLICATION_SERVICES_ROOT / "applications"
+PUBLIC_EDGE_ROOT = APPLICATION_SERVICES_ROOT / "public-edge"
+PLATFORM_SERVICES_ROOT = MODEL_ROOT / "platform-services"
+SOFTWARE_SUPPLY_ROOT = PLATFORM_SERVICES_ROOT / "software-supply"
+INTAKE_ROOT = SOFTWARE_SUPPLY_ROOT / "software-intake"
+DELIVERY_ROOT = SOFTWARE_SUPPLY_ROOT / "software-delivery"
+KUBERNETES_ROOT = PLATFORM_SERVICES_ROOT / "workload-execution/kubernetes"
+IDENTITY_ROOT = PLATFORM_SERVICES_ROOT / "identity"
+TRUST_ROOT = PLATFORM_SERVICES_ROOT / "trust"
+INFRASTRUCTURE_ROOT = MODEL_ROOT / "cloud-infrastructure"
+SHARED_PLATFORM_ROOT = INFRASTRUCTURE_ROOT / "shared-platform"
+HARDWARE_NETWORKING_ROOT = INFRASTRUCTURE_ROOT / "hardware/networking"
+MANAGEMENT_ROOT = MODEL_ROOT / "cloud-service-management"
+OPERATIONS_ROOT = MANAGEMENT_ROOT / "operations"
+CHANGE_MANAGEMENT_ROOT = MANAGEMENT_ROOT / "change-management"
+PROVISIONING_ROOT = MANAGEMENT_ROOT / "provisioning"
+SECURITY_ROOT = MODEL_ROOT / "security-and-privacy"
+SERVICE_ACCESS_ROOT = SECURITY_ROOT / "service-access"
+EVIDENCE_ROOT = SECURITY_ROOT / "trust-and-evidence"
+
 RENDER_SOURCE = MODEL_ROOT / "HomelabLogicalArchitecture.sysml"
 PLACEMENT_SOURCE = MODEL_ROOT / "views/HomelabPlacementViews.sysml"
-CONFIGURATION_SOURCE = MODEL_ROOT / "platform/hosting/PlatformConfiguration.sysml"
+CONFIGURATION_SOURCE = SHARED_PLATFORM_ROOT / "hosting/PlatformConfiguration.sysml"
 OUTPUT = ROOT / "architecture/generated"
 WORK = ROOT / ".tmp/skyview"
 CONFIG = HERE / "Homelab.views.json"
 PLACEMENT_CONFIG = HERE / "HomelabPlacement.views.json"
 CONFIGURATION_CONFIG = HERE / "HomelabConfiguration.views.json"
-INTAKE_SOURCE = MODEL_ROOT / "software-intake/SoftwareIntakeProductArchitecture.sysml"
+INTAKE_SOURCE = INTAKE_ROOT / "SoftwareIntakeProductArchitecture.sysml"
 INTAKE_CONFIG = HERE / "SoftwareIntakeProxyPair.views.json"
 LOCK = HERE / "toolchain.lock.json"
 PROVENANCE = ROOT / "third-party/sysmod/source.json"
 REVIEW_READER_FILES = (
+    "docs/engineering/engineering-plan.svg",
     "docs/engineering/connected-architecture.md",
     "docs/engineering/software-intake-readback.md",
     "scripts/skyview/cache_plan.jq",
     "scripts/skyview/check_cache_readback.py",
+    "scripts/skyview/check_proxmox_separation.py",
     "tests/test_cache_readback.py",
+    "tests/test_proxmox_separation.py",
     "tests/test_tier_cache_compute.py",
     "tests/test_tier_intake_recovery.py",
-    "docs/08-reference/diagrams/legacy-model/SoftwareIntakeLogicalDesign.svg",
-    "docs/08-reference/diagrams/legacy-model/SoftwareIntakeSolutionDesign.svg",
+    "docs/reference/diagrams/legacy-model/SoftwareIntakeLogicalDesign.svg",
 )
 NAMES = {"system-context": "HomelabSystemContext.svg", "system-overall": "HomelabSystemOverall.svg",
          "private-cloud-boundary": "HomelabPrivateCloudBoundary.svg",
@@ -70,6 +95,7 @@ NAMES = {"system-context": "HomelabSystemContext.svg", "system-overall": "Homela
          "deployment-reference-order": "deployment/HomelabDeploymentOrder.svg",
          "foundation-bootstrap-reference": "foundation/HomelabFoundationReference.svg",
          "cache-full-clones": "software-intake/SoftwareIntakeCacheFullClones.svg",
+         "cache-host-placement": "software-intake/SoftwareIntakeCacheHostPlacement.svg",
          "managed-linux-template": "platform/hosting/ManagedLinuxTemplate.svg",
          "cache-service": "software-intake/SoftwareIntakeCacheService.svg",
          "controlled-proxy-pair": "software-intake/SoftwareIntakeControlledProxyPair.svg",
@@ -182,217 +208,221 @@ VIEW_INPUTS = {"system-context": (RENDER_SOURCE, CONFIG), "system-overall": (REN
                                          HERE / "HomelabDeploymentLifecycle.views.json"),
                "infrastructure-issuer-obligations": (MODEL_ROOT / "HomelabLogicalArchitecture.sysml",
                    HERE / "Homelab.views.json"),
-               "proxmox-dual-network-underlay": (MODEL_ROOT / "platform/networking/ProxmoxHostNetworkRealization.sysml",
+               "proxmox-dual-network-underlay": (HARDWARE_NETWORKING_ROOT / "ProxmoxHostNetworkRealization.sysml",
                    HERE / "ProxmoxHostNetworkRealization.views.json"),
-               "proxmox-direct-ceph-fabric": (MODEL_ROOT / "platform/networking/ProxmoxHostNetworkRealization.sysml",
+               "proxmox-direct-ceph-fabric": (HARDWARE_NETWORKING_ROOT / "ProxmoxHostNetworkRealization.sysml",
                    HERE / "ProxmoxHostNetworkRealization.views.json"),
-               "vault-persistence-and-placement": (MODEL_ROOT / "control-services/ControlServicesProductArchitecture.sysml",
+               "vault-persistence-and-placement": (APPLICATIONS_ROOT / "ControlServicesProductArchitecture.sysml",
                    HERE / "ControlServicesProductArchitecture.views.json"),
-               "vault-audit-delivery-and-acceptance": (MODEL_ROOT / "control-services/ControlServicesProductArchitecture.sysml",
+               "vault-audit-delivery-and-acceptance": (APPLICATIONS_ROOT / "ControlServicesProductArchitecture.sysml",
                    HERE / "ControlServicesProductArchitecture.views.json"),
-               "public-edge-guest-realization": (MODEL_ROOT / "service-access/HomelabAccessProductArchitecture.sysml",
+               "public-edge-guest-realization": (PUBLIC_EDGE_ROOT / "HomelabAccessProductArchitecture.sysml",
                    HERE / "HomelabAccessProductArchitecture.views.json"),
                "identity-guest-realization": (MODEL_ROOT / "HomelabLogicalArchitecture.sysml",
                    HERE / "Homelab.views.json"),
-               "protected-logging-receiver": (MODEL_ROOT / "trust-and-evidence/IndependentOperationsProductArchitecture.sysml",
+               "protected-logging-receiver": (OPERATIONS_ROOT / "IndependentOperationsProductArchitecture.sysml",
                    HERE / "IndependentOperationsProductArchitecture.views.json"),
-               "protected-logging-routing": (MODEL_ROOT / "trust-and-evidence/IndependentOperationsProductArchitecture.sysml",
+               "protected-logging-routing": (OPERATIONS_ROOT / "IndependentOperationsProductArchitecture.sysml",
                    HERE / "IndependentOperationsProductArchitecture.views.json"),
-               "protected-checkpoint-recovery": (MODEL_ROOT / "trust-and-evidence/IndependentOperationsProductArchitecture.sysml",
+               "protected-checkpoint-recovery": (OPERATIONS_ROOT / "IndependentOperationsProductArchitecture.sysml",
                    HERE / "IndependentOperationsProductArchitecture.views.json"),
-               "public-edge-template-contents": (MODEL_ROOT / "service-access/HomelabAccessProductArchitecture.sysml",
+               "public-edge-template-contents": (PUBLIC_EDGE_ROOT / "HomelabAccessProductArchitecture.sysml",
                    HERE / "HomelabAccessProductArchitecture.views.json"),
-               "public-edge-clone-provenance": (MODEL_ROOT / "service-access/HomelabAccessProductArchitecture.sysml",
+               "public-edge-clone-provenance": (PUBLIC_EDGE_ROOT / "HomelabAccessProductArchitecture.sysml",
                    HERE / "HomelabAccessProductArchitecture.views.json"),
                "boot-integrity-key-protection": (RENDER_SOURCE, CONFIG),
-               "secret-access-and-recovery-context": (MODEL_ROOT / "trust/HomelabSecretAccess.sysml",
+               "secret-access-and-recovery-context": (TRUST_ROOT / "HomelabSecretAccess.sysml",
                    HERE / "HomelabSecretAccess.views.json"),
                "three-host-placement": (PLACEMENT_SOURCE, PLACEMENT_CONFIG),
-               "infrastructure-issuer-realization": (MODEL_ROOT / "trust/HomelabIssuerProductArchitecture.sysml", HERE / "HomelabIssuerProductArchitecture.views.json"),
-               "infrastructure-issuer-routine-public-objects": (MODEL_ROOT / "trust/HomelabIssuerProductArchitecture.sysml", HERE / "HomelabIssuerProductArchitecture.views.json"),
-               "original-infrastructure-issuer-recovery": (MODEL_ROOT / "trust/HomelabIssuerProductArchitecture.sysml", HERE / "HomelabIssuerProductArchitecture.views.json"),
-               "infrastructure-trust-chain": (MODEL_ROOT / "trust/HomelabInfrastructureTrustChain.sysml", HERE / "HomelabInfrastructureTrustChain.views.json"),
-               "software-intake-obligations": (MODEL_ROOT / "software-intake/SoftwareIntakeRequirements.sysml", HERE / "SoftwareIntakeRequirements.views.json"),
-               "intake-continuity": (MODEL_ROOT / "software-intake/SoftwareIntakeFunctionalArchitecture.sysml",
+               "infrastructure-issuer-realization": (TRUST_ROOT / "HomelabIssuerProductArchitecture.sysml", HERE / "HomelabIssuerProductArchitecture.views.json"),
+               "infrastructure-issuer-routine-public-objects": (TRUST_ROOT / "HomelabIssuerProductArchitecture.sysml", HERE / "HomelabIssuerProductArchitecture.views.json"),
+               "original-infrastructure-issuer-recovery": (TRUST_ROOT / "HomelabIssuerProductArchitecture.sysml", HERE / "HomelabIssuerProductArchitecture.views.json"),
+               "infrastructure-trust-chain": (TRUST_ROOT / "HomelabInfrastructureTrustChain.sysml", HERE / "HomelabInfrastructureTrustChain.views.json"),
+               "software-intake-obligations": (INTAKE_ROOT / "SoftwareIntakeRequirements.sysml", HERE / "SoftwareIntakeRequirements.views.json"),
+               "intake-continuity": (INTAKE_ROOT / "SoftwareIntakeFunctionalArchitecture.sysml",
                                      HERE / "SoftwareIntakeFunctionalArchitecture.views.json"),
                "cache-guest-realization": (INTAKE_SOURCE, INTAKE_CONFIG),
-               "platform-reference-attachments": (MODEL_ROOT / "platform/networking/PlatformNetworkArchitecture.sysml", HERE / "PlatformNetworkArchitecture.views.json"),
-               "platform-reference-network-plan": (MODEL_ROOT / "platform/networking/PlatformNetworkArchitecture.sysml", HERE / "PlatformNetworkArchitecture.views.json"),
+               "platform-reference-attachments": (SHARED_PLATFORM_ROOT / "networking/PlatformNetworkArchitecture.sysml", HERE / "PlatformNetworkArchitecture.views.json"),
+               "platform-reference-network-plan": (SHARED_PLATFORM_ROOT / "networking/PlatformNetworkArchitecture.sysml", HERE / "PlatformNetworkArchitecture.views.json"),
                "configuration-design": (CONFIGURATION_SOURCE, CONFIGURATION_CONFIG),
                "deployment-reference-order": (MODEL_ROOT / "deployment/HomelabDeploymentLifecycle.sysml",
                                               HERE / "HomelabDeploymentLifecycle.views.json"),
-               "foundation-bootstrap-reference": (MODEL_ROOT / "foundation/FoundationProductArchitecture.sysml",
+               "foundation-bootstrap-reference": (MANAGEMENT_ROOT / "foundation/FoundationProductArchitecture.sysml",
                                                 HERE / "HomelabFoundationReference.views.json"),
                "cache-full-clones": (INTAKE_SOURCE, INTAKE_CONFIG),
-               "managed-linux-template": (MODEL_ROOT / "platform/hosting/PlatformGuestTemplates.sysml", HERE / "PlatformGuestTemplates.views.json"),
+               "cache-host-placement": (INTAKE_SOURCE, INTAKE_CONFIG),
+               "managed-linux-template": (SHARED_PLATFORM_ROOT / "hosting/PlatformGuestTemplates.sysml", HERE / "PlatformGuestTemplates.views.json"),
                "cache-service": (INTAKE_SOURCE, INTAKE_CONFIG),
                "controlled-proxy-pair": (INTAKE_SOURCE, INTAKE_CONFIG),
                "software-intake-logical": (RENDER_SOURCE, CONFIG),
-               "hsm-client-path": (MODEL_ROOT / "trust/HomelabHsmAccess.sysml", HERE / "HomelabHsmAccess.views.json"),
-               "usb-hsm-internals": (MODEL_ROOT / "trust/HomelabUsbHsm.sysml", HERE / "HomelabUsbHsm.views.json"),
-               "offline-ca-ceremony": (MODEL_ROOT / "trust/HomelabOfflineCertificateAuthority.sysml",
+               "hsm-client-path": (TRUST_ROOT / "HomelabHsmAccess.sysml", HERE / "HomelabHsmAccess.views.json"),
+               "usb-hsm-internals": (TRUST_ROOT / "HomelabUsbHsm.sysml", HERE / "HomelabUsbHsm.views.json"),
+               "offline-ca-ceremony": (TRUST_ROOT / "HomelabOfflineCertificateAuthority.sysml",
                                        HERE / "HomelabOfflineCertificateAuthority.views.json"),
-               "resource-access-boundaries": (MODEL_ROOT / "service-access/HomelabServiceAccess.sysml",
+               "resource-access-boundaries": (SERVICE_ACCESS_ROOT / "HomelabServiceAccess.sysml",
                                               HERE / "HomelabServiceAccess.views.json"),
-               "delivery-cross-tier-authority": (MODEL_ROOT / "software-delivery/HomelabDeliveryReferenceConfigurations.sysml", HERE / "DeliveryReferenceConfigurations.views.json"),
+               "delivery-cross-tier-authority": (DELIVERY_ROOT / "HomelabDeliveryReferenceConfigurations.sysml", HERE / "DeliveryReferenceConfigurations.views.json"),
                "control-acknowledged-state-backing": (MODEL_ROOT / "resilience/HomelabControlWriteCoverage.sysml", HERE / "HomelabControlWriteCoverage.views.json"),
-               "directory-initial-placement": (MODEL_ROOT / "resilience/ProxmoxHaBehavior.sysml", HERE / "ProxmoxHaBehavior.views.json"),
-               "directory-post-fence-placement": (MODEL_ROOT / "resilience/ProxmoxHaBehavior.sysml", HERE / "ProxmoxHaBehavior.views.json"),
+               "directory-initial-placement": (SHARED_PLATFORM_ROOT / "hosting/ProxmoxHaBehavior.sysml", HERE / "ProxmoxHaBehavior.views.json"),
+               "directory-post-fence-placement": (SHARED_PLATFORM_ROOT / "hosting/ProxmoxHaBehavior.sysml", HERE / "ProxmoxHaBehavior.views.json"),
                "platform-availability-mechanisms": (MODEL_ROOT / "resilience/PlatformAvailabilityScenarios.sysml", HERE / "PlatformAvailabilityScenarios.views.json"),
                "availability-planned-live-migration": (MODEL_ROOT / "resilience/PlatformAvailabilityScenarios.sysml", HERE / "PlatformAvailabilityScenarios.views.json"),
                "availability-fenced-vm-restart": (MODEL_ROOT / "resilience/PlatformAvailabilityScenarios.sysml", HERE / "PlatformAvailabilityScenarios.views.json"),
                "availability-running-member-failover": (MODEL_ROOT / "resilience/PlatformAvailabilityScenarios.sysml", HERE / "PlatformAvailabilityScenarios.views.json"),
-               "observability-pipeline-placement": (MODEL_ROOT / "trust-and-evidence/ObservabilityProductArchitecture.sysml", HERE / "ObservabilityProductArchitecture.views.json"),
-               "observability-workload-placement": (MODEL_ROOT / "trust-and-evidence/ObservabilityProductArchitecture.sysml", HERE / "ObservabilityProductArchitecture.views.json"),
-               "cluster-ha-maintenance-acceptance": (MODEL_ROOT / "resilience/ProxmoxHaBehavior.sysml", HERE / "ProxmoxHaBehavior.views.json"),
-               "software-intake-use-case-coverage": (MODEL_ROOT / "software-intake/SoftwareIntakeUseCases.sysml", HERE / "SoftwareIntakeUseCases.views.json"),
-               "runtime-service-trust": (MODEL_ROOT / "service-access/HomelabRuntimeTrust.sysml",
+               "observability-pipeline-placement": (OPERATIONS_ROOT / "ObservabilityProductArchitecture.sysml", HERE / "ObservabilityProductArchitecture.views.json"),
+               "observability-workload-placement": (OPERATIONS_ROOT / "ObservabilityProductArchitecture.sysml", HERE / "ObservabilityProductArchitecture.views.json"),
+               "cluster-ha-maintenance-acceptance": (SHARED_PLATFORM_ROOT / "hosting/ProxmoxHaBehavior.sysml", HERE / "ProxmoxHaBehavior.views.json"),
+               "software-intake-use-case-coverage": (INTAKE_ROOT / "SoftwareIntakeUseCases.sysml", HERE / "SoftwareIntakeUseCases.views.json"),
+               "runtime-service-trust": (SERVICE_ACCESS_ROOT / "HomelabRuntimeTrust.sysml",
                                          HERE / "HomelabRuntimeTrust.views.json"),
-               "shared-platform-providers": (MODEL_ROOT / "platform/PlatformLogicalArchitecture.sysml",
+               "shared-platform-providers": (SHARED_PLATFORM_ROOT / "PlatformLogicalArchitecture.sysml",
                                               HERE / "PlatformProviderViews.views.json"),
-               "delegated-provisioning": (MODEL_ROOT / "platform/PlatformLogicalArchitecture.sysml",
+               "delegated-provisioning": (SHARED_PLATFORM_ROOT / "PlatformLogicalArchitecture.sysml",
                                            HERE / "PlatformProviderViews.views.json"),
                "control-write-coverage": (MODEL_ROOT / "resilience/HomelabControlWriteCoverage.sysml",
                                            HERE / "HomelabControlWriteCoverage.views.json"),
-               "protected-evidence-receipt": (MODEL_ROOT / "trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml",
+               "protected-evidence-receipt": (EVIDENCE_ROOT / "HomelabTrustAndEvidenceContracts.sysml",
                                                HERE / "HomelabProtectedEvidenceReceipt.views.json"),
                "logging-and-telemetry": (MODEL_ROOT / "HomelabCapabilityArchitecture.sysml",
                                           HERE / "HomelabLoggingAndTelemetry.views.json"),
                "verified-publication-guest-realization": (INTAKE_SOURCE, INTAKE_CONFIG),
                "verified-software-publication": (INTAKE_SOURCE, INTAKE_CONFIG),
-               "approved-artifact-delivery": (MODEL_ROOT / "software-delivery/HomelabArtifactSupply.sysml",
+               "approved-artifact-delivery": (DELIVERY_ROOT / "HomelabArtifactSupply.sysml",
                                                HERE / "ApprovedArtifactDelivery.views.json"),
-               "registry-publication-retrieval": (MODEL_ROOT / "software-delivery/HomelabArtifactSupply.sysml",
+               "registry-publication-retrieval": (DELIVERY_ROOT / "HomelabArtifactSupply.sysml",
                    HERE / "ApprovedArtifactDelivery.views.json"),
-               "identity-reference-deployment": (MODEL_ROOT / "control-services/IdentityProductArchitecture.sysml",
+               "identity-reference-deployment": (IDENTITY_ROOT / "IdentityProductArchitecture.sysml",
                    HERE / "IdentityProductArchitecture.views.json"),
-               "private-kubernetes-api-endpoint": (MODEL_ROOT / "platform/kubernetes/HomelabPrivateApiEndpoint.sysml",
+               "private-kubernetes-api-endpoint": (KUBERNETES_ROOT / "HomelabPrivateApiEndpoint.sysml",
                    HERE / "HomelabPrivateApiEndpoint.views.json"),
-               "private-api-gateway-backing": (MODEL_ROOT / "platform/kubernetes/HomelabPrivateApiEndpoint.sysml",
+               "private-api-gateway-backing": (KUBERNETES_ROOT / "HomelabPrivateApiEndpoint.sysml",
                    HERE / "HomelabPrivateApiEndpoint.views.json"),
-               "published-service-reference": (MODEL_ROOT / "service-access/HomelabAccessProductArchitecture.sysml",
+               "published-service-reference": (PUBLIC_EDGE_ROOT / "HomelabAccessProductArchitecture.sysml",
                    HERE / "HomelabAccessProductArchitecture.views.json"),
-               "lab-application-access": (MODEL_ROOT / "service-access/HomelabAccessProductArchitecture.sysml",
+               "lab-application-access": (PUBLIC_EDGE_ROOT / "HomelabAccessProductArchitecture.sysml",
                    HERE / "HomelabAccessProductArchitecture.views.json"),
-               "public-certificate-distribution": (MODEL_ROOT / "service-access/HomelabAccessProductArchitecture.sysml",
+               "public-certificate-distribution": (PUBLIC_EDGE_ROOT / "HomelabAccessProductArchitecture.sysml",
                    HERE / "HomelabAccessProductArchitecture.views.json"),
-               "delivery-flux-authority": (MODEL_ROOT / "software-delivery/HomelabDeliveryReferenceConfigurations.sysml",
+               "delivery-flux-authority": (DELIVERY_ROOT / "HomelabDeliveryReferenceConfigurations.sysml",
                    HERE / "DeliveryReferenceConfigurations.views.json"),
-               "delivery-promotion-boundary": (MODEL_ROOT / "software-delivery/HomelabDeliveryReferenceConfigurations.sysml",
+               "delivery-promotion-boundary": (DELIVERY_ROOT / "HomelabDeliveryReferenceConfigurations.sysml",
                    HERE / "DeliveryReferenceConfigurations.views.json"),
-               "delivery-gitlab-runtime": (MODEL_ROOT / "software-delivery/HomelabDeliveryReferenceConfigurations.sysml",
+               "delivery-gitlab-runtime": (DELIVERY_ROOT / "HomelabDeliveryReferenceConfigurations.sysml",
                    HERE / "DeliveryReferenceConfigurations.views.json"),
-               "guest-attachment-variants": (MODEL_ROOT / "platform/PlatformProductArchitecture.sysml",
+               "guest-attachment-variants": (SHARED_PLATFORM_ROOT / "PlatformProductArchitecture.sysml",
                    HERE / "CephBacking.views.json"),
-               "ceph-osd-physical-backing": (MODEL_ROOT / "platform/PlatformProductArchitecture.sysml",
+               "ceph-osd-physical-backing": (SHARED_PLATFORM_ROOT / "PlatformProductArchitecture.sysml",
                    HERE / "CephBacking.views.json"),
-               "protected-infrastructure-runner": (MODEL_ROOT / "software-delivery/HomelabDeliveryReferenceConfigurations.sysml",
+               "protected-infrastructure-runner": (DELIVERY_ROOT / "HomelabDeliveryReferenceConfigurations.sysml",
                    HERE / "DeliveryReferenceConfigurations.views.json"),
-               "delivery-ci-execution": (MODEL_ROOT / "software-delivery/HomelabDeliveryReferenceConfigurations.sysml",
+               "delivery-ci-execution": (DELIVERY_ROOT / "HomelabDeliveryReferenceConfigurations.sysml",
                    HERE / "DeliveryReferenceConfigurations.views.json"),
-               "delivery-kubernetes-job-image-start": (MODEL_ROOT / "software-delivery/HomelabDeliveryReferenceBehavior.sysml",
+               "delivery-kubernetes-job-image-start": (DELIVERY_ROOT / "HomelabDeliveryReferenceBehavior.sysml",
                    HERE / "HomelabDeliveryReferenceBehavior.views.json"),
-               "delivery-spinnaker-recovery": (MODEL_ROOT / "software-delivery/HomelabDeliveryReferenceConfigurations.sysml",
+               "delivery-spinnaker-recovery": (DELIVERY_ROOT / "HomelabDeliveryReferenceConfigurations.sysml",
                    HERE / "DeliveryReferenceConfigurations.views.json"),
-               "delivery-harbor-runtime": (MODEL_ROOT / "software-delivery/HomelabDeliveryReferenceConfigurations.sysml",
+               "delivery-harbor-runtime": (DELIVERY_ROOT / "HomelabDeliveryReferenceConfigurations.sysml",
                    HERE / "DeliveryReferenceConfigurations.views.json"),
-               "delivery-boot-image-publication": (MODEL_ROOT / "software-delivery/HomelabDeliveryReferenceConfigurations.sysml",
+               "delivery-boot-image-publication": (DELIVERY_ROOT / "HomelabDeliveryReferenceConfigurations.sysml",
                    HERE / "DeliveryReferenceConfigurations.views.json"),
-               "observability-signal-paths": (MODEL_ROOT / "trust-and-evidence/ObservabilityProductArchitecture.sysml",
+               "observability-signal-paths": (OPERATIONS_ROOT / "ObservabilityProductArchitecture.sysml",
                    HERE / "ObservabilityProductArchitecture.views.json"),
-               "observability-reader-paths": (MODEL_ROOT / "trust-and-evidence/ObservabilityProductArchitecture.sysml",
+               "observability-reader-paths": (OPERATIONS_ROOT / "ObservabilityProductArchitecture.sysml",
                    HERE / "ObservabilityProductArchitecture.views.json"),
-               "log-and-trace-queries": (MODEL_ROOT / "trust-and-evidence/ObservabilityProductArchitecture.sysml",
+               "log-and-trace-queries": (OPERATIONS_ROOT / "ObservabilityProductArchitecture.sysml",
                    HERE / "ObservabilityProductArchitecture.views.json"),
-               "observability-workload-export": (MODEL_ROOT / "trust-and-evidence/ObservabilityProductArchitecture.sysml",
+               "observability-workload-export": (OPERATIONS_ROOT / "ObservabilityProductArchitecture.sysml",
                    HERE / "ObservabilityProductArchitecture.views.json"),
-               "dedicated-observability-vms": (MODEL_ROOT / "trust-and-evidence/ObservabilityVmRealization.sysml",
+               "dedicated-observability-vms": (OPERATIONS_ROOT / "ObservabilityVmRealization.sysml",
                    HERE / "ObservabilityVmRealization.views.json"),
-               "independent-monitoring-placement": (MODEL_ROOT / "trust-and-evidence/IndependentOperationsProductArchitecture.sysml",
+               "independent-monitoring-placement": (OPERATIONS_ROOT / "IndependentOperationsProductArchitecture.sysml",
                    HERE / "IndependentOperationsProductArchitecture.views.json"),
-               "orca-original-state-custody": (MODEL_ROOT / "trust/HomelabOfflineCertificateAuthority.sysml",
+               "orca-original-state-custody": (TRUST_ROOT / "HomelabOfflineCertificateAuthority.sysml",
                    HERE / "HomelabOfflineCertificateAuthority.views.json"),
-               "ceremony-environment-reference": (MODEL_ROOT / "trust/ceremony/CeremonyEnvironmentReference.sysml",
+               "ceremony-environment-reference": (TRUST_ROOT / "ceremony/CeremonyEnvironmentReference.sysml",
                    HERE / "CeremonyEnvironmentReference.views.json"),
-               "dedicated-observability-delivery": (MODEL_ROOT / "trust-and-evidence/ObservabilityVmRealization.sysml",
+               "dedicated-observability-delivery": (OPERATIONS_ROOT / "ObservabilityVmRealization.sysml",
                    HERE / "ObservabilityVmRealization.views.json"),
-               "foundation-network-commissioning-path": (MODEL_ROOT / "platform/networking/FoundationNetworkCommissioning.sysml",
+               "foundation-network-commissioning-path": (SHARED_PLATFORM_ROOT / "networking/FoundationNetworkCommissioning.sysml",
                    HERE / "FoundationNetworkCommissioning.views.json"),
-               "foundation-network-commissioning-order": (MODEL_ROOT / "platform/networking/FoundationNetworkCommissioning.sysml",
+               "foundation-network-commissioning-order": (SHARED_PLATFORM_ROOT / "networking/FoundationNetworkCommissioning.sysml",
                    HERE / "FoundationNetworkCommissioning.views.json"),
-               "vmid-full-clone-cutover": (MODEL_ROOT / "change-management/HomelabVmidCutoverReference.sysml",
+               "vmid-full-clone-cutover": (CHANGE_MANAGEMENT_ROOT / "HomelabVmidCutoverReference.sysml",
                    HERE / "HomelabVmidCutoverReference.views.json"),
-               "gitlab-standalone-vm": (MODEL_ROOT / "software-delivery/GitLabStandaloneVmRealization.sysml",
+               "gitlab-standalone-vm": (DELIVERY_ROOT / "GitLabStandaloneVmRealization.sysml",
                    HERE / "GitLabStandaloneVmRealization.views.json"),
-               "observability-deployment-profiles": (MODEL_ROOT / "trust-and-evidence/ObservabilityDeploymentProfiles.sysml",
+               "observability-deployment-profiles": (OPERATIONS_ROOT / "ObservabilityDeploymentProfiles.sysml",
                    HERE / "ObservabilityDeploymentProfiles.views.json"),
-               "independent-health-runtime": (MODEL_ROOT / "trust-and-evidence/IndependentOperationsProductArchitecture.sysml",
+               "independent-health-runtime": (OPERATIONS_ROOT / "IndependentOperationsProductArchitecture.sysml",
                    HERE / "IndependentOperationsProductArchitecture.views.json"),
-               "protected-logging-reference-path": (MODEL_ROOT / "trust-and-evidence/IndependentOperationsProductArchitecture.sysml",
+               "protected-logging-reference-path": (OPERATIONS_ROOT / "IndependentOperationsProductArchitecture.sysml",
                    HERE / "IndependentOperationsProductArchitecture.views.json"),
-               "gitlab-data-filesystem-backup": (MODEL_ROOT / "software-delivery/GitLabDataBackupRealization.sysml",
+               "gitlab-data-filesystem-backup": (DELIVERY_ROOT / "GitLabDataBackupRealization.sysml",
                    HERE / "GitLabDataBackupRealization.views.json"),
-               "keycloak-files-backup": (MODEL_ROOT / "control-services/ControlApplicationsReference.sysml",
+               "keycloak-files-backup": (APPLICATIONS_ROOT / "ControlApplicationsReference.sysml",
                    HERE / "ControlApplicationsReference.views.json"),
                "offsite-recovery-path": (MODEL_ROOT / "resilience/RecoveryAccessArchitecture.sysml",
                    HERE / "RecoveryAccessArchitecture.views.json"),
-               "keycloak-files-recovery": (MODEL_ROOT / "control-services/ControlApplicationsReference.sysml",
+               "keycloak-files-recovery": (APPLICATIONS_ROOT / "ControlApplicationsReference.sysml",
                    HERE / "ControlApplicationsReference.views.json"),
-               "netbox-paired-recovery": (MODEL_ROOT / "control-services/ControlApplicationsReference.sysml",
+               "netbox-paired-recovery": (APPLICATIONS_ROOT / "ControlApplicationsReference.sysml",
                    HERE / "ControlApplicationsReference.views.json"),
                "authorized-recovery-path": (MODEL_ROOT / "resilience/RecoveryAccessArchitecture.sysml",
                    HERE / "RecoveryAccessArchitecture.views.json"),
                "complete-host-loss-recovery": (MODEL_ROOT / "resilience/RecoveryAccessArchitecture.sysml",
                    HERE / "RecoveryAccessArchitecture.views.json"),
-               "control-basic-platform": (MODEL_ROOT / "platform/kubernetes/ControlPlatformProductArchitecture.sysml",
+               "control-basic-platform": (KUBERNETES_ROOT / "ControlPlatformProductArchitecture.sysml",
                    HERE / "ControlPlatformProductArchitecture.views.json"),
-               "control-talos-vm-realization": (MODEL_ROOT / "platform/kubernetes/ControlKaasTalosReference.sysml",
+               "control-talos-vm-realization": (KUBERNETES_ROOT / "ControlKaasTalosReference.sysml",
                    HERE / "ControlKaasTalosReference.views.json"),
-               "control-application-reference": (MODEL_ROOT / "control-services/ControlApplicationsReference.sysml",
+               "control-application-reference": (APPLICATIONS_ROOT / "ControlApplicationsReference.sysml",
                    HERE / "ControlApplicationsReference.views.json"),
-               "tier-repository-ownership": (MODEL_ROOT / "change-management/HomelabTierOwnership.sysml",
+               "tier-repository-ownership": (CHANGE_MANAGEMENT_ROOT / "HomelabTierOwnership.sysml",
                                              HERE / "HomelabTierOwnership.views.json"),
-               "foundation-bootstrap-guest-realization": (MODEL_ROOT / "foundation/FoundationProductArchitecture.sysml", HERE / "HomelabFoundationReference.views.json"),
-               "general-podman-runner-vm": (MODEL_ROOT / "software-delivery/PodmanRunnerVmRealization.sysml", HERE / "PodmanRunnerVmRealization.views.json"),
-               "logging-certificate-enrollment": (MODEL_ROOT / "trust/HomelabCertificateEnrollment.sysml", HERE / "HomelabCertificateEnrollment.views.json"),
-               "delivery-argocd-scoped-application": (MODEL_ROOT / "software-delivery/ArgoCdApplicationRealization.sysml", HERE / "ArgoCdApplicationRealization.views.json"),
-               "tier-guest-provisioning-inputs": (MODEL_ROOT / "deployment/GuestProvisioningInputs.sysml", HERE / "GuestProvisioningInputs.views.json"),
-               "lab-runtime-profiles": (MODEL_ROOT / "lab-environments/HomelabLabEnvironmentSpecification.sysml",
+               "foundation-bootstrap-guest-realization": (
+                   MANAGEMENT_ROOT / "bootstrap/BootstrapProductArchitecture.sysml",
+                   HERE / "BootstrapProductArchitecture.views.json"),
+               "general-podman-runner-vm": (DELIVERY_ROOT / "PodmanRunnerVmRealization.sysml", HERE / "PodmanRunnerVmRealization.views.json"),
+               "logging-certificate-enrollment": (TRUST_ROOT / "HomelabCertificateEnrollment.sysml", HERE / "HomelabCertificateEnrollment.views.json"),
+               "delivery-argocd-scoped-application": (DELIVERY_ROOT / "ArgoCdApplicationRealization.sysml", HERE / "ArgoCdApplicationRealization.views.json"),
+               "tier-guest-provisioning-inputs": (PROVISIONING_ROOT / "GuestProvisioningInputs.sysml", HERE / "GuestProvisioningInputs.views.json"),
+               "lab-runtime-profiles": (APPLICATION_SERVICES_ROOT / "lab-environments/HomelabLabEnvironmentSpecification.sysml",
                    HERE / "HomelabLabEnvironmentSpecification.views.json"),
-               "protected-log-producer-scope": (MODEL_ROOT / "trust-and-evidence/ProtectedLogProducerRealization.sysml", HERE / "ProtectedLogProducerRealization.views.json"),
-               "protected-control-node-collection": (MODEL_ROOT / "trust-and-evidence/ProtectedLogProducerRealization.sysml", HERE / "ProtectedLogProducerRealization.views.json"),
-               "network-hsm-issuer-alternative": (MODEL_ROOT / "trust/NetworkHsmIssuerRealization.sysml", HERE / "NetworkHsmIssuerRealization.views.json"),
-               "cnpg-claim-storage-and-backing": (MODEL_ROOT / "control-services/ControlServicesProductArchitecture.sysml", HERE / "ControlServicesProductArchitecture.views.json"),
-               "cnpg-claim-collection-review": (MODEL_ROOT / "control-services/ControlServicesProductArchitecture.sysml", HERE / "ControlServicesProductArchitecture.views.json"),
-               "services-promotion-network-dependencies": (MODEL_ROOT / "software-delivery/kubernetes/ServicesWorkloadArchitecture.sysml",
+               "protected-log-producer-scope": (EVIDENCE_ROOT / "ProtectedLogProducerRealization.sysml", HERE / "ProtectedLogProducerRealization.views.json"),
+               "protected-control-node-collection": (EVIDENCE_ROOT / "ProtectedLogProducerRealization.sysml", HERE / "ProtectedLogProducerRealization.views.json"),
+               "network-hsm-issuer-alternative": (TRUST_ROOT / "NetworkHsmIssuerRealization.sysml", HERE / "NetworkHsmIssuerRealization.views.json"),
+               "cnpg-claim-storage-and-backing": (APPLICATIONS_ROOT / "ControlServicesProductArchitecture.sysml", HERE / "ControlServicesProductArchitecture.views.json"),
+               "cnpg-claim-collection-review": (APPLICATIONS_ROOT / "ControlServicesProductArchitecture.sysml", HERE / "ControlServicesProductArchitecture.views.json"),
+               "services-promotion-network-dependencies": (DELIVERY_ROOT / "kubernetes/ServicesWorkloadArchitecture.sysml",
                             HERE / "ServicesWorkloadArchitecture.views.json"),
-               "services-promotion-workload-ownership": (MODEL_ROOT / "software-delivery/kubernetes/ServicesWorkloadArchitecture.sysml",
+               "services-promotion-workload-ownership": (DELIVERY_ROOT / "kubernetes/ServicesWorkloadArchitecture.sysml",
                             HERE / "ServicesWorkloadArchitecture.views.json"),
-               "control-netbox-network-dependencies": (MODEL_ROOT / "control-services/kubernetes/ControlWorkloadArchitecture.sysml",
+               "control-netbox-network-dependencies": (APPLICATIONS_ROOT / "kubernetes/ControlWorkloadArchitecture.sysml",
                             HERE / "ControlWorkloadArchitecture.views.json"),
-               "control-netbox-cache-workload": (MODEL_ROOT / "control-services/kubernetes/ControlWorkloadArchitecture.sysml",
+               "control-netbox-cache-workload": (APPLICATIONS_ROOT / "kubernetes/ControlWorkloadArchitecture.sysml",
                             HERE / "ControlWorkloadArchitecture.views.json"),
-               "vault-dedicated-vm-runtime": (MODEL_ROOT / "control-services/VaultServerDeploymentProfiles.sysml", HERE / "VaultServerDeploymentProfiles.views.json"),
-               "vault-transit-unseal-alternative": (MODEL_ROOT / "control-services/VaultTransitUnsealRealization.sysml", HERE / "VaultTransitUnsealRealization.views.json"),
-               "windows-identity-compatibility-options": (MODEL_ROOT / "control-services/WindowsIdentityCompatibilityReference.sysml", HERE / "WindowsIdentityCompatibilityReference.views.json"),
-               "published-tls-qualification": (MODEL_ROOT / "service-access/PublishedTlsQualification.sysml", HERE / "PublishedTlsQualification.views.json"),
-               "protected-logging-job-health": (MODEL_ROOT / "trust-and-evidence/ProtectedLoggingJobHealth.sysml", HERE / "ProtectedLoggingJobHealth.views.json"),
-               "observability-kubernetes-diagnostic-export": (MODEL_ROOT / "trust-and-evidence/KubernetesDiagnosticRealization.sysml", HERE / "KubernetesDiagnosticRealization.views.json"),
-               "vmid-allocation-convention": (MODEL_ROOT / "change-management/HomelabVmidAllocationReference.sysml", HERE / "HomelabVmidAllocationReference.views.json"),
-               "software-issuer-key-custody": (MODEL_ROOT / "trust/SoftwareIssuerKeyRealization.sysml", HERE / "SoftwareIssuerKeyRealization.views.json"),
-               "observability-dedicated-vm-initial-placement": (MODEL_ROOT / "trust-and-evidence/ObservabilityInitialPlacementReference.sysml", HERE / "ObservabilityInitialPlacementReference.views.json"),
+               "vault-dedicated-vm-runtime": (TRUST_ROOT / "VaultServerDeploymentProfiles.sysml", HERE / "VaultServerDeploymentProfiles.views.json"),
+               "vault-transit-unseal-alternative": (TRUST_ROOT / "VaultTransitUnsealRealization.sysml", HERE / "VaultTransitUnsealRealization.views.json"),
+               "windows-identity-compatibility-options": (IDENTITY_ROOT / "WindowsIdentityCompatibilityReference.sysml", HERE / "WindowsIdentityCompatibilityReference.views.json"),
+               "published-tls-qualification": (SERVICE_ACCESS_ROOT / "PublishedTlsQualification.sysml", HERE / "PublishedTlsQualification.views.json"),
+               "protected-logging-job-health": (OPERATIONS_ROOT / "ProtectedLoggingJobHealth.sysml", HERE / "ProtectedLoggingJobHealth.views.json"),
+               "observability-kubernetes-diagnostic-export": (OPERATIONS_ROOT / "KubernetesDiagnosticRealization.sysml", HERE / "KubernetesDiagnosticRealization.views.json"),
+               "vmid-allocation-convention": (CHANGE_MANAGEMENT_ROOT / "HomelabVmidAllocationReference.sysml", HERE / "HomelabVmidAllocationReference.views.json"),
+               "software-issuer-key-custody": (TRUST_ROOT / "SoftwareIssuerKeyRealization.sysml", HERE / "SoftwareIssuerKeyRealization.views.json"),
+               "observability-dedicated-vm-initial-placement": (OPERATIONS_ROOT / "ObservabilityInitialPlacementReference.sysml", HERE / "ObservabilityInitialPlacementReference.views.json"),
                "platform-recovery-cutover": (MODEL_ROOT / "resilience/PlatformRecoveryCutover.sysml", HERE / "PlatformRecoveryCutover.views.json"),
-               "proxmox-host-management-ssh": (MODEL_ROOT / "platform/hosting/ProxmoxHostManagementReference.sysml", HERE / "ProxmoxHostManagementReference.views.json"),
-               "linux-guest-deployment-state": (MODEL_ROOT / "deployment/GuestProvisioningInputs.sysml", HERE / "GuestProvisioningInputs.views.json"),
-               "local-usb-issuer": (MODEL_ROOT / "trust/LocalUsbIssuerRealization.sysml", HERE / "LocalUsbIssuerRealization.views.json"),
-               "independent-openbao-signing": (MODEL_ROOT / "trust/OpenBaoSigningReference.sysml", HERE / "OpenBaoSigningReference.views.json"),
-               "usb-provider-members-and-recovery": (MODEL_ROOT / "trust/HomelabHsmAccess.sysml", HERE / "HomelabHsmAccess.views.json"),
+               "proxmox-host-management-ssh": (SHARED_PLATFORM_ROOT / "hosting/ProxmoxHostManagementReference.sysml", HERE / "ProxmoxHostManagementReference.views.json"),
+               "linux-guest-deployment-state": (PROVISIONING_ROOT / "GuestProvisioningInputs.sysml", HERE / "GuestProvisioningInputs.views.json"),
+               "local-usb-issuer": (TRUST_ROOT / "LocalUsbIssuerRealization.sysml", HERE / "LocalUsbIssuerRealization.views.json"),
+               "independent-openbao-signing": (TRUST_ROOT / "OpenBaoSigningReference.sysml", HERE / "OpenBaoSigningReference.views.json"),
+               "usb-provider-members-and-recovery": (TRUST_ROOT / "HomelabHsmAccess.sysml", HERE / "HomelabHsmAccess.views.json"),
                "availability-post-rejoin-placement": (MODEL_ROOT / "resilience/PlatformAvailabilityScenarios.sysml", HERE / "PlatformAvailabilityScenarios.views.json"),
-               "observability-approved-side-paths": (MODEL_ROOT / "trust-and-evidence/ObservabilityProductArchitecture.sysml",
+               "observability-approved-side-paths": (OPERATIONS_ROOT / "ObservabilityProductArchitecture.sysml",
                    HERE / "ObservabilityProductArchitecture.views.json")}
 
 PROJECT_SCOPED_VIEWS = {
-    "managed-linux-template", "controlled-proxy-pair", "cache-full-clones", "cache-guest-realization",
+    "system-overall",
+    "managed-linux-template", "controlled-proxy-pair", "cache-full-clones", "cache-guest-realization", "cache-host-placement",
     "private-api-gateway-backing",
     "proxmox-direct-ceph-fabric",
     "infrastructure-issuer-routine-public-objects",
@@ -606,6 +636,14 @@ def bundle_inputs(source_bytes):
             files[relative] = path.read_bytes()
         else:
             files.pop(relative, None)
+            # A working-tree move is reported as a deletion until it is staged.
+            # Include only the exact successor of a tracked guide or asset.
+            successor = re.sub(r"^docs/[0-9]{2}-", "docs/", relative)
+            if successor != relative:
+                moved = ROOT / successor
+                if (moved.is_file() and not moved.is_symlink()
+                        and moved.resolve().is_relative_to(ROOT / "docs")):
+                    files[successor] = moved.read_bytes()
 
     # These project-owned reader assets must also work in a pre-commit review.
     for relative in REVIEW_READER_FILES:
@@ -677,8 +715,8 @@ NATIVE_PROBES = {
         "Synthetic lower-tier dependency and retained software checks. Site operation and restoration remain open.",
     ),
     "availabilityAssessment": (
-        "AvailabilityProbe", 24,
-        "Cache populations, single-loss margins and synthetic SLA outcomes. No site recovery time is selected or measured.",
+        "AvailabilityProbe", 31,
+        "VM group separation, independent quorum, cache populations, single-loss margins and synthetic SLA outcomes. Site protection remains unverified.",
     ),
     "foundationHandoffAssessment": (
         "FoundationHandoffProbe", 12,
@@ -961,17 +999,18 @@ def publish(args):
                    "sha256": sha(outputs[NAMES[v["id"]]])} for v in views],
     }
     outputs["manifest.json"] = encoded(manifest)
+    stale = [name for name, data in outputs.items()
+             if not (OUTPUT / name).is_file() or (OUTPUT / name).read_bytes() != data]
     if args.check:
-        stale = [name for name, data in outputs.items()
-                 if not (OUTPUT / name).is_file() or (OUTPUT / name).read_bytes() != data]
         if stale:
             raise RuntimeError("Generated outputs are missing or stale: " + ", ".join(stale))
         print("PASS: native project validation and all generated views/manifest are current")
     else:
-        for name, data in outputs.items():
+        # Leave identical files untouched, including diagrams open in a reader.
+        for name in stale:
             published = OUTPUT / name
             published.parent.mkdir(parents=True, exist_ok=True)
-            published.write_bytes(data)
+            published.write_bytes(outputs[name])
         print(f"Published {len(views)} SkyView SVGs and their source/tool manifest")
     bundle_files.update({(OUTPUT / name).relative_to(ROOT).as_posix(): data
                          for name, data in outputs.items()})

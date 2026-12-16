@@ -43,19 +43,19 @@ packer_cache/
 # Secrets and local overlays
 secrets/
 # Capability documentation only; all other files in these folders stay ignored.
-!/docs/08-reference/capabilities/19-secrets/
-/docs/08-reference/capabilities/19-secrets/*
-!/docs/08-reference/capabilities/19-secrets/README.md
-!/docs/05-operations/secrets/
-/docs/05-operations/secrets/*
-!/docs/05-operations/secrets/README.md
+!/docs/reference/capabilities/19-secrets/
+/docs/reference/capabilities/19-secrets/*
+!/docs/reference/capabilities/19-secrets/README.md
+!/docs/operations/secrets/
+/docs/operations/secrets/*
+!/docs/operations/secrets/README.md
 !/docs/auto-docs/*/secrets/
 /docs/auto-docs/*/secrets/*
 !/docs/auto-docs/*/secrets/README.md
 /docs/auto-docs/*/19-secrets/*
 !/docs/auto-docs/*/19-secrets/README.md
-/docs/auto-docs/08-reference/capabilities/19-secrets/*
-!/docs/auto-docs/08-reference/capabilities/19-secrets/README.md
+/docs/auto-docs/reference/capabilities/19-secrets/*
+!/docs/auto-docs/reference/capabilities/19-secrets/README.md
 *.bak.*
 *.local
 .env

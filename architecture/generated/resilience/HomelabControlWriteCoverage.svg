@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1400 545" role="img" aria-labelledby="title" data-view-id="control-write-coverage">
 <title id="title">Control | One-host write coverage</title>
-<metadata>renderer=skyview-svg-12; source-sha256=b1831e8c041a276d5f2a6713887879dc3ff4f8e25d8a22950173f1af78bcb6b3; view-sha256=d6ef8dc474b025c7d0014e7dbb246cedf0e5c957eef3bde21c3a60b7e8be78a0</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=afd9dd743217eaa15665fe6c3339fa1663bcad354e0e320d814d83fae338fd53; view-sha256=d6ef8dc474b025c7d0014e7dbb246cedf0e5c957eef3bde21c3a60b7e8be78a0</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

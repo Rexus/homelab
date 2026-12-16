@@ -14,7 +14,7 @@ Exact hosts, addresses and resources remain in the owning tier's inputs.
 ## Selected design
 
 The [native architecture reference](auto-docs/architecture/README.md) supplies the upstream modeled
-intent. The [capability implementation references](auto-docs/08-reference/capabilities/README.md)
+intent. The [capability implementation references](auto-docs/reference/capabilities/README.md)
 explain the broader kit and its alternatives; examples do not establish this site's configuration.
 Record selected paths and local differences here. Reconcile design changes with their owning model
 instead of maintaining a second semantic inventory in these operating records.
@@ -22,16 +22,16 @@ instead of maintaining a second semantic inventory in these operating records.
 | Area | Selected path / local exception | Reference |
 | --- | --- | --- |
 | Standards | Record local names, domains, tags and the zone/VNet network plan | [Platform standards](../platform-standards.md) |
-| VMID allocation | Follow the convention; keep individual assignments in tier-local Terraform | [VMID quick reference](auto-docs/02-conventions/vmid-convention.md) |
-| Hosting | Reference: Proxmox VE 9.2+, three hosts, native HA and dynamic rebalancing | [HA and failover](auto-docs/03-deployment/foundation/proxmox/step-1b-cluster-ha.md) |
-| Networks | Reference: VLAN-aware bridges; record SDN selection if used | [Network design](auto-docs/08-reference/capabilities/05-networking/README.md) |
-| Storage | Reference: Proxmox/Ceph live volumes, separate NAS backups | [Storage interfaces](auto-docs/08-reference/capabilities/06-data/README.md#storage-interfaces) |
-| Trust | Reference: software custody; record USB/network HSM selection if used | [Cryptography variants](auto-docs/08-reference/capabilities/08-cryptography/README.md) |
-| Kubernetes | Reference: Talos; retain exact image/schematic in Tier 0 inputs | [Cluster design](auto-docs/08-reference/capabilities/04-hosting/03-kubernetes.md) |
-| Delivery | Continuous reconciliation and dependency readiness, separate release workflows and independent recovery; record the selected products | [Logical roles](auto-docs/08-reference/capabilities/10-delivery/02-controllers.md), [selected Flux/Spinnaker implementation](auto-docs/08-reference/tier-1-delivery.md) |
+| VMID allocation | Follow the convention; keep individual assignments in tier-local Terraform | [VMID quick reference](auto-docs/conventions/vmid-convention.md) |
+| Hosting | Reference: Proxmox VE 9.2+, three hosts, native HA and dynamic rebalancing | [HA and failover](auto-docs/deployment/foundation/proxmox/step-1b-cluster-ha.md) |
+| Networks | Reference: VLAN-aware bridges; record SDN selection if used | [Network design](auto-docs/reference/capabilities/05-networking/README.md) |
+| Storage | Reference: Proxmox/Ceph live volumes, separate NAS backups | [Storage interfaces](auto-docs/reference/capabilities/06-data/README.md#storage-interfaces) |
+| Trust | Reference: software custody; record USB/network HSM selection if used | [Cryptography variants](auto-docs/reference/capabilities/08-cryptography/README.md) |
+| Kubernetes | Reference: Talos; retain exact image/schematic in Tier 0 inputs | [Cluster design](auto-docs/reference/capabilities/04-hosting/03-kubernetes.md) |
+| Delivery | Continuous reconciliation and dependency readiness, separate release workflows and independent recovery; record the selected products | [Logical roles](auto-docs/reference/capabilities/10-delivery/02-controllers.md), [selected Flux/Spinnaker implementation](auto-docs/reference/tier-1-delivery.md) |
 
-Record consequential choices with the [selection guidance](auto-docs/08-reference/capabilities/02-organization/README.md#selected-design).
-The [interaction index](auto-docs/08-reference/capabilities/README.md#how-the-platform-works-together)
+Record consequential choices with the [selection guidance](auto-docs/reference/capabilities/02-organization/README.md#selected-design).
+The [interaction index](auto-docs/reference/capabilities/README.md#how-the-platform-works-together)
 opens the communication examples beside their owning capability.
 
 ## Deployment checklist
@@ -53,10 +53,10 @@ generation proves no operational result. Existing accepted services can satisfy 
 
 | Need | Reference | Local record |
 | --- | --- | --- |
-| Find a command or input | [Repository scripts](auto-docs/08-reference/repository-scripts.md) | Tier-owned configuration |
-| Back up and recover | [Recovery guides](auto-docs/05-operations/06-resilience/README.md) | Record offline reader/key kit, RPO/RTO and pruning custodian, restore-test dates and evidence links; no secrets |
-| Maintain services | [Operations](auto-docs/05-operations/README.md) | Maintenance owner and schedule |
-| Adopt upstream changes | [Refresh contract](auto-docs/04-development/generated-repositories.md#refresh-and-local-ownership) | Tested revision and exceptions |
+| Find a command or input | [Repository scripts](auto-docs/reference/repository-scripts.md) | Tier-owned configuration |
+| Back up and recover | [Recovery guides](auto-docs/operations/06-resilience/README.md) | Record offline reader/key kit, RPO/RTO and pruning custodian, restore-test dates and evidence links; no secrets |
+| Maintain services | [Operations](auto-docs/operations/README.md) | Maintenance owner and schedule |
+| Adopt upstream changes | [Refresh contract](auto-docs/development/generated-repositories.md#refresh-and-local-ownership) | Tested revision and exceptions |
 
 `auto-docs/` is the maintained manual. This record and platform standards are seeded
 once and never overwritten by refresh. Add a focused local document only when an

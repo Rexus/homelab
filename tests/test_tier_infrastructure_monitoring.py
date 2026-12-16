@@ -13,7 +13,7 @@ class InfrastructureMonitoring(TierRepositoryTestCase):
     def test_source_and_generated_guides_cover_netdata_and_hardware(self):
         self.generate()
         for docs in (UPSTREAM / "docs", self.root / "verify-architecture/docs/auto-docs"):
-            stage = docs / "03-deployment/stage-08-observability"
+            stage = docs / "deployment/stage-08-observability"
             overview = (stage / "README.md").read_text()
             self.assertIn("## Step 13: Extend infrastructure collection", overview)
             self.assertIn('id="step-3-publish-and-verify-read-only-views"', overview)
@@ -30,7 +30,7 @@ class InfrastructureMonitoring(TierRepositoryTestCase):
                 self.assertIn(expected.lower(), guide.lower())
             for step in range(1, 6):
                 self.assertIn(f"## {step}.", guide)
-            design = (docs / "08-reference/capabilities/11-operations/03-observability.md").read_text()
+            design = (docs / "reference/capabilities/11-operations/03-observability.md").read_text()
             for expected in ("## Infrastructure coverage", "Netdata remains part of Observability",
                              "No Tier 1 access", "raw Tier 0 Netdata views or Functions",
                              "unknown, not evidence of health", "two diagnostic domains",
@@ -55,7 +55,7 @@ class InfrastructureMonitoring(TierRepositoryTestCase):
                           ipaddress.ip_network(networks["management"]["cidr_ipv4"].strip('"')))
             self.assertEqual(monitor["infrastructure_monitoring_export_endpoint"], "")
             self.assertFalse((collection / f"{prefix}shared/ansible/inventory").exists())
-            overview = (docs / "03-deployment/stage-08-observability/README.md").read_text()
+            overview = (docs / "deployment/stage-08-observability/README.md").read_text()
             section = overview.split('<a id="figure-infrastructure-metrics"></a>', 1)[1]
             code = re.search(r"```mermaid\n(.*?)```", section, re.DOTALL)[1]
             for expected in ('subgraph T1["Tier 1"]', 'subgraph T0["Tier 0"]', "Tier 1 Kubernetes",

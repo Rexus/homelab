@@ -15,7 +15,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from selected_configurations import MODEL_ROOT, assess_selected
+from selected_configurations import MODEL_ROOT, assess_selected, snapshot
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
@@ -68,8 +68,14 @@ def check(args):
     source = (ROOT / specification["source"]).resolve()
     require(source.is_relative_to(MODEL_ROOT.resolve()),
             f"Policy source must be in {MODEL_ROOT.relative_to(ROOT).as_posix()}")
-    authored = source.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
-    policy_hash = sha(authored.encode("utf-8"))
+    # Policy calls HA behavior and references protection requirements from other owners.
+    # Use the same complete native input as selection assessment, including indirect imports.
+    files = snapshot(MODEL_ROOT)
+    policy = source.relative_to(MODEL_ROOT.resolve()).as_posix()
+    require(policy in files, "The configuration policy must be a native source")
+    require("ParameterCheck.sysml" not in files, "Reserved example source already exists")
+    hashes = {path: sha(text.encode("utf-8")) for path, text in files.items()}
+    policy_hash = hashes[policy]
     driver_hash = sha(Path(__file__).read_bytes())
     cases = specification["cases"]
     require(len({case["id"] for case in cases}) == len(cases), "Case identities must be unique")
@@ -91,18 +97,19 @@ def check(args):
         directory.mkdir()
         invocation = "package ConfigurationParameterCheck { calc def SelectedCase { return : ScalarValues::Boolean = " \
             + case["calculation"] + "(" + ", ".join(literal(v) for v in case["arguments"]) + "); } }"
-        request = {"files": {source.name: authored, "ParameterCheck.sysml": invocation},
+        request = {"files": {**files, "ParameterCheck.sysml": invocation},
                    "calculation": {"file": "ParameterCheck.sysml", "name": "ConfigurationParameterCheck::SelectedCase", "arguments": []}}
         record = {**case, "generatedInvocation": invocation, "passed": False}
         try:
             # A fresh process prevents cross-case native execution state from becoming evidence.
             result = subprocess.run(command, input=json.dumps(request), text=True, capture_output=True,
-                                    cwd=directory, timeout=180)
+                                    cwd=directory, timeout=600)
             (directory / "stdout.json").write_text(result.stdout, encoding="utf-8")
             (directory / "stderr.log").write_text(result.stderr, encoding="utf-8")
             response = json.loads(result.stdout) if result.stdout else None
             record.update({"returncode": result.returncode, "nativeResult": response,
                            "passed": result.returncode == 0 and response is not None
+                           and response.get("filesChecked") == len(files) + 1
                            and response.get("value") is case["expected"] and not response.get("diagnostics")
                            and not response.get("evaluationError")})
         except (OSError, ValueError, subprocess.TimeoutExpired) as error:
@@ -113,9 +120,9 @@ def check(args):
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
         results = list(pool.map(evaluate, cases))
-    unchanged = sha(source.read_text(encoding="utf-8-sig").replace("\r\n", "\n").encode()) == policy_hash
+    unchanged = files == snapshot(MODEL_ROOT)
     report = {"version": 1, "scope": specification["scope"], "policySource": source.relative_to(ROOT).as_posix(),
-              "policySourceSHA256": policy_hash, "caseInputsSHA256": sha(case_bytes),
+              "policySourceSHA256": policy_hash, "caseInputsSHA256": sha(case_bytes), "sources": hashes,
               "testDriverSHA256": driver_hash,
               "sourceUnchangedDuringChecks": unchanged, "freshNativeProcessPerCase": True,
               "skyview": tool, "standardsRelease": standards["release"]["release"],

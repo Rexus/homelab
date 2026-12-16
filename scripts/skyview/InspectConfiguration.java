@@ -214,6 +214,31 @@ public class InspectConfiguration {
         return result;
     }
 
+    // Project the actual provider path and named VM references. Parameterized populations
+    // expose their binding connectors separately, without constructing artificial VM slots.
+    static Map<String,Object> groupReference(PartUsage part, Type vmType) {
+        var result = new LinkedHashMap<String,Object>();
+        result.put("owner", part.getOwningType().getQualifiedName());
+        result.put("composite", part.isComposite() && !part.isReference());
+        var providers = new ArrayList<List<Map<String,Object>>>();
+        for (var subset : part.getOwnedSubsetting())
+            if (!subset.isImplied()) providers.add(chain(subset.getSubsettedFeature()));
+        result.put("providers", providers);
+        var members = feature(part, "resources");
+        if (FeatureUtil.getValueExpressionFor(members) != null) {
+            var selected = ExpressionEvaluator.INSTANCE.evaluate(FeatureUtil.getValueExpressionFor(members), null);
+            if (selected == null) throw new IllegalArgumentException("Unresolved VM group " + part.getQualifiedName());
+            result.put("members", selected.stream().map(value -> symbol((Feature)value)).toList());
+            result.put("count", scalar(feature(part, "resourceCount")).get("values"));
+            // Compare against the actual owned VMs, with no second inventory in the checker.
+            result.put("guests", part.getOwningType().getFeature().stream()
+                .filter(f -> f.getOwningType() == part.getOwningType() && f instanceof PartUsage
+                    && f.isComposite() && f.getType().stream().anyMatch(t -> t.specializes(vmType)))
+                .map(Feature::getDeclaredShortName).sorted().toList());
+        }
+        return result;
+    }
+
     static List<String> upperBoundReferences(Feature feature) {
         var result = new TreeSet<String>();
         for (var multiplicity : feature.multiplicities()) {
@@ -261,6 +286,16 @@ public class InspectConfiguration {
             var selected = engine.resolve(item.get("owner").getAsString());
             if (!(selected instanceof Type owner)) throw new IllegalArgumentException("Unresolved collection owner");
             var projected = collection(owner, item.get("feature").getAsString(), item);
+            if (item.has("countRefinement")) {
+                var count = item.getAsJsonObject("countRefinement");
+                var base = engine.resolve(count.get("base").getAsString());
+                var refined = engine.resolve(count.get("refined").getAsString());
+                if (!(base instanceof Feature original) || !(refined instanceof Feature local)
+                        || !local.redefines(original)
+                        || contextual(owner, local) != feature(owner, original.effectiveName()))
+                    throw new IllegalArgumentException("Unresolved collection count redefinition");
+                projected.put("countRefinement", List.of(local.getQualifiedName(), original.getQualifiedName()));
+            }
             if (item.has("sharedDefinition")) {
                 var definition = (Type)engine.resolve(item.get("sharedDefinition").getAsString());
                 var fields = new TreeMap<String,Object>();
@@ -281,8 +316,9 @@ public class InspectConfiguration {
             var item = query.getValue().getAsJsonObject();
             var owner = (Type)engine.resolve(item.get("owner").getAsString());
             var selected = feature(owner, item.get("feature").getAsString());
-            multiplicities.put(query.getKey(), Map.of("feature", symbol(selected),
-                "upperBoundReferences", upperBoundReferences(selected)));
+            // These records enter the publication manifest. Map.of iteration order varies across JVMs.
+            multiplicities.put(query.getKey(), new TreeMap<>(Map.of("feature", symbol(selected),
+                "upperBoundReferences", upperBoundReferences(selected))));
         }
         result.put("multiplicities", multiplicities);
         var allocations = new ArrayList<Map<String,Object>>();
@@ -291,7 +327,15 @@ public class InspectConfiguration {
         if (request.has("partOwners"))
             request.getAsJsonArray("partOwners").forEach(id -> owners.add(id.getAsString()));
         var parts = new LinkedHashMap<String,Object>();
+        var groups = new TreeMap<String,Object>();
+        var ruleType = request.has("groupType") ? (Type)engine.resolve(request.get("groupType").getAsString()) : null;
+        var vmType = ruleType == null ? null : (Type)engine.resolve(request.get("vmType").getAsString());
         for (var resource : resources.values()) resource.getAllContents().forEachRemaining(object -> {
+            if (ruleType != null && object instanceof PartUsage group && group.getDeclaredShortName() != null
+                && group.getType().contains(ruleType)) {
+                if (groups.putIfAbsent(group.getDeclaredShortName(), groupReference(group, vmType)) != null)
+                    throw new IllegalArgumentException("Ambiguous VM group " + group.getDeclaredShortName());
+            }
             // ConnectionUsage is also a PartUsage in the metamodel. Select ordinary parts only.
             if (!owners.isEmpty() && object instanceof PartUsage part
                 && !(part instanceof ConnectionUsage) && part.getOwningType() != null) {
@@ -312,6 +356,7 @@ public class InspectConfiguration {
             }
         });
         if (!owners.isEmpty()) result.put("ownedParts", parts);
+        if (ruleType != null) result.put("protectedGroups", groups);
         result.put("allocations", allocations);
         result.put("bindings", bindings);
         var active = new ArrayList<String>();

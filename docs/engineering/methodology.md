@@ -8,6 +8,8 @@ The profile is a project working agreement, not a standardized SysML profile or 
 ## Contents
 
 - [Engineering plan](#engineering-plan)
+- [Cloud reference architecture](#cloud-reference-architecture)
+- [Worked example · Foundation to Software Intake](#foundation-to-software-intake)
 - [Engineering increment](#engineering-increment)
 - [Method and language baseline](#method-and-language-baseline)
 - [Tailoring record](#tailoring-record)
@@ -23,6 +25,14 @@ v0.3.0 (signed tag verified on 2026-12-13 at `00e8e87bdd2d265d9790e28f9b98ab7fd9
 The working agreement, model, checks and review criteria live here. Contributors can use them
 without installing the framework. Revisit this tailoring when scope, authority or risk changes.
 
+[![The Homelab engineering plan connects one system model to V&V cases, published guides, IaC bindings and site decisions](engineering-plan.svg)](engineering-plan.svg)
+
+**Workflow.** Follow one need through the [system model](../../architecture/model/HomelabProject.sysml).
+The arrows show how people use and review the work. [SkyView](publication.md#use-skyview)
+publishes a selection from the model. A [binding](implementation-binding.md) connects a design
+decision to its implementation. Neither action authorizes a deployment. Follow the dashed
+return path when a test, operational incident or owner review reopens the decision.
+
 One person can fill several roles. Record who made each decision, what it covers and what could
 reopen it. Separate authority to accept a design from authority to change a site.
 
@@ -31,8 +41,68 @@ reopen it. Separate authority to accept a design from authority to change a site
 | Need | The service owner defines who needs the capability and which outcomes matter. | Scenario, refusal or failure, agreed criterion and unresolved choices |
 | Design | The architect checks responsibility, input ownership and impact across tiers. | Native contracts, alternatives, selected realization, shared providers and verification cases |
 | Implementation | The developer follows each material input into its consumer and checks the reverse path. | [Bindings](implementation-binding.md), generated diff where applicable, positive and negative checks |
-| Commissioning | The installer identifies the subset that can operate now and the work to revisit. | [Installation path](../03-deployment/README.md#figure-deployment-sequence), authorized plan, readback and unresolved dependencies |
+| Commissioning | The installer identifies the subset that can operate now and the work to revisit. | [Installation path](../deployment/README.md#figure-deployment-sequence), authorized plan, readback and unresolved dependencies |
 | Operation | The operator reports observed performance, recovery limits and incidents. The owner accepts or reopens the outcome. | Scoped evidence, revision, review date and any exception with its impact, owner and expiry |
+
+### Cloud reference architecture
+
+Homelab aims to provide private cloud services to teams in one organization. Start with the
+consumer, the service offered and who controls it. The [system concept](../../architecture/model/HomelabConcept.sysml)
+records the NIST references in `HomelabCloudReference`. The [capability perspectives](../../architecture/model/HomelabCapabilityArchitecture.sysml)
+group responsibilities that [System Overall](../../architecture/model/HomelabLogicalArchitecture.sysml)
+connects to the existing roles.
+
+| Reference | How to apply it in Homelab |
+| --- | --- |
+| [NIST SP 800-145](https://csrc.nist.gov/pubs/sp/800/145/final) (2011) | Private cloud describes the intended deployment scope. Determine the service model from what the consumer can use and control. A tier, a hypervisor or a Kubernetes cluster alone cannot establish IaaS, PaaS or SaaS. |
+| [NIST SP 500-292](https://www.nist.gov/publications/nist-cloud-computing-reference-architecture) (2011) | Use the consumer and provider perspectives to identify the service boundary. Follow service orchestration from the offered service through resource abstraction and control (Shared platform) to physical resources (Hardware). Review cloud service management, security and privacy across those layers. |
+| [NIST SP 500-322](https://www.nist.gov/publications/evaluation-cloud-computing-services-based-nist-sp-800-145) (2018) | Evaluate each offering against all five essential characteristics before assigning a cloud service model. Record the evidence, scope and outstanding questions for that offering. |
+
+**Assess each offering.** For example, when a team requests a VM, check whether it can provision
+the VM without provider staff intervention (on-demand self-service), which standard mechanisms
+support different clients (broad network access), and how the provider reassigns capacity across
+teams (resource pooling). Compare scale-out and release times with demand (rapid elasticity).
+Check automated metering and usage reports available to both parties (measured service). These
+assessments remain open. If the offering qualifies, check whether consumers control the guest OS
+(IaaS), deploy applications to a managed platform (PaaS) or use a hosted application (SaaS).
+
+**Keep authority explicit.** Lab, Services and Control KaaS provide workload execution in
+Tiers 2, 1 and 0 respectively. Software supply spans Software Intake in Tier 2 and Software
+Delivery in Tier 1. Each retains its own authority. Shared platform remains under Tier 0
+control within Cloud infrastructure. Offline custody stays independent.
+
+**Review open boundaries.** A service owner can consume capacity from the organization operating
+Homelab. The Internet is a network path. Broker, carrier and independent auditor roles remain
+unassigned. Facility coverage and privacy assessment also remain open. For privacy, review the
+data collected, who can access or disclose it and how long it is retained.
+
+**Trace the design into deployment.** Start at the [review map](connected-architecture.md#from-system-overall).
+Follow the stakeholder need and use case through requirements, behavior, responsible role and
+selected product to its providers. Identify verification criteria and the stakeholder's validation
+decision. Then map the selected product to the guide step, IaC input and evidence, and trace
+changes back to affected consumers. Foundation marks commissioning readiness. Bootstrap provides
+the execution path for that work. Neither the order of the steps nor the folder layout determines
+which subsystem owns a service.
+
+### Foundation to Software Intake
+
+**Can the administrator start Stage 1 and regain control if the execution host fails?**
+Follow the same decision from the system need to the actual cache input and back.
+
+| Trace | What to follow |
+| --- | --- |
+| System → Foundation | Start at the [operator need](../../architecture/model/HomelabConcept.sysml) and [commissioning use case](../../architecture/model/cloud-service-management/foundation/FoundationUseCases.sysml). The [logical roles](../../architecture/model/cloud-service-management/foundation/FoundationLogicalArchitecture.sysml) reference the management computer and shared platform control in [System Overall](connected-architecture.md#from-system-overall). |
+| Requirement → behavior | [`HL-REQ-FOUNDATION-HANDOFF`](../../architecture/model/cloud-service-management/foundation/FoundationRequirements.sysml) requires a qualified Linux template and independent recovery evidence. [`AssessFoundationHandoff`](../../architecture/model/cloud-service-management/foundation/FoundationFunctionalArchitecture.sysml) withholds entry when the tested template and the Shared selection differ. |
+| Bootstrap → Foundation | [Bootstrap](../../architecture/model/cloud-service-management/bootstrap/BootstrapFunctionalArchitecture.sysml) checks the selected execution host and acquisition route. [Foundation](../../architecture/model/cloud-service-management/foundation/FoundationRequirements.sysml) uses the same [access criteria](../../architecture/model/cloud-service-management/bootstrap/BootstrapRequirements.sysml) when deciding whether Stage 1 can start. |
+| Product → guide | Follow `bootstrap` from the [Foundation product](../../architecture/model/cloud-service-management/foundation/FoundationProductArchitecture.sysml) to the [execution host](../../architecture/model/cloud-service-management/bootstrap/BootstrapProductArchitecture.sysml). The [overview](../deployment/foundation/README.md#figure-foundation-ready) shows the control path. [Step 3](../deployment/foundation/README.md#step-3-prepare-the-bootstrap-execution-host) shows the manual full clone and approved existing Linux host alternatives. |
+| Guide → IaC | [Tier 0 publishes the catalog](../../tier-0/terraform/deployments/templates/main.tf). After qualifying a disposable clone, the operator [selects the default](../deployment/foundation/README.md#step-9-select-the-accepted-linux-template) in [Shared](../../shared/templates/proxmox-catalog.tfvars). The earlier bootstrap image can differ. |
+| IaC → consumer | Trace `default_linux_vm_template_id` into the [cache root](../../tier-2/terraform/deployments/cache/main.tf). The [resolver](../../tier-2/terraform/modules/environment_guests/template-catalog.tf) gives a per-VM ID precedence. Check the [clone arguments](../../tier-2/terraform/modules/vm/main.tf) and the resolved plan for each member against its qualified source. |
+| Results → decision | The [Foundation cases](../../architecture/model/cloud-service-management/foundation/FoundationVerificationCases.sysml) separate verification of the handoff from the owner's judgment about recovering control. A [fixture](../../tests/fixtures/FoundationHandoffProbe.sysml) can test a refusal. Only installation evidence can close the [site checks](verification.md#foundation-handoff). |
+
+If a cache member selects another template, trace the plan back through its override before
+changing the shared default. Recheck the affected consumers. A successful guest restore
+still leaves the original state and writer to verify. Record the owner's recovery decision
+separately, including any unresolved dependency on the failed host or hosted sources.
 
 ### Migration order
 
@@ -43,8 +113,8 @@ subsystem. A child folder narrows responsibility. Shared providers keep one home
 
 | Order | What exists now | Next decision and completion check |
 | --- | --- | --- |
-| 1. System | The five entry files cover purpose, scenario, obligations, structure and capability roles. The review map addresses 13 overview paths. | Walk service use, delegated change and recovery with their owners. Agree the probes and windows for lower-tier independence. |
-| 2. Software Intake | The [reference subsystem](conventions.md#subsystem-source-files) connects six peer files. Its [product architecture](../../architecture/model/software-intake/SoftwareIntakeProductArchitecture.sysml) selects a proxy pair and a later verification worker. | Evaluate the [isolation cases](verification.md#software-intake-during-isolation) against the commissioned services. Review independent supply, failed publication and the conditions for resuming acquisition. |
+| 1. System | The five entry files cover purpose, scenario, obligations, structure and capability roles. The review map connects each System Overall element to its owner and a focused view. | Walk service use, delegated change and recovery with their owners. Agree the probes and windows for lower-tier independence. |
+| 2. Software Intake | The [reference subsystem](conventions.md#subsystem-source-files) connects six peer files. Its [product architecture](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml) selects a proxy pair and a later verification worker. | Evaluate the [isolation cases](verification.md#software-intake-during-isolation) against the commissioned services. Review independent supply, failed publication and the conditions for resuming acquisition. |
 | 3. Shared infrastructure | [Foundation and Platform](../../architecture/README.md#foundation-and-platform) separate the commissioning decision from the providers it uses. The selected topology lives in [configurations](../../architecture/model/configurations/ThreeHostBaseline.sysml). | Trace each new VM from template through its own devices and services. Extend the runner address and database count checks to remaining consuming roots, resolved plans and site readback. |
 | 4. Other owners | Change, delivery, access, trust, independent operations and recovery already have native contracts and guide material. | Prioritize signing and startup dependencies, then protected writes, recovery and growth. Apply the subsystem pattern as each owner changes. Preserve IDs and review the affected guide before retiring a figure. |
 
@@ -159,19 +229,16 @@ catalogues do not substitute for assessing every applicable provision of the com
 
 ### Cloud and security scope
 
-- Compare the service offering with the five characteristics in
-  [NIST SP 800-145](https://csrc.nist.gov/pubs/sp/800/145/final). One organization can pool
-  resources and provide network access while administrators still handle provisioning.
-  Review on-demand self-service, rapid elasticity and measured service separately with actual
-  request, capacity and usage records. The [scope guide](../08-reference/capabilities/01-background/README.md#where-this-repository-fits)
+- Apply the [cloud reference architecture](#cloud-reference-architecture) to each service.
+  The [scope guide](../reference/capabilities/01-background/README.md#where-this-repository-fits)
   identifies when a dedicated cloud control plane may be justified.
 - Apply [NIST SP 800-207](https://csrc.nist.gov/pubs/sp/800/207/final) to the resource being
-  requested. For [service access](../../architecture/model/service-access/HomelabServiceAccess.sysml),
+  requested. For [service access](../../architecture/model/security-and-privacy/service-access/HomelabServiceAccess.sysml),
   follow `HL-REQ-SERVICE-ACCESS` to `HL-VC-SERVICE-ACCESS`. Check the authorized path and
   rejection of unauthorized access even from an attached network.
 - Relate segmentation, least privilege and availability in
   [CIS Controls v8.1 safeguard 12.2](https://cas.docs.cisecurity.org/en/latest/source/Controls12/)
-  to [network admission](../../architecture/model/platform/networking/HomelabNetworkPolicy.sysml).
+  to [network admission](../../architecture/model/cloud-infrastructure/shared-platform/networking/HomelabNetworkPolicy.sysml).
   Check `HL-REQ-NETWORK-ADMISSION` with `HL-VC-NETWORK-ADMISSION` and review independence
   on loss of a higher tier. Neither a VLAN nor a zone name grants permission.
 - [CIS safeguard 2.5](https://cas.docs.cisecurity.org/en/latest/source/Controls2/) concerns

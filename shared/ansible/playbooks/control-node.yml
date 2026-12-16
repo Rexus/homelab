@@ -131,7 +131,7 @@
         fail_msg: >-
           Setup {{ control_node_selected_setup }} cannot run {{ item.item | join(' ') }}.
           Prepare this tool through the approved bootstrap artifact/package inputs and retry.
-          The precheck never downloads standalone binaries. See docs/08-reference/control-node-tooling.md.
+          The precheck never downloads standalone binaries. See docs/reference/control-node-tooling.md.
       loop: "{{ control_node_tool_checks.results }}"
       loop_control:
         label: "{{ item.item | join(' ') }}"
@@ -171,7 +171,7 @@
         fail_msg: >-
           Missing collections: {{ control_node_missing_collections | map(attribute='name') | join(', ') }}.
           Install the prepared local Galaxy requirements before retrying; check mode never downloads dependencies.
-          See docs/03-deployment/foundation/bootstrap/step-3e-bootstrap-offline.md.
+          See docs/deployment/foundation/bootstrap/step-3e-bootstrap-offline.md.
       when: control_node_collections_mode == 'check' or ansible_check_mode
 
     - name: Install missing Ansible collections from OS packages first
@@ -215,7 +215,7 @@
           Git installs missing/incompatible collections from pinned upstream commits;
           Galaxy uses its declared ranges after the OS package attempt.
           Both inherit this process's proxy environment. Source configuration is described in
-          docs/08-reference/control-node-tooling.md#collection-sources.
+          docs/reference/control-node-tooling.md#collection-sources.
           Pre-stage every selected range before using CONTROL_NODE_COLLECTIONS_MODE=check.
           Incompatible shadowing copies must be corrected explicitly.
       when:

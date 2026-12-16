@@ -42,7 +42,7 @@ package HomelabConcept {
             trust, delivery and consuming workloads under explicit authority and state ownership.
             Selected external services may participate through explicit operating/recovery
             contracts; privately operated does not mean every provider must be installed here. */
-        doc SourceStatus /* Source-backed intended purpose: README.md and docs/08-reference/
+        doc SourceStatus /* Source-backed intended purpose: README.md and docs/reference/
             capabilities/01-background/README.md, 01-background/01-principles.md and
             03-reference-platform.md, inherited from f69366a and reviewed 2026-12-05.
             Organization boundary and growth intent clarified by the owner on 2026-12-13.
@@ -73,11 +73,11 @@ package HomelabConcept {
             verifies applicable identity and authorizes the operation separately. Retain the
             required access evidence at its owning boundary. Only a scoped audit-required
             Control write uses the qualified independent durable acknowledgment.
-            Source: docs/08-reference/capabilities/01-background/01-principles.md. */
+            Source: docs/reference/capabilities/01-background/01-principles.md. */
         doc SharedExecution /* Reusing execution tooling does not transfer tier inventory,
             resource state or writer authority. Protected template and security baselines
             remain Tier 0-owned. Shared identity, trust and evidence interfaces do not grant
-            administration of their providers. Sources: docs/08-reference/capabilities/
+            administration of their providers. Sources: docs/reference/capabilities/
             02-organization/01-tier-ownership.md and 02-organization/README.md. */
         doc SourceStatus /* Intended operating concerns from the tier-ownership, identity,
             provisioning, release-authorization and operations guides. This concern frames the
@@ -87,6 +87,8 @@ package HomelabConcept {
         from operationalNeeds to HomelabNetworkPolicy::networkAdmission;
     dependency <'HL-NEED-REUSE'> 'Conserve upstream bandwidth'
         from operationalNeeds to SoftwareIntakeRequirements::avoidRepeatDownload;
+    dependency <'HL-NEED-MAINTENANCE'> 'Approved updates'
+        from operationalNeeds to HomelabSystemSpecification::maintainSoftware;
     dependency <'HL-NEED-INTAKE-CONTINUITY'> 'Withhold suspect supply during a rebuild'
         from operationalNeeds to SoftwareIntakeUseCases::withholdIntake;
     dependency <'HL-NEED-CAPACITY'> 'Delegate capacity within the organization'
@@ -141,4 +143,110 @@ package HomelabConcept {
     }
     dependency <'HL-IDEA'> 'System idea addresses operating purpose'
         from HomelabLogicalArchitecture::context::homelab to operationalPurpose;
+}
+
+package HomelabCloudReference {
+    doc /* Homelab interpretation. Dependencies point from the design or scenario under
+        review to the reference concept it uses. They give a starting point for assessment
+        without asserting satisfaction, commissioning or a NIST service classification. */
+    item def ReferenceConcept;
+    item <'HL-NIST-BASIS'> 'NIST cloud reference' : ReferenceConcept {
+        doc Sources /* NIST SP 800-145, The NIST Definition of Cloud Computing (2011), section 2
+            https://doi.org/10.6028/NIST.SP.800-145
+            NIST SP 500-292, NIST Cloud Computing Reference Architecture (2011), sections 2 and 3
+            https://doi.org/10.6028/NIST.SP.500-292
+            NIST SP 500-322, Evaluation of Cloud Computing Services Based on NIST SP 800-145 (2018)
+            https://doi.org/10.6028/NIST.SP.500-322 */
+        doc Assessment /* Evaluate a specific offering against all five characteristics before
+            classifying it. Establish who controls the application, execution environment and
+            infrastructure at that interface. Product names and tier positions cannot decide this. */
+        item <'HL-NIST-PRIVATE'> 'Private cloud' : ReferenceConcept {
+            doc /* Target exclusive use by multiple consumers in one organization. Community,
+                public and hybrid deployments are unselected. An external supplier alone
+                does not establish a hybrid cloud. */
+        }
+        item <'HL-NIST-SELF'> 'On-demand self-service' : ReferenceConcept {
+            doc /* Can a consumer obtain allowed capacity without provider staff intervention? */
+        }
+        item <'HL-NIST-ACCESS'> 'Broad network access' : ReferenceConcept {
+            doc /* Check standard access mechanisms across the intended client types. */
+        }
+        item <'HL-NIST-POOL'> 'Resource pooling' : ReferenceConcept {
+            doc /* Check dynamic assignment and reassignment across consumers sharing resources. */
+        }
+        item <'HL-NIST-ELASTIC'> 'Rapid elasticity' : ReferenceConcept {
+            doc /* Test timely growth and release against demand. Resizing alone is insufficient. */
+        }
+        item <'HL-NIST-MEASURE'> 'Measured service' : ReferenceConcept {
+            doc /* Check automated metering, control and usage reporting to both parties.
+                Operational health monitoring alone leaves this open. */
+        }
+        item <'HL-NIST-IAAS'> IaaS : ReferenceConcept {
+            doc /* Compare a guest offering where the consumer controls the OS and software. */
+        }
+        item <'HL-NIST-PAAS'> PaaS : ReferenceConcept {
+            doc /* Compare deployment of consumer applications on a provider-managed platform.
+                KaaS can expose different control boundaries depending on the offering. */
+        }
+        item <'HL-NIST-SAAS'> SaaS : ReferenceConcept {
+            doc /* Compare use of a provider-operated application with limited user settings. */
+        }
+        item <'HL-NIST-CONSUMER'> 'Cloud consumer' : ReferenceConcept;
+        item <'HL-NIST-PROVIDER'> 'Cloud provider' : ReferenceConcept;
+        item <'HL-NIST-BROKER'> 'Cloud broker' : ReferenceConcept;
+        item <'HL-NIST-AUDITOR'> 'Cloud auditor' : ReferenceConcept;
+        item <'HL-NIST-CARRIER'> 'Cloud carrier' : ReferenceConcept;
+        doc Roles /* Service owners consume capacity and administrators act for the operating
+            organization. Broker, independent auditor and carrier assignments remain open.
+            A publisher, an audit log or an Internet connection cannot establish those roles. */
+        item <'HL-NIST-SERVICE'> 'Service layer' : ReferenceConcept;
+        item <'HL-NIST-CONTROL'> 'Resource abstraction and control layer' : ReferenceConcept;
+        item <'HL-NIST-PHYSICAL'> 'Physical resource layer' : ReferenceConcept;
+        item <'HL-NIST-MANAGEMENT'> 'Cloud service management' : ReferenceConcept;
+        item <'HL-NIST-SECURITY'> Security : ReferenceConcept;
+        item <'HL-NIST-PRIVACY'> Privacy : ReferenceConcept;
+        doc Scope /* Orchestration spans the three provider layers. Management supports their
+            lifecycle. Security and privacy cut across them. Review data collection, access,
+            disclosure and retention separately from connection admission and authorization.
+            Facility coverage, privacy assessment and service qualification remain open. */
+    }
+
+    dependency <'HL-NIST-APPLICABILITY'> 'Guided by'
+        from HomelabConcept::operationalPurpose to 'NIST cloud reference';
+    dependency <'HL-MAP-PRIVATE'> from HomelabConcept::operationalPurpose
+        to 'NIST cloud reference'::'Private cloud';
+    dependency <'HL-MAP-SELF'> from PlatformLogicalArchitecture::'Delegated provisioning'
+        to 'NIST cloud reference'::'On-demand self-service';
+    dependency <'HL-MAP-ACCESS'> from HomelabServiceAccess::accessPublishedService
+        to 'NIST cloud reference'::'Broad network access';
+    dependency <'HL-MAP-POOL'> from HomelabLogicalArchitecture::Homelab::'Shared platform'
+        to 'NIST cloud reference'::'Resource pooling';
+    dependency <'HL-MAP-ELASTIC'> from HomelabChangeUseCases::changeDesiredCapacity
+        to 'NIST cloud reference'::'Rapid elasticity';
+    dependency <'HL-MAP-MEASURE'> from HomelabConcept::operationalPurpose
+        to 'NIST cloud reference'::'Measured service';
+    dependency <'HL-MAP-IAAS'> from PlatformUseCases::provisionTemplateGuest
+        to 'NIST cloud reference'::IaaS;
+    dependency <'HL-MAP-PAAS'> from HomelabLogicalArchitecture::KubernetesService
+        to 'NIST cloud reference'::PaaS;
+    dependency <'HL-MAP-SAAS'> from HomelabLogicalArchitecture::Homelab::Applications
+        to 'NIST cloud reference'::SaaS;
+    dependency <'HL-MAP-CONSUMER'> from HomelabLogicalArchitecture::context::'Service owners'
+        to 'NIST cloud reference'::'Cloud consumer';
+    dependency <'HL-MAP-PROVIDER'> from HomelabLogicalArchitecture::context::Administrators
+        to 'NIST cloud reference'::'Cloud provider';
+    dependency <'HL-MAP-SERVICE'> from HomelabServiceAccess::accessPublishedService
+        to 'NIST cloud reference'::'Service layer';
+    dependency <'HL-MAP-CONTROL'> from PlatformLogicalArchitecture::PlatformServices
+        to 'NIST cloud reference'::'Resource abstraction and control layer';
+    dependency <'HL-MAP-PHYSICAL'> from HomelabLogicalArchitecture::Homelab::Hardware
+        to 'NIST cloud reference'::'Physical resource layer';
+    dependency <'HL-MAP-MANAGE'> from HomelabLogicalArchitecture::Homelab::'Operations and recovery'
+        to 'NIST cloud reference'::'Cloud service management';
+    dependency <'HL-MAP-BOOTSTRAP'> from BootstrapUseCases::prepareBootstrap
+        to 'NIST cloud reference'::'Cloud service management';
+    dependency <'HL-MAP-SECURITY'> from HomelabServiceAccess::serviceAccessBoundary
+        to 'NIST cloud reference'::Security;
+    dependency <'HL-MAP-PRIVACY'> from HomelabLogicalArchitecture::Homelab::'Operations and recovery'::'Protected logging'
+        to 'NIST cloud reference'::Privacy;
 }

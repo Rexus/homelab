@@ -58,6 +58,21 @@ package HomelabRecoveryRequirements {
     dependency <'HL-VM-LOSS-REDUNDANCY'> from vmLoss to redundantService;
     dependency <'HL-VM-LOSS-COUNT'> from vmLoss to VmDeploymentAllowed;
     dependency <'HL-VM-LOSS-PLAN'> from vmLoss to failureRestoration;
+    requirement <'HL-REQ-VM-HOST-SEPARATION'> separateVmHosts : SYSMOD::ExtendedRequirement {
+        subject service : VmBackedService;
+        require constraint {
+            doc /* Each VM-backed function claiming redundancy or high availability
+                shall place at most one member per physical host. Enforce this on creation, movement, restart and
+                repair so one host loss removes at most one member. Keep an unplaceable
+                member out of service and restore protection under the approved SLA. */
+        }
+        doc Scope /* Count the members of this function. Independent placement alone
+            cannot establish surviving service, storage access or capacity for restart. */
+    }
+    dependency <'HL-VM-SEPARATION-ORIGIN'> from separateVmHosts
+        to HomelabSystemSpecification::continueAfterHostLoss;
+    dependency <'HL-VM-SEPARATION-LOSS'> from separateVmHosts to vmLoss;
+    dependency <'HL-VM-SEPARATION-PLAN'> from separateVmHosts to failureRestoration;
     requirement <'HL-REQ-HOST-HA'> hostHighAvailability : SYSMOD::ExtendedRequirement {
         subject system : HomelabLogicalArchitecture::Homelab;
         require constraint {
@@ -127,7 +142,7 @@ package HomelabRecoveryRequirements {
     dependency <'HL-REDUNDANT-RETURN'> from redundantService to failureRestoration;
     dependency <'HL-HA-RETURN'> from hostHighAvailability to failureRestoration;
     doc /* Intended recovery guardrails retained from the existing dependency rule at
-        docs/08-reference/capabilities/02-organization/01-tier-ownership.md. They were missing from the
+        docs/reference/capabilities/02-organization/01-tier-ownership.md. They were missing from the
         first foundation's narrower Identity/intake operating case. Owner-reviewed host-loss
         and Control durability obligations were added on 2026-12-05. No numeric RTO, inventory,
         satisfaction assertion or executed recovery verdict is invented here. */

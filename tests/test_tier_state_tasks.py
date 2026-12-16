@@ -22,7 +22,7 @@ class StateTasks(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory(prefix='state tasks with spaces ')
         self.addCleanup(temporary.cleanup)
         self.directory = Path(temporary.name)
-        guide = UPSTREAM / 'docs/05-operations/01-hosting/terraform-state.md'
+        guide = UPSTREAM / 'docs/operations/01-hosting/terraform-state.md'
         self.blocks = re.findall(r'```bash\n(.*?)```', guide.read_text(), re.S)
         self.assertEqual(len(self.blocks), 6)
         for block in self.blocks:

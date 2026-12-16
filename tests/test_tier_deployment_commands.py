@@ -12,7 +12,7 @@ import yaml
 from tier_repo_test_support import UPSTREAM
 
 
-SHEET = UPSTREAM / "docs/05-operations/deployment-commands.md"
+SHEET = UPSTREAM / "docs/operations/deployment-commands.md"
 BASH = os.environ.get("BASH_BINARY")
 if not BASH and os.name == "nt" and (git := shutil.which("git")):
     candidate = Path(git).resolve().parents[1] / "bin/bash.exe"
@@ -79,7 +79,7 @@ class DeploymentCommands(unittest.TestCase):
                                     for path in defaults if path.is_file()), (filename, variable))
                 for input_file in re.findall(r"`([a-z_]+\.yml)`", inputs):
                     self.assertTrue((owner / f"ansible/group_vars/{input_file}.example").is_file(), input_file)
-        catalog = (UPSTREAM / "docs/05-operations/01-hosting/ansible-recipes.md").read_text()
+        catalog = (UPSTREAM / "docs/operations/01-hosting/ansible-recipes.md").read_text()
         native = catalog.split("Cluster applications use separate native recipes", 1)[1]
         native = native.split("Tier 0's", 1)[0]
         self.assertTrue(set(re.findall(r"deployment/([a-z-]+\.yml)", native)) <= recipes)

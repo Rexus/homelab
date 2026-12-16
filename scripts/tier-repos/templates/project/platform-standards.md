@@ -2,7 +2,7 @@
 
 Local deployment standards. Values below are editable reference placeholders;
 replace them with the selected project values.
-[Platform record](docs/README.md) · [Conventions](docs/auto-docs/02-conventions/README.md)
+[Platform record](docs/README.md) · [Conventions](docs/auto-docs/conventions/README.md)
 
 ## Contents
 
@@ -22,7 +22,7 @@ replace them with the selected project values.
 | VM name-part order | `<role>-<n>` | Optional `<env>-<role>-<n>`; use [role abbreviations](#role-abbreviations). |
 | VM hostname length | Prefer 3–8 characters | Include hyphens and sequence; `boot-1`, `idm-1`, `api-gw-1`. |
 | Number format | `1`, `2`, `3` | First and subsequent instances. |
-| Service DNS label | Prefer familiar 2–8 character labels | `ldap`, `idp`, `auth`, `git`, `proxy`, `db`, `nfs`; see [service DNS names](docs/auto-docs/02-conventions/service-dns.md). |
+| Service DNS label | Prefer familiar 2–8 character labels | `ldap`, `idp`, `auth`, `git`, `proxy`, `db`, `nfs`; see [service DNS names](docs/auto-docs/conventions/service-dns.md). |
 | Internal service FQDN | `<service>.<internal-domain>` | Stable endpoint using `platform_internal_domain`, such as `logs.internal.example.com`. |
 | External service FQDN | `<service>.<external-domain>` | Selected published endpoint, such as `git.example.com`. |
 | Service scope | Optional `<service>.<env>.<domain>` or `<service>.<project>.<domain>` | Add only when needed to distinguish services. |
@@ -31,11 +31,11 @@ replace them with the selected project values.
 The hostname length is a preference; DNS labels allow 63 octets. SDN IDs below have
 a separate hard restriction. Template titles and Kubernetes object/release names
 keep their own conventions. Existing host keys require a deliberate
-[state and identity migration](docs/auto-docs/02-conventions/proxmox-conventions.md#existing-installations),
+[state and identity migration](docs/auto-docs/conventions/proxmox-conventions.md#existing-installations),
 not an automatic rename during refresh.
 Select the per-host domain role and namespace using the
-[DNS convention](docs/auto-docs/02-conventions/service-dns.md#select-each-hosts-domain)
-and [platform inputs](docs/auto-docs/08-reference/platform-inputs.md#host-and-service-domains).
+[DNS convention](docs/auto-docs/conventions/service-dns.md#select-each-hosts-domain)
+and [platform inputs](docs/auto-docs/reference/platform-inputs.md#host-and-service-domains).
 Use a registered domain under site control or a private `.internal` namespace. Avoid `.local`,
 which is used by Multicast DNS.
 Service labels identify interfaces; numbered VM names identify individual machines.
@@ -131,8 +131,8 @@ Service labels identify interfaces; numbered VM names identify individual machin
 
 ## References
 
-- [VMID convention](docs/auto-docs/02-conventions/vmid-convention.md)
-- [VM/DNS patterns](docs/auto-docs/02-conventions/proxmox-conventions.md#vm-names)
-- [Tag conventions](docs/auto-docs/02-conventions/proxmox-conventions.md#vm-tags)
-- [Network allocations and deployment mapping](docs/auto-docs/02-conventions/network-plan.md)
-- [SDN fields and setup](docs/auto-docs/03-deployment/foundation/proxmox/step-1c-sdn.md)
+- [VMID convention](docs/auto-docs/conventions/vmid-convention.md)
+- [VM/DNS patterns](docs/auto-docs/conventions/proxmox-conventions.md#vm-names)
+- [Tag conventions](docs/auto-docs/conventions/proxmox-conventions.md#vm-tags)
+- [Network allocations and deployment mapping](docs/auto-docs/conventions/network-plan.md)
+- [SDN fields and setup](docs/auto-docs/deployment/foundation/proxmox/step-1c-sdn.md)

@@ -4,7 +4,7 @@ import re
 import xml.etree.ElementTree as ET
 
 from tier_repo_test_support import TierRepositoryTestCase, UPSTREAM
-from test_tier_diagrams import figure_sources
+from test_tier_diagrams import deployment_successions, figure_sources
 
 
 class DeploymentPaths(TierRepositoryTestCase):
@@ -60,7 +60,7 @@ class DeploymentPaths(TierRepositoryTestCase):
         }
         for docs in (UPSTREAM / 'docs', self.root / 'verify-architecture/docs/auto-docs'):
             for stage, markers in required.items():
-                path = next((docs / '03-deployment').glob(f'stage-{stage:02d}-*/README.md'))
+                path = next((docs / 'deployment').glob(f'stage-{stage:02d}-*/README.md'))
                 content = path.read_text(encoding='utf-8')
                 actions = {int(match[1]): match[2] for match in re.finditer(
                     r'(?ms)^## Step (\d+):[^\n]*\n(.*?)(?=^## |\Z)', content)}
@@ -83,7 +83,7 @@ class DeploymentPaths(TierRepositoryTestCase):
                     "stage-05-identity", "stage-06-secrets",
                     "stage-07-delivery", "stage-08-observability", "stage-09-development", "stage-10-lab-environments"]
         for docs in (UPSTREAM / "docs", self.root / "verify-architecture/docs/auto-docs"):
-            root = docs / "03-deployment"
+            root = docs / "deployment"
             directories = sorted(path.name for path in root.glob("stage-*") if path.is_dir())
             self.assertEqual(directories, expected)
             numbers = [int(name.split("-")[1]) for name in directories]
@@ -104,15 +104,14 @@ class DeploymentPaths(TierRepositoryTestCase):
             self.assertNotIn("Keycloak", added)
             self.assertIn("step-1b-vault-vm.md", secrets)
             self.assertIn("step-1c-seal-integration.md", secrets)
-            index = (root / "README.md").read_text()
-            self.assertIn('Runtime["4. Kubernetes<br/>', index)
-            self.assertIn('Identity["5. Identity<br/>', index)
-            self.assertIn('Control["6. Secrets<br/>', index)
+            order = deployment_successions(root / "README.md")
+            self.assertIn(("4. Kubernetes", "5. Identity"), order)
+            self.assertIn(("5. Identity", "6. Secrets"), order)
 
     def test_foundation_is_unnumbered_and_intake_precedes_logging(self):
         self.generate()
         for docs in (UPSTREAM / "docs", self.root / "verify-architecture/docs/auto-docs"):
-            root = docs / "03-deployment"
+            root = docs / "deployment"
             foundation = (root / "foundation/README.md").read_text()
             self.assertTrue(foundation.startswith("# Foundation and prerequisites"))
             self.assertIn("not a numbered capability stage", foundation)
@@ -197,7 +196,7 @@ class DeploymentPaths(TierRepositoryTestCase):
             (UPSTREAM / "docs", UPSTREAM, ""),
             (self.root / "verify-architecture/docs/auto-docs", self.root, "verify-"),
         ):
-            index = (docs / "03-deployment/README.md").read_text()
+            index = (docs / "deployment/README.md").read_text()
             capability_map = index.split("## IaC capability map\n", 1)[1].split("## Repository locations\n", 1)[0]
             entries = re.findall(r"(?m)^\| Tier ([012]) \| `([^`]+)` \|", capability_map)
             expected = set()
@@ -217,7 +216,7 @@ class DeploymentPaths(TierRepositoryTestCase):
                 r"\(stage-02-trust/step-15b-verified-intake\.md\) \|$",
             )
             self.assertIn("never rename state roots", index)
-            support = (docs / "08-reference/implementation-support.md").read_text()
+            support = (docs / "reference/implementation-support.md").read_text()
             detailed = support.split("## Detailed coverage", 1)[1]
             row = next(line for line in detailed.splitlines() if "| Verified repository/artifact supply |" in line)
             self.assertRegex(row, r"^\| 2\b", "Reference coverage must place verified intake after issuance")
@@ -225,7 +224,7 @@ class DeploymentPaths(TierRepositoryTestCase):
     def test_kubernetes_is_a_complete_reader_path_before_identity_consumers(self):
         self.generate()
         for docs in (UPSTREAM / "docs", self.root / "verify-architecture/docs/auto-docs"):
-            deployment = docs / "03-deployment"
+            deployment = docs / "deployment"
             cluster = (deployment / "stage-04-kubernetes/README.md").read_text()
             identity = (deployment / "stage-05-identity/README.md").read_text()
             self.assertEqual(re.findall(r"(?m)^## Step (\d+):", cluster),

@@ -37,6 +37,14 @@ Use **the Homelab model** for the whole system. Call its subdivisions packages, 
 or views according to their role. `architecture/model/` is the established source directory.
 `architecture/model/HomelabProject.sysml` is the project entry. The five system entry files
 listed in [AGENTS.md](../../AGENTS.md#language-method-and-ownership) form the first navigation level.
+Below them, organize sources by [cloud responsibility](methodology.md#cloud-reference-architecture).
+Use `application-services/` for the applications and public edge, `platform-services/` for shared
+services, and `cloud-infrastructure/` for the shared platform and physical equipment. Keep
+commissioning, provisioning, change and operations in `cloud-service-management/`. Use
+`security-and-privacy/` for cross-service access and evidence contracts. A service still owns its
+enforcement decisions and checks. A folder groups sources. Native relationships establish ownership,
+authority and dependencies across these groups.
+
 Keep the detailed system-wide concerns beside their related definitions and cases, such as the Control
 write obligation and its assessment in `resilience/`. Native views live in `views/`, cross-owner configurations
 in `configurations/`, and vendored language libraries in `libraries/`.
@@ -51,19 +59,19 @@ one definition into the same deployed instance. External tool UUIDs are not arch
 
 ### Subsystem source files
 
-Use [Software Intake](../../architecture/model/software-intake/) as the reference for new and
+Use [Software Intake](../../architecture/model/platform-services/software-supply/software-intake/) as the reference for new and
 extended subsystems. Keep these six files side by side when all six concerns apply. Replace
 `SoftwareIntake` with the subsystem name. The three architecture concerns follow
 [SYSMOD](methodology.md#method-and-language-baseline). Homelab chooses the filenames and layout.
 
 | Source file | Question it answers | Example from the same cache request |
 | --- | --- | --- |
-| [SoftwareIntakeUseCases.sysml](../../architecture/model/software-intake/SoftwareIntakeUseCases.sysml) | Who needs what outcome, and under which scenarios? | A second client requests the same update in `httpHit`. |
-| [SoftwareIntakeRequirements.sysml](../../architecture/model/software-intake/SoftwareIntakeRequirements.sysml) | Which obligations must any solution meet? | `avoidRepeatDownload` requires the proxy to return an eligible match without another upstream request. |
-| [SoftwareIntakeFunctionalArchitecture.sysml](../../architecture/model/software-intake/SoftwareIntakeFunctionalArchitecture.sysml) | What behavior and exchanges produce the outcome? | `HttpRetrieval` checks admission before lookup and returns a fresh match. |
-| [SoftwareIntakeLogicalArchitecture.sysml](../../architecture/model/software-intake/SoftwareIntakeLogicalArchitecture.sysml) | Which technology-independent roles and interfaces carry that behavior? | `PolicyProxy` has ports for incoming requests, upstream requests and cache access. |
-| [SoftwareIntakeProductArchitecture.sysml](../../architecture/model/software-intake/SoftwareIntakeProductArchitecture.sysml) | Which concrete elements realize those roles, and how are they connected? | The proxy role is allocated to Squid on both members of the selected cache pair. |
-| [SoftwareIntakeVerificationCases.sysml](../../architecture/model/software-intake/SoftwareIntakeVerificationCases.sysml) | How do we check obligations and assess intended use? | `admittedHttpHit` checks bytes and origin requests. `validateSharedUpdates` asks whether the operator's maintenance workload benefits. |
+| [SoftwareIntakeUseCases.sysml](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeUseCases.sysml) | Who needs what outcome, and under which scenarios? | A second client requests the same update in `httpHit`. |
+| [SoftwareIntakeRequirements.sysml](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeRequirements.sysml) | Which obligations must any solution meet? | `avoidRepeatDownload` requires the proxy to return an eligible match without another upstream request. |
+| [SoftwareIntakeFunctionalArchitecture.sysml](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeFunctionalArchitecture.sysml) | What behavior and exchanges produce the outcome? | `HttpRetrieval` checks admission before lookup and returns a fresh match. |
+| [SoftwareIntakeLogicalArchitecture.sysml](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeLogicalArchitecture.sysml) | Which technology-independent roles and interfaces carry that behavior? | `PolicyProxy` has ports for incoming requests, upstream requests and cache access. |
+| [SoftwareIntakeProductArchitecture.sysml](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml) | Which concrete elements realize those roles, and how are they connected? | The proxy role is allocated to Squid on both members of the selected cache pair. |
+| [SoftwareIntakeVerificationCases.sysml](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeVerificationCases.sysml) | How are obligations checked and intended use assessed? | `admittedHttpHit` checks bytes and origin requests. `validateSharedUpdates` asks whether the operator's maintenance workload benefits. |
 
 Use `<Subsystem>ProductArchitecture.sysml` for the selected solution. The three architecture
 files describe the same subsystem, so avoid a separate `solution/` or `product/` folder.
@@ -71,13 +79,25 @@ Add a child folder when a narrower responsibility needs its own design. Combine 
 material for a small scope and omit empty placeholders. Keep shared networks, templates and
 hosts with their providers and reference them from consumers. Follow the
 [worked example](../../architecture/README.md#example--software-intake) to review the native
-relationships. Mirror ownership in [generated views](../../architecture/generated/software-intake/).
+relationships. Use the [publication manifest](../../architecture/generated/manifest.json) to find
+the rendering source for each [published view](../../architecture/generated/software-intake/).
+Existing SVG locations stay stable when a source moves.
 
-[Foundation and Platform](../../architecture/README.md#foundation-and-platform) use the same six
-files. Foundation owns commissioning and recovery decisions. Deployment owns the order in which
-they are used. Platform keeps its shared hosting contracts, boot protection, host management and
-template profiles in `hosting/`, network admission in `networking/` and private cluster access
-in `kubernetes/`. The selected site-independent baseline stays in `configurations/`.
+[Foundation, Bootstrap and Platform](../../architecture/README.md#foundation-and-platform) use the
+same six files. Foundation and Bootstrap are peers under `cloud-service-management/`.
+[Bootstrap](../../architecture/model/cloud-service-management/bootstrap/BootstrapProductArchitecture.sysml)
+owns execution host alternatives, workspace layout and access qualification.
+[Foundation](../../architecture/model/cloud-service-management/foundation/FoundationProductArchitecture.sysml)
+references that execution role when deciding readiness for commissioning or recovery.
+[Deployment](../../architecture/model/deployment/HomelabDeploymentLifecycle.sysml) orders the handoffs.
+
+Under `cloud-infrastructure/shared-platform/`, keep hosting contracts, boot protection, host
+management and template profiles in `hosting/` and network admission in `networking/`.
+Follow [physical host wiring](../../architecture/model/cloud-infrastructure/hardware/networking/ProxmoxHostNetworkRealization.sysml)
+under `cloud-infrastructure/hardware/`. The
+[private cluster API](../../architecture/model/platform-services/workload-execution/kubernetes/HomelabPrivateApiEndpoint.sysml)
+belongs with Kubernetes under `platform-services/workload-execution/`.
+The selected site-independent baseline stays in `configurations/`.
 Keep [stakeholder validation](verification.md#stakeholder-validation) beside the checks it draws on.
 
 ## Trace the connected model
@@ -89,7 +109,7 @@ The ownership tree gives each element a home. Shared providers connect different
 
 1. **Find the owner first.** Before adding an element, follow the selected usage, its type and
    inherited members. Look for an existing provider, contract or definition across packages.
-   Import the names you need or use qualified names. Imports make names visible. The actual
+   Import the required names or use qualified names. Imports make names visible. The actual
    typing, binding, connection, allocation or other native relationship explains the design.
 2. **Follow each dependency.** Trace the required inputs of each provider in turn, including
    provisioning, startup, normal operation, change and recovery where applicable. Stop at an
@@ -107,10 +127,10 @@ The ownership tree gives each element a home. Shared providers connect different
    link alone cannot close a gap. Leave unused library members and unselected options outside
    the selected design.
 
-For example, follow `HL-INTAKE` through [`HL-INTAKE-CACHE-REALIZATION`](../../architecture/model/software-intake/SoftwareIntakeProductArchitecture.sysml)
+For example, follow `HL-INTAKE` through [`HL-INTAKE-CACHE-REALIZATION`](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml)
 to `referenceExample`. Both cache VMs use the same guest definition. Their clone source
-and the Tier 1 publication worker's source both bind to [one approved Platform item](../../architecture/model/platform/hosting/PlatformGuestTemplates.sysml).
-Follow its publication action to [Shared platform Control](../../architecture/model/change-management/HomelabChangeFunctionalArchitecture.sysml).
+and the Tier 1 publication worker's source both bind to [one approved Platform item](../../architecture/model/cloud-infrastructure/shared-platform/hosting/PlatformGuestTemplates.sysml).
+Follow its publication action to [Shared platform Control](../../architecture/model/cloud-service-management/change-management/HomelabChangeFunctionalArchitecture.sysml).
 Starting at that item must reveal both consumers and their [verification obligations](verification.md#reusable-vm-templates).
 Checking only the two cache VMs would miss the worker.
 
@@ -120,7 +140,7 @@ Generic definitions describe responsibilities, interfaces and admissible structu
 host/member/disk counts, A/B/C design slots and concrete placements in a separate native baseline
 configuration. Baseline identifiers remain stable references to that accepted selection; they are
 not a reason to embed its topology in a reusable type.
-The current owners are [PlatformConfiguration](../../architecture/model/platform/hosting/PlatformConfiguration.sysml)
+The current owners are [PlatformConfiguration](../../architecture/model/cloud-infrastructure/shared-platform/hosting/PlatformConfiguration.sysml)
 for the reusable contract and [ThreeHostBaseline](../../architecture/model/configurations/ThreeHostBaseline.sysml)
 for accepted values, named subsets and contextual specialization. Generic logical/product types
 consume those parameters through native collection multiplicities and bindings.
@@ -167,6 +187,14 @@ a selected deployment. Expand named occurrences when comparing the actual IaC ke
 attachments, placement or failure paths. Repeating a deployment symbol must not create
 another copy of the member policy.
 
+The [cache service](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml)
+refines the inherited VM count to `ScalarValues::Natural` with `:>>`. Only the selected deployment
+sets the value. The shared VM rule still requires at least one member and two for redundancy.
+The explicit type also keeps the pinned validator from rejecting the inherited multiplicity
+when it loads the service before its base. The [selection check](../../scripts/skyview/selected_configurations.py)
+follows the redefinition to `VmBackedService` and checks that membership and host separation
+use the same count. Recheck both file orders when changing the native validator.
+
 | Term in Homelab | Design minimum | Check separately |
 | --- | --- | --- |
 | Standalone | One functioning unit | Recovery after loss, with an outage allowed by the SLA. |
@@ -177,7 +205,16 @@ Classify the selected design and current condition separately. At three hosts a 
 leave a two-host population. Withdraw HA at two. Recalculate each service's ability to lose
 another unit using its actual survivor requirement. The size of a quorum never follows the
 number of reachable voters. Two VMs on one host do not provide two host failure domains.
-Record [a restoration plan](../05-operations/06-resilience/recovery/README.md#plan-for-every-failure)
+
+For **every VM-backed function claiming redundancy or HA**, require one member per physical
+host throughout creation, movement, restart and repair. Platform owns the
+[Proxmox protection contract](implementation-binding.md#platform-vm-protection).
+Each consumer references a rule from `virtualization.protectedGroups` and supplies the
+complete set of VMs for that function. Bind a parameterized population to its existing
+collection and count. Keep independent functions in separate rules. A quorum check and
+an initial placement alone cannot establish continued separation.
+
+Record [a restoration plan](../operations/06-resilience/recovery/README.md#plan-for-every-failure)
 for every failure, including when a standby took over. The SLA supplies the timing.
 
 ## Semantics and traceability
@@ -207,8 +244,8 @@ service processes. An approved VM template is a provisioning input, and the clon
 its own operating-system instance. Use a full clone for each template-derived VM. Trace the
 image import, source disk and independent guest boot disk separately. A published successor
 changes the source for new guests. Existing guests require their own authorized changes.
-The [Platform requirement](../../architecture/model/platform/PlatformRequirements.sysml)
-and [verification case](../../architecture/model/platform/PlatformVerificationCases.sysml)
+The [Platform requirement](../../architecture/model/cloud-infrastructure/shared-platform/PlatformRequirements.sysml)
+and [verification case](../../architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml)
 apply to each selected guest. A NIC attaches to a separately owned network. A virtual disk
 uses external storage backing through a datastore. Model the service access point and the service
 that publishes or owns it separately when there is a failover decision. Select one proven physical
@@ -216,7 +253,7 @@ owner only when the configuration supplies it.
 
 ### Shared template and guest definitions
 
-Use [PlatformGuestTemplates.sysml](../../architecture/model/platform/hosting/PlatformGuestTemplates.sysml)
+Use [PlatformGuestTemplates.sysml](../../architecture/model/cloud-infrastructure/shared-platform/hosting/PlatformGuestTemplates.sysml)
 for the managed Linux profile. `ref item` declares a non-owning usage. A colon gives its
 type and `=` binds it to a particular value. An import makes a name available. None of
 these choices depends on file placement.
@@ -275,13 +312,13 @@ See [Kubernetes Service DNS](https://kubernetes.io/docs/concepts/services-networ
 | Stable view ID | Native view | Primary question |
 | --- | --- | --- |
 | `system-context` | `HL-VIEW-CONTEXT` | What is inside the system and which roles interact with it? |
-| `system-overall` | `HL-VIEW-OVERALL` | How are the main logical roles and controlled supply related? |
+| `system-overall` | `HL-VIEW-OVERALL` | How do consumers, tiered services and shared infrastructure fit together under the cloud's management and security responsibilities? |
 | `three-host-placement` | `HL-VIEW-PLACEMENT` | Where are the declared KaaS and selected Control stateful members allocated across the three hosts? |
 | `configuration-design` | `HL-VIEW-CONFIGURATION` | Which independent parameters and resilience predicates define eligible configurations? |
 
 Saved SkyView selections reference the same native identities. Use native parts for containment.
 A VM owns its OS, NIC and disks. The guest OS owns its services. Each network belongs to one
-[network zone](../../architecture/model/platform/networking/PlatformNetworkArchitecture.sysml).
+[network zone](../../architecture/model/cloud-infrastructure/shared-platform/networking/PlatformNetworkArchitecture.sysml).
 The gateway owns policy zones. Proxmox can own SDN zones containing VNets. Both refer to the
 network plan. A shared network stays outside the guest and connects at the NIC port.
 Frames can mark tier bands or alternatives and carry no engineering relationship.
@@ -291,6 +328,14 @@ DMZ, Services and Control run left to right when shown. Keep clients/publishers 
 below clients, management lower left and independent offline custody right. Prefer consumer/provider
 left-to-right except where the vertical tier/supply relationship takes precedence. Lab, Services and
 Control name the three KaaS roles.
+
+For System Overall, place the [design basis](methodology.md#cloud-reference-architecture)
+above the services, the external context on the left and cross-tier service management,
+security and privacy on the right. Show independent custody separately. Put Cloud infrastructure
+below the service tiers with Shared platform above Hardware. Retain the Tier 0 authority of
+Shared platform. Use references to group existing roles by responsibility, such as software
+supply or workload execution. Follow those roles to their requirements and providers through
+the native relationships. Keep deployment sequencing in the commissioning views.
 
 Use the default SkyView palette, orthogonal connectors and readable captions. A structural view is
 not a complete function/use-case/verification diagram. Current SkyView rendering coverage is documented

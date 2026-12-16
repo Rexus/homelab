@@ -12,33 +12,33 @@ import yaml
 from tier_repo_test_support import TierRepositoryTestCase, UPSTREAM
 
 
-PALETTE = "08-reference/diagrams/palette.json"
-IDENTITY_SVG = UPSTREAM / "docs/08-reference/diagrams/identity-operations.svg"
-LOGGING_SVG = UPSTREAM / "docs/08-reference/diagrams/protected-logging.svg"
-LOGGING_ROUTING_SVGS = tuple(UPSTREAM / f"docs/08-reference/diagrams/{name}.svg"
+PALETTE = "reference/diagrams/palette.json"
+IDENTITY_SVG = UPSTREAM / "docs/reference/diagrams/identity-operations.svg"
+LOGGING_SVG = UPSTREAM / "docs/reference/diagrams/protected-logging.svg"
+LOGGING_ROUTING_SVGS = tuple(UPSTREAM / f"docs/reference/diagrams/{name}.svg"
                            for name in ("logging-receivers", "logging-sender-routing", "logging-shared-endpoint"))
-LAB_SVG = UPSTREAM / "docs/08-reference/diagrams/lab-ownership.svg"
-INTAKE_SVG = UPSTREAM / "docs/08-reference/diagrams/verified-intake-placement.svg"
-SECRETS_SVG = UPSTREAM / "docs/08-reference/diagrams/secrets-context.svg"
-BACKUP_SVG = UPSTREAM / "docs/08-reference/diagrams/backup-recovery-context.svg"
-CRYPTO_SVG = UPSTREAM / "docs/08-reference/diagrams/cryptography-operations.svg"
-TRUST_SVG = UPSTREAM / "docs/08-reference/diagrams/stage2-trust.svg"
-USB_SVG = UPSTREAM / "docs/08-reference/diagrams/usb-key-service-context.svg"
-CA_SVG = UPSTREAM / "docs/08-reference/diagrams/certificate-authority-operations.svg"
-RUNNER_SVG = UPSTREAM / "docs/08-reference/diagrams/infrastructure-runner-placement.svg"
-TELEMETRY_SVG = UPSTREAM / "docs/08-reference/diagrams/workload-telemetry-placement.svg"
-REFERENCE_SVG = UPSTREAM / "docs/08-reference/diagrams/reference-platform-placement.svg"
-RUNTIME_SVG = UPSTREAM / "docs/08-reference/diagrams/hosting-runtime-placement.svg"
-BOOT_SVG = UPSTREAM / "docs/08-reference/diagrams/boot-integrity-key-protection.svg"
-OBSERVABILITY_SVG = UPSTREAM / "docs/08-reference/diagrams/observability-capabilities.svg"
-CONTROL_SVG = UPSTREAM / "docs/08-reference/diagrams/control-applications-placement.svg"
-OBSERVABILITY_OPERATIONS_SVG = UPSTREAM / "docs/08-reference/diagrams/observability-operations.svg"
-AVAILABILITY_SVG = UPSTREAM / "docs/08-reference/diagrams/availability-cases.svg"
-PLATFORM_SVG = UPSTREAM / "docs/08-reference/diagrams/platform-cluster-runtime.svg"
-FLUX_OWNERSHIP_SVG = UPSTREAM / "docs/08-reference/diagrams/tier1-flux-ownership.svg"
-PKCS11_SVG = UPSTREAM / "docs/08-reference/diagrams/pkcs11-provider-placement.svg"
-SIGNAL_SVG = UPSTREAM / "docs/08-reference/diagrams/signal-pipelines.svg"
-K8S_PLATFORM_SVG = UPSTREAM / "docs/08-reference/diagrams/kubernetes-platform.svg"
+LAB_SVG = UPSTREAM / "docs/reference/diagrams/lab-ownership.svg"
+INTAKE_SVG = UPSTREAM / "docs/reference/diagrams/verified-intake-placement.svg"
+SECRETS_SVG = UPSTREAM / "docs/reference/diagrams/secrets-context.svg"
+BACKUP_SVG = UPSTREAM / "docs/reference/diagrams/backup-recovery-context.svg"
+CRYPTO_SVG = UPSTREAM / "docs/reference/diagrams/cryptography-operations.svg"
+TRUST_SVG = UPSTREAM / "docs/reference/diagrams/stage2-trust.svg"
+USB_SVG = UPSTREAM / "docs/reference/diagrams/usb-key-service-context.svg"
+CA_SVG = UPSTREAM / "docs/reference/diagrams/certificate-authority-operations.svg"
+RUNNER_SVG = UPSTREAM / "docs/reference/diagrams/infrastructure-runner-placement.svg"
+TELEMETRY_SVG = UPSTREAM / "docs/reference/diagrams/workload-telemetry-placement.svg"
+REFERENCE_SVG = UPSTREAM / "docs/reference/diagrams/reference-platform-placement.svg"
+RUNTIME_SVG = UPSTREAM / "docs/reference/diagrams/hosting-runtime-placement.svg"
+BOOT_SVG = UPSTREAM / "docs/reference/diagrams/boot-integrity-key-protection.svg"
+OBSERVABILITY_SVG = UPSTREAM / "docs/reference/diagrams/observability-capabilities.svg"
+CONTROL_SVG = UPSTREAM / "docs/reference/diagrams/control-applications-placement.svg"
+OBSERVABILITY_OPERATIONS_SVG = UPSTREAM / "docs/reference/diagrams/observability-operations.svg"
+AVAILABILITY_SVG = UPSTREAM / "docs/reference/diagrams/availability-cases.svg"
+PLATFORM_SVG = UPSTREAM / "docs/reference/diagrams/platform-cluster-runtime.svg"
+FLUX_OWNERSHIP_SVG = UPSTREAM / "docs/reference/diagrams/tier1-flux-ownership.svg"
+PKCS11_SVG = UPSTREAM / "docs/reference/diagrams/pkcs11-provider-placement.svg"
+SIGNAL_SVG = UPSTREAM / "docs/reference/diagrams/signal-pipelines.svg"
+K8S_PLATFORM_SVG = UPSTREAM / "docs/reference/diagrams/kubernetes-platform.svg"
 PLACEMENT_SVGS = (IDENTITY_SVG, LOGGING_SVG, LAB_SVG, INTAKE_SVG, SECRETS_SVG,
                   BACKUP_SVG, CRYPTO_SVG, TRUST_SVG, USB_SVG, CA_SVG, RUNNER_SVG, TELEMETRY_SVG, REFERENCE_SVG,
                   RUNTIME_SVG, BOOT_SVG, OBSERVABILITY_SVG, CONTROL_SVG, OBSERVABILITY_OPERATIONS_SVG, AVAILABILITY_SVG,
@@ -55,6 +55,16 @@ def figure_sources(document):
     return [match[1] if match[1] is not None else (document.parent / match[2]).read_text(encoding="utf-8")
             for match in FIGURES.finditer(document.read_text(encoding="utf-8"))
             if match[1] is not None or not match[2].startswith(("https://", "http://"))]
+
+
+def deployment_successions(index):
+    """Follow the first figure in either the source or the generated deployment index."""
+    overview = ET.fromstring(figure_sources(index)[0])
+    if overview.get("data-view-id") != "deployment-reference-order":
+        raise AssertionError(f"{index}: expected the commissioning order as the first figure")
+    return {(edge.attrib["data-from"].rsplit("::", 1)[-1],
+             edge.attrib["data-to"].rsplit("::", 1)[-1])
+            for edge in overview.iter() if edge.get("data-kind") == "succession"}
 
 
 def luminance(colour):
@@ -102,7 +112,7 @@ def view_paths(document, published_root):
 class DiagramConventions(TierRepositoryTestCase):
     def test_capability_overviews_show_their_result_before_task_navigation(self):
         for folder in ('10-delivery', '11-operations'):
-            for page in (UPSTREAM / 'docs/08-reference/capabilities' / folder).glob('*.md'):
+            for page in (UPSTREAM / 'docs/reference/capabilities' / folder).glob('*.md'):
                 source = page.read_text()
                 figure = FIGURES.search(source)
                 contents = re.search(r'^## (?:Table of contents|Contents)', source, re.M)
@@ -160,6 +170,77 @@ class DiagramConventions(TierRepositoryTestCase):
         for tier, identity in zip((2, 1, 0), ("HL-KAAS-LAB", "HL-KAAS-SERVICES", "HL-KAAS-CONTROL")):
             member = next(node for node in svg.iter() if node.get("data-model") == identity)
             self.assertEqual(member.get("data-parent"), f"tier-{tier}")
+
+    def test_system_overall_keeps_cloud_responsibilities_and_context_visible(self):
+        svg = published_view("HomelabSystemOverall.svg")
+        self.assertEqual(svg.get("data-view-id"), "system-overall")
+        self.assertEqual(svg.findtext(SVG_NS + "title"), "Homelab | System overall — private cloud architecture")
+        frames = {node.get("data-boundary"): node for node in svg.iter() if node.get("data-boundary")}
+        cards = {node.get("data-model"): node.get("data-parent") for node in svg.iter() if node.get("data-model")}
+        groups = {
+            "engineering-basis": ("HL-NIST-BASIS", "HL-OPERATIONAL-PURPOSE"),
+            "system-context": ("HL-CLIENTS", "HL-SERVICE-OWNERS", "HL-PUBLISHER", "HL-OPTIONAL-PROVIDER",
+                               "HL-ADMIN", "HL-MANAGEMENT", "HL-EXTERNAL-NETWORKS"),
+            "tier-2": ("HL-INTAKE", "HL-EDGE", "HL-APPLICATIONS"),
+            "tier-1": ("HL-DELIVERY",),
+            "tier-0": ("HL-IDENTITY", "HL-TRUST"),
+            "cloud-infrastructure": ("HL-PLATFORM", "HL-HARDWARE"),
+            "service-management": ("HL-OPERATIONS", "HL-DELEGATED-PROVISIONING"),
+            "security-privacy": ("HL-CLOUD-SECURITY", "HL-CLOUD-PRIVACY"),
+        }
+        for frame, identities in groups.items():
+            self.assertIn(frame, frames)
+            for identity in identities:
+                # More detailed frames can group cards within the same responsibility.
+                parent = cards[identity]
+                seen = set()
+                while parent and parent != frame:
+                    self.assertNotIn(parent, seen, identity)
+                    seen.add(parent)
+                    parent = frames[parent].get("data-parent")
+                self.assertEqual(parent, frame, identity)
+        self.assertIn("HL-BOOTSTRAP-EXECUTION", cards)
+        self.assertIn("HL-SYSTEM", cards)
+
+        rects = {name: node.find(SVG_NS + "rect") for name, node in frames.items()}
+        for before, after, axis, size in (
+            ("engineering-basis", "tier-2", "y", "height"),
+            ("system-context", "tier-2", "x", "width"),
+            ("tier-2", "security-privacy", "x", "width"),
+            ("tier-0", "cloud-infrastructure", "y", "height"),
+        ):
+            end = float(rects[before].get(axis)) + float(rects[before].get(size))
+            self.assertLessEqual(end, float(rects[after].get(axis)), (before, after))
+
+    def test_system_overall_traces_consumption_purpose_and_resource_providers(self):
+        svg = published_view("HomelabSystemOverall.svg")
+        for edge, consumer, supplier in (
+            ("HL-CLIENT-USE", "HL-CLIENTS", "HL-SYSTEM"),
+            ("HL-SCOPED-CAPACITY", "HL-SERVICE-OWNERS", "HL-SYSTEM"),
+            ("HL-ADMIN-USE", "HL-ADMIN", "HL-SYSTEM"),
+            ("HL-BOOTSTRAP-USE", "HL-MANAGEMENT", "HL-SYSTEM"),
+            ("HL-SOURCE-USE", "HL-SYSTEM", "HL-PUBLISHER"),
+            ("HL-EXTERNAL-CONTRACT", "HL-SYSTEM", "HL-OPTIONAL-PROVIDER"),
+            ("HL-EXTERNAL-TRANSPORT", "HL-SYSTEM", "HL-EXTERNAL-NETWORKS"),
+            ("HL-IDEA", "HL-SYSTEM", "HL-OPERATIONAL-PURPOSE"),
+            ("HL-NEED-MAINTENANCE", "HL-OPERATIONAL-NEED", "HL-UC-UPDATE"),
+            ("HL-UC-GUARDRAIL", "HL-UC-UPDATE", "HL-REQ-TIER0-INDEPENDENCE"),
+            ("HL-CLOUD-INTAKE-SCENARIO", "HL-INTAKE", "HL-UC-UPDATE"),
+            ("HL-VC-SCENARIO", "HL-VC-TIER0-INDEPENDENCE", "HL-UC-UPDATE"),
+            ("HL-VALIDATION-INDEPENDENCE", "HL-VALIDATION-PLAN", "HL-VC-TIER0-INDEPENDENCE"),
+            ("HL-VALIDATION-PURPOSE", "HL-VALIDATION-PLAN", "HL-OPERATIONAL-NEED"),
+            ("HL-CLOUD-SECURE-BOOTSTRAP", "HL-BOOTSTRAP-EXECUTION", "HL-CLOUD-SECURITY"),
+            ("HL-CLOUD-SECURE-DELEGATION", "HL-DELEGATED-PROVISIONING", "HL-CLOUD-SECURITY"),
+            ("HL-CLOUD-RECORDS", "HL-OPERATIONS", "HL-CLOUD-PRIVACY"),
+            ("HL-NIST-APPLICABILITY", "HL-OPERATIONAL-PURPOSE", "HL-NIST-BASIS"),
+            ("HL-PLATFORM-BACKING", "HL-PLATFORM", "HL-HARDWARE"),
+            ("HL-RECOVERY-CUSTODY", "HL-OPERATIONS", "HL-CUSTODY"),
+        ):
+            self.assertEqual(relationship(svg, edge), ("dependency", consumer, supplier), edge)
+        for runtime in ("HL-KAAS-LAB", "HL-KAAS-SERVICES", "HL-KAAS-CONTROL"):
+            self.assertEqual(relationship(svg, runtime + "-RESOURCES"), ("dependency", runtime, "HL-PLATFORM"))
+        for tier, client in ((1, "HL-DELIVERY"), (0, "HL-IDENTITY")):
+            self.assertEqual(relationship(svg, f"HL-SUPPLY-TIER{tier}"), ("connection", "HL-INTAKE", client))
 
     def test_offline_authority_and_independent_health_keep_their_own_boundaries(self):
         offline = published_view("trust/HomelabOfflineCertificateAuthority.svg")
@@ -362,7 +443,7 @@ class DiagramConventions(TierRepositoryTestCase):
                     self.assertNotRegex(code, r"\b(?:[0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}\b", str(document))
 
     def test_logging_guides_link_to_the_owning_iac(self):
-        root = UPSTREAM / "docs/03-deployment/stage-03-logging"
+        root = UPSTREAM / "docs/deployment/stage-03-logging"
         recipes = "../../../tier-0/ansible/playbooks/deployment/"
         main = (root / 'README.md').read_text()
         # The concise main route names the real inputs/combined command, then

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1200 900" role="img" aria-labelledby="title" data-view-id="system-context">
 <title id="title">Homelab | System context — to-be logical foundation</title>
-<metadata>renderer=skyview-svg-12; source-sha256=565f1b371acffb9d39295bbaf2ae6c3f5dd41b532eb63cea5498298d40512392; view-sha256=6ab1d506afb3b7fdd60a375fb5c48e7ddfcb414a9b7931912530ca0dca7715c7</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=f52629fa9371b04f9aa4eeb0064a8bbbed5fd6bd8a94d9d6da71bc371735b81b; view-sha256=6ab1d506afb3b7fdd60a375fb5c48e7ddfcb414a9b7931912530ca0dca7715c7</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

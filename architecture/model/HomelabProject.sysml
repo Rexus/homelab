@@ -27,6 +27,7 @@ package HomelabProject {
     bind project.specificationContext.soi = HomelabLogicalArchitecture::context.homelab;
     bind project.logicalContext.soi = HomelabLogicalArchitecture::context.homelab;
     bind project.logicalContextImpl.soiImpl = HomelabLogicalArchitecture::context.homelab;
+    dependency <'HL-PROJECT-CLOUD'> from project to HomelabCloudArchitecture::'Provider responsibilities';
     dependency <'HL-PROJECT-CONCEPT'> from project to HomelabConcept;
     dependency <'HL-PROJECT-SPEC'> from project to HomelabSystemSpecification;
     dependency <'HL-PROJECT-LOGICAL'> from project to HomelabLogicalArchitecture;

@@ -12,7 +12,7 @@ package HomelabCapabilityArchitecture {
             services directly; an identity provider federates authentication, while each
             consuming service retains its own authorization. The directory's persistence,
             enrollment scope and recovery remain distinct from the identity-provider runtime.
-            Source: docs/08-reference/capabilities/09-identity/README.md, authority and supplied
+            Source: docs/reference/capabilities/09-identity/README.md, authority and supplied
             interface contracts. Existing approved authorities remain an allowed variation;
             no installed population, product selection or working failover is asserted. */
     }
@@ -44,7 +44,7 @@ package HomelabCapabilityArchitecture {
         }
         bind 'Windows compatibility'.primaryDirectory = Directory;
         dependency <'HL-IDP-DIRECTORY'> 'Directory federation' from 'Identity provider' to Directory;
-        doc Provenance /* Legacy docs/08-reference/capabilities/09-identity and tier-0/ansible/roles/
+        doc Provenance /* Legacy docs/reference/capabilities/09-identity and tier-0/ansible/roles/
             control_applications/tasks/main.yml: directory authority and the selected federating
             identity provider are distinct. Application authorization remains with each service;
             successful authentication is not an authorization grant. Site failover is unverified. */
@@ -62,7 +62,7 @@ package HomelabCapabilityArchitecture {
             directory, identity provider, secret service, cluster ingress or higher tiers.
             Retain the original issuer identity and current state across environment replacement;
             a missing identity is a recovery failure, not permission to initialize a new CA.
-            Source: docs/08-reference/capabilities/08-cryptography/01-certificate-authority.md,
+            Source: docs/reference/capabilities/08-cryptography/01-certificate-authority.md,
             issuer responsibility, startup and custody/recovery contracts. These are intended
             boundaries of the selected reference, not evidence that recovery was exercised. */
         doc ExecutionScope /* This execution/public-object contract describes the independent
@@ -156,8 +156,8 @@ package HomelabCapabilityArchitecture {
             offline-root custody retain their own identities, permissions and recovery inputs.
             Replacing a provider or execution environment preserves the accepted original key
             and the issuer's latest history; additional devices do not replicate issuer state.
-            Source: docs/08-reference/capabilities/08-cryptography/04-usb-hsm.md, authority and
-            failure/recovery contracts, and docs/05-operations/03-cryptography/certificate-authority.md.
+            Source: docs/reference/capabilities/08-cryptography/04-usb-hsm.md, authority and
+            failure/recovery contracts, and docs/operations/03-cryptography/certificate-authority.md.
             No hardware selection, shared-key assumption or successful restoration is asserted. */
     }
     part def TrustServices {
@@ -174,7 +174,7 @@ package HomelabCapabilityArchitecture {
             from offlinePublicObjects.objects to 'Trust-object publication'.submission.objects;
         dependency <'HL-ISSUER-KEYS'> 'Issuer key custody'
             from 'Certificate issuance' to 'Key protection';
-        doc Provenance /* Legacy docs/08-reference/capabilities/08-cryptography and tier-0/ansible/roles/
+        doc Provenance /* Legacy docs/reference/capabilities/08-cryptography and tier-0/ansible/roles/
             openxpki and vault distinguish issuance, secrets and key protection. Root signing
             remains in the existing external Offline custody role. Software PKCS11, USB hardware
             and remote provider pools are qualified alternatives, not universal hardware choices.
@@ -213,7 +213,7 @@ package HomelabCapabilityArchitecture {
         ref part <'HL-DATA-FILE'> files[0..*] : FileDataAccess;
         ref part <'HL-DATA-OBJECT'> objects[0..*] : ObjectDataAccess;
         ref part <'HL-DATA-RELATIONAL'> relational[0..*] : RelationalDataAccess;
-        doc Provenance /* Recovered docs/08-reference/capabilities/06-data/README.md distinction
+        doc Provenance /* Recovered docs/reference/capabilities/06-data/README.md distinction
             between block, file, object and service-native data contracts. Block guest storage
             remains the existing platform role. Dataset authority/state retain the actual
             consuming tier; providers may be local, shared or external, so these are optional
@@ -233,7 +233,7 @@ package HomelabCapabilityArchitecture {
         dependency <'HL-RELEASE-PUBLICATION'> 'Accepted artifacts' from Release to Publication;
         dependency <'HL-RELEASE-REGISTRY'> 'Retained immutable artifact identity' from Release to Registry;
         dependency <'HL-RECONCILE-RELEASE'> 'Authorized desired state' from Reconciliation to Release;
-        doc Provenance /* Legacy docs/08-reference/capabilities/10-delivery, tier-1/ansible/roles/
+        doc Provenance /* Legacy docs/reference/capabilities/10-delivery, tier-1/ansible/roles/
             delivery_platform and development_platform distinguish source review, builds,
             verified publication, release authorization and continuous reconciliation.
             A target has one authorized ongoing writer. General CI does not inherit Tier 0
@@ -320,8 +320,8 @@ package HomelabCapabilityArchitecture {
             Inventory documentation consumes tier-owned records; it neither discovers an
             accepted live topology by inference nor replaces the inputs/state needed to
             bootstrap its own platform. Querying inventory grants no infrastructure authority.
-            Source: docs/08-reference/capabilities/11-operations/README.md, operator interfaces;
-            docs/08-reference/capabilities/03-reference-platform.md, placement/ownership; tier-0/ansible/
+            Source: docs/reference/capabilities/11-operations/README.md, operator interfaces;
+            docs/reference/capabilities/03-reference-platform.md, placement/ownership; tier-0/ansible/
             roles/control_applications/tasks/main.yml. The selected reference is Tier 0-owned.
             Installed records, reconciliation and access/recovery acceptance remain unverified. */
     }
@@ -356,7 +356,7 @@ package HomelabCapabilityArchitecture {
         flow <'HL-EVIDENCE-CHECKPOINT-HANDOFF'> 'Protected checkpoint recovery copy'
             from 'Protected logging'.acceptedCheckpoints.checkpoints
             to Recovery.checkpoints.checkpoints;
-        doc Provenance /* Legacy docs/08-reference/capabilities/11-operations, tier-0/ansible/roles/
+        doc Provenance /* Legacy docs/reference/capabilities/11-operations, tier-0/ansible/roles/
             syslog_ng, infrastructure_monitoring and logging_backup provide the source owners.
             Producers may submit evidence without administering originals; analytics consumes
             approved copies. Independent detection and recovery must remain available when the
@@ -386,7 +386,7 @@ package HomelabCapabilityArchitecture {
     allocation <'HL-ALLOC-HEALTH-INDEPENDENT-RUNTIME'> allocate
         HomelabLogicalArchitecture::context.homelab.'Operations and recovery'.'Independent health'
         to HomelabLogicalArchitecture::context.homelab.'Operations and recovery'.'Independent health'.execution;
-    doc RuntimeSelection /* Source-backed selected responsibility/placement from docs/08-reference/
+    doc RuntimeSelection /* Source-backed selected responsibility/placement from docs/reference/
         capabilities/03-reference-platform.md and its hosting/identity/cryptography/operations
         owners. Only IdP, Inventory and Secrets above are allocated to Control KaaS. Directory
         and infrastructure issuer retain dedicated VM execution, and logging/health remain
@@ -398,4 +398,109 @@ package HomelabCapabilityArchitecture {
         across the Stage 08 normal Services KaaS reference and the dedicated VM alternative.
         Tier-local collection, Tier 0 originals and independent diagnostics remain outside
         both placement options. Runtime acceptance, retention and failure results remain site evidence. */
+}
+
+package HomelabCloudArchitecture {
+    private import HomelabLogicalArchitecture::*;
+    doc /* Provider responsibilities for the single Homelab system. These groups reference
+        the roles in their owning tiers. Their members can support several responsibilities.
+        Service classification depends on what the consumer can control at a specific
+        interface. See docs/engineering/methodology.md#cloud-reference-architecture. */
+
+    part <'HL-CLOUD-PROVIDER'> 'Provider responsibilities' {
+        ref part operatedSystem : Homelab = context.homelab;
+        part <'HL-CLOUD-APPLICATIONS'> 'Application services' {
+            ref part applications : ApplicationService = operatedSystem.Applications;
+            ref part publication : PublicEdgeService = operatedSystem.'Public edge';
+        }
+        part <'HL-CLOUD-SERVICES'> 'Platform services' {
+            part <'HL-CLOUD-SUPPLY'> 'Software supply' {
+                ref part intake : SoftwareIntake = operatedSystem.'Software Intake';
+                ref part delivery : DeliveryService = operatedSystem.'Software Delivery';
+                doc /* Controlled acquisition and publication cross ownership boundaries.
+                    Existing commissioned services retain their independent operating paths. */
+            }
+            ref part identity : IdentityService = operatedSystem.Identity;
+            ref part trust : TrustService = operatedSystem.Trust;
+            part <'HL-CLOUD-EXECUTION'> 'Workload execution' {
+                ref part lab : KubernetesService = operatedSystem.'Lab KaaS';
+                ref part services : KubernetesService = operatedSystem.'Services KaaS';
+                ref part control : KubernetesService = operatedSystem.'Control KaaS';
+                doc /* Three Kubernetes service roles with separate authority. Each consumes
+                    virtual execution. A node's container runtime is a narrower product choice. */
+            }
+        }
+        part <'HL-CLOUD-INFRASTRUCTURE'> 'Cloud infrastructure' {
+            ref part resources : SharedPlatformService = operatedSystem.'Shared platform';
+            ref part equipment : HardwarePlatform = operatedSystem.Hardware;
+            doc /* Tier 0 retains control of pooled resources. The equipment supplies physical
+                backing. Facilities and provider-specific site assignments remain open. */
+        }
+        part <'HL-CLOUD-MANAGEMENT'> 'Cloud service management' {
+            ref part commissioningHost : ManagementComputer = BootstrapLogicalArchitecture::execution.host;
+            ref part infrastructureControl : PlatformLogicalArchitecture::InfrastructureControl =
+                operatedSystem.'Shared platform'.Control;
+            ref part operations : OperationsService = operatedSystem.'Operations and recovery';
+            doc /* Bootstrap enables commissioning and recovery. Configuration, lifecycle
+                admission and restoration stay with the accountable owners. Ordinary operation
+                does not depend on a live bootstrap workstation. Metering remains unqualified. */
+        }
+    }
+
+    dependency <'HL-CLOUD-APPLICATION-LAYER'> from 'Provider responsibilities'::'Application services'
+        to HomelabCloudReference::'NIST cloud reference'::'Service layer';
+    dependency <'HL-CLOUD-PLATFORM-LAYER'> from 'Provider responsibilities'::'Platform services'
+        to HomelabCloudReference::'NIST cloud reference'::'Service layer';
+    dependency <'HL-CLOUD-RESOURCES'> from 'Provider responsibilities'::'Cloud infrastructure'::resources
+        to HomelabCloudReference::'NIST cloud reference'::'Resource abstraction and control layer';
+    dependency <'HL-CLOUD-EQUIPMENT'> from 'Provider responsibilities'::'Cloud infrastructure'::equipment
+        to HomelabCloudReference::'NIST cloud reference'::'Physical resource layer';
+    dependency <'HL-CLOUD-MANAGEMENT-ROLE'> from 'Provider responsibilities'::'Cloud service management'
+        to HomelabCloudReference::'NIST cloud reference'::'Cloud service management';
+    dependency <'HL-CLOUD-BOOTSTRAP'> from 'Provider responsibilities'::'Cloud service management'
+        to BootstrapLogicalArchitecture::execution;
+    dependency <'HL-CLOUD-DELEGATION'> from 'Provider responsibilities'::'Cloud service management'
+        to PlatformLogicalArchitecture::'Delegated provisioning';
+    dependency <'HL-CLOUD-CONFIGURATION'> from 'Provider responsibilities'::'Cloud service management'
+        to HomelabSystemSpecification::changeAuthority;
+    dependency <'HL-CLOUD-RESTORATION'> from 'Provider responsibilities'::'Cloud service management'
+        to HomelabRecoveryRequirements::failureRestoration;
+
+    concern <'HL-CLOUD-SECURITY'> 'Security across tiers' : SYSMOD::ExtendedConcern {
+        subject system : Homelab = context.homelab;
+        stakeholder operator = HomelabConcept::owner;
+        frame HomelabConcept::operationalNeeds;
+        doc /* Review attachment, network admission, resource authorization, change authority
+            and independently retained recovery inputs throughout the provider. Exercise
+            both allowed and denied operations under the relevant owner's control. */
+    }
+    concern <'HL-CLOUD-PRIVACY'> 'Privacy across tiers' : SYSMOD::ExtendedConcern {
+        subject system : Homelab = context.homelab;
+        stakeholder operator = HomelabConcept::owner;
+        stakeholder user = context.Clients;
+        frame HomelabConcept::operationalNeeds;
+        doc /* Review the purpose, recipients, access and retention of identity and activity
+            data across services, operational records and backups. Protected logging is an
+            input to review. Site data scope and stakeholder decisions remain open. */
+    }
+    dependency <'HL-CLOUD-SECURITY-BASIS'> from 'Security across tiers'
+        to HomelabCloudReference::'NIST cloud reference'::Security;
+    dependency <'HL-CLOUD-PRIVACY-BASIS'> from 'Privacy across tiers'
+        to HomelabCloudReference::'NIST cloud reference'::Privacy;
+    dependency <'HL-CLOUD-ACCESS'> from 'Security across tiers' to HomelabServiceAccess::serviceAccessBoundary;
+    dependency <'HL-CLOUD-ADMISSION'> from 'Security across tiers' to HomelabNetworkPolicy::networkAdmission;
+    dependency <'HL-CLOUD-CHANGE'> from 'Security across tiers' to HomelabSystemSpecification::changeAuthority;
+    dependency <'HL-CLOUD-LOGGING'> from 'Privacy across tiers'
+        to Homelab::'Operations and recovery'::'Protected logging';
+    dependency <'HL-CLOUD-PERSONAL-DATA'> from 'Privacy across tiers' to HomelabServiceAccess::accessPublishedService;
+    dependency <'HL-CLOUD-INTAKE-SCENARIO'> 'Update acquisition'
+        from Homelab::'Software Intake' to HomelabSystemSpecification::maintainSoftware;
+    dependency <'HL-CLOUD-SECURE-BOOTSTRAP'> 'Protected access'
+        from BootstrapLogicalArchitecture::execution to 'Security across tiers';
+    dependency <'HL-CLOUD-BOOTSTRAP-ACCESS'> from 'Security across tiers'
+        to BootstrapRequirements::qualifiedBootstrapAccess;
+    dependency <'HL-CLOUD-SECURE-DELEGATION'> 'Scoped authority'
+        from PlatformLogicalArchitecture::'Delegated provisioning' to 'Security across tiers';
+    dependency <'HL-CLOUD-RECORDS'> 'Activity records'
+        from Homelab::'Operations and recovery' to 'Privacy across tiers';
 }

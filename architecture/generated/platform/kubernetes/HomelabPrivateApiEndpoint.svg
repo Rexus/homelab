@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1690 560" role="img" aria-labelledby="title" data-view-id="private-kubernetes-api-endpoint">
 <title id="title">Private Control Kubernetes API Endpoint</title>
-<metadata>renderer=skyview-svg-12; source-sha256=c781dd617676ae73609dfaa10dc59fced086da07373ee69964d98120617ff85a; view-sha256=baf1c8f11c2fa9703be03b4a86fb5c307fd5ba9358a6677512b7ba03bd41efdd</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=f484de15f3a77c06a51acf53c8a1958b3154b41aa1996e89a2a0ec862e4d53e2; view-sha256=baf1c8f11c2fa9703be03b4a86fb5c307fd5ba9358a6677512b7ba03bd41efdd</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

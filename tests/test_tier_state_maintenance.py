@@ -63,7 +63,7 @@ elif command[:2]==['state','show']:
     print('vm_id = '+(marker.read_text().split('/')[-1] if marker.exists() else '611'))
 ''')
         terraform.chmod(0o755)
-        guide = (UPSTREAM / 'docs/05-operations/06-resilience/recovery/terraform-import.md').read_text()
+        guide = (UPSTREAM / 'docs/operations/06-resilience/recovery/terraform-import.md').read_text()
         blocks = re.findall(r'```bash\n(.*?)```', guide, re.S)
         self.blocks = blocks
         self.shell = blocks[0]

@@ -13,12 +13,12 @@ from tier_repo_test_support import TierRepositoryTestCase, UPSTREAM
 
 class HSMEndpoint(TierRepositoryTestCase):
     def test_design_separates_native_remoting_api_and_external_endpoint_scaffold(self):
-        design = (UPSTREAM / "docs/08-reference/capabilities/08-cryptography/04-usb-hsm.md").read_text()
+        design = (UPSTREAM / "docs/reference/capabilities/08-cryptography/04-usb-hsm.md").read_text()
         for phrase in ("E1: Client failover", "E2: Private VIP", "E3: Private VIP and proxies",
                        "p11-kit", "restricted SSH", "YubiHSM 2", "PicoHSM", "public-key fingerprints",
                        "Vault starts with Shamir", "does not make backups interchangeable", "No implicit product migration"):
             self.assertIn(phrase, design)
-        deployment = (UPSTREAM / "docs/03-deployment/stage-02-trust/step-1b-usb-hsm.md").read_text()
+        deployment = (UPSTREAM / "docs/deployment/stage-02-trust/step-1b-usb-hsm.md").read_text()
         self.assertIn("scripts/deploy.sh hsm", deployment)
         self.assertIn("pkcs11-remoting.md", deployment)
         remoting = yaml.safe_load((UPSTREAM / "tier-0/ansible/roles/hsm_remote/defaults/main.yml").read_text())
@@ -28,7 +28,7 @@ class HSMEndpoint(TierRepositoryTestCase):
         listener = (UPSTREAM / "tier-0/ansible/roles/hsm_remote/templates/sshd_config.j2").read_text()
         for boundary in ("ForceCommand", "DisableForwarding yes", "PasswordAuthentication no", "PermitTTY no"):
             self.assertIn(boundary, listener)
-        single = (UPSTREAM / "docs/03-deployment/stage-02-trust/step-1d-single-usb.md").read_text()
+        single = (UPSTREAM / "docs/deployment/stage-02-trust/step-1d-single-usb.md").read_text()
         self.assertIn("hsm-issuer.yml", single)
         self.assertIn("hsm-token.yml", single)
         self.assertIn("do not bring offline root custody online", single)

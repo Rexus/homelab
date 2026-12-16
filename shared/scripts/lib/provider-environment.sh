@@ -3,7 +3,7 @@
 # Shared by deploy.sh and the native Terraform recovery procedure.
 # Set env_file_path, then call load_env_file, map_provider_env and check_provider_env.
 # Parse literal dotenv values without evaluating shell commands or printing secrets.
-# Guide: docs/05-operations/06-resilience/recovery/terraform-import.md
+# Guide: docs/operations/06-resilience/recovery/terraform-import.md
 
 load_env_file() {
   if [[ -z "$env_file_path" ]]; then

@@ -1,6 +1,6 @@
 # Copy to ansible/group_vars/issuer.yml; pass with --ansible-vars.
-# Input contract and production bundle: docs/08-reference/openxpki.md
-# Service DNS: docs/02-conventions/service-dns.md
+# Input contract and production bundle: docs/reference/openxpki.md
+# Service DNS: docs/conventions/service-dns.md
 openxpki_deployment_id: infrastructure-ca-1
 openxpki_data_mount: /srv/openxpki
 # Stable identity of the dedicated scsi1 disk in the ca-1 Terraform inputs.

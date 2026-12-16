@@ -10,8 +10,8 @@ from test_tier_deployment_navigation import links
 
 
 def area(root, name):
-    primary = {"architecture": "08-reference/capabilities", "deployment": "03-deployment",
-               "operations": "05-operations"}
+    primary = {"architecture": "reference/capabilities", "deployment": "deployment",
+               "operations": "operations"}
     if (root / primary[name]).is_dir():
         return root / primary[name]
     matches = list(root.glob(f"[0-9][0-9]-{name}"))
@@ -27,7 +27,7 @@ class CapabilityNavigation(TierRepositoryTestCase):
     def test_operations_has_one_compact_route_per_operating_domain(self):
         self.generate()
         for root in (UPSTREAM / "docs", self.root / "verify-architecture/docs/auto-docs"):
-            operations = root / "05-operations"
+            operations = root / "operations"
             chapters = sorted(path for path in operations.iterdir() if re.match(r"^[0-9]{2}-", path.name))
             self.assertEqual([int(path.name[:2]) for path in chapters], list(range(1, 7)))
             destinations = {link.target for link in links(operations / "README.md")}
@@ -37,18 +37,22 @@ class CapabilityNavigation(TierRepositoryTestCase):
                 entry = path / "README.md" if path.is_dir() else path
                 self.assertIn(entry.resolve(), destinations)
 
-    def test_main_documentation_folders_follow_reading_order(self):
-        expected = ["02-conventions", "03-deployment", "04-development",
-                    "05-operations", "06-paths", "07-decisions", "08-reference", "engineering"]
-        self.assertEqual(sorted(path.name for path in (UPSTREAM / "docs").iterdir() if path.is_dir()),
-                         expected)
-        self.assertTrue((UPSTREAM / "docs/08-reference/capabilities/README.md").is_file())
+    def test_main_documentation_folders_use_topic_names_and_index_gives_reading_order(self):
+        expected = ["conventions", "deployment", "development",
+                    "operations", "paths", "decisions", "reference", "engineering"]
+        docs = UPSTREAM / "docs"
+        self.assertCountEqual([path.name for path in docs.iterdir() if path.is_dir()], expected)
+        index = (docs / "README.md").read_text(encoding="utf-8")
+        table = index.partition("\n## ")[0]
+        self.assertEqual(re.findall(r"\]\(([a-z-]+)/README\.md\)", table), expected[:-1])
+        self.assertIn("](engineering/conventions.md)", index)
+        self.assertTrue((UPSTREAM / "docs/reference/capabilities/README.md").is_file())
         self.assertFalse((UPSTREAM / "docs/01-architecture").exists())
 
     def test_capability_journeys_in_source_and_generated_manual(self):
         self.generate()
         for root in (UPSTREAM / "docs", self.root / "verify-architecture/docs/auto-docs"):
-            index = root / "06-paths/capabilities.md"
+            index = root / "paths/capabilities.md"
             content = index.read_text(encoding="utf-8")
             rows = [line for line in content.splitlines() if line.startswith("| ")][2:]
             self.assertEqual(len(rows), 10)
@@ -60,12 +64,12 @@ class CapabilityNavigation(TierRepositoryTestCase):
             stages = area(root, "deployment")
             for stage in stages.glob("stage-*/README.md"):
                 text = stage.read_text(encoding="utf-8")
-                self.assertRegex(text, r"\]\([^)]*08-reference/capabilities/[^)]*\)", str(stage))
+                self.assertRegex(text, r"\]\([^)]*reference/capabilities/[^)]*\)", str(stage))
                 self.assertRegex(text, r"\]\([^)]*operations/[^)]*\)", str(stage))
 
             design = (area(root, "architecture") / "README.md").read_text(encoding="utf-8")
             operations = (area(root, "operations") / "README.md").read_text(encoding="utf-8")
-            support = (root / "08-reference/implementation-support.md").read_text(encoding="utf-8")
+            support = (root / "reference/implementation-support.md").read_text(encoding="utf-8")
             names = ("Software intake", "Cryptographic trust", "Protected logging", "Kubernetes",
                      "Identity", "Secrets", "Delivery", "Observability", "Development platform",
                      "Lab environments")
@@ -77,7 +81,7 @@ class CapabilityNavigation(TierRepositoryTestCase):
     def test_each_deployment_capability_connects_its_design_and_operations(self):
         self.generate()
         for root in (UPSTREAM / "docs", self.root / "verify-architecture/docs/auto-docs"):
-            index = root / "06-paths/capabilities.md"
+            index = root / "paths/capabilities.md"
             rows = [line for line in index.read_text(encoding="utf-8").splitlines()
                     if line.startswith("| ")][2:]
             stages = {}

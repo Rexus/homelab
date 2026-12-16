@@ -15,8 +15,10 @@ HERE = Path(__file__).resolve().parent
 CONFIGURATION = "ThreeHostBaseline::configuration"
 SYSTEM = "HomelabLogicalArchitecture::context::homelab"
 CACHE_REFERENCE = "SoftwareIntakeProductArchitecture::referenceExample"
+CACHE_COUNT = "SoftwareIntakeProductArchitecture::CacheService::memberCount"
+SERVICE_COUNT = "HomelabRecoveryRequirements::VmBackedService::memberCount"
 PUBLICATION_REFERENCE = "SoftwareIntakeProductArchitecture::'Verified publication reference'"
-BOOTSTRAP_REFERENCE = "HomelabFoundationReference::'Bootstrap execution host realization'"
+BOOTSTRAP_REFERENCE = "BootstrapProductArchitecture::'Bootstrap execution host realization'"
 CONTROL_DATABASES = {
     "identityDatabase": SYSTEM + "::Identity::'Identity provider'::database",
     "inventoryDatabase": SYSTEM + "::'Operations and recovery'::Inventory::database",
@@ -68,6 +70,7 @@ def queries(configuration=CONFIGURATION, placements=True):
             collections[name] = {"owner": "ControlServicesProductArchitecture::" + name, "feature": "members"}
         values["postgresMemberCount"] = "ThreeHostBaseline::postgresMemberCount"
         collections["cache"] = {"owner": CACHE_REFERENCE, "feature": "members",
+                                "countRefinement": {"base": SERVICE_COUNT, "refined": CACHE_COUNT},
                                 "sharedDefinition": "SoftwareIntakeProductArchitecture::VirtualCacheGuest"}
         values["cache.fullClone"] = "PlatformProductArchitecture::TemplateDerivedLinuxGuest::fullClone"
         values["cache.memberCount"] = CACHE_REFERENCE + "::memberCount"
@@ -119,8 +122,29 @@ def obligations(inspection=None, configuration=CONFIGURATION):
             f"{CACHE_REFERENCE}.requireVmRedundancy and "
             f"HomelabRecoveryRequirements::VmDeploymentAllowed({CACHE_REFERENCE}.memberCount, "
             f"{CACHE_REFERENCE}.requireVmRedundancy)")
+        # Check the inherited Platform settings in each selected service context.
+        counts = {"cache": f"{CACHE_REFERENCE}.memberCount"}
+        counts.update({role: f"{configuration}.{role}.controlPlaneMemberCount"
+                       for role in ("control", "lab", "services")})
+        for key, rule in {
+            "cache": f"{CACHE_REFERENCE}.'Keep Separate'",
+            "control": "ControlKaasTalosReference::'Signed Control starter example'.voterSeparation",
+            "lab": "TalosKaasMemberRealization::'Lab Talos reference runtime'.voterSeparation",
+            "services": "TalosKaasMemberRealization::'Services Talos reference runtime'.voterSeparation",
+            "directory": "IdentityProductArchitecture::'Identity deployment reference'.'Directory separation'",
+            "api": "HomelabPrivateApiEndpoint::'Private Control API reference'.'Private API gateway separation'",
+            "edge": "HomelabAccessProductArchitecture::'Public edge reference'.'Public edge separation'",
+        }.items():
+            count = counts.get(key, f"{rule}.resourceCount")
+            result[key + "HostSeparation"] = (
+                f"ProxmoxHaBehavior::SeparateGroupFits({count}, {configuration}.hostCount) and "
+                f"ProxmoxHaBehavior::RequiredGroupSettings({rule}.enrollmentRequired, "
+                f"{rule}.requestedState, {rule}.enabled, {rule}.affinity)")
     for role in ("lab", "services", "control"):
         subject = configuration + "." + role
+        result[role + "VoterSeparation"] = "PlatformConfiguration::SeparateVmPlacement(" + ", ".join(
+            (configuration + ".hostCount", subject + ".controlPlaneMemberCount",
+             subject + ".controlPlaneMembersByHost")) + ")"
         result[role + "QuorumPlacement"] = "PlatformConfiguration::EvaluateQuorumPlacement(" + ", ".join(
             (configuration + ".hostCount", subject + ".controlPlaneMemberCount", subject + ".quorum",
              subject + ".controlPlaneMembersByHost")) + ")"
@@ -146,11 +170,51 @@ def obligations(inspection=None, configuration=CONFIGURATION):
     return result, sorted(pending)
 
 
-def check_cache_network_bindings(bindings, keyed):
-    """Follow the selected pair's declared OS address and keepalived bindings by native identity."""
-    def path(features):
-        return tuple(item.get("id") or item["name"] for item in features)
+def path(features):
+    return tuple(item.get("id") or item["name"] for item in features)
 
+
+def check_protected_groups(inspection):
+    """Follow each rule back to Platform and each population to the owning consumer."""
+    groups = inspection["protectedGroups"]
+    provider = "HL-PROXMOX-PROTECTED-GROUPS"
+    require(groups.get(provider, {}).get("composite") and
+            groups[provider]["owner"] == "PlatformProductArchitecture::ProxmoxVirtualization",
+            "Proxmox must own the protected VM groups")
+    talos = "TalosKaasMemberRealization::TalosClusterRuntime::"
+    bound = {
+        "HL-CACHE-HA-RULE": ("HL-CACHE-MEMBERS", CACHE_COUNT),
+        "HL-TALOS-VOTER-HA-RULE": ("HL-TALOS-KAAS-CONTROL-PLANES", talos + "controlPlaneCount"),
+    }
+    # Each named example owns one VM function except the dedicated observability
+    # profile, which has three independently protected roles in the same context.
+    by_role = {f"HL-{role}-HA-RULE": f"HL-OBS-VM-{role}-" for role in ("OTEL", "METRIC", "SEARCH")}
+    named = {"HL-CONTROL-VOTER-HA-RULE", "HL-IDM-HA-RULE", "HL-API-HA-RULE", "HL-EDGE-HA-RULE", *by_role}
+    require(set(groups) == {provider, *bound, *named}, "Missing or unreviewed protected VM group")
+    for key in sorted(set(groups) - {provider}):
+        record = groups[key]
+        source = talos + "execution" if key == "HL-TALOS-VOTER-HA-RULE" else "HL-PRODUCT-PROXMOX"
+        require(not record["composite"] and [path(p) for p in record["providers"]] == [(source, provider)],
+                f"{key} must reference a Platform-owned rule")
+        if key in named:
+            ids = [row["id"] for row in record.get("members", [])]
+            expected_guests = [guest for guest in record.get("guests", []) if guest.startswith(by_role.get(key, ""))]
+            require(ids and sorted(ids) == expected_guests and record.get("count") == [len(ids)]
+                    and len(ids) == len(set(ids)),
+                    f"{key} requires the entire named VM group")
+            continue
+        rule = "ProxmoxHaBehavior::KeepSeparateRule::"
+        members, count = bound[key]
+        expected = {(rule + "resources",): (members,), (rule + "resourceCount",): (count,)}
+        actual = [(source[1:], path(b["target"])) for b in inspection["bindings"]
+                  if (source := path(b["source"]))[0] == key]
+        require(len(actual) == len(expected) and dict(actual) == expected,
+                f"{key} must bind the entire service collection and count")
+    return sorted(set(groups) - {provider})
+
+
+def check_cache_bindings(bindings, keyed):
+    """Follow the selected deployment's guest network bindings."""
     for member, name in keyed.items():
         slot = member.removeprefix("HL-PRODUCT-CACHE-")
         expected = {
@@ -176,13 +240,20 @@ def placement_consistency(inspection):
     require(collections["storage"]["ordered"], "Storage host slots must have native ordered semantics")
     require(len(physical) == parameter(inspection, "hostCount"), "Physical membership/count mismatch")
     require(len(members["runtime"]) == len(physical), "Runtime/physical membership mismatch")
+    require(collections["cache"].get("countRefinement") == [CACHE_COUNT, SERVICE_COUNT]
+            and collections["cache"]["multiplicityUpperBoundReferences"] == [CACHE_COUNT],
+            "Cache membership must use the inherited VM service count")
     require(len(members["cache"]) == parameter(inspection, "cache.memberCount"),
             "Cache membership/count mismatch")
     cache_ids = [member["id"] for member in collections["cache"]["members"]]
     keyed = {item["id"]: item["name"] for item in collections["cache"]["members"]}
     require(keyed == {f"HL-PRODUCT-CACHE-{index}": f"{CACHE_REFERENCE}::'cache-{index}'"
                       for index in (1, 2)}, "Cache reference keys or IDs differ from the selected pair")
-    check_cache_network_bindings(inspection["bindings"], keyed)
+    group_ids = check_protected_groups(inspection)
+    check_cache_bindings(inspection["bindings"], keyed)
+    require("ProxmoxHaBehavior::KeepSeparateRule::resourceCount" in
+            inspection["multiplicities"]["haResources"]["upperBoundReferences"],
+            "Keep Separate rule membership must follow the selected count")
     shared = collections["cache"]["sharedFeatures"]
     require(set(inspection["guestProfile"]) == {"cache", "publication"}, "Missing managed Linux consumer")
     mode = inspection["parameters"]["cache.fullClone"]
@@ -190,7 +261,7 @@ def placement_consistency(inspection):
             and mode["values"][0] is True,
             "Every selected template-derived Linux guest must inherit the full-clone selection")
     count_features = {"physical": "ServerEquipmentGroup::hostCount", "runtime": "ProxmoxVirtualization::hostCount",
-                      "cache": "VmBackedService::memberCount",
+                      "cache": "CacheService::memberCount",
                       "storage": "CephReplicatedBlockService::storageHostCount", "monitors": "CephReplicatedBlockService::monitorCount",
                       **{role: "KubernetesService::controlPlaneMemberCount" for role in ("lab", "services", "control")}}
     for role in CONTROL_DATABASES:
@@ -221,6 +292,9 @@ def placement_consistency(inspection):
     runtime = {member: destination(member, "runtime", "physical")
                for member in members["runtime"]}
     require(len(set(runtime.values())) == len(physical), "Runtime allocations are not one per physical host")
+    cache_hosts = {key: runtime[destination(member, "cache", "runtime")] for key, member in keyed.items()}
+    require(len(set(cache_hosts.values())) == len(cache_hosts),
+            "Cache members share a physical host in the selected initial placement")
     vectors, member_hosts = {}, {}
     for role in ("lab", "services", "control"):
         require(len(members[role]) == parameter(inspection, role + ".controlPlaneMemberCount"),
@@ -261,13 +335,16 @@ def placement_consistency(inspection):
             mapping[member] = member_hosts[target[-1]["name"]]
         require(len(set(mapping.values())) == len(mapping), "Selected stateful members share a physical host: " + role)
         stateful[role] = len(mapping)
-    return {"status": "passed", "scope": "ThreeHostBaseline collections and allocations, cache membership, manual and managed Linux reuse",
+    return {"status": "passed", "scope": "ThreeHostBaseline allocations, cache membership and initial host separation, manual and managed Linux reuse",
             "manualLinuxClone": inspection["manualClone"],
             "managedLinuxReuse": inspection["guestProfile"],
             "cacheMemberIds": sorted(cache_ids),
+            "cacheInitialPhysicalHosts": cache_hosts,
+            "platformGroupReferences": group_ids,
             "cacheSharedFeatures": {key: sorted(fields) for key, fields in shared.items()},
             "collectionSizes": {key: len(value) for key, value in sorted(members.items())},
             "observedVoterVectors": vectors, "observedStorageHostIndices": indices,
+            "cacheCountRefinement": collections["cache"]["countRefinement"],
             "nativeMultiplicityUpperBoundReferences": {role: collections[role]["multiplicityUpperBoundReferences"]
                                                        for role in sorted(count_features)},
             "statefulHostSeparatedMemberCounts": stateful,
@@ -334,7 +411,12 @@ def assess_selected(args, *, part_owners=()):
         request = {"files": files, **queries(configuration, placements), "nativeObligations": {
             name: {"expression": expression, "requires": [optional[name]] if name in optional else []}
             for name, expression in expressions.items()}}
-        request["multiplicities"] = getattr(args, "multiplicity_queries", {}) or {}
+        request["multiplicities"] = dict(getattr(args, "multiplicity_queries", {}) or {})
+        if placements:
+            request["groupType"] = "ProxmoxHaBehavior::KeepSeparateRule"
+            request["vmType"] = "PlatformProductArchitecture::ProxmoxVm"
+            request["multiplicities"]["haResources"] = {
+                "owner": "ProxmoxHaBehavior::KeepSeparateRule", "feature": "resources"}
         if part_owners:
             request["partOwners"] = sorted(part_owners)
         (work / "request.json").write_text(json.dumps(request, indent=2) + "\n")

@@ -1,5 +1,5 @@
 # Review architecture impact from the upstream kit checkout:
-# Model: architecture/model/software-intake/SoftwareIntakeProductArchitecture.sysml
+# Model: architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml
 locals {
   effective_default_platform_node_name = try(coalesce(
     var.default_platform_node_name,
@@ -16,7 +16,7 @@ locals {
 
 # Tier-local modules own inventory and resources; shared supplies platform/image references.
 # The deploy helper loads shared/config/platform.tfvars; local network entries replace shared ones.
-# Input ownership and precedence: docs/08-reference/platform-inputs.md
+# Input ownership and precedence: docs/reference/platform-inputs.md
 module "environment" {
   source = "../../modules/environment_guests"
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1300 655" role="img" aria-labelledby="title" data-view-id="logging-and-telemetry">
 <title id="title">Operations | Evidence, telemetry and recovery</title>
-<metadata>renderer=skyview-svg-12; source-sha256=aafce4b77e0cb5c62af82f6763b4aefd69c73c52bf90088a390ae4a34cb2e1f5; view-sha256=8f1af1b88ec57af6b3a027f21120c09ca576cb410d8eadb1fb4209af4cd731e6</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=375a0f387751c9475cfd1a2f6a8fef8d422b960665e8d4dee1dc66c51cc86a5c; view-sha256=8f1af1b88ec57af6b3a027f21120c09ca576cb410d8eadb1fb4209af4cd731e6</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

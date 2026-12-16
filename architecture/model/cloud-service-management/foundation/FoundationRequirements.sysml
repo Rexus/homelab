@@ -1,0 +1,47 @@
+package FoundationRequirements {
+    private import ScalarValues::Boolean;
+    private import ScalarValues::Integer;
+
+    requirement <'HL-REQ-FOUNDATION-HANDOFF'> qualifiedFoundationHandoff : SYSMOD::ExtendedRequirement {
+        subject system : HomelabLogicalArchitecture::Homelab = HomelabLogicalArchitecture::context.homelab;
+        frame HomelabConcept::operationalNeeds;
+        require constraint {
+            doc /* Homelab shall withhold Stage 1 until the operator verifies protected access,
+                records host security and exceptions, and proves bootstrap and recovery access
+                using the selected acquisition route. The tested clone must use the approved
+                Linux template selected in Shared. Require separate successful results for
+                guest restoration and recovery of the original state and writer bindings. */
+        }
+    }
+    dependency <'HL-FOUNDATION-HANDOFF-ORIGIN'> from qualifiedFoundationHandoff
+        to FoundationUseCases::commissionFoundation;
+    dependency <'HL-FOUNDATION-HANDOFF-CRITERIA'> from qualifiedFoundationHandoff
+        to FoundationHandoffAllowed;
+
+    dependency <'HL-FOUNDATION-BOOTSTRAP-CRITERIA'> from qualifiedFoundationHandoff
+        to BootstrapRequirements::qualifiedBootstrapAccess;
+
+    doc HandoffSource /* The Foundation ready checklist in docs/deployment/foundation/README.md
+        governs the handoff to Stage 1. Assess one installation and one acquisition path
+        at a time. Use current results from the responsible operators. Missing, failed,
+        stale or skipped checks cannot supply a positive finding. */
+
+    constraint def <'HL-FOUNDATION-HANDOFF-ALLOWED'> FoundationHandoffAllowed {
+        in attribute protectedAccessVerified : Boolean;
+        in attribute hostSecurityRecorded : Boolean;
+        in attribute bootstrapVerified : Boolean;
+        in attribute offline : Boolean;
+        in attribute connectedSourceVerified : Boolean;
+        in attribute offlineBundleVerified : Boolean;
+        in attribute cloneQualified : Boolean;
+        in attribute testedTemplateId : Integer;
+        in attribute sharedTemplateId : Integer;
+        in attribute guestRestoreVerified : Boolean;
+        in attribute originalStateRecoveryVerified : Boolean;
+        protectedAccessVerified and hostSecurityRecorded and
+            BootstrapRequirements::BootstrapAccessAllowed(
+                bootstrapVerified, offline, connectedSourceVerified, offlineBundleVerified) and
+            cloneQualified and testedTemplateId > 0 and testedTemplateId == sharedTemplateId and
+            guestRestoreVerified and originalStateRecoveryVerified
+    }
+}

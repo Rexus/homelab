@@ -6,6 +6,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -41,6 +42,7 @@ class PublicationTransaction(unittest.TestCase):
         subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
         for relative, content in (
             ("docs/guide.md", "Tracked guide"),
+            ("docs/03-deployment/stage-01/guide.md", "Original route"),
             ("tests/fixtures/example.sysml", "Test fixture outside the model scope"),
         ):
             path = self.root / relative
@@ -51,6 +53,9 @@ class PublicationTransaction(unittest.TestCase):
                         "-c", "user.email=fixture@example.invalid", "-c", "commit.gpgsign=false",
                         "commit", "-qm", "Publication fixture"], cwd=self.root, check=True)
         (self.root / "docs/guide.md").write_text("Working tree guide")
+        (self.root / "docs/03-deployment").rename(self.root / "docs/deployment")
+        (self.root / "docs/deployment/stage-01/guide.md").write_text("Moved guide")
+        (self.root / "docs/deployment/stage-01/notes.md").write_text("Untracked notes")
         (self.root / "private.local").write_text("Untracked fixture")
         self.workflow = load_workflow()
         for relative in self.workflow.REVIEW_READER_FILES:
@@ -66,7 +71,7 @@ class PublicationTransaction(unittest.TestCase):
 
         self.render_source = models / 'HomelabLogicalArchitecture.sysml'
         placement_source = models / 'views/HomelabPlacementViews.sysml'
-        configuration_source = models / 'platform/hosting/PlatformConfiguration.sysml'
+        configuration_source = models / 'cloud-infrastructure/shared-platform/hosting/PlatformConfiguration.sysml'
         view_inputs = {
             view: tuple(self.root / path.relative_to(self.workflow.ROOT) for path in paths)
             for view, paths in self.workflow.VIEW_INPUTS.items()
@@ -206,6 +211,22 @@ class PublicationTransaction(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, r"data-model containment differs.+scoped"):
             self.workflow.verify_membership(misplaced, view)
 
+    def test_republish_repairs_stale_output_and_leaves_current_files_untouched(self):
+        self.publish()
+        output = self.workflow.OUTPUT
+        stable = output / self.workflow.NAMES['foundation-bootstrap-reference']
+        stale = output / self.workflow.NAMES['foundation-bootstrap-guest-realization']
+        expected = stale.read_bytes()
+        os.utime(stable, (1000000000, 1000000000))
+        unchanged = stable.stat().st_mtime_ns
+        stale.write_bytes(b'outdated')
+        self.publish()
+        self.assertEqual(stable.stat().st_mtime_ns, unchanged)
+        self.assertEqual(stale.read_bytes(), expected)
+        with ZipFile(self.bundle) as bundle:
+            for path in (stable, stale):
+                self.assertEqual(bundle.read(path.relative_to(self.root).as_posix()), path.read_bytes())
+
     def test_persistent_source_change_during_render_refuses_all_publication_writes(self):
         changed = b'package ChangedDuringRendering;\n'
         with self.assertRaisesRegex(RuntimeError, 'Native sources changed during rendering'):
@@ -262,6 +283,9 @@ class PublicationTransaction(unittest.TestCase):
             self.assertNotIn("architecture/model/HomelabPlacementViews.sysml", bundle.namelist())
             self.assertNotIn("architecture/model/.HomelabPlacementViews.views.json", bundle.namelist())
             self.assertEqual(bundle.read("docs/guide.md"), b"Working tree guide")
+            self.assertEqual(bundle.read("docs/deployment/stage-01/guide.md"), b"Moved guide")
+            self.assertNotIn("docs/03-deployment/stage-01/guide.md", bundle.namelist())
+            self.assertNotIn("docs/deployment/stage-01/notes.md", bundle.namelist())
             self.assertEqual(bundle.read("architecture/generated/manifest.json"),
                              (self.root / "architecture/generated/manifest.json").read_bytes())
             self.assertNotIn("tests/fixtures/example.sysml", bundle.namelist())

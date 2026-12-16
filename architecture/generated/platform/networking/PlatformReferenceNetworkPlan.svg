@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1250 652" role="img" aria-labelledby="title" data-view-id="platform-reference-network-plan">
 <title id="title">Shared Platform | Reference networks by protection zone</title>
-<metadata>renderer=skyview-svg-12; source-sha256=154bed72d370081160aa8b4c130099ca82c5b25363dafb7287fe24ccc3d08c7b; view-sha256=e5d6c24308a9ac139134863c190280f4a7974de339d3d655e19f8ce4d9dee397</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=ef000b400fd711fe36cfaa21168b9e31c5664d4091e12d3914947d08d3bd00bd; view-sha256=e5d6c24308a9ac139134863c190280f4a7974de339d3d655e19f8ce4d9dee397</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

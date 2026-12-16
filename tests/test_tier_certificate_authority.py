@@ -9,7 +9,7 @@ class CertificateAuthorityContracts(TierRepositoryTestCase):
     def test_design_and_generated_reference_preserve_separate_ca_functions(self):
         self.generate()
         for docs in (UPSTREAM / 'docs', self.root / 'verify-architecture/docs/auto-docs'):
-            design = (docs / '08-reference/capabilities/08-cryptography/01-certificate-authority.md').read_text()
+            design = (docs / 'reference/capabilities/08-cryptography/01-certificate-authority.md').read_text()
             for expected in ('OpenXPKI Community', 'permanent infrastructure issuer',
                              'Enterprise-only', 'acme2certifier', 'DataVault', 'missing signing identity'):
                 self.assertIn(expected, design)
@@ -19,12 +19,12 @@ class CertificateAuthorityContracts(TierRepositoryTestCase):
             self.assertRegex(design, r'(?:block:T0|subgraph T0)\b')
             self.assertIn('Authorized subordinate signing; no network route', design)
             self.assertIn('Vault remains a secret service', design)
-            reference = (docs / '08-reference/capabilities/03-reference-platform.md').read_text()
+            reference = (docs / 'reference/capabilities/03-reference-platform.md').read_text()
             self.assertIn('OpenXPKI Community', reference)
             self.assertIn('08-cryptography/README.md#completed-design', reference)
             self.assertIn('08-cryptography/01-certificate-authority.md#enrollment-and-publication', reference)
             self.assertIn('FreeIPA retains its own identity CA', design)
-            overview = (docs / '08-reference/capabilities/08-cryptography/README.md').read_text()
+            overview = (docs / 'reference/capabilities/08-cryptography/README.md').read_text()
             self.assertIn('Optional application CA', overview)
             self.assertIn('Optional lab CA', overview)
             self.assertIn('do not automatically chain to', overview)
@@ -33,23 +33,23 @@ class CertificateAuthorityContracts(TierRepositoryTestCase):
         self.generate()
         for docs in (UPSTREAM / 'docs', self.root / 'verify-architecture/docs/auto-docs'):
             prefix = '<prefix>' if docs == UPSTREAM / 'docs' else 'verify'
-            issuer = (docs / '03-deployment/stage-02-trust/procedures/issuer.md').read_text()
+            issuer = (docs / 'deployment/stage-02-trust/procedures/issuer.md').read_text()
             for expected in (f'{prefix}-tier-0', 'deployment/openxpki.yml', 'Debian 12', '2028-06-30'):
                 self.assertIn(expected, issuer)
             self.assertIn('(../README.md)', issuer)
-            installation = (docs / '03-deployment/stage-02-trust/README.md').read_text()
+            installation = (docs / 'deployment/stage-02-trust/README.md').read_text()
             for expected in ('template_vm_id', '--plan-only', 'foundation --terraform-only',
                              'extra_disks', 'openxpki_required_state_paths'):
                 self.assertIn(expected, installation)
             self.assertNotIn('bash scripts/deploy.sh openxpki', issuer)
-            identity = (docs / '03-deployment/stage-05-identity/procedures/freeipa.md').read_text()
+            identity = (docs / 'deployment/stage-05-identity/procedures/freeipa.md').read_text()
             for expected in ('## External CA integration gate', 'two-phase install',
                              'ipareplica_setup_ca: true', 'ipaserver_external_ca'):
                 self.assertIn(expected, identity)
-            offline = (docs / '03-deployment/stage-02-trust/procedures/offline-root.md').read_text()
+            offline = (docs / 'deployment/stage-02-trust/procedures/offline-root.md').read_text()
             self.assertIn('Keep `root_ca` empty', offline)
             self.assertIn('clca does not support concurrent writers', offline)
-            operations = (docs / '05-operations/03-cryptography/certificate-authority.md').read_text()
+            operations = (docs / 'operations/03-cryptography/certificate-authority.md').read_text()
             self.assertIn('--playbook maintenance/openxpki.yml', operations)
             self.assertIn('crl_issuance', operations)
             self.assertIn('revoked serial rejected', operations)

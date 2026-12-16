@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1530 756" role="img" aria-labelledby="title" data-view-id="control-basic-platform">
 <title id="title">Control KaaS | Basic platform reference deployment</title>
-<metadata>renderer=skyview-svg-12; source-sha256=a259b8d95cccfd20d47f73c5b2f26201c99eadd7cb4b1e8b5f9399cb1c01cbd3; view-sha256=6c2f0aca58648f192f265e9d126e913dd18987fcfe16d8371f6554b106b56759</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=7a27b7752cbb9ae7eccff51b80e3067bfbeac87b565639ec71c262536889fd26; view-sha256=6c2f0aca58648f192f265e9d126e913dd18987fcfe16d8371f6554b106b56759</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

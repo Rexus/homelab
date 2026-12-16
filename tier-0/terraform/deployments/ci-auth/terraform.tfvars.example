@@ -1,5 +1,5 @@
 # Variable definitions (this repository): terraform/deployments/ci-auth/variables.tf
-# Service DNS: docs/02-conventions/service-dns.md
+# Service DNS: docs/conventions/service-dns.md
 
 # This root configures Vault, not Proxmox. Run from Tier 0 with independently authorized Vault access.
 accept_trusted_ci = false

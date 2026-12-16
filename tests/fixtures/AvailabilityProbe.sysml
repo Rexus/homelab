@@ -14,7 +14,7 @@ package AvailabilityProbe {
         part guestA : VirtualCacheGuest subsets members;
         part :>> members = guestA;
     }
-    part expanded : CacheService {
+    part expanded : SoftwareIntakeProductArchitecture::HostSeparatedCacheService {
         attribute :>> memberCount = 3;
         attribute :>> requireVmRedundancy = true;
         part guestA : VirtualCacheGuest subsets members;
@@ -53,6 +53,17 @@ package AvailabilityProbe {
             (if not MeetsRestorationSla(true, true, true, 0, 301, exampleSla) ? 1048576 else 0) +
             (if not MeetsRestorationSla(true, true, false, 1, 200, exampleSla) ? 2097152 else 0) +
             (if not MeetsRestorationSla(true, false, true, 0, 5, exampleSla) ? 4194304 else 0) +
-            (if not MeetsRestorationSla(true, true, true, -1, 1, exampleSla) ? 8388608 else 0);
+            (if not MeetsRestorationSla(true, true, true, -1, 1, exampleSla) ? 8388608 else 0) +
+            (if ProxmoxHaBehavior::SeparateGroupFits(expanded.memberCount, 3) ? 16777216 else 0) +
+            (if not ProxmoxHaBehavior::SeparateGroupFits(expanded.memberCount, 2) ? 33554432 else 0) +
+            (if not ProxmoxHaBehavior::SeparateGroupFits(standalone.memberCount, 3) ? 67108864 else 0) +
+            (if ProxmoxHaBehavior::resourceRulePlacementQualified(true,
+                referenceExample.'Keep Separate'.affinity, true, false, true) ? 134217728 else 0) +
+            (if not ProxmoxHaBehavior::resourceRulePlacementQualified(true,
+                referenceExample.'Keep Separate'.affinity, true, true, false) ? 268435456 else 0) +
+            (if PlatformConfiguration::OneHostQuorumPlacement(3, 5, 3, (2, 2, 1)) and
+                not PlatformConfiguration::SeparateVmPlacement(3, 5, (2, 2, 1)) ? 536870912 else 0) +
+            (if PlatformConfiguration::SeparateVmPlacement(5, 5, (1, 1, 1, 1, 1)) and
+                not PlatformConfiguration::SeparateVmPlacement(5, 5, (2, 1, 1, 1, 0)) ? 1073741824 else 0);
     }
 }

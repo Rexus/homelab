@@ -43,8 +43,7 @@ class DocumentationGraph(TierRepositoryTestCase):
         documents = {path.resolve() for path in root.rglob("*.md")
                      if "> **Compatibility copy:**" not in path.read_text(encoding="utf-8")}
         assets = {path.resolve() for path in root.rglob("*")
-                  if path.suffix.lower() in (".svg", ".png", ".mmd", ".drawio", ".puml")
-                  and path.as_posix().split("/auto-docs/")[-1] != "conventions/vmid-convention.svg"}
+                  if path.suffix.lower() in (".svg", ".png", ".mmd", ".drawio", ".puml")}
         frontdoors = {path.resolve() for path in frontdoors}
         known = documents | assets | frontdoors
         visited = reachable(known, frontdoors)

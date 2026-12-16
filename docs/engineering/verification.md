@@ -46,9 +46,10 @@ One exercise can supply evidence for both. Keep the two conclusions separate.
 
 | Owner and native cases | Requirement check | Stakeholder decision still open |
 | --- | --- | --- |
-| [Foundation](../../architecture/model/foundation/FoundationVerificationCases.sysml) | `HL-VC-FOUNDATION` checks the preconditions for handing over to Stage 1. | `HL-VAL-FOUNDATION` asks whether the administrator can regain control without the failed execution path. |
-| [Platform](../../architecture/model/platform/PlatformVerificationCases.sysml) | `HL-VC-INDEPENDENT-CLONE` checks disk and source independence for each guest. | `HL-VAL-PLATFORM` asks whether a service owner can use new capacity while existing services and authority boundaries survive a baseline change. |
-| [Software Intake](../../architecture/model/software-intake/SoftwareIntakeVerificationCases.sysml) | `HL-VC-INTAKE-HIT` checks one eligible repeated request. | `HL-VAL-INTAKE` asks whether reuse helps the operator's actual workload on the constrained link. |
+| [Foundation](../../architecture/model/cloud-service-management/foundation/FoundationVerificationCases.sysml) | `HL-VC-FOUNDATION` checks the preconditions for handing over to Stage 1. | `HL-VAL-FOUNDATION` asks whether the administrator can regain control without the failed execution path. |
+| [Bootstrap](../../architecture/model/cloud-service-management/bootstrap/BootstrapVerificationCases.sysml) | `HL-VC-BOOTSTRAP-ACCESS` checks the selected execution host and acquisition route. | Supply the results to `HL-VAL-FOUNDATION` for the same recovery walkthrough. |
+| [Platform](../../architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml) | `HL-VC-INDEPENDENT-CLONE` checks disk and source independence for each guest. | `HL-VAL-PLATFORM` asks whether a service owner can use new capacity while existing services and authority boundaries survive a baseline change. |
+| [Software Intake](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeVerificationCases.sysml) | `HL-VC-INTAKE-HIT` checks one eligible repeated request. | `HL-VAL-INTAKE` asks whether reuse helps the operator's actual workload on the constrained link. |
 
 Each validation case binds its subject and actors, frames the
 [operating need](../../architecture/model/HomelabConcept.sysml) and references the scenario and
@@ -80,40 +81,49 @@ does not restate requirement text or maintain a separate trace inventory.
 | Independent receipt for audit-required Control writes, `HL-REQ-CONTROL-AUDIT-RECEIPT` | [Recovery requirements](../../architecture/model/resilience/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml), `HL-VC-CONTROL-AUDIT-RECEIPT` | Planned; observe the durable state, corresponding independent logging receipt and subsequent client success across host loss, retries and recovery |
 | KaaS host loss, `HL-REQ-KAAS-HOST-LOSS` | [Recovery requirements](../../architecture/model/resilience/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml), `HL-VC-KAAS-HOST-LOSS` | Not executed; placement, endpoints, surviving capacity and numeric timing acceptance remain open |
 | Control/Lab independence, `HL-REQ-CONTROL-LAB-INDEPENDENCE` | [Recovery requirements](../../architecture/model/resilience/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml), `HL-VC-CONTROL-LAB-LOSS` | Not executed; commissioned Control probes and independent startup/recovery inputs remain unqualified |
-| Foundation handoff, `HL-REQ-FOUNDATION-HANDOFF` | [Foundation requirements](../../architecture/model/foundation/FoundationRequirements.sysml) | [HL-VC-FOUNDATION](../../architecture/model/foundation/FoundationVerificationCases.sysml) | [Synthetic decisions](#foundation-handoff) exercise readiness logic. Independent recovery and site handoff remain open. |
-| Independent guest disks, `HL-REQ-INDEPENDENT-CLONE` | [Platform requirements](../../architecture/model/platform/PlatformRequirements.sysml) | [HL-VC-INDEPENDENT-CLONE](../../architecture/model/platform/PlatformVerificationCases.sysml) | Check [each selected guest](#reusable-vm-templates). Disk backing and independence at the site remain open. |
-| Reusable VM templates, `HL-REQ-REUSABLE-TEMPLATES` | [System specification](../../architecture/model/HomelabSystemSpecification.sysml) | [HL-VC-REUSABLE-TEMPLATES](../../architecture/model/change-management/HomelabChangeVerification.sysml) | [Cross-tier checks](#reusable-vm-templates) cover separate steps. Site approval, observed reuse and benefits remain open. |
-| Avoid repeated downloads, `HL-REQ-INTAKE-REUSE` | [Intake requirements](../../architecture/model/software-intake/SoftwareIntakeRequirements.sysml) | [HL-VC-INTAKE-HIT](../../architecture/model/software-intake/SoftwareIntakeVerificationCases.sysml) | [Isolated Squid check](../../tests/test_tier_cache_policy.py) passed for eligible HTTP variants on one member. Site savings remain unmeasured. |
-| Other intake guardrails | [Intake requirements](../../architecture/model/software-intake/SoftwareIntakeRequirements.sysml) | [Intake cases](../../architecture/model/software-intake/SoftwareIntakeVerificationCases.sysml) | Site egress, custody, consumer verification and successful TLS routes need separate evidence. |
+| Foundation handoff, `HL-REQ-FOUNDATION-HANDOFF` | [Foundation requirements](../../architecture/model/cloud-service-management/foundation/FoundationRequirements.sysml) | [HL-VC-FOUNDATION](../../architecture/model/cloud-service-management/foundation/FoundationVerificationCases.sysml) | [Synthetic decisions](#foundation-handoff) exercise readiness logic. Independent recovery and site handoff remain open. |
+| Bootstrap access, `HL-REQ-BOOTSTRAP-ACCESS` | [Bootstrap requirements](../../architecture/model/cloud-service-management/bootstrap/BootstrapRequirements.sysml) | [HL-VC-BOOTSTRAP-ACCESS](../../architecture/model/cloud-service-management/bootstrap/BootstrapVerificationCases.sysml) | The [handoff fixture](#foundation-handoff) checks route selection. Actual host access and recovery remain open. |
+| Independent guest disks, `HL-REQ-INDEPENDENT-CLONE` | [Platform requirements](../../architecture/model/cloud-infrastructure/shared-platform/PlatformRequirements.sysml) | [HL-VC-INDEPENDENT-CLONE](../../architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml) | Check [each selected guest](#reusable-vm-templates). Disk backing and independence at the site remain open. |
+| Reusable VM templates, `HL-REQ-REUSABLE-TEMPLATES` | [System specification](../../architecture/model/HomelabSystemSpecification.sysml) | [HL-VC-REUSABLE-TEMPLATES](../../architecture/model/cloud-service-management/change-management/HomelabChangeVerification.sysml) | [Cross-tier checks](#reusable-vm-templates) cover separate steps. Site approval, observed reuse and benefits remain open. |
+| Avoid repeated downloads, `HL-REQ-INTAKE-REUSE` | [Intake requirements](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeRequirements.sysml) | [HL-VC-INTAKE-HIT](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeVerificationCases.sysml) | [Isolated Squid check](../../tests/test_tier_cache_policy.py) passed for eligible HTTP variants on one member. Site savings remain unmeasured. |
+| Other intake guardrails | [Intake requirements](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeRequirements.sysml) | [Intake cases](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeVerificationCases.sysml) | Site egress, custody, consumer verification and successful TLS routes need separate evidence. |
+| Separate physical hosts, `HL-REQ-VM-HOST-SEPARATION` | [Recovery requirements](../../architecture/model/resilience/HomelabRecoveryRequirements.sysml) | [HL-VC-CACHE-HOST-LOSS](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeVerificationCases.sysml) | Check [initial and observed placement](implementation-binding.md#cache-host-separation). Host-loss, cold service return and restoration against the approved SLA remain untested at the site. |
+| Mandatory VM group protection, `HL-REQ-PLATFORM-VM-PROTECTION` | [Platform requirements](../../architecture/model/cloud-infrastructure/shared-platform/PlatformRequirements.sysml) | [HL-VC-PLATFORM-VM-PROTECTION](../../architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml) | Apply the [same check](implementation-binding.md#platform-vm-protection) per protected function. Site enrollment, effective placement and restoration remain open. |
 
 Site assessments remain **not executed**. Model capture, source inspection and a native
-verification objective do not establish fulfillment. The two satisfaction assertions on
-the [reference pair](../../architecture/model/software-intake/SoftwareIntakeProductArchitecture.sysml)
-describe its design for VM loss and listener identity. Neither is an observed result.
+verification objective do not establish fulfillment. The satisfaction assertions on
+the [reference pair](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml)
+describe its design for VM loss, host separation and listener identity.
 
 ### Foundation handoff
 
 Both [commissioning paths](../../architecture/model/deployment/HomelabDeploymentLifecycle.sysml)
-use the same [readiness decision](../../architecture/model/foundation/FoundationFunctionalArchitecture.sysml).
-The [handoff requirement and predicate](../../architecture/model/foundation/FoundationRequirements.sysml)
+use the same [readiness decision](../../architecture/model/cloud-service-management/foundation/FoundationFunctionalArchitecture.sysml).
+The [handoff requirement and predicate](../../architecture/model/cloud-service-management/foundation/FoundationRequirements.sysml)
 define when the operator must withhold Stage 1.
-Apply the [operator checklist](../03-deployment/foundation/README.md#foundation-ready) for the
+Apply the [operator checklist](../deployment/foundation/README.md#foundation-ready) for the
 selected execution host and acquisition route. Record findings with the current installation
 and source revision. The [native fixture](../../tests/fixtures/FoundationHandoffProbe.sysml)
 checks two successful routes and ten refusals. It supplies synthetic findings. The operator
 still verifies the revision behind the VMID, both restores and each prerequisite at the site.
 The model does not authorize or run a deployment.
 
-For [network commissioning](../../architecture/model/platform/networking/FoundationNetworkCommissioning.sysml)
+For [network commissioning](../../architecture/model/cloud-infrastructure/shared-platform/networking/FoundationNetworkCommissioning.sysml)
 check the selected attachment on every eligible destination. Include a missing trunk or VNet
 and two VNets claiming the same bridge and VLAN across zones as refusal cases.
-For [bootstrap loss](../../architecture/model/foundation/FoundationProductArchitecture.sysml)
-apply the service and protection deadlines to regained control and independent recovery.
+
+The [Bootstrap access criteria](../../architecture/model/cloud-service-management/bootstrap/BootstrapRequirements.sysml)
+apply to the selected host and acquisition route. Foundation uses the same `BootstrapAccessAllowed`
+predicate within its handoff decision. A working connected source cannot qualify an offline bundle.
+Use the [Bootstrap cases](../../architecture/model/cloud-service-management/bootstrap/BootstrapVerificationCases.sysml)
+to check access on either host. Check the source disk and independent full copy only when the
+manual VM is selected. On host loss, apply the service and protection deadlines to regained
+control and independent recovery respectively.
 
 ### Reusable VM templates
 
 For `HL-VC-INDEPENDENT-CLONE`, follow the same request through the capacity writer and
-[guest provisioning](../../architecture/model/platform/PlatformFunctionalArchitecture.sysml).
+[guest provisioning](../../architecture/model/cloud-infrastructure/shared-platform/PlatformFunctionalArchitecture.sysml).
 With an authorized request and unknown copy mode, expect no provider write and no new
 committed revision. If inspection fails after creation, retain the actual state for
 reconciliation and withhold the guest from the consumer. Compare the writer's recorded
@@ -133,7 +143,7 @@ selection. Only the managed profile requires the running agent and enabled chann
 The [negative tests](../../tests/test_selected_configuration_assessment.py) reject a
 bootstrap dependency on later publication, a local clone override, a substituted managed
 source and a copied agent.
-Inspect the [saved Platform view](../03-deployment/foundation/proxmox/templates.md#shared-managed-linux-profile)
+Inspect the [saved Platform view](../deployment/foundation/proxmox/templates.md#shared-managed-linux-profile)
 for the image import, package and channel.
 
 For `HL-VC-REUSABLE-TEMPLATES`, use one approved revision for both consumers on authorized
@@ -172,15 +182,21 @@ A successful plan cannot prove the backing chain.
 | Review path | Evidence required |
 | --- | --- |
 | [VM-loss scenario](../../architecture/model/HomelabSystemSpecification.sysml) → [shared requirement](../../architecture/model/resilience/HomelabRecoveryRequirements.sysml) → [shared case](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml) | Select the function, VM population and redundancy target. Verify continuity through survivors for each one-VM loss. Assess standalone restoration separately. |
-| [Full-clone independence](../../architecture/model/platform/PlatformRequirements.sysml) → [two cache selections](../../architecture/model/software-intake/SoftwareIntakeProductArchitecture.sysml) | Apply [HL-VC-INDEPENDENT-CLONE](../../architecture/model/platform/PlatformVerificationCases.sysml) per key. Compare the effective creation request, retained disk identity and backing chain. Verify independent restart after source withdrawal only on separately authorized isolated capacity. |
-| [Cache member realization](../../architecture/model/software-intake/SoftwareIntakeProductArchitecture.sysml) → [cache case](../../architecture/model/software-intake/SoftwareIntakeVerificationCases.sysml) | Compare exact VM keys, the VIP and member addresses. Test loss of the owner and of a standby separately, followed by recovery, retrieval and independent refusal checks. |
+| [Full-clone independence](../../architecture/model/cloud-infrastructure/shared-platform/PlatformRequirements.sysml) → [two cache selections](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml) | Apply [HL-VC-INDEPENDENT-CLONE](../../architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml) per key. Compare the effective creation request, retained disk identity and backing chain. Verify independent restart after source withdrawal only on separately authorized isolated capacity. |
+| [Cache member realization](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml) → [cache case](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeVerificationCases.sysml) | Compare exact VM keys, the VIP and member addresses. Test loss of the owner and of a standby separately, followed by recovery, retrieval and independent refusal checks. |
 | [Host loss and recovery](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml) | Verify quorum, placement, safe writes and restored protection. Check the residual service margin independently of the degraded host count. |
 | [Three-host baseline](../../architecture/model/configurations/ThreeHostBaseline.sysml) | Apply `checkHostLoss` and `checkRestoration` separately to each host from healthy state. Trace each affected service, OSD backing, remaining capacity, network eligibility and post-rejoin placement. Withdraw HA at two hosts and verify each service's residual margin. |
-| [Every failure and affected service](../05-operations/06-resilience/recovery/README.md#plan-for-every-failure) | Check coverage and authority, the approved SLA revision and both timestamped milestones. Escalate a missed deadline even if later recovery succeeds. |
+| [Every failure and affected service](../operations/06-resilience/recovery/README.md#plan-for-every-failure) | Check coverage and authority, the approved SLA revision and both timestamped milestones. Escalate a missed deadline even if later recovery succeeds. |
 
 The [native fixture](../../tests/fixtures/AvailabilityProbe.sysml) checks standalone,
 reference and expanded populations, invalid selections, host and voter margins and
-synthetic time limits. It includes a late service return, a late repair despite continuity,
+synthetic time limits. Three separated VMs fit three eligible hosts and exceed two.
+A single VM retains the endpoint without an affinity group. The selected negative rule
+rejects co-location. With five voters and a majority of three, a distribution of
+`(2, 2, 1)` preserves quorum on host loss but violates Platform separation. Five distinct
+hosts pass the separation check. The [native placement checks](../../tests/test_selected_configuration_assessment.py)
+also reject shared physical backing, a missing group binding or a consumer-owned copy. The fixture includes
+a late service return, a late repair despite continuity,
 missing evidence and missing SLA. The example seconds apply only to these tests.
 
 Older software-intake assessments belong to the retired model and their original revisions. They
@@ -189,9 +205,9 @@ them with provenance outside the new active model path; do not relabel or aggreg
 
 ### Software Intake during isolation
 
-Start with [the operator decisions](../05-operations/02-software-intake/README.md#operating-without-tier-2)
+Start with [the operator decisions](../operations/02-software-intake/README.md#operating-without-tier-2)
 and record one result per service and path. The [system case](../../architecture/model/resilience/HomelabVerificationCases.sysml)
-requires coverage of every commissioned service. The [intake case](../../architecture/model/software-intake/SoftwareIntakeVerificationCases.sysml)
+requires coverage of every commissioned service. The [intake case](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeVerificationCases.sysml)
 covers the acquisition dependency within that larger claim.
 
 | Subject | Acceptance or refusal evidence | Limit |
@@ -230,7 +246,7 @@ fixture before claiming those stages. Keep the latest attempt with the [review r
 ## Configuration screening
 
 `HL-VC-CONFIGURATION` in the [recovery cases](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml)
-assesses the [reusable configuration predicates](../../architecture/model/platform/hosting/PlatformConfiguration.sysml).
+assesses the [reusable configuration predicates](../../architecture/model/cloud-infrastructure/shared-platform/hosting/PlatformConfiguration.sysml).
 Its native baseline-coverage dependency identifies
 [ThreeHostBaseline](../../architecture/model/configurations/ThreeHostBaseline.sysml). This is an
 analytical configuration assessment with its own subject, not a requirement `verify` claim or a
@@ -276,8 +292,11 @@ python3 scripts/skyview/check_configurations.py --mode examples
 ```
 
 [configuration-cases.json](../../scripts/skyview/configuration-cases.json) supplies 20 separate argument/expected
-outcome vectors; the owning SysML supplies every formula. The checker verifies the launcher,
-standards and adapter pins, uses a fresh official evaluator process per case, and writes
+outcome vectors. The owning SysML supplies every formula. The checker loads the same complete
+model snapshot for each example so the policy can resolve its dependencies on Platform protection
+and Proxmox HA. It checks the number of sources evaluated and rejects a changing snapshot.
+It verifies the launcher, standards and adapter pins, uses a fresh official evaluator process
+per case, and writes
 `.tmp/skyview/configuration-checks/<run>/report.json` with input/model/tool hashes and actual results.
 It rejects unavailable, non-Boolean or unexpected evaluation; a passing report does not validate
 the complete project or fill the baseline's unknown worker/OSD inputs.
@@ -297,9 +316,9 @@ This current regression result remains separate from the selected-baseline asses
 
 ## Scenario coverage
 
-The [published service access case](../../architecture/model/service-access/HomelabServiceAccess.sysml)
+The [published service access case](../../architecture/model/security-and-privacy/service-access/HomelabServiceAccess.sysml)
 covers scoped entry, identity validation and service-local authorization, including refusal. The
-[artifact supply case](../../architecture/model/software-delivery/HomelabArtifactSupply.sysml)
+[artifact supply case](../../architecture/model/platform-services/software-supply/software-delivery/HomelabArtifactSupply.sysml)
 covers scoped publication/pull and retrieval of the same approved artifact identity. Both are
 planned assessments. They select neither a commissioned listener nor a live registry result.
 
@@ -315,42 +334,42 @@ cannot cover by itself. [Reference state backing](../../architecture/generated/r
 locates the Talos, FreeIPA and OpenXPKI runtime and storage scopes named by the case. Site inventory, storage
 and failover evidence remain open. The existing
 bounded-loss logging profile is explicit and cannot establish the zero acknowledged-loss target.
-The [logging contract](../../architecture/model/trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml)
+The [logging contract](../../architecture/model/security-and-privacy/trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml)
 defines a separate durable receipt for the committed terminal outcome. The planned audit case
 correlates it with the original operation and checks recovery of a committed outcome still waiting
 for a receipt. The current logging pipeline has no qualified end-to-end receipt.
 
-The [change scenarios](../../architecture/model/change-management/HomelabChangeUseCases.sysml) connect
+The [change scenarios](../../architecture/model/cloud-service-management/change-management/HomelabChangeUseCases.sysml) connect
 capacity/create/resize, Tier 0 baseline publication, consumer node maintenance and target release
-to the same [native guarded functions](../../architecture/model/change-management/HomelabChangeFunctionalArchitecture.sysml).
-The [change assessments](../../architecture/model/change-management/HomelabChangeVerification.sysml)
+to the same [native guarded functions](../../architecture/model/cloud-service-management/change-management/HomelabChangeFunctionalArchitecture.sysml).
+The [change assessments](../../architecture/model/cloud-service-management/change-management/HomelabChangeVerification.sysml)
 target exact-operation authority, state custody, protected baseline and independent change-state
 recovery. They are planned; no delegated interface or privileged enforcement is qualified here.
 
-The [trust/evidence assessments](../../architecture/model/trust-and-evidence/HomelabTrustAndEvidenceVerification.sysml)
+The [trust/evidence assessments](../../architecture/model/security-and-privacy/trust-and-evidence/HomelabTrustAndEvidenceVerification.sysml)
 cover public-object freshness/retrieval, protected originals versus approved copies, independently
 readable checkpoints, compatible recovery sets and role-specific runtime separation. Their typed
 subjects and contract dependencies do not manufacture a requirement `verify` target or a passing
 result. The bounded-loss logging profile remains an implementation gap against the broader accepted
 Control durability obligation; no partial service/checkpoint result closes whole-platform coverage.
 
-The [Foundation use case](../../architecture/model/foundation/FoundationUseCases.sysml)
+The [Foundation use case](../../architecture/model/cloud-service-management/foundation/FoundationUseCases.sysml)
 covers first commissioning and recovery through connected or offline acquisition.
-Its [assessment](../../architecture/model/foundation/FoundationVerificationCases.sysml)
+Its [assessment](../../architecture/model/cloud-service-management/foundation/FoundationVerificationCases.sysml)
 checks `HL-REQ-FOUNDATION-HANDOFF` for each applicable route. Site evidence and the
 operator's independent recovery assessment remain open.
 
 The [system specification](../../architecture/model/HomelabSystemSpecification.sysml)
 owns `HL-UC-HOST-LOSS`. Its native links identify the host-loss and
 write-durability obligations above. The
-[platform allocations](../../architecture/model/platform/PlatformProductArchitecture.sysml)
-and [Control persistence proposal](../../architecture/model/control-services/ControlServicesProductArchitecture.sysml)
+[platform allocations](../../architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml)
+and [Control persistence proposal](../../architecture/model/application-services/applications/ControlServicesProductArchitecture.sysml)
 identify the design under assessment, not its results. The accepted timing direction permits a few
 minutes of interruption, with no agreed numeric deadline; report measured times without inventing
 a timing pass. PostgreSQL/Vault checks alone cannot close coverage of all commissioned Control data.
 
-[Intake scenarios](../../architecture/model/software-intake/SoftwareIntakeUseCases.sysml) reference
-the bounded HTTP/CONNECT activities in the [functional model](../../architecture/model/software-intake/SoftwareIntakeFunctionalArchitecture.sysml).
+[Intake scenarios](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeUseCases.sysml) reference
+the bounded HTTP/CONNECT activities in the [functional model](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeFunctionalArchitecture.sysml).
 They describe intended branches and expected observations, not executed action performances or a simulation result.
 
 `HL-VC-INTAKE-HIT` verifies `HL-REQ-INTAKE-REUSE`. On 2026-12-13, the source and generated
@@ -385,7 +404,7 @@ client-visible acknowledgment during host loss and recovery.
 
 ### Trust authorization and custody
 
-For `HL-VC-BOOT-INTEGRITY`, follow the [native boot and recovery model](../../architecture/model/platform/hosting/PlatformBootIntegrity.sysml).
+For `HL-VC-BOOT-INTEGRITY`, follow the [native boot and recovery model](../../architecture/model/cloud-infrastructure/shared-platform/hosting/PlatformBootIntegrity.sysml).
 It binds the selected chain and enrolled UEFI trust to a particular machine, relates the optional
 volume and TPM to that same machine, and distinguishes original recovery from replacement. The
 [synthetic SysML fixture](../../tests/fixtures/BootProtectionProbe.sysml) exercises the startup and
@@ -395,7 +414,7 @@ Actual acceptance still requires the installed-disk cold boot, observed firmware
 selected volume behavior, and an isolated restore of the original compatible recovery set.
 
 For `HL-VC-INFRASTRUCTURE-TRUST-CHAIN`, use the
-[infrastructure trust-chain model](../../architecture/model/trust/HomelabInfrastructureTrustChain.sysml)
+[infrastructure trust-chain model](../../architecture/model/platform-services/trust/HomelabInfrastructureTrustChain.sysml)
 to compare the accepted public ceremony output with independently qualified issuer and trust-anchor
 fingerprints and the exact installed leaf observed by the relying party. The publication check runs
 the [synthetic SysML fixture](../../tests/fixtures/InfrastructureTrustChainProbe.sysml) through the
@@ -410,10 +429,10 @@ procedure and exact outcome when exercising these cases. Fixture results cover o
 
 | Scope | Native case | Planned acceptance evidence |
 | --- | --- | --- |
-| Restricted PKCS#11 access | [`HL-VC-HSM-REMOTE-ACCESS`](../../architecture/model/trust/HomelabHsmAccess.sysml) | Qualify the declared endpoint, host pin, token and original key. Observe rejection of a wrong identity or key, and the client's response to an uncertain operation after disconnect. For the selected consumer, measure end-to-end latency and successful rate at the declared load, with session establishment and reuse recorded separately. When alternates are required, observe safe reconnect and surviving capacity under the selected failure. The [vendor figures](../08-reference/yubihsm-performance.md) provide planning context. |
-| Optional signing API | [`HL-VC-USB-SIGNING-API`](../../architecture/model/trust/HomelabUsbHsm.sysml) | For the selected API, observe authorized signing, denial without signature, and audit correlation to the exact caller, key and operation. Qualify state recovery separately from device key custody. |
-| Offline subordinate ceremony | [`HL-VC-OFFLINE-CA-CEREMONY`](../../architecture/model/trust/HomelabOfflineCertificateAuthority.sysml) | Exercise the selected issuer's CSR and approved root, swap issuer/request or returned chain, and observe refusal before installation. Verify the public handoff and independent trust and custody. |
-| Service TLS identity | [`HL-VC-TLS-SERVICE-PEER`](../../architecture/model/service-access/HomelabRuntimeTrust.sysml) | Correlate the issued leaf, active endpoint and peer finding with the same access request and session. Observe refusal for stale or mismatched evidence and for untrusted peers. Verify that pending/refused enrollment supplies no candidate active leaf. |
+| Restricted PKCS#11 access | [`HL-VC-HSM-REMOTE-ACCESS`](../../architecture/model/platform-services/trust/HomelabHsmAccess.sysml) | Qualify the declared endpoint, host pin, token and original key. Observe rejection of a wrong identity or key, and the client's response to an uncertain operation after disconnect. For the selected consumer, measure end-to-end latency and successful rate at the declared load, with session establishment and reuse recorded separately. When alternates are required, observe safe reconnect and surviving capacity under the selected failure. The [vendor figures](../reference/yubihsm-performance.md) provide planning context. |
+| Optional signing API | [`HL-VC-USB-SIGNING-API`](../../architecture/model/platform-services/trust/HomelabUsbHsm.sysml) | For the selected API, observe authorized signing, denial without signature, and audit correlation to the exact caller, key and operation. Qualify state recovery separately from device key custody. |
+| Offline subordinate ceremony | [`HL-VC-OFFLINE-CA-CEREMONY`](../../architecture/model/platform-services/trust/HomelabOfflineCertificateAuthority.sysml) | Exercise the selected issuer's CSR and approved root, swap issuer/request or returned chain, and observe refusal before installation. Verify the public handoff and independent trust and custody. |
+| Service TLS identity | [`HL-VC-TLS-SERVICE-PEER`](../../architecture/model/security-and-privacy/service-access/HomelabRuntimeTrust.sysml) | Correlate the issued leaf, active endpoint and peer finding with the same access request and session. Observe refusal for stale or mismatched evidence and for untrusted peers. Verify that pending/refused enrollment supplies no candidate active leaf. |
 
 The [implementation bindings](implementation-binding.md#initial-bindings) locate configuration,
 operating checks and candidate fixtures. Site acceptance for these cases is planned.
@@ -423,19 +442,19 @@ operating checks and candidate fixtures. Site acceptance for these cases is plan
 The [Transit startup probe](../../tests/fixtures/VaultTransitStartupProbe.sysml) exercises
 synthetic independence, verified provider identity, scoped credentials, provider readiness,
 and completion of the same accepted operation. It is separate from the
-[planned Transit qualification case](../../architecture/model/control-services/VaultTransitUnsealRealization.sysml),
+[planned Transit qualification case](../../architecture/model/platform-services/trust/VaultTransitUnsealRealization.sysml),
 which requires actual provider, original-key recovery and restart evidence for the proposed option.
 
 ### VMID allocation format and observed reservation
 
 The [VMID format probe](../../tests/fixtures/VmidAllocationFormatProbe.sysml) screens synthetic
-guest and template number combinations. The [allocation model](../../architecture/model/change-management/HomelabVmidAllocationReference.sysml)
+guest and template number combinations. The [allocation model](../../architecture/model/cloud-service-management/change-management/HomelabVmidAllocationReference.sysml)
 keeps format separate from booked cluster-wide uniqueness and retained identity. Apply the
 site review and approved cutover case when an existing ID is affected.
 
 ### Proxmox guest recovery and cluster maintenance
 
-The [Proxmox HA boundary](../../architecture/model/resilience/ProxmoxHaBehavior.sysml)
+The [Proxmox HA boundary](../../architecture/model/cloud-infrastructure/shared-platform/hosting/ProxmoxHaBehavior.sysml)
 separates positive fencing, failed-start retry budgets, target eligibility and observed
 protection during maintenance. Publication evaluates the
 [synthetic probe](../../tests/fixtures/ProxmoxHaBoundaryProbe.sysml) and records its result in

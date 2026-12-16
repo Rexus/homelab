@@ -90,6 +90,10 @@ package HomelabSystemSpecification {
             stop acknowledging success rather than silently relaxing protection. Retain
             independent bootstrap, backups and seal inputs. Logical Lab failure alone must
             not prevent Control operation or its independent recovery. */
+        doc SeparatedGuests /* For a VM-backed function claiming redundancy or HA, losing
+            one host removes at most one member. A surviving member provides the agreed
+            function while the lost guest waits for safe restart or repair. Check the
+            service and restoration of its original protection against its own SLA. */
         doc TimingStatus /* Owner accepts a few minutes of automatic failover interruption,
             with zero loss of acknowledged Control writes. Numeric timing bound, service
             inventory, hardware/network/storage qualification and runtime evidence are open. */
@@ -133,7 +137,7 @@ package HomelabSystemSpecification {
                 execution identity and accepted base. An unapproved, expired, changed or replayed
                 proposal shall perform no new write outside that authorization. */
         }
-        doc SourceStatus /* Recovered accepted authority contract: docs/08-reference/capabilities/
+        doc SourceStatus /* Recovered accepted authority contract: docs/reference/capabilities/
             04-hosting/02-provisioning.md and 10-delivery/04-approval-controls.md. An automated
             in-policy decision is allowed; routine capacity needs no separate manual Tier 0 sizing
             approval. Observing the same completed result is not authority for another execution.
