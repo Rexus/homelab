@@ -118,6 +118,10 @@ NAMES = {"system-context": "HomelabSystemContext.svg", "system-overall": "Homela
          "software-intake-use-case-coverage": "software-intake/SoftwareIntakeUseCaseCoverage.svg",
          "runtime-service-trust": "service-access/HomelabRuntimeTrust.svg",
          "shared-platform-providers": "platform/SharedPlatformProviders.svg",
+         "platform-use-case-coverage": "platform/PlatformUseCaseCoverage.svg",
+         "platform-obligations": "platform/PlatformObligations.svg",
+         "platform-guest-provisioning": "platform/PlatformGuestProvisioning.svg",
+         "platform-guest-examples": "platform/PlatformGuestExamples.svg",
          "shared-platform-solution": "platform/SharedPlatformSolution.svg",
          "delegated-provisioning": "platform/DelegatedProvisioning.svg",
          "control-write-coverage": "resilience/HomelabControlWriteCoverage.svg",
@@ -278,6 +282,13 @@ VIEW_INPUTS = {"system-context": (RENDER_SOURCE, CONFIG), "system-overall": (REN
                                          HERE / "HomelabRuntimeTrust.views.json"),
                "shared-platform-providers": (SHARED_PLATFORM_ROOT / "PlatformLogicalArchitecture.sysml",
                                               HERE / "PlatformProviderViews.views.json"),
+               "platform-use-case-coverage": (SHARED_PLATFORM_ROOT / "PlatformUseCases.sysml",
+                                              HERE / "PlatformUseCases.views.json"),
+               "platform-obligations": (SHARED_PLATFORM_ROOT / "PlatformRequirements.sysml",
+                                        HERE / "PlatformRequirements.views.json"),
+               "platform-guest-provisioning": (SHARED_PLATFORM_ROOT / "PlatformFunctionalArchitecture.sysml",
+                                               HERE / "PlatformFunctionalArchitecture.views.json"),
+               "platform-guest-examples": (INTAKE_SOURCE, INTAKE_CONFIG),
                "shared-platform-solution": (SHARED_PLATFORM_ROOT / "PlatformProductArchitecture.sysml",
                                              HERE / "PlatformProductArchitecture.views.json"),
                "delegated-provisioning": (SHARED_PLATFORM_ROOT / "PlatformLogicalArchitecture.sysml",
@@ -426,6 +437,7 @@ VIEW_INPUTS = {"system-context": (RENDER_SOURCE, CONFIG), "system-overall": (REN
 PROJECT_SCOPED_VIEWS = {
     "system-overall",
     "shared-platform-solution",
+    "platform-use-case-coverage", "platform-obligations", "platform-guest-provisioning", "platform-guest-examples",
     "managed-linux-template", "controlled-proxy-pair", "cache-full-clones", "cache-guest-realization", "cache-host-placement",
     "private-api-gateway-backing",
     "proxmox-direct-ceph-fabric",
@@ -727,8 +739,8 @@ NATIVE_PROBES = {
         "Synthetic connected and offline handoffs, template selection and recovery refusals. Site findings remain open.",
     ),
     "platformGuestHandoffAssessment": (
-        "PlatformGuestHandoffProbe", 7,
-        "Template guest release with current matching findings and six independent refusals. Site readback remains open.",
+        "PlatformGuestHandoffProbe", 21,
+        "Creation, evidence scope and release decisions for template guests. Actual readback and enforcement remain open.",
     ),
 }
 

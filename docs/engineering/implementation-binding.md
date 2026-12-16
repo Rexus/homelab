@@ -186,6 +186,19 @@ placement and NIC. Trace each disk's `storage_class` and any datastore override 
 volume. Check the effective firmware and TPM settings against
 the [selected boot profile](../../architecture/model/cloud-infrastructure/shared-platform/hosting/PlatformBootIntegrity.sysml).
 
+Apply the [shared provisioning behavior](../reference/capabilities/04-hosting/02-provisioning.md#guest-provisioning-and-acceptance)
+to each selected key in the [Software Intake product architecture](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml).
+Keep each result with the approved operation, owning state and guest key.
+
+| Reviewed selection | Platform action and evidence scope |
+| --- | --- |
+| [Tier 2 cache](../../tier-2/terraform/deployments/cache/terraform.tfvars.example) | `provisionFirstCache` and `provisionSecondCache` use the same `cacheCapacity` request. Match `cache-1` and `cache-2` separately. Then check [group membership and placement](#cache-host-separation). |
+| [Tier 1 publication](../../tier-1/terraform/deployments/intake/terraform.tfvars.example) | `provisionPublisher` uses `publicationCapacity`. Follow `intake-1` through the [intake root](../../tier-1/terraform/deployments/intake/main.tf) and its [own VM module](../../tier-1/terraform/modules/vm/main.tf). Check its full clone, OS and data volumes, NIC and profile. Verify the [mount and publication](../deployment/stage-02-trust/step-15b-verified-intake.md#figure-2-intake-worker-and-disks) separately. |
+
+The [deployment helper](../../shared/scripts/deploy.sh) preserves a retry checkpoint for a saved
+plan. It does not enforce this complete comparison between Terraform and Ansible. A retry
+needs current evidence for the same guest and operation.
+
 The [cache observations](software-intake-readback.md#interpret-the-result) cover identity,
 networking and placement for one consumer. They include later service checks. Independent disk
 backing, the protected profile and enforcement of delegated authority still need separate

@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1350 700" role="img" aria-labelledby="title" data-view-id="platform-use-case-coverage">
+<title id="title">Shared Platform | Use cases</title>
+<metadata>renderer=skyview-svg-12; source-sha256=8e8708d54cf86aab4367063fe1b7ed977bd980fd612543eef476dc67ddc4edad; view-sha256=f86743121f3ca9529e638f3dd4bdbc89a4645cb1706f7883da8c8b5e3d448ba1</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1350" height="700" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="goals" data-boundary-kind="group" data-parent=""><title>Layout annotation: Shared platform · service goals</title>
+<rect x="436" y="25" width="432" height="650" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="652" y="48" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Shared platform · service goals</text></g>
+<g data-model="HL-UC-PLATFORM-GUEST" data-parent="goals"><title>PlatformUseCases::provisionTemplateGuest</title>
+<g transform="translate(460 78)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 148" width="384" height="148"><title>PlatformUseCases::provisionTemplateGuest</title><rect class="diagram-card-outline" x=".75" y=".75" width="382.5" height="146.5" rx="3" fill="#f3ecd9" stroke="#7d6b4b" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«use case»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">provisionTemplateGuest</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::SystemUseCase</text></svg><svg width="384" height="148" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="92" font-size="16">Obtain an independent guest</text><text class="diagram-presentation-label" x="16" y="118" font-size="16">within the approved scope</text></svg></g></g>
+<g data-model="HL-UC-PLATFORM-PROTECTION" data-parent="goals"><title>PlatformUseCases::maintainProtectedCapacity</title>
+<g transform="translate(460 286)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 148" width="384" height="148"><title>PlatformUseCases::maintainProtectedCapacity</title><rect class="diagram-card-outline" x=".75" y=".75" width="382.5" height="146.5" rx="3" fill="#f3ecd9" stroke="#7d6b4b" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«use case»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">maintainProtectedCapacity</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::SystemUseCase</text></svg><svg width="384" height="148" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="92" font-size="16">Keep members on separate hosts</text><text class="diagram-presentation-label" x="16" y="118" font-size="16">when moving or scaling a group</text></svg></g></g>
+<g data-model="HL-UC-PLATFORM-RESTORE" data-parent="goals"><title>PlatformUseCases::restoreProtectedCapacity</title>
+<g transform="translate(460 495)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 148" width="384" height="148"><title>PlatformUseCases::restoreProtectedCapacity</title><rect class="diagram-card-outline" x=".75" y=".75" width="382.5" height="146.5" rx="3" fill="#f3ecd9" stroke="#7d6b4b" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«use case»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">restoreProtectedCapacity</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::SystemUseCase</text></svg><svg width="384" height="148" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="92" font-size="16">Recover after a host loss and check</text><text class="diagram-presentation-label" x="16" y="118" font-size="16">when protection returns</text></svg></g></g>
+<g data-model="HL-SERVICE-OWNERS" data-parent=""><title>HomelabLogicalArchitecture::context::Service owners</title>
+<g transform="translate(20 285)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 140" width="208" height="140"><title>HomelabLogicalArchitecture::context::Service owners</title><rect class="diagram-card-outline" x=".75" y=".75" width="206.5" height="138.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Service owners</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ServiceOwner</text></svg><svg width="208" height="140" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="84" font-size="15">Choose capacity</text><text class="diagram-presentation-label" x="16" y="108" font-size="15">Check the service</text></svg></g></g>
+<g data-model="HL-UC-PLATFORM-BASELINE" data-parent=""><title>HomelabChangeUseCases::publishPlatformBaseline</title>
+<g transform="translate(1090 78)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 148" width="240" height="148"><title>HomelabChangeUseCases::publishPlatformBaseline</title><rect class="diagram-card-outline" x=".75" y=".75" width="238.5" height="146.5" rx="3" fill="#f3ecd9" stroke="#7d6b4b" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«use case»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">publishPlatformBaseline</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::SystemUseCase</text></svg><svg width="240" height="148" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="92" font-size="15">Tier 0 qualifies and</text><text class="diagram-presentation-label" x="16" y="116" font-size="15">publishes the template</text></svg></g></g>
+<g data-model="HL-ADMIN" data-parent=""><title>HomelabLogicalArchitecture::context::Administrators</title>
+<g transform="translate(1090 395)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" width="240" height="140"><title>HomelabLogicalArchitecture::context::Administrators</title><rect class="diagram-card-outline" x=".75" y=".75" width="238.5" height="138.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Administrators</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: Administrator</text></svg><svg width="240" height="140" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="84" font-size="15">Check host capacity</text><text class="diagram-presentation-label" x="16" y="108" font-size="15">and recovery options</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PLATFORM-GUEST-REQUEST" data-kind="dependency" data-from="HL-UC-PLATFORM-GUEST" data-to="HL-SERVICE-OWNERS"><title>PlatformUseCases::Capacity request</title><polyline class="relationship-line" points="460,152 274,152 274,312 228,312 "/>
+<text x="345" y="138" class="relationship-label">Capacity request</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PLATFORM-PROTECTION-ROSTER" data-kind="dependency" data-from="HL-UC-PLATFORM-PROTECTION" data-to="HL-SERVICE-OWNERS"><title>PlatformUseCases::Complete group membership</title><polyline class="relationship-line" points="460,360 228,360 "/>
+<text x="338" y="346" class="relationship-label">Complete group membership</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PLATFORM-RESTORE-USABILITY" data-kind="dependency" data-from="HL-UC-PLATFORM-RESTORE" data-to="HL-SERVICE-OWNERS"><title>PlatformUseCases::Surviving service check</title><polyline class="relationship-line" points="460,569 274,569 274,399 228,399 "/>
+<text x="345" y="555" class="relationship-label">Surviving service check</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PLATFORM-GUEST-BASELINE" data-kind="dependency" data-from="HL-UC-PLATFORM-GUEST" data-to="HL-UC-PLATFORM-BASELINE"><title>PlatformUseCases::Use a previously qualified revision</title><polyline class="relationship-line" points="844,152 1090,152 "/>
+<text x="977" y="138" class="relationship-label">Use a previously qualified revision</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PLATFORM-PROTECTION-PLACEMENT" data-kind="dependency" data-from="HL-UC-PLATFORM-PROTECTION" data-to="HL-ADMIN"><title>PlatformUseCases::Placement check</title><polyline class="relationship-line" points="844,360 1035,360 1035,431 1090,431 "/>
+<text x="958" y="346" class="relationship-label">Placement check</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PLATFORM-RESTORE-ELIGIBILITY" data-kind="dependency" data-from="HL-UC-PLATFORM-RESTORE" data-to="HL-ADMIN"><title>PlatformUseCases::Restart eligibility</title><polyline class="relationship-line" points="844,569 1035,569 1035,499 1090,499 "/>
+<text x="958" y="555" class="relationship-label">Restart eligibility</text></g>
+</svg>

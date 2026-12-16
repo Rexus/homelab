@@ -10,16 +10,22 @@ package PlatformVerificationCases {
         doc Method /* Compare guest and provider identities, actual host, boot and data
             disks and their backing, NIC attachment and effective protected settings to
             the approved selection. Exercise a match, then vary each result separately.
-            Include missing evidence, stale observations and evidence from another guest.
-            Inspect the configuration handoff and original bindings on every branch. */
+            For each source independently, substitute a stale record, another guest from
+            the same operation and the same key from another operation. Withhold either
+            source entirely. Inspect the release and original bindings on every branch. */
         doc Acceptance /* Only the complete match reaches the scoped configuration path.
             Withhold each mismatch or incomplete result and preserve partial state for
             reconciliation without automatically creating, replacing or deleting a guest.
-            Recheck corrected observations before releasing the same guest. Record the
+            Confirm the sole release carries the requested change identity, guest key and
+            target. Recheck corrected observations before releasing the same guest. Record
             refusal before creation and any failed service check separately. */
     }
     dependency <'HL-VC-PLATFORM-HANDOFF-DECISION'> from assessGuestHandoff
         to PlatformFunctionalArchitecture::provisionTemplateGuest::inspectGuest;
+    dependency <'HL-VC-PLATFORM-HANDOFF-RELEASE'> from assessGuestHandoff
+        to PlatformFunctionalArchitecture::provisionTemplateGuest::handoffToConfiguration;
+    dependency <'HL-VC-PLATFORM-HANDOFF-HOLD'> from assessGuestHandoff
+        to PlatformFunctionalArchitecture::provisionTemplateGuest::holdForReconciliation;
     dependency <'HL-VC-PLATFORM-HANDOFF-STATE'> from assessGuestHandoff
         to HomelabChangeVerification::assessChangeStateCustody;
     dependency <'HL-VC-PLATFORM-HANDOFF-LINUX'> 'Commissioning needs independent guest readback'
@@ -52,7 +58,9 @@ package PlatformVerificationCases {
         subject guest : PlatformLogicalArchitecture::TemplateDerivedGuest;
         objective { verify PlatformRequirements::independentTemplateClone; }
         doc Method /* For each selected key trace the approved template revision to a full-copy request.
-            Reject linked or unknown mode and incomplete coverage. Compare plans after selecting
+            Reject a key outside the reviewed operation, missing or different source identity,
+            linked or unknown mode, an incompatible profile or an ineligible provider.
+            Check denial by the change authority independently. Compare plans after selecting
             a successor. Existing keys must retain their disks without replacement or recopy.
             Verify each resulting disk identity and complete backing chain independently of the
             requested mode. On separately authorized isolated capacity, withdraw the original

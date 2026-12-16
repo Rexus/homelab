@@ -33,6 +33,8 @@ package PlatformUseCases {
         from provisionTemplateGuest to HomelabChangeUseCases::changeDesiredCapacity;
     dependency <'HL-PLATFORM-GUEST-BASELINE'> 'Use a previously qualified revision'
         from provisionTemplateGuest to HomelabChangeUseCases::publishPlatformBaseline;
+    dependency <'HL-PLATFORM-GUEST-REQUEST'> 'Capacity request'
+        from provisionTemplateGuest to HomelabLogicalArchitecture::context::'Service owners';
 
     use case <'HL-UC-PLATFORM-PROTECTION'> maintainProtectedCapacity : SYSMOD::SystemUseCase {
         subject platform : HomelabLogicalArchitecture::SharedPlatformService =
@@ -58,6 +60,10 @@ package PlatformUseCases {
         to HomelabChangeUseCases::changeDesiredCapacity;
     dependency <'HL-PLATFORM-PROTECTION-MOVE'> 'When moving a running guest'
         from maintainProtectedCapacity to PlatformAvailabilityScenarios::'Planned live VM migration';
+    dependency <'HL-PLATFORM-PROTECTION-ROSTER'> 'Complete group membership'
+        from maintainProtectedCapacity to HomelabLogicalArchitecture::context::'Service owners';
+    dependency <'HL-PLATFORM-PROTECTION-PLACEMENT'> 'Placement check'
+        from maintainProtectedCapacity to HomelabLogicalArchitecture::context::Administrators;
 
     use case <'HL-UC-PLATFORM-RESTORE'> restoreProtectedCapacity : SYSMOD::SystemUseCase {
         subject platform : HomelabLogicalArchitecture::SharedPlatformService =
@@ -89,4 +95,8 @@ package PlatformUseCases {
         from restoreProtectedCapacity to PlatformAvailabilityScenarios::'Fail over to running application members';
     dependency <'HL-PLATFORM-RESTORE-SLA'> from restoreProtectedCapacity
         to HomelabRecoveryRequirements::failureRestoration;
+    dependency <'HL-PLATFORM-RESTORE-USABILITY'> 'Surviving service check'
+        from restoreProtectedCapacity to HomelabLogicalArchitecture::context::'Service owners';
+    dependency <'HL-PLATFORM-RESTORE-ELIGIBILITY'> 'Restart eligibility'
+        from restoreProtectedCapacity to HomelabLogicalArchitecture::context::Administrators;
 }

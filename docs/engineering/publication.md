@@ -21,6 +21,9 @@ Native files under `architecture/model/` own design intent and typed relationshi
 [configuration layout](../../scripts/skyview/HomelabConfiguration.views.json),
 [Foundation overview layout](../../scripts/skyview/HomelabFoundationReference.views.json),
 [Bootstrap guest layout](../../scripts/skyview/BootstrapProductArchitecture.views.json),
+[platform use cases](../../scripts/skyview/PlatformUseCases.views.json),
+[platform obligations](../../scripts/skyview/PlatformRequirements.views.json),
+[guest acceptance](../../scripts/skyview/PlatformFunctionalArchitecture.views.json),
 [Platform solution and Ceph layouts](../../scripts/skyview/PlatformProductArchitecture.views.json) and
 [proxy-pair layout](../../scripts/skyview/SoftwareIntakeProxyPair.views.json) select those same native identities.
 They may position elements and add tier frames; they must not invent relationships or duplicate obligations.
@@ -90,6 +93,10 @@ native view filters.
 | `runtime-service-trust` | `HL-VIEW-RUNTIME-SERVICE-TRUST` | [HomelabRuntimeTrust.svg](../../architecture/generated/service-access/HomelabRuntimeTrust.svg) | How does the client verify the identity presented by the serving endpoint after enrollment? |
 | `shared-platform-providers` | `HL-VIEW-PLATFORM-PROVIDERS` | [Shared platform providers](../../architecture/generated/platform/SharedPlatformProviders.svg) | Which execution, storage, network and physical backing roles serve the tiers? |
 | `shared-platform-solution` | `HL-VIEW-PLATFORM-SOLUTION` | [Shared Platform \| Platform solution](../../architecture/generated/platform/SharedPlatformSolution.svg) | Which Tier 0 providers and physical hosts support guest provisioning and protection for the reference cache pair? |
+| `platform-use-case-coverage` | `HL-VIEW-PLATFORM-USE-CASES` | [Shared Platform \| Use cases](../../architecture/generated/platform/PlatformUseCaseCoverage.svg) | Who requests capacity, checks placement and assesses recovery? |
+| `platform-obligations` | `HL-VIEW-PLATFORM-OBLIGATIONS` | [Shared Platform \| Obligations](../../architecture/generated/platform/PlatformObligations.svg) | Which checks apply to every guest and which apply to a protected group? |
+| `platform-guest-provisioning` | `HL-VIEW-PLATFORM-GUEST-PROVISIONING` | [Shared Platform \| Guest provisioning and acceptance](../../architecture/generated/platform/PlatformGuestProvisioning.svg) | When may a guest be created and released for configuration? |
+| `platform-guest-examples` | `HL-VIEW-PLATFORM-GUEST-EXAMPLES` | [Shared Platform \| Guest provisioning examples](../../architecture/generated/platform/PlatformGuestExamples.svg) | How do the cache pair and publication worker reuse one provisioning behavior? |
 | `delegated-provisioning` | `HL-VIEW-DELEGATED-PROVISIONING` | [Delegated provisioning](../../architecture/generated/platform/DelegatedProvisioning.svg) | Who controls the baseline, guest lifecycle and capacity for each tier? |
 | `vmid-full-clone-cutover` | `HL-VIEW-VMID-FULL-CLONE-CUTOVER` | [Platform \| VMID full-clone cutover](../../architecture/generated/change-management/VmidFullCloneCutover.svg) | How does the owning tier accept a full clone while preserving the original as a rollback target? |
 | `availability-post-rejoin-placement` | `HL-VIEW-AVAILABILITY-POST-REJOIN` | [Availability \| Placement after a host rejoins](../../architecture/generated/resilience/PlatformPostRejoinPlacement.svg) | Which independent controls can move an enrolled guest after a node rejoins? |
@@ -337,8 +344,8 @@ case count and scope. `intakeContinuityAssessment` covers 16 synthetic cases for
 dependencies and retained software. `availabilityAssessment` checks VM populations, host
 loss margins and synthetic SLA outcomes. `foundationHandoffAssessment` checks connected
 and offline admission, the tested template and both recovery results.
-`platformGuestHandoffAssessment` checks the [guest release decision](verification.md#platform-guest-handoff)
-with one complete match and six independent reasons to withhold release. See the
+`platformGuestHandoffAssessment` checks [creation, evidence scope and guest release](verification.md#platform-guest-handoff)
+in 21 synthetic cases. See the
 [Foundation handoff](verification.md#foundation-handoff) and
 [intake verification scope](verification.md#current-requirement-coverage).
 

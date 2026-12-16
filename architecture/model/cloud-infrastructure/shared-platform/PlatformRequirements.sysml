@@ -1,5 +1,28 @@
 package PlatformRequirements {
     private import ScalarValues::Boolean;
+    private import ScalarValues::String;
+
+    constraint def <'HL-PLATFORM-GUEST-CREATION-ALLOWED'> GuestCreationAllowed {
+        in attribute permitted : Boolean;
+        in attribute profileAccepted : Boolean;
+        in attribute providersReady : Boolean;
+        in attribute qualifiedIdentity : String;
+        in attribute requestedIdentity : String;
+        in attribute fullCopy[0..1] : Boolean;
+        permitted and profileAccepted and providersReady and
+            qualifiedIdentity != "" and qualifiedIdentity == requestedIdentity and
+            (if SequenceFunctions::size(fullCopy) == 1 ? fullCopy else false)
+    }
+
+    constraint def <'HL-PLATFORM-GUEST-EVIDENCE-CURRENT'> GuestEvidenceCurrent {
+        in attribute expectedChange : String;
+        in attribute expectedKey : String;
+        in attribute observedChange : String;
+        in attribute observedKey : String;
+        in attribute current : Boolean;
+        current and expectedChange != "" and expectedKey != "" and
+            observedChange == expectedChange and observedKey == expectedKey
+    }
 
     requirement <'HL-REQ-PLATFORM-GUEST-HANDOFF'> confirmedGuestHandoff : SYSMOD::ExtendedRequirement {
         subject control : PlatformLogicalArchitecture::InfrastructureControl;
@@ -18,13 +41,14 @@ package PlatformRequirements {
             at dcb1f00 and the state boundary in docs/reference/capabilities/04-hosting/02-provisioning.md.
             Review the comparison inputs when a guest profile or provider changes. */
     }
-    dependency <'HL-PLATFORM-HANDOFF-ORIGIN'> from confirmedGuestHandoff
+    dependency <'HL-PLATFORM-HANDOFF-ORIGIN'> 'Before configuration' from confirmedGuestHandoff
         to PlatformUseCases::provisionTemplateGuest;
-    dependency <'HL-PLATFORM-HANDOFF-AUTHORITY'> from confirmedGuestHandoff
+    dependency <'HL-PLATFORM-HANDOFF-AUTHORITY'> 'Authorized scope' from confirmedGuestHandoff
         to HomelabSystemSpecification::changeAuthority;
-    dependency <'HL-PLATFORM-HANDOFF-STATE'> from confirmedGuestHandoff
+    dependency <'HL-PLATFORM-HANDOFF-STATE'> 'Retain on mismatch' from confirmedGuestHandoff
         to HomelabSystemSpecification::changeStateCustody;
     dependency <'HL-PLATFORM-HANDOFF-CRITERIA'> from confirmedGuestHandoff to GuestHandoffAllowed;
+    dependency <'HL-PLATFORM-HANDOFF-CURRENCY'> from confirmedGuestHandoff to GuestEvidenceCurrent;
     satisfy confirmedGuestHandoff by HomelabLogicalArchitecture::context.homelab.'Shared platform'.Control {
         doc /* The selected control role guards the configuration handoff. Effective
             credential separation and site readback still need qualification. */
@@ -58,9 +82,9 @@ package PlatformRequirements {
             A standalone VM can retain its endpoint without claiming this protection.
             HA also requires the cluster, service and restoration checks. */
     }
-    dependency <'HL-PLATFORM-PROTECTION-ORIGIN'> from protectVmGroup
+    dependency <'HL-PLATFORM-PROTECTION-ORIGIN'> 'Keep peers apart' from protectVmGroup
         to HomelabRecoveryRequirements::separateVmHosts;
-    dependency <'HL-PLATFORM-PROTECTION-HA'> from protectVmGroup
+    dependency <'HL-PLATFORM-PROTECTION-HA'> 'For HA clusters' from protectVmGroup
         to HomelabRecoveryRequirements::hostHighAvailability;
     dependency <'HL-PLATFORM-PROTECTION-KAAS'> from HomelabRecoveryRequirements::kaasHostLoss
         to protectVmGroup;
@@ -85,4 +109,6 @@ package PlatformRequirements {
         from independentTemplateClone to HomelabSystemSpecification::reusableGuestTemplates;
     dependency <'HL-CLONE-CREATION-SCOPE'> 'Applies at creation'
         from independentTemplateClone to PlatformUseCases::provisionTemplateGuest;
+    dependency <'HL-CLONE-CREATION-CRITERIA'> 'Full copy before the first write'
+        from independentTemplateClone to GuestCreationAllowed;
 }

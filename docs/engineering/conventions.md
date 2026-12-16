@@ -60,8 +60,8 @@ one definition into the same deployed instance. External tool UUIDs are not arch
 ### Subsystem source files
 
 Use [Software Intake](../../architecture/model/platform-services/software-supply/software-intake/) as the reference for new and
-extended subsystems. Keep these six files side by side when all six concerns apply. Replace
-`SoftwareIntake` with the subsystem name. The three architecture concerns follow
+extended subsystems. Keep these six files side by side when all six concerns apply. Omit
+empty placeholders. Replace `SoftwareIntake` with the subsystem name. The three architecture concerns follow
 [SYSMOD](methodology.md#method-and-language-baseline). Homelab chooses the filenames and layout.
 
 | Source file | Question it answers | Example from the same cache request |
@@ -73,12 +73,27 @@ extended subsystems. Keep these six files side by side when all six concerns app
 | [SoftwareIntakeProductArchitecture.sysml](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml) | Which concrete elements realize those roles, and how are they connected? | The proxy role is allocated to Squid on both members of the selected cache pair. |
 | [SoftwareIntakeVerificationCases.sysml](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeVerificationCases.sysml) | How are obligations checked and intended use assessed? | `admittedHttpHit` checks bytes and origin requests. `validateSharedUpdates` asks whether the operator's maintenance workload benefits. |
 
-Use `<Subsystem>ProductArchitecture.sysml` for the selected solution. The three architecture
-files describe the same subsystem, so avoid a separate `solution/` or `product/` folder.
-Add a child folder when a narrower responsibility needs its own design. Combine closely related
-material for a small scope and omit empty placeholders. Keep shared networks, templates and
-hosts with their providers and reference them from consumers. Follow the
-[worked example](../../architecture/README.md#example--software-intake) to review the native
+**Product architecture is the selected realization.** Keep the parts, connections and
+allocations owned by a subsystem in its `<Subsystem>ProductArchitecture.sysml`. Use views
+to select the detail a reader needs. For example, the [cache solution](../deployment/stage-01-software-intake/README.md#figure-1-controlled-proxy-pair),
+[full clones](../deployment/stage-01-software-intake/README.md#cache-full-clone-deployment)
+and [guest internals](../deployment/stage-01-software-intake/README.md#cache-guest-realization)
+all use the same Software Intake product architecture.
+
+**Split by responsibility.** A subsystem with its own responsibility and interfaces gets
+its own folder and product architecture. Keep shared networks, templates and hosts with
+their providers and reference them from consumers. For example,
+[Shared Platform](../../architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml)
+provides execution and guest network attachment to Software Intake and other services.
+Neither file size nor a more detailed view creates a subsystem. Do not create a parallel
+realization file, `solution/` folder or `product/` folder.
+
+Treat existing `*Realization.sysml` files as legacy exceptions. Before migrating each one,
+identify who owns its content. Merge it into the owning subsystem's product architecture
+or give a distinct subsystem its own `<Subsystem>ProductArchitecture.sysml`. Preserve the
+native identities and update references and views when migrating.
+
+Follow the [worked example](../../architecture/README.md#example--software-intake) to review the native
 relationships. Use the [publication manifest](../../architecture/generated/manifest.json) to find
 the rendering source for each [published view](../../architecture/generated/software-intake/).
 Existing SVG locations stay stable when a source moves.

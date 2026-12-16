@@ -100,6 +100,10 @@ Open the **Diagrams** branch of these sources for the additional saved views.
 | [Trust \| Infrastructure issuer roles and obligations](../../architecture/generated/trust/HomelabIssuerObligations.svg) | `HomelabLogicalArchitecture.sysml` |
 | [Shared Platform \| Proxmox switched host networking](../../architecture/generated/platform/networking/ProxmoxSwitchedHostNetworking.svg) | `cloud-infrastructure/hardware/networking/ProxmoxHostNetworkRealization.sysml` |
 | [Shared Platform \| Platform solution](../../architecture/generated/platform/SharedPlatformSolution.svg) | `cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml` |
+| [Shared Platform \| Use cases](../../architecture/generated/platform/PlatformUseCaseCoverage.svg) | `cloud-infrastructure/shared-platform/PlatformUseCases.sysml` |
+| [Shared Platform \| Obligations](../../architecture/generated/platform/PlatformObligations.svg) | `cloud-infrastructure/shared-platform/PlatformRequirements.sysml` |
+| [Shared Platform \| Guest provisioning and acceptance](../../architecture/generated/platform/PlatformGuestProvisioning.svg) | `cloud-infrastructure/shared-platform/PlatformFunctionalArchitecture.sysml` |
+| [Shared Platform \| Guest provisioning examples](../../architecture/generated/platform/PlatformGuestExamples.svg) | `platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml` |
 | [Shared Platform \| Ceph OSD backing and physical media](../../architecture/generated/platform/CephOsdPhysicalBacking.svg) | `cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml` |
 | [Shared Platform \| Tagged bridge and SDN VNet](../../architecture/generated/platform/ProxmoxGuestAttachmentVariants.svg) | `cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml` |
 | [Development \| Protected infrastructure runner and recovery](../../architecture/generated/software-delivery/ProtectedInfrastructureRunner.svg) | `platform-services/software-supply/software-delivery/HomelabDeliveryReferenceConfigurations.sysml` |

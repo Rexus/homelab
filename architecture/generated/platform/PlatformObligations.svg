@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1330 855" role="img" aria-labelledby="title" data-view-id="platform-obligations">
+<title id="title">Shared Platform | Obligations</title>
+<metadata>renderer=skyview-svg-12; source-sha256=c6919577062795635a1cc3bc9abd5cf9825ae6a27aa8b72fc239f2672fb08d5d; view-sha256=10025fb8879965d965666f9b56376c2081775f4b69ddd405f976794f382cc974</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1330" height="855" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="guest-scope" data-boundary-kind="group" data-parent=""><title>Layout annotation: Each new template guest</title>
+<rect x="18" y="14" width="1294" height="477" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="665" y="37" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Each new template guest</text></g>
+<g data-model="HL-UC-PLATFORM-GUEST" data-parent="guest-scope"><title>PlatformUseCases::provisionTemplateGuest</title>
+<g transform="translate(42 193)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 146" width="272" height="146"><title>PlatformUseCases::provisionTemplateGuest</title><rect class="diagram-card-outline" x=".75" y=".75" width="270.5" height="144.5" rx="3" fill="#f3ecd9" stroke="#7d6b4b" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«use case»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">provisionTemplateGuest</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::SystemUseCase</text></svg><svg width="272" height="146" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="90" font-size="16">Provision and check</text><text class="diagram-presentation-label" x="16" y="116" font-size="16">each VM separately</text></svg></g></g>
+<g data-model="HL-REQ-INDEPENDENT-CLONE" data-parent="guest-scope"><title>PlatformRequirements::independentTemplateClone</title>
+<g transform="translate(495 62)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 318 146" width="318" height="146"><title>PlatformRequirements::independentTemplateClone</title><rect class="diagram-card-outline" x=".75" y=".75" width="316.5" height="144.5" rx="3" fill="#e8e4f3" stroke="#7a6089" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«requirement»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">independentTemplateClone</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::ExtendedRequirement</text></svg><svg width="318" height="146" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="90" font-size="16">Make a full clone that can boot</text><text class="diagram-presentation-label" x="16" y="116" font-size="16">without the source disk</text></svg></g></g>
+<g data-model="HL-REQ-PLATFORM-GUEST-HANDOFF" data-parent="guest-scope"><title>PlatformRequirements::confirmedGuestHandoff</title>
+<g transform="translate(495 265)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 318 172" width="318" height="172"><title>PlatformRequirements::confirmedGuestHandoff</title><rect class="diagram-card-outline" x=".75" y=".75" width="316.5" height="170.5" rx="3" fill="#e8e4f3" stroke="#7a6089" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«requirement»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">confirmedGuestHandoff</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::ExtendedRequirement</text></svg><svg width="318" height="172" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="90" font-size="16">Release for configuration only</text><text class="diagram-presentation-label" x="16" y="116" font-size="16">when fresh evidence matches</text><text class="diagram-presentation-label" x="16" y="142" font-size="16">the approved request</text></svg></g></g>
+<g data-model="HL-REQ-REUSABLE-TEMPLATES" data-parent="guest-scope"><title>HomelabSystemSpecification::reusableGuestTemplates</title>
+<g transform="translate(998 62)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 126" width="290" height="126"><title>HomelabSystemSpecification::reusableGuestTemplates</title><rect class="diagram-card-outline" x=".75" y=".75" width="288.5" height="124.5" rx="3" fill="#e8e4f3" stroke="#7a6089" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«requirement»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">reusableGuestTemplates</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::ExtendedRequirement</text></svg><svg width="290" height="126" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="94" font-size="15">Tier 0 approves the revision</text></svg></g></g>
+<g data-model="HL-REQ-CHANGE-AUTHORITY" data-parent="guest-scope"><title>HomelabSystemSpecification::changeAuthority</title>
+<g transform="translate(998 201)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 126" width="290" height="126"><title>HomelabSystemSpecification::changeAuthority</title><rect class="diagram-card-outline" x=".75" y=".75" width="288.5" height="124.5" rx="3" fill="#e8e4f3" stroke="#7a6089" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«requirement»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">changeAuthority</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::ExtendedRequirement</text></svg><svg width="290" height="126" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="94" font-size="15">Stay within approved scope</text></svg></g></g>
+<g data-model="HL-REQ-CHANGE-STATE" data-parent="guest-scope"><title>HomelabSystemSpecification::changeStateCustody</title>
+<g transform="translate(998 340)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 126" width="290" height="126"><title>HomelabSystemSpecification::changeStateCustody</title><rect class="diagram-card-outline" x=".75" y=".75" width="288.5" height="124.5" rx="3" fill="#e8e4f3" stroke="#7a6089" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«requirement»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">changeStateCustody</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::ExtendedRequirement</text></svg><svg width="290" height="126" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="94" font-size="15">Preserve the original state</text></svg></g></g>
+<g data-boundary="group-scope" data-boundary-kind="group" data-parent=""><title>Layout annotation: Additional checks for protected groups</title>
+<rect x="18" y="513" width="1294" height="328" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="665" y="536" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Additional checks for protected groups</text></g>
+<g data-model="HL-FN-PLATFORM-PROTECT-VMS" data-parent="group-scope"><title>PlatformFunctionalArchitecture::protectVmGroup</title>
+<g transform="translate(42 613)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 146" width="272" height="146"><title>PlatformFunctionalArchitecture::protectVmGroup</title><rect class="diagram-card-outline" x=".75" y=".75" width="270.5" height="144.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">protectVmGroup</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VmGroupProtection</text></svg><svg width="272" height="146" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="90" font-size="16">Check the complete group</text><text class="diagram-presentation-label" x="16" y="116" font-size="16">after every change</text></svg></g></g>
+<g data-model="HL-REQ-PLATFORM-VM-PROTECTION" data-parent="group-scope"><title>PlatformRequirements::protectVmGroup</title>
+<g transform="translate(495 600)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 318 172" width="318" height="172"><title>PlatformRequirements::protectVmGroup</title><rect class="diagram-card-outline" x=".75" y=".75" width="316.5" height="170.5" rx="3" fill="#e8e4f3" stroke="#7a6089" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«requirement»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">protectVmGroup</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::ExtendedRequirement</text></svg><svg width="318" height="172" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="90" font-size="16">Enroll the group in Proxmox HA,</text><text class="diagram-presentation-label" x="16" y="116" font-size="16">enforce separation and verify</text><text class="diagram-presentation-label" x="16" y="142" font-size="16">actual host placement</text></svg></g></g>
+<g data-model="HL-REQ-VM-HOST-SEPARATION" data-parent="group-scope"><title>HomelabRecoveryRequirements::separateVmHosts</title>
+<g transform="translate(998 551)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 126" width="290" height="126"><title>HomelabRecoveryRequirements::separateVmHosts</title><rect class="diagram-card-outline" x=".75" y=".75" width="288.5" height="124.5" rx="3" fill="#e8e4f3" stroke="#7a6089" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«requirement»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">separateVmHosts</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::ExtendedRequirement</text></svg><svg width="290" height="126" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="94" font-size="15">One member per physical host</text></svg></g></g>
+<g data-model="HL-REQ-HOST-HA" data-parent="group-scope"><title>HomelabRecoveryRequirements::hostHighAvailability</title>
+<g transform="translate(998 690)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 126" width="290" height="126"><title>HomelabRecoveryRequirements::hostHighAvailability</title><rect class="diagram-card-outline" x=".75" y=".75" width="288.5" height="124.5" rx="3" fill="#e8e4f3" stroke="#7a6089" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«requirement»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">hostHighAvailability</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::ExtendedRequirement</text></svg><svg width="290" height="126" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="82" font-size="15">For host HA, retain at least</text><text class="diagram-presentation-label" x="16" y="106" font-size="15">two hosts after a loss</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CLONE-CREATION-SCOPE" data-kind="dependency" data-from="HL-REQ-INDEPENDENT-CLONE" data-to="HL-UC-PLATFORM-GUEST"><title>PlatformRequirements::Applies at creation</title><polyline class="relationship-line" points="495,125 404,125 404,229 314,229 "/>
+<text x="404" y="108" class="relationship-label">Applies at creation</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PLATFORM-HANDOFF-ORIGIN" data-kind="dependency" data-from="HL-REQ-PLATFORM-GUEST-HANDOFF" data-to="HL-UC-PLATFORM-GUEST"><title>PlatformRequirements::Before configuration</title><polyline class="relationship-line" points="495,351 404,351 404,303 314,303 "/>
+<text x="404" y="370" class="relationship-label">Before configuration</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CLONE-APPROVED-SOURCE" data-kind="dependency" data-from="HL-REQ-INDEPENDENT-CLONE" data-to="HL-REQ-REUSABLE-TEMPLATES"><title>PlatformRequirements::Qualified reusable source</title><polyline class="relationship-line" points="813,125 998,125 "/>
+<text x="906" y="108" class="relationship-label">Qualified reusable source</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PLATFORM-HANDOFF-AUTHORITY" data-kind="dependency" data-from="HL-REQ-PLATFORM-GUEST-HANDOFF" data-to="HL-REQ-CHANGE-AUTHORITY"><title>PlatformRequirements::Authorized scope</title><polyline class="relationship-line" points="813,308 906,308 906,264 998,264 "/>
+<text x="906" y="244" class="relationship-label">Authorized scope</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PLATFORM-HANDOFF-STATE" data-kind="dependency" data-from="HL-REQ-PLATFORM-GUEST-HANDOFF" data-to="HL-REQ-CHANGE-STATE"><title>PlatformRequirements::Retain on mismatch</title><polyline class="relationship-line" points="813,403 998,403 "/>
+<text x="906" y="386" class="relationship-label">Retain on mismatch</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-FN-PROTECTION-OBLIGATION" data-kind="dependency" data-from="HL-FN-PLATFORM-PROTECT-VMS" data-to="HL-REQ-PLATFORM-VM-PROTECTION"><title>PlatformFunctionalArchitecture::Enforce membership</title><polyline class="relationship-line" points="314,686 495,686 "/>
+<text x="404" y="669" class="relationship-label">Enforce membership</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PLATFORM-PROTECTION-ORIGIN" data-kind="dependency" data-from="HL-REQ-PLATFORM-VM-PROTECTION" data-to="HL-REQ-VM-HOST-SEPARATION"><title>PlatformRequirements::Keep peers apart</title><polyline class="relationship-line" points="813,636 906,636 906,614 998,614 "/>
+<text x="906" y="593" class="relationship-label">Keep peers apart</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PLATFORM-PROTECTION-HA" data-kind="dependency" data-from="HL-REQ-PLATFORM-VM-PROTECTION" data-to="HL-REQ-HOST-HA"><title>PlatformRequirements::For HA clusters</title><polyline class="relationship-line" points="813,727 906,727 906,753 998,753 "/>
+<text x="906" y="774" class="relationship-label">For HA clusters</text></g>
+</svg>

@@ -92,7 +92,9 @@ or in the owning element's native documentation. Do not rely on chat history.
 - Follow the [Software Intake file pattern](docs/engineering/conventions.md#subsystem-source-files)
   when adding or extending a subsystem. Keep UseCases, Requirements, FunctionalArchitecture,
   LogicalArchitecture, ProductArchitecture and VerificationCases together under the same owner.
-  Use ProductArchitecture for the selected solution. Descend only for a narrower responsibility.
+  ProductArchitecture owns the selected realization. Keep details of that same design there
+  and select them in focused views. Do not add a parallel Realization file. Descend only for a
+  subsystem with its own responsibility and interfaces, independent of the level of detail.
   Combine small concerns when useful and omit empty files.
   Plan [verification and validation](docs/engineering/verification.md#stakeholder-validation)
   together in VerificationCases. Keep requirement verdicts separate from stakeholder decisions

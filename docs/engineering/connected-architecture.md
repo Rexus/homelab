@@ -428,6 +428,12 @@ Follow a consumer such as [Software Intake](#software-intake) through Proxmox to
 [physical backing](#physical-backing). The [installation guide](../deployment/foundation/proxmox/README.md#figure-platform-solution)
 explains which resources to prepare for the chosen site.
 
+For the behavior behind that solution, start with the [platform use cases](../reference/capabilities/04-hosting/README.md#shared-platform-use-cases)
+and [obligations](../reference/capabilities/04-hosting/README.md#design-constraints). Follow the
+[guest acceptance decision](../reference/capabilities/04-hosting/02-provisioning.md#guest-provisioning-and-acceptance)
+into [the cache pair and publication worker](../reference/capabilities/04-hosting/02-provisioning.md#guest-provisioning-examples).
+Each guest needs its own result. Only the cache pair needs a group decision in these examples.
+
 1. **Request capacity.** Follow the [service owner's request](../../architecture/model/cloud-infrastructure/shared-platform/PlatformUseCases.sysml)
    through [creation or refusal](../../architecture/model/cloud-infrastructure/shared-platform/PlatformFunctionalArchitecture.sysml).
    The consuming tier chooses the number and size of guests within policy. Tier 0 controls admission,

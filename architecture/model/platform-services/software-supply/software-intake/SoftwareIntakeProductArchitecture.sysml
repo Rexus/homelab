@@ -1,4 +1,6 @@
 package SoftwareIntakeProductArchitecture {
+    private import HomelabChangeFunctionalArchitecture::CapacityChange;
+    private import PlatformFunctionalArchitecture::TemplateGuestProvisioning;
     private import ScalarValues::Boolean;
     private import ScalarValues::Integer;
     private import ScalarValues::String;
@@ -276,6 +278,29 @@ package SoftwareIntakeProductArchitecture {
             inspects/validates before stopping Squid or preparing a device. Defaults alone allow
             data_disk_enabled=false; dedicated disks are this explicit example selection. */
     }
+    action <'HL-CACHE-CAPACITY-CHANGE'> cacheCapacity : CapacityChange {
+        doc /* One Tier 2 request for the selected pair. Apply the shared provisioning
+            behavior independently to every requested key. A group check covers the
+            entire membership and is distinct from releasing an individual VM. */
+    }
+    action <'HL-CACHE-CREATE-1'> provisionFirstCache : TemplateGuestProvisioning {
+        ref action :>> request = cacheCapacity;
+        in part :>> guest = referenceExample.'cache-1';
+        in attribute :>> guestKey = "cache-1";
+    }
+    action <'HL-CACHE-CREATE-2'> provisionSecondCache : TemplateGuestProvisioning {
+        ref action :>> request = cacheCapacity;
+        in part :>> guest = referenceExample.'cache-2';
+        in attribute :>> guestKey = "cache-2";
+    }
+    dependency <'HL-CACHE-PROVENANCE-1'> 'Origin of cache-1'
+        from referenceExample::'cache-1' to provisionFirstCache;
+    dependency <'HL-CACHE-PROVENANCE-2'> 'Origin of cache-2'
+        from referenceExample::'cache-2' to provisionSecondCache;
+    dependency <'HL-CACHE-AUTHORITY-1'> 'Approval for cache-1'
+        from provisionFirstCache to cacheCapacity;
+    dependency <'HL-CACHE-AUTHORITY-2'> 'Approval for cache-2'
+        from provisionSecondCache to cacheCapacity;
     dependency <'HL-CACHE-CREATION-PATH'> 'Create each VM'
         from referenceExample to PlatformFunctionalArchitecture::provisionTemplateGuest {
         doc /* Each selected cache VM needs its own confirmed provisioning result before
@@ -715,6 +740,19 @@ package SoftwareIntakeProductArchitecture {
         dependency <'HL-VERIFIED-PUBLICATION-GET'> 'Retrieves selected version over HTTPS'
             from 'Tier 0 verifier' to 'intake-1'::'Linux guest OS'::'Nginx · HTTPS GET/HEAD';
     }
+    action <'HL-INTAKE-CAPACITY-CHANGE'> publicationCapacity : CapacityChange {
+        doc /* A separate Tier 1 request and original state for the publication worker.
+            No cache approval, finding or release can authorize this guest. */
+    }
+    action <'HL-INTAKE-CREATE-1'> provisionPublisher : TemplateGuestProvisioning {
+        ref action :>> request = publicationCapacity;
+        in part :>> guest = 'Verified publication reference'.'intake-1';
+        in attribute :>> guestKey = "intake-1";
+    }
+    dependency <'HL-INTAKE-PROVENANCE-1'> 'Origin of intake-1'
+        from 'Verified publication reference'::'intake-1' to provisionPublisher;
+    dependency <'HL-INTAKE-AUTHORITY-1'> 'Approval for intake-1'
+        from provisionPublisher to publicationCapacity;
     satisfy PlatformRequirements::independentTemplateClone by 'Verified publication reference'.'intake-1';
     verification <'HL-VC-INTAKE-CLONE'> checkPublicationClone : PlatformVerificationCases::assessIndependentTemplateClone {
         subject guest : PlatformGuestTemplates::ManagedLinuxGuest = 'Verified publication reference'.'intake-1';

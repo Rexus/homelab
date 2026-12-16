@@ -39,9 +39,11 @@ Delegating requests to a controller is a further capability, described below.
 - [Execution contexts](#execution-contexts)
 - [Delegated provisioning](#delegated-provisioning)
 - [Request boundary](#request-boundary)
+- [Guest provisioning and acceptance](#guest-provisioning-and-acceptance)
+  - [Guest provisioning examples](#guest-provisioning-examples)
 - [Independent operation](#independent-operation)
-- [Trusted CI option](#trusted-ci-option)
 - [Implementation boundary](#implementation-boundary)
+  - [Trusted CI option](#trusted-ci-option)
 
 ## Ownership
 
@@ -158,6 +160,52 @@ Do not execute untrusted repository hooks or workload-controlled CI definitions.
 A new template version does not update running VMs. Guest patching, rebuilding,
 and infrastructure changes remain distinct operations with recorded outcomes.
 Return project-scoped status, not infrastructure tokens, raw plans, or state.
+
+## Guest provisioning and acceptance
+
+The [platform obligations](README.md#design-constraints) lead to two decisions for each
+new template guest. May Tier 0 create it? Can the owning tier start configuring it?
+
+[![Guest creation or refusal and the decision to release the guest or reconcile its state](../../../../architecture/generated/platform/PlatformGuestProvisioning.svg)](../../../../architecture/generated/platform/PlatformGuestProvisioning.svg)
+
+**Intended behavior.** Tier 0 checks that the authorized change covers this guest,
+uses the approved image and a full clone, and meets the profile and resource constraints.
+A refusal leaves the infrastructure unchanged. After creation, Tier 0 inspects the result.
+Read the three bands from top to bottom. Dashed lines show dependencies. The action
+`TemplateGuestProvisioning` defines execution order and alternative paths.
+In SkyView, open [PlatformFunctionalArchitecture.sysml](../../../../architecture/model/cloud-infrastructure/shared-platform/PlatformFunctionalArchitecture.sysml)
+and select **Shared Platform | Guest provisioning and acceptance**.
+
+The provider reports placement and disk backing. Inside the guest, check the devices and
+network interface that the operating system sees. Both reports must be current, refer to
+the same approved change and guest, and agree on identity, disks, attachment and protected
+profile. A match releases only that guest for configuration. On missing or conflicting
+evidence, preserve the original state bindings and partial result. Reconcile them and
+repeat the checks before retrying. A failed check gives no authority to replace or delete the VM.
+
+In the current [operator workflow](../../../development/code-layout.md#linux-provisioning-path),
+a checkpoint after applying a saved Terraform plan lets configuration resume. That
+checkpoint alone cannot confirm the guest. The deployment helper does not yet enforce the full
+[handoff check](../../../engineering/implementation-binding.md#platform-guest-handoff)
+before Ansible runs.
+
+### Guest provisioning examples
+
+[![The Tier 2 cache pair and Tier 1 publication worker use the same platform behavior for each guest](../../../../architecture/generated/platform/PlatformGuestExamples.svg)](../../../../architecture/generated/platform/PlatformGuestExamples.svg)
+
+**One decision per VM.** The same platform behavior applies to `cache-1`, `cache-2` and
+`intake-1`. Each has its own identity, disks, network attachment and acceptance result.
+Only the two cache guests belong to the protected group.
+In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml)
+and select **Shared Platform | Guest provisioning examples**.
+
+- **Tier 2 cache.** If the observations for `cache-2` identify `cache-1`, withhold
+  configuration of `cache-2`. Even after both guests pass, Tier 0 still checks
+  [host separation](../../../deployment/stage-01-software-intake/README.md#cache-host-separation)
+  for the pair. The owner checks that clients can use the shared virtual IP.
+- **Tier 1 publication.** The [single worker](../../../deployment/stage-02-trust/step-15b-verified-intake.md#figure-2-intake-worker-and-disks)
+  has its own data disk. Accepting its attachment still leaves the owner to check the
+  `/srv/intake` mount and [verify the first publication](../../../deployment/stage-02-trust/step-15b-verified-intake.md#7-run-and-inspect-the-first-intake).
 
 ## Independent operation
 

@@ -201,6 +201,65 @@ package HomelabViews {
         expose PlatformLogicalArchitecture::PlatformServices;
         expose PlatformLogicalArchitecture::EquipmentPlatform;
     }
+    viewpoint def <'HL-VP-PLATFORM-USE-CASES'> PlatformUseCaseViewpoint {
+        doc /* Which responsibilities do the service owner and administrator have
+            when requesting a guest, maintaining protection and recovering capacity? */
+    }
+    viewpoint platformUseCaseViewpoint : PlatformUseCaseViewpoint;
+    view <'HL-VIEW-PLATFORM-USE-CASES'> platformUseCases {
+        satisfy platformUseCaseViewpoint;
+        expose PlatformUseCases::provisionTemplateGuest;
+        expose PlatformUseCases::maintainProtectedCapacity;
+        expose PlatformUseCases::restoreProtectedCapacity;
+        expose HomelabLogicalArchitecture::context::'Service owners';
+        expose HomelabLogicalArchitecture::context::Administrators;
+        expose HomelabChangeUseCases::publishPlatformBaseline;
+    }
+    viewpoint def <'HL-VP-PLATFORM-OBLIGATIONS'> PlatformObligationsViewpoint {
+        doc /* What must hold for each new guest, and what more is required
+            before the service can claim protection against a host failure? */
+    }
+    viewpoint platformObligationsViewpoint : PlatformObligationsViewpoint;
+    view <'HL-VIEW-PLATFORM-OBLIGATIONS'> platformObligations {
+        satisfy platformObligationsViewpoint;
+        expose PlatformUseCases::provisionTemplateGuest;
+        expose PlatformRequirements::independentTemplateClone;
+        expose PlatformRequirements::confirmedGuestHandoff;
+        expose PlatformFunctionalArchitecture::protectVmGroup;
+        expose PlatformRequirements::protectVmGroup;
+        expose HomelabSystemSpecification::reusableGuestTemplates;
+        expose HomelabSystemSpecification::changeAuthority;
+        expose HomelabSystemSpecification::changeStateCustody;
+        expose HomelabRecoveryRequirements::separateVmHosts;
+        expose HomelabRecoveryRequirements::hostHighAvailability;
+    }
+    viewpoint def <'HL-VP-PLATFORM-GUEST-PROVISIONING'> PlatformGuestProvisioningViewpoint {
+        doc /* What permits creation and which observations determine whether the
+            owning tier receives a configuration release or must reconcile first? */
+    }
+    viewpoint platformGuestProvisioningViewpoint : PlatformGuestProvisioningViewpoint;
+    view <'HL-VIEW-PLATFORM-GUEST-PROVISIONING'> platformGuestProvisioning {
+        satisfy platformGuestProvisioningViewpoint;
+        expose PlatformFunctionalArchitecture::TemplateGuestProvisioning;
+        expose PlatformFunctionalArchitecture::TemplateGuestProvisioning::*;
+    }
+    viewpoint def <'HL-VP-PLATFORM-GUEST-EXAMPLES'> PlatformGuestExamplesViewpoint {
+        doc /* How do the cache pair and publication worker reuse one provisioning
+            behavior while keeping authority, evidence and protection distinct? */
+    }
+    viewpoint platformGuestExamplesViewpoint : PlatformGuestExamplesViewpoint;
+    view <'HL-VIEW-PLATFORM-GUEST-EXAMPLES'> platformGuestExamples {
+        satisfy platformGuestExamplesViewpoint;
+        expose SoftwareIntakeProductArchitecture::referenceExample::'cache-1';
+        expose SoftwareIntakeProductArchitecture::referenceExample::'cache-2';
+        expose SoftwareIntakeProductArchitecture::HostSeparatedCacheService::'Keep Separate';
+        expose SoftwareIntakeProductArchitecture::'Verified publication reference'::'intake-1';
+        expose SoftwareIntakeProductArchitecture::cacheCapacity;
+        expose SoftwareIntakeProductArchitecture::publicationCapacity;
+        expose SoftwareIntakeProductArchitecture::provisionFirstCache;
+        expose SoftwareIntakeProductArchitecture::provisionSecondCache;
+        expose SoftwareIntakeProductArchitecture::provisionPublisher;
+    }
     viewpoint def <'HL-VP-PLATFORM-SOLUTION'> SharedPlatformSolutionViewpoint {
         doc /* How does Tier 0 provision and protect the reference cache pair, and which
             selected providers and physical hosts supply the shared resources? */

@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1394 1046" role="img" aria-labelledby="title" data-view-id="platform-guest-provisioning">
+<title id="title">Shared Platform | Guest provisioning and acceptance</title>
+<metadata>renderer=skyview-svg-12; source-sha256=96ebc17939997c8d7c0f16730c928bccdcdda972d6f3cd764d134c3d473057c6; view-sha256=bc68ab9d773bd4475ffddfb1807746082d22fcec5d405ca3a93ef8a4528a828c</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1394" height="1046" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="creation" data-boundary-kind="group" data-parent=""><title>Layout annotation: 1 · Check the request, then create the guest only if authorized</title>
+<rect x="22" y="20" width="1350" height="400" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="697" y="43" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">1 · Check the request, then create the guest only if authorized</text></g>
+<g data-model="HL-GUEST-CHECK-SELECTION" data-parent="creation"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::checkSelection</title>
+<g transform="translate(533 68)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 328 116" width="328" height="116"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::checkSelection</title><rect class="diagram-card-outline" x=".75" y=".75" width="326.5" height="114.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">checkSelection</text></svg><svg width="328" height="116" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Approved key, profile and source</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Eligible providers and full copy</text></svg></g></g>
+<g data-model="HL-GUEST-WITHHOLD-CREATION" data-parent="creation"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::withholdCreation</title>
+<g transform="translate(51 68)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 306 116" width="306" height="116"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::withholdCreation</title><rect class="diagram-card-outline" x=".75" y=".75" width="304.5" height="114.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">withholdCreation</text></svg><svg width="306" height="116" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Refuse before any write</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Keep the original state</text></svg></g></g>
+<g data-model="HL-GUEST-COPY-BOOT-DISK" data-parent="creation"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::copyBootDisk</title>
+<g transform="translate(533 281)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 328 110" width="328" height="110"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::copyBootDisk</title><rect class="diagram-card-outline" x=".75" y=".75" width="326.5" height="108.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">copyBootDisk</text></svg><svg width="328" height="110" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Use an independent disk</text></svg></g></g>
+<g data-model="HL-GUEST-ATTACH-NETWORK" data-parent="creation"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::attachGuestNetwork</title>
+<g transform="translate(1028 68)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 308 116" width="308" height="116"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::attachGuestNetwork</title><rect class="diagram-card-outline" x=".75" y=".75" width="306.5" height="114.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">attachGuestNetwork</text></svg><svg width="308" height="116" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Connect to a prepared network</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Traffic policy applies separately</text></svg></g></g>
+<g data-model="HL-GUEST-START" data-parent="creation"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::startGuest</title>
+<g transform="translate(1028 281)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 308 110" width="308" height="110"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::startGuest</title><rect class="diagram-card-outline" x=".75" y=".75" width="306.5" height="108.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">startGuest</text></svg><svg width="308" height="110" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Initialize this machine</text></svg></g></g>
+<g data-boundary="observe" data-boundary-kind="group" data-parent=""><title>Layout annotation: 2 · Compare independent observations for the same change and guest</title>
+<rect x="22" y="444" width="1350" height="242" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="697" y="467" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">2 · Compare independent observations for the same change and guest</text></g>
+<g data-model="HL-GUEST-OBSERVE-PROVIDER" data-parent="observe"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::observeProvider</title>
+<g transform="translate(51 521)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 306 118" width="306" height="118"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::observeProvider</title><rect class="diagram-card-outline" x=".75" y=".75" width="304.5" height="116.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">observeProvider</text></svg><svg width="306" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">VM identity, host, disk backing,</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">NIC and protected settings</text></svg></g></g>
+<g data-model="HL-GUEST-OBSERVE-GUEST" data-parent="observe"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::observeGuest</title>
+<g transform="translate(1028 521)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 308 118" width="308" height="118"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::observeGuest</title><rect class="diagram-card-outline" x=".75" y=".75" width="306.5" height="116.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">observeGuest</text></svg><svg width="308" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Running identity, devices,</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">network and effective profile</text></svg></g></g>
+<g data-model="HL-GUEST-INSPECT" data-parent="observe"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::inspectGuest</title>
+<g transform="translate(533 521)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 328 118" width="328" height="118"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::inspectGuest</title><rect class="diagram-card-outline" x=".75" y=".75" width="326.5" height="116.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">inspectGuest</text></svg><svg width="328" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Both reports current and scoped</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Every comparison must match</text></svg></g></g>
+<g data-boundary="handoff" data-boundary-kind="group" data-parent=""><title>Layout annotation: 3 · Decide whether the owning tier can configure this guest</title>
+<rect x="22" y="712" width="1350" height="308" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="697" y="735" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">3 · Decide whether the owning tier can configure this guest</text></g>
+<g data-model="HL-GUEST-RELEASE" data-parent="handoff"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::releaseGuest</title>
+<g transform="translate(533 812)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 328 124" width="328" height="124"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::releaseGuest</title><rect class="diagram-card-outline" x=".75" y=".75" width="326.5" height="122.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">releaseGuest</text></svg><svg width="328" height="124" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Release this guest only</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">No service or HA verdict</text></svg></g></g>
+<g data-model="HL-GUEST-CONFIGURATION" data-parent="handoff"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::handoffToConfiguration</title>
+<g transform="translate(51 812)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 306 124" width="306" height="124"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::handoffToConfiguration</title><rect class="diagram-card-outline" x=".75" y=".75" width="304.5" height="122.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">handoffToConfiguration</text></svg><svg width="306" height="124" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Configure the authorized guest</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Verify the service separately</text></svg></g></g>
+<g data-model="HL-GUEST-HOLD" data-parent="handoff"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::holdForReconciliation</title>
+<g transform="translate(1028 812)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 308 124" width="308" height="124"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::holdForReconciliation</title><rect class="diagram-card-outline" x=".75" y=".75" width="306.5" height="122.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">holdForReconciliation</text></svg><svg width="308" height="124" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Preserve the partial result</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Reconcile before retrying</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-GUEST-CREATION-REFUSAL" data-kind="dependency" data-from="HL-GUEST-WITHHOLD-CREATION" data-to="HL-GUEST-CHECK-SELECTION"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::Failed selection</title><polyline class="relationship-line" points="357,126 533,126 "/>
+<text x="444" y="113" class="relationship-label">Failed selection</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-GUEST-SOURCE-FOR-COPY" data-kind="dependency" data-from="HL-GUEST-COPY-BOOT-DISK" data-to="HL-GUEST-CHECK-SELECTION"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::Qualified source</title><polyline class="relationship-line" points="697,281 697,184 "/>
+<text x="766" y="234" class="relationship-label">Qualified source</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-GUEST-BOOT-MEDIA" data-kind="dependency" data-from="HL-GUEST-START" data-to="HL-GUEST-COPY-BOOT-DISK"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::Independent boot disk</title><polyline class="relationship-line" points="1028,334 861,334 "/>
+<text x="944" y="321" class="relationship-label">Independent boot disk</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-GUEST-START-NIC" data-kind="dependency" data-from="HL-GUEST-START" data-to="HL-GUEST-ATTACH-NETWORK"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::Attached NIC</title><polyline class="relationship-line" points="1182,281 1182,184 "/>
+<text x="1236" y="234" class="relationship-label">Attached NIC</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-GUEST-POST-START-PROVIDER" data-kind="dependency" data-from="HL-GUEST-OBSERVE-PROVIDER" data-to="HL-GUEST-START"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::Deployed VM</title><polyline class="relationship-line" points="204,521 204,408 1128,408 1128,391 "/>
+<text x="396" y="396" class="relationship-label">Deployed VM</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-GUEST-POST-START-OS" data-kind="dependency" data-from="HL-GUEST-OBSERVE-GUEST" data-to="HL-GUEST-START"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::Booted OS</title><polyline class="relationship-line" points="1210,521 1210,391 "/>
+<text x="1262" y="501" class="relationship-label">Booted OS</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-GUEST-INSPECT-PROVIDER" data-kind="dependency" data-from="HL-GUEST-INSPECT" data-to="HL-GUEST-OBSERVE-PROVIDER"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::Provider findings</title><polyline class="relationship-line" points="533,580 357,580 "/>
+<text x="444" y="567" class="relationship-label">Provider findings</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-GUEST-INSPECT-OS" data-kind="dependency" data-from="HL-GUEST-INSPECT" data-to="HL-GUEST-OBSERVE-GUEST"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::Guest findings</title><polyline class="relationship-line" points="861,580 1028,580 "/>
+<text x="944" y="567" class="relationship-label">Guest findings</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-GUEST-ACCEPTED" data-kind="dependency" data-from="HL-GUEST-RELEASE" data-to="HL-GUEST-INSPECT"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::Complete match</title><polyline class="relationship-line" points="601,812 601,786 431,786 431,668 601,668 601,639 "/>
+<path class="relationship-label-leader" d="M520 668 L520 663"/>
+<text x="520" y="658" class="relationship-label">Complete match</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-GUEST-UNRESOLVED" data-kind="dependency" data-from="HL-GUEST-HOLD" data-to="HL-GUEST-INSPECT"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::Missing or conflicting</title><polyline class="relationship-line" points="1182,812 1182,676 799,676 799,639 "/>
+<text x="1011" y="665" class="relationship-label">Missing or conflicting</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-GUEST-CONFIGURATION-INPUT" data-kind="dependency" data-from="HL-GUEST-CONFIGURATION" data-to="HL-GUEST-RELEASE"><title>PlatformFunctionalArchitecture::TemplateGuestProvisioning::Scoped release</title><polyline class="relationship-line" points="357,873 533,873 "/>
+<text x="444" y="859" class="relationship-label">Scoped release</text></g>
+</svg>

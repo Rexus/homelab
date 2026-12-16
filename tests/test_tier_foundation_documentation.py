@@ -45,7 +45,7 @@ class FoundationDocumentation(TierRepositoryTestCase):
         for name in ('HomelabPlacement', 'HomelabConfiguration'):
             layout = f'scripts/skyview/{name}.views.json'
             self.assertEqual((manual / 'upstream' / layout).read_bytes(), (UPSTREAM / layout).read_bytes())
-        # Follow each opening diagram to its own model and versioned layout.
+        # Follow the opening and acceptance diagrams to their model sources and versioned layouts.
         manifest = json.loads((manual / 'architecture/generated/manifest.json').read_bytes())
         views = {view['id']: view for view in manifest['views']}
         for view_id, source, layout in (
@@ -55,6 +55,14 @@ class FoundationDocumentation(TierRepositoryTestCase):
              'BootstrapProductArchitecture'),
             ('shared-platform-solution', 'cloud-infrastructure/shared-platform/PlatformProductArchitecture',
              'PlatformProductArchitecture'),
+            ('platform-use-case-coverage', 'cloud-infrastructure/shared-platform/PlatformUseCases',
+             'PlatformUseCases'),
+            ('platform-obligations', 'cloud-infrastructure/shared-platform/PlatformRequirements',
+             'PlatformRequirements'),
+            ('platform-guest-provisioning', 'cloud-infrastructure/shared-platform/PlatformFunctionalArchitecture',
+             'PlatformFunctionalArchitecture'),
+            ('platform-guest-examples', 'platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture',
+             'SoftwareIntakeProxyPair'),
         ):
             view = views[view_id]
             self.assertEqual(view['renderInput']['path'], f'architecture/model/{source}.sysml')

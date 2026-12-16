@@ -803,6 +803,41 @@
       "compartments": {
         "documentation": "hide"
       }
+    },
+    {
+      "id": "platform-guest-examples",
+      "title": "Shared Platform | Guest provisioning examples",
+      "owner": ".",
+      "subject": "HL-PRODUCT-CACHE-EXAMPLE",
+      "presentation": true,
+      "width": 1696,
+      "height": 794,
+      "compartments": {"documentation": "hide", "attributes": "hide", "ports": "hide"},
+      "boundaries": [
+        {"id": "protected", "label": "Tier 2 · Two independent guests in one protected group", "kind": "tier", "x": 25, "y": 24, "width": 1646, "height": 449},
+        {"id": "single", "label": "Tier 1 · One publication worker", "kind": "tier", "x": 25, "y": 507, "width": 1646, "height": 263}
+      ],
+      "nodes": [
+        {"element": "HL-CACHE-HA-RULE", "x": 49, "y": 188, "width": 336, "height": 129, "labels": [{"text": "Separate physical hosts", "x": 16, "y": 82, "size": 15}, {"text": "Check the complete pair", "x": 16, "y": 105, "size": 15}], "parent": "protected"},
+        {"element": "HL-PRODUCT-CACHE-1", "x": 479, "y": 86, "width": 308, "height": 112, "labels": [{"text": "Squid and keepalived", "x": 16, "y": 82, "size": 15}], "parent": "protected"},
+        {"element": "HL-CACHE-CREATE-1", "x": 926, "y": 86, "width": 350, "height": 112, "labels": [{"text": "Independent release decision", "x": 16, "y": 82, "size": 15}], "parent": "protected"},
+        {"element": "HL-PRODUCT-CACHE-2", "x": 479, "y": 291, "width": 308, "height": 112, "labels": [{"text": "Squid and keepalived", "x": 16, "y": 82, "size": 15}], "parent": "protected"},
+        {"element": "HL-CACHE-CREATE-2", "x": 926, "y": 291, "width": 350, "height": 112, "labels": [{"text": "Independent release decision", "x": 16, "y": 82, "size": 15}], "parent": "protected"},
+        {"element": "HL-VERIFIED-PUBLICATION-GUEST", "x": 357, "y": 595, "width": 430, "height": 112, "labels": [{"text": "Verify and publish software", "x": 16, "y": 82, "size": 15}], "parent": "single"},
+        {"element": "HL-INTAKE-CREATE-1", "x": 926, "y": 595, "width": 350, "height": 112, "labels": [{"text": "Independent release decision", "x": 16, "y": 82, "size": 15}], "parent": "single"},
+        {"element": "HL-CACHE-CAPACITY-CHANGE", "x": 1455, "y": 188, "width": 195, "height": 129, "labels": [{"text": "One Tier 2 request", "x": 16, "y": 82, "size": 15}, {"text": "Both cache keys", "x": 16, "y": 105, "size": 15}], "parent": "protected"},
+        {"element": "HL-INTAKE-CAPACITY-CHANGE", "x": 1455, "y": 595, "width": 195, "height": 112, "labels": [{"text": "Tier 1 request", "x": 16, "y": 82, "size": 15}], "parent": "single"}
+      ],
+      "edges": [
+        {"element": "HL-CACHE-PROVENANCE-1", "from": "HL-PRODUCT-CACHE-1", "to": "HL-CACHE-CREATE-1", "points": [[787, 142], [926, 142]], "label": [856, 128]},
+        {"element": "HL-CACHE-HA-1", "from": "HL-PRODUCT-CACHE-1", "to": "HL-CACHE-HA-RULE", "points": [[479, 142], [432, 142], [432, 217], [385, 217]], "label": [431, 128]},
+        {"element": "HL-CACHE-AUTHORITY-1", "from": "HL-CACHE-CREATE-1", "to": "HL-CACHE-CAPACITY-CHANGE", "points": [[1276, 142], [1367, 142], [1367, 218], [1455, 218]], "label": [1365, 128]},
+        {"element": "HL-CACHE-PROVENANCE-2", "from": "HL-PRODUCT-CACHE-2", "to": "HL-CACHE-CREATE-2", "points": [[787, 347], [926, 347]], "label": [856, 333]},
+        {"element": "HL-CACHE-HA-2", "from": "HL-PRODUCT-CACHE-2", "to": "HL-CACHE-HA-RULE", "points": [[479, 347], [432, 347], [432, 288], [385, 288]], "label": [431, 369]},
+        {"element": "HL-CACHE-AUTHORITY-2", "from": "HL-CACHE-CREATE-2", "to": "HL-CACHE-CAPACITY-CHANGE", "points": [[1276, 347], [1367, 347], [1367, 291], [1455, 291]], "label": [1365, 369]},
+        {"element": "HL-INTAKE-PROVENANCE-1", "from": "HL-VERIFIED-PUBLICATION-GUEST", "to": "HL-INTAKE-CREATE-1", "points": [[787, 651], [926, 651]], "label": [856, 637]},
+        {"element": "HL-INTAKE-AUTHORITY-1", "from": "HL-INTAKE-CREATE-1", "to": "HL-INTAKE-CAPACITY-CHANGE", "points": [[1276, 651], [1455, 651]], "label": [1365, 637]}
+      ]
     }
   ]
 }

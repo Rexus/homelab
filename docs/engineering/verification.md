@@ -126,15 +126,23 @@ control and independent recovery respectively.
 ### Platform guest handoff
 
 For `HL-VC-PLATFORM-GUEST-HANDOFF`, compare a newly created guest with the accepted request.
-The [native probe](../../tests/fixtures/PlatformGuestHandoffProbe.sysml) exercises
-[`GuestHandoffAllowed`](../../architecture/model/cloud-infrastructure/shared-platform/PlatformRequirements.sysml)
-with seven synthetic cases. Expect release when the evidence is current and the identity,
-placement, disks, network attachment and protected profile all match. Then fail one input at a
-time and expect six refusals. Publication records `platformGuestHandoffAssessment` in the manifest.
+The [native probe](../../tests/fixtures/PlatformGuestHandoffProbe.sysml) exercises three
+[platform decisions](../../architecture/model/cloud-infrastructure/shared-platform/PlatformRequirements.sysml).
+Publication records all 21 synthetic cases in `platformGuestHandoffAssessment`.
+
+| Decision | Expected outcome |
+| --- | --- |
+| `GuestCreationAllowed` (8) | Accept one authorized full copy. Refuse missing authority, profile rejection, unavailable providers, empty or mismatched source identity, a linked copy and an unknown copy mode. |
+| `GuestEvidenceCurrent` (6) | Accept current evidence for the same change and guest. Refuse stale findings, an empty change identifier or guest key, an earlier change for `intake-1` and the other cache member's evidence. |
+| `GuestHandoffAllowed` (7) | Release when the evidence is current and identity, placement, disks, attachment and protected profile match. Withhold release when any one finding fails. |
+
+The [three selected guests](../reference/capabilities/04-hosting/02-provisioning.md#guest-provisioning-examples)
+use the same action definition. Check the two evidence sources independently. A guest release
+does not qualify the cache group or confirm a publication.
 
 At the site, inspect the [actual guest and providers](implementation-binding.md#platform-guest-handoff).
 For a mismatch after creation, check that the writer preserves the result for reconciliation
-and withholds configuration. The probe tests the decision alone. It leaves enforcement,
+and withholds configuration. The probe tests the predicates in isolation. It leaves enforcement,
 service readiness and the [owner's assessment](#stakeholder-validation) open.
 
 ### Reusable VM templates

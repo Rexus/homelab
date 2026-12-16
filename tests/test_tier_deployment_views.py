@@ -84,6 +84,36 @@ class DeploymentViews(unittest.TestCase):
             self.assertEqual(edges[f"HL-PLACE-PROXMOX-{slot}"], (
                 f"occurrence:{proxmox}#host{slot}", f"occurrence:HL-SYSTEM#Hardware/Physical%20servers/host{slot}"))
 
+    def test_platform_examples_share_behavior_but_keep_tier_requests_and_guest_results_separate(self):
+        svg = ET.parse(UPSTREAM / "architecture/generated/platform/PlatformGuestExamples.svg")
+        nodes = {e.get("data-model"): e for e in svg.iter() if e.get("data-model")}
+        edges = {e.get("data-relation"): (e.get("data-from"), e.get("data-to"))
+                 for e in svg.iter() if e.get("data-relation")}
+        selected = (
+            ("CACHE", 1, "HL-PRODUCT-CACHE-1", "cache-1"),
+            ("CACHE", 2, "HL-PRODUCT-CACHE-2", "cache-2"),
+            ("INTAKE", 1, "HL-VERIFIED-PUBLICATION-GUEST", "intake-1"),
+        )
+        for owner, index, guest, key in selected:
+            action = f"HL-{owner}-CREATE-{index}"
+            self.assertIn(key, "".join(nodes[guest].itertext()))
+            self.assertIn("TemplateGuestProvisioning", "".join(nodes[action].itertext()))
+            self.assertEqual(edges[f"HL-{owner}-PROVENANCE-{index}"], (guest, action))
+            self.assertEqual(edges[f"HL-{owner}-AUTHORITY-{index}"], (action, f"HL-{owner}-CAPACITY-CHANGE"))
+        self.assertEqual({source for source, target in edges.values() if target == "HL-CACHE-HA-RULE"},
+                         {"HL-PRODUCT-CACHE-1", "HL-PRODUCT-CACHE-2"})
+
+    def test_platform_handoff_shows_both_evidence_sources_and_distinct_refusals(self):
+        svg = ET.parse(UPSTREAM / "architecture/generated/platform/PlatformGuestProvisioning.svg")
+        dependencies = {(e.get("data-from"), e.get("data-to"))
+                        for e in svg.iter() if e.get("data-kind") == "dependency"}
+        for client, supplier in (("WITHHOLD-CREATION", "CHECK-SELECTION"), ("COPY-BOOT-DISK", "CHECK-SELECTION"),
+                                 ("INSPECT", "OBSERVE-PROVIDER"), ("INSPECT", "OBSERVE-GUEST"),
+                                 ("HOLD", "INSPECT"), ("RELEASE", "INSPECT"), ("CONFIGURATION", "RELEASE")):
+            self.assertIn((f"HL-GUEST-{client}", f"HL-GUEST-{supplier}"), dependencies)
+        self.assertEqual({target for source, target in dependencies if source == "HL-GUEST-CONFIGURATION"},
+                         {"HL-GUEST-RELEASE"})
+
     def test_cache_placement_shows_one_rule_and_two_distinct_physical_paths(self):
         svg = ET.parse(UPSTREAM / "architecture/generated/software-intake/SoftwareIntakeCacheHostPlacement.svg")
         edges = {e.get("data-relation"): (e.get("data-from"), e.get("data-to"))

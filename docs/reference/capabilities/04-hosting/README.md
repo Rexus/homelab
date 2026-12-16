@@ -68,11 +68,27 @@ administration nor ownership of the underlying storage.
 
 ## Table of contents
 
+- [Shared platform use cases](#shared-platform-use-cases)
 - [Components and interfaces](#components-and-interfaces)
 - [Supplied and consumed interfaces](#supplied-and-consumed-interfaces)
 - [Design choices](#design-choices)
 - [Design constraints](#design-constraints)
 - [Realization](#realization)
+
+## Shared platform use cases
+
+[![Provision a guest, maintain a protected group and restore capacity after host loss](../../../../architecture/generated/platform/PlatformUseCaseCoverage.svg)](../../../../architecture/generated/platform/PlatformUseCaseCoverage.svg)
+
+**Service owner and operator.** The owner requests a guest and identifies all VMs that
+provide a protected function. Tier 0 checks placement when membership changes. After a host
+loss, the owner checks the surviving service while the operator restores protection.
+In SkyView, open [PlatformUseCases.sysml](../../../../architecture/model/cloud-infrastructure/shared-platform/PlatformUseCases.sysml)
+and select **Shared Platform | Use cases**.
+
+The [cache pair and publication worker](02-provisioning.md#guest-provisioning-examples)
+use the same provisioning behavior. Only the pair needs host separation in this example.
+After a failure, record [service return and restored protection](../../../operations/06-resilience/recovery/README.md#plan-for-every-failure)
+against their separate deadlines.
 
 ## Components and interfaces
 
@@ -157,12 +173,24 @@ realization rather than the definition of this capability.
 | Recovery | Recovery authority and inputs survive loss of the runtime and hosted management services |
 | Data | Application datasets and infrastructure/cluster state are identified separately; persistence and backup are explicit contracts |
 
+[![Platform obligations for independent clones, guest handoff and protected VM groups](../../../../architecture/generated/platform/PlatformObligations.svg)](../../../../architecture/generated/platform/PlatformObligations.svg)
+
+**What needs checking?** Each guest must be able to boot independently of its template.
+Tier 0 checks the resulting guest against the approved request before releasing it for
+configuration. Protection adds a check on the complete group and its physical placement.
+In SkyView, open [PlatformRequirements.sysml](../../../../architecture/model/cloud-infrastructure/shared-platform/PlatformRequirements.sysml)
+and select **Shared Platform | Obligations**.
+
+Follow the [guest acceptance decision](02-provisioning.md#guest-provisioning-and-acceptance)
+and the [protected group checks](../../../engineering/implementation-binding.md#platform-vm-protection)
+to see which observations each decision needs.
+
 ## Realization
 
-**Selected repository realization:** Proxmox hosts supply VM execution and Kubernetes
-supplies orchestration. These are the current implementation choices, not interchangeable
-provider switches. Talos is the supplied Kubernetes node OS. Conceptual alternatives
-require their own validated integration; see [implementation support](../../implementation-support.md).
+In the selected [product architecture](../../../../architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml),
+Proxmox hosts supply VM execution. [Kubernetes](03-kubernetes.md) supplies orchestration
+on the selected node VMs. Talos is the supplied Kubernetes node OS. Other choices require
+their own validated integration. See [implementation support](../../implementation-support.md).
 
 Tier 0 owns host control and VM template publication; each consuming tier retains
 its definitions, inventory and state.
