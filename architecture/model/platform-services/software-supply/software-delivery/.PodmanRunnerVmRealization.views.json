@@ -1,0 +1,365 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "general-podman-runner-vm",
+      "title": "General Podman runner VM | Job and artifact boundaries",
+      "owner": ".",
+      "subject": "HL-BUILD-PODMAN-REFERENCE",
+      "presentation": true,
+      "width": 1905,
+      "height": 884,
+      "nodes": [
+        {
+          "element": "HL-BUILD-PODMAN-OPTION",
+          "x": 25,
+          "y": 184,
+          "width": 296,
+          "height": 75
+        },
+        {
+          "element": "HL-BUILD-PODMAN-DELIVERY-NETWORK",
+          "x": 25,
+          "y": 571,
+          "width": 296,
+          "height": 76
+        },
+        {
+          "element": "HL-BUILD-PODMAN-TAGGED",
+          "x": 25,
+          "y": 719,
+          "width": 296,
+          "height": 74
+        },
+        {
+          "element": "HL-BUILD-PODMAN-VM",
+          "x": 408,
+          "y": 84,
+          "width": 720,
+          "height": 656
+        },
+        {
+          "element": "HL-BUILD-PODMAN-OS",
+          "x": 430,
+          "y": 136,
+          "width": 676,
+          "height": 400,
+          "parent": "HL-BUILD-PODMAN-VM"
+        },
+        {
+          "element": "HL-BUILD-PODMAN-RUNNER",
+          "x": 696,
+          "y": 185,
+          "width": 377,
+          "height": 150,
+          "parent": "HL-BUILD-PODMAN-OS"
+        },
+        {
+          "element": "HL-BUILD-PODMAN-ENROLLMENT",
+          "x": 713,
+          "y": 256,
+          "width": 343,
+          "height": 64,
+          "parent": "HL-BUILD-PODMAN-RUNNER"
+        },
+        {
+          "element": "HL-BUILD-PODMAN-TOOLS",
+          "x": 696,
+          "y": 410,
+          "width": 377,
+          "height": 95,
+          "parent": "HL-BUILD-PODMAN-OS"
+        },
+        {
+          "element": "HL-BUILD-PODMAN-OS-DISK",
+          "x": 781,
+          "y": 575,
+          "width": 310,
+          "height": 68,
+          "parent": "HL-BUILD-PODMAN-VM"
+        },
+        {
+          "element": "HL-BUILD-PODMAN-NIC",
+          "x": 432,
+          "y": 575,
+          "width": 230,
+          "height": 68,
+          "parent": "HL-BUILD-PODMAN-VM"
+        },
+        {
+          "element": "HL-BUILD-PODMAN-TPM",
+          "x": 438,
+          "y": 655,
+          "width": 265,
+          "height": 66,
+          "parent": "HL-BUILD-PODMAN-VM"
+        },
+        {
+          "element": "HL-BUILD-PODMAN-APP-NETWORK",
+          "x": 1547,
+          "y": 32,
+          "width": 322,
+          "height": 76
+        },
+        {
+          "element": "HL-BUILD-PODMAN-SOURCE",
+          "x": 1547,
+          "y": 196,
+          "width": 322,
+          "height": 76
+        },
+        {
+          "element": "HL-BUILD-PODMAN-REGISTRY",
+          "x": 1547,
+          "y": 414,
+          "width": 322,
+          "height": 76
+        },
+        {
+          "element": "HL-BUILD-PODMAN-HOSTING",
+          "x": 1547,
+          "y": 591,
+          "width": 322,
+          "height": 76
+        },
+        {
+          "element": "HL-BUILD-PODMAN-TEMPLATE",
+          "x": 1547,
+          "y": 728,
+          "width": 322,
+          "height": 76
+        },
+        {
+          "element": "HL-BUILD-PODMAN-DISK-PROVIDER",
+          "x": 782,
+          "y": 787,
+          "width": 320,
+          "height": 76
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-BUILD-PODMAN-REALIZATION",
+          "from": "HL-BUILD-PODMAN-OPTION",
+          "to": "HL-BUILD-PODMAN-RUNNER",
+          "points": [
+            [
+              321,
+              219
+            ],
+            [
+              696,
+              219
+            ]
+          ],
+          "label": [
+            555,
+            206
+          ]
+        },
+        {
+          "element": "HL-BUILD-PODMAN-EXECUTES",
+          "from": "HL-BUILD-PODMAN-RUNNER",
+          "to": "HL-BUILD-PODMAN-TOOLS",
+          "points": [
+            [
+              986,
+              335
+            ],
+            [
+              986,
+              410
+            ]
+          ],
+          "label": [
+            887,
+            374
+          ]
+        },
+        {
+          "element": "HL-BUILD-PODMAN-JOB-POLL",
+          "from": "HL-BUILD-PODMAN-VM",
+          "to": "HL-BUILD-PODMAN-SOURCE",
+          "points": [
+            [
+              1128,
+              222
+            ],
+            [
+              1547,
+              222
+            ]
+          ],
+          "label": [
+            1332,
+            198
+          ]
+        },
+        {
+          "element": "HL-BUILD-PODMAN-PUBLISH",
+          "from": "HL-BUILD-PODMAN-VM",
+          "to": "HL-BUILD-PODMAN-REGISTRY",
+          "points": [
+            [
+              1128,
+              449
+            ],
+            [
+              1547,
+              449
+            ]
+          ],
+          "label": [
+            1331,
+            426
+          ]
+        },
+        {
+          "element": "HL-BUILD-PODMAN-APP-SOURCE",
+          "from": "HL-BUILD-PODMAN-SOURCE",
+          "to": "HL-BUILD-PODMAN-APP-NETWORK",
+          "points": [
+            [
+              1710,
+              196
+            ],
+            [
+              1710,
+              108
+            ]
+          ],
+          "label": [
+            1717,
+            153
+          ]
+        },
+        {
+          "element": "HL-BUILD-PODMAN-APP-REGISTRY",
+          "from": "HL-BUILD-PODMAN-REGISTRY",
+          "to": "HL-BUILD-PODMAN-APP-NETWORK",
+          "points": [
+            [
+              1869,
+              449
+            ],
+            [
+              1888,
+              449
+            ],
+            [
+              1888,
+              68
+            ],
+            [
+              1869,
+              68
+            ]
+          ],
+          "label": [
+            1737,
+            346
+          ]
+        },
+        {
+          "element": "HL-BUILD-PODMAN-NIC-ATTACHMENT",
+          "from": "HL-BUILD-PODMAN-VM",
+          "to": "HL-BUILD-PODMAN-DELIVERY-NETWORK",
+          "points": [
+            [
+              408,
+              609
+            ],
+            [
+              321,
+              609
+            ]
+          ],
+          "label": [
+            213,
+            554
+          ]
+        },
+        {
+          "element": "HL-BUILD-PODMAN-TAGGED-ROUTE",
+          "from": "HL-BUILD-PODMAN-DELIVERY-NETWORK",
+          "to": "HL-BUILD-PODMAN-TAGGED",
+          "points": [
+            [
+              166,
+              647
+            ],
+            [
+              166,
+              719
+            ]
+          ],
+          "label": [
+            168,
+            682
+          ]
+        },
+        {
+          "element": "HL-BUILD-PODMAN-VM-HOST",
+          "from": "HL-BUILD-PODMAN-VM",
+          "to": "HL-BUILD-PODMAN-HOSTING",
+          "points": [
+            [
+              1128,
+              627
+            ],
+            [
+              1547,
+              627
+            ]
+          ],
+          "label": [
+            1320,
+            609
+          ]
+        },
+        {
+          "element": "HL-BUILD-PODMAN-DISK-BACKING",
+          "from": "HL-BUILD-PODMAN-OS-DISK",
+          "to": "HL-BUILD-PODMAN-DISK-PROVIDER",
+          "points": [
+            [
+              928,
+              643
+            ],
+            [
+              928,
+              787
+            ]
+          ],
+          "label": [
+            931,
+            763
+          ]
+        },
+        {
+          "element": "HL-BUILD-PODMAN-CLONE",
+          "from": "HL-BUILD-PODMAN-OS",
+          "to": "HL-BUILD-PODMAN-TEMPLATE",
+          "points": [
+            [
+              1100,
+              536
+            ],
+            [
+              1100,
+              766
+            ],
+            [
+              1547,
+              766
+            ]
+          ],
+          "label": [
+            1308,
+            743
+          ]
+        }
+      ]
+    }
+  ]
+}

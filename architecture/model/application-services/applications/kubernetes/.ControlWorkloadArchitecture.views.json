@@ -1,0 +1,827 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "control-netbox-cache-workload",
+      "title": "Control | NetBox cache workload",
+      "owner": ".",
+      "subject": "HL-K8S-CONTROL-SCOPE",
+      "presentation": true,
+      "width": 1660,
+      "height": 850,
+      "boundaries": [],
+      "nodes": [
+        {
+          "element": "HL-K8S-CONTROL-SCOPE",
+          "x": 36,
+          "y": 90,
+          "width": 1146,
+          "height": 710
+        },
+        {
+          "element": "HL-K8S-NS-NETBOX",
+          "x": 68,
+          "y": 173,
+          "width": 1083,
+          "height": 596,
+          "parent": "HL-K8S-CONTROL-SCOPE"
+        },
+        {
+          "element": "HL-K8S-NETBOX-CACHE-SERVICE",
+          "x": 100,
+          "y": 249,
+          "width": 280,
+          "height": 129,
+          "parent": "HL-K8S-NS-NETBOX"
+        },
+        {
+          "element": "HL-K8S-NETBOX-CACHE-PODS",
+          "x": 804,
+          "y": 245,
+          "width": 308,
+          "height": 129,
+          "parent": "HL-K8S-NS-NETBOX"
+        },
+        {
+          "element": "HL-K8S-NETBOX-CACHE-STS",
+          "x": 434,
+          "y": 438,
+          "width": 677,
+          "height": 279,
+          "parent": "HL-K8S-NS-NETBOX"
+        },
+        {
+          "element": "HL-K8S-NETBOX-CACHE-TEMPLATE",
+          "x": 460,
+          "y": 531,
+          "width": 296,
+          "height": 124,
+          "parent": "HL-K8S-NETBOX-CACHE-STS"
+        },
+        {
+          "element": "HL-K8S-NETBOX-CACHE-CLAIM",
+          "x": 799,
+          "y": 531,
+          "width": 287,
+          "height": 124,
+          "parent": "HL-K8S-NETBOX-CACHE-STS"
+        },
+        {
+          "element": "HL-K8S-CONTROL-TALOS",
+          "x": 1253,
+          "y": 260,
+          "width": 360,
+          "height": 119,
+          "labels": [
+            {
+              "text": "Selected Talos role and VM placements",
+              "x": 12,
+              "y": 100,
+              "size": 13
+            }
+          ]
+        },
+        {
+          "element": "HL-K8S-NETBOX-CACHE-ROLE",
+          "x": 1253,
+          "y": 436,
+          "width": 360,
+          "height": 116
+        },
+        {
+          "element": "HL-VC-K8S-NETBOX-CACHE-RENDER",
+          "x": 1253,
+          "y": 620,
+          "width": 360,
+          "height": 132
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-K8S-NETBOX-CACHE-ENDPOINTS",
+          "from": "HL-K8S-NETBOX-CACHE-SERVICE",
+          "to": "HL-K8S-NETBOX-CACHE-PODS",
+          "points": [
+            [
+              380,
+              303
+            ],
+            [
+              804,
+              303
+            ]
+          ],
+          "label": [
+            592,
+            284
+          ]
+        },
+        {
+          "element": "HL-K8S-NETBOX-CACHE-REALIZATION",
+          "from": "HL-K8S-NETBOX-CACHE-ROLE",
+          "to": "HL-K8S-NETBOX-CACHE-STS",
+          "points": [
+            [
+              1253,
+              493
+            ],
+            [
+              1111,
+              493
+            ]
+          ],
+          "label": [
+            1314,
+            420
+          ]
+        },
+        {
+          "element": "HL-K8S-NETBOX-CACHE-OWNER",
+          "from": "HL-K8S-NETBOX-CACHE-PODS",
+          "to": "HL-K8S-NETBOX-CACHE-STS",
+          "points": [
+            [
+              959,
+              374
+            ],
+            [
+              959,
+              438
+            ]
+          ],
+          "label": [
+            925,
+            409
+          ]
+        },
+        {
+          "element": "HL-K8S-NETBOX-CACHE-GOVERNING-SERVICE",
+          "from": "HL-K8S-NETBOX-CACHE-STS",
+          "to": "HL-K8S-NETBOX-CACHE-SERVICE",
+          "points": [
+            [
+              434,
+              610
+            ],
+            [
+              234,
+              610
+            ],
+            [
+              234,
+              378
+            ]
+          ],
+          "label": [
+            247,
+            561
+          ]
+        },
+        {
+          "element": "HL-K8S-NETBOX-CACHE-DATA",
+          "from": "HL-K8S-NETBOX-CACHE-TEMPLATE",
+          "to": "HL-K8S-NETBOX-CACHE-CLAIM",
+          "points": [
+            [
+              756,
+              604
+            ],
+            [
+              799,
+              604
+            ]
+          ],
+          "label": [
+            778,
+            676
+          ]
+        },
+        {
+          "element": "HL-K8S-CONTROL-RUNTIME-BINDING",
+          "from": "HL-K8S-CONTROL-SCOPE",
+          "to": "HL-K8S-CONTROL-TALOS",
+          "points": [
+            [
+              1182,
+              222
+            ],
+            [
+              1435,
+              222
+            ],
+            [
+              1435,
+              260
+            ]
+          ],
+          "label": [
+            1302,
+            206
+          ]
+        },
+        {
+          "element": "HL-BIND-K8S-NETBOX-CACHE-RENDER",
+          "from": "HL-VC-K8S-NETBOX-CACHE-RENDER",
+          "to": "HL-K8S-NS-NETBOX",
+          "points": [
+            [
+              1253,
+              678
+            ],
+            [
+              1218,
+              678
+            ],
+            [
+              1218,
+              740
+            ],
+            [
+              1151,
+              740
+            ]
+          ],
+          "label": [
+            1348,
+            596
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control-netbox-network-dependencies",
+      "title": "Control | NetBox network dependencies",
+      "owner": ".",
+      "subject": "HL-K8S-CONTROL-SCOPE",
+      "presentation": true,
+      "width": 2015,
+      "height": 1405,
+      "boundaries": [],
+      "nodes": [
+        {
+          "element": "HL-K8S-CONTROL-SCOPE",
+          "x": 408,
+          "y": 76,
+          "width": 1570,
+          "height": 1106
+        },
+        {
+          "element": "HL-K8S-NS-INGRESS-SYSTEM",
+          "x": 438,
+          "y": 157,
+          "width": 570,
+          "height": 393,
+          "parent": "HL-K8S-CONTROL-SCOPE"
+        },
+        {
+          "element": "HL-K8S-NS-NETBOX",
+          "x": 1040,
+          "y": 157,
+          "width": 900,
+          "height": 975,
+          "parent": "HL-K8S-CONTROL-SCOPE"
+        },
+        {
+          "element": "HL-K8S-NS-KUBE-SYSTEM",
+          "x": 438,
+          "y": 619,
+          "width": 570,
+          "height": 513,
+          "parent": "HL-K8S-CONTROL-SCOPE"
+        },
+        {
+          "element": "HL-K8S-NETBOX-PRIVATE-HOST",
+          "x": 42,
+          "y": 214,
+          "width": 320,
+          "height": 116
+        },
+        {
+          "element": "HL-K8S-NETBOX-APP-ROLE",
+          "x": 42,
+          "y": 684,
+          "width": 320,
+          "height": 128,
+          "labels": [
+            {
+              "text": "Logical application role",
+              "x": 12,
+              "y": 109,
+              "size": 13
+            }
+          ]
+        },
+        {
+          "element": "HL-K8S-NETBOX-OIDC-ISSUER",
+          "x": 42,
+          "y": 984,
+          "width": 320,
+          "height": 125
+        },
+        {
+          "element": "HL-K8S-CONTROL-TRAEFIK-NODEPORT",
+          "x": 464,
+          "y": 235,
+          "width": 233,
+          "height": 118,
+          "parent": "HL-K8S-NS-INGRESS-SYSTEM"
+        },
+        {
+          "element": "HL-K8S-CONTROL-TRAEFIK-PODS",
+          "x": 741,
+          "y": 235,
+          "width": 234,
+          "height": 118,
+          "parent": "HL-K8S-NS-INGRESS-SYSTEM"
+        },
+        {
+          "element": "HL-K8S-CONTROL-TRAEFIK",
+          "x": 464,
+          "y": 410,
+          "width": 511,
+          "height": 113,
+          "parent": "HL-K8S-NS-INGRESS-SYSTEM"
+        },
+        {
+          "element": "HL-K8S-NETBOX-INGRESS-RULE",
+          "x": 1070,
+          "y": 235,
+          "width": 378,
+          "height": 125,
+          "parent": "HL-K8S-NS-NETBOX"
+        },
+        {
+          "element": "HL-K8S-NETBOX-WEB-SERVICE",
+          "x": 1510,
+          "y": 235,
+          "width": 395,
+          "height": 125,
+          "parent": "HL-K8S-NS-NETBOX"
+        },
+        {
+          "element": "HL-K8S-NETBOX-CACHE-SERVICE",
+          "x": 1070,
+          "y": 464,
+          "width": 378,
+          "height": 120,
+          "parent": "HL-K8S-NS-NETBOX"
+        },
+        {
+          "element": "HL-K8S-NETBOX-CACHE-ENDPOINT-SLICES",
+          "x": 1510,
+          "y": 464,
+          "width": 395,
+          "height": 120,
+          "parent": "HL-K8S-NS-NETBOX"
+        },
+        {
+          "element": "HL-K8S-NETBOX-DB-WRITER",
+          "x": 1070,
+          "y": 758,
+          "width": 378,
+          "height": 123,
+          "parent": "HL-K8S-NS-NETBOX"
+        },
+        {
+          "element": "HL-K8S-NETBOX-PG-RESOURCE",
+          "x": 1510,
+          "y": 758,
+          "width": 395,
+          "height": 123,
+          "parent": "HL-K8S-NS-NETBOX"
+        },
+        {
+          "element": "HL-K8S-NETBOX-CLIENT-PODS",
+          "x": 1070,
+          "y": 970,
+          "width": 378,
+          "height": 117,
+          "parent": "HL-K8S-NS-NETBOX"
+        },
+        {
+          "element": "HL-K8S-NETBOX-WEB-POD-TARGETS",
+          "x": 1510,
+          "y": 970,
+          "width": 395,
+          "height": 117,
+          "parent": "HL-K8S-NS-NETBOX"
+        },
+        {
+          "element": "HL-K8S-CONTROL-COREDNS",
+          "x": 468,
+          "y": 709,
+          "width": 508,
+          "height": 118,
+          "parent": "HL-K8S-NS-KUBE-SYSTEM"
+        },
+        {
+          "element": "HL-K8S-CONTROL-CILIUM",
+          "x": 468,
+          "y": 931,
+          "width": 508,
+          "height": 118,
+          "parent": "HL-K8S-NS-KUBE-SYSTEM"
+        },
+        {
+          "element": "HL-K8S-CONTROL-KUBE-PRISM",
+          "x": 493,
+          "y": 1233,
+          "width": 500,
+          "height": 124
+        },
+        {
+          "element": "HL-K8S-CONTROL-TALOS",
+          "x": 1150,
+          "y": 1233,
+          "width": 500,
+          "height": 124,
+          "labels": [
+            {
+              "text": "Virtual machines and physical placement",
+              "x": 12,
+              "y": 105,
+              "size": 13
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-K8S-NETBOX-INGRESS-HOST",
+          "from": "HL-K8S-NETBOX-INGRESS-RULE",
+          "to": "HL-K8S-NETBOX-PRIVATE-HOST",
+          "points": [
+            [
+              1250,
+              235
+            ],
+            [
+              1250,
+              145
+            ],
+            [
+              202,
+              145
+            ],
+            [
+              202,
+              214
+            ]
+          ],
+          "label": [
+            737,
+            135
+          ]
+        },
+        {
+          "element": "HL-K8S-NETBOX-PRIVATE-ENTRY",
+          "from": "HL-K8S-NETBOX-PRIVATE-HOST",
+          "to": "HL-K8S-CONTROL-TRAEFIK-NODEPORT",
+          "points": [
+            [
+              362,
+              277
+            ],
+            [
+              464,
+              277
+            ]
+          ],
+          "label": [
+            203,
+            181
+          ]
+        },
+        {
+          "element": "HL-K8S-CONTROL-TRAEFIK-SELECTOR",
+          "from": "HL-K8S-CONTROL-TRAEFIK-NODEPORT",
+          "to": "HL-K8S-CONTROL-TRAEFIK-PODS",
+          "points": [
+            [
+              697,
+              304
+            ],
+            [
+              741,
+              304
+            ]
+          ],
+          "label": [
+            718,
+            378
+          ]
+        },
+        {
+          "element": "HL-K8S-NETBOX-TRAEFIK-RULE",
+          "from": "HL-K8S-CONTROL-TRAEFIK-PODS",
+          "to": "HL-K8S-NETBOX-INGRESS-RULE",
+          "points": [
+            [
+              975,
+              279
+            ],
+            [
+              1070,
+              279
+            ]
+          ],
+          "label": [
+            1167,
+            391
+          ]
+        },
+        {
+          "element": "HL-K8S-NETBOX-INGRESS-CLASS",
+          "from": "HL-K8S-NETBOX-INGRESS-RULE",
+          "to": "HL-K8S-CONTROL-TRAEFIK",
+          "points": [
+            [
+              1070,
+              306
+            ],
+            [
+              1020,
+              306
+            ],
+            [
+              1020,
+              457
+            ],
+            [
+              975,
+              457
+            ]
+          ],
+          "label": [
+            769,
+            574
+          ]
+        },
+        {
+          "element": "HL-K8S-NETBOX-INGRESS-TO-WEB",
+          "from": "HL-K8S-NETBOX-INGRESS-RULE",
+          "to": "HL-K8S-NETBOX-WEB-SERVICE",
+          "points": [
+            [
+              1448,
+              302
+            ],
+            [
+              1510,
+              302
+            ]
+          ],
+          "label": [
+            1480,
+            386
+          ]
+        },
+        {
+          "element": "HL-K8S-NETBOX-WEB-BACKEND",
+          "from": "HL-K8S-NETBOX-WEB-SERVICE",
+          "to": "HL-K8S-NETBOX-WEB-POD-TARGETS",
+          "points": [
+            [
+              1905,
+              245
+            ],
+            [
+              1921,
+              245
+            ],
+            [
+              1921,
+              1002
+            ],
+            [
+              1905,
+              1002
+            ]
+          ],
+          "label": [
+            1696,
+            943
+          ]
+        },
+        {
+          "element": "HL-K8S-NETBOX-CACHE-CLIENT",
+          "from": "HL-K8S-NETBOX-CLIENT-PODS",
+          "to": "HL-K8S-NETBOX-CACHE-SERVICE",
+          "points": [
+            [
+              1448,
+              1022
+            ],
+            [
+              1476,
+              1022
+            ],
+            [
+              1476,
+              546
+            ],
+            [
+              1448,
+              546
+            ]
+          ],
+          "label": [
+            1271,
+            706
+          ]
+        },
+        {
+          "element": "HL-K8S-NETBOX-DB-CLIENT",
+          "from": "HL-K8S-NETBOX-CLIENT-PODS",
+          "to": "HL-K8S-NETBOX-DB-WRITER",
+          "points": [
+            [
+              1290,
+              970
+            ],
+            [
+              1290,
+              881
+            ]
+          ],
+          "label": [
+            1290,
+            928
+          ]
+        },
+        {
+          "element": "HL-K8S-NETBOX-CACHE-SLICES",
+          "from": "HL-K8S-NETBOX-CACHE-ENDPOINT-SLICES",
+          "to": "HL-K8S-NETBOX-CACHE-SERVICE",
+          "points": [
+            [
+              1510,
+              512
+            ],
+            [
+              1448,
+              512
+            ]
+          ],
+          "label": [
+            1478,
+            614
+          ]
+        },
+        {
+          "element": "HL-K8S-NETBOX-DB-WRITER-SCOPE",
+          "from": "HL-K8S-NETBOX-DB-WRITER",
+          "to": "HL-K8S-NETBOX-PG-RESOURCE",
+          "points": [
+            [
+              1448,
+              821
+            ],
+            [
+              1510,
+              821
+            ]
+          ],
+          "label": [
+            1478,
+            906
+          ]
+        },
+        {
+          "element": "HL-K8S-NETBOX-DNS-LOOKUP",
+          "from": "HL-K8S-NETBOX-CLIENT-PODS",
+          "to": "HL-K8S-CONTROL-COREDNS",
+          "points": [
+            [
+              1070,
+              1005
+            ],
+            [
+              1034,
+              1005
+            ],
+            [
+              1034,
+              793
+            ],
+            [
+              976,
+              793
+            ]
+          ],
+          "label": [
+            734,
+            868
+          ]
+        },
+        {
+          "element": "HL-K8S-NETBOX-DNS-ENDPOINTS",
+          "from": "HL-K8S-CONTROL-COREDNS",
+          "to": "HL-K8S-NETBOX-CACHE-ENDPOINT-SLICES",
+          "points": [
+            [
+              976,
+              760
+            ],
+            [
+              1021,
+              760
+            ],
+            [
+              1021,
+              664
+            ],
+            [
+              1705,
+              664
+            ],
+            [
+              1705,
+              584
+            ]
+          ],
+          "label": [
+            1372,
+            685
+          ]
+        },
+        {
+          "element": "HL-K8S-NETBOX-POD-ROUTING",
+          "from": "HL-K8S-NETBOX-CLIENT-PODS",
+          "to": "HL-K8S-CONTROL-CILIUM",
+          "points": [
+            [
+              1070,
+              1040
+            ],
+            [
+              976,
+              1040
+            ]
+          ],
+          "label": [
+            757,
+            1112
+          ]
+        },
+        {
+          "element": "HL-K8S-NETBOX-OIDC-CLIENT",
+          "from": "HL-K8S-NETBOX-APP-ROLE",
+          "to": "HL-K8S-NETBOX-OIDC-ISSUER",
+          "points": [
+            [
+              187,
+              812
+            ],
+            [
+              187,
+              984
+            ]
+          ],
+          "label": [
+            184,
+            938
+          ]
+        },
+        {
+          "element": "HL-K8S-CONTROL-CILIUM-API",
+          "from": "HL-K8S-CONTROL-CILIUM",
+          "to": "HL-K8S-CONTROL-KUBE-PRISM",
+          "points": [
+            [
+              727,
+              1049
+            ],
+            [
+              727,
+              1233
+            ]
+          ],
+          "label": [
+            701,
+            1085
+          ]
+        },
+        {
+          "element": "HL-K8S-CONTROL-PRISM-ROLE",
+          "from": "HL-K8S-CONTROL-KUBE-PRISM",
+          "to": "HL-K8S-CONTROL-TALOS",
+          "points": [
+            [
+              993,
+              1295
+            ],
+            [
+              1150,
+              1295
+            ]
+          ],
+          "label": [
+            1071,
+            1382
+          ]
+        }
+      ]
+    }
+  ]
+}

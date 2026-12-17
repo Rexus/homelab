@@ -5,6 +5,23 @@ package PlatformAvailabilityScenarios {
     private import PlatformProductArchitecture::ProxmoxVirtualization;
     private import ProxmoxHaBehavior::ProxmoxHaReference;
 
+    dependency <'HL-DEG-PUBLISHER'> 'Sole publisher'
+        from SoftwareIntakeProductArchitecture::recoverPublisher
+        to SoftwareIntakeProductArchitecture::'Verified publication reference'::'intake-1';
+    dependency <'HL-DEG-CACHE'> 'Both VM identities'
+        from SoftwareIntakeProductArchitecture::protectCachePair
+        to SoftwareIntakeProductArchitecture::referenceExample;
+    dependency <'HL-DEG-HOSTS'> 'Physical domains'
+        from PlatformProductArchitecture::recoverHostCapacity to PlatformProductArchitecture::virtualization;
+    dependency <'HL-DEG-TEST-PUBLISHER'> 'Fresh publication'
+        from SoftwareIntakeVerificationCases::checkPublisherRestoration
+        to SoftwareIntakeProductArchitecture::recoverPublisher;
+    dependency <'HL-DEG-TEST-CACHE'> 'Survivor path'
+        from SoftwareIntakeVerificationCases::assessCacheVmLoss
+        to SoftwareIntakeProductArchitecture::protectCachePair;
+    dependency <'HL-DEG-TEST-HOSTS'> 'Each service'
+        from ThreeHostBaseline::checkHostLoss to PlatformProductArchitecture::recoverHostCapacity;
+
     enum def PostRejoinSchedulerMode {
         enum basic;
         enum staticLoad;

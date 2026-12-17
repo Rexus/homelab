@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1360 720" role="img" aria-labelledby="title" data-view-id="platform-baseline-lifecycle">
+<title id="title">Shared Platform | Managed Linux baseline lifecycle</title>
+<metadata>renderer=skyview-svg-12; source-sha256=395eaf63ffc5a5a54c437ec35655cc05e90a14b9a09da89477051ed2aadf20bd; view-sha256=7b2928c123d068c6b09d91d266e9faf624b15fc7fc2d402a47577defec677804</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1360" height="720" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="qualification" data-boundary-kind="group" data-parent=""><title>Layout annotation: 1 · Tier 0 checks the exact candidate</title>
+<rect x="22" y="20" width="1316" height="206" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="680" y="43" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">1 · Tier 0 checks the exact candidate</text></g>
+<g data-model="HL-LINUX-CANDIDATE" data-parent="qualification"><title>PlatformGuestTemplates::Applied template candidate</title>
+<g transform="translate(50 76)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 122" width="320" height="122"><title>PlatformGuestTemplates::Applied template candidate</title><rect class="diagram-card-outline" x=".75" y=".75" width="318.5" height="120.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Applied template candidate</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: CandidateArtifact</text></svg><svg width="320" height="122" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="74" font-size="15">Stopped template and VMID</text><text class="diagram-presentation-label" x="16" y="98" font-size="15">Image digest, plan and profile</text></svg></g></g>
+<g data-model="HL-LINUX-QUALIFY" data-parent="qualification"><title>PlatformGuestTemplates::Qualify independent clone</title>
+<g transform="translate(520 76)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 122" width="320" height="122"><title>PlatformGuestTemplates::Qualify independent clone</title><rect class="diagram-card-outline" x=".75" y=".75" width="318.5" height="120.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Qualify independent clone</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: QualifyTemplate</text></svg><svg width="320" height="122" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="74" font-size="15">Test boot, agent and security</text><text class="diagram-presentation-label" x="16" y="98" font-size="15">Check disk copy and rollback</text></svg></g></g>
+<g data-model="HL-LINUX-REFUSE" data-parent="qualification"><title>PlatformGuestTemplates::Withhold publication</title>
+<g transform="translate(990 76)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 122" width="320" height="122"><title>PlatformGuestTemplates::Withhold publication</title><rect class="diagram-card-outline" x=".75" y=".75" width="318.5" height="120.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Withhold publication</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: RefuseChange</text></svg><svg width="320" height="122" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="74" font-size="15">Keep this candidate unavailable</text><text class="diagram-presentation-label" x="16" y="98" font-size="15">Resolve gaps before a new trial</text></svg></g></g>
+<g data-boundary="publication" data-boundary-kind="group" data-parent=""><title>Layout annotation: 2 · Tier 0 publication</title>
+<rect x="22" y="266" width="1316" height="430" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="680" y="289" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">2 · Tier 0 publication</text></g>
+<g data-model="HL-LINUX-RELEASE" data-parent="publication"><title>PlatformGuestTemplates::Publish approved revision</title>
+<g transform="translate(520 329)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 122" width="320" height="122"><title>PlatformGuestTemplates::Publish approved revision</title><rect class="diagram-card-outline" x=".75" y=".75" width="318.5" height="120.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Publish approved revision</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: QualifiedTemplatePublication</text></svg><svg width="320" height="122" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="74" font-size="15">Store the immutable revision</text><text class="diagram-presentation-label" x="16" y="98" font-size="15">in the protected registry</text></svg></g></g>
+<g data-model="HL-LINUX-ACTIVE" data-parent="publication"><title>PlatformGuestTemplates::Active revision</title>
+<g transform="translate(50 329)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 122" width="320" height="122"><title>PlatformGuestTemplates::Active revision</title><rect class="diagram-card-outline" x=".75" y=".75" width="318.5" height="120.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Active revision</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: TemplateRevision[0..1]</text></svg><svg width="320" height="122" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="74" font-size="15">Check current authorization</text><text class="diagram-presentation-label" x="16" y="98" font-size="15">for the selected source</text></svg></g></g>
+<g data-model="HL-LINUX-HISTORY" data-parent="publication"><title>PlatformGuestTemplates::Retained provenance</title>
+<g transform="translate(990 329)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 122" width="320" height="122"><title>PlatformGuestTemplates::Retained provenance</title><rect class="diagram-card-outline" x=".75" y=".75" width="318.5" height="120.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Retained provenance</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: TemplateRevision</text></svg><svg width="320" height="122" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="74" font-size="15">Keep the original creation record</text><text class="diagram-presentation-label" x="16" y="98" font-size="15">even after source retirement</text></svg></g></g>
+<g data-model="HL-LINUX-SELECT" data-parent="publication"><title>PlatformGuestTemplates::Select for new VM</title>
+<g transform="translate(50 544)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 122" width="320" height="122"><title>PlatformGuestTemplates::Select for new VM</title><rect class="diagram-card-outline" x=".75" y=".75" width="318.5" height="120.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Select for new VM</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: TemplateGuestProvisioning</text></svg><svg width="320" height="122" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="74" font-size="15">Create a full copy from the</text><text class="diagram-presentation-label" x="16" y="98" font-size="15">approved template revision</text></svg></g></g>
+<g data-model="HL-LINUX-RETAIN" data-parent="publication"><title>PlatformGuestTemplates::Existing full clone</title>
+<g transform="translate(990 544)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 122" width="320" height="122"><title>PlatformGuestTemplates::Existing full clone</title><rect class="diagram-card-outline" x=".75" y=".75" width="318.5" height="120.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Existing full clone</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ManagedLinuxGuest</text></svg><svg width="320" height="122" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="74" font-size="15">cache-1 keeps its own scsi0</text><text class="diagram-presentation-label" x="16" y="98" font-size="15">Guest updates stay separate</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-LINUX-TRIAL" data-kind="dependency" data-from="HL-LINUX-QUALIFY" data-to="HL-LINUX-CANDIDATE"><title>PlatformGuestTemplates::Exact inputs</title><polyline class="relationship-line" points="520,137 370,137 "/>
+<text x="445" y="123" class="relationship-label">Exact inputs</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-LINUX-ACCEPT" data-kind="dependency" data-from="HL-LINUX-RELEASE" data-to="HL-LINUX-QUALIFY"><title>PlatformGuestTemplates::Qualified</title><polyline class="relationship-line" points="790,329 790,198 "/>
+<path class="relationship-label-leader" d="M790 241.5 L809 241.5"/>
+<text x="843" y="245" class="relationship-label">Qualified</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-LINUX-DENY" data-kind="dependency" data-from="HL-LINUX-REFUSE" data-to="HL-LINUX-QUALIFY"><title>PlatformGuestTemplates::Failed check</title><polyline class="relationship-line" points="990,137 840,137 "/>
+<text x="915" y="123" class="relationship-label">Failed check</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-LINUX-ACTIVATE" data-kind="dependency" data-from="HL-LINUX-ACTIVE" data-to="HL-LINUX-RELEASE"><title>PlatformGuestTemplates::Committed</title><polyline class="relationship-line" points="370,390 520,390 "/>
+<text x="445" y="376" class="relationship-label">Committed</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-LINUX-CONSUME" data-kind="dependency" data-from="HL-LINUX-SELECT" data-to="HL-LINUX-ACTIVE"><title>PlatformGuestTemplates::Match approval</title><polyline class="relationship-line" points="210,544 210,451 "/>
+<text x="286" y="497" class="relationship-label">Match approval</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-LINUX-RECORD" data-kind="dependency" data-from="HL-LINUX-HISTORY" data-to="HL-LINUX-RELEASE"><title>PlatformGuestTemplates::Version record</title><polyline class="relationship-line" points="990,390 840,390 "/>
+<text x="915" y="376" class="relationship-label">Version record</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-LINUX-ORIGIN" data-kind="dependency" data-from="HL-LINUX-RETAIN" data-to="HL-LINUX-HISTORY"><title>PlatformGuestTemplates::Origin only</title><polyline class="relationship-line" points="1150,544 1150,451 "/>
+<text x="1206" y="497" class="relationship-label">Origin only</text></g>
+</svg>

@@ -7,28 +7,15 @@ from ipaddress import IPv4Address
 import json
 from pathlib import Path
 
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "shared/scripts"))
+from proxmox_capacity import Rejected, host_slots, name, require, valid_id
 from selected_configurations import CONFIGURATION, HERE, MODEL_ROOT, ROOT, sha, snapshot
-
-
-class Rejected(ValueError):
-    pass
-
-
-def require(condition, reason):
-    if not condition:
-        raise Rejected(reason)
 
 
 def read_json(path):
     return json.loads(path.read_bytes())
-
-
-def name(value):
-    return isinstance(value, str) and bool(value) and value == value.strip()
-
-
-def valid_id(value):
-    return type(value) is int and value > 0
 
 
 def current_model_sources():
@@ -73,17 +60,6 @@ def selected_topology(receipt, sources, lock):
             and (workers is None or (isinstance(workers, list) and len(workers) == 1
                                     and type(workers[0]) is int and workers[0] >= 0)), "native-selection-incomplete")
     return vector, quorum, workers
-
-
-def host_slots(binding, slot_count):
-    hosts = binding["hosts"]
-    require(isinstance(hosts, list) and len(hosts) == slot_count, "site-host-slot-count-mismatch")
-    nodes = [host["nodeName"] for host in hosts]
-    identities = [host["physicalHostId"] for host in hosts]
-    for values in (nodes, identities):
-        require(all(name(value) for value in values)
-                and len({value.casefold() for value in values}) == slot_count, "site-host-slots-not-distinct")
-    return nodes
 
 
 def root_instances(resources, resource_type):

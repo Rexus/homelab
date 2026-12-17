@@ -1,0 +1,44 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "intake-continuity",
+      "title": "Software Intake | Operating without Tier 2",
+      "owner": ".",
+      "subject": "SoftwareIntakeFunctionalArchitecture",
+      "presentation": true,
+      "width": 1440,
+      "height": 593,
+      "compartments": { "documentation": "hide", "ports": "hide", "attributes": "hide" },
+      "nodes": [
+        { "element": "HL-UC-INTAKE-WITHHELD", "x": 28, "y": 240, "width": 245, "height": 100 },
+        { "element": "HL-FN-INTAKE-OPERATE", "x": 510, "y": 45, "width": 292, "height": 95 },
+        { "element": "HL-FN-INTAKE-HOLD", "x": 510, "y": 183, "width": 292, "height": 95 },
+        { "element": "HL-FN-INTAKE-RESTORE", "x": 510, "y": 321, "width": 292, "height": 95 },
+        { "element": "HL-FN-INTAKE-READMIT", "x": 510, "y": 459, "width": 292, "height": 95 },
+        { "element": "HL-REQ-TIER-INDEPENDENCE", "x": 1055, "y": 45, "width": 355, "height": 95 },
+        { "element": "HL-REQ-INTAKE-NOBYPASS", "x": 1055, "y": 183, "width": 355, "height": 95 },
+        { "element": "HL-REC-ACCESS-COPY", "x": 1055, "y": 321, "width": 355, "height": 95 },
+        { "element": "HL-VC-INTAKE-DENIAL", "x": 1055, "y": 459, "width": 355, "height": 95 }
+      ],
+      "edges": [
+        { "element": "HL-INTAKE-OPERATION-PATH", "from": "HL-UC-INTAKE-WITHHELD", "to": "HL-FN-INTAKE-OPERATE",
+          "points": [[273,255],[307,255],[307,92],[510,92]], "label": [406,77] },
+        { "element": "HL-INTAKE-HOLD-PATH", "from": "HL-UC-INTAKE-WITHHELD", "to": "HL-FN-INTAKE-HOLD",
+          "points": [[273,277],[331,277],[331,230],[510,230]], "label": [420,215] },
+        { "element": "HL-INTAKE-RECOVERY-PATH", "from": "HL-UC-INTAKE-WITHHELD", "to": "HL-FN-INTAKE-RESTORE",
+          "points": [[273,303],[331,303],[331,368],[510,368]], "label": [420,353] },
+        { "element": "HL-INTAKE-RETURN-PATH", "from": "HL-UC-INTAKE-WITHHELD", "to": "HL-FN-INTAKE-READMIT",
+          "points": [[273,325],[307,325],[307,506],[510,506]], "label": [406,491] },
+        { "element": "HL-INTAKE-OPERATING-RULE", "from": "HL-FN-INTAKE-OPERATE", "to": "HL-REQ-TIER-INDEPENDENCE",
+          "points": [[802,92],[1055,92]], "label": [928,77] },
+        { "element": "HL-INTAKE-HOLD-RULE", "from": "HL-FN-INTAKE-HOLD", "to": "HL-REQ-INTAKE-NOBYPASS",
+          "points": [[802,230],[1055,230]], "label": [928,215] },
+        { "element": "HL-INTAKE-RESTORE-SOURCE", "from": "HL-FN-INTAKE-RESTORE", "to": "HL-REC-ACCESS-COPY",
+          "points": [[802,368],[1055,368]], "label": [928,353] },
+        { "element": "HL-INTAKE-READMIT-RULE", "from": "HL-FN-INTAKE-READMIT", "to": "HL-VC-INTAKE-DENIAL",
+          "points": [[802,506],[1055,506]], "label": [928,491] }
+      ]
+    }
+  ]
+}

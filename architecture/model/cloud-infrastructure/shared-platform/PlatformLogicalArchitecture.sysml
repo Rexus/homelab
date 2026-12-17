@@ -10,8 +10,16 @@ package PlatformLogicalArchitecture {
             the approved profile. Tier 0 retains infrastructure control. Running a guest
             does not transfer consuming-tier definitions, state roots or authority. */
     }
+    item def <'HL-TEMPLATE-REVISION'> TemplateRevision specializes HomelabChangeFunctionalArchitecture::ArtifactReference {
+        ref item source : HomelabChangeFunctionalArchitecture::CandidateArtifact;
+        attribute securityProfileRevision : ScalarValues::String;
+        doc /* Immutable identity covers the template candidate, trial evidence and
+            protected profile. The source locator or catalog name alone can be reused.
+            Selection eligibility can change while this record remains fixed. */
+    }
     part def TemplateDerivedGuest {
         attribute fullClone : ScalarValues::Boolean;
+        ref item birthRevision : TemplateRevision;
     }
     part def BlockStorageAccess;
     part def GuestStorageProvider {
@@ -90,7 +98,8 @@ package PlatformLogicalArchitecture {
             Template defaults alone do not establish enforced restrictions after deployment.
             Exact delegated operations, permitted configuration fields, artifact/profile
             acceptance and credential/enforcement boundaries still require qualification.
-            Automation and the detailed bootstrap handoff remain to be designed, not inferred.
+            The bounded Linux guest path is selected in PlatformProductArchitecture.
+            Wider automation and the detailed bootstrap handoff remain separate.
             Source: docs/reference/capabilities/04-hosting/02-provisioning.md and tier-0/
             ansible/roles/infrastructure_runner/tasks/main.yml, immutable_template and
             template_refresh. The trusted control-plane guard and scoped workspace exist in

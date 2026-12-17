@@ -141,10 +141,34 @@ restore results in the project recovery record.
 | All hypervisors/storage were recreated | [Whole-platform recovery](recovery/platform.md) |
 | Service-native data or identity restore | [Product procedures](recovery/README.md#service-data-and-identities) |
 
+- [What protection remains after a failure?](#remaining-protection)
 - [What must survive outside the platform?](#recovery-inputs)
 - [What is the first action after total loss?](#first-action)
 - [In what order are services restored?](#recovery-order)
 - [Which restore procedure applies?](#product-procedures)
+
+<a id="remaining-protection"></a>
+
+## What protection remains after a failure?
+
+[![Loss of a standalone guest, one member of a redundant pair or one host of the three-host platform](../../../architecture/generated/resilience/PlatformDegradation.svg)](../../../architecture/generated/resilience/PlatformDegradation.svg)
+
+**Assess each affected function.** Identify the failed unit, then follow the dependencies
+to the surviving capacity and the checks required to keep serving clients. A single host
+loss can leave different services with different levels of protection.
+In SkyView, open [PlatformAvailabilityScenarios.sysml](../../../architecture/model/resilience/PlatformAvailabilityScenarios.sysml)
+and select **Resilience | Degradation and remaining protection**.
+
+| Loss in the reference deployment | What can still work? | What to check now |
+| --- | --- | --- |
+| Standalone `intake-1` | Fresh publication stops. Consumers may have independently retained, approved versions. | Verify [retained supply](../02-software-intake/README.md#operating-without-tier-2) separately. Serving an old version cannot demonstrate fresh publication. |
+| `cache-1` or `cache-2` | The survivor can serve the virtual IP (VIP) but cannot tolerate another VM loss. | Confirm [one VIP owner](../02-software-intake/README.md#how-is-a-cache-recovered), an approved retrieval of uncached content and refusal of a disallowed request. Keep direct internet bypass closed. |
+| One of three physical hosts | Withdraw high availability (HA) status. Two independent hosts meet the count for redundancy. Assume no further loss tolerance. | Check quorum, safe writer ownership, storage access and capacity separately. Two of three voters can still agree but cannot lose another voter. |
+
+Before restarting the original VM elsewhere, [confirm fencing](recovery/host.md#1-fence-the-failed-host)
+and verify that an eligible destination has every required disk and network, spare capacity
+and separation from peers. If any check fails, keep the guest down and escalate under
+the [affected service's restoration plan](recovery/README.md#plan-for-every-failure).
 
 <a id="recovery-inputs"></a>
 

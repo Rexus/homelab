@@ -1,0 +1,1245 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "control-application-reference",
+      "title": "Control | Application reference placement",
+      "owner": ".",
+      "subject": "HL-CTRL-APPS",
+      "presentation": true,
+      "width": 1449,
+      "height": 666,
+      "boundaries": [
+        {
+          "id": "control",
+          "label": "Tier 0  |  Control KaaS",
+          "kind": "group",
+          "x": 12,
+          "y": 60,
+          "width": 1037,
+          "height": 588
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-CTRL-APPS-HEAD",
+          "x": 26,
+          "y": 122,
+          "width": 230,
+          "height": 102,
+          "parent": "control"
+        },
+        {
+          "element": "HL-CTRL-APPS-API",
+          "x": 399,
+          "y": 122,
+          "width": 230,
+          "height": 102,
+          "parent": "control"
+        },
+        {
+          "element": "HL-CTRL-APPS-KEYCLOAK",
+          "x": 784,
+          "y": 122,
+          "width": 230,
+          "height": 102,
+          "parent": "control"
+        },
+        {
+          "element": "HL-CTRL-APPS-DIRECTORY",
+          "x": 1192,
+          "y": 122,
+          "width": 230,
+          "height": 102
+        },
+        {
+          "element": "HL-CTRL-APPS-NETBOX",
+          "x": 26,
+          "y": 326,
+          "width": 230,
+          "height": 102,
+          "parent": "control"
+        },
+        {
+          "element": "HL-CTRL-APPS-CACHE",
+          "x": 399,
+          "y": 326,
+          "width": 230,
+          "height": 102,
+          "parent": "control"
+        },
+        {
+          "element": "HL-CTRL-APPS-KEYDB",
+          "x": 784,
+          "y": 302,
+          "width": 230,
+          "height": 102,
+          "parent": "control"
+        },
+        {
+          "element": "HL-CTRL-APPS-NETDB",
+          "x": 784,
+          "y": 482,
+          "width": 230,
+          "height": 102,
+          "parent": "control"
+        },
+        {
+          "element": "HL-CTRL-APPS-VAULT",
+          "x": 26,
+          "y": 482,
+          "width": 230,
+          "height": 102,
+          "parent": "control"
+        },
+        {
+          "element": "HL-CTRL-APPS-RAFT",
+          "x": 399,
+          "y": 482,
+          "width": 230,
+          "height": 102,
+          "parent": "control"
+        },
+        {
+          "element": "HL-CTRL-APPS-LOG",
+          "x": 1192,
+          "y": 482,
+          "width": 230,
+          "height": 102
+        },
+        {
+          "element": "HL-CTRL-APPS-ISSUER",
+          "x": 1192,
+          "y": 302,
+          "width": 230,
+          "height": 102
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-CTRL-APPS-R1",
+          "from": "HL-CTRL-APPS-HEAD",
+          "to": "HL-CTRL-APPS-API",
+          "points": [
+            [
+              256,
+              174
+            ],
+            [
+              399,
+              174
+            ]
+          ],
+          "label": [
+            326,
+            146
+          ]
+        },
+        {
+          "element": "HL-CTRL-APPS-R2",
+          "from": "HL-CTRL-APPS-API",
+          "to": "HL-CTRL-APPS-KEYCLOAK",
+          "points": [
+            [
+              629,
+              174
+            ],
+            [
+              784,
+              174
+            ]
+          ],
+          "label": [
+            708,
+            146
+          ]
+        },
+        {
+          "element": "HL-CTRL-APPS-R3",
+          "from": "HL-CTRL-APPS-KEYCLOAK",
+          "to": "HL-CTRL-APPS-DIRECTORY",
+          "points": [
+            [
+              1014,
+              174
+            ],
+            [
+              1192,
+              174
+            ]
+          ],
+          "label": [
+            1103,
+            146
+          ]
+        },
+        {
+          "element": "HL-CTRL-APPS-R4",
+          "from": "HL-CTRL-APPS-KEYCLOAK",
+          "to": "HL-CTRL-APPS-KEYDB",
+          "points": [
+            [
+              899,
+              224
+            ],
+            [
+              899,
+              302
+            ]
+          ],
+          "label": [
+            899,
+            270
+          ]
+        },
+        {
+          "element": "HL-CTRL-APPS-R5",
+          "from": "HL-CTRL-APPS-KEYCLOAK",
+          "to": "HL-CTRL-APPS-ISSUER",
+          "points": [
+            [
+              1014,
+              199
+            ],
+            [
+              1104,
+              199
+            ],
+            [
+              1104,
+              353
+            ],
+            [
+              1192,
+              353
+            ]
+          ],
+          "label": [
+            1105,
+            323
+          ]
+        },
+        {
+          "element": "HL-CTRL-APPS-R6",
+          "from": "HL-CTRL-APPS-NETBOX",
+          "to": "HL-CTRL-APPS-CACHE",
+          "points": [
+            [
+              256,
+              377
+            ],
+            [
+              399,
+              377
+            ]
+          ],
+          "label": [
+            327,
+            350
+          ]
+        },
+        {
+          "element": "HL-CTRL-APPS-R7",
+          "from": "HL-CTRL-APPS-NETBOX",
+          "to": "HL-CTRL-APPS-NETDB",
+          "points": [
+            [
+              256,
+              405
+            ],
+            [
+              313,
+              405
+            ],
+            [
+              313,
+              450
+            ],
+            [
+              891,
+              450
+            ],
+            [
+              891,
+              482
+            ]
+          ],
+          "label": [
+            779,
+            435
+          ]
+        },
+        {
+          "element": "HL-CTRL-APPS-R8",
+          "from": "HL-CTRL-APPS-VAULT",
+          "to": "HL-CTRL-APPS-RAFT",
+          "points": [
+            [
+              256,
+              533
+            ],
+            [
+              399,
+              533
+            ]
+          ],
+          "label": [
+            328,
+            504
+          ]
+        },
+        {
+          "element": "HL-CTRL-APPS-R9",
+          "from": "HL-CTRL-APPS-VAULT",
+          "to": "HL-CTRL-APPS-LOG",
+          "points": [
+            [
+              141,
+              584
+            ],
+            [
+              141,
+              624
+            ],
+            [
+              1307,
+              624
+            ],
+            [
+              1307,
+              584
+            ]
+          ],
+          "label": [
+            766,
+            602
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keycloak-files-backup",
+      "title": "Control | Keycloak database file backup",
+      "owner": ".",
+      "subject": "HL-CTRL-APPS-KEYDB",
+      "presentation": true,
+      "width": 1510,
+      "height": 730,
+      "boundaries": [
+        {
+          "id": "running-control",
+          "label": "Control KaaS · Keycloak namespace",
+          "kind": "group",
+          "x": 40,
+          "y": 52,
+          "width": 1425,
+          "height": 480
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-KEYCLOAK-FILES",
+          "parent": "running-control",
+          "x": 83,
+          "y": 108,
+          "width": 710,
+          "height": 365,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-KEYCLOAK-FILES-JOB",
+          "parent": "HL-KEYCLOAK-FILES",
+          "x": 117,
+          "y": 219,
+          "width": 279,
+          "height": 101,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide"
+          }
+        },
+        {
+          "element": "HL-KEYCLOAK-FILES-BACKUP-CLAIM",
+          "parent": "HL-KEYCLOAK-FILES",
+          "x": 465,
+          "y": 339,
+          "width": 286,
+          "height": 90,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide"
+          }
+        },
+        {
+          "element": "HL-CTRL-APPS-KEYDB",
+          "parent": "running-control",
+          "x": 1051,
+          "y": 220,
+          "width": 340,
+          "height": 102,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-KEYCLOAK-FILES-LIVE-BLOCK",
+          "parent": "running-control",
+          "x": 1051,
+          "y": 396,
+          "width": 340,
+          "height": 82,
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-KEYCLOAK-FILES-NAS",
+          "x": 465,
+          "y": 606,
+          "width": 352,
+          "height": 89,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-KEYCLOAK-FILES-BACKUP-SOURCE",
+          "from": "HL-KEYCLOAK-FILES-JOB",
+          "to": "HL-CTRL-APPS-KEYDB",
+          "points": [
+            [
+              396,
+              266
+            ],
+            [
+              1051,
+              266
+            ]
+          ],
+          "label": [
+            860,
+            247
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-KEYCLOAK-FILES-COMPLETE-SET",
+          "from": "HL-KEYCLOAK-FILES-JOB",
+          "to": "HL-KEYCLOAK-FILES-BACKUP-CLAIM",
+          "points": [
+            [
+              359,
+              320
+            ],
+            [
+              359,
+              381
+            ],
+            [
+              465,
+              381
+            ]
+          ],
+          "label": [
+            232,
+            368
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-KEYCLOAK-FILES-NAS-BACKING",
+          "from": "HL-KEYCLOAK-FILES-BACKUP-CLAIM",
+          "to": "HL-KEYCLOAK-FILES-NAS",
+          "points": [
+            [
+              600,
+              429
+            ],
+            [
+              600,
+              606
+            ]
+          ],
+          "label": [
+            731,
+            570
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-KEYCLOAK-FILES-LIVE-DISK",
+          "from": "HL-CTRL-APPS-KEYDB",
+          "to": "HL-KEYCLOAK-FILES-LIVE-BLOCK",
+          "points": [
+            [
+              1203,
+              322
+            ],
+            [
+              1203,
+              396
+            ]
+          ],
+          "label": [
+            1224,
+            359
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        }
+      ]
+    },
+    {
+      "id": "keycloak-files-recovery",
+      "title": "Control | Keycloak database file recovery",
+      "owner": ".",
+      "subject": "HL-KEYCLOAK-FILES-RECOVERY",
+      "presentation": true,
+      "width": 1950,
+      "height": 949,
+      "nodes": [
+        {
+          "element": "HL-KEYCLOAK-FILES-RECOVERY",
+          "x": 385,
+          "y": 154,
+          "width": 1045,
+          "height": 644,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-KEYCLOAK-RECOVERY-NAS",
+          "x": 37,
+          "y": 428,
+          "width": 296,
+          "height": 101,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-KEYCLOAK-RECOVERY-SELECTED-SET",
+          "x": 453,
+          "y": 230,
+          "width": 339,
+          "height": 94,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          },
+          "parent": "HL-KEYCLOAK-FILES-RECOVERY"
+        },
+        {
+          "element": "HL-KEYCLOAK-RECOVERY-READ-ONLY",
+          "x": 453,
+          "y": 430,
+          "width": 339,
+          "height": 97,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          },
+          "parent": "HL-KEYCLOAK-FILES-RECOVERY"
+        },
+        {
+          "element": "HL-KEYCLOAK-RECOVERY-SOURCE",
+          "x": 1041,
+          "y": 428,
+          "width": 362,
+          "height": 100,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "show",
+            "attributes": "hide"
+          },
+          "parent": "HL-KEYCLOAK-FILES-RECOVERY"
+        },
+        {
+          "element": "HL-KEYCLOAK-RECOVERY-STAGE",
+          "x": 1041,
+          "y": 657,
+          "width": 362,
+          "height": 95,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          },
+          "parent": "HL-KEYCLOAK-FILES-RECOVERY"
+        },
+        {
+          "element": "HL-KEYCLOAK-RECOVERY-TARGET",
+          "x": 1041,
+          "y": 228,
+          "width": 362,
+          "height": 102,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "show",
+            "attributes": "hide"
+          },
+          "parent": "HL-KEYCLOAK-FILES-RECOVERY"
+        },
+        {
+          "element": "HL-KEYCLOAK-RECOVERY-BLOCK",
+          "x": 1537,
+          "y": 670,
+          "width": 328,
+          "height": 97,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-KEYCLOAK-RECOVERY-SECRETS",
+          "x": 1537,
+          "y": 213,
+          "width": 380,
+          "height": 124,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-REC-ACCESS",
+          "x": 37,
+          "y": 679,
+          "width": 296,
+          "height": 227,
+          "compartments": {
+            "documentation": "hide",
+            "ports": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-REC-ACCESS-WRITER",
+          "x": 58,
+          "y": 749,
+          "width": 252,
+          "height": 130,
+          "compartments": {
+            "documentation": "show",
+            "ports": "hide",
+            "attributes": "hide"
+          },
+          "parent": "HL-REC-ACCESS"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-KEYCLOAK-RECOVERY-NAS-IMPORT",
+          "from": "HL-KEYCLOAK-RECOVERY-READ-ONLY",
+          "to": "HL-KEYCLOAK-RECOVERY-NAS",
+          "points": [
+            [
+              502,
+              527
+            ],
+            [
+              502,
+              590
+            ],
+            [
+              178,
+              590
+            ],
+            [
+              178,
+              529
+            ]
+          ],
+          "label": [
+            342,
+            571
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-KEYCLOAK-RECOVERY-SET-READ",
+          "from": "HL-KEYCLOAK-RECOVERY-SOURCE",
+          "to": "HL-KEYCLOAK-RECOVERY-READ-ONLY",
+          "points": [
+            [
+              1041,
+              491
+            ],
+            [
+              792,
+              491
+            ]
+          ],
+          "label": [
+            915,
+            470
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-KEYCLOAK-RECOVERY-VERIFY-SET",
+          "from": "HL-KEYCLOAK-RECOVERY-SOURCE",
+          "to": "HL-KEYCLOAK-RECOVERY-SELECTED-SET",
+          "points": [
+            [
+              1041,
+              444
+            ],
+            [
+              950,
+              444
+            ],
+            [
+              950,
+              280
+            ],
+            [
+              792,
+              280
+            ]
+          ],
+          "label": [
+            911,
+            256
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-KEYCLOAK-RECOVERY-STAGING",
+          "from": "HL-KEYCLOAK-RECOVERY-SOURCE",
+          "to": "HL-KEYCLOAK-RECOVERY-STAGE",
+          "points": [
+            [
+              1192,
+              528
+            ],
+            [
+              1192,
+              657
+            ]
+          ],
+          "label": [
+            1065,
+            588
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-KEYCLOAK-RECOVERY-STAGE-BLOCK",
+          "from": "HL-KEYCLOAK-RECOVERY-STAGE",
+          "to": "HL-KEYCLOAK-RECOVERY-BLOCK",
+          "points": [
+            [
+              1403,
+              699
+            ],
+            [
+              1537,
+              699
+            ]
+          ],
+          "label": [
+            1445,
+            789
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-KEYCLOAK-RECOVERY-CLONE",
+          "from": "HL-KEYCLOAK-RECOVERY-TARGET",
+          "to": "HL-KEYCLOAK-RECOVERY-SOURCE",
+          "points": [
+            [
+              1200,
+              330
+            ],
+            [
+              1200,
+              428
+            ]
+          ],
+          "label": [
+            1217,
+            368
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-KEYCLOAK-RECOVERY-TARGET-BLOCK",
+          "from": "HL-KEYCLOAK-RECOVERY-TARGET",
+          "to": "HL-KEYCLOAK-RECOVERY-BLOCK",
+          "points": [
+            [
+              1398,
+              330
+            ],
+            [
+              1398,
+              366
+            ],
+            [
+              1484,
+              366
+            ],
+            [
+              1484,
+              636
+            ],
+            [
+              1717,
+              636
+            ],
+            [
+              1717,
+              670
+            ]
+          ],
+          "label": [
+            1534,
+            589
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-KEYCLOAK-RECOVERY-TRUST",
+          "from": "HL-KEYCLOAK-RECOVERY-TARGET",
+          "to": "HL-KEYCLOAK-RECOVERY-SECRETS",
+          "points": [
+            [
+              1403,
+              276
+            ],
+            [
+              1537,
+              276
+            ]
+          ],
+          "label": [
+            1690,
+            190
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-KEYCLOAK-RECOVERY-CUSTODY",
+          "from": "HL-KEYCLOAK-FILES-RECOVERY",
+          "to": "HL-REC-ACCESS",
+          "points": [
+            [
+              385,
+              731
+            ],
+            [
+              333,
+              731
+            ]
+          ],
+          "label": [
+            165,
+            651
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        }
+      ]
+    },
+    {
+      "id": "netbox-paired-recovery",
+      "title": "Control | NetBox database and media recovery",
+      "owner": ".",
+      "subject": "HL-NETBOX-PAIRED-RECOVERY",
+      "presentation": true,
+      "width": 1950,
+      "height": 655,
+      "boundaries": [
+        {
+          "id": "live",
+          "label": "Control KaaS  |  Live",
+          "kind": "group",
+          "x": 18,
+          "y": 66,
+          "width": 505,
+          "height": 552
+        },
+        {
+          "id": "retained",
+          "label": "Independently retained copies",
+          "kind": "group",
+          "x": 552,
+          "y": 66,
+          "width": 502,
+          "height": 552
+        },
+        {
+          "id": "target",
+          "label": "Isolated restore  |  Authorized Tier 0 writer",
+          "kind": "group",
+          "x": 1082,
+          "y": 66,
+          "width": 846,
+          "height": 552
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-CTRL-APPS-NETBOX",
+          "x": 36,
+          "y": 283,
+          "width": 178,
+          "height": 108,
+          "parent": "live"
+        },
+        {
+          "element": "HL-CTRL-APPS-NETDB",
+          "x": 300,
+          "y": 146,
+          "width": 209,
+          "height": 111,
+          "parent": "live"
+        },
+        {
+          "element": "HL-CTRL-APPS-NETMEDIA",
+          "x": 300,
+          "y": 459,
+          "width": 209,
+          "height": 111,
+          "parent": "live"
+        },
+        {
+          "element": "HL-NETBOX-RECOVERY-NAS",
+          "x": 570,
+          "y": 146,
+          "width": 200,
+          "height": 111,
+          "parent": "retained"
+        },
+        {
+          "element": "HL-NETBOX-RECOVERY-RESTIC",
+          "x": 570,
+          "y": 459,
+          "width": 200,
+          "height": 111,
+          "parent": "retained"
+        },
+        {
+          "element": "HL-NETBOX-RECOVERY-PAIR",
+          "x": 824,
+          "y": 283,
+          "width": 204,
+          "height": 108,
+          "parent": "retained"
+        },
+        {
+          "element": "HL-NETBOX-RECOVERY-DB",
+          "x": 1166,
+          "y": 146,
+          "width": 225,
+          "height": 111,
+          "parent": "target"
+        },
+        {
+          "element": "HL-NETBOX-RECOVERY-MEDIA",
+          "x": 1166,
+          "y": 459,
+          "width": 225,
+          "height": 111,
+          "parent": "target"
+        },
+        {
+          "element": "HL-NETBOX-RECOVERY-APP",
+          "x": 1652,
+          "y": 283,
+          "width": 245,
+          "height": 108,
+          "parent": "target"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-CTRL-APPS-R7",
+          "from": "HL-CTRL-APPS-NETBOX",
+          "to": "HL-CTRL-APPS-NETDB",
+          "points": [
+            [
+              214,
+              326
+            ],
+            [
+              262,
+              326
+            ],
+            [
+              262,
+              185
+            ],
+            [
+              300,
+              185
+            ]
+          ],
+          "label": [
+            189,
+            211
+          ]
+        },
+        {
+          "element": "HL-NETBOX-MEDIA-USE",
+          "from": "HL-CTRL-APPS-NETBOX",
+          "to": "HL-CTRL-APPS-NETMEDIA",
+          "points": [
+            [
+              214,
+              347
+            ],
+            [
+              262,
+              347
+            ],
+            [
+              262,
+              494
+            ],
+            [
+              300,
+              494
+            ]
+          ],
+          "label": [
+            186,
+            477
+          ]
+        },
+        {
+          "element": "HL-NETBOX-RECOVERY-DB-SOURCE",
+          "from": "HL-NETBOX-RECOVERY-NAS",
+          "to": "HL-CTRL-APPS-NETDB",
+          "points": [
+            [
+              570,
+              202
+            ],
+            [
+              509,
+              202
+            ]
+          ],
+          "label": [
+            542,
+            124
+          ]
+        },
+        {
+          "element": "HL-NETBOX-RECOVERY-MEDIA-SOURCE",
+          "from": "HL-NETBOX-RECOVERY-RESTIC",
+          "to": "HL-CTRL-APPS-NETMEDIA",
+          "points": [
+            [
+              570,
+              525
+            ],
+            [
+              509,
+              525
+            ]
+          ],
+          "label": [
+            539,
+            593
+          ]
+        },
+        {
+          "element": "HL-NETBOX-RECOVERY-DB-SET",
+          "from": "HL-NETBOX-RECOVERY-PAIR",
+          "to": "HL-NETBOX-RECOVERY-NAS",
+          "points": [
+            [
+              824,
+              326
+            ],
+            [
+              799,
+              326
+            ],
+            [
+              799,
+              213
+            ],
+            [
+              770,
+              213
+            ]
+          ],
+          "label": [
+            874,
+            192
+          ]
+        },
+        {
+          "element": "HL-NETBOX-RECOVERY-MEDIA-SET",
+          "from": "HL-NETBOX-RECOVERY-PAIR",
+          "to": "HL-NETBOX-RECOVERY-RESTIC",
+          "points": [
+            [
+              824,
+              347
+            ],
+            [
+              799,
+              347
+            ],
+            [
+              799,
+              503
+            ],
+            [
+              770,
+              503
+            ]
+          ],
+          "label": [
+            914,
+            470
+          ]
+        },
+        {
+          "element": "HL-NETBOX-RECOVERY-R1",
+          "from": "HL-NETBOX-RECOVERY-DB",
+          "to": "HL-NETBOX-RECOVERY-PAIR",
+          "points": [
+            [
+              1166,
+              206
+            ],
+            [
+              1095,
+              206
+            ],
+            [
+              1095,
+              319
+            ],
+            [
+              1028,
+              319
+            ]
+          ],
+          "label": [
+            1090,
+            126
+          ]
+        },
+        {
+          "element": "HL-NETBOX-RECOVERY-R2",
+          "from": "HL-NETBOX-RECOVERY-MEDIA",
+          "to": "HL-NETBOX-RECOVERY-PAIR",
+          "points": [
+            [
+              1166,
+              510
+            ],
+            [
+              1095,
+              510
+            ],
+            [
+              1095,
+              352
+            ],
+            [
+              1028,
+              352
+            ]
+          ],
+          "label": [
+            1090,
+            591
+          ]
+        },
+        {
+          "element": "HL-NETBOX-RECOVERY-R3",
+          "from": "HL-NETBOX-RECOVERY-APP",
+          "to": "HL-NETBOX-RECOVERY-DB",
+          "points": [
+            [
+              1652,
+              319
+            ],
+            [
+              1507,
+              319
+            ],
+            [
+              1507,
+              203
+            ],
+            [
+              1391,
+              203
+            ]
+          ],
+          "label": [
+            1540,
+            182
+          ]
+        },
+        {
+          "element": "HL-NETBOX-RECOVERY-R4",
+          "from": "HL-NETBOX-RECOVERY-APP",
+          "to": "HL-NETBOX-RECOVERY-MEDIA",
+          "points": [
+            [
+              1652,
+              352
+            ],
+            [
+              1507,
+              352
+            ],
+            [
+              1507,
+              507
+            ],
+            [
+              1391,
+              507
+            ]
+          ],
+          "label": [
+            1540,
+            485
+          ]
+        }
+      ]
+    }
+  ]
+}

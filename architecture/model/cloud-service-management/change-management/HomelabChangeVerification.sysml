@@ -52,7 +52,10 @@ package HomelabChangeVerification {
             OS, protected settings and device defaults to that revision. Verify distinct
             machine identities, boot disks and fresh state, plus the management response
             if selected. Refuse unauthorized, modified and incompatible candidates. A catalog
-            entry or successful clone alone is insufficient. */
+            entry or successful clone alone is insufficient. For the managed Linux path
+            exercise stale trial evidence, a changed source disk and an interrupted
+            replacement. Check withdrawal before mutation and a fresh qualification
+            before reactivation, including rollback. */
         doc Acceptance /* Trace each guest back to its approved input. Accept no unexplained
             protected drift or shared machine identity. Change the approved revision and
             compare new and retained guests. Check independent restart and recovery separately.
@@ -61,6 +64,12 @@ package HomelabChangeVerification {
     }
     dependency <'HL-VC-TEMPLATE-SCENARIO'> from assessReusableTemplates
         to HomelabChangeUseCases::publishPlatformBaseline;
+    dependency <'HL-VC-TEMPLATE-RELEASE'> from assessReusableTemplates
+        to PlatformGuestTemplates::'Publish approved revision';
+    dependency <'HL-VC-TEMPLATE-REFUSAL'> from assessReusableTemplates
+        to PlatformGuestTemplates::'Withhold publication';
+    dependency <'HL-VC-TEMPLATE-HISTORY'> from assessReusableTemplates
+        to PlatformGuestTemplates::'Retained provenance';
     dependency <'HL-VC-TEMPLATE-INDEPENDENCE'> from assessReusableTemplates
         to PlatformVerificationCases::assessIndependentTemplateClone;
     verification def <'HL-VC-CHANGE-MAINTENANCE'> assessProtectedGuestMaintenance {

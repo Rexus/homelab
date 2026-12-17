@@ -59,6 +59,9 @@ with open(os.environ['TEST_TLS_LOG'], 'a') as output:
 for argument in sys.argv[1:]:
     if argument.startswith('-out='):
         pathlib.Path(argument[5:]).write_text('disposable saved plan')
+if 'show' in sys.argv and '-json' in sys.argv:
+    print(json.dumps({'resource_changes': [], 'planned_values': {'outputs': {
+        'boot_security': {'value': {'mode': 'template', 'encrypt_system_disks': False}}}}}))
 """)
         terraform.chmod(0o755)
         ansible = commands / 'ansible-playbook'

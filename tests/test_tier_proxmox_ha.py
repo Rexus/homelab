@@ -1,24 +1,33 @@
 """Explicit existing-VM HA selection, native schema and pre-mutation validation."""
 
 from copy import deepcopy
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
 import yaml
 
+from capacity_fixture import plan_for, selection
 from tier_repo_test_support import TierRepositoryTestCase, UPSTREAM
 
 
 ROLE = UPSTREAM / 'tier-0/ansible/roles/proxmox_ha'
 NATIVE = os.name != 'nt' and shutil.which('ansible-playbook') and shutil.which('ansible-doc')
 RESOURCES = {'k8ctl-1': {'vmid': 101}, 'k8ctl-2': {'vmid': 102}, 'k8ctl-3': {'vmid': 103}}
-RULES = {'control-plane-separate': dict(type='resource-affinity', affinity='negative',
-                                     resources=list(RESOURCES))}
+GROUP = 'control-plane-separate'
+RULES = {GROUP: dict(type='resource-affinity', affinity='negative', resources=list(RESOURCES))}
+DIGESTS = dict(planSHA256='a' * 64, bindingSHA256='b' * 64)
+HANDOFF = dict(**DIGESTS, members={key: spec['vmid'] for key, spec in RESOURCES.items()},
+               hosts=[dict(nodeName=f'pve0{i}', physicalHostId=f'asset-{i}') for i in range(1, 5)])
+APPROVAL = dict(**DIGESTS, requestPermitted=True, writerAuthorized=True)
+INVENTORY = {key: dict(**spec, type='qemu', status='running', template=False, node=f'pve0{i}')
+             for i, (key, spec) in enumerate(RESOURCES.items(), start=1)}
 
 
 class ProxmoxHAInputs(TierRepositoryTestCase):
@@ -95,14 +104,20 @@ class ProxmoxHANative(unittest.TestCase):
         self.env = dict(os.environ, ANSIBLE_NOCOLOR='1', ANSIBLE_ROLES_PATH=str(ROLE.parent),
                         ANSIBLE_LOCALHOST_WARNING='False', ANSIBLE_INVENTORY_UNPARSED_WARNING='False')
 
-    def run_tasks(self, inputs=None, tasks=None, success=True):
+    def run_tasks(self, inputs=None, tasks=None, success=True, check=False):
         variables = dict(proxmox_ha_resources=deepcopy(RESOURCES), proxmox_ha_rules=deepcopy(RULES))
         variables.update(inputs or {})
+        if GROUP in variables['proxmox_ha_rules']:
+            variables.setdefault('proxmox_ha_protection', {GROUP: HANDOFF})
+            variables.setdefault('proxmox_ha_authorizations', {GROUP: APPROVAL})
         play = [dict(hosts='localhost', connection='local', gather_facts=False, vars=variables,
                      tasks=tasks or [{'ansible.builtin.include_role': dict(name='proxmox_ha', tasks_from='validate')}])]
         path = self.root / 'validate.yml'
         path.write_text(yaml.safe_dump(play, sort_keys=False))
-        result = subprocess.run(['ansible-playbook', '-i', 'localhost,', str(path)], cwd=self.root,
+        command = ['ansible-playbook', '-i', 'localhost,', str(path)]
+        if check:
+            command.append('--check')
+        result = subprocess.run(command, cwd=self.root,
                                 env=self.env, capture_output=True, text=True, timeout=45)
         output = result.stdout + result.stderr
         self.assertEqual(result.returncode == 0, success, output)
@@ -116,6 +131,116 @@ class ProxmoxHANative(unittest.TestCase):
         self.run_tasks(dict(proxmox_ha_rules=rules))
         self.run_tasks(dict(proxmox_ha_resources={'retired': dict(vmid=123, state='absent')},
                             proxmox_ha_rules={'retired-rule': dict(state='absent')}))
+        self.run_tasks(dict(proxmox_ha_rules={'together': dict(type='resource-affinity', affinity='positive',
+                                                                resources=list(RESOURCES))}))
+
+    def test_protection_requires_matching_tier_zero_authority_only_on_write(self):
+        self.run_tasks(dict(proxmox_ha_authorizations={}), check=True)
+        for approval in ({}, {GROUP: dict(APPROVAL, requestPermitted=False)},
+                         {GROUP: dict(APPROVAL, writerAuthorized=False)},
+                         {GROUP: dict(APPROVAL, writerAuthorized=1)},
+                         {GROUP: dict(APPROVAL, planSHA256='c' * 64)},
+                         {GROUP: dict(APPROVAL, bindingSHA256='c' * 64)}):
+            with self.subTest(approval=approval):
+                self.run_tasks(dict(proxmox_ha_authorizations=approval), success=False)
+
+    def test_negative_rule_requires_a_complete_distinct_started_group(self):
+        duplicate = [*HANDOFF['hosts'][:2], dict(nodeName='pve03', physicalHostId='asset-1')]
+        common = RULES[GROUP]
+        for inputs in (
+            dict(proxmox_ha_protection={}, proxmox_ha_authorizations={}),
+            dict(proxmox_ha_rules={}, proxmox_ha_protection={GROUP: HANDOFF},
+                 proxmox_ha_authorizations={GROUP: APPROVAL}),
+            dict(proxmox_ha_rules={GROUP: dict(common, disable=True)}),
+            dict(proxmox_ha_rules={GROUP: dict(common, resources=list(RESOURCES)[:2])}),
+            dict(proxmox_ha_rules={**RULES, 'overlap': dict(common, affinity='positive')}),
+            dict(proxmox_ha_resources={**RESOURCES, 'k8ctl-2': dict(vmid=102, hastate='ignored')}),
+            dict(proxmox_ha_protection={GROUP: dict(HANDOFF, hosts=duplicate)}),
+            dict(proxmox_ha_protection={GROUP: dict(HANDOFF, writerAuthorized=True)}),
+            dict(proxmox_ha_protection={GROUP: dict(HANDOFF, members={**HANDOFF['members'], 'k8ctl-1': 102})}),
+            dict(proxmox_ha_protection={GROUP: dict(HANDOFF, members={**HANDOFF['members'], 'k8ctl-1': 110})}),
+        ):
+            with self.subTest(inputs=inputs):
+                self.run_tasks(inputs, success=False)
+
+    def stub_proxmox(self):
+        """Exercise the real role sequence with fixture reads and a harmless apply marker."""
+        self.env['ANSIBLE_ROLES_PATH'] = str(self.root / 'roles')
+        tasks = shutil.copytree(ROLE, self.root / 'roles/proxmox_ha') / 'tasks'
+        reconcile = yaml.safe_load((tasks / 'reconcile.yml').read_text())[0]['block']
+        for index, task in enumerate(reconcile):
+            if 'community.proxmox.proxmox_cluster_ha_rules_info' in task:
+                reconcile[index] = {'ansible.builtin.set_fact': {
+                    'proxmox_ha_existing_rules': {'rules': '{{ fixture_rules }}'}}}
+            elif 'community.proxmox.proxmox_node_info' in task:
+                reconcile[index] = {'ansible.builtin.set_fact': {
+                    'proxmox_ha_nodes': {'proxmox_nodes': [dict(node=row['nodeName']) for row in HANDOFF['hosts']]}}}
+        (tasks / 'reconcile.yml').write_text(yaml.safe_dump(reconcile))
+        resolve = yaml.safe_load((tasks / 'resolve-resource.yml').read_text())
+        resolve[0] = {'ansible.builtin.set_fact': {'proxmox_ha_vm_info': {
+            'proxmox_vms': ['{{ fixture_vms[proxmox_ha_resource.key] }}']}}}
+        (tasks / 'resolve-resource.yml').write_text(yaml.safe_dump(resolve))
+        (tasks / 'apply.yml').write_text('- ansible.builtin.debug: {msg: HA_WRITE_MARKER}\n')
+        for path in ('reconcile.yml', 'resolve-resource.yml', 'apply.yml'):
+            self.assertNotIn('community.proxmox.', (tasks / path).read_text())
+
+    def run_reconciliation(self, *, inventory=INVENTORY, existing=(), success=True, check=False, **inputs):
+        tasks = [{'ansible.builtin.include_role': dict(name='proxmox_ha', tasks_from=phase)}
+                 for phase in ('validate', 'reconcile')]
+        output = self.run_tasks(dict(fixture_vms=inventory, fixture_rules=list(existing), **inputs),
+                                tasks, success=success, check=check)
+        self.assertEqual('HA_WRITE_MARKER' in output, success and not check, output)
+        return output
+
+    def test_inventory_and_physical_separation_gate_the_first_mutation(self):
+        self.stub_proxmox()
+        named = {key: {} for key in RESOURCES}
+        self.run_reconciliation(proxmox_ha_resources=named)
+        self.run_reconciliation(proxmox_ha_authorizations={}, check=True)
+        for change in (dict(node='pve01'), dict(node='unmapped'), dict(vmid=111),
+                       dict(status='stopped'), dict(type='lxc'), dict(template=True)):
+            with self.subTest(change=change):
+                inventory = {**INVENTORY, 'k8ctl-3': dict(INVENTORY['k8ctl-3'], **change)}
+                self.run_reconciliation(inventory=inventory, proxmox_ha_resources=named, success=False)
+
+    def test_cache_pair_uses_the_reviewed_plan_handoff(self):
+        self.stub_proxmox()
+        selected = selection('cache')
+        binding, plan, report = (self.root / name for name in ('binding.json', 'cache.tfplan', 'report.json'))
+        binding.write_text(json.dumps(selected))
+        plan.write_bytes(b'isolated cache plan')
+        result = subprocess.run([sys.executable, str(UPSTREAM / 'shared/scripts/check_capacity.py'), 'plan',
+                                 '--selection', str(binding), '--setup', 'cache', '--environment', 'prod',
+                                 '--plan-file', str(plan), '--output', str(report)],
+                                input=json.dumps(plan_for(selected)), text=True, capture_output=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        receipt = json.loads(report.read_text())
+        self.assertNotIn('proxmox_ha_authorizations', receipt)
+        members, rule = selected['members'], selected['rule']
+        inventory = {vm['key']: dict(vmid=vm['vmid'], node=vm['node'], type='qemu', status='running', template=False)
+                     for vm in receipt['members']}
+        approval = dict(requestPermitted=True, writerAuthorized=True,
+                        planSHA256=sha256(plan.read_bytes()).hexdigest(),
+                        bindingSHA256=sha256(binding.read_bytes()).hexdigest())
+        self.run_reconciliation(inventory=inventory,
+                                proxmox_ha_resources={key: dict(vmid=vmid) for key, vmid in members.items()},
+                                proxmox_ha_rules={rule: dict(type='resource-affinity', affinity='negative',
+                                                            resources=list(members))},
+                                proxmox_ha_protection=receipt['proxmox_ha_protection'],
+                                proxmox_ha_authorizations={rule: approval})
+
+    def test_existing_separation_cannot_be_bypassed_by_an_incomplete_selection(self):
+        self.stub_proxmox()
+        current = dict(rule=GROUP, type='resource-affinity', affinity='negative', disable=False,
+                       resources=['vm:101', 'vm:102', 'vm:103'])
+        self.run_reconciliation(existing=[current, dict(current, rule='unrelated', resources=['vm:201', 'vm:202'])])
+        self.run_reconciliation(existing=[current], proxmox_ha_rules={}, success=False)
+        self.run_reconciliation(existing=[current], proxmox_ha_rules={GROUP: dict(state='absent')},
+                                proxmox_ha_protection={}, proxmox_ha_authorizations={})
+        for conflict in (dict(rule='overlap', affinity='positive'), dict(rule='other'),
+                         dict(resources=['vm:101', 'vm:102', 'vm:999'])):
+            with self.subTest(conflict=conflict):
+                self.run_reconciliation(existing=[dict(current, **conflict)], success=False)
 
     def test_invalid_selections_fail_before_any_api_task(self):
         invalid = [

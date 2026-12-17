@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "configuration-design",
+      "title": "Homelab | Reusable configuration design",
+      "owner": ".",
+      "subject": "HL-CFG-PLATFORM-TYPE",
+      "presentation": true,
+      "width": 1500,
+      "height": 300,
+      "boundaries": [],
+      "nodes": [
+        {"element": "HL-CFG-PLATFORM-TYPE", "x": 40, "y": 70, "width": 440, "height": 100},
+        {"element": "HL-CFG-KAAS-TYPE", "x": 520, "y": 70, "width": 440, "height": 140},
+        {"element": "HL-CFG-CEPH-TYPE", "x": 1000, "y": 70, "width": 440, "height": 140}
+      ],
+      "edges": []
+    }
+  ]
+}

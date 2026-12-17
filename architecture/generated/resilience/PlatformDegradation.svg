@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1406 730" role="img" aria-labelledby="title" data-view-id="platform-degradation">
+<title id="title">Resilience | Degradation and remaining protection</title>
+<metadata>renderer=skyview-svg-12; source-sha256=eeb4a06a780fda5c9cc5f4f36048cc34a8c8b0cc020ec7400143134b44f31d18; view-sha256=66bc9d895312e2eb80412c597eacf0d6eff025b7a7b2dfce5b296f55d5b26189</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1406" height="730" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="loss-0" data-boundary-kind="group" data-parent=""><title>Layout annotation: Tier 2 · Redundant cache service</title>
+<rect x="20" y="19" width="1366" height="211" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="703" y="42" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 2 · Redundant cache service</text></g>
+<g data-model="HL-PRODUCT-CACHE-EXAMPLE" data-parent="loss-0"><title>SoftwareIntakeProductArchitecture::referenceExample</title>
+<g transform="translate(50 68)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 314 118" width="314" height="118"><title>SoftwareIntakeProductArchitecture::referenceExample</title><rect class="diagram-card-outline" x=".75" y=".75" width="312.5" height="116.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">referenceExample</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: HostSeparatedCacheService</text></svg><svg width="314" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">cache-1 and cache-2</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">One VIP, separate hosts</text></svg></g></g>
+<g data-model="HL-CAP-CACHE" data-parent="loss-0"><title>SoftwareIntakeProductArchitecture::protectCachePair</title>
+<g transform="translate(535 68)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 339 118" width="339" height="118"><title>SoftwareIntakeProductArchitecture::protectCachePair</title><rect class="diagram-card-outline" x=".75" y=".75" width="337.5" height="116.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">protectCachePair</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VmGroupProtection</text></svg><svg width="339" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">2 → 1 · Test the surviving VIP</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">No further VM loss margin</text></svg></g></g>
+<g data-model="HL-VC-CACHE-VM-LOSS" data-parent="loss-0"><title>SoftwareIntakeVerificationCases::assessCacheVmLoss</title>
+<g transform="translate(1041 68)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 317 118" width="317" height="118"><title>SoftwareIntakeVerificationCases::assessCacheVmLoss</title><rect class="diagram-card-outline" x=".75" y=".75" width="315.5" height="116.5" rx="3" fill="#edf0f3" stroke="#627885" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«verification»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">assessCacheVmLoss</text></svg><svg width="317" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Cold retrieval and refusal</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Recheck both HA members</text></svg></g></g>
+<g data-boundary="loss-1" data-boundary-kind="group" data-parent=""><title>Layout annotation: Tier 1 · Standalone publication worker</title>
+<rect x="20" y="252" width="1366" height="211" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="703" y="275" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 1 · Standalone publication worker</text></g>
+<g data-model="HL-VERIFIED-PUBLICATION-GUEST" data-parent="loss-1"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1</title>
+<g transform="translate(50 301)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 314 118" width="314" height="118"><title>SoftwareIntakeProductArchitecture::Verified publication reference::intake-1</title><rect class="diagram-card-outline" x=".75" y=".75" width="312.5" height="116.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">intake-1</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: PlatformGuestTemplates::ManagedLinuxGuest</text></svg><svg width="314" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">One guest with /srv/intake</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">No alternate publisher</text></svg></g></g>
+<g data-model="HL-CAP-PUBLISHER" data-parent="loss-1"><title>SoftwareIntakeProductArchitecture::recoverPublisher</title>
+<g transform="translate(535 301)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 339 118" width="339" height="118"><title>SoftwareIntakeProductArchitecture::recoverPublisher</title><rect class="diagram-card-outline" x=".75" y=".75" width="337.5" height="116.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">recoverPublisher</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: CapacityProtection</text></svg><svg width="339" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">1 → 0 · New publication stops</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Check retained stock separately</text></svg></g></g>
+<g data-model="HL-VC-PUBLISHER-RETURN" data-parent="loss-1"><title>SoftwareIntakeVerificationCases::checkPublisherRestoration</title>
+<g transform="translate(1041 301)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 317 118" width="317" height="118"><title>SoftwareIntakeVerificationCases::checkPublisherRestoration</title><rect class="diagram-card-outline" x=".75" y=".75" width="315.5" height="116.5" rx="3" fill="#edf0f3" stroke="#627885" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«verification»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">checkPublisherRestoration</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: assessFailureRestoration</text></svg><svg width="317" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Restore workspace and writer</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Publish and reject test inputs</text></svg></g></g>
+<g data-boundary="loss-2" data-boundary-kind="group" data-parent=""><title>Layout annotation: Tier 0 · Highly available host cluster</title>
+<rect x="20" y="485" width="1366" height="211" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="703" y="508" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 0 · Highly available host cluster</text></g>
+<g data-model="HL-PRODUCT-PROXMOX" data-parent="loss-2"><title>PlatformProductArchitecture::virtualization</title>
+<g transform="translate(50 534)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 314 118" width="314" height="118"><title>PlatformProductArchitecture::virtualization</title><rect class="diagram-card-outline" x=".75" y=".75" width="312.5" height="116.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">virtualization</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ThreeHostBaseline::ProxmoxTopology</text></svg><svg width="314" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Three physical host domains</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">One host fails</text></svg></g></g>
+<g data-model="HL-CAP-HOSTS" data-parent="loss-2"><title>PlatformProductArchitecture::recoverHostCapacity</title>
+<g transform="translate(535 534)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 339 118" width="339" height="118"><title>PlatformProductArchitecture::recoverHostCapacity</title><rect class="diagram-card-outline" x=".75" y=".75" width="337.5" height="116.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">recoverHostCapacity</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: CapacityProtection</text></svg><svg width="339" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">3 → 2 · Withdraw HA</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Redundant population only</text></svg></g></g>
+<g data-model="HL-VC-THREE-HOST-LOSS" data-parent="loss-2"><title>ThreeHostBaseline::checkHostLoss</title>
+<g transform="translate(1041 534)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 317 118" width="317" height="118"><title>ThreeHostBaseline::checkHostLoss</title><rect class="diagram-card-outline" x=".75" y=".75" width="315.5" height="116.5" rx="3" fill="#edf0f3" stroke="#627885" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«verification»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">checkHostLoss</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: assessHostDegradation</text></svg><svg width="317" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Verify quorum and storage</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Rejoin and recheck placement</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DEG-PUBLISHER" data-kind="dependency" data-from="HL-CAP-PUBLISHER" data-to="HL-VERIFIED-PUBLICATION-GUEST"><title>PlatformAvailabilityScenarios::Sole publisher</title><polyline class="relationship-line" points="535,360 364,360 "/>
+<path class="relationship-label-leader" d="M450 360 L450 352"/>
+<text x="450" y="347" class="relationship-label">Sole publisher</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DEG-TEST-PUBLISHER" data-kind="dependency" data-from="HL-VC-PUBLISHER-RETURN" data-to="HL-CAP-PUBLISHER"><title>PlatformAvailabilityScenarios::Fresh publication</title><polyline class="relationship-line" points="1041,360 874,360 "/>
+<path class="relationship-label-leader" d="M956 360 L956 352"/>
+<text x="956" y="347" class="relationship-label">Fresh publication</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DEG-CACHE" data-kind="dependency" data-from="HL-CAP-CACHE" data-to="HL-PRODUCT-CACHE-EXAMPLE"><title>PlatformAvailabilityScenarios::Both VM identities</title><polyline class="relationship-line" points="535,127 364,127 "/>
+<path class="relationship-label-leader" d="M450 127 L450 119"/>
+<text x="450" y="114" class="relationship-label">Both VM identities</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DEG-TEST-CACHE" data-kind="dependency" data-from="HL-VC-CACHE-VM-LOSS" data-to="HL-CAP-CACHE"><title>PlatformAvailabilityScenarios::Survivor path</title><polyline class="relationship-line" points="1041,127 874,127 "/>
+<path class="relationship-label-leader" d="M956 127 L956 119"/>
+<text x="956" y="114" class="relationship-label">Survivor path</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DEG-HOSTS" data-kind="dependency" data-from="HL-CAP-HOSTS" data-to="HL-PRODUCT-PROXMOX"><title>PlatformAvailabilityScenarios::Physical domains</title><polyline class="relationship-line" points="535,593 364,593 "/>
+<path class="relationship-label-leader" d="M450 593 L450 585"/>
+<text x="450" y="580" class="relationship-label">Physical domains</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-DEG-TEST-HOSTS" data-kind="dependency" data-from="HL-VC-THREE-HOST-LOSS" data-to="HL-CAP-HOSTS"><title>PlatformAvailabilityScenarios::Each service</title><polyline class="relationship-line" points="1041,593 874,593 "/>
+<path class="relationship-label-leader" d="M956 593 L956 585"/>
+<text x="956" y="580" class="relationship-label">Each service</text></g>
+</svg>

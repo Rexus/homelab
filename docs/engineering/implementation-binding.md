@@ -73,7 +73,7 @@ procedure and the selected operating configuration owns its values.
 | `HL-ALLOC-TELEMETRY-INGEST-SERVICES`, `HL-ALLOC-TELEMETRY-ANALYSIS-SERVICES` | [Observability design](../reference/capabilities/11-operations/03-observability.md), [Tier 1 observability role](../../tier-1/ansible/roles/observability_platform/tasks/main.yml) | The normal Services KaaS profile hosts central ingestion and analysis. The dedicated VM alternative realizes the same responsibilities when selected. Both profiles preserve tier-local collection and independent Tier 0 logging and health |
 | `HL-OBS-SIGNALS`, `HL-VC-KAAS-SIGNAL-PATHS` | [Stage 08 pipeline view](../deployment/stage-08-observability/README.md#figure-signal-pipelines), [gateway chart values](../../tier-1/ansible/roles/observability_platform/templates/collector-values.yml.j2), [collector pipelines](../../tier-1/ansible/roles/observability_platform/templates/collector-config.yml.j2), [Data Prepper pipelines](../../tier-1/ansible/roles/observability_platform/templates/prepper-pipelines.yml.j2), [configuration and native chart fixtures](../../tests/test_tier_observability_platform.py) | IaC selects effective replica counts, storage and TLS material. Commissioned queues, scoped delivery, failure behavior and replay remain open. |
 | `HL-INVENTORY` | [Integrated reference](../reference/capabilities/03-reference-platform.md), [control applications](../../tier-0/ansible/roles/control_applications/tasks/main.yml) | Repository-observed inventory/IPAM authority in Tier 0; records are not live discovery, firewall configuration or an independent recovery copy |
-| `HL-UC-CAPACITY`, `HL-UC-PLATFORM-BASELINE`, `HL-UC-NODE-MAINTENANCE` | [Provisioning authority](../reference/capabilities/04-hosting/02-provisioning.md), [cluster authority](../reference/capabilities/04-hosting/03-kubernetes.md), [Tier 1 node root](../../tier-1/terraform/deployments/kubernetes/machines.tf) | Source-backed change responsibilities plus accepted consumer sizing and protected-baseline boundaries. Existing combined VM/Talos roots are operator paths, not a qualified delegated interface; capacity-policy enforcement and restricted credentials remain implementation work |
+| `HL-UC-CAPACITY`, `HL-UC-PLATFORM-BASELINE`, `HL-UC-NODE-MAINTENANCE` | [Provisioning authority](../reference/capabilities/04-hosting/02-provisioning.md), [cluster authority](../reference/capabilities/04-hosting/03-kubernetes.md), [Tier 1 node root](../../tier-1/terraform/deployments/kubernetes/machines.tf) | Source-backed change responsibilities plus accepted consumer sizing and protected-baseline boundaries. The [delegated writer](delegated-capacity.md) covers the two Software Intake selections. Combined VM/Talos roots remain operator paths. Site enforcement and restricted credentials require separate qualification |
 | `HL-UC-RELEASE`, `HL-REQ-CHANGE-AUTHORITY`, `HL-REQ-CHANGE-STATE` | [Controller responsibilities](../reference/capabilities/10-delivery/02-controllers.md), [approval binding](../reference/capabilities/10-delivery/04-approval-controls.md) | Exact-content/target/base/identity authorization, single writer and accepted-state custody are design contracts; the reference procedure does not prove commissioned enforcement or an executed denial/recovery test |
 | `HL-TRUST-PUBLICATION` | [Public trust publication](../reference/capabilities/08-cryptography/01-certificate-authority.md#revocation-and-publication-availability), [issuer role](../../tier-0/ansible/roles/openxpki/tasks/main.yml) | Separate issuance and signed-public-object availability/freshness responsibilities; no new CA, qualified public endpoint or runtime result is inferred |
 | `HL-ISSUER-ROUTINE-CA-PUBLICATION`, `HL-ISSUER-ROUTINE-CRL-PUBLICATION` | [Native workflow selection](../../tier-0/ansible/roles/openxpki/tasks/token.yml), [public write configuration](../../tier-0/ansible/roles/openxpki_bundle/templates/publishing.yaml.j2), [Apache reader configuration](../../tier-0/ansible/roles/openxpki/templates/apache.conf.j2), [public trust assessment](../../architecture/model/security-and-privacy/trust-and-evidence/HomelabTrustAndEvidenceVerification.sysml) | Configured same-host supply to the existing publication role. Actual workflow completion, expected bytes, stable retrieval, reader enforcement, freshness and any independent publication availability require site evidence. |
@@ -169,6 +169,25 @@ The cache and publication worker can use different approved revisions of this pr
 Use the [cross-tier assessment](verification.md#reusable-vm-templates) to check actual reuse.
 Catalog membership alone cannot establish approval or guest compliance.
 
+### Publication and delegated execution
+
+The [template registry](../../tier-0/scripts/lib/template_baseline.py) binds an applied source,
+provider endpoint, image checksum, consumer catalog fields, plan and qualification evidence
+to a revision. The approved profile maps to `securityProfileRevision`.
+[HL-LINUX-RELEASE](../../architecture/model/cloud-infrastructure/shared-platform/hosting/PlatformGuestTemplates.sysml)
+controls eligibility for new guests. Keep a retained guest's original revision and state.
+The [lifecycle procedure](../operations/01-hosting/templates/template-lifecycle.md) separates
+catalog synchronization, qualification and withdrawal.
+
+[HL-PLATFORM-DELEGATED-CLI](../../architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml)
+realizes `HL-REQ-PLATFORM-DELEGATION` for the two Software Intake selections.
+The [Tier 0 writer](../../tier-0/scripts/delegated-capacity.py) translates `cores`, `memoryMiB`
+and `disksGiB` into `vm_instances` fields `cores`, `memory`, `disk_size_gb` and
+`extra_disks[].size_gb`. It checks the full selected population against the request,
+resolved resources, original state and private [policy and grant](delegated-capacity.md).
+The [verification plan](verification.md#baseline-publication-and-delegated-capacity)
+records the remaining enforcement and site checks.
+
 ## Platform guest handoff
 
 For [`HL-REQ-PLATFORM-GUEST-HANDOFF`](../../architecture/model/cloud-infrastructure/shared-platform/PlatformRequirements.sysml),
@@ -195,14 +214,17 @@ Keep each result with the approved operation, owning state and guest key.
 | [Tier 2 cache](../../tier-2/terraform/deployments/cache/terraform.tfvars.example) | `provisionFirstCache` and `provisionSecondCache` use the same `cacheCapacity` request. Match `cache-1` and `cache-2` separately. Then check [group membership and placement](#cache-host-separation). |
 | [Tier 1 publication](../../tier-1/terraform/deployments/intake/terraform.tfvars.example) | `provisionPublisher` uses `publicationCapacity`. Follow `intake-1` through the [intake root](../../tier-1/terraform/deployments/intake/main.tf) and its [own VM module](../../tier-1/terraform/modules/vm/main.tf). Check its full clone, OS and data volumes, NIC and profile. Verify the [mount and publication](../deployment/stage-02-trust/step-15b-verified-intake.md#figure-2-intake-worker-and-disks) separately. |
 
-The [deployment helper](../../shared/scripts/deploy.sh) preserves a retry checkpoint for a saved
-plan. It does not enforce this complete comparison between Terraform and Ansible. A retry
-needs current evidence for the same guest and operation.
+The [deployment helper](../../shared/scripts/deploy.sh) checks [the guest handoff](guest-handoff.md)
+for both roots before resetting SSH trust or configuring guests. The [plan comparison](../../shared/scripts/guest_plan.py)
+resolves the selected profile, disk mappings and network. The [readback](../../shared/scripts/check_guest_handoff.py)
+compares both sources with the applied change. The [target check](../../shared/scripts/guest_targets.py)
+resolves actual inventory groups and effective destinations with the play's variable files.
+A saved-plan checkpoint retains the retry path. Releasing configuration again needs fresh evidence.
 
-The [cache observations](software-intake-readback.md#interpret-the-result) cover identity,
-networking and placement for one consumer. They include later service checks. Independent disk
-backing, the protected profile and enforcement of delegated authority still need separate
-evidence. The [handoff assessment](verification.md#platform-guest-handoff) remains open at the site.
+The [cache observations](software-intake-readback.md#interpret-the-result) also check the running
+services after configuration. Other roots, credential isolation and enforcement of delegated
+authority require separate work. The [handoff assessment](verification.md#platform-guest-handoff)
+remains open at the site.
 
 ## Platform VM protection
 
@@ -215,6 +237,18 @@ collection. The [Proxmox policy](../../architecture/model/cloud-infrastructure/s
 specifies the settings once. Tier 0 owns [enrollment and enforcement](../deployment/foundation/proxmox/step-1b-cluster-ha.md#separate-redundant-vms).
 The service owner provides the complete population, tests the surviving function and
 owns its [SLA restoration plan](../operations/06-resilience/recovery/README.md#plan-for-every-failure).
+
+[Capacity qualification](../reference/capabilities/04-hosting/README.md#protected-capacity-lifecycle)
+uses the selected service population and the same rule membership. The
+[three loss examples](../operations/06-resilience/README.md#remaining-protection) illustrate
+the different evidence needed for a standalone worker, a VM group and a host cluster.
+The [deployment and observation checks](protected-capacity.md) bind `HL-CAPACITY-FITS` to the
+effective cache and intake plans. The wrapper refuses colocated redundant guests even when
+the shared node default would place them together. Tier 0 checks approved VMIDs and current
+physical separation before changing a protected group. The guest receipt is an input to
+`HL-CAPACITY-QUALIFIED`. Current provider, safeguard and service evidence remains necessary.
+The host cluster uses its own selected inventory and loss budget. Other guest roots still
+require an independent complete plan comparison.
 
 | Consumer | Group supplied to Platform |
 | --- | --- |

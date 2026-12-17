@@ -1,4 +1,5 @@
 package ThreeHostBaseline {
+    private import HomelabRecoveryVerificationCases::assessHostDegradation;
     doc /* Selected to-be configuration retained from owner decisions on 2026-12-05.
         A/B/C and concrete counts belong here, not in reusable definitions. These are design
         slots, not a discovered inventory. Workers, OSD counts, disk sizes, capacity and both
@@ -167,7 +168,7 @@ package ThreeHostBaseline {
         attribute :>> votingQuorum = vaultQuorum;
     }
 
-    verification <'HL-VC-THREE-HOST-LOSS'> checkHostLoss : HomelabRecoveryVerificationCases::assessHostDegradation {
+    verification <'HL-VC-THREE-HOST-LOSS'> checkHostLoss : assessHostDegradation {
         subject system : System = HomelabLogicalArchitecture::context.homelab;
         ref part servers : PhysicalTopology = system.Hardware.'Physical servers';
         ref part runtimes : ProxmoxTopology = PlatformProductArchitecture::virtualization;

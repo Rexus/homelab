@@ -7,6 +7,19 @@
       - proxmox_ha_rules is mapping
     fail_msg: Select existing VMs explicitly in proxmox_ha_resources and use a mapping for proxmox_ha_rules.
 
+- name: Scope protection requests and Tier 0 approvals to the selected rules
+  ansible.builtin.assert:
+    that:
+      - proxmox_ha_protection is mapping
+      - proxmox_ha_authorizations is mapping
+      - proxmox_ha_protection.keys() | difference(proxmox_ha_rules.keys()) | length == 0
+      - >-
+        (ansible_check_mode and proxmox_ha_authorizations | length == 0)
+        or proxmox_ha_authorizations.keys() | symmetric_difference(proxmox_ha_protection.keys()) | length == 0
+    fail_msg: >-
+      Select each protected rule explicitly. Supply a separate Tier 0 authorization
+      for exactly those rules when applying. Read-only checks may omit authorizations.
+
 - name: Require a mapping for each selected resource
   ansible.builtin.assert:
     that:
@@ -55,3 +68,13 @@
   loop_control:
     loop_var: proxmox_ha_rule
     label: "{{ proxmox_ha_rule.key }}"
+
+- name: Validate the handoff for each protected group
+  ansible.builtin.include_tasks: validate-protection.yml
+  loop: "{{ proxmox_ha_protection | dict2items }}"
+  loop_control:
+    loop_var: proxmox_ha_group
+    label: "{{ proxmox_ha_group.key }}"
+  vars:
+    request: "{{ proxmox_ha_group.value }}"
+    approval: "{{ proxmox_ha_authorizations[proxmox_ha_group.key] }}"

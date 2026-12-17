@@ -1,0 +1,65 @@
+"""Project only the published host population, loss budget and native source identity."""
+
+from pathlib import Path
+
+from check_control_plan import checked_selection, require, sha, valid_id
+from check_restoration import read_json
+from selected_configurations import snapshot
+from workflow import NATIVE_PROBES, normalized
+
+
+def _checked_publication(upstream, manifest):
+    def published_hash(relative):
+        digest = sha(normalized(upstream / relative))
+        require(manifest["presentation"][relative] == digest, f"stale-publication-input:{relative}")
+        return digest
+
+    lock_file = "scripts/skyview/toolchain.lock.json"
+    published_hash(lock_file)
+    lock = read_json(upstream / lock_file)
+    sources = {path: sha(text.encode()) for path, text in snapshot(upstream / "architecture/model").items()}
+    require("configurationAssessment" in manifest, "missing-published-configuration")
+    selection = checked_selection(manifest, sources, lock)
+    native = manifest["nativeValidation"]
+    require(native["filesChecked"] == len(sources) and manifest["sources"] == {
+        "architecture/model/" + path: digest for path, digest in sources.items()
+    }, "native-publication-source-mismatch")
+    require(native["lockSHA256"] == lock["standardsLockSHA256"]
+            and native["adapterSHA256"] == selection["adapterSHA256"]
+            and all(manifest["skyview"][key] == lock["skyview"][key]
+                    for key in ("revision", "sourceState", "executableSHA256")), "native-publication-pin-mismatch")
+    for filename, field in (("selected_configurations.py", "driverSHA256"),
+                            ("InspectConfiguration.java", "inspectionHelperSHA256"),
+                            ("check_configurations.py", "entrypointSHA256")):
+        require(published_hash("scripts/skyview/" + filename) == selection[field], "native-assessment-tool-stale")
+    for key in ("platformLifecycleAssessment", "platformGuestHandoffAssessment", "proxmoxHaAssessment", "availabilityAssessment", "protectedCapacityAssessment",
+                "restorationMilestoneAssessment"):
+        fixture, cases, _ = NATIVE_PROBES[key]
+        result = manifest[key]
+        require(result["status"] == "passed" and result["casesChecked"] == cases
+                and result["fixtureSHA256"] == published_hash(f"tests/fixtures/{fixture}.sysml"),
+                f"native-probe-incomplete:{key}")
+    return selection
+
+
+def published_model(upstream: Path):
+    """Refuse an incomplete or stale publication before generating or using a site binding."""
+    try:
+        manifest = read_json(upstream / "architecture/generated/manifest.json")
+        selection = _checked_publication(upstream, manifest)
+        outcomes = selection["nativeOutcomes"]
+        require(all(outcomes[key] is True for key in ("platformCounts", "hostHaPopulation",
+                                                       "cacheDeployment", "cacheHostSeparation")),
+                "native-capacity-obligations-not-passed")
+        parameters = selection["selectedParameters"]
+        hosts, = parameters["hostCount"]
+        budget, = parameters["oneHostFailureBudget"]
+        placement = selection["placementConsistency"]
+        sizes = placement["collectionSizes"]
+        require(valid_id(hosts) and valid_id(budget) and budget == 1 and hosts > budget
+                and selection["declaredHostCountBindings"]["status"] == placement["status"] == "passed"
+                and sizes["physical"] == sizes["runtime"] == hosts, "native-capacity-placement-incomplete")
+        return {"modelSourcesSHA256": selection["modelSourcesSHA256"],
+                "hostCount": hosts, "oneHostFailureBudget": budget}
+    except (OSError, KeyError, TypeError, ValueError, AttributeError) as error:
+        raise ValueError(f"Republish the native model before using shared capacity checks ({error})") from None

@@ -1,0 +1,34 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "windows-identity-compatibility-options",
+      "title": "Identity | Optional Windows compatibility",
+      "owner": ".",
+      "subject": "HL-WINDOWS-COMPATIBILITY-REFERENCE",
+      "presentation": true,
+      "width": 1490,
+      "height": 468,
+      "boundaries": [
+        {"id": "windows-options", "label": "Optional Windows compatibility · select one mode if needed", "kind": "group",
+         "x": 485, "y": 53, "width": 470, "height": 342}
+      ],
+      "nodes": [
+        {"element": "HL-WINDOWS-CLIENT-SCOPE", "x": 45, "y": 172, "width": 260, "height": 110},
+        {"element": "HL-WINDOWS-KERBEROS-OPTION", "x": 530, "y": 117, "width": 380, "height": 98, "parent": "windows-options"},
+        {"element": "HL-WINDOWS-DOMAIN-OPTION", "x": 530, "y": 267, "width": 380, "height": 98, "parent": "windows-options"},
+        {"element": "HL-WINDOWS-PRIMARY-DIRECTORY", "x": 1138, "y": 170, "width": 305, "height": 110}
+      ],
+      "edges": [
+        {"element": "HL-WINDOWS-CLIENT-SERVICE", "from": "HL-WINDOWS-CLIENT-SCOPE", "to": "HL-WINDOWS-KERBEROS-OPTION",
+         "points": [[305, 193], [406, 193], [406, 166], [530, 166]], "label": [425, 146]},
+        {"element": "HL-WINDOWS-CLIENT-DOMAIN", "from": "HL-WINDOWS-CLIENT-SCOPE", "to": "HL-WINDOWS-DOMAIN-OPTION",
+         "points": [[305, 264], [406, 264], [406, 316], [530, 316]], "label": [374, 335]},
+        {"element": "HL-WINDOWS-KERBEROS-AUTHORITY", "from": "HL-WINDOWS-KERBEROS-OPTION", "to": "HL-WINDOWS-PRIMARY-DIRECTORY",
+         "points": [[910, 166], [1037, 166], [1037, 195], [1138, 195]], "label": [1040, 145]},
+        {"element": "HL-WINDOWS-DOMAIN-ALIGNMENT", "from": "HL-WINDOWS-DOMAIN-OPTION", "to": "HL-WINDOWS-PRIMARY-DIRECTORY",
+         "points": [[910, 316], [1037, 316], [1037, 249], [1138, 249]], "label": [1040, 338]}
+      ]
+    }
+  ]
+}

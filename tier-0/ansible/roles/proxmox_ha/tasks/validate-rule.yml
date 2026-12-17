@@ -25,6 +25,18 @@
     rule: "{{ proxmox_ha_rule.value }}"
   when: rule.state | default('present') == 'present'
 
+- name: Require a handoff for exactly the enabled negative resource rules
+  ansible.builtin.assert:
+    that: >-
+      (proxmox_ha_rule.key in proxmox_ha_protection) ==
+      (rule.state | default('present') == 'present' and rule.type == 'resource-affinity'
+       and rule.affinity | default('') == 'negative' and not rule.disable | default(false))
+    fail_msg: >-
+      Rule {{ proxmox_ha_rule.key }} must match its protection request.
+      Each protected group needs a present, enabled negative resource-affinity rule.
+  vars:
+    rule: "{{ proxmox_ha_rule.value }}"
+
 - name: Require every present rule member to retain HA membership
   ansible.builtin.assert:
     that: proxmox_ha_resources[item].state | default('present') == 'present'

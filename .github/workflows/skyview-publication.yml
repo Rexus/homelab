@@ -18,6 +18,9 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
 
+      - name: Check saved views from the checkout
+        run: python3 scripts/skyview/local_views.py --check
+
       - name: Check guide figures
         run: python3 scripts/skyview/check_guide_figures.py
 
@@ -64,6 +67,8 @@ jobs:
           "$binding_python" -m unittest discover -s tests -p test_guest_iac_bindings.py
           command -v jq
           "$binding_python" -m unittest discover -s tests -p test_cache_readback.py
+          PYTHONPATH=tests "$binding_python" -m unittest test_capacity test_capacity_projection test_restoration test_proxmox_separation
+          PYTHONPATH=tests "$binding_python" -m unittest test_guest_handoff test_guest_plan test_guest_targets test_delegated_capacity test_tier_template_baseline
           "$binding_python" scripts/skyview/check_control_database_counts.py --selection architecture/generated/manifest.json --check-defaults
           "$binding_python" -m unittest discover -s tests -p 'test_control_*.py'
           "$binding_python" -m unittest discover -s tests -p test_skyview_publication_transaction.py

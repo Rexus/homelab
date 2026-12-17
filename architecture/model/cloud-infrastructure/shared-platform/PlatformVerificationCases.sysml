@@ -1,4 +1,25 @@
 package PlatformVerificationCases {
+    verification <'HL-VC-PLATFORM-DELEGATION'> assessDelegation {
+        subject control : PlatformLogicalArchitecture::InfrastructureControl =
+            HomelabLogicalArchitecture::context.homelab.'Shared platform'.Control;
+        objective { verify PlatformRequirements::boundedDelegation; }
+        doc Method /* Inspect the protected executor and separately test each writer in
+            authorized isolation. Submit the Tier 2 cache pair and Tier 1 intake worker
+            through their own grants and original state. Compare reviewed and applied plans.
+            Attempt a cross-tier grant, changed slot or plan, unqualified clone, protected
+            setting change, quota breach, competing writer, interrupted apply and replay. */
+        doc Acceptance /* Only the current authorized plan can write once. Refused requests
+            preserve accepted bindings. Reconcile partial results before any retry. The
+            requester sees only scoped status. Check infrastructure credentials and every
+            bypass route separately. Missing observations leave the affected claim open. */
+    }
+    dependency <'HL-VC-DELEGATED-CACHE'> from assessDelegation to SoftwareIntakeProductArchitecture::cacheCapacity;
+    dependency <'HL-VC-DELEGATED-INTAKE'> from assessDelegation to SoftwareIntakeProductArchitecture::publicationCapacity;
+    dependency <'HL-VC-DELEGATED-AUTHORITY'> from assessDelegation to HomelabChangeVerification::assessChangeAuthority;
+    dependency <'HL-VC-DELEGATED-STATE'> from assessDelegation to HomelabChangeVerification::assessChangeStateCustody;
+    dependency <'HL-VC-DELEGATED-OUTPUT'> from assessGuestHandoff to assessDelegation;
+    dependency <'HL-VAL-PLATFORM-DELEGATION'> from validateGuestProvisioning to assessDelegation;
+
     verification def <'HL-VC-PLATFORM-GUEST-HANDOFF'> assessGuestHandoff {
         subject control : PlatformLogicalArchitecture::InfrastructureControl =
             HomelabLogicalArchitecture::context.homelab.'Shared platform'.Control;
@@ -37,6 +58,9 @@ package PlatformVerificationCases {
         doc Setup /* Resolve the full population from the owning plan, its binding
             and the claimed function. Check distinct identities, eligible capacity
             and one VM per physical host. Inspect quorum, fencing and controller state. */
+        doc Authority /* Withhold the HA write for a permitted guest request without
+            current Tier 0 authority over the exact rule and resource set. Exercise the
+            converse refusal and distinguish read-only inspection from either change. */
         doc Method /* Compare fresh provider placement and HA resource state with every
             planned VMID and one effective negative rule. Reject omitted, duplicate,
             extra, disabled, stale or conflicting entries, shared hosts and unknowns.
@@ -121,11 +145,20 @@ package PlatformVerificationCases {
             spare to one with no separate restart target. Have the service owner probe
             the surviving function while the operator checks the original guest, reports
             degraded capacity and follows the approved repair or escalation path. */
+        doc Examples /* Compare loss of the sole publication worker, either cache
+            member and each physical host. Identify which function can continue before
+            repair and what evidence would restore each claim. Repeat with a blocked
+            restart and a technically successful return after an SLA miss. */
         doc Decision /* Record whether each participant can identify safe next actions,
             outstanding risks and the two SLA milestones. Retain their reasons and any
             unresolved needs separately from the technical results. A walkthrough alone
             leaves operational acceptance open. */
     }
+    dependency <'HL-VAL-CAP-PUBLISHER'> from validateProtectedCapacity
+        to SoftwareIntakeVerificationCases::checkPublisherRestoration;
+    dependency <'HL-VAL-CAP-CACHE'> from validateProtectedCapacity
+        to SoftwareIntakeVerificationCases::assessCacheHostLoss;
+    dependency <'HL-VAL-CAP-HOSTS'> from validateProtectedCapacity to ThreeHostBaseline::checkRestoration;
     dependency <'HL-VAL-PROTECTION-CHANGE'> from validateProtectedCapacity
         to PlatformUseCases::maintainProtectedCapacity;
     dependency <'HL-VAL-PROTECTION-RESTORE'> from validateProtectedCapacity

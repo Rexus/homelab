@@ -27,6 +27,10 @@ Each member's `template_vm_id` takes precedence over
 
 Start from an existing [private saved plan](../reference/repository-scripts.md) for
 [Stage 1](../deployment/stage-01-software-intake/README.md).
+Keep this network and disk review alongside [the deployment check](protected-capacity.md).
+The two records have different digest scopes. This checker hashes the filtered plan and cache
+binding. The deployment check hashes the saved binary and the private capacity selection.
+Keep them paired by the same reviewed change and retain each checker’s own digest references.
 Capture it **before apply**. The deployment wrapper consumes the saved binary after success.
 From the upstream checkout, adjust the collection and plan paths for the reviewed deployment.
 Use Bash for the commands below.

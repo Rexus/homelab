@@ -1,0 +1,42 @@
+---
+- name: Match each planned VMID to a running QEMU guest on a mapped node
+  ansible.builtin.assert:
+    that:
+      - vm.vmid is integer and vm.vmid == item.value
+      - vm.type == 'qemu' and vm.template is false
+      - vm.status == 'running'
+      - vm.node in request.hosts | map(attribute='nodeName') | list
+    fail_msg: >-
+      Protected member {{ item.key }} must match its planned VMID and be a running
+      QEMU guest on a node with a reviewed physical identity.
+  vars:
+    vm: "{{ proxmox_ha_observed_vms[item.key] }}"
+  loop: "{{ request.members | dict2items }}"
+  loop_control:
+    label: "{{ item.key }}"
+
+# The preflight requires a one-to-one mapping between eligible nodes and physical hosts.
+- name: Refuse enrollment of co-located group members
+  ansible.builtin.assert:
+    that: >-
+      request.members.keys() | map('extract', proxmox_ha_observed_vms) | map(attribute='node')
+      | unique | length == request.members | length
+    fail_msg: "Separate the running guests in {{ proxmox_ha_group.key }} before requesting HA enrollment."
+
+- name: Reject competing resource affinity and implicit removal of existing rule members
+  ansible.builtin.assert:
+    that:
+      - item.resources is sequence and item.resources is not string and item.resources is not mapping
+      - >-
+        (item.resources | difference(selected) | length == 0)
+        if item.rule == proxmox_ha_group.key
+        else (item.resources | intersect(selected) | length == 0)
+    fail_msg: >-
+      Existing rule {{ item.rule }} conflicts with {{ proxmox_ha_group.key }}.
+      Resolve the previous membership explicitly before enrollment.
+  vars:
+    selected: "{{ request.members.keys() | map('extract', proxmox_ha_resolved_resources) | list }}"
+  loop: "{{ proxmox_ha_existing_rules.rules }}"
+  loop_control:
+    label: "{{ item.rule }}"
+  when: item.type == 'resource-affinity'

@@ -1,0 +1,40 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "service-protection-restoration",
+      "title": "Resilience | Service and protection restoration",
+      "owner": ".",
+      "subject": "HL-BEHAVIOR-RESTORATION",
+      "presentation": true,
+      "width": 1410,
+      "height": 802,
+      "compartments": {"documentation": "hide", "attributes": "hide", "ports": "hide"},
+      "boundaries": [
+        {"id": "plan", "label": "1 · Identify the affected service and the event that starts both clocks", "kind": "group", "x": 18, "y": 17, "width": 1372, "height": 197},
+        {"id": "milestones", "label": "2 · Check each deadline", "kind": "group", "x": 18, "y": 288, "width": 1372, "height": 200},
+        {"id": "verdict", "label": "3 · SLA verdict", "kind": "group", "x": 18, "y": 568, "width": 1372, "height": 204}
+      ],
+      "nodes": [
+        {"element": "HL-REQ-FAILURE-RESTORATION", "x": 50, "y": 66, "width": 330, "height": 118, "labels": [{"text": "Cover every affected service", "x": 16, "y": 72, "size": 15}, {"text": "Include successful failover", "x": 16, "y": 95, "size": 15}], "parent": "plan"},
+        {"element": "HL-RESTORATION-PLAN", "x": 533, "y": 66, "width": 338, "height": 118, "labels": [{"text": "Owner, procedure and probes", "x": 16, "y": 72, "size": 15}, {"text": "One failure and one service", "x": 16, "y": 95, "size": 15}], "parent": "plan"},
+        {"element": "HL-RESTORATION-SLA", "x": 1020, "y": 66, "width": 337, "height": 118, "labels": [{"text": "Approved revision and origin", "x": 16, "y": 72, "size": 15}, {"text": "Two elapsed time limits", "x": 16, "y": 95, "size": 15}], "parent": "plan"},
+        {"element": "HL-SLA-SERVICE-EVIDENCE", "x": 46, "y": 338, "width": 258, "height": 118, "labels": [{"text": "First confirmed service", "x": 16, "y": 72, "size": 15}, {"text": "Zero needs continuity", "x": 16, "y": 95, "size": 15}], "parent": "milestones"},
+        {"element": "HL-SLA-SERVICE-CHECK", "x": 423, "y": 338, "width": 260, "height": 118, "labels": [{"text": "Service deadline", "x": 16, "y": 72, "size": 15}, {"text": "Met, missed or open", "x": 16, "y": 95, "size": 15}], "parent": "milestones"},
+        {"element": "HL-SLA-PROTECTION-CHECK", "x": 723, "y": 338, "width": 260, "height": 118, "labels": [{"text": "Protection deadline", "x": 16, "y": 72, "size": 15}, {"text": "Met, missed or open", "x": 16, "y": 95, "size": 15}], "parent": "milestones"},
+        {"element": "HL-SLA-PROTECTION-EVIDENCE", "x": 1112, "y": 338, "width": 248, "height": 118, "labels": [{"text": "First requalification", "x": 16, "y": 72, "size": 15}, {"text": "Of the selected level", "x": 16, "y": 95, "size": 15}], "parent": "milestones"},
+        {"element": "HL-SLA-JOINT-CHECK", "x": 490, "y": 620, "width": 424, "height": 118, "labels": [{"text": "Both verified within their own limits", "x": 16, "y": 72, "size": 15}, {"text": "A miss prevails, even after later repair", "x": 16, "y": 95, "size": 15}], "parent": "verdict"}
+      ],
+      "edges": [
+        {"element": "HL-PLAN-CRITERIA", "from": "HL-REQ-FAILURE-RESTORATION", "to": "HL-RESTORATION-PLAN", "points": [[380, 125], [533, 125]], "label": [457, 112], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-SLA-PLAN-TERMS", "from": "HL-RESTORATION-PLAN", "to": "HL-RESTORATION-SLA", "points": [[871, 125], [1020, 125]], "label": [946, 112], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-SLA-SERVICE-PLAN", "from": "HL-SLA-SERVICE-CHECK", "to": "HL-RESTORATION-PLAN", "points": [[566, 338], [566, 184]], "label": [498, 253], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-SLA-PROTECTION-PLAN", "from": "HL-SLA-PROTECTION-CHECK", "to": "HL-RESTORATION-PLAN", "points": [[842, 338], [842, 184]], "label": [916, 253], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-SLA-SERVICE-PROBE", "from": "HL-SLA-SERVICE-CHECK", "to": "HL-SLA-SERVICE-EVIDENCE", "points": [[423, 397], [304, 397]], "label": [363, 384], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-SLA-PROTECTION-PROBE", "from": "HL-SLA-PROTECTION-CHECK", "to": "HL-SLA-PROTECTION-EVIDENCE", "points": [[983, 397], [1112, 397]], "label": [1047, 384], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-SLA-SERVICE-RESULT", "from": "HL-SLA-JOINT-CHECK", "to": "HL-SLA-SERVICE-CHECK", "points": [[566, 620], [566, 456]], "label": [498, 534], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-SLA-PROTECTION-RESULT", "from": "HL-SLA-JOINT-CHECK", "to": "HL-SLA-PROTECTION-CHECK", "points": [[842, 620], [842, 456]], "label": [916, 534], "routeMoved": true, "labelMoved": true}
+      ]
+    }
+  ]
+}

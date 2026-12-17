@@ -22,7 +22,8 @@ package HomelabChangeUseCases {
         doc Alternatives /* Changed/out-of-policy/unauthenticated requests are denied without
             altering last accepted state. A missing request is not retirement approval. Replacement,
             destructive shrink and retirement need explicit lifecycle/data-protection authorization.
-            Existing tier-local Terraform roots remain observations, not qualified delegation. */
+            Tier 0 checks the exact plan again on the protected write path. An interrupted or
+            consumed execution cannot simply be replayed. Reconcile the original state first. */
     }
     use case <'HL-UC-PLATFORM-BASELINE'> publishPlatformBaseline : SYSMOD::SystemUseCase {
         subject system : HomelabLogicalArchitecture::Homelab;
@@ -36,7 +37,9 @@ package HomelabChangeUseCases {
             accepted revision/catalog reference. Remove staged per-node secrets/identities before
             reuse; new guests retain their own identities. Retain original publication records
             and independently usable tooling/inputs without requiring hosted CI or the built guest. */
-        doc Alternatives /* Unapproved or altered candidates do not replace the accepted reference.
+        doc Alternatives /* Unapproved or altered candidates cannot gain approval. Prefer a new
+            source for a successor. Disable a source before authorized in-place replacement.
+            Keep the original provenance. A rollback must pass the same qualification.
             Template publication alone changes no deployed guest. Existing Packer/immutable_template/
             template_refresh workflows are source owners, not evidence of protected-field enforcement. */
     }

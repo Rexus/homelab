@@ -17,15 +17,15 @@
     "architecture/model/application-services/lab-environments/HomelabLabEnvironmentSpecification.sysml": "824d6fbaf4e35421acb145bce281edbc33eca062ed1fd8dad22d1035d9b266b2",
     "architecture/model/application-services/public-edge/HomelabAccessProductArchitecture.sysml": "3b255fda586e92251003f888e8d1cc61d4d6795fcc0e664235b6cc47acbcf1ef",
     "architecture/model/cloud-infrastructure/hardware/networking/ProxmoxHostNetworkRealization.sysml": "f748c0ff0b134c9ab2afcbc61c1849566dd28e7fdc71c2616d9758336e1fc418",
-    "architecture/model/cloud-infrastructure/shared-platform/PlatformFunctionalArchitecture.sysml": "96ebc17939997c8d7c0f16730c928bccdcdda972d6f3cd764d134c3d473057c6",
-    "architecture/model/cloud-infrastructure/shared-platform/PlatformLogicalArchitecture.sysml": "a4b8e2d9c63f980bd0d8142a5a3fc8ccb07351e437b371cb2f295760a84dfc55",
-    "architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml": "a50bb5fee808e1952dbb7d2405578b7ec25473a01a158fe741768bda35c3eb53",
-    "architecture/model/cloud-infrastructure/shared-platform/PlatformRequirements.sysml": "c6919577062795635a1cc3bc9abd5cf9825ae6a27aa8b72fc239f2672fb08d5d",
-    "architecture/model/cloud-infrastructure/shared-platform/PlatformUseCases.sysml": "8e8708d54cf86aab4367063fe1b7ed977bd980fd612543eef476dc67ddc4edad",
-    "architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml": "afe170a22c6ec1c1e34ef08988eab5e2fc431b3031ba9af3bdf6384ea7fe736a",
+    "architecture/model/cloud-infrastructure/shared-platform/PlatformFunctionalArchitecture.sysml": "eebd416438a52690bce3cd03bbe9c65bf34c474a145b29843aaa97446379865d",
+    "architecture/model/cloud-infrastructure/shared-platform/PlatformLogicalArchitecture.sysml": "11c813d4e8a587f1bfd249d12a4b72a806d8855da0b86eff5501bb53017cc909",
+    "architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml": "5c388e23b7496aa7ef4cd0ff05b8bbe95da50ddf782e487e1b4b5a3acf2730c5",
+    "architecture/model/cloud-infrastructure/shared-platform/PlatformRequirements.sysml": "6a1f2f18049b2b1db5728d7a7e33ff1047b8f2e3d930db6bd06d1b2f8bf869d5",
+    "architecture/model/cloud-infrastructure/shared-platform/PlatformUseCases.sysml": "d82616821baa9278c3dd3920cc791d806bd555ab3d507ffb2da3a4981333d895",
+    "architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml": "396d8764f2943151180ddc79e77fe0470eb21f02de53787bc0312ecc6f5f574e",
     "architecture/model/cloud-infrastructure/shared-platform/hosting/PlatformBootIntegrity.sysml": "fdad3bb5ff5b954036333d449c6f01c40895b880e925f48ad46baad669eb2f14",
     "architecture/model/cloud-infrastructure/shared-platform/hosting/PlatformConfiguration.sysml": "45555896ca86d502ea0418285d82ee09d2d1fc4e45a22f13697b05fe3a4d34ec",
-    "architecture/model/cloud-infrastructure/shared-platform/hosting/PlatformGuestTemplates.sysml": "5086d2c62e72630e4594207d0dce0e236fd8c11256a44c0167530ec72cd68401",
+    "architecture/model/cloud-infrastructure/shared-platform/hosting/PlatformGuestTemplates.sysml": "395eaf63ffc5a5a54c437ec35655cc05e90a14b9a09da89477051ed2aadf20bd",
     "architecture/model/cloud-infrastructure/shared-platform/hosting/ProxmoxHaBehavior.sysml": "0351143e0b7b4e717ccafbaaea35a346f45dcd7092207daac1e92847881aa115",
     "architecture/model/cloud-infrastructure/shared-platform/hosting/ProxmoxHostManagementReference.sysml": "e99957ae8f48a73aa07434cc675d49d2ee7c52c3ebba5df7f7184d56354e1ad7",
     "architecture/model/cloud-infrastructure/shared-platform/networking/FoundationNetworkCommissioning.sysml": "e275a7862cc7d2104697a6dc2908f9e13abe385b63c59f16730154bfd6fd4306",
@@ -37,9 +37,9 @@
     "architecture/model/cloud-service-management/bootstrap/BootstrapRequirements.sysml": "656cf2f80258da2a8d2b77e31073de8baf34e6920496b83a323ae1fd6eff5206",
     "architecture/model/cloud-service-management/bootstrap/BootstrapUseCases.sysml": "542d16f9105e9537e5c8e19607188e70c25546fe67d23de5358b09e81ae9aaf0",
     "architecture/model/cloud-service-management/bootstrap/BootstrapVerificationCases.sysml": "8584f53ea35ef925efe7d06478c779b1c72b22d00026ce6dd97992166767a288",
-    "architecture/model/cloud-service-management/change-management/HomelabChangeFunctionalArchitecture.sysml": "5361be07f37ca48946164f3f008c64e592483af5b1e480bedd81d3a7add9a971",
-    "architecture/model/cloud-service-management/change-management/HomelabChangeUseCases.sysml": "caaa9a6bfdaa887b016904e7a33d09b24af00bdde6ed79f543c2df1ca6623f0a",
-    "architecture/model/cloud-service-management/change-management/HomelabChangeVerification.sysml": "731fd25c0323efabab32eba4965fa9062b51924f146c695fda5fe5fc5db1b4be",
+    "architecture/model/cloud-service-management/change-management/HomelabChangeFunctionalArchitecture.sysml": "c344e948ac4695de658e40c7b51948d432be426a871ffdb15a60a08047c2c318",
+    "architecture/model/cloud-service-management/change-management/HomelabChangeUseCases.sysml": "72e693c8b7f690c2ff3a8b85ac4cfdbb1e6fa4a648fdfb847ddd10776bad3222",
+    "architecture/model/cloud-service-management/change-management/HomelabChangeVerification.sysml": "4f6417f3b0ce6f07929714729b6e0ed3a597e6ba57180f8649c16e21e385fbff",
     "architecture/model/cloud-service-management/change-management/HomelabTierOwnership.sysml": "3579f4eea2f60bde82ea8fb80fd9df25e738889a321971973549fdbd672881de",
     "architecture/model/cloud-service-management/change-management/HomelabVmidAllocationReference.sysml": "05f17b489360ead4740a37b30e278d0e8b9828a522b1322b2af977dc1e70245f",
     "architecture/model/cloud-service-management/change-management/HomelabVmidCutoverReference.sysml": "2f6685b677367960f46b66c201022a9086a7950847d524ff6baf166574ee4a05",
@@ -57,7 +57,7 @@
     "architecture/model/cloud-service-management/operations/ObservabilityVmRealization.sysml": "1974c491aff07d6f5fe4af255287fce9370099cf82ee2ca3d9683430ec8846b5",
     "architecture/model/cloud-service-management/operations/ProtectedLoggingJobHealth.sysml": "9490633447690e53cde8cb4d66e3c6be0a2d60010825bf367117820b420aa669",
     "architecture/model/cloud-service-management/provisioning/GuestProvisioningInputs.sysml": "5fcd5c9fbd1978e1b9e7e910629c932b204e1ad3e259e679693fc620133f17c5",
-    "architecture/model/configurations/ThreeHostBaseline.sysml": "e2cba9cec1ff02b37ddc41c0394c547d92bb099f213b5735f9441ea89756a49c",
+    "architecture/model/configurations/ThreeHostBaseline.sysml": "fa7f518a70bea26b5459ca1cd99178637f7429ec029ef02609541b23e1a8d2f9",
     "architecture/model/deployment/HomelabDeploymentLifecycle.sysml": "d698ad0a07a85c7a039591e8c8223b4df89de4f6184d89d8f0fa887f7a0eb0a0",
     "architecture/model/libraries/sysmod/SYSMOD.sysml": "e01cf9c1a9dda8386b231b4293a15a3c4344c324e1b8b7a039efb08b9e04cedd",
     "architecture/model/libraries/sysmod/SYSMOD15288.sysml": "32f9309460a91cc4c9a4ddeca3765e59c32a67d8c3a44a350e86481fdff77329",
@@ -74,10 +74,10 @@
     "architecture/model/platform-services/software-supply/software-delivery/kubernetes/ServicesWorkloadArchitecture.sysml": "cf6946eb4a8dbbb51852e6c45adf5fa0d73f9b2bead1720cdc9b10a13ee02448",
     "architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeFunctionalArchitecture.sysml": "05cf0b2f0e04269401f84dad03dec5a4eab3ccf9cc8b174caada0cccd590c3d7",
     "architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeLogicalArchitecture.sysml": "466043810bb87dc4f30d183e3c5e5a6ebcd6f39ac7dca1d527dff602839ef172",
-    "architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml": "b6ab661806b8d93cf98fae908c7564c4de5371012e0ea250f93a72c0d6c94a51",
+    "architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml": "07a978b1e5188ba51153cb92498e34740e2076d738939a54e18925728adf0ac2",
     "architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeRequirements.sysml": "aa3b63892c0c484df66a5c10623702836452418fe45515d24ee9a6aa0869b24e",
     "architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeUseCases.sysml": "da416a987dba61cf8fa2ec62fd26bc11bb8e5c0363039a622ccc1d625b7d8811",
-    "architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeVerificationCases.sysml": "a6f666e451f5780687c244efde096748e84a5f62b8dc62dd94ef7ad3f0b3c808",
+    "architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeVerificationCases.sysml": "d383de993d71eb467333bf8e0691255df22ee3096d7448ea29e04fb4cd50bee4",
     "architecture/model/platform-services/trust/HomelabCertificateEnrollment.sysml": "7d42adac44f63c3c8cf90ee8849baa354e36229cdf75eb97280ea1a1cb4b8b19",
     "architecture/model/platform-services/trust/HomelabHsmAccess.sysml": "52cabf9dd2f406ba791dab3af708c5a3e737efb1c4018ca6a4aba37ff8764f83",
     "architecture/model/platform-services/trust/HomelabInfrastructureTrustChain.sysml": "808344a909f62e8314cee782284af91c62467a2816bd89a8b48a7ed63f212473",
@@ -98,10 +98,10 @@
     "architecture/model/platform-services/workload-execution/kubernetes/KubernetesWorkloadArchitecture.sysml": "e6e05d70c45eb97c93ba27b0587b296755e91007bfd49c151683ccaa73cc9ccc",
     "architecture/model/platform-services/workload-execution/kubernetes/TalosKaasMemberRealization.sysml": "86121151f0c6e110ffde1bc7d8e42211fd3cac9f5acf0c9886b21964b8aa3a75",
     "architecture/model/resilience/HomelabControlWriteCoverage.sysml": "afd9dd743217eaa15665fe6c3339fa1663bcad354e0e320d814d83fae338fd53",
-    "architecture/model/resilience/HomelabRecoveryRequirements.sysml": "8cc93ad507576c8b931bc5cdf7b346876fc91af15a32e067629584bc8eaa2d83",
-    "architecture/model/resilience/HomelabRecoveryVerificationCases.sysml": "ea48115bcd38fdbcf4d931aadaf6b1e9c1eea899c87fadac5cb7ddfbf81ea44a",
+    "architecture/model/resilience/HomelabRecoveryRequirements.sysml": "613f8df3f613a50a0140902084b85a2d2b5c19b5b58e1eb39994da22b1c2ab2b",
+    "architecture/model/resilience/HomelabRecoveryVerificationCases.sysml": "d026bbf6515f8ec851cf5f3b41171d484d84f45d0eac248bba0226bccc700228",
     "architecture/model/resilience/HomelabVerificationCases.sysml": "641b38944ffdd406dfd712bea23bb73c0bd1a6a52cb904816d91a90dd67beb91",
-    "architecture/model/resilience/PlatformAvailabilityScenarios.sysml": "a767991fa0ef329d89838040fdfa81ed0bd985811619def191e778feb822690e",
+    "architecture/model/resilience/PlatformAvailabilityScenarios.sysml": "eeb4a06a780fda5c9cc5f4f36048cc34a8c8b0cc020ec7400143134b44f31d18",
     "architecture/model/resilience/PlatformRecoveryCutover.sysml": "96caf91720b2d5d60beeccf584fce559650261737439288605216f3b1689b785",
     "architecture/model/resilience/RecoveryAccessArchitecture.sysml": "9c9a4abd0195af9d53324cbdd19085e67f2f7a0beba496fd4ed6de85b4f3d909",
     "architecture/model/security-and-privacy/service-access/HomelabRuntimeTrust.sysml": "8d300d221334bcbc15ec975790bd5802741031f8f8b121489deecb1719144a60",
@@ -111,7 +111,7 @@
     "architecture/model/security-and-privacy/trust-and-evidence/HomelabTrustAndEvidenceVerification.sysml": "8c4dba9ca3dc52295103b18af5f50537b70c897be76546a1191517a24766a1f5",
     "architecture/model/security-and-privacy/trust-and-evidence/ProtectedLogProducerRealization.sysml": "3b39af6f8084c69939fcdae350a4f4028be38df9ef2ec8ff73e202e775cf5188",
     "architecture/model/views/HomelabPlacementViews.sysml": "b2fb8a344500ef37e32035575762d5a093e959072225cec172f4a4bec405f79c",
-    "architecture/model/views/HomelabViews.sysml": "9524c2dbb15852cee788804fee2505f6900488064df43611223464a4df7ca92a"
+    "architecture/model/views/HomelabViews.sysml": "a6e0121ae94e883f06e0d51efe4b5aaea64e5c921013ec8841cb0c0d1ca262f7"
   },
   "renderInput": {
     "path": "architecture/model/HomelabLogicalArchitecture.sysml",
@@ -140,7 +140,7 @@
     "scripts/skyview/PlatformNetworkArchitecture.views.json": "bd218818d81bea952b859703ed4cf63f10f607e8935243b38e9f5dba1ee1cca2",
     "scripts/skyview/HomelabConfiguration.views.json": "21953b14d89174d608af4ed2744cd76794870c5daf6e5fa8c043898e63f17622",
     "scripts/skyview/HomelabFoundationReference.views.json": "2d88c68d33478aa290062d5706e5264cf2d551a536f603ace7db6eb4b8b55c63",
-    "scripts/skyview/PlatformGuestTemplates.views.json": "2dddf64226a0f34793a8e8753331bc9c8925458833dc465819da632906bf4385",
+    "scripts/skyview/PlatformGuestTemplates.views.json": "9fda40ac8fede62ae8f42ee960df5393b8a2fbaac9e4b9e24118a61b4ea19dd5",
     "scripts/skyview/HomelabHsmAccess.views.json": "7ca60b73d442e65e08c92d84069158cdccff33ba4358134c7c3f1ceb27ca4bbc",
     "scripts/skyview/HomelabUsbHsm.views.json": "29d7dd7a612269ae6066dc1877b36f9f96df5e0e8236bcbe2d2c5dec7000ec25",
     "scripts/skyview/HomelabOfflineCertificateAuthority.views.json": "a370756f7e2325ea3069b44ab8786423df567eb249b6b6e004af2daacbc87d08",
@@ -148,14 +148,15 @@
     "scripts/skyview/DeliveryReferenceConfigurations.views.json": "f32106eb2331582f47273660c82ef82b78e19455d63dc47a9aba9facfc67c6c4",
     "scripts/skyview/HomelabControlWriteCoverage.views.json": "94a6e0602f56e60ceb6ee86fbb7e1573396d7ee4572f8daf72fdd6559460299d",
     "scripts/skyview/ProxmoxHaBehavior.views.json": "2db67d2eee6a6a70c1061df1b8323cc94926d583a1c36277f715450befbe78fe",
-    "scripts/skyview/PlatformAvailabilityScenarios.views.json": "bb062fbd3d68abe1ce492e2025178c754082139b3763abfa0a305d792fe51d2a",
+    "scripts/skyview/PlatformAvailabilityScenarios.views.json": "eb49529efc6b1c1a55e0e0a07631b6994a48e256cb2e69b5da9f6f3f6db86a62",
     "scripts/skyview/ObservabilityProductArchitecture.views.json": "37ff3f3753411732aa1d71a487ddaeeab0ac62177d7bc07dcd7bf00617fdcee3",
     "scripts/skyview/SoftwareIntakeUseCases.views.json": "3933c6ba9c0956095af126d274afeeeceb140a1abd3caf911101b91a34f3cbd6",
     "scripts/skyview/HomelabRuntimeTrust.views.json": "b70d79939331e954ba864a79c6a28696aac2ce727d963eaf9a2ef34f1f7c6ec0",
-    "scripts/skyview/PlatformProviderViews.views.json": "3e0bff1b258f3544b1640ebc5dc67ef610f9e2eab41b6c7602e50b611b0bf20a",
+    "scripts/skyview/PlatformProviderViews.views.json": "1f8e858554bdbd3cff84c320580d64c0395d23c1976d1d912a07cf8a7b7f7df1",
     "scripts/skyview/PlatformUseCases.views.json": "3efe6cf70f271235f2df6e0a468831cedc263b765fa5c59f56788f1f64fdfa56",
     "scripts/skyview/PlatformRequirements.views.json": "80a60329eac1ab649f1d7c9dd57bdfe07269e919609d5caff0f4b75bdceaad9f",
-    "scripts/skyview/PlatformFunctionalArchitecture.views.json": "7702bd71a0b331da88d034d4c8987c7f4ba8fc209bd4bd7272f9942a280c8d3d",
+    "scripts/skyview/PlatformFunctionalArchitecture.views.json": "4dac38679743a12d9d5f2a4b08bde8de33e9f1aa071466143cbf55a9c2b60541",
+    "scripts/skyview/HomelabRecoveryRequirements.views.json": "9df7402c33c82e205b63025aca8df5bf3611d4e65430822d87c064dbb20d1708",
     "scripts/skyview/PlatformProductArchitecture.views.json": "268b462651a0e409102f8ed3003840527ac42d78a88e43a7bcadd1474121ca76",
     "scripts/skyview/HomelabProtectedEvidenceReceipt.views.json": "2a6c3ab92b15c6ec704d2fdd979871b6b4a07c84545c8be3ebfcdcf0ced2b8c2",
     "scripts/skyview/HomelabLoggingAndTelemetry.views.json": "4bfed06963cd39e1a54a302a8834f3ab61b254d43494a8f67e28cbe0e784b085",
@@ -199,7 +200,7 @@
     "scripts/skyview/LocalUsbIssuerRealization.views.json": "a212efc5def5f048c57d5de6781662c075785dfaa6a7879e7e62a17770ce4e36",
     "scripts/skyview/OpenBaoSigningReference.views.json": "6e21dcd364a3d5fd3d683066ab3c40c6ce55ee7558d33190e233f2952d3cd00f",
     "scripts/skyview/toolchain.lock.json": "690e9e2c8e00481862eaf281798d0c9471a34cf2e29517f104b91358c0a15d0a",
-    "scripts/skyview/workflow.py": "50282acd244b49b1c89796902773c1451fed1b660705592d9ad1a5e5d9828306",
+    "scripts/skyview/workflow.py": "41c7c2b852962776f968aa0ef2824c55f37a3f68f688c08f0ceab51537b34225",
     "scripts/skyview/check_configurations.py": "e89c89c7e614831307e1c0b0244c38bb01c397d3dba291eb222c1755e5dc8357",
     "scripts/skyview/selected_configurations.py": "e8779f283c7a223e58ed5ef0ad58f8076046a806f8b5ff7293b79d4c1123934f",
     "scripts/skyview/InspectConfiguration.java": "daef04e2a04e837fa287d8617c1db13384eb4f20be175b75d8efc3e8769a0ab5",
@@ -213,7 +214,10 @@
     "tests/fixtures/SoftwareIssuerIdentityProbe.sysml": "35fd52cecf8baae9dd5558b28403b78c715ab04ead6035a8fb1c069786a0525d",
     "tests/fixtures/IntakeContinuityProbe.sysml": "23e77bfa292139cff864d6bab1a705cb771970968eb911584d331ac2eef6b515",
     "tests/fixtures/AvailabilityProbe.sysml": "e4048069afe651b13012d13e6524f1517e9d7d38e7acdd55b75a95f52d420927",
+    "tests/fixtures/ProtectedCapacityProbe.sysml": "0964b1619c4e7363428720a1fd30433cba38a8073565d22a43c34bc04af319bc",
+    "tests/fixtures/RestorationMilestoneProbe.sysml": "39e62391968dbd8819f9a3e40aa603d443dc29ba2d95e2ed2b48f79e1b74d73d",
     "tests/fixtures/FoundationHandoffProbe.sysml": "98a87539814e8e2b6bc45ef6d4e34de964e7b7bd8f93f66769d55057bdf9425c",
+    "tests/fixtures/PlatformLifecycleProbe.sysml": "76f9cc7c7fbbbe510702fbed1d2cda59cef19114f0d9a4732a7b6cf55ebc5246",
     "tests/fixtures/PlatformGuestHandoffProbe.sysml": "87ccb88959287c3e9f49581a986aec579db9bccdf1bd27808d56bca7977464c5"
   },
   "skyview": {
@@ -225,7 +229,7 @@
   "nativeValidation": {
     "status": "passed",
     "filesChecked": 106,
-    "sourceSHA256": "8795f7848d58b326ae93c248bc466c602a9a270bc62585ff2208532c7a917622",
+    "sourceSHA256": "29f90bfd2f85b9aa0ea2f24385dc860c69aadf919e956f6e1fe8cbce81741463",
     "standardsRelease": "2026-04",
     "lockSHA256": "045e140dae7f5fc36939818a8e581fd7a4f4f7ae32d9c109586fc5f441942564",
     "adapterSHA256": "938a4f73a6515ca22b55f651f041b14cfcca5755f89666c263a9aec207567d04",
@@ -238,7 +242,7 @@
     "scope": "Selected specified native predicates and bounded declared placement consistency",
     "selectedConfiguration": "ThreeHostBaseline::configuration",
     "completeConfigurationQualification": "not established",
-    "modelSourcesSHA256": "31a801f5a61af29c7f0b056c8b194700cc32dc5804af2baad8918e7ce73d1572",
+    "modelSourcesSHA256": "e4baeedb70e25bd1b5615e7b2f66886e1e3ddd784fbc613789c2f5c4f5661032",
     "modelFiles": 106,
     "sourceHashes": {
       "HomelabCapabilityArchitecture.sysml": "375a0f387751c9475cfd1a2f6a8fef8d422b960665e8d4dee1dc66c51cc86a5c",
@@ -252,15 +256,15 @@
       "application-services/lab-environments/HomelabLabEnvironmentSpecification.sysml": "824d6fbaf4e35421acb145bce281edbc33eca062ed1fd8dad22d1035d9b266b2",
       "application-services/public-edge/HomelabAccessProductArchitecture.sysml": "3b255fda586e92251003f888e8d1cc61d4d6795fcc0e664235b6cc47acbcf1ef",
       "cloud-infrastructure/hardware/networking/ProxmoxHostNetworkRealization.sysml": "f748c0ff0b134c9ab2afcbc61c1849566dd28e7fdc71c2616d9758336e1fc418",
-      "cloud-infrastructure/shared-platform/PlatformFunctionalArchitecture.sysml": "96ebc17939997c8d7c0f16730c928bccdcdda972d6f3cd764d134c3d473057c6",
-      "cloud-infrastructure/shared-platform/PlatformLogicalArchitecture.sysml": "a4b8e2d9c63f980bd0d8142a5a3fc8ccb07351e437b371cb2f295760a84dfc55",
-      "cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml": "a50bb5fee808e1952dbb7d2405578b7ec25473a01a158fe741768bda35c3eb53",
-      "cloud-infrastructure/shared-platform/PlatformRequirements.sysml": "c6919577062795635a1cc3bc9abd5cf9825ae6a27aa8b72fc239f2672fb08d5d",
-      "cloud-infrastructure/shared-platform/PlatformUseCases.sysml": "8e8708d54cf86aab4367063fe1b7ed977bd980fd612543eef476dc67ddc4edad",
-      "cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml": "afe170a22c6ec1c1e34ef08988eab5e2fc431b3031ba9af3bdf6384ea7fe736a",
+      "cloud-infrastructure/shared-platform/PlatformFunctionalArchitecture.sysml": "eebd416438a52690bce3cd03bbe9c65bf34c474a145b29843aaa97446379865d",
+      "cloud-infrastructure/shared-platform/PlatformLogicalArchitecture.sysml": "11c813d4e8a587f1bfd249d12a4b72a806d8855da0b86eff5501bb53017cc909",
+      "cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml": "5c388e23b7496aa7ef4cd0ff05b8bbe95da50ddf782e487e1b4b5a3acf2730c5",
+      "cloud-infrastructure/shared-platform/PlatformRequirements.sysml": "6a1f2f18049b2b1db5728d7a7e33ff1047b8f2e3d930db6bd06d1b2f8bf869d5",
+      "cloud-infrastructure/shared-platform/PlatformUseCases.sysml": "d82616821baa9278c3dd3920cc791d806bd555ab3d507ffb2da3a4981333d895",
+      "cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml": "396d8764f2943151180ddc79e77fe0470eb21f02de53787bc0312ecc6f5f574e",
       "cloud-infrastructure/shared-platform/hosting/PlatformBootIntegrity.sysml": "fdad3bb5ff5b954036333d449c6f01c40895b880e925f48ad46baad669eb2f14",
       "cloud-infrastructure/shared-platform/hosting/PlatformConfiguration.sysml": "45555896ca86d502ea0418285d82ee09d2d1fc4e45a22f13697b05fe3a4d34ec",
-      "cloud-infrastructure/shared-platform/hosting/PlatformGuestTemplates.sysml": "5086d2c62e72630e4594207d0dce0e236fd8c11256a44c0167530ec72cd68401",
+      "cloud-infrastructure/shared-platform/hosting/PlatformGuestTemplates.sysml": "395eaf63ffc5a5a54c437ec35655cc05e90a14b9a09da89477051ed2aadf20bd",
       "cloud-infrastructure/shared-platform/hosting/ProxmoxHaBehavior.sysml": "0351143e0b7b4e717ccafbaaea35a346f45dcd7092207daac1e92847881aa115",
       "cloud-infrastructure/shared-platform/hosting/ProxmoxHostManagementReference.sysml": "e99957ae8f48a73aa07434cc675d49d2ee7c52c3ebba5df7f7184d56354e1ad7",
       "cloud-infrastructure/shared-platform/networking/FoundationNetworkCommissioning.sysml": "e275a7862cc7d2104697a6dc2908f9e13abe385b63c59f16730154bfd6fd4306",
@@ -272,9 +276,9 @@
       "cloud-service-management/bootstrap/BootstrapRequirements.sysml": "656cf2f80258da2a8d2b77e31073de8baf34e6920496b83a323ae1fd6eff5206",
       "cloud-service-management/bootstrap/BootstrapUseCases.sysml": "542d16f9105e9537e5c8e19607188e70c25546fe67d23de5358b09e81ae9aaf0",
       "cloud-service-management/bootstrap/BootstrapVerificationCases.sysml": "8584f53ea35ef925efe7d06478c779b1c72b22d00026ce6dd97992166767a288",
-      "cloud-service-management/change-management/HomelabChangeFunctionalArchitecture.sysml": "5361be07f37ca48946164f3f008c64e592483af5b1e480bedd81d3a7add9a971",
-      "cloud-service-management/change-management/HomelabChangeUseCases.sysml": "caaa9a6bfdaa887b016904e7a33d09b24af00bdde6ed79f543c2df1ca6623f0a",
-      "cloud-service-management/change-management/HomelabChangeVerification.sysml": "731fd25c0323efabab32eba4965fa9062b51924f146c695fda5fe5fc5db1b4be",
+      "cloud-service-management/change-management/HomelabChangeFunctionalArchitecture.sysml": "c344e948ac4695de658e40c7b51948d432be426a871ffdb15a60a08047c2c318",
+      "cloud-service-management/change-management/HomelabChangeUseCases.sysml": "72e693c8b7f690c2ff3a8b85ac4cfdbb1e6fa4a648fdfb847ddd10776bad3222",
+      "cloud-service-management/change-management/HomelabChangeVerification.sysml": "4f6417f3b0ce6f07929714729b6e0ed3a597e6ba57180f8649c16e21e385fbff",
       "cloud-service-management/change-management/HomelabTierOwnership.sysml": "3579f4eea2f60bde82ea8fb80fd9df25e738889a321971973549fdbd672881de",
       "cloud-service-management/change-management/HomelabVmidAllocationReference.sysml": "05f17b489360ead4740a37b30e278d0e8b9828a522b1322b2af977dc1e70245f",
       "cloud-service-management/change-management/HomelabVmidCutoverReference.sysml": "2f6685b677367960f46b66c201022a9086a7950847d524ff6baf166574ee4a05",
@@ -292,7 +296,7 @@
       "cloud-service-management/operations/ObservabilityVmRealization.sysml": "1974c491aff07d6f5fe4af255287fce9370099cf82ee2ca3d9683430ec8846b5",
       "cloud-service-management/operations/ProtectedLoggingJobHealth.sysml": "9490633447690e53cde8cb4d66e3c6be0a2d60010825bf367117820b420aa669",
       "cloud-service-management/provisioning/GuestProvisioningInputs.sysml": "5fcd5c9fbd1978e1b9e7e910629c932b204e1ad3e259e679693fc620133f17c5",
-      "configurations/ThreeHostBaseline.sysml": "e2cba9cec1ff02b37ddc41c0394c547d92bb099f213b5735f9441ea89756a49c",
+      "configurations/ThreeHostBaseline.sysml": "fa7f518a70bea26b5459ca1cd99178637f7429ec029ef02609541b23e1a8d2f9",
       "deployment/HomelabDeploymentLifecycle.sysml": "d698ad0a07a85c7a039591e8c8223b4df89de4f6184d89d8f0fa887f7a0eb0a0",
       "libraries/sysmod/SYSMOD.sysml": "e01cf9c1a9dda8386b231b4293a15a3c4344c324e1b8b7a039efb08b9e04cedd",
       "libraries/sysmod/SYSMOD15288.sysml": "32f9309460a91cc4c9a4ddeca3765e59c32a67d8c3a44a350e86481fdff77329",
@@ -309,10 +313,10 @@
       "platform-services/software-supply/software-delivery/kubernetes/ServicesWorkloadArchitecture.sysml": "cf6946eb4a8dbbb51852e6c45adf5fa0d73f9b2bead1720cdc9b10a13ee02448",
       "platform-services/software-supply/software-intake/SoftwareIntakeFunctionalArchitecture.sysml": "05cf0b2f0e04269401f84dad03dec5a4eab3ccf9cc8b174caada0cccd590c3d7",
       "platform-services/software-supply/software-intake/SoftwareIntakeLogicalArchitecture.sysml": "466043810bb87dc4f30d183e3c5e5a6ebcd6f39ac7dca1d527dff602839ef172",
-      "platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml": "b6ab661806b8d93cf98fae908c7564c4de5371012e0ea250f93a72c0d6c94a51",
+      "platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml": "07a978b1e5188ba51153cb92498e34740e2076d738939a54e18925728adf0ac2",
       "platform-services/software-supply/software-intake/SoftwareIntakeRequirements.sysml": "aa3b63892c0c484df66a5c10623702836452418fe45515d24ee9a6aa0869b24e",
       "platform-services/software-supply/software-intake/SoftwareIntakeUseCases.sysml": "da416a987dba61cf8fa2ec62fd26bc11bb8e5c0363039a622ccc1d625b7d8811",
-      "platform-services/software-supply/software-intake/SoftwareIntakeVerificationCases.sysml": "a6f666e451f5780687c244efde096748e84a5f62b8dc62dd94ef7ad3f0b3c808",
+      "platform-services/software-supply/software-intake/SoftwareIntakeVerificationCases.sysml": "d383de993d71eb467333bf8e0691255df22ee3096d7448ea29e04fb4cd50bee4",
       "platform-services/trust/HomelabCertificateEnrollment.sysml": "7d42adac44f63c3c8cf90ee8849baa354e36229cdf75eb97280ea1a1cb4b8b19",
       "platform-services/trust/HomelabHsmAccess.sysml": "52cabf9dd2f406ba791dab3af708c5a3e737efb1c4018ca6a4aba37ff8764f83",
       "platform-services/trust/HomelabInfrastructureTrustChain.sysml": "808344a909f62e8314cee782284af91c62467a2816bd89a8b48a7ed63f212473",
@@ -333,10 +337,10 @@
       "platform-services/workload-execution/kubernetes/KubernetesWorkloadArchitecture.sysml": "e6e05d70c45eb97c93ba27b0587b296755e91007bfd49c151683ccaa73cc9ccc",
       "platform-services/workload-execution/kubernetes/TalosKaasMemberRealization.sysml": "86121151f0c6e110ffde1bc7d8e42211fd3cac9f5acf0c9886b21964b8aa3a75",
       "resilience/HomelabControlWriteCoverage.sysml": "afd9dd743217eaa15665fe6c3339fa1663bcad354e0e320d814d83fae338fd53",
-      "resilience/HomelabRecoveryRequirements.sysml": "8cc93ad507576c8b931bc5cdf7b346876fc91af15a32e067629584bc8eaa2d83",
-      "resilience/HomelabRecoveryVerificationCases.sysml": "ea48115bcd38fdbcf4d931aadaf6b1e9c1eea899c87fadac5cb7ddfbf81ea44a",
+      "resilience/HomelabRecoveryRequirements.sysml": "613f8df3f613a50a0140902084b85a2d2b5c19b5b58e1eb39994da22b1c2ab2b",
+      "resilience/HomelabRecoveryVerificationCases.sysml": "d026bbf6515f8ec851cf5f3b41171d484d84f45d0eac248bba0226bccc700228",
       "resilience/HomelabVerificationCases.sysml": "641b38944ffdd406dfd712bea23bb73c0bd1a6a52cb904816d91a90dd67beb91",
-      "resilience/PlatformAvailabilityScenarios.sysml": "a767991fa0ef329d89838040fdfa81ed0bd985811619def191e778feb822690e",
+      "resilience/PlatformAvailabilityScenarios.sysml": "eeb4a06a780fda5c9cc5f4f36048cc34a8c8b0cc020ec7400143134b44f31d18",
       "resilience/PlatformRecoveryCutover.sysml": "96caf91720b2d5d60beeccf584fce559650261737439288605216f3b1689b785",
       "resilience/RecoveryAccessArchitecture.sysml": "9c9a4abd0195af9d53324cbdd19085e67f2f7a0beba496fd4ed6de85b4f3d909",
       "security-and-privacy/service-access/HomelabRuntimeTrust.sysml": "8d300d221334bcbc15ec975790bd5802741031f8f8b121489deecb1719144a60",
@@ -346,7 +350,7 @@
       "security-and-privacy/trust-and-evidence/HomelabTrustAndEvidenceVerification.sysml": "8c4dba9ca3dc52295103b18af5f50537b70c897be76546a1191517a24766a1f5",
       "security-and-privacy/trust-and-evidence/ProtectedLogProducerRealization.sysml": "3b39af6f8084c69939fcdae350a4f4028be38df9ef2ec8ff73e202e775cf5188",
       "views/HomelabPlacementViews.sysml": "b2fb8a344500ef37e32035575762d5a093e959072225cec172f4a4bec405f79c",
-      "views/HomelabViews.sysml": "9524c2dbb15852cee788804fee2505f6900488064df43611223464a4df7ca92a"
+      "views/HomelabViews.sysml": "a6e0121ae94e883f06e0d51efe4b5aaea64e5c921013ec8841cb0c0d1ca262f7"
     },
     "nativeOutcomes": {
       "platformCounts": true,
@@ -803,11 +807,29 @@
     "casesChecked": 31,
     "scope": "VM group separation, independent quorum, cache populations, single-loss margins and synthetic SLA outcomes. Site protection remains unverified."
   },
+  "protectedCapacityAssessment": {
+    "status": "passed",
+    "fixtureSHA256": "0964b1619c4e7363428720a1fd30433cba38a8073565d22a43c34bc04af319bc",
+    "casesChecked": 31,
+    "scope": "Selected loss scopes, admission, safe repair and fresh qualification. No site health inferred."
+  },
+  "restorationMilestoneAssessment": {
+    "status": "passed",
+    "fixtureSHA256": "39e62391968dbd8819f9a3e40aa603d443dc29ba2d95e2ed2b48f79e1b74d73d",
+    "casesChecked": 31,
+    "scope": "Independent synthetic deadlines, incomplete evidence and retained misses. Site SLA targets remain open."
+  },
   "foundationHandoffAssessment": {
     "status": "passed",
     "fixtureSHA256": "98a87539814e8e2b6bc45ef6d4e34de964e7b7bd8f93f66769d55057bdf9425c",
     "casesChecked": 12,
     "scope": "Synthetic connected and offline handoffs, template selection and recovery refusals. Site findings remain open."
+  },
+  "platformLifecycleAssessment": {
+    "status": "passed",
+    "fixtureSHA256": "76f9cc7c7fbbbe510702fbed1d2cda59cef19114f0d9a4732a7b6cf55ebc5246",
+    "casesChecked": 24,
+    "scope": "Synthetic publication, supersession, delegated scope and apply checks. No site authority or runtime findings."
   },
   "platformGuestHandoffAssessment": {
     "status": "passed",
@@ -1207,10 +1229,10 @@
       "output": "software-intake/SoftwareIntakeCacheService.svg",
       "renderInput": {
         "path": "architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml",
-        "sha256": "b6ab661806b8d93cf98fae908c7564c4de5371012e0ea250f93a72c0d6c94a51"
+        "sha256": "07a978b1e5188ba51153cb92498e34740e2076d738939a54e18925728adf0ac2"
       },
       "selection": "scripts/skyview/SoftwareIntakeProxyPair.views.json",
-      "sha256": "ee9ae144ce5443dbbe1c8360d6b1a1f4703d0bbaaf0f5955f06b9d7a59a604e5"
+      "sha256": "55b428d1ad3a82e9f5d87d8771eccd110d140344edfd4ee833e757fc82d66919"
     },
     {
       "id": "controlled-proxy-pair",
@@ -1218,10 +1240,10 @@
       "output": "software-intake/SoftwareIntakeControlledProxyPair.svg",
       "renderInput": {
         "path": "architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml",
-        "sha256": "b6ab661806b8d93cf98fae908c7564c4de5371012e0ea250f93a72c0d6c94a51"
+        "sha256": "07a978b1e5188ba51153cb92498e34740e2076d738939a54e18925728adf0ac2"
       },
       "selection": "scripts/skyview/SoftwareIntakeProxyPair.views.json",
-      "sha256": "dfb9dd3a612332a11e7fe619cb6e125db75e038f45f12be62200a66f32c6085d"
+      "sha256": "9486e6184716f9e1561584054c685050deacba122d1cb96d7027bd94bbb50279"
     },
     {
       "id": "cache-host-placement",
@@ -1229,10 +1251,10 @@
       "output": "software-intake/SoftwareIntakeCacheHostPlacement.svg",
       "renderInput": {
         "path": "architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml",
-        "sha256": "b6ab661806b8d93cf98fae908c7564c4de5371012e0ea250f93a72c0d6c94a51"
+        "sha256": "07a978b1e5188ba51153cb92498e34740e2076d738939a54e18925728adf0ac2"
       },
       "selection": "scripts/skyview/SoftwareIntakeProxyPair.views.json",
-      "sha256": "85d1df59bba3d2b6765b8f737d2cb07d7bc4360a7b62d7cf4df2003d15b1045c"
+      "sha256": "baf58b4d0736c1cacc72ef2555f1497d1de34ed72bf01eb23e28a483259927ca"
     },
     {
       "id": "cache-full-clones",
@@ -1240,10 +1262,10 @@
       "output": "software-intake/SoftwareIntakeCacheFullClones.svg",
       "renderInput": {
         "path": "architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml",
-        "sha256": "b6ab661806b8d93cf98fae908c7564c4de5371012e0ea250f93a72c0d6c94a51"
+        "sha256": "07a978b1e5188ba51153cb92498e34740e2076d738939a54e18925728adf0ac2"
       },
       "selection": "scripts/skyview/SoftwareIntakeProxyPair.views.json",
-      "sha256": "39b6af0ab3e16b18c0a07c5294aec219bb1d283d6a0b820193d910221ed99563"
+      "sha256": "50c9d08588d3d0a0162829d5b8f69157176432ff9392308357e73d314ec51c4c"
     },
     {
       "id": "verified-software-publication",
@@ -1251,10 +1273,10 @@
       "output": "software-intake/VerifiedSoftwarePublication.svg",
       "renderInput": {
         "path": "architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml",
-        "sha256": "b6ab661806b8d93cf98fae908c7564c4de5371012e0ea250f93a72c0d6c94a51"
+        "sha256": "07a978b1e5188ba51153cb92498e34740e2076d738939a54e18925728adf0ac2"
       },
       "selection": "scripts/skyview/SoftwareIntakeProxyPair.views.json",
-      "sha256": "3d43e03fb24644850c02a2cba6a7b6535dad3f07213bd1ef3bb3f3c0f2769e75"
+      "sha256": "07329831d65656182516b9f5b50da8521d6dff9986505247085ebdcaaca3ed84"
     },
     {
       "id": "cache-guest-realization",
@@ -1262,10 +1284,10 @@
       "output": "software-intake/SoftwareIntakeCacheGuestRealization.svg",
       "renderInput": {
         "path": "architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml",
-        "sha256": "b6ab661806b8d93cf98fae908c7564c4de5371012e0ea250f93a72c0d6c94a51"
+        "sha256": "07a978b1e5188ba51153cb92498e34740e2076d738939a54e18925728adf0ac2"
       },
       "selection": "scripts/skyview/SoftwareIntakeProxyPair.views.json",
-      "sha256": "c0bca2de110a30db37e515e2d1c2ffc182978f3ed89da5ff3664d352b755caba"
+      "sha256": "614feb24149ef0dc9d7a9501a628218af53c1aed531463d0bdba0e1ded2bfbd8"
     },
     {
       "id": "verified-publication-guest-realization",
@@ -1273,10 +1295,10 @@
       "output": "software-intake/VerifiedPublicationGuestRealization.svg",
       "renderInput": {
         "path": "architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml",
-        "sha256": "b6ab661806b8d93cf98fae908c7564c4de5371012e0ea250f93a72c0d6c94a51"
+        "sha256": "07a978b1e5188ba51153cb92498e34740e2076d738939a54e18925728adf0ac2"
       },
       "selection": "scripts/skyview/SoftwareIntakeProxyPair.views.json",
-      "sha256": "c5c62a7b21f9af6340684303e2fe091e320f7ca177b2765b3741c576be23ffe4"
+      "sha256": "de3e333d761e9aef9ef82ba8ef4dd9271e48986c905839c0a05a598498872178"
     },
     {
       "id": "platform-guest-examples",
@@ -1284,10 +1306,10 @@
       "output": "platform/PlatformGuestExamples.svg",
       "renderInput": {
         "path": "architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml",
-        "sha256": "b6ab661806b8d93cf98fae908c7564c4de5371012e0ea250f93a72c0d6c94a51"
+        "sha256": "07a978b1e5188ba51153cb92498e34740e2076d738939a54e18925728adf0ac2"
       },
       "selection": "scripts/skyview/SoftwareIntakeProxyPair.views.json",
-      "sha256": "73d529b51194d8b9bad507a6b5e3df7c65cae8aaeadcfe3eb1f29c247f813245"
+      "sha256": "90b22051bd1e4aa475831dd7003ed84839e2e404f2051204362ec3a0902bc574"
     },
     {
       "id": "platform-reference-network-plan",
@@ -1339,10 +1361,21 @@
       "output": "platform/hosting/ManagedLinuxTemplate.svg",
       "renderInput": {
         "path": "architecture/model/cloud-infrastructure/shared-platform/hosting/PlatformGuestTemplates.sysml",
-        "sha256": "5086d2c62e72630e4594207d0dce0e236fd8c11256a44c0167530ec72cd68401"
+        "sha256": "395eaf63ffc5a5a54c437ec35655cc05e90a14b9a09da89477051ed2aadf20bd"
       },
       "selection": "scripts/skyview/PlatformGuestTemplates.views.json",
-      "sha256": "1d480676bca7ea6a0090f294459b17960750571e4f3a9f45602f30df6b3dfb7e"
+      "sha256": "33728549d417b4eb3e1e55bb8e4fa4498b80de40937980bb5bdf19422711e2a3"
+    },
+    {
+      "id": "platform-baseline-lifecycle",
+      "subject": "PlatformGuestTemplates",
+      "output": "platform/hosting/PlatformBaselineLifecycle.svg",
+      "renderInput": {
+        "path": "architecture/model/cloud-infrastructure/shared-platform/hosting/PlatformGuestTemplates.sysml",
+        "sha256": "395eaf63ffc5a5a54c437ec35655cc05e90a14b9a09da89477051ed2aadf20bd"
+      },
+      "selection": "scripts/skyview/PlatformGuestTemplates.views.json",
+      "sha256": "566121b15e710fdca132ea99bd70a1a0a0ef91d9a0f5e1365687eceaac842061"
     },
     {
       "id": "hsm-client-path",
@@ -1570,10 +1603,10 @@
       "output": "resilience/PlatformPostRejoinPlacement.svg",
       "renderInput": {
         "path": "architecture/model/resilience/PlatformAvailabilityScenarios.sysml",
-        "sha256": "a767991fa0ef329d89838040fdfa81ed0bd985811619def191e778feb822690e"
+        "sha256": "eeb4a06a780fda5c9cc5f4f36048cc34a8c8b0cc020ec7400143134b44f31d18"
       },
       "selection": "scripts/skyview/PlatformAvailabilityScenarios.views.json",
-      "sha256": "894dd3ffab6bd2372b4d21212291fbc767383b3e2d4d3b790a3fdcfbcb25cf1d"
+      "sha256": "6995b12d2a16c8ccfaf1e8411a73c8ee48ae3475b43cafdbdf40f8006da83853"
     },
     {
       "id": "platform-availability-mechanisms",
@@ -1581,10 +1614,10 @@
       "output": "resilience/PlatformAvailabilityMechanisms.svg",
       "renderInput": {
         "path": "architecture/model/resilience/PlatformAvailabilityScenarios.sysml",
-        "sha256": "a767991fa0ef329d89838040fdfa81ed0bd985811619def191e778feb822690e"
+        "sha256": "eeb4a06a780fda5c9cc5f4f36048cc34a8c8b0cc020ec7400143134b44f31d18"
       },
       "selection": "scripts/skyview/PlatformAvailabilityScenarios.views.json",
-      "sha256": "5f8b969588021cf1e15848b981c823b7925b95c0fd83f9c4655f76a42a76c97a"
+      "sha256": "d0bdc9efc6608595dcb7059fbffd147f0b28f8e4195fe09f310020238c42fba4"
     },
     {
       "id": "availability-planned-live-migration",
@@ -1592,10 +1625,10 @@
       "output": "resilience/PlatformPlannedLiveMigration.svg",
       "renderInput": {
         "path": "architecture/model/resilience/PlatformAvailabilityScenarios.sysml",
-        "sha256": "a767991fa0ef329d89838040fdfa81ed0bd985811619def191e778feb822690e"
+        "sha256": "eeb4a06a780fda5c9cc5f4f36048cc34a8c8b0cc020ec7400143134b44f31d18"
       },
       "selection": "scripts/skyview/PlatformAvailabilityScenarios.views.json",
-      "sha256": "6466afa5b46524d02398bd0c37bbbc9b8532a05f985df32dc2fe8d102b4c0ed4"
+      "sha256": "6d0d3c5b0932d6289a645d55c480e6aedc0f243ca9970bd2987bb1af28f05202"
     },
     {
       "id": "availability-fenced-vm-restart",
@@ -1603,10 +1636,10 @@
       "output": "resilience/PlatformFencedVmRestart.svg",
       "renderInput": {
         "path": "architecture/model/resilience/PlatformAvailabilityScenarios.sysml",
-        "sha256": "a767991fa0ef329d89838040fdfa81ed0bd985811619def191e778feb822690e"
+        "sha256": "eeb4a06a780fda5c9cc5f4f36048cc34a8c8b0cc020ec7400143134b44f31d18"
       },
       "selection": "scripts/skyview/PlatformAvailabilityScenarios.views.json",
-      "sha256": "5dfd8b5d138f918ed0d6e0a51b372e3a322989fd08905514b7a833007d11c505"
+      "sha256": "ae38e5159d86c9bc587d5fa11cdf9dccce0b8b0646af54e2221fa2e1362308fd"
     },
     {
       "id": "availability-running-member-failover",
@@ -1614,10 +1647,21 @@
       "output": "resilience/PlatformRunningMemberFailover.svg",
       "renderInput": {
         "path": "architecture/model/resilience/PlatformAvailabilityScenarios.sysml",
-        "sha256": "a767991fa0ef329d89838040fdfa81ed0bd985811619def191e778feb822690e"
+        "sha256": "eeb4a06a780fda5c9cc5f4f36048cc34a8c8b0cc020ec7400143134b44f31d18"
       },
       "selection": "scripts/skyview/PlatformAvailabilityScenarios.views.json",
-      "sha256": "350709163e97a07ff38b463d4b2538955d1a7f5df1f42ff9047bbbee39402743"
+      "sha256": "2294742d146e091328f8afb28aae1d424345cf212cfe039d9ea320cd54349a22"
+    },
+    {
+      "id": "platform-degradation",
+      "subject": "HL-AVAILABILITY-REFERENCE",
+      "output": "resilience/PlatformDegradation.svg",
+      "renderInput": {
+        "path": "architecture/model/resilience/PlatformAvailabilityScenarios.sysml",
+        "sha256": "eeb4a06a780fda5c9cc5f4f36048cc34a8c8b0cc020ec7400143134b44f31d18"
+      },
+      "selection": "scripts/skyview/PlatformAvailabilityScenarios.views.json",
+      "sha256": "87425f09d89f78881cf99ac6a6977bbeeb010084b138fc6b4ff05ec99d6c8a02"
     },
     {
       "id": "observability-signal-paths",
@@ -1724,10 +1768,10 @@
       "output": "platform/SharedPlatformProviders.svg",
       "renderInput": {
         "path": "architecture/model/cloud-infrastructure/shared-platform/PlatformLogicalArchitecture.sysml",
-        "sha256": "a4b8e2d9c63f980bd0d8142a5a3fc8ccb07351e437b371cb2f295760a84dfc55"
+        "sha256": "11c813d4e8a587f1bfd249d12a4b72a806d8855da0b86eff5501bb53017cc909"
       },
       "selection": "scripts/skyview/PlatformProviderViews.views.json",
-      "sha256": "bcfa5c21da449ddd5067dd171800c0ecc053235ed024e123736752569164ef82"
+      "sha256": "585b9fff7eef36f24f047c08b8d81b401dd62bbabfce017fba09e50ec63185fc"
     },
     {
       "id": "delegated-provisioning",
@@ -1735,10 +1779,10 @@
       "output": "platform/DelegatedProvisioning.svg",
       "renderInput": {
         "path": "architecture/model/cloud-infrastructure/shared-platform/PlatformLogicalArchitecture.sysml",
-        "sha256": "a4b8e2d9c63f980bd0d8142a5a3fc8ccb07351e437b371cb2f295760a84dfc55"
+        "sha256": "11c813d4e8a587f1bfd249d12a4b72a806d8855da0b86eff5501bb53017cc909"
       },
       "selection": "scripts/skyview/PlatformProviderViews.views.json",
-      "sha256": "456e2b1585de69c2aa24805884a1db2ea74ea59ee445ee0e5429c7906ccf5c5b"
+      "sha256": "33e90535b668a38a5f6bc58bbae12585807c134acc48927691fcbdf8c86816bf"
     },
     {
       "id": "platform-use-case-coverage",
@@ -1746,10 +1790,10 @@
       "output": "platform/PlatformUseCaseCoverage.svg",
       "renderInput": {
         "path": "architecture/model/cloud-infrastructure/shared-platform/PlatformUseCases.sysml",
-        "sha256": "8e8708d54cf86aab4367063fe1b7ed977bd980fd612543eef476dc67ddc4edad"
+        "sha256": "d82616821baa9278c3dd3920cc791d806bd555ab3d507ffb2da3a4981333d895"
       },
       "selection": "scripts/skyview/PlatformUseCases.views.json",
-      "sha256": "b9e2424a44a143e719eb8a99502768ef0fd6f0400578ff43e2a71237552c9757"
+      "sha256": "48a79aae4d5ebd25fa59a3b385078ef6205c38724ecdba0a2de76cc7c0a2cda0"
     },
     {
       "id": "platform-obligations",
@@ -1757,10 +1801,10 @@
       "output": "platform/PlatformObligations.svg",
       "renderInput": {
         "path": "architecture/model/cloud-infrastructure/shared-platform/PlatformRequirements.sysml",
-        "sha256": "c6919577062795635a1cc3bc9abd5cf9825ae6a27aa8b72fc239f2672fb08d5d"
+        "sha256": "6a1f2f18049b2b1db5728d7a7e33ff1047b8f2e3d930db6bd06d1b2f8bf869d5"
       },
       "selection": "scripts/skyview/PlatformRequirements.views.json",
-      "sha256": "4c0a742570cbf8c081068ac8ea4cf7c26de64f835ee73f12ea2057f57d5af619"
+      "sha256": "15a44a320321d53d69ac2905ecc41cd9feefdf1dd54452f26c7728d735211ce2"
     },
     {
       "id": "platform-guest-provisioning",
@@ -1768,10 +1812,32 @@
       "output": "platform/PlatformGuestProvisioning.svg",
       "renderInput": {
         "path": "architecture/model/cloud-infrastructure/shared-platform/PlatformFunctionalArchitecture.sysml",
-        "sha256": "96ebc17939997c8d7c0f16730c928bccdcdda972d6f3cd764d134c3d473057c6"
+        "sha256": "eebd416438a52690bce3cd03bbe9c65bf34c474a145b29843aaa97446379865d"
       },
       "selection": "scripts/skyview/PlatformFunctionalArchitecture.views.json",
-      "sha256": "9021f1ff5355fc9bd9b16ad8dad0abee4197c2a0c73fbbbc709d569da874b257"
+      "sha256": "a7b8cfd432487e19a1b7ef7ee5792d22ecd65ea6e7086c40b5573356bb18984c"
+    },
+    {
+      "id": "platform-protected-capacity",
+      "subject": "HL-BEHAVIOR-CAPACITY",
+      "output": "platform/PlatformProtectedCapacity.svg",
+      "renderInput": {
+        "path": "architecture/model/cloud-infrastructure/shared-platform/PlatformFunctionalArchitecture.sysml",
+        "sha256": "eebd416438a52690bce3cd03bbe9c65bf34c474a145b29843aaa97446379865d"
+      },
+      "selection": "scripts/skyview/PlatformFunctionalArchitecture.views.json",
+      "sha256": "8902d38d3be1abfc28a4244edbb29e232a38523460492765121c405a86cca3bc"
+    },
+    {
+      "id": "service-protection-restoration",
+      "subject": "HL-BEHAVIOR-RESTORATION",
+      "output": "resilience/ServiceAndProtectionRestoration.svg",
+      "renderInput": {
+        "path": "architecture/model/resilience/HomelabRecoveryRequirements.sysml",
+        "sha256": "613f8df3f613a50a0140902084b85a2d2b5c19b5b58e1eb39994da22b1c2ab2b"
+      },
+      "selection": "scripts/skyview/HomelabRecoveryRequirements.views.json",
+      "sha256": "a9b239c290733f2519cbf863b1e33ad6fcfa18ff4a2178b286bfe59c42ce3377"
     },
     {
       "id": "shared-platform-solution",
@@ -1779,10 +1845,10 @@
       "output": "platform/SharedPlatformSolution.svg",
       "renderInput": {
         "path": "architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml",
-        "sha256": "a50bb5fee808e1952dbb7d2405578b7ec25473a01a158fe741768bda35c3eb53"
+        "sha256": "5c388e23b7496aa7ef4cd0ff05b8bbe95da50ddf782e487e1b4b5a3acf2730c5"
       },
       "selection": "scripts/skyview/PlatformProductArchitecture.views.json",
-      "sha256": "541f045f38aa6f7e3c14faee561eac2ef6d3094719aeabe8f1fbe35418e3e41b"
+      "sha256": "9e9513839d23e22fa7e1471e62c941ffa5feffe8b7e900eae58473e1c7daafda"
     },
     {
       "id": "ceph-osd-physical-backing",
@@ -1790,10 +1856,10 @@
       "output": "platform/CephOsdPhysicalBacking.svg",
       "renderInput": {
         "path": "architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml",
-        "sha256": "a50bb5fee808e1952dbb7d2405578b7ec25473a01a158fe741768bda35c3eb53"
+        "sha256": "5c388e23b7496aa7ef4cd0ff05b8bbe95da50ddf782e487e1b4b5a3acf2730c5"
       },
       "selection": "scripts/skyview/PlatformProductArchitecture.views.json",
-      "sha256": "4a5732a6a02d678c44b1f041bb29b59b198e6b0b87bcc670856563b93adb71dd"
+      "sha256": "078b526f82fffef93f1018a183190bc808898de724c0bed47bda51cdd77d2137"
     },
     {
       "id": "guest-attachment-variants",
@@ -1801,10 +1867,10 @@
       "output": "platform/ProxmoxGuestAttachmentVariants.svg",
       "renderInput": {
         "path": "architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml",
-        "sha256": "a50bb5fee808e1952dbb7d2405578b7ec25473a01a158fe741768bda35c3eb53"
+        "sha256": "5c388e23b7496aa7ef4cd0ff05b8bbe95da50ddf782e487e1b4b5a3acf2730c5"
       },
       "selection": "scripts/skyview/PlatformProductArchitecture.views.json",
-      "sha256": "a1750e027b7192a3614027c511575e89a59cae0e5521ba47a2c4f60388c4b4fa"
+      "sha256": "3eae2702ad4d1d47c3a7fac906834dee91a0833427eac0dbbb4348620cd18779"
     },
     {
       "id": "protected-evidence-receipt",

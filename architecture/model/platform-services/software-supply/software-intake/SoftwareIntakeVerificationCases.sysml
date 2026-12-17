@@ -1,4 +1,22 @@
 package SoftwareIntakeVerificationCases {
+    private import HomelabRecoveryVerificationCases::assessFailureRestoration;
+    verification <'HL-VC-PUBLISHER-RETURN'> checkPublisherRestoration :
+        assessFailureRestoration {
+        subject system : HomelabLogicalArchitecture::Homelab = HomelabLogicalArchitecture::context.homelab;
+        doc WorkerTrial /* In an authorized trial establish a verified version, lose the
+            sole worker and confirm that fresh publication stops. Check retained
+            versions separately. Restore the authorized writer and /srv/intake
+            attachment, mount and consistent discovery state from independent inputs. */
+        doc WorkerReturn /* Prove a fresh accepted publication and refusal of a bad
+            candidate without replacing approved content. Independently confirm the
+            guest, backing, trusted inputs and repeatable recovery of the single worker.
+            Compare both milestones to the applicable SLA. No alternate is claimed. */
+    }
+    dependency <'HL-VC-PUBLISHER-STATE'> from checkPublisherRestoration
+        to SoftwareIntakeProductArchitecture::assessReferenceWorkerProvisioning;
+    dependency <'HL-VC-PUBLISHER-PROBE'> from checkPublisherRestoration
+        to SoftwareIntakeProductArchitecture::assessVerifiedIntakePublicationGate;
+
     verification def <'HL-VC-CACHE-VM-LOSS'> assessCacheVmLoss {
         subject service : SoftwareIntakeProductArchitecture::CacheService;
         objective {
@@ -24,7 +42,7 @@ package SoftwareIntakeVerificationCases {
             check or stopping keepalived alone cannot demonstrate VM-loss recovery. */
     }
     dependency <'HL-VC-CACHE-VM-PLAN'> from assessCacheVmLoss
-        to HomelabRecoveryVerificationCases::assessFailureRestoration;
+        to assessFailureRestoration;
     dependency <'HL-VC-CACHE-VM-CASE'> from assessCacheVmLoss
         to HomelabRecoveryVerificationCases::assessVmLoss;
     dependency <'HL-VC-CACHE-VM-REFERENCE'> from assessCacheVmLoss

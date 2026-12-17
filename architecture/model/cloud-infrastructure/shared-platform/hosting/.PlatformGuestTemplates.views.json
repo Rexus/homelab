@@ -1,0 +1,76 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "managed-linux-template",
+      "title": "Platform | Reusable Linux template and guest",
+      "owner": ".",
+      "subject": "PlatformGuestTemplates",
+      "presentation": true,
+      "width": 1420,
+      "height": 796,
+      "compartments": {
+        "documentation": "hide",
+        "ports": "hide",
+        "attributes": "hide"
+      },
+      "nodes": [
+        { "element": "HL-MANAGED-LINUX-OS", "x": 28, "y": 43, "width": 443, "height": 241 },
+        { "element": "HL-MANAGED-LINUX-AGENT", "x": 57, "y": 134, "width": 384, "height": 100, "parent": "HL-MANAGED-LINUX-OS" },
+        { "element": "HL-MANAGED-LINUX-VM", "x": 28, "y": 335, "width": 443, "height": 417 },
+        { "element": "HL-MANAGED-LINUX-GUEST-OS", "x": 57, "y": 406, "width": 384, "height": 105, "parent": "HL-MANAGED-LINUX-VM" },
+        { "element": "HL-MANAGED-LINUX-CHANNEL", "x": 57, "y": 602, "width": 384, "height": 106, "parent": "HL-MANAGED-LINUX-VM" },
+        { "element": "HL-MANAGED-LINUX-TEMPLATE", "x": 876, "y": 28, "width": 516, "height": 538 },
+        { "element": "HL-MANAGED-LINUX-IMAGE", "x": 903, "y": 87, "width": 461, "height": 195, "parent": "HL-MANAGED-LINUX-TEMPLATE" },
+        { "element": "HL-MANAGED-LINUX-CONTENTS", "x": 922, "y": 128, "width": 423, "height": 136, "parent": "HL-MANAGED-LINUX-IMAGE" },
+        { "element": "HL-MANAGED-LINUX-PACKAGE", "x": 944, "y": 166, "width": 379, "height": 81, "parent": "HL-MANAGED-LINUX-CONTENTS" },
+        { "element": "HL-MANAGED-LINUX-SOURCE-DISK", "x": 903, "y": 363, "width": 461, "height": 78, "parent": "HL-MANAGED-LINUX-TEMPLATE" },
+        { "element": "HL-MANAGED-LINUX-DEFAULTS", "x": 903, "y": 462, "width": 461, "height": 80, "parent": "HL-MANAGED-LINUX-TEMPLATE" },
+        { "element": "HL-REQ-REUSABLE-TEMPLATES", "x": 502, "y": 366, "width": 243, "height": 100 },
+        { "element": "HL-PLATFORM-MANAGED-LINUX", "x": 615, "y": 603, "width": 303, "height": 103 },
+        { "element": "HL-FN-BASELINE", "x": 1100, "y": 603, "width": 292, "height": 103 }
+      ],
+      "edges": [
+        { "element": "HL-MANAGED-LINUX-INSTALL", "from": "HL-MANAGED-LINUX-AGENT", "to": "HL-MANAGED-LINUX-PACKAGE", "points": [[441,203],[944,203]], "label": [685,187] },
+        { "element": "HL-MANAGED-LINUX-CHANNEL-USE", "from": "HL-MANAGED-LINUX-GUEST-OS", "to": "HL-MANAGED-LINUX-CHANNEL", "points": [[249,511],[249,602]], "label": [341,557] },
+        { "element": "HL-MANAGED-LINUX-IMPORT", "from": "HL-MANAGED-LINUX-SOURCE-DISK", "to": "HL-MANAGED-LINUX-IMAGE", "points": [[1134,363],[1134,282]], "label": [1204,323] },
+        { "element": "HL-MANAGED-LINUX-REUSE", "from": "HL-MANAGED-LINUX-TEMPLATE", "to": "HL-REQ-REUSABLE-TEMPLATES", "points": [[876,416],[745,416]], "label": [810,399] },
+        { "element": "HL-MANAGED-LINUX-PROVISION", "from": "HL-MANAGED-LINUX-VM", "to": "HL-PLATFORM-MANAGED-LINUX", "points": [[471,655],[615,655]], "label": [544,639] },
+        { "element": "HL-MANAGED-LINUX-PUBLICATION", "from": "HL-PLATFORM-MANAGED-LINUX", "to": "HL-FN-BASELINE", "points": [[918,655],[1100,655]], "label": [1009,638] }
+      ]
+    },
+    {
+      "id": "platform-baseline-lifecycle",
+      "title": "Shared Platform | Managed Linux baseline lifecycle",
+      "owner": ".",
+      "subject": "PlatformGuestTemplates",
+      "presentation": true,
+      "width": 1360,
+      "height": 720,
+      "compartments": {"documentation": "hide", "attributes": "hide", "ports": "hide"},
+      "boundaries": [
+        {"id": "qualification", "label": "1 · Tier 0 checks the exact candidate", "kind": "group", "x": 22, "y": 20, "width": 1316, "height": 206},
+        {"id": "publication", "label": "2 · Tier 0 publication", "kind": "group", "x": 22, "y": 266, "width": 1316, "height": 430}
+      ],
+      "nodes": [
+        {"element": "HL-LINUX-CANDIDATE", "x": 50, "y": 76, "width": 320, "height": 122, "labels": [{"text": "Stopped template and VMID", "x": 16, "y": 74, "size": 15}, {"text": "Image digest, plan and profile", "x": 16, "y": 98, "size": 15}], "parent": "qualification"},
+        {"element": "HL-LINUX-QUALIFY", "x": 520, "y": 76, "width": 320, "height": 122, "labels": [{"text": "Test boot, agent and security", "x": 16, "y": 74, "size": 15}, {"text": "Check disk copy and rollback", "x": 16, "y": 98, "size": 15}], "parent": "qualification"},
+        {"element": "HL-LINUX-REFUSE", "x": 990, "y": 76, "width": 320, "height": 122, "labels": [{"text": "Keep this candidate unavailable", "x": 16, "y": 74, "size": 15}, {"text": "Resolve gaps before a new trial", "x": 16, "y": 98, "size": 15}], "parent": "qualification"},
+        {"element": "HL-LINUX-RELEASE", "x": 520, "y": 329, "width": 320, "height": 122, "labels": [{"text": "Store the immutable revision", "x": 16, "y": 74, "size": 15}, {"text": "in the protected registry", "x": 16, "y": 98, "size": 15}], "parent": "publication"},
+        {"element": "HL-LINUX-ACTIVE", "x": 50, "y": 329, "width": 320, "height": 122, "labels": [{"text": "Check current authorization", "x": 16, "y": 74, "size": 15}, {"text": "for the selected source", "x": 16, "y": 98, "size": 15}], "parent": "publication"},
+        {"element": "HL-LINUX-HISTORY", "x": 990, "y": 329, "width": 320, "height": 122, "labels": [{"text": "Keep the original creation record", "x": 16, "y": 74, "size": 15}, {"text": "even after source retirement", "x": 16, "y": 98, "size": 15}], "parent": "publication"},
+        {"element": "HL-LINUX-SELECT", "x": 50, "y": 544, "width": 320, "height": 122, "labels": [{"text": "Create a full copy from the", "x": 16, "y": 74, "size": 15}, {"text": "approved template revision", "x": 16, "y": 98, "size": 15}], "parent": "publication"},
+        {"element": "HL-LINUX-RETAIN", "x": 990, "y": 544, "width": 320, "height": 122, "labels": [{"text": "cache-1 keeps its own scsi0", "x": 16, "y": 74, "size": 15}, {"text": "Guest updates stay separate", "x": 16, "y": 98, "size": 15}], "parent": "publication"}
+      ],
+      "edges": [
+        {"element": "HL-LINUX-TRIAL", "from": "HL-LINUX-QUALIFY", "to": "HL-LINUX-CANDIDATE", "points": [[520, 137], [370, 137]], "label": [445, 123]},
+        {"element": "HL-LINUX-ACCEPT", "from": "HL-LINUX-RELEASE", "to": "HL-LINUX-QUALIFY", "points": [[790, 329], [790, 198]], "label": [843, 245], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-LINUX-DENY", "from": "HL-LINUX-REFUSE", "to": "HL-LINUX-QUALIFY", "points": [[990, 137], [840, 137]], "label": [915, 123]},
+        {"element": "HL-LINUX-ACTIVATE", "from": "HL-LINUX-ACTIVE", "to": "HL-LINUX-RELEASE", "points": [[370, 390], [520, 390]], "label": [445, 376]},
+        {"element": "HL-LINUX-CONSUME", "from": "HL-LINUX-SELECT", "to": "HL-LINUX-ACTIVE", "points": [[210, 544], [210, 451]], "label": [286, 497]},
+        {"element": "HL-LINUX-RECORD", "from": "HL-LINUX-HISTORY", "to": "HL-LINUX-RELEASE", "points": [[990, 390], [840, 390]], "label": [915, 376]},
+        {"element": "HL-LINUX-ORIGIN", "from": "HL-LINUX-RETAIN", "to": "HL-LINUX-HISTORY", "points": [[1150, 544], [1150, 451]], "label": [1206, 497]}
+      ]
+    }
+  ]
+}

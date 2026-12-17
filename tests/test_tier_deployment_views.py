@@ -114,6 +114,37 @@ class DeploymentViews(unittest.TestCase):
         self.assertEqual({target for source, target in dependencies if source == "HL-GUEST-CONFIGURATION"},
                          {"HL-GUEST-RELEASE"})
 
+    def test_capacity_views_preserve_refusal_degradation_and_both_deadlines(self):
+        def relations(path):
+            svg = ET.parse(UPSTREAM / "architecture/generated" / path)
+            return {(e.get("data-from"), e.get("data-to"))
+                    for e in svg.iter() if e.get("data-relation")}
+
+        lifecycle = relations("platform/PlatformProtectedCapacity.svg")
+        for client, supplier in (("REFUSE", "ELIGIBILITY"), ("MAINTAIN", "INITIAL"),
+                                 ("WITHHOLD", "INITIAL"), ("LOSS", "MAINTAIN"), ("CLOCKS", "LOSS"),
+                                 ("SURVIVORS", "LOSS"), ("ROUTE", "SURVIVORS"), ("SERVICE", "ROUTE"),
+                                 ("REPAIR", "ROUTE"), ("ESCALATE", "ROUTE"), ("ESCALATE", "RECHECK"),
+                                 ("RECHECK", "REPAIR"), ("RETURN", "RECHECK")):
+            self.assertIn((f"HL-CAP-{client}", f"HL-CAP-{supplier}"), lifecycle)
+
+        examples = relations("resilience/PlatformDegradation.svg")
+        for scope, selection, case in (
+            ("PUBLISHER", "HL-VERIFIED-PUBLICATION-GUEST", "HL-VC-PUBLISHER-RETURN"),
+            ("CACHE", "HL-PRODUCT-CACHE-EXAMPLE", "HL-VC-CACHE-VM-LOSS"),
+            ("HOSTS", "HL-PRODUCT-PROXMOX", "HL-VC-THREE-HOST-LOSS"),
+        ):
+            self.assertIn((case, f"HL-CAP-{scope}"), examples)
+            self.assertIn((f"HL-CAP-{scope}", selection), examples)
+
+        deadlines = relations("resilience/ServiceAndProtectionRestoration.svg")
+        self.assertIn(("HL-RESTORATION-PLAN", "HL-RESTORATION-SLA"), deadlines)
+        for milestone in ("SERVICE", "PROTECTION"):
+            check = f"HL-SLA-{milestone}-CHECK"
+            self.assertIn((check, "HL-RESTORATION-PLAN"), deadlines)
+            self.assertIn((check, f"HL-SLA-{milestone}-EVIDENCE"), deadlines)
+            self.assertIn(("HL-SLA-JOINT-CHECK", check), deadlines)
+
     def test_cache_placement_shows_one_rule_and_two_distinct_physical_paths(self):
         svg = ET.parse(UPSTREAM / "architecture/generated/software-intake/SoftwareIntakeCacheHostPlacement.svg")
         edges = {e.get("data-relation"): (e.get("data-from"), e.get("data-to"))

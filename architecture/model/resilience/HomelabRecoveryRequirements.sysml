@@ -112,6 +112,16 @@ package HomelabRecoveryRequirements {
             restore path, independent inputs, safe degraded state and escalation in the
             procedure. Resolve targets from the approved SLA revision for this service. */
     }
+    dependency <'HL-SLA-PLAN-TERMS'> 'Approved limits' from FailureRestorationPlan to RestorationSla;
+    constraint def <'HL-SLA-PLAN-READY'> PlanReady {
+        in attribute approved : Boolean;
+        in item plan : FailureRestorationPlan;
+        approved and plan.scenario != "" and plan.affectedService != "" and
+            plan.responsibleOwner != "" and plan.procedure != "" and
+            plan.serviceProbe != "" and plan.protectionProbe != "" and
+            plan.sla.revision != "" and plan.sla.startEvent != "" and
+            plan.sla.serviceDeadlineSeconds >= 0 and plan.sla.protectionDeadlineSeconds >= 0
+    }
     constraint def <'HL-RESTORATION-WITHIN-SLA'> MeetsRestorationSla {
         in attribute approvedPlanAndSla : Boolean;
         in attribute serviceVerified : Boolean;
@@ -126,6 +136,109 @@ package HomelabRecoveryRequirements {
                  protectionElapsedSeconds <= sla.protectionDeadlineSeconds)
              else false)
     }
+    enum def <'HL-SLA-VERDICT'> RestorationVerdict {
+        enum open;
+        enum met;
+        enum missed;
+    }
+    item def <'HL-SLA-MILESTONE-EVIDENCE'> MilestoneEvidence {
+        attribute startEventIdentity : String;
+        attribute affectedService : String;
+        attribute slaRevision : String;
+        attribute probe : String;
+        attribute verified : Boolean;
+        attribute elapsedSeconds : Integer;
+        attribute stillOutstanding : Boolean;
+        attribute priorMiss : Boolean;
+        doc /* One probe for one affected service and one actual failure. Identify the
+            same incident start in both records. A verified time is the first confirmed
+            completion, including continuous service only when proven. Still outstanding
+            requires positive evidence that completion has not occurred through the
+            current observation. Missing evidence sets neither flag. Retain a proven miss
+            for this milestone, event and SLA revision across subsequent repairs. */
+    }
+    constraint def EvidenceMatchesPlan {
+        in item finding : MilestoneEvidence;
+        in item plan : FailureRestorationPlan;
+        in attribute incident : String;
+        in attribute expectedProbe : String;
+        expectedProbe != "" and finding.probe == expectedProbe and
+            finding.startEventIdentity == incident and finding.affectedService == plan.affectedService and
+            finding.slaRevision == plan.sla.revision
+    }
+    calc def <'HL-SLA-MILESTONE-VERDICT'> MilestoneVerdict {
+        in attribute approvedPlanAndSla : Boolean;
+        in attribute deadlineSeconds : Integer;
+        in attribute verified : Boolean;
+        in attribute elapsedSeconds : Integer;
+        in attribute stillOutstanding : Boolean;
+        in attribute clockSeconds : Integer;
+        in attribute priorMiss : Boolean;
+        attribute completionConfirmed : Boolean = verified and not stillOutstanding and
+            elapsedSeconds >= 0 and elapsedSeconds <= clockSeconds;
+        return result : RestorationVerdict =
+            if not approvedPlanAndSla or deadlineSeconds < 0 ? RestorationVerdict::open
+            else (if priorMiss or (completionConfirmed and elapsedSeconds > deadlineSeconds) or
+                (stillOutstanding and not verified and clockSeconds > deadlineSeconds) ? RestorationVerdict::missed
+            else (if completionConfirmed ? RestorationVerdict::met else RestorationVerdict::open));
+    }
+    calc def <'HL-SLA-JOINT-VERDICT'> JointVerdict {
+        in attribute service : RestorationVerdict;
+        in attribute protection : RestorationVerdict;
+        in attribute meetsBoth : Boolean;
+        return result : RestorationVerdict =
+            if service == RestorationVerdict::missed or protection == RestorationVerdict::missed ?
+                RestorationVerdict::missed
+            else (if meetsBoth and service == RestorationVerdict::met and protection == RestorationVerdict::met ?
+                RestorationVerdict::met
+            else RestorationVerdict::open);
+    }
+    action def <'HL-BEHAVIOR-RESTORATION'> AssessRestoration {
+        doc /* Assess one failure and service under one approved plan. The SLA defines
+            what starts both clocks. The incident record identifies that event and the
+            current elapsed seconds from it. Check each outcome independently. A later
+            assessment of service health or protection cannot change a proven SLA miss. */
+        in item plan : FailureRestorationPlan;
+        in attribute approvedPlanAndSla : Boolean;
+        in attribute startEventIdentity : String;
+        in attribute clockSeconds : Integer;
+        in item <'HL-SLA-SERVICE-EVIDENCE'> service : MilestoneEvidence;
+        in item <'HL-SLA-PROTECTION-EVIDENCE'> protection : MilestoneEvidence;
+        attribute scopeApproved : Boolean = approvedPlanAndSla and plan.scenario != "" and
+            plan.affectedService != "" and plan.responsibleOwner != "" and plan.procedure != "" and
+            plan.sla.revision != "" and plan.sla.startEvent != "" and startEventIdentity != "";
+        action <'HL-SLA-SERVICE-CHECK'> checkService {
+            in item finding : MilestoneEvidence = AssessRestoration::service;
+            out attribute result : RestorationVerdict = MilestoneVerdict(
+                scopeApproved and EvidenceMatchesPlan(finding, plan, startEventIdentity, plan.serviceProbe),
+                plan.sla.serviceDeadlineSeconds, finding.verified, finding.elapsedSeconds,
+                finding.stillOutstanding, clockSeconds, finding.priorMiss);
+        }
+        action <'HL-SLA-PROTECTION-CHECK'> checkProtection {
+            in item finding : MilestoneEvidence = AssessRestoration::protection;
+            out attribute result : RestorationVerdict = MilestoneVerdict(
+                scopeApproved and EvidenceMatchesPlan(finding, plan, startEventIdentity, plan.protectionProbe),
+                plan.sla.protectionDeadlineSeconds, finding.verified, finding.elapsedSeconds,
+                finding.stillOutstanding, clockSeconds, finding.priorMiss);
+        }
+        out attribute serviceVerdict : RestorationVerdict = checkService.result;
+        out attribute protectionVerdict : RestorationVerdict = checkProtection.result;
+        action <'HL-SLA-JOINT-CHECK'> combine {
+            attribute meetsBoth : Boolean = MeetsRestorationSla(scopeApproved,
+                service.verified, protection.verified, service.elapsedSeconds,
+                protection.elapsedSeconds, plan.sla);
+            out attribute result : RestorationVerdict =
+                JointVerdict(serviceVerdict, protectionVerdict, meetsBoth);
+        }
+        out attribute verdict : RestorationVerdict = combine.result;
+        dependency <'HL-SLA-SERVICE-PLAN'> 'Service target' from checkService to FailureRestorationPlan;
+        dependency <'HL-SLA-PROTECTION-PLAN'> 'Protection target' from checkProtection to FailureRestorationPlan;
+        dependency <'HL-SLA-SERVICE-PROBE'> 'Service probe' from checkService to service;
+        dependency <'HL-SLA-PROTECTION-PROBE'> 'Protection probe' from checkProtection to protection;
+        dependency <'HL-SLA-SERVICE-RESULT'> 'Service result' from combine to checkService;
+        dependency <'HL-SLA-PROTECTION-RESULT'> 'Protection result' from combine to checkProtection;
+        dependency <'HL-SLA-JOINT-LIMITS'> 'Both within limits' from combine to MeetsRestorationSla;
+    }
     requirement <'HL-REQ-FAILURE-RESTORATION'> failureRestoration : SYSMOD::ExtendedRequirement {
         subject system : HomelabLogicalArchitecture::Homelab;
         require constraint {
@@ -138,7 +251,7 @@ package HomelabRecoveryRequirements {
             leave acceptance open. A missed deadline fails the assessment. Record newly
             discovered failures and require plans before accepting their coverage. */
     }
-    dependency <'HL-PLAN-CRITERIA'> from failureRestoration to FailureRestorationPlan;
+    dependency <'HL-PLAN-CRITERIA'> 'Plan per failure' from failureRestoration to FailureRestorationPlan;
     dependency <'HL-REDUNDANT-RETURN'> from redundantService to failureRestoration;
     dependency <'HL-HA-RETURN'> from hostHighAvailability to failureRestoration;
     doc /* Intended recovery guardrails retained from the existing dependency rule at

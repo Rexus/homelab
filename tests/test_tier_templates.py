@@ -133,10 +133,15 @@ if pathlib.Path(sys.argv[0]).name == 'terraform' and 'apply' in sys.argv and '-r
         with open(os.environ['TEST_TEMPLATE_CATALOG'], 'a') as catalog:
             catalog.write('# changed during publication\\n')
         pathlib.Path(os.environ['TEST_TEMPLATE_STATE']).write_text('applied state preserved')
+if 'show' in sys.argv:
+    print(json.dumps({'resource_changes': []}))
 if 'output' in sys.argv:
     if 'template_candidates' in sys.argv:
         print(json.dumps({'rocky-build-1': {'vm_id': 110, 'title': 'rocky-10-tmpl',
-                         'node_name': 'pve01', 'family': 'redhat', 'tags': ['el10', 'rocky']}}))
+                         'node_name': 'pve01', 'family': 'redhat', 'tags': ['el10', 'rocky'],
+                         'sha256': 'a' * 64, 'bios': 'ovmf', 'machine': 'q35',
+                         'scsi_hardware': 'virtio-scsi-single', 'efi_pre_enrolled_keys': True,
+                         'tpm_state_present': False}}))
     else:
         print('{}')
 if pathlib.Path(sys.argv[0]).name == 'ansible-doc':
@@ -153,6 +158,7 @@ if pathlib.Path(sys.argv[0]).name == 'ansible-playbook' and os.getenv('FAIL_POLI
                if not name.startswith(('PROXMOX_', 'TEMPLATE_', 'TF_VAR_', 'TF_CLI_ARGS', 'FAIL_', 'MUTATE_'))
                and name not in ('DEPLOYMENT_REPO_DIR', 'PM_VE_INSECURE')}
         env.update(PATH=f"{commands}:{os.environ['PATH']}", TEST_COMMAND_LOG=str(log),
+                   PROXMOX_VE_ENDPOINT="https://fixture.invalid:8006/",
                    TEMPLATE_RUNTIME_MODE='check')
 
         def run(action, *arguments, cwd=repo, **overrides):
@@ -184,6 +190,10 @@ if pathlib.Path(sys.argv[0]).name == 'ansible-playbook' and os.getenv('FAIL_POLI
         self.assertNotEqual(run("apply").returncode, 0)
         self.assertEqual(run("plan").returncode, 0)
         self.assertEqual(run("apply").returncode, 0)
+        registry = repo / ".terraform/protection/template-baselines.json"
+        publication = json.loads(registry.read_text())
+        self.assertEqual(publication["active"], {})
+        self.assertEqual(publication["candidates"]["rocky-build-1"]["imageSHA256"], "a" * 64)
         self.assertFalse(plan.exists())
         self.assertFalse(context.exists())
         calls = [json.loads(line) for line in log.read_text().splitlines()]
@@ -212,7 +222,8 @@ if pathlib.Path(sys.argv[0]).name == 'ansible-playbook' and os.getenv('FAIL_POLI
         files = {'catalog': catalog, 'platform profile': profile,
                  'root configuration': repo / 'terraform/deployments/templates/main.tf',
                  'module configuration': repo / 'terraform/modules/proxmox_templates/main.tf',
-                 'saved plan bytes': plan}
+                 'saved plan bytes': plan, 'Tier 0 template registry': registry,
+                 'Tier 0 qualification guard': repo / 'scripts/lib/template_baseline.py'}
         for name, path in files.items():
             with self.subTest(changed_plan_input=name):
                 prepare_context()

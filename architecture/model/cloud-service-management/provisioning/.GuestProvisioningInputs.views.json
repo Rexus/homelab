@@ -1,0 +1,603 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "tier-guest-provisioning-inputs",
+      "title": "Guest provisioning | One tier-owned input set",
+      "owner": ".",
+      "subject": "HL-GUEST-INPUTS-LAB-REFERENCE",
+      "presentation": true,
+      "width": 1730,
+      "height": 820,
+      "nodes": [
+        {
+          "element": "HL-GUEST-INPUTS-TIER-OWNER",
+          "x": 35,
+          "y": 40,
+          "width": 250,
+          "height": 78
+        },
+        {
+          "element": "HL-GUEST-INPUTS-RECORD",
+          "x": 26,
+          "y": 173,
+          "width": 491,
+          "height": 445
+        },
+        {
+          "element": "HL-GUEST-INPUTS-COMMON",
+          "x": 45,
+          "y": 367,
+          "width": 450,
+          "height": 211,
+          "parent": "HL-GUEST-INPUTS-RECORD"
+        },
+        {
+          "element": "HL-GUEST-INPUTS-INVENTORY",
+          "x": 64,
+          "y": 427,
+          "width": 405,
+          "height": 55,
+          "parent": "HL-GUEST-INPUTS-COMMON"
+        },
+        {
+          "element": "HL-GUEST-INPUTS-ADDRESS",
+          "x": 64,
+          "y": 506,
+          "width": 405,
+          "height": 55,
+          "parent": "HL-GUEST-INPUTS-COMMON"
+        },
+        {
+          "element": "HL-GUEST-INPUTS-HARDWARE",
+          "x": 45,
+          "y": 237,
+          "width": 450,
+          "height": 76,
+          "parent": "HL-GUEST-INPUTS-RECORD"
+        },
+        {
+          "element": "HL-GUEST-INPUTS-PLATFORM-REFERENCES",
+          "x": 738,
+          "y": 131,
+          "width": 295,
+          "height": 74
+        },
+        {
+          "element": "HL-GUEST-INPUTS-DELEGATION",
+          "x": 738,
+          "y": 35,
+          "width": 295,
+          "height": 74
+        },
+        {
+          "element": "HL-GUEST-INPUTS-TERRAFORM",
+          "x": 738,
+          "y": 331,
+          "width": 295,
+          "height": 82
+        },
+        {
+          "element": "HL-GUEST-INPUTS-ANSIBLE",
+          "x": 738,
+          "y": 509,
+          "width": 295,
+          "height": 87
+        },
+        {
+          "element": "HL-GUEST-INPUTS-SHARED-BASELINE",
+          "x": 738,
+          "y": 697,
+          "width": 295,
+          "height": 78
+        },
+        {
+          "element": "HL-GUEST-INPUTS-VM",
+          "x": 1201,
+          "y": 299,
+          "width": 487,
+          "height": 326
+        },
+        {
+          "element": "HL-GUEST-INPUTS-NIC",
+          "x": 1329,
+          "y": 363,
+          "width": 250,
+          "height": 74,
+          "parent": "HL-GUEST-INPUTS-VM"
+        },
+        {
+          "element": "HL-GUEST-INPUTS-DISK",
+          "x": 1221,
+          "y": 503,
+          "width": 443,
+          "height": 74,
+          "parent": "HL-GUEST-INPUTS-VM"
+        },
+        {
+          "element": "HL-GUEST-INPUTS-NETWORK",
+          "x": 1454,
+          "y": 60,
+          "width": 245,
+          "height": 82
+        },
+        {
+          "element": "HL-GUEST-INPUTS-LOCAL-DISK",
+          "x": 1222,
+          "y": 694,
+          "width": 414,
+          "height": 79
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-GUEST-INPUTS-OWNER-BINDING",
+          "from": "HL-GUEST-INPUTS-RECORD",
+          "to": "HL-GUEST-INPUTS-TIER-OWNER",
+          "points": [
+            [
+              158,
+              173
+            ],
+            [
+              158,
+              118
+            ]
+          ],
+          "label": [
+            207,
+            149
+          ]
+        },
+        {
+          "element": "HL-GUEST-INPUTS-AUTHORITY",
+          "from": "HL-GUEST-INPUTS-TERRAFORM",
+          "to": "HL-GUEST-INPUTS-DELEGATION",
+          "points": [
+            [
+              1004,
+              331
+            ],
+            [
+              1099,
+              331
+            ],
+            [
+              1099,
+              73
+            ],
+            [
+              1033,
+              73
+            ]
+          ],
+          "label": [
+            1170,
+            159
+          ]
+        },
+        {
+          "element": "HL-GUEST-INPUTS-TF-SHARED",
+          "from": "HL-GUEST-INPUTS-TERRAFORM",
+          "to": "HL-GUEST-INPUTS-PLATFORM-REFERENCES",
+          "points": [
+            [
+              857,
+              331
+            ],
+            [
+              857,
+              205
+            ]
+          ],
+          "label": [
+            872,
+            262
+          ]
+        },
+        {
+          "element": "HL-GUEST-INPUTS-TF-COMMON",
+          "from": "HL-GUEST-INPUTS-TERRAFORM",
+          "to": "HL-GUEST-INPUTS-COMMON",
+          "points": [
+            [
+              738,
+              393
+            ],
+            [
+              495,
+              393
+            ]
+          ],
+          "label": [
+            621,
+            378
+          ]
+        },
+        {
+          "element": "HL-GUEST-INPUTS-TF-HARDWARE",
+          "from": "HL-GUEST-INPUTS-TERRAFORM",
+          "to": "HL-GUEST-INPUTS-HARDWARE",
+          "points": [
+            [
+              738,
+              351
+            ],
+            [
+              652,
+              351
+            ],
+            [
+              652,
+              274
+            ],
+            [
+              495,
+              274
+            ]
+          ],
+          "label": [
+            635,
+            255
+          ]
+        },
+        {
+          "element": "HL-GUEST-INPUTS-ANSIBLE-COMMON",
+          "from": "HL-GUEST-INPUTS-ANSIBLE",
+          "to": "HL-GUEST-INPUTS-COMMON",
+          "points": [
+            [
+              738,
+              537
+            ],
+            [
+              495,
+              537
+            ]
+          ],
+          "label": [
+            625,
+            521
+          ]
+        },
+        {
+          "element": "HL-GUEST-INPUTS-ANSIBLE-BASELINE",
+          "from": "HL-GUEST-INPUTS-ANSIBLE",
+          "to": "HL-GUEST-INPUTS-SHARED-BASELINE",
+          "points": [
+            [
+              883,
+              596
+            ],
+            [
+              883,
+              697
+            ]
+          ],
+          "label": [
+            891,
+            660
+          ]
+        },
+        {
+          "element": "HL-GUEST-INPUTS-TF-TARGET",
+          "from": "HL-GUEST-INPUTS-TERRAFORM",
+          "to": "HL-GUEST-INPUTS-VM",
+          "points": [
+            [
+              1033,
+              374
+            ],
+            [
+              1201,
+              374
+            ]
+          ],
+          "label": [
+            1116,
+            357
+          ]
+        },
+        {
+          "element": "HL-GUEST-INPUTS-ANSIBLE-TARGET",
+          "from": "HL-GUEST-INPUTS-ANSIBLE",
+          "to": "HL-GUEST-INPUTS-VM",
+          "points": [
+            [
+              1033,
+              553
+            ],
+            [
+              1201,
+              553
+            ]
+          ],
+          "label": [
+            1117,
+            536
+          ]
+        },
+        {
+          "element": "HL-GUEST-INPUTS-VM-NIC",
+          "from": "HL-GUEST-INPUTS-VM",
+          "to": "HL-GUEST-INPUTS-NETWORK",
+          "points": [
+            [
+              1454,
+              299
+            ],
+            [
+              1454,
+              101
+            ]
+          ],
+          "label": [
+            1454,
+            221
+          ]
+        },
+        {
+          "element": "HL-GUEST-INPUTS-VM-DISK",
+          "from": "HL-GUEST-INPUTS-DISK",
+          "to": "HL-GUEST-INPUTS-LOCAL-DISK",
+          "points": [
+            [
+              1444,
+              577
+            ],
+            [
+              1444,
+              694
+            ]
+          ],
+          "label": [
+            1445,
+            670
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-guest-deployment-state",
+      "title": "Linux guest deployment | State and configuration handoff",
+      "owner": ".",
+      "subject": "HL-GUEST-INPUTS-LAB-REFERENCE",
+      "presentation": true,
+      "width": 1513,
+      "height": 661,
+      "compartments": {
+        "documentation": "hide",
+        "ports": "hide",
+        "attributes": "hide"
+      },
+      "boundaries": [
+        {
+          "id": "tier-execution",
+          "label": "Tier 2 deployment example",
+          "kind": "tier",
+          "x": 28,
+          "y": 36,
+          "width": 1459,
+          "height": 595
+        },
+        {
+          "id": "exec",
+          "label": "Shared code runs in the owning tier",
+          "kind": "group",
+          "x": 53,
+          "y": 82,
+          "width": 473,
+          "height": 508,
+          "parent": "tier-execution"
+        },
+        {
+          "id": "handoff",
+          "label": "Private plan and execution records",
+          "kind": "group",
+          "x": 620,
+          "y": 82,
+          "width": 426,
+          "height": 508,
+          "parent": "tier-execution"
+        },
+        {
+          "id": "owner",
+          "label": "Tier-owned state and authority",
+          "kind": "group",
+          "x": 1111,
+          "y": 82,
+          "width": 345,
+          "height": 508,
+          "parent": "tier-execution"
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-GUEST-INPUTS-TERRAFORM",
+          "x": 90,
+          "y": 171,
+          "width": 385,
+          "height": 107,
+          "parent": "exec"
+        },
+        {
+          "element": "HL-GUEST-INPUTS-ANSIBLE",
+          "x": 90,
+          "y": 391,
+          "width": 385,
+          "height": 110,
+          "parent": "exec"
+        },
+        {
+          "element": "HL-GUEST-LINUX-REVIEWED-PLAN",
+          "x": 663,
+          "y": 193,
+          "width": 326,
+          "height": 124,
+          "parent": "handoff",
+          "compartments": {
+            "documentation": "show"
+          }
+        },
+        {
+          "element": "HL-GUEST-LINUX-APPLIED-CONTEXT",
+          "x": 663,
+          "y": 400,
+          "width": 326,
+          "height": 110,
+          "parent": "handoff",
+          "compartments": {
+            "documentation": "show"
+          }
+        },
+        {
+          "element": "HL-GUEST-LINUX-STATE",
+          "x": 1141,
+          "y": 194,
+          "width": 277,
+          "height": 120,
+          "parent": "owner",
+          "compartments": {
+            "documentation": "show"
+          }
+        },
+        {
+          "element": "HL-GUEST-INPUTS-TIER-OWNER",
+          "x": 1141,
+          "y": 412,
+          "width": 277,
+          "height": 89,
+          "parent": "owner"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-GUEST-LINUX-TF-STATE",
+          "from": "HL-GUEST-INPUTS-TERRAFORM",
+          "to": "HL-GUEST-LINUX-STATE",
+          "points": [
+            [
+              475,
+              195
+            ],
+            [
+              554,
+              195
+            ],
+            [
+              554,
+              151
+            ],
+            [
+              1277,
+              151
+            ],
+            [
+              1277,
+              194
+            ]
+          ],
+          "label": [
+            849,
+            140
+          ]
+        },
+        {
+          "element": "HL-GUEST-LINUX-STATE-OWNER",
+          "from": "HL-GUEST-LINUX-STATE",
+          "to": "HL-GUEST-INPUTS-TIER-OWNER",
+          "points": [
+            [
+              1277,
+              314
+            ],
+            [
+              1277,
+              412
+            ]
+          ],
+          "label": [
+            1291,
+            366
+          ]
+        },
+        {
+          "element": "HL-GUEST-LINUX-TF-PLAN",
+          "from": "HL-GUEST-INPUTS-TERRAFORM",
+          "to": "HL-GUEST-LINUX-REVIEWED-PLAN",
+          "points": [
+            [
+              475,
+              242
+            ],
+            [
+              663,
+              242
+            ]
+          ],
+          "label": [
+            568,
+            223
+          ]
+        },
+        {
+          "element": "HL-GUEST-LINUX-PLAN-STATE",
+          "from": "HL-GUEST-LINUX-REVIEWED-PLAN",
+          "to": "HL-GUEST-LINUX-STATE",
+          "points": [
+            [
+              989,
+              250
+            ],
+            [
+              1141,
+              250
+            ]
+          ],
+          "label": [
+            1069,
+            229
+          ]
+        },
+        {
+          "element": "HL-GUEST-LINUX-APPLIED-PLAN",
+          "from": "HL-GUEST-LINUX-APPLIED-CONTEXT",
+          "to": "HL-GUEST-LINUX-REVIEWED-PLAN",
+          "points": [
+            [
+              826,
+              400
+            ],
+            [
+              826,
+              317
+            ]
+          ],
+          "label": [
+            835,
+            363
+          ]
+        },
+        {
+          "element": "HL-GUEST-LINUX-ANSIBLE-RETRY",
+          "from": "HL-GUEST-INPUTS-ANSIBLE",
+          "to": "HL-GUEST-LINUX-APPLIED-CONTEXT",
+          "points": [
+            [
+              475,
+              441
+            ],
+            [
+              663,
+              441
+            ]
+          ],
+          "label": [
+            552,
+            380
+          ]
+        }
+      ]
+    }
+  ]
+}

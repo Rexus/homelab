@@ -1,0 +1,559 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "shared-platform-solution",
+      "title": "Shared Platform | Platform solution",
+      "owner": ".",
+      "subject": "HL-PRODUCT-PROXMOX",
+      "presentation": true,
+      "width": 2020,
+      "height": 1385,
+      "compartments": {"documentation": "hide", "ports": "hide", "attributes": "hide"},
+      "boundaries": [
+        {"id": "consumer", "label": "Tier 2 · Software Intake", "kind": "tier", "x": 44, "y": 38, "width": 384, "height": 170},
+        {"id": "requests", "label": "Tier 0 · Platform operations", "kind": "tier", "x": 44, "y": 253, "width": 384, "height": 307},
+        {"id": "resource-control", "label": "Tier 0 · Shared platform", "kind": "tier", "x": 580, "y": 38, "width": 1418, "height": 522},
+        {"id": "published", "label": "Tier 0 · Template source", "kind": "tier", "x": 44, "y": 634, "width": 384, "height": 392}
+      ],
+      "nodes": [
+        {"element": "HL-PRODUCT-CACHE-EXAMPLE", "x": 61, "y": 83, "width": 348, "height": 110, "parent": "consumer", "labels": [{"text": "cache-1 and cache-2 · shared VIP", "x": 16, "y": 91, "size": 16}]},
+        {"element": "HL-FN-PLATFORM-GUEST", "x": 61, "y": 294, "width": 348, "height": 114, "parent": "requests", "labels": [{"text": "Inspect each independent clone", "x": 16, "y": 91, "size": 16}]},
+        {"element": "HL-FN-PLATFORM-PROTECT-VMS", "x": 61, "y": 429, "width": 348, "height": 113, "parent": "requests", "labels": [{"text": "Recheck all VMs after a change", "x": 16, "y": 91, "size": 16}]},
+        {"element": "occurrence:HL-SYSTEM#Shared%20platform", "x": 600, "y": 92, "width": 1378, "height": 445, "parent": "resource-control"},
+        {"element": "occurrence:HL-SYSTEM#Shared%20platform/Control", "x": 620, "y": 195, "width": 222, "height": 314, "parent": "occurrence:HL-SYSTEM#Shared%20platform", "labels": [{"text": "Tier 0 authority", "x": 16, "y": 91, "size": 16}, {"text": "Template approval", "x": 16, "y": 114, "size": 16}, {"text": "Guest inspection", "x": 16, "y": 137, "size": 16}, {"text": "Release or reconcile", "x": 16, "y": 160, "size": 16}]},
+        {"element": "occurrence:HL-SYSTEM#Shared%20platform/Hosting", "x": 859, "y": 195, "width": 263, "height": 314, "parent": "occurrence:HL-SYSTEM#Shared%20platform", "labels": [{"text": "VM execution", "x": 16, "y": 91, "size": 16}, {"text": "Placement and capacity", "x": 16, "y": 114, "size": 16}, {"text": "Separate hosts for", "x": 16, "y": 137, "size": 16}, {"text": "protected groups", "x": 16, "y": 160, "size": 16}]},
+        {"element": "occurrence:HL-SYSTEM#Shared%20platform/Guest%20network", "x": 1137, "y": 195, "width": 259, "height": 314, "parent": "occurrence:HL-SYSTEM#Shared%20platform", "labels": [{"text": "NIC attachment", "x": 16, "y": 91, "size": 16}, {"text": "Selected segment", "x": 16, "y": 114, "size": 16}, {"text": "Separate network policy", "x": 16, "y": 137, "size": 16}]},
+        {"element": "occurrence:HL-SYSTEM#Shared%20platform/Guest%20storage", "x": 1411, "y": 195, "width": 545, "height": 314, "parent": "occurrence:HL-SYSTEM#Shared%20platform"},
+        {"element": "occurrence:HL-SYSTEM#Shared%20platform/Guest%20storage/local", "x": 1427, "y": 295, "width": 224, "height": 180, "parent": "occurrence:HL-SYSTEM#Shared%20platform/Guest%20storage", "labels": [{"text": "Per-host disks", "x": 16, "y": 91, "size": 16}, {"text": "Cache VM backing", "x": 16, "y": 114, "size": 16}]},
+        {"element": "occurrence:HL-SYSTEM#Shared%20platform/Guest%20storage/replicated", "x": 1666, "y": 295, "width": 268, "height": 180, "parent": "occurrence:HL-SYSTEM#Shared%20platform/Guest%20storage", "labels": [{"text": "Shared block access", "x": 16, "y": 91, "size": 16}, {"text": "Requires qualification", "x": 16, "y": 114, "size": 16}]},
+        {"element": "HL-FN-BASELINE", "x": 61, "y": 699, "width": 345, "height": 98, "parent": "published"},
+        {"element": "HL-PLATFORM-MANAGED-LINUX", "x": 61, "y": 878, "width": 345, "height": 124, "parent": "published", "labels": [{"text": "Independent full clones", "x": 16, "y": 91, "size": 16}]},
+        {"element": "HL-PRODUCT-PROXMOX", "x": 456, "y": 668, "width": 1190, "height": 383},
+        {"element": "occurrence:HL-PRODUCT-PROXMOX#protectedGroups", "x": 481, "y": 762, "width": 546, "height": 119, "parent": "HL-PRODUCT-PROXMOX", "labels": [{"text": "Proxmox HA · One rule per protected group", "x": 16, "y": 91, "size": 16}]},
+        {"element": "occurrence:HL-PRODUCT-PROXMOX#Guest%20attachment", "x": 1100, "y": 762, "width": 252, "height": 119, "parent": "HL-PRODUCT-PROXMOX", "labels": [{"text": "Tagged bridge or VNet", "x": 16, "y": 91, "size": 16}]},
+        {"element": "occurrence:HL-PRODUCT-PROXMOX#Local%20guest%20disks", "x": 1377, "y": 762, "width": 250, "height": 119, "parent": "HL-PRODUCT-PROXMOX", "labels": [{"text": "Local datastore", "x": 16, "y": 91, "size": 16}]},
+        {"element": "HL-PRODUCT-CEPH", "x": 1671, "y": 668, "width": 307, "height": 383, "labels": [{"text": "Ceph RBD · proposed", "x": 16, "y": 91, "size": 16}, {"text": "Three storage hosts", "x": 16, "y": 114, "size": 16}, {"text": "Requires commissioning", "x": 16, "y": 137, "size": 16}]},
+        {"element": "occurrence:HL-SYSTEM#Hardware", "x": 20, "y": 1137, "width": 1956, "height": 225},
+        {"element": "occurrence:HL-SYSTEM#Hardware/Physical%20servers", "x": 460, "y": 1210, "width": 1192, "height": 138, "parent": "occurrence:HL-SYSTEM#Hardware"},
+        {"element": "occurrence:HL-SYSTEM#Hardware/Network%20equipment", "x": 44, "y": 1220, "width": 383, "height": 117, "parent": "occurrence:HL-SYSTEM#Hardware", "labels": [{"text": "Physical uplinks and switching", "x": 16, "y": 91, "size": 16}]},
+        {"element": "occurrence:HL-SYSTEM#Hardware/Storage%20devices", "x": 1671, "y": 1220, "width": 283, "height": 117, "parent": "occurrence:HL-SYSTEM#Hardware", "labels": [{"text": "Site-selected media", "x": 16, "y": 91, "size": 16}]},
+        {"element": "occurrence:HL-PRODUCT-PROXMOX#hostA", "x": 483, "y": 916, "width": 365, "height": 111, "parent": "HL-PRODUCT-PROXMOX", "labels": [{"text": "Initial host for cache-1", "x": 16, "y": 91, "size": 16}]},
+        {"element": "occurrence:HL-SYSTEM#Hardware/Physical%20servers/hostA", "x": 483, "y": 1276, "width": 365, "height": 62, "parent": "occurrence:HL-SYSTEM#Hardware/Physical%20servers"},
+        {"element": "occurrence:HL-PRODUCT-PROXMOX#hostB", "x": 871, "y": 916, "width": 365, "height": 111, "parent": "HL-PRODUCT-PROXMOX", "labels": [{"text": "Initial host for cache-2", "x": 16, "y": 91, "size": 16}]},
+        {"element": "occurrence:HL-SYSTEM#Hardware/Physical%20servers/hostB", "x": 871, "y": 1276, "width": 365, "height": 62, "parent": "occurrence:HL-SYSTEM#Hardware/Physical%20servers"},
+        {"element": "occurrence:HL-PRODUCT-PROXMOX#hostC", "x": 1259, "y": 916, "width": 365, "height": 111, "parent": "HL-PRODUCT-PROXMOX", "labels": [{"text": "Restart requires eligible resources", "x": 16, "y": 91, "size": 16}]},
+        {"element": "occurrence:HL-SYSTEM#Hardware/Physical%20servers/hostC", "x": 1259, "y": 1276, "width": 365, "height": 62, "parent": "occurrence:HL-SYSTEM#Hardware/Physical%20servers"}
+      ],
+      "edges": [
+        {"element": "HL-CACHE-CREATION-PATH", "from": "HL-PRODUCT-CACHE-EXAMPLE", "to": "HL-FN-PLATFORM-GUEST", "points": [[365, 193], [365, 294]], "label": [288, 227]},
+        {"element": "HL-CACHE-PROTECTION-PATH", "from": "HL-PRODUCT-CACHE-EXAMPLE", "to": "HL-FN-PLATFORM-PROTECT-VMS", "points": [[61, 145], [22, 145], [22, 489], [61, 489]], "label": [99, 230]},
+        {"element": "HL-ALLOC-PLATFORM-GUEST", "from": "HL-FN-PLATFORM-GUEST", "to": "occurrence:HL-SYSTEM#Shared%20platform", "points": [[409, 350], [600, 350]], "label": [505, 329]},
+        {"element": "HL-ALLOC-PROTECT-VMS", "from": "HL-FN-PLATFORM-PROTECT-VMS", "to": "occurrence:HL-SYSTEM#Shared%20platform", "points": [[409, 485], [600, 485]], "label": [505, 464]},
+        {"element": "HL-ALLOC-BASELINE", "from": "HL-FN-BASELINE", "to": "occurrence:HL-SYSTEM#Shared%20platform/Control", "points": [[406, 748], [438, 748], [438, 610], [725, 610], [725, 509]], "label": [574, 596]},
+        {"element": "HL-MANAGED-LINUX-PUBLICATION", "from": "HL-PLATFORM-MANAGED-LINUX", "to": "HL-FN-BASELINE", "points": [[213, 878], [213, 797]], "label": [296, 835]},
+        {"element": "HL-ALLOC-HOSTING-PRODUCT", "from": "occurrence:HL-SYSTEM#Shared%20platform/Hosting", "to": "HL-PRODUCT-PROXMOX", "points": [[971, 509], [971, 668]], "label": [979, 608]},
+        {"element": "HL-ALLOC-NETWORK-PRODUCT", "from": "occurrence:HL-SYSTEM#Shared%20platform/Guest%20network", "to": "occurrence:HL-PRODUCT-PROXMOX#Guest%20attachment", "points": [[1248, 509], [1248, 762]], "label": [1250, 608]},
+        {"element": "HL-ALLOC-STORAGE-PRODUCT", "from": "occurrence:HL-SYSTEM#Shared%20platform/Guest%20storage/local", "to": "occurrence:HL-PRODUCT-PROXMOX#Local%20guest%20disks", "points": [[1522, 475], [1522, 762]], "label": [1520, 608]},
+        {"element": "HL-ALLOC-REPLICATED-STORAGE", "from": "occurrence:HL-SYSTEM#Shared%20platform/Guest%20storage/replicated", "to": "HL-PRODUCT-CEPH", "points": [[1801, 475], [1801, 668]], "label": [1800, 608]},
+        {"element": "HL-PLACE-PROXMOX-A", "from": "occurrence:HL-PRODUCT-PROXMOX#hostA", "to": "occurrence:HL-SYSTEM#Hardware/Physical%20servers/hostA", "points": [[665, 1027], [665, 1276]], "label": [665, 1096]},
+        {"element": "HL-PLACE-PROXMOX-B", "from": "occurrence:HL-PRODUCT-PROXMOX#hostB", "to": "occurrence:HL-SYSTEM#Hardware/Physical%20servers/hostB", "points": [[1053, 1027], [1053, 1276]], "label": [1053, 1096]},
+        {"element": "HL-PLACE-PROXMOX-C", "from": "occurrence:HL-PRODUCT-PROXMOX#hostC", "to": "occurrence:HL-SYSTEM#Hardware/Physical%20servers/hostC", "points": [[1441, 1027], [1441, 1276]], "label": [1441, 1096]}
+      ]
+    },
+    {
+      "id": "ceph-osd-physical-backing",
+      "title": "Shared Platform | Ceph OSD backing and physical media",
+      "owner": ".",
+      "subject": "HL-PRODUCT-CEPH",
+      "presentation": true,
+      "width": 1485,
+      "height": 865,
+      "boundaries": [
+        {
+          "id": "proposed-ceph",
+          "label": "Tier 0 · Proposed replicated block service and its reusable Ceph host",
+          "kind": "tier",
+          "x": 22,
+          "y": 42,
+          "width": 1441,
+          "height": 235
+        },
+        {
+          "id": "osd-roles",
+          "label": "OSD · Required data and optional separate metadata",
+          "kind": "group",
+          "x": 22,
+          "y": 306,
+          "width": 481,
+          "height": 349
+        },
+        {
+          "id": "crush-class",
+          "label": "CRUSH class · Observed or configured Ceph metadata",
+          "kind": "group",
+          "x": 42,
+          "y": 580,
+          "width": 442,
+          "height": 53,
+          "parent": "osd-roles"
+        },
+        {
+          "id": "host-tier",
+          "label": "Owning host data tier · OSD extents are selected here",
+          "kind": "group",
+          "x": 521,
+          "y": 306,
+          "width": 446,
+          "height": 349
+        },
+        {
+          "id": "extent-backing",
+          "label": "Block extent · Physical backing belongs to this host",
+          "kind": "group",
+          "x": 985,
+          "y": 306,
+          "width": 421,
+          "height": 349
+        },
+        {
+          "id": "equipment",
+          "label": "Physical equipment · Device identities and placement remain open",
+          "kind": "group",
+          "x": 22,
+          "y": 688,
+          "width": 1441,
+          "height": 150
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-PRODUCT-CEPH",
+          "x": 70,
+          "y": 131,
+          "width": 369,
+          "height": 63,
+          "parent": "proposed-ceph"
+        },
+        {
+          "element": "HL-CEPH-OSD-TYPE",
+          "x": 42,
+          "y": 346,
+          "width": 442,
+          "height": 217,
+          "parent": "osd-roles"
+        },
+        {
+          "element": "HL-CEPH-OSD-DATA-EXTENT",
+          "x": 61,
+          "y": 411,
+          "width": 403,
+          "height": 64,
+          "parent": "HL-CEPH-OSD-TYPE"
+        },
+        {
+          "element": "HL-CEPH-OSD-DB-EXTENT",
+          "x": 61,
+          "y": 487,
+          "width": 192,
+          "height": 64,
+          "parent": "HL-CEPH-OSD-TYPE"
+        },
+        {
+          "element": "HL-CEPH-OSD-WAL-EXTENT",
+          "x": 271,
+          "y": 487,
+          "width": 193,
+          "height": 64,
+          "parent": "HL-CEPH-OSD-TYPE"
+        },
+        {
+          "element": "HL-CEPH-HOST-DATA-TIER-TYPE",
+          "x": 542,
+          "y": 346,
+          "width": 405,
+          "height": 287,
+          "parent": "host-tier"
+        },
+        {
+          "element": "HL-CEPH-HOST-TIER-EXTENTS",
+          "x": 563,
+          "y": 416,
+          "width": 363,
+          "height": 64,
+          "parent": "HL-CEPH-HOST-DATA-TIER-TYPE"
+        },
+        {
+          "element": "HL-CEPH-HOST-TIER-MEDIA",
+          "x": 563,
+          "y": 541,
+          "width": 363,
+          "height": 64,
+          "parent": "HL-CEPH-HOST-DATA-TIER-TYPE"
+        },
+        {
+          "element": "HL-CEPH-BLOCK-EXTENT-TYPE",
+          "x": 1007,
+          "y": 346,
+          "width": 378,
+          "height": 287,
+          "parent": "extent-backing"
+        },
+        {
+          "element": "HL-CEPH-EXTENT-PHYSICAL-BACKING",
+          "x": 1028,
+          "y": 416,
+          "width": 336,
+          "height": 64,
+          "parent": "HL-CEPH-BLOCK-EXTENT-TYPE"
+        },
+        {
+          "element": "HL-CEPH-PHYSICAL-STORAGE-DEVICE-TYPE",
+          "x": 366,
+          "y": 748,
+          "width": 333,
+          "height": 65,
+          "parent": "equipment"
+        },
+        {
+          "element": "HL-EQUIPMENT-STORAGE",
+          "x": 772,
+          "y": 748,
+          "width": 310,
+          "height": 65,
+          "parent": "equipment"
+        },
+        {
+          "element": "HL-CEPH-HOST-SERVICES-TYPE",
+          "parent": "proposed-ceph",
+          "x": 531,
+          "y": 86,
+          "width": 867,
+          "height": 171,
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-CEPH-HOST-OSD-COLLECTION",
+          "parent": "HL-CEPH-HOST-SERVICES-TYPE",
+          "x": 559,
+          "y": 156,
+          "width": 389,
+          "height": 75,
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-CEPH-HOST-DATA-TIER",
+          "parent": "HL-CEPH-HOST-SERVICES-TYPE",
+          "x": 975,
+          "y": 156,
+          "width": 389,
+          "height": 75,
+          "compartments": {
+            "documentation": "hide"
+          }
+        }
+      ],
+      "edges": []
+    },
+    {
+      "id": "guest-attachment-variants",
+      "title": "Shared Platform | Tagged bridge and SDN VNet",
+      "owner": ".",
+      "subject": "HL-PRODUCT-PROXMOX",
+      "presentation": true,
+      "width": 1310,
+      "height": 1214,
+      "boundaries": [
+        {
+          "id": "guest-tag",
+          "label": "Direct attachment · guest NIC supplies the VLAN tag",
+          "kind": "group",
+          "x": 30,
+          "y": 156,
+          "width": 421,
+          "height": 464
+        },
+        {
+          "id": "sdn-tag",
+          "label": "Prepared SDN · Proxmox owns the VNet and its tagging",
+          "kind": "group",
+          "x": 479,
+          "y": 156,
+          "width": 802,
+          "height": 464
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-TAGGED-GUEST-ATTACHMENT-TYPE",
+          "x": 50,
+          "y": 204,
+          "width": 382,
+          "height": 230,
+          "compartments": {
+            "documentation": "hide"
+          },
+          "parent": "guest-tag"
+        },
+        {
+          "element": "HL-TAGGED-GUEST-BRIDGE",
+          "x": 75,
+          "y": 297,
+          "width": 330,
+          "height": 80,
+          "compartments": {
+            "documentation": "hide"
+          },
+          "parent": "HL-TAGGED-GUEST-ATTACHMENT-TYPE"
+        },
+        {
+          "element": "HL-PROXMOX-SDN-ZONE-TYPE",
+          "x": 501,
+          "y": 204,
+          "width": 352,
+          "height": 230,
+          "compartments": {
+            "documentation": "hide"
+          },
+          "parent": "sdn-tag"
+        },
+        {
+          "element": "HL-PROXMOX-SDN-VNETS",
+          "x": 523,
+          "y": 297,
+          "width": 308,
+          "height": 80,
+          "compartments": {
+            "documentation": "hide"
+          },
+          "parent": "HL-PROXMOX-SDN-ZONE-TYPE"
+        },
+        {
+          "element": "HL-PROXMOX-SDN-VNET-TYPE",
+          "x": 875,
+          "y": 204,
+          "width": 385,
+          "height": 230,
+          "compartments": {
+            "documentation": "hide"
+          },
+          "parent": "sdn-tag"
+        },
+        {
+          "element": "HL-SDN-VNET-SEGMENT",
+          "x": 898,
+          "y": 297,
+          "width": 338,
+          "height": 80,
+          "compartments": {
+            "documentation": "hide"
+          },
+          "parent": "HL-PROXMOX-SDN-VNET-TYPE"
+        },
+        {
+          "element": "HL-PRODUCT-PROXMOX",
+          "x": 475,
+          "y": 41,
+          "width": 330,
+          "height": 77,
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-SDN-GUEST-ATTACHMENT-TYPE",
+          "x": 501,
+          "y": 455,
+          "width": 759,
+          "height": 140,
+          "parent": "sdn-tag",
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-SDN-ATTACHMENT-VNET",
+          "x": 533,
+          "y": 518,
+          "width": 685,
+          "height": 64,
+          "parent": "HL-SDN-GUEST-ATTACHMENT-TYPE",
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-PROXMOX-REFERENCE-SDN-GROUPS",
+          "x": 30,
+          "y": 656,
+          "width": 1251,
+          "height": 512,
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-PROXMOX-REFERENCE-SDN-DMZ",
+          "parent": "HL-PROXMOX-REFERENCE-SDN-GROUPS",
+          "x": 50,
+          "y": 728,
+          "width": 390,
+          "height": 227,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-PROXMOX-REFERENCE-SDN-SERVICES",
+          "parent": "HL-PROXMOX-REFERENCE-SDN-GROUPS",
+          "x": 460,
+          "y": 728,
+          "width": 390,
+          "height": 419,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-PROXMOX-REFERENCE-SDN-CONTROL",
+          "parent": "HL-PROXMOX-REFERENCE-SDN-GROUPS",
+          "x": 870,
+          "y": 728,
+          "width": 390,
+          "height": 419,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-SDN-EDGE-VNET",
+          "parent": "HL-PROXMOX-REFERENCE-SDN-DMZ",
+          "x": 65,
+          "y": 790,
+          "width": 360,
+          "height": 72,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-SDN-DELIVERY-VNET",
+          "parent": "HL-PROXMOX-REFERENCE-SDN-DMZ",
+          "x": 65,
+          "y": 878,
+          "width": 360,
+          "height": 72,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-SDN-ACCESS-VNET",
+          "parent": "HL-PROXMOX-REFERENCE-SDN-SERVICES",
+          "x": 475,
+          "y": 790,
+          "width": 360,
+          "height": 72,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-SDN-APPLICATION-VNET",
+          "parent": "HL-PROXMOX-REFERENCE-SDN-SERVICES",
+          "x": 475,
+          "y": 878,
+          "width": 360,
+          "height": 72,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-SDN-OBSERVABILITY-VNET",
+          "parent": "HL-PROXMOX-REFERENCE-SDN-SERVICES",
+          "x": 475,
+          "y": 966,
+          "width": 360,
+          "height": 72,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-SDN-LAB-VNET",
+          "parent": "HL-PROXMOX-REFERENCE-SDN-SERVICES",
+          "x": 475,
+          "y": 1054,
+          "width": 360,
+          "height": 72,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-SDN-DIRECTORY-VNET",
+          "parent": "HL-PROXMOX-REFERENCE-SDN-CONTROL",
+          "x": 885,
+          "y": 790,
+          "width": 360,
+          "height": 72,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-SDN-CONTROL-VNET",
+          "parent": "HL-PROXMOX-REFERENCE-SDN-CONTROL",
+          "x": 885,
+          "y": 878,
+          "width": 360,
+          "height": 72,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-SDN-ADMIN-VNET",
+          "parent": "HL-PROXMOX-REFERENCE-SDN-CONTROL",
+          "x": 885,
+          "y": 966,
+          "width": 360,
+          "height": 72,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-SDN-CRYPTOGRAPHY-VNET",
+          "parent": "HL-PROXMOX-REFERENCE-SDN-CONTROL",
+          "x": 885,
+          "y": 1054,
+          "width": 360,
+          "height": 72,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide"
+          }
+        }
+      ],
+      "edges": []
+    }
+  ]
+}

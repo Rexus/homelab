@@ -80,9 +80,6 @@ Thumbs.db
 
 # Temporary local validation output
 .tmp/
-# Workbench copies of the saved views in scripts/skyview/. Keep source files visible.
-/architecture/model/**/.*.views.json
-/architecture/model/.skyview/layouts/
 .venv/
 __pycache__/
 *.py[cod]

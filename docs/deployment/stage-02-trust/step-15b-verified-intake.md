@@ -116,9 +116,9 @@ The same [runtime](../../../tier-1/ansible/roles/software_intake/files/runtime/i
 and [Nginx configuration](../../../tier-1/ansible/roles/software_intake/templates/nginx.conf.j2)
 own these operations. Publication writes public files on `scsi1`; it is not an HTTP upload to Nginx.
 
-**Provisioning:** one `deploy.sh intake` command in **Step 3** creates `intake-1`, prepares its
-data volume and installs the service. Terraform owns the VM/disks; Ansible manages the filesystem
-and UUID mount. Step 1 initializes configuration files only.
+In **Step 3**, Terraform provisions `intake-1` and both disks. After the guest passes verification,
+Ansible manages the filesystem and UUID mount and installs the service.
+Step 1 initializes configuration files only.
 
 **Working repository:** `<prefix>-tier-1` owns the worker and state; Shared supplies platform references.
 
@@ -335,15 +335,30 @@ For an existing VM, verify its disk backing before relying on independence.
 Changing the input cannot convert a linked disk. If one exists, stop and plan
 a separately approved migration that preserves the publication data.
 
-Run from **`<prefix>-tier-1/`**:
+Before planning, prepare the [capacity selection and SLA](../../engineering/protected-capacity.md#select-the-service-and-restoration-plan)
+at `.terraform/protection/intake/prod/selection.json` in Tier 1. Select the single `intake-1` VMID
+with `claim` set to `standalone`. Omit the HA rule. Retain the adjacent `applied.json` after provisioning
+for the [publication and recovery checks](../../engineering/protected-capacity.md#check-a-current-observation).
+
+[Reference the approved guest profile](../../engineering/guest-handoff.md#approve-the-request)
+for `intake-1` in the same selection. From **`<prefix>-tier-1/`**, review the plan and
+enter `yes` only when the VM and both disks match the accepted request.
 
 ```bash
-bash scripts/deploy.sh intake
+bash scripts/deploy.sh intake --terraform-only
 ```
 
-Review the plan and enter `yes`. Approved CI can add `--auto-approve`; optional preview uses
-`--plan-only`. Terraform provisions the VM and disks; Ansible then prepares the data volume and
-installs the service. No manual formatting or mount setup is needed.
+[Record the provider and guest observations](../../engineering/guest-handoff.md#record-the-observations)
+in `.terraform/protection/intake/prod/guests.json`. Verify the boot disk and the separate
+`scsi1` attachment before Ansible can initialize or mount a data filesystem.
+Keep the state and reconcile any discrepancy. The following command checks the guest and its
+Ansible destination before preparing the data volume and installing the service.
+
+```bash
+bash scripts/deploy.sh intake --ansible-only
+```
+
+No manual formatting or mount setup is needed.
 
 **Expected:** a writable `/srv/intake` mounted by UUID with `nodev,nosuid,noexec`, isolated fetch/scan
 accounts, root-owned policy, read-only HTTPS publication and `intake.service`. Only a verified new
@@ -383,7 +398,8 @@ software_intake_definition_files:
 ```
 
 Add `main.cvd` and `bytecode.cvd` entries when supplying those databases; use their actual filenames,
-paths and hashes. Reconcile from **`<prefix>-tier-1/`**:
+paths and hashes. Refresh [both guest observations](../../engineering/guest-handoff.md#resume-after-a-hold)
+before reconciling from **`<prefix>-tier-1/`**.
 
 ```bash
 bash scripts/deploy.sh intake --ansible-only

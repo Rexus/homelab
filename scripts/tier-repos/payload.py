@@ -1,8 +1,14 @@
 """Copy visible repository payloads without including operational inputs or state."""
 
+import json
+from pathlib import Path
 import re
+import sys
 
 import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skyview"))
+from capacity_projection import published_model
 
 TIERS = ("tier-0", "tier-1", "tier-2")
 TERRAFORM_ONLY_DEPLOYMENTS = {
@@ -105,6 +111,10 @@ def validate_layout(upstream):
 def copy_payload(writer, upstream, name, prefix):
     root = upstream / name
     repo_prefix = prefix.lower()
+    if name == "shared":
+        model = published_model(upstream)
+        writer.write("scripts/capacity-model.json", json.dumps(model, sort_keys=True, separators=(",", ":")) + "\n",
+                     source=upstream / "architecture/generated/manifest.json", automation=True)
 
     def copy(path):
         relative = path.relative_to(root)

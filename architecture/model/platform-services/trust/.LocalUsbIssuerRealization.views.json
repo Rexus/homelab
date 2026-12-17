@@ -1,0 +1,65 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "local-usb-issuer",
+      "title": "Trust | Single local USB issuer",
+      "owner": ".",
+      "subject": "HL-LOCAL-USB-ISSUER",
+      "presentation": true,
+      "width": 1720,
+      "height": 774,
+      "boundaries": [
+        {"id": "tier0", "label": "Tier 0 · Foundation issuer", "kind": "group",
+         "x": 24, "y": 32, "width": 1669, "height": 710},
+        {"id": "runtime", "label": "ca-1 · Foundation guest and local issuer runtime", "kind": "group", "parent": "tier0",
+         "x": 66, "y": 111, "width": 873, "height": 460},
+        {"id": "hardware", "label": "Physical USB attachment", "kind": "group", "parent": "tier0",
+         "x": 1064, "y": 111, "width": 595, "height": 365},
+        {"id": "recovery", "label": "Independent custody", "kind": "group", "parent": "tier0",
+         "x": 1067, "y": 544, "width": 592, "height": 164}
+      ],
+      "nodes": [
+        {"element": "HL-LOCAL-USB-ISSUER-VM", "parent": "runtime",
+         "x": 112, "y": 174, "width": 274, "height": 87},
+        {"element": "HL-LOCAL-USB-ISSUER-OS", "parent": "runtime",
+         "x": 574, "y": 174, "width": 305, "height": 87},
+        {"element": "HL-LOCAL-USB-ISSUER-SERVICE", "parent": "runtime",
+         "x": 112, "y": 308, "width": 274, "height": 111},
+        {"element": "HL-LOCAL-USB-ISSUER-PROVIDER", "parent": "runtime",
+         "x": 574, "y": 308, "width": 305, "height": 111},
+        {"element": "HL-LOCAL-USB-ISSUER-STATE", "parent": "runtime",
+         "x": 574, "y": 452, "width": 305, "height": 89},
+        {"element": "HL-LOCAL-USB-ISSUER-NODE", "parent": "hardware",
+         "x": 1140, "y": 174, "width": 441, "height": 87},
+        {"element": "HL-LOCAL-USB-ISSUER-TOKEN", "parent": "hardware",
+         "x": 1140, "y": 308, "width": 441, "height": 111},
+        {"element": "HL-LOCAL-USB-ISSUER-CUSTODY", "parent": "recovery",
+         "x": 1140, "y": 587, "width": 441, "height": 92}
+      ],
+      "edges": [
+        {"element": "HL-LOCAL-USB-ISSUER-PLACEMENT",
+         "from": "HL-LOCAL-USB-ISSUER-VM", "to": "HL-LOCAL-USB-ISSUER-NODE",
+         "points": [[250,174],[250,155],[1100,155],[1100,210],[1140,210]], "label": [984,140]},
+        {"element": "HL-LOCAL-USB-ISSUER-OPERATION",
+         "from": "HL-LOCAL-USB-ISSUER-SERVICE", "to": "HL-LOCAL-USB-ISSUER-PROVIDER",
+         "points": [[386,363],[574,363]], "label": [477,342]},
+        {"element": "HL-LOCAL-USB-ISSUER-INSTALL",
+         "from": "HL-LOCAL-USB-ISSUER-PROVIDER", "to": "HL-LOCAL-USB-ISSUER-OS",
+         "points": [[726,308],[726,261]], "label": [841,284]},
+        {"element": "HL-LOCAL-USB-ISSUER-ATTACHMENT",
+         "from": "HL-LOCAL-USB-ISSUER-PROVIDER", "to": "HL-LOCAL-USB-ISSUER-TOKEN",
+         "points": [[879,363],[1140,363]], "label": [1004,342]},
+        {"element": "HL-LOCAL-USB-ISSUER-MAPPING",
+         "from": "HL-LOCAL-USB-ISSUER-TOKEN", "to": "HL-LOCAL-USB-ISSUER-NODE",
+         "points": [[1360,308],[1360,261]], "label": [1479,284]},
+        {"element": "HL-LOCAL-USB-ISSUER-STATE-RESTORE",
+         "from": "HL-LOCAL-USB-ISSUER-STATE", "to": "HL-LOCAL-USB-ISSUER-CUSTODY",
+         "points": [[879,500],[1000,500],[1000,613],[1140,613]], "label": [1006,587]},
+        {"element": "HL-LOCAL-USB-ISSUER-KEY-RESTORE",
+         "from": "HL-LOCAL-USB-ISSUER-TOKEN", "to": "HL-LOCAL-USB-ISSUER-CUSTODY",
+         "points": [[1581,363],[1635,363],[1635,646],[1581,646]], "label": [1520,516]}
+      ]
+    }
+  ]
+}

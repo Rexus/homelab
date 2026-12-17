@@ -139,8 +139,9 @@ package HomelabChangeFunctionalArchitecture {
             in item :>> proposal = GuardedChange::proposal;
             in item :>> currentState = GuardedChange::currentState;
         }
+        attribute operationReady : ScalarValues::Boolean default = true;
         attribute permitted : ScalarValues::Boolean =
-            assess.decision.granted and assess.decision.current and assess.decision.authenticated and
+            operationReady and assess.decision.granted and assess.decision.current and assess.decision.authenticated and
             assess.decision.scopePermitted and assess.decision.protectedBaselinePolicyRespected and
             proposal.proposalDetails.kind == expectedKind and
             proposal.proposalDetails.kind == assess.decision.authorizedBinding.kind and
@@ -169,8 +170,9 @@ package HomelabChangeFunctionalArchitecture {
         else refuse;
         doc /* Typed decision/data and guarded alternative paths, not a simulator result.
             Authority findings remain external implementation obligations; unknown findings
-            cannot be credited as permission. Applying a change still needs operation-specific
-            readiness, data protection and qualified rollback/recovery procedures. */
+            cannot be credited as permission. Specializations with additional preconditions
+            redefine operationReady. None can bypass the common decision. Applying a change
+            still needs data protection and qualified rollback/recovery procedures. */
     }
     action def CapacityChange specializes GuardedChange {
         attribute :>> expectedKind = ChangeKind::capacity;

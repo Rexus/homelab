@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "runtime-service-trust",
+      "title": "Trust | Service certificates and client peer verification",
+      "owner": ".",
+      "subject": "HL-RUNTIME-TRUST",
+      "presentation": true,
+      "width": 1430,
+      "height": 510,
+      "boundaries": [
+        {"id": "issuer-trust", "label": "Tier 0 · Certificate issuance", "kind": "tier", "x": 720, "y": 47, "width": 689, "height": 264},
+        {"id": "offline-root", "label": "Independent offline authority", "kind": "group", "x": 1054, "y": 340, "width": 355, "height": 150}
+      ],
+      "nodes": [
+        {"element": "HL-RUNTIME-TRUST-CLIENT", "x": 24, "y": 114, "width": 228, "height": 130},
+        {"element": "HL-RUNTIME-TRUST-SERVICE", "x": 375, "y": 114, "width": 245, "height": 143},
+        {"element": "HL-RUNTIME-TRUST-ISSUER", "x": 750, "y": 114, "width": 234, "height": 139, "parent": "issuer-trust"},
+        {"element": "HL-RUNTIME-TRUST-PROVIDER", "x": 1138, "y": 114, "width": 242, "height": 137, "parent": "issuer-trust"},
+        {"element": "HL-RUNTIME-TRUST-CUSTODY", "x": 1080, "y": 376, "width": 302, "height": 93, "parent": "offline-root"}
+      ],
+      "edges": [
+        {"element": "HL-RUNTIME-TRUST-TLS", "from": "HL-RUNTIME-TRUST-SERVICE", "to": "HL-RUNTIME-TRUST-CLIENT", "points": [[375, 212], [252, 212]], "label": [312, 172], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-RUNTIME-TRUST-LEAF", "from": "HL-RUNTIME-TRUST-ISSUER", "to": "HL-RUNTIME-TRUST-SERVICE", "points": [[750, 191], [620, 191]], "label": [684, 281], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-RUNTIME-TRUST-SIGNING", "from": "HL-RUNTIME-TRUST-ISSUER", "to": "HL-RUNTIME-TRUST-PROVIDER", "points": [[984, 176], [1138, 176]], "label": [1061, 150], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-RUNTIME-TRUST-ROOT", "from": "HL-RUNTIME-TRUST-ISSUER", "to": "HL-RUNTIME-TRUST-CUSTODY", "points": [[867, 253], [867, 420], [1080, 420]], "label": [980, 393], "routeMoved": true, "labelMoved": true}
+      ]
+    }
+  ]
+}

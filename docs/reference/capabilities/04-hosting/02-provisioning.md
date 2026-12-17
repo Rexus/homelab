@@ -93,7 +93,7 @@ owns admission, apply and refusal. The sequence below shows those branches and t
 In SkyView, open [PlatformLogicalArchitecture.sysml](../../../../architecture/model/cloud-infrastructure/shared-platform/PlatformLogicalArchitecture.sysml)
 and select **Shared Platform | Delegated VM lifecycle authority**.
 
-The target capability is **Tier 2 self-service through Tier 0-owned automation**.
+The target capability is **Tier 1 and Tier 2 self-service through Tier 0-owned automation**.
 Tier 0 operators enable and configure the provisioning service in their own
 GitOps definitions. Tier 2 users may then request approved VM creation and
 updates without administering the infrastructure or changing the controller.
@@ -125,7 +125,10 @@ sequenceDiagram
 APIs. The requester receives project-scoped status, never execution credentials or raw state.*
 
 Arrows show the request contract, not a dependency on Tier 2 for control-plane
-operation. No implementation or request API is shipped yet.
+operation. The [protected writer](../../../engineering/delegated-capacity.md) handles
+bounded Terraform requests for the Tier 2 cache and Tier 1 publication worker. The site
+provides authenticated ingress, independent policy decisions and isolated execution.
+Generation alone does not enable a request service.
 
 ## Request boundary
 
@@ -185,9 +188,9 @@ repeat the checks before retrying. A failed check gives no authority to replace 
 
 In the current [operator workflow](../../../development/code-layout.md#linux-provisioning-path),
 a checkpoint after applying a saved Terraform plan lets configuration resume. That
-checkpoint alone cannot confirm the guest. The deployment helper does not yet enforce the full
-[handoff check](../../../engineering/implementation-binding.md#platform-guest-handoff)
-before Ansible runs.
+checkpoint preserves progress. For cache and intake, the deployment helper requires
+[provider and guest evidence](../../../engineering/guest-handoff.md) before Ansible can
+configure the selected inventory. The other roots need independent qualification.
 
 ### Guest provisioning examples
 
@@ -233,15 +236,15 @@ It does not provide the independent authorization guarantee described above.
 Ordinary lab users still require the bounded request interface; trusted CI is
 not permission to execute their code with infrastructure credentials.
 
-Today, the kit provides Tier 0 template publication, control-cluster bootstrap,
-and operator-run, per-tier Terraform/Ansible workflows. Those workflows are not
-a safe self-service API. Host/network administration still includes manual work.
+The kit provides Tier 0 template publication, control-cluster bootstrap,
+operator-run Terraform and Ansible workflows and the bounded capacity writer.
+Keep the operator workflows outside the self-service interface. Host and network
+administration still includes manual work.
 The `clusters/tierN/` GitOps manifests are adoption starters; tier-owned Ansible
 installers separately configure the supported cluster platform and services.
 No provisioning controller is enabled by generation.
 
-Retain these roots while developing delegation; do not relocate live inputs or
-state as part of a documentation or generator refresh. Before enabling a
-controller, choose the request schema, native execution integration, authorization,
-state handoff, and outage tests. Validate tenant isolation and reject arbitrary
-code before admitting Tier 2 requests. See [Tier 0 bootstrap](../../../deployment/README.md).
+Keep the existing roots, inputs and state during a documentation or generator refresh.
+Before enabling a controller, bind the [request schema](../../../engineering/delegated-capacity.md#bind-the-operation)
+to the authorized ingress and prove exclusive access to the original state. Test loss of
+the controller, tenant isolation and rejection of arbitrary code before admitting requests. See [Tier 0 bootstrap](../../../deployment/README.md).

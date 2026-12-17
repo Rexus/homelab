@@ -1,0 +1,134 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "resource-access-boundaries",
+      "title": "Service access | Resource authorization boundaries",
+      "owner": ".",
+      "subject": "HL-ACCESS-PRINCIPLES",
+      "presentation": true,
+      "width": 1190,
+      "height": 476,
+      "compartments": {
+        "documentation": "hide",
+        "ports": "hide",
+        "attributes": "hide"
+      },
+      "nodes": [
+        {
+          "element": "HL-ACCESS-PRINCIPLES-REQUESTER",
+          "x": 35,
+          "y": 198,
+          "width": 210,
+          "height": 78
+        },
+        {
+          "element": "HL-ACCESS-PRINCIPLES-RESOURCE",
+          "x": 448,
+          "y": 198,
+          "width": 280,
+          "height": 78
+        },
+        {
+          "element": "HL-ACCESS-PRINCIPLES-IDENTITY",
+          "x": 448,
+          "y": 22,
+          "width": 280,
+          "height": 78
+        },
+        {
+          "element": "HL-ACCESS-PRINCIPLES-NETWORK",
+          "x": 448,
+          "y": 366,
+          "width": 280,
+          "height": 78
+        },
+        {
+          "element": "HL-ACCESS-PRINCIPLES-EVIDENCE",
+          "x": 935,
+          "y": 198,
+          "width": 222,
+          "height": 78
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-ACCESS-PRINCIPLES-REQUEST",
+          "from": "HL-ACCESS-PRINCIPLES-REQUESTER",
+          "to": "HL-ACCESS-PRINCIPLES-RESOURCE",
+          "points": [
+            [
+              245,
+              237
+            ],
+            [
+              448,
+              237
+            ]
+          ],
+          "label": [
+            347,
+            215
+          ]
+        },
+        {
+          "element": "HL-ACCESS-PRINCIPLES-CHECK-IDENTITY",
+          "from": "HL-ACCESS-PRINCIPLES-RESOURCE",
+          "to": "HL-ACCESS-PRINCIPLES-IDENTITY",
+          "points": [
+            [
+              588,
+              198
+            ],
+            [
+              588,
+              100
+            ]
+          ],
+          "label": [
+            700,
+            149
+          ]
+        },
+        {
+          "element": "HL-ACCESS-PRINCIPLES-CHECK-PATH",
+          "from": "HL-ACCESS-PRINCIPLES-RESOURCE",
+          "to": "HL-ACCESS-PRINCIPLES-NETWORK",
+          "points": [
+            [
+              588,
+              276
+            ],
+            [
+              588,
+              366
+            ]
+          ],
+          "label": [
+            700,
+            326
+          ]
+        },
+        {
+          "element": "HL-ACCESS-PRINCIPLES-RECORD",
+          "from": "HL-ACCESS-PRINCIPLES-RESOURCE",
+          "to": "HL-ACCESS-PRINCIPLES-EVIDENCE",
+          "points": [
+            [
+              728,
+              237
+            ],
+            [
+              935,
+              237
+            ]
+          ],
+          "label": [
+            831,
+            215
+          ]
+        }
+      ]
+    }
+  ]
+}

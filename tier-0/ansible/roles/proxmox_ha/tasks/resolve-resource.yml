@@ -15,10 +15,19 @@
     that:
       - proxmox_ha_vm_info.proxmox_vms | length == 1
       - not proxmox_ha_vm_info.proxmox_vms[0].template | default(false) | bool
+      - proxmox_ha_resource.value.vmid is not defined or proxmox_ha_resource.value.vmid == proxmox_ha_vm_info.proxmox_vms[0].vmid
     fail_msg: >-
       Resource {{ proxmox_ha_resource.key }} must identify exactly one existing QEMU VM.
       Use vmid to disambiguate names. Templates cannot be enrolled in HA.
   when: not proxmox_ha_vm_info.skipped | default(false)
+
+- name: Keep the current inventory observation for placement checks
+  ansible.builtin.set_fact:
+    proxmox_ha_observed_vms: >-
+      {{ proxmox_ha_observed_vms | default({}) |
+         combine({proxmox_ha_resource.key: proxmox_ha_vm_info.proxmox_vms[0]}) }}
+  no_log: true
+  when: proxmox_ha_resource.value.state | default('present') == 'present'
 
 - name: Record the selected VM's HA identifier
   ansible.builtin.set_fact:

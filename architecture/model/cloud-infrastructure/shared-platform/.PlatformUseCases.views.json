@@ -1,0 +1,64 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "platform-use-case-coverage",
+      "title": "Shared Platform | Use cases",
+      "owner": ".",
+      "subject": "PlatformUseCases",
+      "presentation": true,
+      "width": 1350,
+      "height": 700,
+      "compartments": { "documentation": "hide", "ports": "hide", "attributes": "hide" },
+      "boundaries": [
+        { "id": "goals", "label": "Shared platform · service goals", "kind": "group", "x": 436, "y": 25, "width": 432, "height": 650 }
+      ],
+      "nodes": [
+        { "element": "HL-SERVICE-OWNERS", "x": 20, "y": 285, "width": 208, "height": 140,
+          "labels": [
+            { "text": "Choose capacity", "x": 16, "y": 84, "size": 15 },
+            { "text": "Check the service", "x": 16, "y": 108, "size": 15 }
+          ] },
+        { "element": "HL-UC-PLATFORM-GUEST", "parent": "goals", "x": 460, "y": 78, "width": 384, "height": 148,
+          "labels": [
+            { "text": "Obtain an independent guest", "x": 16, "y": 92, "size": 16 },
+            { "text": "within the approved scope", "x": 16, "y": 118, "size": 16 }
+          ] },
+        { "element": "HL-UC-PLATFORM-PROTECTION", "parent": "goals", "x": 460, "y": 286, "width": 384, "height": 148,
+          "labels": [
+            { "text": "Keep members on separate hosts", "x": 16, "y": 92, "size": 16 },
+            { "text": "when moving or scaling a group", "x": 16, "y": 118, "size": 16 }
+          ] },
+        { "element": "HL-UC-PLATFORM-RESTORE", "parent": "goals", "x": 460, "y": 495, "width": 384, "height": 148,
+          "labels": [
+            { "text": "Recover after a host loss and check", "x": 16, "y": 92, "size": 16 },
+            { "text": "when protection returns", "x": 16, "y": 118, "size": 16 }
+          ] },
+        { "element": "HL-UC-PLATFORM-BASELINE", "x": 1090, "y": 78, "width": 240, "height": 148,
+          "labels": [
+            { "text": "Tier 0 qualifies and", "x": 16, "y": 92, "size": 15 },
+            { "text": "publishes the template", "x": 16, "y": 116, "size": 15 }
+          ] },
+        { "element": "HL-ADMIN", "x": 1090, "y": 395, "width": 240, "height": 140,
+          "labels": [
+            { "text": "Check host capacity", "x": 16, "y": 84, "size": 15 },
+            { "text": "and recovery options", "x": 16, "y": 108, "size": 15 }
+          ] }
+      ],
+      "edges": [
+        { "element": "HL-PLATFORM-GUEST-REQUEST", "from": "HL-UC-PLATFORM-GUEST", "to": "HL-SERVICE-OWNERS",
+          "points": [[460,152],[274,152],[274,312],[228,312]], "label": [345,138] },
+        { "element": "HL-PLATFORM-PROTECTION-ROSTER", "from": "HL-UC-PLATFORM-PROTECTION", "to": "HL-SERVICE-OWNERS",
+          "points": [[460,360],[228,360]], "label": [338,346] },
+        { "element": "HL-PLATFORM-RESTORE-USABILITY", "from": "HL-UC-PLATFORM-RESTORE", "to": "HL-SERVICE-OWNERS",
+          "points": [[460,569],[274,569],[274,399],[228,399]], "label": [345,555] },
+        { "element": "HL-PLATFORM-GUEST-BASELINE", "from": "HL-UC-PLATFORM-GUEST", "to": "HL-UC-PLATFORM-BASELINE",
+          "points": [[844,152],[1090,152]], "label": [977,138] },
+        { "element": "HL-PLATFORM-PROTECTION-PLACEMENT", "from": "HL-UC-PLATFORM-PROTECTION", "to": "HL-ADMIN",
+          "points": [[844,360],[1035,360],[1035,431],[1090,431]], "label": [958,346] },
+        { "element": "HL-PLATFORM-RESTORE-ELIGIBILITY", "from": "HL-UC-PLATFORM-RESTORE", "to": "HL-ADMIN",
+          "points": [[844,569],[1035,569],[1035,499],[1090,499]], "label": [958,555] }
+      ]
+    }
+  ]
+}

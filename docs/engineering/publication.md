@@ -23,7 +23,9 @@ Native files under `architecture/model/` own design intent and typed relationshi
 [Bootstrap guest layout](../../scripts/skyview/BootstrapProductArchitecture.views.json),
 [platform use cases](../../scripts/skyview/PlatformUseCases.views.json),
 [platform obligations](../../scripts/skyview/PlatformRequirements.views.json),
-[guest acceptance](../../scripts/skyview/PlatformFunctionalArchitecture.views.json),
+[guest acceptance and capacity lifecycle](../../scripts/skyview/PlatformFunctionalArchitecture.views.json),
+[loss and remaining protection](../../scripts/skyview/PlatformAvailabilityScenarios.views.json),
+[service and protection deadlines](../../scripts/skyview/HomelabRecoveryRequirements.views.json),
 [Platform solution and Ceph layouts](../../scripts/skyview/PlatformProductArchitecture.views.json) and
 [proxy-pair layout](../../scripts/skyview/SoftwareIntakeProxyPair.views.json) select those same native identities.
 They may position elements and add tier frames; they must not invent relationships or duplicate obligations.
@@ -66,6 +68,7 @@ native view filters.
 | `infrastructure-trust-chain` | `HL-VIEW-INFRASTRUCTURE-TRUST-CHAIN` | [Trust \| Infrastructure PKI chain evidence](../../architecture/generated/trust/HomelabInfrastructureTrustChain.svg) | How does the accepted offline infrastructure CA chain support the leaf observed by a TLS client? |
 | `logging-certificate-enrollment` | `HL-VIEW-LOG-CERTIFICATE-ENROLLMENT` | [Trust \| Logging certificate enrollment](../../architecture/generated/trust/LoggingCertificateEnrollment.svg) | How do protected logging producers enroll through the independent RA and existing issuer? |
 | `software-intake-obligations` | `HL-VIEW-SOFTWARE-INTAKE-OBLIGATIONS` | [Software Intake \| Roles and obligations](../../architecture/generated/software-intake/SoftwareIntakeObligations.svg) | Who owns admission, publisher verification, independent recovery and independent network enforcement? |
+| `platform-baseline-lifecycle` | `HL-VIEW-PLATFORM-BASELINE-LIFECYCLE` | [Shared Platform \| Managed Linux baseline lifecycle](../../architecture/generated/platform/hosting/PlatformBaselineLifecycle.svg) | Which qualification authorizes a new VM and what remains after a successor replaces the source? |
 | `managed-linux-template` | `HL-VIEW-MANAGED-LINUX` | [Platform \| Reusable Linux template and guest](../../architecture/generated/platform/hosting/ManagedLinuxTemplate.svg) | Which parts belong to the approved source and which belong to each managed guest? |
 | `cache-full-clones` | `HL-VIEW-CACHE-CLONES` | [Stage 1 \| Cache full-clone deployment](../../architecture/generated/software-intake/SoftwareIntakeCacheFullClones.svg) | Which template supplies the two independent VM boot disks and what does each VM own? |
 | `cache-guest-realization` | `HL-VIEW-CACHE-GUEST-REALIZATION` | [Stage 1 \| Cache guest realization](../../architecture/generated/software-intake/SoftwareIntakeCacheGuestRealization.svg) | How does each guest use its services, disks, network settings and optional SDN port? |
@@ -96,6 +99,9 @@ native view filters.
 | `platform-use-case-coverage` | `HL-VIEW-PLATFORM-USE-CASES` | [Shared Platform \| Use cases](../../architecture/generated/platform/PlatformUseCaseCoverage.svg) | Who requests capacity, checks placement and assesses recovery? |
 | `platform-obligations` | `HL-VIEW-PLATFORM-OBLIGATIONS` | [Shared Platform \| Obligations](../../architecture/generated/platform/PlatformObligations.svg) | Which checks apply to every guest and which apply to a protected group? |
 | `platform-guest-provisioning` | `HL-VIEW-PLATFORM-GUEST-PROVISIONING` | [Shared Platform \| Guest provisioning and acceptance](../../architecture/generated/platform/PlatformGuestProvisioning.svg) | When may a guest be created and released for configuration? |
+| `platform-protected-capacity` | `HL-VIEW-PLATFORM-PROTECTED-CAPACITY` | [Shared Platform \| Protected capacity lifecycle](../../architecture/generated/platform/PlatformProtectedCapacity.svg) | When can the platform admit, withdraw and restore a capacity claim? |
+| `platform-degradation` | `HL-VIEW-PLATFORM-DEGRADATION` | [Resilience \| Degradation and remaining protection](../../architecture/generated/resilience/PlatformDegradation.svg) | What survives the loss of one publisher, cache VM or physical host? |
+| `service-protection-restoration` | `HL-VIEW-SERVICE-PROTECTION-RESTORATION` | [Resilience \| Service and protection restoration](../../architecture/generated/resilience/ServiceAndProtectionRestoration.svg) | How do the two milestones determine the historical SLA verdict? |
 | `platform-guest-examples` | `HL-VIEW-PLATFORM-GUEST-EXAMPLES` | [Shared Platform \| Guest provisioning examples](../../architecture/generated/platform/PlatformGuestExamples.svg) | How do the cache pair and publication worker reuse one provisioning behavior? |
 | `delegated-provisioning` | `HL-VIEW-DELEGATED-PROVISIONING` | [Delegated provisioning](../../architecture/generated/platform/DelegatedProvisioning.svg) | Who controls the baseline, guest lifecycle and capacity for each tier? |
 | `vmid-full-clone-cutover` | `HL-VIEW-VMID-FULL-CLONE-CUTOVER` | [Platform \| VMID full-clone cutover](../../architecture/generated/change-management/VmidFullCloneCutover.svg) | How does the owning tier accept a full clone while preserving the original as a rollback target? |
@@ -328,8 +334,9 @@ freshly rendered outputs and manifest, and places editable saved selections alon
 owning model files in the ZIP. The connected review map, retained intake SVGs and the named
 intake readback and recovery files are included during pre-commit review. Git metadata
 and other untracked local files are outside the ZIP.
-The project contains only the validated native files from `architecture/model/`. Native evaluation
-fixtures under `tests/` remain available in the checkout for the tests that own them.
+Only validated SysML sources under `architecture/model/` enter the ZIP as native model inputs.
+SkyView reads the adjacent JSON files for presentation. Native evaluation fixtures under
+`tests/` remain available in the checkout for the tests that own them.
 
 These exports are the publication baseline. The pinned Linux check verifies native SysML, screens
 the selected three-host configuration, and compares regenerated SVGs and the manifest byte for byte.
@@ -345,7 +352,9 @@ dependencies and retained software. `availabilityAssessment` checks VM populatio
 loss margins and synthetic SLA outcomes. `foundationHandoffAssessment` checks connected
 and offline admission, the tested template and both recovery results.
 `platformGuestHandoffAssessment` checks [creation, evidence scope and guest release](verification.md#platform-guest-handoff)
-in 21 synthetic cases. See the
+in 21 synthetic cases. `platformLifecycleAssessment` checks [template approval, retained provenance
+and delegated writes](verification.md#baseline-publication-and-delegated-capacity) in 24 cases.
+See the
 [Foundation handoff](verification.md#foundation-handoff) and
 [intake verification scope](verification.md#current-requirement-coverage).
 
@@ -361,30 +370,36 @@ Register this checkout's `architecture/model/` once in **Add project → Local**
 folder for later changes. This scope keeps native test fixtures outside the project. Open
 **HomelabLogicalArchitecture.sysml → Diagrams** for System Overall.
 
-The [local view helper](../../scripts/skyview/local_views.py) uses the publisher's `VIEW_INPUTS`
-to prepare ignored `.<stem>.views.json` copies beside their native files. Only `.sysml` files
-are tracked in that tree. Run these commands from the repository root in Linux or WSL.
+Git tracks the `.<stem>.views.json` files beside their native sources so SkyView can open
+the saved views directly after checkout. The publisher reads the selections in
+`scripts/skyview/`. The [local view helper](../../scripts/skyview/local_views.py) uses
+`VIEW_INPUTS` to pair each source with its selection. Pull requests check those pairs
+before generating any files.
+
+From the repository root in Linux or WSL, run the helper before editing a selection to
+record the current layout hashes locally. Run it again after editing to refresh unchanged
+copies. Use `--check` at any time to compare the files without writing.
 
 ```bash
 python3 scripts/skyview/local_views.py
 python3 scripts/skyview/local_views.py --check
 ```
 
-The first command prepares or refreshes the copies. The second checks them without writing.
 After a refresh, return focus to SkyView. Preserve drafts before reloading a stale tab.
 Confirm the selected file, its current source and the saved view before reviewing the projection.
 
 - **Source edits.** Saving in the local project writes directly to the checkout. Review
   `git status` and `git diff` in the terminal and keep the usual Git handoff.
-- **Layout edits.** **Save views** writes the ignored copy. The helper refuses to overwrite
-  local changes and identifies both paths. Compare them before refreshing. For System Overall,
+- **Layout edits.** **Save views** writes the tracked file beside the SysML source. The helper
+  refuses to overwrite local changes and identifies both paths. For System Overall,
   compare `architecture/model/.HomelabLogicalArchitecture.views.json` with
   [Homelab.views.json](../../scripts/skyview/Homelab.views.json). Merge accepted edits into the
-  versioned file, preserving other views. Once any local work is safe, restore the adjacent copy
-  from the reconciled file if they still differ. Run the helper and its check again.
+  publication selection, preserving other views. Once any local work is safe, restore the
+  adjacent copy from the reconciled selection if they still differ. Run the helper and its
+  check again. Include both files in the same commit.
 
 [Publish and check](#publish-and-check) after reviewing the native changes and versioned layouts.
-The publisher reads the versioned selections, so an ignored copy alone cannot update the exports.
+Editing only the adjacent layout leaves the exports unchanged and fails the checkout check.
 
 Use the logical intake view in capability references and the realization view in deployment and
 operations. When replacing an earlier figure, compare its reading order, named elements, connections

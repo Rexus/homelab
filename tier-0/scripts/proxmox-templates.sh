@@ -4,11 +4,13 @@ set -euo pipefail
 umask 077
 
 usage() {
-  echo "Usage: bash ${BASH_SOURCE[0]} {init|setup|plan|import|apply|verify|replace-disk} [--env-file PATH] [--platform-file PATH]"
+  echo "Usage: bash ${BASH_SOURCE[0]} {init|setup|plan|import|apply|verify|qualify|withdraw|replace-disk} [--env-file PATH] [--platform-file PATH]"
   echo "import prepares a reviewed adoption plan; apply writes imports and any listed changes."
   echo "replace-disk --template KEY previews the operation, then prompts for execution."
   echo "apply completes fixed-RAM/account policy; verify [--template KEY] checks that policy only, without changes."
   echo "Successful apply refreshes references in the sibling Shared catalog, preserving defaults and older entries."
+  echo "qualify --template KEY --evidence FILE activates a tested revision for new delegated clones."
+  echo "withdraw --template KEY --revision SHA retires an active approval, preserving independent guest history."
   echo "Use --preview for read-only inspection; use --execute with --expected-disk VOLUME and --expected-sha256 SHA in automation."
   echo "Use --env-file .env.local for local credentials; otherwise only exported credentials are used."
   echo "Ansible actions prepare an isolated runtime automatically; TEMPLATE_RUNTIME_MODE=check requires preinstalled tools."
@@ -18,7 +20,7 @@ if [[ $# == 1 && ( "$1" == --help || "$1" == -h ) ]]; then
   usage
   exit 0
 fi
-if [[ $# == 0 || ! "$1" =~ ^(init|setup|plan|import|apply|verify|replace-disk)$ ]]; then
+if [[ $# == 0 || ! "$1" =~ ^(init|setup|plan|import|apply|verify|qualify|withdraw|replace-disk)$ ]]; then
   usage >&2
   echo "Run from Tier 0. Reference: docs/operations/01-hosting/templates/template-lifecycle.md" >&2
   exit 1
@@ -42,6 +44,14 @@ state="${TEMPLATE_STATE_PATH:-$repo_root/.terraform/state/proxmox-templates/terr
 shared_catalog="${TEMPLATE_SHARED_CATALOG_FILE:-$repo_root/../shared/templates/proxmox-catalog.tfvars}"
 plan="$repo_root/.terraform/plans/proxmox-templates.tfplan"
 plan_context="$plan.context"
+registry="$repo_root/.terraform/protection/template-baselines.json"
+baseline=(python3 "$repo_root/scripts/lib/template_baseline.py" "$registry")
+lock_baselines() {
+  mkdir -p "$(dirname "$registry")"
+  exec {baseline_lock}>>"${registry%.json}.lock"
+  flock -n "$baseline_lock" || { echo "Another Tier 0 template or clone operation is running." >&2; exit 1; }
+}
+if [[ "$action" =~ ^(plan|import|apply|qualify|withdraw)$ ]]; then lock_baselines; fi
 if [[ "$action" == plan || "$action" == import ]]; then
   # A failed re-plan must not leave a previous apply target, even if validation or init fails.
   rm -f "$plan" "$plan_context"
@@ -49,9 +59,10 @@ fi
 env_file=""
 platform_file="${TEMPLATE_PLATFORM_FILE:-}"
 template_key="" expected_disk="" expected_sha256="" execute=false preview=false interactive=false
+evidence="" revision=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --env-file|--platform-file|--template|--expected-disk|--expected-sha256)
+    --env-file|--platform-file|--template|--expected-disk|--expected-sha256|--evidence|--revision)
       if [[ $# -lt 2 || -z "$2" || "$2" == --* ]]; then
         echo "Missing path for $1" >&2
         exit 1
@@ -60,6 +71,8 @@ while [[ $# -gt 0 ]]; do
         --env-file) env_file="$2" ;;
         --platform-file) platform_file="$2" ;;
         --template) template_key="$2" ;;
+        --evidence) evidence="$2" ;;
+        --revision) revision="$2" ;;
         --expected-disk) expected_disk="$2" ;;
         --expected-sha256) expected_sha256="$2" ;;
       esac
@@ -70,6 +83,22 @@ while [[ $# -gt 0 ]]; do
     *) usage >&2; exit 1 ;;
   esac
 done
+if [[ "$action" == qualify || "$action" == withdraw ]]; then
+  if [[ ! "$template_key" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]*$ || -n "$env_file$expected_disk$expected_sha256" ||
+        "$execute" == true || "$preview" == true ]]; then
+    usage >&2; exit 1
+  fi
+  if [[ "$action" == qualify && -n "$evidence" && -z "$revision" ]]; then
+    "${baseline[@]}" qualify "$template_key" "$evidence"
+  elif [[ "$action" == withdraw && -n "$revision" && -z "$evidence" ]]; then
+    "${baseline[@]}" withdraw "$template_key" "$revision"
+  else
+    usage >&2; exit 1
+  fi
+  exit 0
+elif [[ -n "$evidence$revision" ]]; then
+  usage >&2; exit 1
+fi
 if [[ "$action" == replace-disk ]]; then
   [[ "$template_key" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]*$ ]] || { echo "Select one catalog key with --template KEY." >&2; exit 1; }
   if [[ "$execute" == true && "$preview" == true ]]; then
@@ -203,7 +232,10 @@ fi
 # Apply uses a saved Terraform plan, but policy refresh reads the current inputs.
 # Keep those inputs and the target backend/endpoint bound to the reviewed plan.
 template_plan_inputs() {
-  local files=("$catalog" "$repo_root/scripts/proxmox-templates.sh") file input
+  local files=("$catalog" "$repo_root/scripts/proxmox-templates.sh" "$repo_root/scripts/lib/template_baseline.py"
+    "$repo_root/scripts/lib/template-catalog.py" "$repo_root/scripts/lib/template-runtime.sh"
+    "$repo_root/ansible/playbooks/maintenance/template-policy.yml"
+    "$repo_root/ansible/roles/proxmox_template_policy/tasks/"*.yml) file input
   [[ -z "$platform_file" ]] || files+=("$platform_file")
   for file in "$terraform_dir/"*.tf "$terraform_dir/"*.tf.json \
     "$terraform_dir/"*.tfvars "$terraform_dir/"*.tfvars.json \
@@ -220,13 +252,18 @@ template_plan_inputs() {
     printf '%s' "${!input:-}" | sha256sum
   done
 }
+reviewed_plan() {
+  printf '%s\n' "$reviewed_inputs"
+  sha256sum -- "$plan"
+  if [[ -e "$registry" || -L "$registry" ]]; then sha256sum -- "$registry"; fi
+}
 if [[ "$action" == apply ]]; then
   if [[ ! -f "$plan_context" ]]; then
     echo "Missing saved template input context. Rerun import/plan with this script, review, then apply." >&2
     exit 1
   fi
   reviewed_inputs="$(template_plan_inputs)"
-  current_context="$(printf '%s\n' "$reviewed_inputs"; sha256sum -- "$plan")"
+  current_context="$(reviewed_plan)"
   if ! printf '%s\n' "$current_context" | cmp -s - "$plan_context"; then
     echo "Template plan inputs, configuration or execution target changed. Rerun import/plan and review before apply." >&2
     exit 1
@@ -288,6 +325,7 @@ if [[ "$action" == apply && -f "$shared_catalog" ]]; then
   }
 fi
 
+if [[ "$action" == replace-disk ]]; then lock_baselines; fi
 mkdir -p "$TF_DATA_DIR" "$(dirname "$state")" "$(dirname "$plan")"
 terraform -chdir="$terraform_dir" init -input=false -lockfile=readonly -reconfigure -backend-config="path=$state"
 terraform -chdir="$terraform_dir" validate
@@ -303,6 +341,9 @@ fi
 if [[ "$action" == replace-disk ]]; then
   disk_inputs="$repo_root/.terraform/plans/template-disk-inputs.json"
   terraform -chdir="$terraform_dir" output -json > "$disk_inputs"
+  if [[ "$preview" != true && ( -e "$registry" || -L "$registry" ) ]]; then
+    "${baseline[@]}" replace "$template_key" "$disk_inputs"
+  fi
   disk_result="$(mktemp "$repo_root/.terraform/plans/template-disk-result.XXXXXX")"
   trap 'rm -f "$disk_result"' EXIT
   result_args="$(python3 -c 'import json, sys; print(json.dumps({"template_disk_result_file": sys.argv[1]}))' "$disk_result")"
@@ -344,7 +385,7 @@ if [[ "$action" == plan || "$action" == import ]]; then
     echo "Template inputs changed while planning. Rerun import/plan and review the new result." >&2
     exit 1
   fi
-  { printf '%s\n' "$reviewed_inputs"; sha256sum -- "$plan"; } > "$plan_context"
+  reviewed_plan > "$plan_context"
   if [[ "$action" == import ]]; then
     echo "Adoption plan only: review imports AND changes. State is not imported until apply."
     echo "Stop on unexpected updates/replacements. Back up existing state before apply."
@@ -352,6 +393,19 @@ if [[ "$action" == plan || "$action" == import ]]; then
   echo "Review the plan above. Apply publishes candidates; test clones before promoting them."
 else
   apply_status=0
+  if [[ "$(template_plan_inputs)" != "$reviewed_inputs" || "$(reviewed_plan)" != "$current_context" ]]; then
+    echo "Template plan or source changed during preflight. Rerun plan and review before apply." >&2
+    exit 1
+  fi
+  plan_hash="$(sha256sum -- "$plan")"
+  suspended='[[],null]'
+  if [[ -e "$registry" || -L "$registry" ]]; then
+    suspended="$(terraform -chdir="$terraform_dir" show -json "$plan" | "${baseline[@]}" suspend)"
+  fi
+  if [[ "$(sha256sum -- "$plan")" != "$plan_hash" ]]; then
+    echo "Saved template plan changed during inspection. Rerun plan and review before apply." >&2
+    exit 1
+  fi
   # Serialize image uploads/imports to bound temporary storage use on the bootstrap host and Proxmox.
   terraform -chdir="$terraform_dir" apply -input=false -lock-timeout=60s -parallelism=1 "$plan" || apply_status=$?
   # A partial apply may already have recorded imports or created resources in state.
@@ -378,9 +432,10 @@ else
   terraform -chdir="$terraform_dir" apply -refresh-only -auto-approve -input=false \
     -lock-timeout=60s "${var_args[@]}"
   echo "Template settings verified: ballooning disabled; CloudInit accounts cleared; media and networking preserved."
+  candidates_file="$repo_root/.terraform/plans/template-candidates.json"
+  terraform -chdir="$terraform_dir" output -json template_candidates > "$candidates_file"
+  candidates_hash="$(sha256sum -- "$candidates_file")"
   if [[ -f "$shared_catalog" ]]; then
-    candidates_file="$repo_root/.terraform/plans/template-candidates.json"
-    terraform -chdir="$terraform_dir" output -json template_candidates > "$candidates_file"
     python3 "$repo_root/scripts/lib/template-catalog.py" "$shared_catalog" "$candidates_file"
   elif [[ -n "${TEMPLATE_SHARED_CATALOG_FILE:-}" ]]; then
     echo "Templates applied, but the configured Shared catalog is missing: $shared_catalog" >&2
@@ -390,6 +445,11 @@ else
     echo "Shared catalog not found; template publication completed without updating consumer references."
     echo "Check out Shared beside Tier 0, then rerun plan/apply to synchronize references."
   fi
+  if [[ "$(template_plan_inputs)" != "$reviewed_inputs" || "$(sha256sum -- "$candidates_file")" != "$candidates_hash" ]]; then
+    echo "Publication inputs or applied candidates changed. Keep state and rerun plan/apply before qualification." >&2
+    exit 1
+  fi
+  "${baseline[@]}" publish "$candidates_file" "${plan_hash%% *}" "$suspended"
   # Publication also works before Shared exists; keep this output independent of its helpers.
   checklist='<prefix>-architecture/deployments.md'
   if [[ "${repo_root##*/}" =~ ^(.+)-tier-0$ ]]; then

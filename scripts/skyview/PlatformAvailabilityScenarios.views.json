@@ -483,6 +483,40 @@
           ]
         }
       ]
+    },
+    {
+      "id": "platform-degradation",
+      "title": "Resilience | Degradation and remaining protection",
+      "owner": ".",
+      "subject": "HL-AVAILABILITY-REFERENCE",
+      "presentation": true,
+      "width": 1406,
+      "height": 730,
+      "compartments": {"documentation": "hide", "attributes": "hide", "ports": "hide"},
+      "boundaries": [
+        {"id": "loss-0", "label": "Tier 2 · Redundant cache service", "kind": "group", "x": 20, "y": 19, "width": 1366, "height": 211},
+        {"id": "loss-1", "label": "Tier 1 · Standalone publication worker", "kind": "group", "x": 20, "y": 252, "width": 1366, "height": 211},
+        {"id": "loss-2", "label": "Tier 0 · Highly available host cluster", "kind": "group", "x": 20, "y": 485, "width": 1366, "height": 211}
+      ],
+      "nodes": [
+        {"element": "HL-VERIFIED-PUBLICATION-GUEST", "x": 50, "y": 301, "width": 314, "height": 118, "labels": [{"text": "One guest with /srv/intake", "x": 16, "y": 72, "size": 15}, {"text": "No alternate publisher", "x": 16, "y": 95, "size": 15}], "parent": "loss-1"},
+        {"element": "HL-CAP-PUBLISHER", "x": 535, "y": 301, "width": 339, "height": 118, "labels": [{"text": "1 → 0 · New publication stops", "x": 16, "y": 72, "size": 15}, {"text": "Check retained stock separately", "x": 16, "y": 95, "size": 15}], "parent": "loss-1"},
+        {"element": "HL-VC-PUBLISHER-RETURN", "x": 1041, "y": 301, "width": 317, "height": 118, "labels": [{"text": "Restore workspace and writer", "x": 16, "y": 72, "size": 15}, {"text": "Publish and reject test inputs", "x": 16, "y": 95, "size": 15}], "parent": "loss-1"},
+        {"element": "HL-PRODUCT-CACHE-EXAMPLE", "x": 50, "y": 68, "width": 314, "height": 118, "labels": [{"text": "cache-1 and cache-2", "x": 16, "y": 72, "size": 15}, {"text": "One VIP, separate hosts", "x": 16, "y": 95, "size": 15}], "parent": "loss-0"},
+        {"element": "HL-CAP-CACHE", "x": 535, "y": 68, "width": 339, "height": 118, "labels": [{"text": "2 → 1 · Test the surviving VIP", "x": 16, "y": 72, "size": 15}, {"text": "No further VM loss margin", "x": 16, "y": 95, "size": 15}], "parent": "loss-0"},
+        {"element": "HL-VC-CACHE-VM-LOSS", "x": 1041, "y": 68, "width": 317, "height": 118, "labels": [{"text": "Cold retrieval and refusal", "x": 16, "y": 72, "size": 15}, {"text": "Recheck both HA members", "x": 16, "y": 95, "size": 15}], "parent": "loss-0"},
+        {"element": "HL-PRODUCT-PROXMOX", "x": 50, "y": 534, "width": 314, "height": 118, "labels": [{"text": "Three physical host domains", "x": 16, "y": 72, "size": 15}, {"text": "One host fails", "x": 16, "y": 95, "size": 15}], "parent": "loss-2"},
+        {"element": "HL-CAP-HOSTS", "x": 535, "y": 534, "width": 339, "height": 118, "labels": [{"text": "3 → 2 · Withdraw HA", "x": 16, "y": 72, "size": 15}, {"text": "Redundant population only", "x": 16, "y": 95, "size": 15}], "parent": "loss-2"},
+        {"element": "HL-VC-THREE-HOST-LOSS", "x": 1041, "y": 534, "width": 317, "height": 118, "labels": [{"text": "Verify quorum and storage", "x": 16, "y": 72, "size": 15}, {"text": "Rejoin and recheck placement", "x": 16, "y": 95, "size": 15}], "parent": "loss-2"}
+      ],
+      "edges": [
+        {"element": "HL-DEG-PUBLISHER", "from": "HL-CAP-PUBLISHER", "to": "HL-VERIFIED-PUBLICATION-GUEST", "points": [[535, 360], [364, 360]], "label": [450, 347], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-DEG-TEST-PUBLISHER", "from": "HL-VC-PUBLISHER-RETURN", "to": "HL-CAP-PUBLISHER", "points": [[1041, 360], [874, 360]], "label": [956, 347], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-DEG-CACHE", "from": "HL-CAP-CACHE", "to": "HL-PRODUCT-CACHE-EXAMPLE", "points": [[535, 127], [364, 127]], "label": [450, 114], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-DEG-TEST-CACHE", "from": "HL-VC-CACHE-VM-LOSS", "to": "HL-CAP-CACHE", "points": [[1041, 127], [874, 127]], "label": [956, 114], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-DEG-HOSTS", "from": "HL-CAP-HOSTS", "to": "HL-PRODUCT-PROXMOX", "points": [[535, 593], [364, 593]], "label": [450, 580], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-DEG-TEST-HOSTS", "from": "HL-VC-THREE-HOST-LOSS", "to": "HL-CAP-HOSTS", "points": [[1041, 593], [874, 593]], "label": [956, 580], "routeMoved": true, "labelMoved": true}
+      ]
     }
   ]
 }

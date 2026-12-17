@@ -1,0 +1,444 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "gitlab-standalone-vm",
+      "title": "Standalone GitLab VM | Service and live data",
+      "owner": ".",
+      "subject": "HL-GITLAB-VM-REFERENCE",
+      "presentation": true,
+      "width": 1570,
+      "height": 810,
+      "nodes": [
+        {
+          "element": "HL-GITLAB-VM-CLIENTS",
+          "x": 25,
+          "y": 166,
+          "width": 205,
+          "height": 132
+        },
+        {
+          "element": "HL-GITLAB-VM-OPTION",
+          "x": 25,
+          "y": 590,
+          "width": 258,
+          "height": 76
+        },
+        {
+          "element": "HL-GITLAB-VM-GUEST",
+          "x": 333,
+          "y": 38,
+          "width": 827,
+          "height": 609
+        },
+        {
+          "element": "HL-GITLAB-VM-OS",
+          "x": 350,
+          "y": 91,
+          "width": 792,
+          "height": 333,
+          "parent": "HL-GITLAB-VM-GUEST"
+        },
+        {
+          "element": "HL-GITLAB-VM-PODMAN",
+          "x": 370,
+          "y": 150,
+          "width": 247,
+          "height": 215,
+          "parent": "HL-GITLAB-VM-OS"
+        },
+        {
+          "element": "HL-GITLAB-VM-SERVICE",
+          "x": 386,
+          "y": 206,
+          "width": 215,
+          "height": 91,
+          "parent": "HL-GITLAB-VM-PODMAN"
+        },
+        {
+          "element": "HL-GITLAB-VM-FILES",
+          "x": 737,
+          "y": 150,
+          "width": 388,
+          "height": 232,
+          "parent": "HL-GITLAB-VM-OS"
+        },
+        {
+          "element": "HL-GITLAB-VM-CONFIG",
+          "x": 758,
+          "y": 207,
+          "width": 345,
+          "height": 43,
+          "parent": "HL-GITLAB-VM-FILES"
+        },
+        {
+          "element": "HL-GITLAB-VM-DATA",
+          "x": 758,
+          "y": 264,
+          "width": 345,
+          "height": 43,
+          "parent": "HL-GITLAB-VM-FILES"
+        },
+        {
+          "element": "HL-GITLAB-VM-LOGS",
+          "x": 758,
+          "y": 320,
+          "width": 345,
+          "height": 43,
+          "parent": "HL-GITLAB-VM-FILES"
+        },
+        {
+          "element": "HL-GITLAB-VM-BOOT-DISK",
+          "x": 371,
+          "y": 490,
+          "width": 255,
+          "height": 75,
+          "parent": "HL-GITLAB-VM-GUEST"
+        },
+        {
+          "element": "HL-GITLAB-VM-DATA-DISK",
+          "x": 738,
+          "y": 490,
+          "width": 328,
+          "height": 75,
+          "parent": "HL-GITLAB-VM-GUEST"
+        },
+        {
+          "element": "HL-GITLAB-VM-NIC",
+          "x": 858,
+          "y": 583,
+          "width": 258,
+          "height": 52,
+          "parent": "HL-GITLAB-VM-GUEST"
+        },
+        {
+          "element": "HL-GITLAB-VM-HOSTING",
+          "x": 1234,
+          "y": 69,
+          "width": 308,
+          "height": 83
+        },
+        {
+          "element": "HL-GITLAB-VM-IMAGE",
+          "x": 25,
+          "y": 383,
+          "width": 260,
+          "height": 74
+        },
+        {
+          "element": "HL-GITLAB-VM-TEMPLATE",
+          "x": 1234,
+          "y": 189,
+          "width": 308,
+          "height": 76
+        },
+        {
+          "element": "HL-GITLAB-VM-IDENTITY",
+          "x": 1234,
+          "y": 314,
+          "width": 308,
+          "height": 75
+        },
+        {
+          "element": "HL-GITLAB-VM-DISK-PROVIDER",
+          "x": 1234,
+          "y": 491,
+          "width": 308,
+          "height": 75
+        },
+        {
+          "element": "HL-GITLAB-VM-NETWORK",
+          "x": 1234,
+          "y": 585,
+          "width": 308,
+          "height": 72
+        },
+        {
+          "element": "HL-GITLAB-VM-SDN",
+          "x": 1234,
+          "y": 720,
+          "width": 308,
+          "height": 73
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-GITLAB-VM-CLIENT-HTTPS",
+          "from": "HL-GITLAB-VM-CLIENTS",
+          "to": "HL-GITLAB-VM-GUEST",
+          "points": [
+            [
+              230,
+              199
+            ],
+            [
+              333,
+              199
+            ]
+          ],
+          "label": [
+            281,
+            184
+          ]
+        },
+        {
+          "element": "HL-GITLAB-VM-CLIENT-SSH",
+          "from": "HL-GITLAB-VM-CLIENTS",
+          "to": "HL-GITLAB-VM-GUEST",
+          "points": [
+            [
+              230,
+              265
+            ],
+            [
+              333,
+              265
+            ]
+          ],
+          "label": [
+            281,
+            249
+          ]
+        },
+        {
+          "element": "HL-GITLAB-VM-REALIZES-OPTION",
+          "from": "HL-GITLAB-VM-OPTION",
+          "to": "HL-GITLAB-VM-SERVICE",
+          "points": [
+            [
+              283,
+              627
+            ],
+            [
+              320,
+              627
+            ],
+            [
+              320,
+              333
+            ],
+            [
+              653,
+              333
+            ],
+            [
+              653,
+              275
+            ],
+            [
+              601,
+              275
+            ]
+          ],
+          "label": [
+            493,
+            318
+          ]
+        },
+        {
+          "element": "HL-GITLAB-VM-IMAGE-INPUT",
+          "from": "HL-GITLAB-VM-SERVICE",
+          "to": "HL-GITLAB-VM-IMAGE",
+          "points": [
+            [
+              386,
+              285
+            ],
+            [
+              310,
+              285
+            ],
+            [
+              310,
+              420
+            ],
+            [
+              285,
+              420
+            ]
+          ],
+          "label": [
+            164,
+            366
+          ]
+        },
+        {
+          "element": "HL-GITLAB-VM-MOUNTS",
+          "from": "HL-GITLAB-VM-SERVICE",
+          "to": "HL-GITLAB-VM-FILES",
+          "points": [
+            [
+              601,
+              252
+            ],
+            [
+              737,
+              252
+            ]
+          ],
+          "label": [
+            671,
+            234
+          ]
+        },
+        {
+          "element": "HL-GITLAB-VM-OS-ORIGIN",
+          "from": "HL-GITLAB-VM-OS",
+          "to": "HL-GITLAB-VM-TEMPLATE",
+          "points": [
+            [
+              1142,
+              225
+            ],
+            [
+              1234,
+              225
+            ]
+          ],
+          "label": [
+            1385,
+            173
+          ]
+        },
+        {
+          "element": "HL-GITLAB-VM-PROVIDER",
+          "from": "HL-GITLAB-VM-GUEST",
+          "to": "HL-GITLAB-VM-HOSTING",
+          "points": [
+            [
+              1160,
+              110
+            ],
+            [
+              1234,
+              110
+            ]
+          ],
+          "label": [
+            1347,
+            45
+          ]
+        },
+        {
+          "element": "HL-GITLAB-VM-SSO",
+          "from": "HL-GITLAB-VM-SERVICE",
+          "to": "HL-GITLAB-VM-IDENTITY",
+          "points": [
+            [
+              500,
+              206
+            ],
+            [
+              500,
+              132
+            ],
+            [
+              1184,
+              132
+            ],
+            [
+              1184,
+              353
+            ],
+            [
+              1234,
+              353
+            ]
+          ],
+          "label": [
+            901,
+            120
+          ]
+        },
+        {
+          "element": "HL-GITLAB-VM-BOOT-BACKING",
+          "from": "HL-GITLAB-VM-BOOT-DISK",
+          "to": "HL-GITLAB-VM-DISK-PROVIDER",
+          "points": [
+            [
+              554,
+              490
+            ],
+            [
+              554,
+              450
+            ],
+            [
+              1196,
+              450
+            ],
+            [
+              1196,
+              508
+            ],
+            [
+              1234,
+              508
+            ]
+          ],
+          "label": [
+            839,
+            434
+          ]
+        },
+        {
+          "element": "HL-GITLAB-VM-DATA-BACKING",
+          "from": "HL-GITLAB-VM-DATA-DISK",
+          "to": "HL-GITLAB-VM-DISK-PROVIDER",
+          "points": [
+            [
+              1066,
+              525
+            ],
+            [
+              1234,
+              525
+            ]
+          ],
+          "label": [
+            1270,
+            467
+          ]
+        },
+        {
+          "element": "HL-GITLAB-VM-NIC-ATTACHMENT",
+          "from": "HL-GITLAB-VM-GUEST",
+          "to": "HL-GITLAB-VM-NETWORK",
+          "points": [
+            [
+              1160,
+              616
+            ],
+            [
+              1234,
+              616
+            ]
+          ],
+          "label": [
+            1387,
+            674
+          ]
+        },
+        {
+          "element": "HL-GITLAB-VM-SDN-BINDING",
+          "from": "HL-GITLAB-VM-NETWORK",
+          "to": "HL-GITLAB-VM-SDN",
+          "points": [
+            [
+              1386,
+              657
+            ],
+            [
+              1386,
+              720
+            ]
+          ],
+          "label": [
+            1465,
+            701
+          ]
+        }
+      ]
+    }
+  ]
+}

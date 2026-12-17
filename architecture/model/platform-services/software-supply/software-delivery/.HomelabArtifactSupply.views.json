@@ -1,0 +1,240 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "approved-artifact-delivery",
+      "title": "Software Delivery | Approval and exact OCI pull",
+      "owner": ".",
+      "subject": "HL-ARTIFACT-DELIVERY-CONTEXT",
+      "presentation": true,
+      "width": 1410,
+      "height": 627,
+      "boundaries": [
+        {
+          "id": "target-authority",
+          "label": "Target-owned release and reconciliation",
+          "kind": "group",
+          "x": 32,
+          "y": 352,
+          "width": 850,
+          "height": 224
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-ARTIFACT-DELIVERY-BUILD",
+          "x": 61,
+          "y": 110,
+          "width": 280,
+          "height": 125
+        },
+        {
+          "element": "HL-ARTIFACT-DELIVERY-REGISTRY",
+          "x": 1040,
+          "y": 110,
+          "width": 316,
+          "height": 125
+        },
+        {
+          "element": "HL-ARTIFACT-DELIVERY-RELEASE",
+          "x": 61,
+          "y": 414,
+          "width": 280,
+          "height": 125,
+          "parent": "target-authority"
+        },
+        {
+          "element": "HL-ARTIFACT-DELIVERY-RECONCILER",
+          "x": 543,
+          "y": 414,
+          "width": 309,
+          "height": 125,
+          "parent": "target-authority"
+        },
+        {
+          "element": "HL-ARTIFACT-DELIVERY-CONSUMER",
+          "x": 1040,
+          "y": 414,
+          "width": 316,
+          "height": 125
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-ARTIFACT-DELIVERY-CANDIDATE",
+          "from": "HL-ARTIFACT-DELIVERY-BUILD",
+          "to": "HL-ARTIFACT-DELIVERY-REGISTRY",
+          "points": [
+            [
+              341,
+              173
+            ],
+            [
+              1040,
+              173
+            ]
+          ],
+          "label": [
+            690,
+            146
+          ]
+        },
+        {
+          "element": "HL-ARTIFACT-DELIVERY-PULL",
+          "from": "HL-ARTIFACT-DELIVERY-CONSUMER",
+          "to": "HL-ARTIFACT-DELIVERY-REGISTRY",
+          "points": [
+            [
+              1197,
+              414
+            ],
+            [
+              1197,
+              235
+            ]
+          ],
+          "label": [
+            1180,
+            329
+          ]
+        },
+        {
+          "element": "HL-ARTIFACT-DELIVERY-SELECTION",
+          "from": "HL-ARTIFACT-DELIVERY-CONSUMER",
+          "to": "HL-ARTIFACT-DELIVERY-RECONCILER",
+          "points": [
+            [
+              1040,
+              475
+            ],
+            [
+              852,
+              475
+            ]
+          ],
+          "label": [
+            948,
+            451
+          ]
+        },
+        {
+          "element": "HL-ARTIFACT-DELIVERY-AUTHORITY",
+          "from": "HL-ARTIFACT-DELIVERY-RECONCILER",
+          "to": "HL-ARTIFACT-DELIVERY-RELEASE",
+          "points": [
+            [
+              543,
+              478
+            ],
+            [
+              341,
+              478
+            ]
+          ],
+          "label": [
+            445,
+            452
+          ]
+        }
+      ]
+    },
+    {
+      "id": "registry-publication-retrieval",
+      "title": "Software Delivery | Registry publication and retrieval",
+      "owner": ".",
+      "subject": "HL-ARTIFACT-DELIVERY-CONTEXT",
+      "presentation": true,
+      "width": 920,
+      "height": 282,
+      "compartments": {
+        "documentation": "hide",
+        "attributes": "hide",
+        "ports": "hide"
+      },
+      "boundaries": [
+        {
+          "id": "authorized-clients",
+          "label": "Authorized clients",
+          "kind": "group",
+          "x": 26,
+          "y": 53,
+          "width": 304,
+          "height": 202
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-ARTIFACT-DELIVERY-BUILD",
+          "x": 43,
+          "y": 94,
+          "width": 269,
+          "height": 55,
+          "parent": "authorized-clients"
+        },
+        {
+          "element": "HL-ARTIFACT-DELIVERY-CONSUMER",
+          "x": 43,
+          "y": 181,
+          "width": 269,
+          "height": 55,
+          "parent": "authorized-clients"
+        },
+        {
+          "element": "HL-ARTIFACT-DELIVERY-REGISTRY",
+          "x": 669,
+          "y": 105,
+          "width": 225,
+          "height": 121,
+          "labels": [
+            {
+              "x": 12,
+              "y": 72,
+              "text": "Approved versions"
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-ARTIFACT-DELIVERY-CANDIDATE",
+          "from": "HL-ARTIFACT-DELIVERY-BUILD",
+          "to": "HL-ARTIFACT-DELIVERY-REGISTRY",
+          "points": [
+            [
+              312,
+              122
+            ],
+            [
+              669,
+              122
+            ]
+          ],
+          "label": [
+            490,
+            101
+          ]
+        },
+        {
+          "element": "HL-ARTIFACT-DELIVERY-PULL",
+          "from": "HL-ARTIFACT-DELIVERY-CONSUMER",
+          "to": "HL-ARTIFACT-DELIVERY-REGISTRY",
+          "points": [
+            [
+              312,
+              209
+            ],
+            [
+              669,
+              209
+            ]
+          ],
+          "label": [
+            490,
+            179
+          ],
+          "caption": "Pull approved version"
+        }
+      ]
+    }
+  ]
+}

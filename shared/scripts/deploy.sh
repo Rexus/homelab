@@ -10,6 +10,11 @@ Usage:
 
 Available setups are listed in the current tier's .deployment-setups file.
 Each setup owns a Terraform root, inventory inputs and Ansible recipe in that tier.
+For cache and intake, plan and apply require the reviewed selection in
+.terraform/protection/<setup>/<environment>/selection.json (default environment prod).
+Deployment also requires independent provider and guest evidence in guests.json
+beside the applied receipt. Resume with --ansible-only after direct provisioning
+or repeat the same --plan-file invocation to resume its configuration.
 
 Options:
   --env NAME        Use ansible/group_vars/all.NAME.yml, matching setup vars,
@@ -217,6 +222,22 @@ if [[ -n "$playbook_override" && "$ansible_only" != true ]]; then
   exit 1
 fi
 
+# The public cache playbook imports outbound-cache.yml. Resolve that alias before
+# deciding whether an override can use this setup's handoff or skip commissioning.
+recipe_owner=""
+case "$playbook_override" in
+  deployment/outbound-cache.yml|maintenance/cache.yml) recipe_owner=cache ;;
+  deployment/intake.yml|maintenance/intake.yml) recipe_owner=intake ;;
+esac
+if [[ -n "$recipe_owner" || ( "$playbook_override" == deployment/* \
+      && ( "$setup_name" == cache || "$setup_name" == intake ) ) ]]; then
+  if [[ "$recipe_owner" != "$setup_name" \
+        || ( "$recipe" == maintenance && "$playbook_override" == deployment/* ) ]]; then
+    echo "Select the owning cache or intake setup and the matching recipe for $playbook_override." >&2
+    exit 1
+  fi
+fi
+
 if [[ "$plan_only" == true && "$ansible_only" == true ]]; then
   echo "--plan-only and --ansible-only cannot be used together." >&2
   exit 1
@@ -242,21 +263,46 @@ source "$automation_root/scripts/lib/deployment-record.sh"
 source "$automation_root/scripts/lib/provider-environment.sh"
 require_owned_setup "$setup_name"
 require_current_terraform_layout "$setup_name"
+
+protection_dir=""
+if [[ ( "$setup_name" == cache || "$setup_name" == intake ) \
+      && "$recipe" == deployment && "$playbook_override" != maintenance/* ]]; then
+  protection_dir="$repo_root/.terraform/protection/$setup_name/$deployment_env"
+  if [[ "$(realpath -m -- "$protection_dir")" != "$protection_dir" ]]; then
+    echo "The protection directory must be local to this tier: $protection_dir" >&2
+    exit 1
+  fi
+  # Serialize this local workspace from plan/checkpoint handling through Ansible.
+  # Otherwise two retries could both accept the same independent observations.
+  if [[ -d "$protection_dir" ]]; then
+    exec {protection_lock}< "$protection_dir"
+    if ! flock -n "$protection_lock"; then
+      echo "Cannot lock $setup_name ($deployment_env). Wait for any other deployment to finish, then retry." >&2
+      exit 1
+    fi
+  fi
+fi
+readonly protection_dir
+
 if [[ -n "$saved_plan" ]]; then
   if [[ "$destroy" == true || "$ansible_only" == true ]]; then
     echo "--plan-file cannot be combined with --destroy or --ansible-only." >&2
     exit 1
   fi
   [[ "$saved_plan" == /* ]] || saved_plan="$repo_root/$saved_plan"
+  if [[ -L "$saved_plan" ]]; then
+    echo "--plan-file cannot be a symbolic link." >&2
+    exit 1
+  fi
   saved_plan="$(realpath -m -- "$saved_plan")"
   if [[ "$saved_plan" != "$repo_root/.terraform/plans/"* || "$saved_plan" != *.tfplan ]]; then
     echo "--plan-file must be a .tfplan inside this tier's .terraform/plans/ directory." >&2
     exit 1
   fi
   if [[ "$plan_only" == true ]]; then
-    rm -f -- "$saved_plan" "$saved_plan.context" "$saved_plan.applied.context"
+    rm -f -- "$saved_plan" "$saved_plan.context" "$saved_plan.applied.context" "$saved_plan.capacity.json"
     mkdir -p -- "$(dirname "$saved_plan")"
-  elif [[ ( ! -f "$saved_plan" && ! -f "$saved_plan.applied.context" ) || -L "$saved_plan" ]]; then
+  elif [[ ! -f "$saved_plan" && ! -f "$saved_plan.applied.context" ]]; then
     echo "No saved plan. Plan and review this exact deployment first." >&2
     exit 1
   fi
@@ -420,6 +466,9 @@ run_control_node_precheck() {
   for vars_file in "${resolved_ansible_vars_paths[@]}"; do
     precheck_args+=(-e "@$vars_file")
   done
+  if [[ -n "${HOMELAB_DELEGATED_REQUEST:-}" ]]; then
+    precheck_args+=(-e control_node_collections_mode=check)
+  fi
   echo "==> Running deployment control-node precheck"
   (
     cd "$ansible_dir"
@@ -457,6 +506,132 @@ reset_known_host_entries() {
   ansible-playbook "${reset_args[@]}" "$automation_root/ansible/playbooks/reset-known-hosts.yml"
 }
 
+check_capacity_plan() {
+  local plan="$1" report="$2"
+  # Never persist raw show JSON. pipefail also rejects a failing producer that emitted valid JSON.
+  if ! terraform show -json "$plan" | python3 "$automation_root/scripts/check_capacity.py" plan \
+    --selection "$selection_file" --setup "$setup_name" --environment "$deployment_env" \
+    --plan-file "$plan" --output "$report"; then
+    echo "Terraform show or the capacity check failed. Refusing this plan." >&2
+    return 1
+  fi
+  [[ -s "$report" && ! -L "$report" ]]
+}
+
+retire_guest_handoff() {
+  local release="$protection_dir/handoff.json" previous="$protection_dir/previous-handoff.json"
+  if [[ -L "$release" || -L "$previous" || ( -e "$release" && ! -f "$release" ) \
+      || ( -e "$previous" && ! -f "$previous" ) ]]; then
+    echo "Guest handoff records must be regular files in $protection_dir." >&2
+    exit 1
+  fi
+  # A failed retry must not erase the last release time or authorize reuse of its observations.
+  if [[ -f "$release" ]]; then
+    mv -fT -- "$release" "$previous"
+  fi
+}
+
+retire_capacity_receipt() {
+  # A failed apply/destroy can still change resources. Keep the prior receipt as history only.
+  if [[ -n "$protection_dir" ]]; then
+    retire_guest_handoff
+    if [[ -f "$protection_dir/applied.json" ]]; then
+      mv -fT -- "$protection_dir/applied.json" "$protection_dir/previous-applied.json"
+    fi
+  fi
+}
+
+apply_checked_plan() {
+  local plan="$1" report="$2"
+  if [[ "${plan##*/}" == delegated-* || -n "${HOMELAB_DELEGATED_REQUEST:-}" ]]; then
+    # Reserved plans can be consumed only through the Tier 0 runner, under both locks.
+    [[ -n "${HOMELAB_DELEGATED_REQUEST:-}" && "$terraform_only" == true ]] || return 1
+    python3 -I "${repo_root%tier-*}tier-0/scripts/delegated-capacity.py" verify \
+      --setup "$setup_name" --environment "$deployment_env" --plan "$plan" || return 1
+  fi
+  retire_capacity_receipt
+  terraform apply -input=false -lock-timeout=60s "$plan"
+  # Never reapply on a retry after the provider succeeded, even if a later handoff fails.
+  if [[ -n "$saved_plan" ]]; then
+    mv -- "$saved_plan.context" "$saved_plan.applied.context"
+    rm -f -- "$saved_plan"
+  fi
+  if [[ -n "$selection_file" ]]; then
+    python3 "$automation_root/scripts/check_capacity.py" applied \
+      --report "$report" --output "$protection_dir/applied.json"
+  fi
+}
+
+apply_reviewed_plan() {
+  local context_path="$saved_plan.context" report=""
+  if [[ -f "$saved_plan.applied.context" ]]; then
+    context_path="$saved_plan.applied.context"
+  fi
+  if [[ -n "$selection_file" && ( ! -f "$context_path" || -L "$context_path" \
+      || ! -f "$saved_plan.capacity.json" || -L "$saved_plan.capacity.json" ) ]]; then
+    echo "A local saved plan context and capacity review are required. Review a new plan." >&2
+    exit 1
+  fi
+  if ! saved_plan_context | cmp -s - "$context_path"; then
+    echo "Saved plan context does not match this setup, environment, state, configuration or Shared code." >&2
+    exit 1
+  fi
+  if [[ "$context_path" == "$saved_plan.applied.context" ]]; then
+    if [[ -n "$selection_file" ]]; then
+      python3 "$automation_root/scripts/check_capacity.py" applied \
+        --report "$saved_plan.capacity.json" --check "$protection_dir/applied.json"
+    fi
+    echo "==> Infrastructure already applied; retrying the approved configuration only"
+    return
+  fi
+  if [[ -n "$selection_file" ]]; then
+    report="$review_dir/rechecked.json"
+    check_capacity_plan "$saved_plan" "$report"
+    if ! cmp -s "$saved_plan.capacity.json" "$report"; then
+      echo "Saved plan bytes or capacity differ from the approved review. Review a new plan." >&2
+      exit 1
+    fi
+  fi
+  apply_checked_plan "$saved_plan" "$report"
+}
+
+prepare_reviewed_plan() {
+  local plan="${saved_plan:-$review_dir/deployment.tfplan}" approval
+  if ! terraform plan -input=false -lock-timeout=60s -out="$plan" "$@"; then
+    rm -f -- "$plan"
+    exit 1
+  fi
+  if [[ -n "$selection_file" ]] && ! check_capacity_plan "$plan" "$plan.capacity.json"; then
+    rm -f -- "$plan" "$plan.capacity.json"
+    exit 1
+  fi
+  if [[ -n "$saved_plan" ]]; then
+    if ! saved_plan_context > "$saved_plan.context"; then
+      rm -f -- "$saved_plan" "$saved_plan.context" "$saved_plan.capacity.json"
+      exit 1
+    fi
+    return
+  fi
+  if [[ "$plan_only" == true ]]; then
+    return
+  fi
+
+  # Terraform applies a saved binary without prompting. Confirm the checked temporary one here.
+  if [[ "$auto_approve" != true ]]; then
+    sha256sum -- "$plan" "$selection_file" "$plan.capacity.json" > "$review_dir/review.sha256"
+    printf 'Apply the checked %s plan for %s? Type yes to proceed: ' "$setup_name" "$deployment_env"
+    if ! IFS= read -r approval || [[ "$approval" != yes ]]; then
+      echo "Apply cancelled." >&2
+      exit 1
+    fi
+    if ! sha256sum --check --status "$review_dir/review.sha256"; then
+      echo "Plan or selection changed during confirmation. Review a new plan." >&2
+      exit 1
+    fi
+  fi
+  apply_checked_plan "$plan" "$plan.capacity.json"
+}
+
 run_terraform() {
   echo "==> Running Terraform for $setup_name"
   (
@@ -473,23 +648,19 @@ run_terraform() {
       rm -rf "$TF_DATA_DIR/modules"
     fi
     terraform init -input=false -reconfigure -backend-config="path=$terraform_state_path"
+    if [[ -n "${HOMELAB_DELEGATED_REQUEST:-}" ]]; then
+      local workspace
+      workspace="$(terraform workspace show)" || exit 1
+      [[ "$workspace" == default ]] || exit 1
+    fi
+
+    if [[ -n "$selection_file" ]]; then
+      review_dir="$(mktemp -d "$protection_dir/.review.XXXXXXXX")"
+      trap 'rm -rf -- "$review_dir"' EXIT
+    fi
 
     if [[ -n "$saved_plan" && "$plan_only" != true ]]; then
-      context_path="$saved_plan.context"
-      if [[ -f "$saved_plan.applied.context" ]]; then
-        context_path="$saved_plan.applied.context"
-      fi
-      if ! cmp -s <(saved_plan_context) "$context_path"; then
-        echo "Saved plan context does not match this setup, environment, state, configuration or Shared code." >&2
-        exit 1
-      fi
-      if [[ "$context_path" == "$saved_plan.applied.context" ]]; then
-        echo "==> Infrastructure already applied; retrying the approved configuration only"
-        exit 0
-      fi
-      terraform apply -input=false -lock-timeout=60s "$saved_plan"
-      mv -- "$saved_plan.context" "$saved_plan.applied.context"
-      rm -f -- "$saved_plan"
+      apply_reviewed_plan
       exit 0
     fi
 
@@ -535,6 +706,9 @@ run_terraform() {
     terraform_args+=("-var=ansible_group_vars_paths=$terraform_group_vars_arg")
 
     if [[ "$destroy" == true ]]; then
+      if [[ "$plan_only" != true ]]; then
+        retire_capacity_receipt
+      fi
       if [[ "$plan_only" == true ]]; then
         terraform plan -destroy "${terraform_args[@]}"
       elif [[ "$auto_approve" == true ]]; then
@@ -546,21 +720,15 @@ run_terraform() {
       exit 0
     fi
 
-    if [[ "$plan_only" == true ]]; then
-      if [[ -n "$saved_plan" ]]; then
-        if ! terraform plan -input=false -lock-timeout=60s -out="$saved_plan" "${terraform_args[@]}"; then
-          rm -f -- "$saved_plan" "$saved_plan.context"
-          exit 1
-        fi
-        saved_plan_context > "$saved_plan.context"
-      else
-        terraform plan "${terraform_args[@]}"
-      fi
+    if [[ -n "$saved_plan" || -n "$selection_file" ]]; then
+      prepare_reviewed_plan "${terraform_args[@]}"
       exit 0
     fi
 
-    # Apply already plans and asks for approval; a separate preview is opt-in.
-    if [[ "$auto_approve" == true ]]; then
+    # Other setups retain Terraform's own planning and approval.
+    if [[ "$plan_only" == true ]]; then
+      terraform plan "${terraform_args[@]}"
+    elif [[ "$auto_approve" == true ]]; then
       terraform apply -input=false -auto-approve "${terraform_args[@]}"
     else
       terraform apply "${terraform_args[@]}"
@@ -569,10 +737,37 @@ run_terraform() {
 }
 
 saved_plan_context() {
+  local -a inputs=("${required_files[@]}" "$env_file_path")
+  if [[ -n "$selection_file" ]]; then
+    # The report includes the binary plan digest and survives deletion of a consumed plan.
+    inputs+=("$selection_file" "$saved_plan.capacity.json")
+  fi
   python3 "$automation_root/scripts/saved-plan-context.py" \
     --repo "$repo_root" --shared "$automation_root" --setup "$setup_name" \
     --environment "$deployment_env" --state "$terraform_state_path" \
-    "${required_files[@]}" "$env_file_path"
+    "${inputs[@]}"
+}
+
+require_guest_handoff() {
+  local input vars_file release="$protection_dir/handoff.json"
+  local -a inputs=(--selection "$protection_dir/selection.json" --receipt "$protection_dir/applied.json"
+                   --evidence "$protection_dir/guests.json" --setup "$setup_name" --environment "$deployment_env"
+                   --inventory "$inventory_path" --output "$release")
+  for input in selection.json applied.json guests.json; do
+    if [[ ! -f "$protection_dir/$input" || -L "$protection_dir/$input" ]]; then
+      echo "Missing or unsafe guest handoff input: $protection_dir/$input" >&2
+      return 1
+    fi
+  done
+  if [[ -f "$protection_dir/previous-handoff.json" ]]; then
+    inputs+=(--previous "$protection_dir/previous-handoff.json")
+  fi
+  for vars_file in "${resolved_ansible_vars_paths[@]}"; do
+    inputs+=(--vars "$vars_file")
+  done
+  # Resolve hosts in the same Ansible working directory and with the same overrides as installation.
+  (cd "$ansible_dir" && python3 "$automation_root/scripts/check_guest_handoff.py" "${inputs[@]}") || return 1
+  [[ -f "$release" && ! -L "$release" && -s "$release" ]]
 }
 
 run_ansible_playbooks() {
@@ -596,7 +791,31 @@ if ! command -v ansible-playbook >/dev/null 2>&1; then
 fi
 
 check_required_files
+readonly saved_plan
 load_env_file
+selection_file=""
+if [[ -n "$protection_dir" ]]; then
+  if [[ "$plan_only" == false && "$terraform_only" == false && "$destroy" == false ]]; then
+    retire_guest_handoff
+  fi
+  if [[ "$ansible_only" == false && -L "$protection_dir/applied.json" ]]; then
+    echo "The applied receipt must not be a symbolic link." >&2
+    exit 1
+  fi
+  if [[ "$ansible_only" == false && "$destroy" == false ]]; then
+    selection_file="$protection_dir/selection.json"
+    if [[ ! -f "$selection_file" || -L "$selection_file" ]]; then
+      echo "Provide a reviewed, tier-local selection at $selection_file before planning or applying." >&2
+      exit 1
+    fi
+    for key in "${!TF_CLI_ARGS@}"; do
+      if [[ -n "${!key}" ]]; then
+        echo "Unset $key. Protected capacity requires a complete, refreshed plan." >&2
+        exit 1
+      fi
+    done
+  fi
+fi
 if [[ "$ansible_only" == false ]]; then
   # Keep this small guard aligned with Kubernetes and standalone template publication.
   for tls_option in PROXMOX_VE_INSECURE PM_VE_INSECURE; do
@@ -632,6 +851,17 @@ fi
 
 if [[ "$destroy" == true ]]; then
   exit 0
+fi
+
+if [[ -n "$protection_dir" ]] && ! require_guest_handoff; then
+  echo "Guest configuration held for $setup_name ($deployment_env). Check the selection and applied receipt." >&2
+  echo "Record fresh Proxmox and guest observations in $protection_dir/guests.json." >&2
+  if [[ -n "$saved_plan" ]]; then
+    echo "Resume with the same --plan-file invocation. The applied checkpoint prevents reapplying Terraform." >&2
+  else
+    echo "After a successful apply, resume with --ansible-only and the same environment, inventory and variables." >&2
+  fi
+  exit 1
 fi
 
 reset_known_host_entries

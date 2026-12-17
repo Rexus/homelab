@@ -1,0 +1,71 @@
+---
+- name: Require the complete protected membership and reviewed plan identifiers
+  ansible.builtin.assert:
+    that:
+      - request is mapping
+      - request.keys() | difference(['members', 'hosts', 'planSHA256', 'bindingSHA256']) | length == 0
+      - request.planSHA256 is string and request.planSHA256 is match('^[a-f0-9]{64}\Z')
+      - request.bindingSHA256 is string and request.bindingSHA256 is match('^[a-f0-9]{64}\Z')
+      - request.members is mapping
+      - request.members.keys() | symmetric_difference(proxmox_ha_rules[proxmox_ha_group.key].resources) | length == 0
+      - request.members.values() | unique | length == request.members | length
+      - request.hosts is sequence and request.hosts is not string and request.hosts is not mapping
+      - request.hosts | length >= request.members | length
+    fail_msg: >-
+      Rule {{ proxmox_ha_group.key }} needs the reviewed plan and binding digests, the exact member
+      keys with distinct VMIDs and sufficient independent hosts.
+
+- name: Require independent Tier 0 approval for this protected change
+  ansible.builtin.assert:
+    that:
+      - approval is mapping
+      - approval.keys() | difference(['requestPermitted', 'writerAuthorized', 'planSHA256', 'bindingSHA256']) | length == 0
+      - approval.requestPermitted is true
+      - approval.writerAuthorized is true
+      - approval.planSHA256 == request.planSHA256
+      - approval.bindingSHA256 == request.bindingSHA256
+    fail_msg: "Tier 0 must authorize the reviewed plan and binding for {{ proxmox_ha_group.key }}."
+  when: not ansible_check_mode or proxmox_ha_authorizations | length > 0
+
+- name: Require started HA requests for the exact planned VMIDs
+  ansible.builtin.assert:
+    that:
+      - item.value is integer and item.value is not boolean and 100 <= item.value <= 999999999
+      - proxmox_ha_resources[item.key].vmid | default(item.value) == item.value
+      - proxmox_ha_resources[item.key].hastate | default('started') == 'started'
+    fail_msg: "Protected member {{ item.key }} requires its planned VMID and requested state started."
+  loop: "{{ request.members | dict2items }}"
+  loop_control:
+    label: "{{ item.key }}"
+
+- name: Require a site identity for each eligible node
+  ansible.builtin.assert:
+    that:
+      - item is mapping
+      - item.keys() | difference(['nodeName', 'physicalHostId']) | length == 0
+      - item.nodeName is string and item.nodeName is match('^[A-Za-z0-9][A-Za-z0-9.-]*\Z')
+      - item.physicalHostId is string and item.physicalHostId | trim | length > 0
+      - item.physicalHostId | trim == item.physicalHostId
+    fail_msg: "Provide nodeName and physicalHostId for every host in {{ proxmox_ha_group.key }}."
+  loop: "{{ request.hosts }}"
+  loop_control:
+    label: "{{ item.nodeName | default('unknown') }}"
+
+- name: Require distinct node and physical host identities
+  ansible.builtin.assert:
+    that:
+      - request.hosts | map(attribute='nodeName') | unique | length == request.hosts | length
+      - request.hosts | map(attribute='physicalHostId') | unique | length == request.hosts | length
+    fail_msg: "Repeated nodes or physical hosts cannot provide separation for {{ proxmox_ha_group.key }}."
+
+- name: Reject competing selected resource-affinity rules
+  ansible.builtin.assert:
+    that: item.value.resources | intersect(request.members.keys()) | length == 0
+    fail_msg: "Rule {{ item.key }} overlaps protected group {{ proxmox_ha_group.key }}."
+  loop: "{{ proxmox_ha_rules | dict2items }}"
+  loop_control:
+    label: "{{ item.key }}"
+  when:
+    - item.key != proxmox_ha_group.key
+    - item.value.state | default('present') == 'present'
+    - item.value.type == 'resource-affinity'

@@ -1,0 +1,87 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "platform-obligations",
+      "title": "Shared Platform | Obligations",
+      "owner": ".",
+      "subject": "PlatformRequirements",
+      "presentation": true,
+      "width": 1330,
+      "height": 855,
+      "compartments": { "documentation": "hide", "ports": "hide", "attributes": "hide" },
+      "boundaries": [
+        { "id": "guest-scope", "label": "Each new template guest", "kind": "group", "x": 18, "y": 14, "width": 1294, "height": 477 },
+        { "id": "group-scope", "label": "Additional checks for protected groups", "kind": "group", "x": 18, "y": 513, "width": 1294, "height": 328 }
+      ],
+      "nodes": [
+        { "element": "HL-UC-PLATFORM-GUEST", "parent": "guest-scope", "x": 42, "y": 193, "width": 272, "height": 146,
+          "labels": [
+            { "text": "Provision and check", "x": 16, "y": 90, "size": 16 },
+            { "text": "each VM separately", "x": 16, "y": 116, "size": 16 }
+          ] },
+        { "element": "HL-REQ-INDEPENDENT-CLONE", "parent": "guest-scope", "x": 495, "y": 62, "width": 318, "height": 146,
+          "labels": [
+            { "text": "Make a full clone that can boot", "x": 16, "y": 90, "size": 16 },
+            { "text": "without the source disk", "x": 16, "y": 116, "size": 16 }
+          ] },
+        { "element": "HL-REQ-PLATFORM-GUEST-HANDOFF", "parent": "guest-scope", "x": 495, "y": 265, "width": 318, "height": 172,
+          "labels": [
+            { "text": "Release for configuration only", "x": 16, "y": 90, "size": 16 },
+            { "text": "when fresh evidence matches", "x": 16, "y": 116, "size": 16 },
+            { "text": "the approved request", "x": 16, "y": 142, "size": 16 }
+          ] },
+        { "element": "HL-REQ-REUSABLE-TEMPLATES", "parent": "guest-scope", "x": 998, "y": 62, "width": 290, "height": 126,
+          "labels": [
+            { "text": "Tier 0 approves the revision", "x": 16, "y": 94, "size": 15 }
+          ] },
+        { "element": "HL-REQ-CHANGE-AUTHORITY", "parent": "guest-scope", "x": 998, "y": 201, "width": 290, "height": 126,
+          "labels": [
+            { "text": "Stay within approved scope", "x": 16, "y": 94, "size": 15 }
+          ] },
+        { "element": "HL-REQ-CHANGE-STATE", "parent": "guest-scope", "x": 998, "y": 340, "width": 290, "height": 126,
+          "labels": [
+            { "text": "Preserve the original state", "x": 16, "y": 94, "size": 15 }
+          ] },
+        { "element": "HL-FN-PLATFORM-PROTECT-VMS", "parent": "group-scope", "x": 42, "y": 613, "width": 272, "height": 146,
+          "labels": [
+            { "text": "Check the complete group", "x": 16, "y": 90, "size": 16 },
+            { "text": "after every change", "x": 16, "y": 116, "size": 16 }
+          ] },
+        { "element": "HL-REQ-PLATFORM-VM-PROTECTION", "parent": "group-scope", "x": 495, "y": 600, "width": 318, "height": 172,
+          "labels": [
+            { "text": "Enroll the group in Proxmox HA,", "x": 16, "y": 90, "size": 16 },
+            { "text": "enforce separation and verify", "x": 16, "y": 116, "size": 16 },
+            { "text": "actual host placement", "x": 16, "y": 142, "size": 16 }
+          ] },
+        { "element": "HL-REQ-VM-HOST-SEPARATION", "parent": "group-scope", "x": 998, "y": 551, "width": 290, "height": 126,
+          "labels": [
+            { "text": "One member per physical host", "x": 16, "y": 94, "size": 15 }
+          ] },
+        { "element": "HL-REQ-HOST-HA", "parent": "group-scope", "x": 998, "y": 690, "width": 290, "height": 126,
+          "labels": [
+            { "text": "For host HA, retain at least", "x": 16, "y": 82, "size": 15 },
+            { "text": "two hosts after a loss", "x": 16, "y": 106, "size": 15 }
+          ] }
+      ],
+      "edges": [
+        { "element": "HL-CLONE-CREATION-SCOPE", "from": "HL-REQ-INDEPENDENT-CLONE", "to": "HL-UC-PLATFORM-GUEST",
+          "points": [[495,125],[404,125],[404,229],[314,229]], "label": [404,108] },
+        { "element": "HL-PLATFORM-HANDOFF-ORIGIN", "from": "HL-REQ-PLATFORM-GUEST-HANDOFF", "to": "HL-UC-PLATFORM-GUEST",
+          "points": [[495,351],[404,351],[404,303],[314,303]], "label": [404,370] },
+        { "element": "HL-CLONE-APPROVED-SOURCE", "from": "HL-REQ-INDEPENDENT-CLONE", "to": "HL-REQ-REUSABLE-TEMPLATES",
+          "points": [[813,125],[998,125]], "label": [906,108] },
+        { "element": "HL-PLATFORM-HANDOFF-AUTHORITY", "from": "HL-REQ-PLATFORM-GUEST-HANDOFF", "to": "HL-REQ-CHANGE-AUTHORITY",
+          "points": [[813,308],[906,308],[906,264],[998,264]], "label": [906,244] },
+        { "element": "HL-PLATFORM-HANDOFF-STATE", "from": "HL-REQ-PLATFORM-GUEST-HANDOFF", "to": "HL-REQ-CHANGE-STATE",
+          "points": [[813,403],[998,403]], "label": [906,386] },
+        { "element": "HL-FN-PROTECTION-OBLIGATION", "from": "HL-FN-PLATFORM-PROTECT-VMS", "to": "HL-REQ-PLATFORM-VM-PROTECTION",
+          "points": [[314,686],[495,686]], "label": [404,669] },
+        { "element": "HL-PLATFORM-PROTECTION-ORIGIN", "from": "HL-REQ-PLATFORM-VM-PROTECTION", "to": "HL-REQ-VM-HOST-SEPARATION",
+          "points": [[813,636],[906,636],[906,614],[998,614]], "label": [906,593] },
+        { "element": "HL-PLATFORM-PROTECTION-HA", "from": "HL-REQ-PLATFORM-VM-PROTECTION", "to": "HL-REQ-HOST-HA",
+          "points": [[813,727],[906,727],[906,753],[998,753]], "label": [906,774] }
+      ]
+    }
+  ]
+}

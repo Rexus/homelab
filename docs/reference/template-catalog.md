@@ -18,6 +18,7 @@ its source image or service, not ownership of the template lifecycle.
 | --- | --- |
 | Tier 0 `templates/proxmox.yml` | Build/publication details: source images, checksums, releases, schematic, node, storage, network, VMID |
 | Tier 0 template module, Packer, scripts, CI, and state | Create, test, update, and recover template artifacts |
+| Tier 0 `.terraform/protection/template-baselines.json` | Private publication records, active approvals for new delegated Linux clones and historical revisions for retained guests |
 | Shared `templates/proxmox-catalog.tfvars` | Published IDs, source nodes, family, tags, boot hardware and TPM-free source evidence; project-selected default |
 | Each tier's Terraform inputs | Select a template ID; define capacity, network, disks and workload tags; optional boot-hardware override |
 | Each tier's `terraform/modules/environment_guests/` | Resolve that tier's template selections, inventory, placement, and combined guest tags |
@@ -41,6 +42,8 @@ settings, host inventory, or Terraform state.
    BIOS/machine/SCSI/EFI settings and the boolean `tpm_state_present` follow the applied template.
 2. Test disposable clones on the destination cluster and network. Publication
    and catalog synchronization do not prove guest acceptance.
+   For delegated guests, [qualify the managed Linux revision](../operations/01-hosting/templates/template-lifecycle.md#how-is-a-managed-linux-revision-qualified)
+   under Tier 0 authority.
 3. Review the updated Shared file. Existing VMIDs are refreshed, older entries and
    extra entry fields are retained, and `default_linux_vm_template_id` is preserved.
    No-change synchronization leaves the file untouched. The reference map's formatting
@@ -76,6 +79,19 @@ metadata does not approve a different image or change its VMID.
 Retain old entries while guests or recovery procedures use them. Prefer a new
 VMID for each approved revision. The optional Tier 0 same-ID refresh workflow
 has its own explicit replacement gate and does not change this ownership model.
+
+For [delegated capacity](../engineering/delegated-capacity.md), Shared supplies discovery
+metadata. Tier 0's [qualification helper](../../tier-0/scripts/lib/template_baseline.py)
+binds the applied candidate, cluster endpoint, consumer fields, image, tested profile
+and review evidence to an immutable SHA-256 revision. The approval includes the exact
+plan digest. At creation, the chosen revision must be active for that VMID on the target
+cluster. The catalog comparison covers title, node, family, tags, BIOS, machine, SCSI,
+EFI keys and template TPM state. A manually added catalog row cannot authorize a clone.
+
+For example, the cache pair and `intake-1` may select the same tested source.
+Changing the default or withdrawing its approval leaves their existing full clones
+independent. Each keeps its own creation revision for later checks. A replacement
+guest needs a new authorized provisioning decision against an active source.
 
 VMIDs belong to a Proxmox cluster. If an image is transferred from custody or
 another cluster, record the **destination** ID and source node accessible to the

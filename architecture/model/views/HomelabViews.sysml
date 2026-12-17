@@ -112,6 +112,23 @@ package HomelabViews {
         expose PlatformGuestTemplates::ManagedLinuxGuest;
         expose HomelabChangeVerification::assessReusableTemplates;
     }
+    viewpoint def <'HL-VP-PLATFORM-BASELINE-LIFECYCLE'> PlatformBaselineLifecycleViewpoint {
+        doc /* When can Tier 0 release a new source and what do existing guests retain
+            after the selected revision changes? */
+    }
+    viewpoint platformBaselineLifecycleViewpoint : PlatformBaselineLifecycleViewpoint;
+    view <'HL-VIEW-PLATFORM-BASELINE-LIFECYCLE'> platformBaselineLifecycle {
+        satisfy platformBaselineLifecycleViewpoint;
+        expose PlatformGuestTemplates::'Applied template candidate';
+        expose PlatformGuestTemplates::'Qualify independent clone';
+        expose PlatformGuestTemplates::'Publish approved revision';
+        expose PlatformGuestTemplates::'Withhold publication';
+        expose PlatformGuestTemplates::'Active revision';
+        expose PlatformGuestTemplates::'Select for new VM';
+        expose PlatformGuestTemplates::'Retained provenance';
+        expose PlatformGuestTemplates::'Existing full clone';
+        expose HomelabChangeVerification::assessReusableTemplates;
+    }
     viewpoint def <'HL-VP-CACHE-SERVICE'> CacheServiceViewpoint {
         doc /* How many VMs may share the listener and what must return after failure?
             Select the reusable member collection. Follow the Stage 1 deployment for
@@ -242,6 +259,45 @@ package HomelabViews {
         satisfy platformGuestProvisioningViewpoint;
         expose PlatformFunctionalArchitecture::TemplateGuestProvisioning;
         expose PlatformFunctionalArchitecture::TemplateGuestProvisioning::*;
+    }
+    viewpoint def <'HL-VP-PLATFORM-PROTECTED-CAPACITY'> ProtectedCapacityViewpoint {
+        doc /* What admits a selection, withdraws a claim and permits its return? */
+    }
+    viewpoint protectedCapacityViewpoint : ProtectedCapacityViewpoint;
+    view <'HL-VIEW-PLATFORM-PROTECTED-CAPACITY'> protectedCapacity {
+        satisfy protectedCapacityViewpoint;
+        expose PlatformFunctionalArchitecture::CapacityProtection;
+        expose PlatformFunctionalArchitecture::CapacityProtection::*;
+    }
+    viewpoint def <'HL-VP-PLATFORM-DEGRADATION'> PlatformDegradationViewpoint {
+        doc /* After one VM or host loss, what can survive and what must be verified? */
+    }
+    viewpoint platformDegradationViewpoint : PlatformDegradationViewpoint;
+    view <'HL-VIEW-PLATFORM-DEGRADATION'> platformDegradation {
+        satisfy platformDegradationViewpoint;
+        expose PlatformAvailabilityScenarios::'Platform availability mechanisms';
+        expose SoftwareIntakeProductArchitecture::'Verified publication reference'::'intake-1';
+        expose SoftwareIntakeProductArchitecture::referenceExample;
+        expose PlatformProductArchitecture::virtualization;
+        expose SoftwareIntakeProductArchitecture::recoverPublisher;
+        expose SoftwareIntakeProductArchitecture::protectCachePair;
+        expose PlatformProductArchitecture::recoverHostCapacity;
+        expose SoftwareIntakeVerificationCases::checkPublisherRestoration;
+        expose SoftwareIntakeVerificationCases::assessCacheVmLoss;
+        expose ThreeHostBaseline::checkHostLoss;
+    }
+    viewpoint def <'HL-VP-SERVICE-PROTECTION-RESTORATION'> RestorationViewpoint {
+        doc /* How does one service owner assess two deadlines for the same failure? */
+    }
+    viewpoint restorationViewpoint : RestorationViewpoint;
+    view <'HL-VIEW-SERVICE-PROTECTION-RESTORATION'> serviceProtectionRestoration {
+        satisfy restorationViewpoint;
+        expose HomelabRecoveryRequirements::AssessRestoration;
+        expose HomelabRecoveryRequirements::AssessRestoration::*;
+        expose HomelabRecoveryRequirements::FailureRestorationPlan;
+        expose HomelabRecoveryRequirements::RestorationSla;
+        expose HomelabRecoveryRequirements::MeetsRestorationSla;
+        expose HomelabRecoveryRequirements::failureRestoration;
     }
     viewpoint def <'HL-VP-PLATFORM-GUEST-EXAMPLES'> PlatformGuestExamplesViewpoint {
         doc /* How do the cache pair and publication worker reuse one provisioning

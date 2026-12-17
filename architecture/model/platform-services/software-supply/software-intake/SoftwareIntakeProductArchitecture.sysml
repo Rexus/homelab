@@ -1,5 +1,7 @@
 package SoftwareIntakeProductArchitecture {
-    private import HomelabChangeFunctionalArchitecture::CapacityChange;
+    private import PlatformFunctionalArchitecture::CapacityProtection;
+    private import PlatformFunctionalArchitecture::VmGroupProtection;
+    private import PlatformFunctionalArchitecture::DelegateTemplateCapacity;
     private import PlatformFunctionalArchitecture::TemplateGuestProvisioning;
     private import ScalarValues::Boolean;
     private import ScalarValues::Integer;
@@ -278,10 +280,22 @@ package SoftwareIntakeProductArchitecture {
             inspects/validates before stopping Squid or preparing a device. Defaults alone allow
             data_disk_enabled=false; dedicated disks are this explicit example selection. */
     }
-    action <'HL-CACHE-CAPACITY-CHANGE'> cacheCapacity : CapacityChange {
+    action <'HL-CACHE-CAPACITY-CHANGE'> cacheCapacity : DelegateTemplateCapacity {
+        attribute :>> consumer = HomelabLogicalArchitecture::TierKind::tier2;
         doc /* One Tier 2 request for the selected pair. Apply the shared provisioning
             behavior independently to every requested key. A group check covers the
             entire membership and is distinct from releasing an individual VM. */
+    }
+    allocation <'HL-ALLOC-CACHE-DELEGATION'> allocate cacheCapacity
+        to PlatformProductArchitecture::'Protected provisioning CLI';
+    action <'HL-CAP-CACHE'> protectCachePair : VmGroupProtection {
+        ref action :>> request = cacheCapacity;
+        ref part :>> service = referenceExample;
+        ref part :>> group = referenceExample.'Keep Separate';
+        attribute :>> unitLost = true;
+        doc /* Exercise either member loss. Probe the same VIP while the peer is
+            unavailable. Require both original members or approved replacements and
+            effective separation before reinstating redundancy. */
     }
     action <'HL-CACHE-CREATE-1'> provisionFirstCache : TemplateGuestProvisioning {
         ref action :>> request = cacheCapacity;
@@ -740,9 +754,22 @@ package SoftwareIntakeProductArchitecture {
         dependency <'HL-VERIFIED-PUBLICATION-GET'> 'Retrieves selected version over HTTPS'
             from 'Tier 0 verifier' to 'intake-1'::'Linux guest OS'::'Nginx · HTTPS GET/HEAD';
     }
-    action <'HL-INTAKE-CAPACITY-CHANGE'> publicationCapacity : CapacityChange {
+    action <'HL-INTAKE-CAPACITY-CHANGE'> publicationCapacity : DelegateTemplateCapacity {
+        attribute :>> consumer = HomelabLogicalArchitecture::TierKind::tier1;
         doc /* A separate Tier 1 request and original state for the publication worker.
             No cache approval, finding or release can authorize this guest. */
+    }
+    allocation <'HL-ALLOC-INTAKE-DELEGATION'> allocate publicationCapacity
+        to PlatformProductArchitecture::'Protected provisioning CLI';
+    action <'HL-CAP-PUBLISHER'> recoverPublisher : CapacityProtection {
+        attribute :>> scope = PlatformRequirements::CapacityScope::guest;
+        ref part :>> units = 'Verified publication reference'.'intake-1';
+        attribute :>> selectedCount = SequenceFunctions::size('Verified publication reference'.'intake-1');
+        attribute :>> changePermitted = publicationCapacity.permitted;
+        attribute :>> unitLost = true;
+        doc /* No running alternate publishes new versions. Recover the selected
+            worker, its workspace and its authorized publication path. Previously
+            verified stock is a separate capability and gives no continuity credit. */
     }
     action <'HL-INTAKE-CREATE-1'> provisionPublisher : TemplateGuestProvisioning {
         ref action :>> request = publicationCapacity;

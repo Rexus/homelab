@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1562 607" role="img" aria-labelledby="title" data-view-id="cache-host-placement">
 <title id="title">Stage 1 | Cache host separation</title>
-<metadata>renderer=skyview-svg-12; source-sha256=b6ab661806b8d93cf98fae908c7564c4de5371012e0ea250f93a72c0d6c94a51; view-sha256=086f9635c8b6738ae23511b8318cab58330b57bf5b91045f67efed65d068f224</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=07a978b1e5188ba51153cb92498e34740e2076d738939a54e18925728adf0ac2; view-sha256=086f9635c8b6738ae23511b8318cab58330b57bf5b91045f67efed65d068f224</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

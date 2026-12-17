@@ -1,0 +1,381 @@
+#!/usr/bin/env python3
+"""Check the capacity selected for a guest root or assess private operational evidence offline."""
+
+import argparse
+from datetime import datetime, timezone
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import re
+import sys
+import tempfile
+
+from guest_plan import planned_guest
+from check_restoration import assess_restoration, parse_json, plan_ready, read_json
+from proxmox_capacity import (Rejected, check_freshness, check_observation, check_plan, host_slots,
+                              known, name, planned_resources, require, timestamp, unique_fields, valid_id)
+
+
+VM = "proxmox_virtual_environment_vm"
+GUESTS = ("cache", "intake")
+HERE = Path(__file__).resolve().parent
+
+
+def model():
+    # Upstream checks the publication directly. Shared carries only its checked projection.
+    if HERE.parent.name == "shared" and (HERE.parents[1] / "architecture/model").is_dir():
+        sys.path.insert(0, str(HERE.parents[1] / "scripts/skyview"))
+        from capacity_projection import published_model
+        return published_model(HERE.parents[1])
+    return read_json(HERE / "capacity-model.json")
+
+
+def digest(value):
+    return isinstance(value, str) and re.fullmatch("[0-9a-f]{64}", value) is not None
+
+
+def approved_hosts(record):
+    nodes = host_slots(record, len(record["hosts"]))
+    return {node: row["physicalHostId"] for node, row in zip(nodes, record["hosts"])}
+
+
+def check_selection(selected, baseline):
+    setup, claim = selected["setup"], selected["claim"]
+    require(name(selected["environment"]) and digest(selected["modelSourcesSHA256"])
+            and selected["modelSourcesSHA256"] == baseline["modelSourcesSHA256"],
+            "stale-or-unidentified-selection")
+    hosts = approved_hosts(selected)
+    require(hosts and all(row.keys() == {"nodeName", "physicalHostId"}
+                          and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.-]*", row["nodeName"])
+                          for row in selected["hosts"]),
+            "invalid-eligible-hosts")
+    plan = selected["restorationPlan"]
+    require(plan_ready(plan) and plan["affectedService"] == setup
+            and plan["scenario"] == ("host-loss" if setup == "hosts" else "vm-loss"),
+            "missing-or-mismatched-restoration-plan")
+    if setup == "hosts":
+        require(claim == "ha" and "members" not in selected and "rule" not in selected
+                and len(hosts) == baseline["hostCount"] >= 3 and baseline["oneHostFailureBudget"] == 1,
+                "unexpected-host-baseline")
+        return
+    request = selected.get("guestRequest", {})
+    require(name(request.get("changeId")) and valid_id(request.get("maxObservationAgeSeconds"))
+            and valid_id(request.get("ownerTier")) and request["ownerTier"] == (2 if setup == "cache" else 1)
+            and confirmed(request, "permitted", "profileAccepted", "providersReady"),
+            "missing-or-unapproved-guest-request")
+    members = selected["members"]
+    profiles = selected.get("guestProfiles", {})
+    choices = selected.get("memberProfiles", {})
+    require(isinstance(choices, dict) and isinstance(profiles, dict)
+            and choices.keys() == members.keys() and all(name(choice) and isinstance(profiles.get(choice), dict)
+                                                         for choice in choices.values()), "missing-guest-profile")
+    require(isinstance(members, dict) and all(name(k) and valid_id(v) and 100 <= v <= 999999999
+                                             for k, v in members.items())
+            and len(set(members.values())) == len(members) <= len(hosts), "invalid-member-selection")
+    if setup == "intake":
+        require(set(members) == {"intake-1"} and claim == "standalone", "unexpected-publication-selection")
+    else:
+        require(setup == "cache" and claim in ("standalone", "redundant"), "unexpected-cache-claim")
+    if claim == "standalone":
+        require(len(members) == 1 and "rule" not in selected, "unexpected-standalone-selection")
+    else:
+        require(len(members) >= 2 and re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*", selected.get("rule", "")),
+                "missing-protected-group")
+
+
+def guest_identity(values):
+    clone, = values["clone"]
+    require(valid_id(values["vm_id"]) and name(values["name"]) and name(values["node_name"])
+            and values["template"] is False and values["started"] is True
+            and clone["full"] is True and valid_id(clone["vm_id"]), "invalid-vm-or-full-clone")
+    return values["vm_id"], values["name"], values["node_name"], clone["vm_id"]
+
+
+def managed(records):
+    for row in records:
+        if row["mode"] == "data":
+            continue
+        require(row["mode"] == "managed" and row["type"] == VM and row["name"] == "this"
+                and row["provider_name"] == "registry.terraform.io/bpg/proxmox",
+                "unexpected-resource-or-provider")
+        yield row["address"], row
+
+
+def guest_plan(plan, selected):
+    require(re.fullmatch(r"1\.\d+", plan["format_version"]) and plan["complete"] is True
+            and plan["errored"] is False and not plan.get("deferred_changes")
+            and timestamp(plan["timestamp"]) <= datetime.now(timezone.utc), "unsupported-or-incomplete-plan")
+    variables = plan["variables"]
+    inputs, expected = variables["vm_instances"]["value"], selected["members"]
+    require(inputs.keys() == expected.keys() and variables["lxc_instances"]["value"] == {},
+            "unexpected-input-population")
+    final = list(planned_resources(plan["planned_values"]["root_module"]))
+    parents = unique_fields((row["address"], parent) for parent, row in final if row["mode"] == "managed")
+    resources = unique_fields(managed(row for _, row in final))
+    changes = unique_fields(managed(plan["resource_changes"]))
+    require(resources.keys() == changes.keys() and len(resources) == len(expected), "incomplete-resource-set")
+    members = []
+    for key, vmid in sorted(expected.items()):
+        module = "module.vms[" + json.dumps(key, ensure_ascii=False) + "]"
+        address = module + "." + VM + ".this"
+        require(parents.get(address) == module, "unexpected-module-or-resource-address")
+        change = changes[address]
+        delta = change["change"]
+        require(not change.get("previous_address") and not change.get("deposed") and delta.get("importing") is None
+                and delta["actions"] in (["create"], ["update"], ["no-op"]), "unsafe-member-change")
+        for path in (("vm_id",), ("name",), ("node_name",), ("template",), ("started",),
+                     ("clone", 0, "vm_id"), ("clone", 0, "full")):
+            known(delta["after_unknown"], path)
+        identity = guest_identity(resources[address]["values"])
+        actual, guest, node, source = identity
+        require(identity == guest_identity(delta["after"]) and valid_id(inputs[key]["vm_id"])
+                and actual == vmid == inputs[key]["vm_id"] and source not in expected.values()
+                and inputs[key].get("full_clone", True) is True, "inconsistent-guest-plan")
+        if delta["actions"] != ["create"]:
+            before = delta["before"]
+            require(before["vm_id"] == vmid and before["name"] == guest and before["template"] is False,
+                    "changed-guest-identity")
+        profile = selected["guestProfiles"][selected["memberProfiles"][key]]
+        detail = planned_guest(resources[address]["values"], delta, variables, key, profile, resources=final)
+        require(selected["setup"] != "intake" or "scsi1" in detail["disks"], "missing-publication-workspace")
+        members.append({"key": key, "vmid": vmid, "name": guest, "node": node, "guest": detail})
+    return members
+
+
+def receipt(selected, members, planned_at, plan_sha, binding_sha):
+    require(digest(plan_sha) and timestamp(planned_at) <= datetime.now(timezone.utc), "invalid-plan-identity")
+    nodes = check_plan(members, selected["claim"])
+    require(unique_fields((m["key"], m["vmid"]) for m in members) == selected["members"]
+            and all(name(m["name"]) for m in members)
+            and len({m["name"].casefold() for m in members}) == len(members)
+            and set(nodes.values()) <= approved_hosts(selected).keys(), "unexpected-plan-members-or-placement")
+    addresses = [m["guest"]["nic"]["address"].split("/")[0] for m in members]
+    require(len(set(addresses)) == len(members), "duplicate-guest-ip")
+    hashes = {"planSHA256": plan_sha, "bindingSHA256": binding_sha}
+    groups = {}
+    if selected["claim"] == "redundant":
+        groups[selected["rule"]] = {"members": selected["members"], "hosts": selected["hosts"], **hashes}
+    return {**{k: selected[k] for k in ("setup", "environment", "claim", "modelSourcesSHA256")},
+            **hashes, "plannedAt": planned_at, "members": members, "proxmox_ha_protection": groups,
+            "changeId": selected["guestRequest"]["changeId"], "ownerTier": selected["guestRequest"]["ownerTier"]}
+
+
+def write_private(path, data, *inputs):
+    require(all(path.resolve() != source.resolve() for source in inputs), "unsafe-output-path")
+    with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as out:
+        temporary = Path(out.name)
+        try:
+            print(json.dumps(data, sort_keys=True, indent=2), file=out)
+            out.close()
+            os.replace(temporary, path)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+
+def applied(args):
+    report = read_json(args.report)
+    require(digest(report["planSHA256"]) and digest(report["bindingSHA256"]), "invalid-plan-receipt")
+    now = datetime.now(timezone.utc)
+    if args.check:
+        record = read_json(args.check)
+        instant = timestamp(record.pop("appliedAt"))
+        require(record == report and timestamp(report["plannedAt"]) <= instant <= now, "superseded-apply")
+    else:
+        require(timestamp(report["plannedAt"]) <= now, "future-plan")
+        write_private(args.output, {**report, "appliedAt": now.isoformat()}, args.report)
+    return {"applyReceipt": "matched" if args.check else "recorded"}
+
+
+def confirmed(data, *fields):
+    return all(data.get(field) is True for field in fields)
+
+
+def host_state(sample, hosts):
+    rows = unique_fields((row["nodeName"], row) for row in sample["hosts"])
+    require(rows.keys() == hosts.keys() and all(type(row.get("online")) is bool for row in rows.values()),
+            "incomplete-host-inventory")
+    remaining = sum(row["online"] for row in rows.values())
+    service = remaining > len(hosts) // 2 and confirmed(
+        sample, "quorate", "writerSafe", "storageAvailable", "networkAvailable", "affectedServicesVerified")
+    qualified = (service and remaining == len(hosts) and confirmed(
+        sample, "fencingConfirmed", "placementVerified", "storageHealthy", "capacityVerified")
+        and all(confirmed(row, "caughtUp") for row in rows.values()))
+    return remaining, service, qualified
+
+
+def guest_state(sample, selected, report, since, age, as_of):
+    hosts = approved_hosts(sample)
+    expected = {m["vmid"]: m["name"] for m in report["members"]}
+    guests = unique_fields((row["vmid"], row) for row in sample["proxmox"])
+    require(guests.keys() <= expected.keys() and all(
+        valid_id(vmid) and row["type"] == "qemu" and row["template"] is False
+        and row["name"] == expected[vmid] and row["status"] in ("running", "stopped")
+        and row["node"] in hosts for vmid, row in guests.items()),
+        "unrecognized-provider-identity-or-placement")
+    running = {vmid: vm for vmid, vm in guests.items() if vm["status"] == "running"}
+    if selected["setup"] == "cache":
+        owners = [vmid for vmid, vm in running.items() if vm.get("vipOwner") is True]
+        service = (len(owners) == 1 and all(type(vm.get("vipOwner")) is bool for vm in guests.values())
+                   and sum(vm["vipOwner"] for vm in guests.values()) == 1
+                   and confirmed(sample, "sameVip", "coldRetrieval", "denial", "noBypass"))
+        safeguards = (all(confirmed(vm, "policyChecked") for vm in running.values())
+                      and (selected["claim"] == "standalone"
+                           or all(confirmed(vm, "takeoverReady") for vm in running.values())))
+    else:
+        service = bool(running) and confirmed(sample, "workspaceMounted", "authorizedWriter",
+                                              "freshPublication", "readerVerified", "invalidRefused")
+        safeguards = confirmed(sample, "independentRecovery")
+    qualified = (running.keys() == expected.keys() and safeguards and confirmed(sample, "recoveryInputsVerified")
+                 and all(confirmed(vm, "independentDisk", "networkVerified", "storageHealthy")
+                         for vm in running.values()))
+    if qualified:
+        try:
+            check_observation(sample, report["members"], selected["claim"], report["planSHA256"],
+                              report["bindingSHA256"], since, age, as_of=as_of)
+            if selected["claim"] == "redundant":
+                ha = sample["ha"]
+                qualified = (ha["rules"][0]["rule"] == selected["rule"]
+                             and timestamp(ha["observedAt"]) <= timestamp(sample["observedAt"]))
+        except (Rejected, KeyError, TypeError, AttributeError):
+            # Service probes remain useful even if the group has lost its protection.
+            qualified = False
+    return len(running), service, qualified
+
+
+def assess_sample(raw, selected, binding, report, age, *, as_of=None):
+    sample = parse_json(raw)
+    since = timestamp(report["appliedAt"]) if report else datetime.min.replace(tzinfo=timezone.utc)
+    check_freshness(sample, since, age, as_of=as_of)
+    require(sample["bindingSHA256"] == binding and confirmed(sample, "inventoryComplete")
+            and approved_hosts(sample).items() <= approved_hosts(selected).items(), "unmatched-physical-inventory")
+    if report:
+        require(sample["planSHA256"] == report["planSHA256"], "wrong-plan-observation")
+        remaining, service, protection = guest_state(sample, selected, report, since, age, as_of)
+    else:
+        remaining, service, protection = host_state(sample, approved_hosts(selected))
+    return {"remaining": remaining, "serviceQualified": service, "protectionQualified": protection,
+            "repairPrerequisitesMet": confirmed(sample, "recoveryAuthorized", "safePathConfirmed"),
+            "observationSHA256": sha256(raw).hexdigest(), "observedAt": sample["observedAt"]}
+
+
+def check_applied(selected, binding, report):
+    expected = receipt(selected, report["members"], report["plannedAt"], report["planSHA256"], binding)
+    require(report == {**expected, "appliedAt": report["appliedAt"]}
+            and timestamp(report["plannedAt"]) <= timestamp(report["appliedAt"]), "wrong-apply-receipt")
+
+
+def observe(args, selected, binding):
+    require(valid_id(args.max_observation_age), "missing-observation-lifetime")
+    report = None
+    if selected["setup"] in GUESTS:
+        require(args.receipt, "missing-applied-receipt")
+        report = read_json(args.receipt)
+        check_applied(selected, binding, report)
+    else:
+        require(not args.receipt, "unexpected-guest-receipt")
+    raw = args.observation.read_bytes()
+    result = assess_sample(raw, selected, binding, report, args.max_observation_age)
+    result["accepted"] = result["serviceQualified"] and result["protectionQualified"]
+    count = len(selected["members"] if report else selected["hosts"])
+    result.update(selectedClaim=selected["claim"], selectedCount=count, bindingSHA256=binding,
+                  sla={"verdict": "not-assessed"})
+    result["protectionState"] = ("qualified" if result["protectionQualified"] else
+                                 "degraded" if result["remaining"] < count else "unconfirmed")
+    if report:
+        result["planSHA256"] = report["planSHA256"]
+    if args.incident:
+        incident = read_json(args.incident)
+        current_event = parse_json(raw).get("startEventIdentity")
+
+        def qualifies(kind, path):
+            # A later healthy readback cannot establish an earlier first return.
+            try:
+                evidence = path.read_bytes() if path else raw
+                sample = parse_json(evidence)
+                milestone = incident[kind]
+                if kind == "service" and milestone.get("continuous") is True:
+                    # A lost sole guest has no surviving path. A full, repaired set proves no continuity.
+                    if (selected["claim"] == "standalone"
+                            or timestamp(milestone["verifiedAt"]) != timestamp(incident["startedAt"])):
+                        return False
+                if (current_event != incident["startEventIdentity"]
+                        or incident["observedAt"] != result["observedAt"]
+                        or sample["startEventIdentity"] != incident["startEventIdentity"]
+                        or sample["observedAt"] != milestone["verifiedAt"]
+                        or milestone["evidenceRef"] != sha256(evidence).hexdigest()):
+                    return False
+                # Check the retained sample at its own capture time. The current sample must be fresh.
+                checked = assess_sample(evidence, selected, binding, report, args.max_observation_age,
+                                        as_of=timestamp(milestone["verifiedAt"]))
+                if kind == "service" and milestone.get("continuous") is True and checked["remaining"] >= count:
+                    return False
+                return checked[kind + "Qualified"]
+            except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError, OverflowError):
+                return False
+
+        result["sla"] = assess_restoration(
+            selected["restorationPlan"], incident,
+            service_qualified=qualifies("service", args.service_observation),
+            protection_qualified=qualifies("protection", args.protection_observation))
+        result["accepted"] &= result["sla"]["verdict"] == "met"
+    else:
+        require(not (args.service_observation or args.protection_observation), "missing-incident")
+    return result
+
+
+def run(args):
+    if args.command == "applied":
+        return applied(args)
+    raw = args.selection.read_bytes()
+    selected, binding = parse_json(raw), sha256(raw).hexdigest()
+    check_selection(selected, model())
+    if args.command == "plan":
+        require(selected["setup"] == args.setup and selected["environment"] == args.environment,
+                "wrong-setup-or-environment")
+        plan = parse_json(sys.stdin.buffer.read())
+        members = guest_plan(plan, selected)
+        require(args.plan_file.is_file() and args.plan_file.stat().st_size, "missing-plan-file")
+        plan_sha = sha256(args.plan_file.read_bytes()).hexdigest()
+        result = receipt(selected, members, plan["timestamp"], plan_sha, binding)
+        write_private(args.output, result, args.selection, args.plan_file)
+        return {"plan": "passed", "claim": selected["claim"], "memberCount": len(members),
+                "planSHA256": plan_sha, "bindingSHA256": binding}
+    return observe(args, selected, binding)
+
+
+def main(argv=None):
+    cli = argparse.ArgumentParser(description=__doc__)
+    commands = cli.add_subparsers(dest="command", required=True)
+    plan = commands.add_parser("plan", help="Read the complete terraform show -json on stdin")
+    plan.add_argument("--selection", required=True, type=Path)
+    plan.add_argument("--setup", required=True, choices=GUESTS)
+    plan.add_argument("--environment", required=True)
+    plan.add_argument("--plan-file", required=True, type=Path)
+    plan.add_argument("--output", required=True, type=Path)
+    apply = commands.add_parser("applied", help="Record a successful apply or match it on a retry")
+    apply.add_argument("--report", required=True, type=Path)
+    target = apply.add_mutually_exclusive_group(required=True)
+    target.add_argument("--output", type=Path)
+    target.add_argument("--check", type=Path)
+    evidence = commands.add_parser("observe", help="Check fresh provider and service evidence")
+    evidence.add_argument("--selection", required=True, type=Path)
+    evidence.add_argument("--receipt", type=Path, help="Applied guest receipt, omitted for hosts")
+    evidence.add_argument("--observation", required=True, type=Path)
+    evidence.add_argument("--max-observation-age", required=True, type=int, help="Approved lifetime in seconds")
+    evidence.add_argument("--incident", type=Path, help="Optional two-milestone incident record")
+    for milestone in ("service", "protection"):
+        evidence.add_argument(f"--{milestone}-observation", type=Path, help="Retained first verified sample")
+    try:
+        result = run(cli.parse_args(argv))
+    except Rejected as error:
+        result = {"accepted": False, "reason": str(error)}
+    except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError, OverflowError, RecursionError):
+        # A Terraform error can include protected fields. Never echo input data.
+        result = {"accepted": False, "reason": "missing-invalid-or-unreadable-input"}
+    print(json.dumps(result, sort_keys=True))
+    return int(not result.get("accepted", True))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

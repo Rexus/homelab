@@ -73,6 +73,7 @@ administration nor ownership of the underlying storage.
 - [Supplied and consumed interfaces](#supplied-and-consumed-interfaces)
 - [Design choices](#design-choices)
 - [Design constraints](#design-constraints)
+- [Protected capacity lifecycle](#protected-capacity-lifecycle)
 - [Realization](#realization)
 
 ## Shared platform use cases
@@ -184,6 +185,23 @@ and select **Shared Platform | Obligations**.
 Follow the [guest acceptance decision](02-provisioning.md#guest-provisioning-and-acceptance)
 and the [protected group checks](../../../engineering/implementation-binding.md#platform-vm-protection)
 to see which observations each decision needs.
+
+## Protected capacity lifecycle
+
+[![Evidence needed to qualify a protected group, assess a loss and restore protection](../../../../architecture/generated/platform/PlatformProtectedCapacity.svg)](../../../../architecture/generated/platform/PlatformProtectedCapacity.svg)
+
+**What protects the service?** The owner identifies every VM that provides the function.
+Tier 0 checks the complete group before a change and confirms actual membership, supervision
+and separation across physical hosts afterwards. Follow each dependency to the evidence
+needed for that decision.
+In SkyView, open [PlatformFunctionalArchitecture.sysml](../../../../architecture/model/cloud-infrastructure/shared-platform/PlatformFunctionalArchitecture.sysml)
+and select **Shared Platform | Protected capacity lifecycle**.
+
+The cache pair can continue serving clients through one surviving VM while it has no
+further VM loss margin. The single publication worker has no peer to take over. Assess
+[what protection remains](../../../operations/06-resilience/README.md#remaining-protection)
+for each affected service. After repair, recheck the selected capacity and the owner's
+service criteria before restoring the original protection claim.
 
 ## Realization
 

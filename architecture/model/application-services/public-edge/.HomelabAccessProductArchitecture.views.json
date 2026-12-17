@@ -1,0 +1,1414 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "published-service-reference",
+      "title": "Public Edge Reference Deployment",
+      "owner": ".",
+      "subject": "HL-PUBLIC-EDGE-REFERENCE",
+      "presentation": true,
+      "width": 1650,
+      "height": 565,
+      "boundaries": [
+        {
+          "id": "external-edge",
+          "label": "Tier 2 · DMZ / external_edge",
+          "kind": "group",
+          "x": 362,
+          "y": 85,
+          "width": 761,
+          "height": 400
+        },
+        {
+          "id": "origin",
+          "label": "Selected Services or Lab origin",
+          "kind": "group",
+          "x": 1340,
+          "y": 182,
+          "width": 279,
+          "height": 210
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-PUBLIC-EDGE-REFERENCE-CLIENT",
+          "x": 25,
+          "y": 246,
+          "width": 225,
+          "height": 60
+        },
+        {
+          "element": "HL-PUBLIC-EDGE-REFERENCE-VIP",
+          "x": 385,
+          "y": 246,
+          "width": 220,
+          "height": 60,
+          "parent": "external-edge"
+        },
+        {
+          "element": "HL-PUBLIC-EDGE-REFERENCE-LB1",
+          "x": 865,
+          "y": 147,
+          "width": 230,
+          "height": 60,
+          "parent": "external-edge"
+        },
+        {
+          "element": "HL-PUBLIC-EDGE-REFERENCE-LB2",
+          "x": 865,
+          "y": 246,
+          "width": 230,
+          "height": 60,
+          "parent": "external-edge"
+        },
+        {
+          "element": "HL-PUBLIC-EDGE-REFERENCE-LB3",
+          "x": 865,
+          "y": 345,
+          "width": 230,
+          "height": 60,
+          "parent": "external-edge"
+        },
+        {
+          "element": "HL-PUBLIC-EDGE-REFERENCE-ORIGIN",
+          "x": 1364,
+          "y": 246,
+          "width": 230,
+          "height": 60,
+          "parent": "origin"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-PUBLIC-EDGE-REFERENCE-LISTEN",
+          "from": "HL-PUBLIC-EDGE-REFERENCE-CLIENT",
+          "to": "HL-PUBLIC-EDGE-REFERENCE-VIP",
+          "points": [
+            [
+              250,
+              276
+            ],
+            [
+              385,
+              276
+            ]
+          ],
+          "label": [
+            318,
+            259
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-PUBLIC-EDGE-REFERENCE-VIP1",
+          "from": "HL-PUBLIC-EDGE-REFERENCE-VIP",
+          "to": "HL-PUBLIC-EDGE-REFERENCE-LB1",
+          "points": [
+            [
+              605,
+              256
+            ],
+            [
+              683,
+              256
+            ],
+            [
+              683,
+              177
+            ],
+            [
+              865,
+              177
+            ]
+          ],
+          "label": [
+            767,
+            161
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-PUBLIC-EDGE-REFERENCE-VIP2",
+          "from": "HL-PUBLIC-EDGE-REFERENCE-VIP",
+          "to": "HL-PUBLIC-EDGE-REFERENCE-LB2",
+          "points": [
+            [
+              605,
+              276
+            ],
+            [
+              865,
+              276
+            ]
+          ],
+          "label": [
+            736,
+            258
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-PUBLIC-EDGE-REFERENCE-VIP3",
+          "from": "HL-PUBLIC-EDGE-REFERENCE-VIP",
+          "to": "HL-PUBLIC-EDGE-REFERENCE-LB3",
+          "points": [
+            [
+              605,
+              298
+            ],
+            [
+              683,
+              298
+            ],
+            [
+              683,
+              375
+            ],
+            [
+              865,
+              375
+            ]
+          ],
+          "label": [
+            768,
+            359
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-PUBLIC-EDGE-REFERENCE-ORIGIN1",
+          "from": "HL-PUBLIC-EDGE-REFERENCE-LB1",
+          "to": "HL-PUBLIC-EDGE-REFERENCE-ORIGIN",
+          "points": [
+            [
+              1095,
+              177
+            ],
+            [
+              1223,
+              177
+            ],
+            [
+              1223,
+              256
+            ],
+            [
+              1364,
+              256
+            ]
+          ],
+          "label": [
+            1214,
+            160
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-PUBLIC-EDGE-REFERENCE-ORIGIN2",
+          "from": "HL-PUBLIC-EDGE-REFERENCE-LB2",
+          "to": "HL-PUBLIC-EDGE-REFERENCE-ORIGIN",
+          "points": [
+            [
+              1095,
+              276
+            ],
+            [
+              1364,
+              276
+            ]
+          ],
+          "label": [
+            1228,
+            261
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-PUBLIC-EDGE-REFERENCE-ORIGIN3",
+          "from": "HL-PUBLIC-EDGE-REFERENCE-LB3",
+          "to": "HL-PUBLIC-EDGE-REFERENCE-ORIGIN",
+          "points": [
+            [
+              1095,
+              375
+            ],
+            [
+              1223,
+              375
+            ],
+            [
+              1223,
+              297
+            ],
+            [
+              1364,
+              297
+            ]
+          ],
+          "label": [
+            1215,
+            359
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        }
+      ]
+    },
+    {
+      "id": "lab-application-access",
+      "title": "Private Lab Application",
+      "owner": ".",
+      "subject": "HL-LAB-APPLICATION-REFERENCE",
+      "presentation": true,
+      "width": 1338,
+      "height": 544,
+      "boundaries": [
+        {
+          "id": "lab",
+          "label": "Lab KaaS · lab-demo namespace",
+          "kind": "group",
+          "x": 374,
+          "y": 190,
+          "width": 916,
+          "height": 305
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-LAB-APP-CLIENT",
+          "x": 25,
+          "y": 270,
+          "width": 240,
+          "height": 60
+        },
+        {
+          "element": "HL-LAB-APP-INGRESS",
+          "x": 400,
+          "y": 270,
+          "width": 220,
+          "height": 60,
+          "parent": "lab"
+        },
+        {
+          "element": "HL-LAB-APP-DEPLOYMENT",
+          "x": 848,
+          "y": 270,
+          "width": 220,
+          "height": 60,
+          "parent": "lab"
+        },
+        {
+          "element": "HL-LAB-APP-CONTROLS",
+          "x": 848,
+          "y": 397,
+          "width": 220,
+          "height": 60,
+          "parent": "lab"
+        },
+        {
+          "element": "HL-LAB-APP-SOURCE",
+          "x": 848,
+          "y": 65,
+          "width": 220,
+          "height": 60
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-LAB-APP-CLIENT-ROUTE",
+          "from": "HL-LAB-APP-CLIENT",
+          "to": "HL-LAB-APP-INGRESS",
+          "points": [
+            [
+              265,
+              300
+            ],
+            [
+              400,
+              300
+            ]
+          ],
+          "label": [
+            339,
+            282
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-LAB-APP-BACKEND",
+          "from": "HL-LAB-APP-INGRESS",
+          "to": "HL-LAB-APP-DEPLOYMENT",
+          "points": [
+            [
+              620,
+              300
+            ],
+            [
+              848,
+              300
+            ]
+          ],
+          "label": [
+            734,
+            282
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-LAB-APP-ORIGIN",
+          "from": "HL-LAB-APP-DEPLOYMENT",
+          "to": "HL-LAB-APP-SOURCE",
+          "points": [
+            [
+              955,
+              270
+            ],
+            [
+              955,
+              125
+            ]
+          ],
+          "label": [
+            1046,
+            164
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-LAB-APP-BOUNDARY",
+          "from": "HL-LAB-APP-DEPLOYMENT",
+          "to": "HL-LAB-APP-CONTROLS",
+          "points": [
+            [
+              955,
+              330
+            ],
+            [
+              955,
+              397
+            ]
+          ],
+          "label": [
+            1033,
+            366
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        }
+      ]
+    },
+    {
+      "id": "public-certificate-distribution",
+      "title": "Optional Public Certificate Distribution",
+      "owner": ".",
+      "subject": "HL-PUBLIC-CERT-REFERENCE",
+      "presentation": true,
+      "width": 1450,
+      "height": 498,
+      "boundaries": [
+        {
+          "id": "tier2",
+          "label": "Tier 2 · public edge certificate lifecycle",
+          "kind": "group",
+          "x": 520,
+          "y": 220,
+          "width": 900,
+          "height": 238
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-PUBLIC-CERT-AUTHORITY",
+          "x": 55,
+          "y": 80,
+          "width": 265,
+          "height": 60
+        },
+        {
+          "element": "HL-PUBLIC-CERT-CONTROLLER",
+          "x": 565,
+          "y": 283,
+          "width": 265,
+          "height": 60,
+          "parent": "tier2"
+        },
+        {
+          "element": "HL-PUBLIC-CERT-EDGE",
+          "x": 1125,
+          "y": 283,
+          "width": 250,
+          "height": 60,
+          "parent": "tier2"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-PUBLIC-CERT-ORDER",
+          "from": "HL-PUBLIC-CERT-CONTROLLER",
+          "to": "HL-PUBLIC-CERT-AUTHORITY",
+          "points": [
+            [
+              565,
+              314
+            ],
+            [
+              190,
+              314
+            ],
+            [
+              190,
+              140
+            ]
+          ],
+          "label": [
+            371,
+            298
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-PUBLIC-CERT-CHALLENGE",
+          "from": "HL-PUBLIC-CERT-AUTHORITY",
+          "to": "HL-PUBLIC-CERT-EDGE",
+          "points": [
+            [
+              320,
+              110
+            ],
+            [
+              1248,
+              110
+            ],
+            [
+              1248,
+              283
+            ]
+          ],
+          "label": [
+            755,
+            94
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        },
+        {
+          "element": "HL-PUBLIC-CERT-DEPLOY-CHANNEL",
+          "from": "HL-PUBLIC-CERT-CONTROLLER",
+          "to": "HL-PUBLIC-CERT-EDGE",
+          "points": [
+            [
+              830,
+              314
+            ],
+            [
+              1125,
+              314
+            ]
+          ],
+          "label": [
+            981,
+            297
+          ],
+          "labelMoved": true,
+          "routeMoved": true
+        }
+      ]
+    },
+    {
+      "id": "public-edge-guest-realization",
+      "title": "Public Edge | Load-balancer guest and platform backing",
+      "owner": ".",
+      "subject": "HL-EDGE-GUEST-TYPE",
+      "presentation": true,
+      "width": 1510,
+      "height": 1000,
+      "nodes": [
+        {
+          "element": "HL-EDGE-GUEST-TYPE",
+          "x": 295,
+          "y": 32,
+          "width": 846,
+          "height": 665,
+          "compartments": {
+            "attributes": "hide",
+            "documentation": "hide",
+            "ports": "hide"
+          }
+        },
+        {
+          "element": "HL-EDGE-GUEST-VIP",
+          "x": 25,
+          "y": 167,
+          "width": 234,
+          "height": 84
+        },
+        {
+          "element": "HL-EDGE-GUEST-NETWORK",
+          "x": 25,
+          "y": 398,
+          "width": 238,
+          "height": 140
+        },
+        {
+          "element": "HL-EDGE-GUEST-OS",
+          "x": 318,
+          "y": 104,
+          "width": 798,
+          "height": 245,
+          "parent": "HL-EDGE-GUEST-TYPE",
+          "compartments": {
+            "attributes": "hide",
+            "documentation": "hide",
+            "ports": "hide"
+          }
+        },
+        {
+          "element": "HL-EDGE-GUEST-KEEPALIVED",
+          "x": 335,
+          "y": 217,
+          "width": 207,
+          "height": 77,
+          "parent": "HL-EDGE-GUEST-OS"
+        },
+        {
+          "element": "HL-EDGE-GUEST-HAPROXY",
+          "x": 580,
+          "y": 217,
+          "width": 246,
+          "height": 112,
+          "parent": "HL-EDGE-GUEST-OS"
+        },
+        {
+          "element": "HL-EDGE-GUEST-QEMU",
+          "x": 844,
+          "y": 217,
+          "width": 237,
+          "height": 86,
+          "parent": "HL-EDGE-GUEST-OS",
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-EDGE-GUEST-NIC",
+          "x": 334,
+          "y": 426,
+          "width": 214,
+          "height": 78,
+          "parent": "HL-EDGE-GUEST-TYPE"
+        },
+        {
+          "element": "HL-EDGE-GUEST-OS-DISK",
+          "x": 579,
+          "y": 426,
+          "width": 225,
+          "height": 105,
+          "parent": "HL-EDGE-GUEST-TYPE"
+        },
+        {
+          "element": "HL-EDGE-GUEST-TPM",
+          "x": 859,
+          "y": 426,
+          "width": 221,
+          "height": 78,
+          "parent": "HL-EDGE-GUEST-TYPE"
+        },
+        {
+          "element": "HL-EDGE-GUEST-TPM-STATE",
+          "x": 859,
+          "y": 590,
+          "width": 221,
+          "height": 76,
+          "parent": "HL-EDGE-GUEST-TYPE"
+        },
+        {
+          "element": "HL-EDGE-GUEST-TEMPLATE",
+          "x": 1213,
+          "y": 110,
+          "width": 268,
+          "height": 81
+        },
+        {
+          "element": "HL-EDGE-GUEST-DATASTORE",
+          "x": 1213,
+          "y": 438,
+          "width": 268,
+          "height": 84
+        },
+        {
+          "element": "HL-EDGE-GUEST-PLACEMENT",
+          "x": 1213,
+          "y": 727,
+          "width": 268,
+          "height": 81
+        },
+        {
+          "element": "HL-EDGE-GUEST-RUNTIME",
+          "x": 533,
+          "y": 729,
+          "width": 323,
+          "height": 81
+        },
+        {
+          "element": "HL-EDGE-GUEST-SERVERS",
+          "x": 533,
+          "y": 897,
+          "width": 323,
+          "height": 79
+        },
+        {
+          "element": "HL-EDGE-GUEST-DRIVES",
+          "x": 1213,
+          "y": 897,
+          "width": 268,
+          "height": 79
+        },
+        {
+          "element": "HL-EDGE-GUEST-INIT",
+          "parent": "HL-EDGE-GUEST-TYPE",
+          "x": 334,
+          "y": 566,
+          "width": 214,
+          "height": 75,
+          "compartments": {
+            "documentation": "hide"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-EDGE-GUEST-VIP-ELIGIBILITY",
+          "from": "HL-EDGE-GUEST-KEEPALIVED",
+          "to": "HL-EDGE-GUEST-VIP",
+          "points": [
+            [
+              335,
+              250
+            ],
+            [
+              286,
+              250
+            ],
+            [
+              286,
+              208
+            ],
+            [
+              259,
+              208
+            ]
+          ],
+          "label": [
+            257,
+            278
+          ]
+        },
+        {
+          "element": "HL-EDGE-GUEST-VIP-NETWORK",
+          "from": "HL-EDGE-GUEST-VIP",
+          "to": "HL-EDGE-GUEST-NETWORK",
+          "points": [
+            [
+              144,
+              251
+            ],
+            [
+              144,
+              398
+            ]
+          ],
+          "label": [
+            145,
+            365
+          ]
+        },
+        {
+          "element": "HL-EDGE-GUEST-ATTACHMENT",
+          "from": "HL-EDGE-GUEST-NIC",
+          "to": "HL-EDGE-GUEST-NETWORK",
+          "points": [
+            [
+              334,
+              462
+            ],
+            [
+              263,
+              462
+            ]
+          ],
+          "label": [
+            286,
+            387
+          ]
+        },
+        {
+          "element": "HL-EDGE-GUEST-TRACK",
+          "from": "HL-EDGE-GUEST-KEEPALIVED",
+          "to": "HL-EDGE-GUEST-HAPROXY",
+          "points": [
+            [
+              542,
+              255
+            ],
+            [
+              580,
+              255
+            ]
+          ],
+          "label": [
+            558,
+            207
+          ]
+        },
+        {
+          "element": "HL-EDGE-GUEST-BOOT",
+          "from": "HL-EDGE-GUEST-OS",
+          "to": "HL-EDGE-GUEST-OS-DISK",
+          "points": [
+            [
+              695,
+              349
+            ],
+            [
+              695,
+              426
+            ]
+          ],
+          "label": [
+            730,
+            378
+          ]
+        },
+        {
+          "element": "HL-EDGE-GUEST-DISK-STORE",
+          "from": "HL-EDGE-GUEST-OS-DISK",
+          "to": "HL-EDGE-GUEST-DATASTORE",
+          "points": [
+            [
+              804,
+              455
+            ],
+            [
+              819,
+              455
+            ],
+            [
+              819,
+              389
+            ],
+            [
+              1169,
+              389
+            ],
+            [
+              1169,
+              473
+            ],
+            [
+              1213,
+              473
+            ]
+          ],
+          "label": [
+            1013,
+            369
+          ]
+        },
+        {
+          "element": "HL-EDGE-GUEST-TPM-BACKING",
+          "from": "HL-EDGE-GUEST-TPM",
+          "to": "HL-EDGE-GUEST-TPM-STATE",
+          "points": [
+            [
+              964,
+              504
+            ],
+            [
+              964,
+              590
+            ]
+          ],
+          "label": [
+            951,
+            554
+          ]
+        },
+        {
+          "element": "HL-EDGE-GUEST-TPM-STORE",
+          "from": "HL-EDGE-GUEST-TPM-STATE",
+          "to": "HL-EDGE-GUEST-DATASTORE",
+          "points": [
+            [
+              1080,
+              627
+            ],
+            [
+              1170,
+              627
+            ],
+            [
+              1170,
+              503
+            ],
+            [
+              1213,
+              503
+            ]
+          ],
+          "label": [
+            1140,
+            663
+          ]
+        },
+        {
+          "element": "HL-EDGE-GUEST-CLONE",
+          "from": "HL-EDGE-GUEST-OS",
+          "to": "HL-EDGE-GUEST-TEMPLATE",
+          "points": [
+            [
+              1116,
+              149
+            ],
+            [
+              1213,
+              149
+            ]
+          ],
+          "label": [
+            1258,
+            94
+          ]
+        },
+        {
+          "element": "HL-EDGE-GUEST-TPM-SOURCE",
+          "from": "HL-EDGE-GUEST-TPM",
+          "to": "HL-EDGE-GUEST-TEMPLATE",
+          "points": [
+            [
+              1080,
+              470
+            ],
+            [
+              1107,
+              470
+            ],
+            [
+              1107,
+              364
+            ],
+            [
+              1185,
+              364
+            ],
+            [
+              1185,
+              173
+            ],
+            [
+              1213,
+              173
+            ]
+          ],
+          "label": [
+            1250,
+            350
+          ]
+        },
+        {
+          "element": "HL-EDGE-GUEST-AGENT-CHANNEL",
+          "from": "HL-EDGE-GUEST-QEMU",
+          "to": "HL-EDGE-GUEST-RUNTIME",
+          "points": [
+            [
+              1081,
+              262
+            ],
+            [
+              1124,
+              262
+            ],
+            [
+              1124,
+              681
+            ],
+            [
+              696,
+              681
+            ],
+            [
+              696,
+              729
+            ]
+          ],
+          "label": [
+            819,
+            713
+          ]
+        },
+        {
+          "element": "HL-EDGE-GUEST-HOST-CHOICE",
+          "from": "HL-EDGE-GUEST-PLACEMENT",
+          "to": "HL-EDGE-GUEST-RUNTIME",
+          "points": [
+            [
+              1213,
+              765
+            ],
+            [
+              856,
+              765
+            ]
+          ],
+          "label": [
+            1032,
+            755
+          ]
+        },
+        {
+          "element": "HL-EDGE-GUEST-SERVER-POOL",
+          "from": "HL-EDGE-GUEST-RUNTIME",
+          "to": "HL-EDGE-GUEST-SERVERS",
+          "points": [
+            [
+              696,
+              810
+            ],
+            [
+              696,
+              897
+            ]
+          ],
+          "label": [
+            741,
+            861
+          ]
+        },
+        {
+          "element": "HL-EDGE-GUEST-LOCAL-DRIVES",
+          "from": "HL-EDGE-GUEST-DATASTORE",
+          "to": "HL-EDGE-GUEST-DRIVES",
+          "points": [
+            [
+              1481,
+              484
+            ],
+            [
+              1496,
+              484
+            ],
+            [
+              1496,
+              933
+            ],
+            [
+              1481,
+              933
+            ]
+          ],
+          "label": [
+            1313,
+            863
+          ]
+        },
+        {
+          "element": "HL-EDGE-GUEST-AGENT-IMAGE",
+          "from": "HL-EDGE-GUEST-QEMU",
+          "to": "HL-EDGE-GUEST-TEMPLATE",
+          "points": [
+            [
+              1081,
+              237
+            ],
+            [
+              1160,
+              237
+            ],
+            [
+              1160,
+              161
+            ],
+            [
+              1213,
+              161
+            ]
+          ],
+          "label": [
+            1235,
+            226
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-EDGE-GUEST-HOST-BACKING",
+          "from": "HL-EDGE-GUEST-TYPE",
+          "to": "HL-EDGE-GUEST-RUNTIME",
+          "points": [
+            [
+              575,
+              697
+            ],
+            [
+              575,
+              729
+            ]
+          ],
+          "label": [
+            425,
+            711
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        }
+      ]
+    },
+    {
+      "id": "public-edge-clone-provenance",
+      "title": "Public Edge | Approved template and cloned guest",
+      "owner": ".",
+      "subject": "HL-EDGE-GUEST-TEMPLATE",
+      "presentation": true,
+      "width": 1760,
+      "height": 610,
+      "nodes": [
+        {
+          "element": "HL-EDGE-GUEST-TYPE",
+          "x": 40,
+          "y": 45,
+          "width": 740,
+          "height": 520,
+          "compartments": {
+            "attributes": "hide",
+            "documentation": "hide",
+            "ports": "hide"
+          }
+        },
+        {
+          "element": "HL-EDGE-GUEST-OS",
+          "parent": "HL-EDGE-GUEST-TYPE",
+          "x": 75,
+          "y": 120,
+          "width": 330,
+          "height": 88,
+          "compartments": {
+            "attributes": "hide",
+            "documentation": "hide",
+            "ports": "hide"
+          }
+        },
+        {
+          "element": "HL-EDGE-GUEST-OS-DISK",
+          "parent": "HL-EDGE-GUEST-TYPE",
+          "x": 452,
+          "y": 231,
+          "width": 290,
+          "height": 92
+        },
+        {
+          "element": "HL-EDGE-GUEST-NIC",
+          "parent": "HL-EDGE-GUEST-TYPE",
+          "x": 75,
+          "y": 367,
+          "width": 260,
+          "height": 81,
+          "compartments": {
+            "ports": "hide"
+          }
+        },
+        {
+          "element": "HL-EDGE-GUEST-INIT",
+          "parent": "HL-EDGE-GUEST-TYPE",
+          "x": 452,
+          "y": 431,
+          "width": 288,
+          "height": 78,
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-EDGE-GUEST-TEMPLATE",
+          "x": 1005,
+          "y": 75,
+          "width": 706,
+          "height": 473,
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-EDGE-TEMPLATE-SCSI0",
+          "parent": "HL-EDGE-GUEST-TEMPLATE",
+          "x": 1041,
+          "y": 228,
+          "width": 207,
+          "height": 87,
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-EDGE-TEMPLATE-BOOT-IMAGE",
+          "parent": "HL-EDGE-GUEST-TEMPLATE",
+          "x": 1301,
+          "y": 172,
+          "width": 372,
+          "height": 179,
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-EDGE-TEMPLATE-OS-CONTENT",
+          "parent": "HL-EDGE-TEMPLATE-BOOT-IMAGE",
+          "x": 1325,
+          "y": 245,
+          "width": 323,
+          "height": 71,
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-EDGE-TEMPLATE-DEVICE-DEFAULTS",
+          "parent": "HL-EDGE-GUEST-TEMPLATE",
+          "x": 1047,
+          "y": 378,
+          "width": 331,
+          "height": 95,
+          "compartments": {
+            "documentation": "hide"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-EDGE-GUEST-BOOT",
+          "from": "HL-EDGE-GUEST-OS",
+          "to": "HL-EDGE-GUEST-OS-DISK",
+          "points": [
+            [
+              286,
+              208
+            ],
+            [
+              286,
+              267
+            ],
+            [
+              452,
+              267
+            ]
+          ],
+          "label": [
+            373,
+            252
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-EDGE-GUEST-DISK-IMAGE",
+          "from": "HL-EDGE-GUEST-OS-DISK",
+          "to": "HL-EDGE-TEMPLATE-SCSI0",
+          "points": [
+            [
+              742,
+              276
+            ],
+            [
+              1041,
+              276
+            ]
+          ],
+          "label": [
+            890,
+            258
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-EDGE-TEMPLATE-DISK-IMPORT",
+          "from": "HL-EDGE-TEMPLATE-SCSI0",
+          "to": "HL-EDGE-TEMPLATE-BOOT-IMAGE",
+          "points": [
+            [
+              1248,
+              262
+            ],
+            [
+              1301,
+              262
+            ]
+          ],
+          "label": [
+            1285,
+            151
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-EDGE-GUEST-NIC-DEFAULT",
+          "from": "HL-EDGE-GUEST-NIC",
+          "to": "HL-EDGE-TEMPLATE-DEVICE-DEFAULTS",
+          "points": [
+            [
+              335,
+              409
+            ],
+            [
+              1047,
+              409
+            ]
+          ],
+          "label": [
+            680,
+            392
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-EDGE-GUEST-INIT-DEFAULT",
+          "from": "HL-EDGE-GUEST-INIT",
+          "to": "HL-EDGE-TEMPLATE-DEVICE-DEFAULTS",
+          "points": [
+            [
+              740,
+              468
+            ],
+            [
+              902,
+              468
+            ],
+            [
+              902,
+              452
+            ],
+            [
+              1047,
+              452
+            ]
+          ],
+          "label": [
+            899,
+            496
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        }
+      ]
+    },
+    {
+      "id": "public-edge-template-contents",
+      "title": "Public Edge | Approved Linux template contents",
+      "owner": ".",
+      "subject": "HL-EDGE-TEMPLATE-BOOT-IMAGE",
+      "presentation": true,
+      "width": 1210,
+      "height": 605,
+      "nodes": [
+        {
+          "element": "HL-EDGE-GUEST-TEMPLATE",
+          "x": 35,
+          "y": 42,
+          "width": 1137,
+          "height": 523,
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-EDGE-TEMPLATE-SCSI0",
+          "parent": "HL-EDGE-GUEST-TEMPLATE",
+          "x": 73,
+          "y": 211,
+          "width": 294,
+          "height": 90,
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-EDGE-TEMPLATE-BOOT-IMAGE",
+          "parent": "HL-EDGE-GUEST-TEMPLATE",
+          "x": 459,
+          "y": 126,
+          "width": 658,
+          "height": 367,
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-EDGE-TEMPLATE-OS-CONTENT",
+          "parent": "HL-EDGE-TEMPLATE-BOOT-IMAGE",
+          "x": 486,
+          "y": 199,
+          "width": 601,
+          "height": 252,
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-EDGE-TEMPLATE-QEMU-PACKAGE",
+          "parent": "HL-EDGE-TEMPLATE-OS-CONTENT",
+          "x": 552,
+          "y": 290,
+          "width": 461,
+          "height": 88,
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HL-EDGE-TEMPLATE-DEVICE-DEFAULTS",
+          "parent": "HL-EDGE-GUEST-TEMPLATE",
+          "x": 73,
+          "y": 401,
+          "width": 294,
+          "height": 91,
+          "compartments": {
+            "documentation": "hide"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-EDGE-TEMPLATE-DISK-IMPORT",
+          "from": "HL-EDGE-TEMPLATE-SCSI0",
+          "to": "HL-EDGE-TEMPLATE-BOOT-IMAGE",
+          "points": [
+            [
+              367,
+              253
+            ],
+            [
+              459,
+              253
+            ]
+          ],
+          "label": [
+            344,
+            195
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        }
+      ]
+    }
+  ]
+}

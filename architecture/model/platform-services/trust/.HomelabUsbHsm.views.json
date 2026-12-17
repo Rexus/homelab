@@ -1,0 +1,297 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "usb-hsm-internals",
+      "title": "USB HSM | Provider placement and access options",
+      "owner": ".",
+      "subject": "HL-USB-HSM-SERVICES",
+      "presentation": true,
+      "width": 1380,
+      "height": 914,
+      "boundaries": [
+        {
+          "id": "tier-0",
+          "label": "Tier 0",
+          "kind": "tier",
+          "x": 322,
+          "y": 35,
+          "width": 1030,
+          "height": 685
+        },
+        {
+          "id": "access-options",
+          "label": "Consumer integration options",
+          "kind": "group",
+          "parent": "online-services",
+          "x": 343,
+          "y": 111,
+          "width": 425,
+          "height": 591
+        },
+        {
+          "id": "online-services",
+          "label": "Connected key services",
+          "kind": "group",
+          "parent": "tier-0",
+          "x": 333,
+          "y": 76,
+          "width": 1005,
+          "height": 635
+        },
+        {
+          "id": "independent-custody",
+          "label": "Independent recovery",
+          "kind": "group",
+          "x": 846,
+          "y": 743,
+          "width": 478,
+          "height": 118
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-USB-HSM-CONSUMER",
+          "x": 20,
+          "y": 158,
+          "width": 236,
+          "height": 126
+        },
+        {
+          "element": "HL-USB-HSM-ACCESS-PROFILE",
+          "parent": "access-options",
+          "x": 368,
+          "y": 151,
+          "width": 374,
+          "height": 64
+        },
+        {
+          "element": "HL-USB-HSM-DIRECT",
+          "parent": "access-options",
+          "x": 368,
+          "y": 257,
+          "width": 374,
+          "height": 64
+        },
+        {
+          "element": "HL-USB-HSM-API",
+          "parent": "access-options",
+          "x": 368,
+          "y": 399,
+          "width": 374,
+          "height": 284
+        },
+        {
+          "element": "HL-USB-HSM-API-STATE",
+          "parent": "HL-USB-HSM-API",
+          "x": 395,
+          "y": 604,
+          "width": 318,
+          "height": 63
+        },
+        {
+          "element": "HL-USB-HSM-MEMBER",
+          "parent": "online-services",
+          "x": 859,
+          "y": 139,
+          "width": 464,
+          "height": 398
+        },
+        {
+          "element": "HL-USB-HSM-HOST",
+          "parent": "HL-USB-HSM-MEMBER",
+          "x": 885,
+          "y": 218,
+          "width": 412,
+          "height": 100
+        },
+        {
+          "element": "HL-USB-HSM-TOKEN",
+          "parent": "HL-USB-HSM-MEMBER",
+          "x": 885,
+          "y": 382,
+          "width": 412,
+          "height": 138
+        },
+        {
+          "element": "HL-USB-HSM-ALTERNATES",
+          "parent": "online-services",
+          "x": 859,
+          "y": 565,
+          "width": 464,
+          "height": 76
+        },
+        {
+          "element": "HL-USB-HSM-RECOVERY",
+          "parent": "independent-custody",
+          "x": 859,
+          "y": 779,
+          "width": 450,
+          "height": 69
+        },
+        {
+          "element": "HL-USB-HSM-API-POLICY",
+          "parent": "HL-USB-HSM-API",
+          "x": 395,
+          "y": 462,
+          "width": 318,
+          "height": 63
+        },
+        {
+          "element": "HL-USB-HSM-API-AUDIT",
+          "parent": "HL-USB-HSM-API",
+          "x": 395,
+          "y": 532,
+          "width": 318,
+          "height": 65
+        },
+        {
+          "element": "HL-USB-HSM-TOKEN-PERMISSIONS",
+          "parent": "HL-USB-HSM-TOKEN",
+          "x": 912,
+          "y": 459,
+          "width": 355,
+          "height": 53
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-USB-HSM-CONSUMER-PROFILE",
+          "from": "HL-USB-HSM-CONSUMER",
+          "to": "HL-USB-HSM-ACCESS-PROFILE",
+          "points": [
+            [
+              256,
+              180
+            ],
+            [
+              368,
+              180
+            ]
+          ],
+          "label": [
+            312,
+            163
+          ]
+        },
+        {
+          "element": "HL-USB-HSM-DIRECT-PROVIDER",
+          "from": "HL-USB-HSM-DIRECT",
+          "to": "HL-USB-HSM-MEMBER",
+          "points": [
+            [
+              742,
+              307
+            ],
+            [
+              859,
+              307
+            ]
+          ],
+          "label": [
+            801,
+            286
+          ]
+        },
+        {
+          "element": "HL-USB-HSM-API-PROVIDER",
+          "from": "HL-USB-HSM-API",
+          "to": "HL-USB-HSM-MEMBER",
+          "points": [
+            [
+              742,
+              462
+            ],
+            [
+              859,
+              462
+            ]
+          ],
+          "label": [
+            802,
+            442
+          ]
+        },
+        {
+          "element": "HL-USB-HSM-ATTACHMENT",
+          "from": "HL-USB-HSM-HOST",
+          "to": "HL-USB-HSM-TOKEN",
+          "points": [
+            [
+              1297,
+              302
+            ],
+            [
+              1304,
+              302
+            ],
+            [
+              1304,
+              451
+            ],
+            [
+              1297,
+              451
+            ]
+          ],
+          "label": [
+            1224,
+            358
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-USB-HSM-INDEPENDENT-RECOVERY",
+          "from": "HL-USB-HSM-MEMBER",
+          "to": "HL-USB-HSM-RECOVERY",
+          "points": [
+            [
+              1323,
+              499
+            ],
+            [
+              1342,
+              499
+            ],
+            [
+              1342,
+              815
+            ],
+            [
+              1309,
+              815
+            ]
+          ],
+          "label": [
+            1229,
+            736
+          ]
+        },
+        {
+          "element": "HL-USB-HSM-API-RECOVERY",
+          "from": "HL-USB-HSM-API",
+          "to": "HL-USB-HSM-RECOVERY",
+          "points": [
+            [
+              534,
+              683
+            ],
+            [
+              534,
+              815
+            ],
+            [
+              859,
+              815
+            ]
+          ],
+          "label": [
+            695,
+            797
+          ]
+        }
+      ]
+    }
+  ]
+}

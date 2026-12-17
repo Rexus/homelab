@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1590 1016" role="img" aria-labelledby="title" data-view-id="platform-protected-capacity">
+<title id="title">Shared Platform | Protected capacity lifecycle</title>
+<metadata>renderer=skyview-svg-12; source-sha256=eebd416438a52690bce3cd03bbe9c65bf34c474a145b29843aaa97446379865d; view-sha256=d5bf957fb330469a5dd3841673ffc2a040c21edfeac7f4c47211f34bc1f82f82</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1590" height="1016" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="select" data-boundary-kind="group" data-parent=""><title>Layout annotation: 1 · Admit the complete selection and inspect the resulting capacity</title>
+<rect x="18" y="18" width="1553" height="201" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="794.5" y="41" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">1 · Admit the complete selection and inspect the resulting capacity</text></g>
+<g data-model="HL-CAP-REFUSE" data-parent="select"><title>PlatformFunctionalArchitecture::CapacityProtection::refuseChange</title>
+<g transform="translate(44 70)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 118" width="280" height="118"><title>PlatformFunctionalArchitecture::CapacityProtection::refuseChange</title><rect class="diagram-card-outline" x=".75" y=".75" width="278.5" height="116.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">refuseChange</text></svg><svg width="280" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">No change authorized</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Retain the accepted state</text></svg></g></g>
+<g data-model="HL-CAP-ELIGIBILITY" data-parent="select"><title>PlatformFunctionalArchitecture::CapacityProtection::checkEligibility</title>
+<g transform="translate(451 70)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 118" width="280" height="118"><title>PlatformFunctionalArchitecture::CapacityProtection::checkEligibility</title><rect class="diagram-card-outline" x=".75" y=".75" width="278.5" height="116.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">checkEligibility</text></svg><svg width="280" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Owner, plan and authority</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Eligible placement for all</text></svg></g></g>
+<g data-model="HL-CAP-ESTABLISH" data-parent="select"><title>PlatformFunctionalArchitecture::CapacityProtection::establishCapacity</title>
+<g transform="translate(858 70)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 118" width="280" height="118"><title>PlatformFunctionalArchitecture::CapacityProtection::establishCapacity</title><rect class="diagram-card-outline" x=".75" y=".75" width="278.5" height="116.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">establishCapacity</text></svg><svg width="280" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Apply the approved scope</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Enroll protected members</text></svg></g></g>
+<g data-model="HL-CAP-INITIAL" data-parent="select"><title>PlatformFunctionalArchitecture::CapacityProtection::verifySelection</title>
+<g transform="translate(1265 70)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 118" width="280" height="118"><title>PlatformFunctionalArchitecture::CapacityProtection::verifySelection</title><rect class="diagram-card-outline" x=".75" y=".75" width="278.5" height="116.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">verifySelection</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: CheckCapacity</text></svg><svg width="280" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Match identities and hosts</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Check providers and rules</text></svg></g></g>
+<g data-boundary="impact" data-boundary-kind="group" data-parent=""><title>Layout annotation: 2 · Withdraw the prior claim on loss</title>
+<rect x="18" y="254" width="1553" height="200" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="794.5" y="277" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">2 · Withdraw the prior claim on loss</text></g>
+<g data-model="HL-CAP-CLOCKS" data-parent="impact"><title>PlatformFunctionalArchitecture::CapacityProtection::assessDeadlines</title>
+<g transform="translate(44 304)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 118" width="280" height="118"><title>PlatformFunctionalArchitecture::CapacityProtection::assessDeadlines</title><rect class="diagram-card-outline" x=".75" y=".75" width="278.5" height="116.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">assessDeadlines</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: AssessRestoration</text></svg><svg width="280" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Time both milestones</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Keep every proven miss</text></svg></g></g>
+<g data-model="HL-CAP-LOSS" data-parent="impact"><title>PlatformFunctionalArchitecture::CapacityProtection::recordLoss</title>
+<g transform="translate(451 304)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 118" width="280" height="118"><title>PlatformFunctionalArchitecture::CapacityProtection::recordLoss</title><rect class="diagram-card-outline" x=".75" y=".75" width="278.5" height="116.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">recordLoss</text></svg><svg width="280" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">One selected unit lost</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Reassess each service</text></svg></g></g>
+<g data-model="HL-CAP-MAINTAIN" data-parent="impact"><title>PlatformFunctionalArchitecture::CapacityProtection::maintainSelection</title>
+<g transform="translate(858 304)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 118" width="280" height="118"><title>PlatformFunctionalArchitecture::CapacityProtection::maintainSelection</title><rect class="diagram-card-outline" x=".75" y=".75" width="278.5" height="116.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">maintainSelection</text></svg><svg width="280" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Only the verified level</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Recheck on change</text></svg></g></g>
+<g data-model="HL-CAP-WITHHOLD" data-parent="impact"><title>PlatformFunctionalArchitecture::CapacityProtection::withholdClaim</title>
+<g transform="translate(1265 304)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 118" width="280" height="118"><title>PlatformFunctionalArchitecture::CapacityProtection::withholdClaim</title><rect class="diagram-card-outline" x=".75" y=".75" width="278.5" height="116.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">withholdClaim</text></svg><svg width="280" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">No protected handoff</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Resolve drift and retry</text></svg></g></g>
+<g data-boundary="restore" data-boundary-kind="group" data-parent=""><title>Layout annotation: 3 · Recover and requalify</title>
+<rect x="18" y="488" width="1553" height="509" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="794.5" y="511" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">3 · Recover and requalify</text></g>
+<g data-model="HL-CAP-SURVIVORS" data-parent="restore"><title>PlatformFunctionalArchitecture::CapacityProtection::assessSurvivors</title>
+<g transform="translate(451 538)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 118" width="280" height="118"><title>PlatformFunctionalArchitecture::CapacityProtection::assessSurvivors</title><rect class="diagram-card-outline" x=".75" y=".75" width="278.5" height="116.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">assessSurvivors</text></svg><svg width="280" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Probe before repair</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Include refusal and state</text></svg></g></g>
+<g data-model="HL-CAP-ROUTE" data-parent="restore"><title>PlatformFunctionalArchitecture::CapacityProtection::assessRecovery</title>
+<g transform="translate(858 538)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 118" width="280" height="118"><title>PlatformFunctionalArchitecture::CapacityProtection::assessRecovery</title><rect class="diagram-card-outline" x=".75" y=".75" width="278.5" height="116.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">assessRecovery</text></svg><svg width="280" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Check safe ownership</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Authority and resources</text></svg></g></g>
+<g data-model="HL-CAP-SERVICE" data-parent="restore"><title>PlatformFunctionalArchitecture::CapacityProtection::restoreService</title>
+<g transform="translate(1265 538)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 118" width="280" height="118"><title>PlatformFunctionalArchitecture::CapacityProtection::restoreService</title><rect class="diagram-card-outline" x=".75" y=".75" width="278.5" height="116.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">restoreService</text></svg><svg width="280" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Restore the function</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Verify the client path</text></svg></g></g>
+<g data-model="HL-CAP-RETURN" data-parent="restore"><title>PlatformFunctionalArchitecture::CapacityProtection::confirmReturn</title>
+<g transform="translate(44 772)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 118" width="280" height="118"><title>PlatformFunctionalArchitecture::CapacityProtection::confirmReturn</title><rect class="diagram-card-outline" x=".75" y=".75" width="278.5" height="116.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">confirmReturn</text></svg><svg width="280" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Reinstate verified level</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Keep SLA history separate</text></svg></g></g>
+<g data-model="HL-CAP-RECHECK" data-parent="restore"><title>PlatformFunctionalArchitecture::CapacityProtection::requalify</title>
+<g transform="translate(451 772)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 118" width="280" height="118"><title>PlatformFunctionalArchitecture::CapacityProtection::requalify</title><rect class="diagram-card-outline" x=".75" y=".75" width="278.5" height="116.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">requalify</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: CheckCapacity</text></svg><svg width="280" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Check all members again</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Verify placement and state</text></svg></g></g>
+<g data-model="HL-CAP-REPAIR" data-parent="restore"><title>PlatformFunctionalArchitecture::CapacityProtection::restoreCapacity</title>
+<g transform="translate(858 772)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 118" width="280" height="118"><title>PlatformFunctionalArchitecture::CapacityProtection::restoreCapacity</title><rect class="diagram-card-outline" x=".75" y=".75" width="278.5" height="116.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">restoreCapacity</text></svg><svg width="280" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Repair or rejoin safely</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Even if service continued</text></svg></g></g>
+<g data-model="HL-CAP-ESCALATE" data-parent="restore"><title>PlatformFunctionalArchitecture::CapacityProtection::escalate</title>
+<g transform="translate(1265 772)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 118" width="280" height="118"><title>PlatformFunctionalArchitecture::CapacityProtection::escalate</title><rect class="diagram-card-outline" x=".75" y=".75" width="278.5" height="116.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">escalate</text></svg><svg width="280" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Keep unsafe capacity out</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Continue SLA assessment</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CAP-REFUSAL" data-kind="dependency" data-from="HL-CAP-REFUSE" data-to="HL-CAP-ELIGIBILITY"><title>PlatformFunctionalArchitecture::CapacityProtection::Ineligible</title><polyline class="relationship-line" points="324,129 451,129 "/>
+<path class="relationship-label-leader" d="M387 129 L387 121"/>
+<text x="387" y="116" class="relationship-label">Ineligible</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CAP-SELECTION" data-kind="dependency" data-from="HL-CAP-ESTABLISH" data-to="HL-CAP-ELIGIBILITY"><title>PlatformFunctionalArchitecture::CapacityProtection::Admitted</title><polyline class="relationship-line" points="858,129 731,129 "/>
+<path class="relationship-label-leader" d="M795 129 L795 121"/>
+<text x="795" y="116" class="relationship-label">Admitted</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CAP-READBACK" data-kind="dependency" data-from="HL-CAP-INITIAL" data-to="HL-CAP-ESTABLISH"><title>PlatformFunctionalArchitecture::CapacityProtection::Actual state</title><polyline class="relationship-line" points="1265,129 1138,129 "/>
+<path class="relationship-label-leader" d="M1202 129 L1202 121"/>
+<text x="1202" y="116" class="relationship-label">Actual state</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CAP-ORIGIN" data-kind="dependency" data-from="HL-CAP-CLOCKS" data-to="HL-CAP-LOSS"><title>PlatformFunctionalArchitecture::CapacityProtection::One start event</title><polyline class="relationship-line" points="324,363 451,363 "/>
+<path class="relationship-label-leader" d="M387 363 L387 355"/>
+<text x="387" y="350" class="relationship-label">One start event</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CAP-BASELINE" data-kind="dependency" data-from="HL-CAP-LOSS" data-to="HL-CAP-MAINTAIN"><title>PlatformFunctionalArchitecture::CapacityProtection::Prior selection</title><polyline class="relationship-line" points="731,363 858,363 "/>
+<path class="relationship-label-leader" d="M794 363 L794 355"/>
+<text x="794" y="350" class="relationship-label">Prior selection</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CAP-VALID" data-kind="dependency" data-from="HL-CAP-MAINTAIN" data-to="HL-CAP-INITIAL"><title>PlatformFunctionalArchitecture::CapacityProtection::Confirmed</title><polyline class="relationship-line" points="1055,304 1055,243 1310,243 1310,188 "/>
+<path class="relationship-label-leader" d="M1180 243 L1180 238"/>
+<text x="1180" y="233" class="relationship-label">Confirmed</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CAP-HOLD" data-kind="dependency" data-from="HL-CAP-WITHHOLD" data-to="HL-CAP-INITIAL"><title>PlatformFunctionalArchitecture::CapacityProtection::Unconfirmed</title><polyline class="relationship-line" points="1440,304 1440,188 "/>
+<path class="relationship-label-leader" d="M1440 235.5 L1450 235.5"/>
+<text x="1496" y="239" class="relationship-label">Unconfirmed</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CAP-SURVIVING" data-kind="dependency" data-from="HL-CAP-SURVIVORS" data-to="HL-CAP-LOSS"><title>PlatformFunctionalArchitecture::CapacityProtection::Remaining units</title><polyline class="relationship-line" points="498,538 498,422 "/>
+<path class="relationship-label-leader" d="M498 469.5 L511.5 469.5"/>
+<text x="567" y="473" class="relationship-label">Remaining units</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CAP-IMPACT" data-kind="dependency" data-from="HL-CAP-ROUTE" data-to="HL-CAP-SURVIVORS"><title>PlatformFunctionalArchitecture::CapacityProtection::Service finding</title><polyline class="relationship-line" points="858,597 731,597 "/>
+<path class="relationship-label-leader" d="M795 597 L795 589"/>
+<text x="795" y="584" class="relationship-label">Service finding</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CAP-SERVICE-ROUTE" data-kind="dependency" data-from="HL-CAP-SERVICE" data-to="HL-CAP-ROUTE"><title>PlatformFunctionalArchitecture::CapacityProtection::If needed</title><polyline class="relationship-line" points="1265,597 1138,597 "/>
+<path class="relationship-label-leader" d="M1202 597 L1202 589"/>
+<text x="1202" y="584" class="relationship-label">If needed</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CAP-CAPACITY-ROUTE" data-kind="dependency" data-from="HL-CAP-REPAIR" data-to="HL-CAP-ROUTE"><title>PlatformFunctionalArchitecture::CapacityProtection::Safe path</title><polyline class="relationship-line" points="962,772 962,656 "/>
+<path class="relationship-label-leader" d="M962 712.5 L969 712.5"/>
+<text x="1006" y="716" class="relationship-label">Safe path</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CAP-BLOCKED" data-kind="dependency" data-from="HL-CAP-ESCALATE" data-to="HL-CAP-ROUTE"><title>PlatformFunctionalArchitecture::CapacityProtection::Blocked</title><polyline class="relationship-line" points="1380,772 1380,716 1090,716 1090,656 "/>
+<path class="relationship-label-leader" d="M1230 716 L1230 710"/>
+<text x="1230" y="705" class="relationship-label">Blocked</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CAP-REPAIRED" data-kind="dependency" data-from="HL-CAP-RECHECK" data-to="HL-CAP-REPAIR"><title>PlatformFunctionalArchitecture::CapacityProtection::Fresh readback</title><polyline class="relationship-line" points="731,831 858,831 "/>
+<path class="relationship-label-leader" d="M794 831 L794 823"/>
+<text x="794" y="818" class="relationship-label">Fresh readback</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CAP-REINSTATED" data-kind="dependency" data-from="HL-CAP-RETURN" data-to="HL-CAP-RECHECK"><title>PlatformFunctionalArchitecture::CapacityProtection::Qualified</title><polyline class="relationship-line" points="324,831 451,831 "/>
+<path class="relationship-label-leader" d="M387 831 L387 823"/>
+<text x="387" y="818" class="relationship-label">Qualified</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CAP-INCOMPLETE" data-kind="dependency" data-from="HL-CAP-ESCALATE" data-to="HL-CAP-RECHECK"><title>PlatformFunctionalArchitecture::CapacityProtection::Still degraded</title><polyline class="relationship-line" points="1405,890 1405,951 591,951 591,890 "/>
+<path class="relationship-label-leader" d="M1000 951 L1000 945"/>
+<text x="1000" y="940" class="relationship-label">Still degraded</text></g>
+</svg>

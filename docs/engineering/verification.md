@@ -123,6 +123,22 @@ to check access on either host. Check the source disk and independent full copy 
 manual VM is selected. On host loss, apply the service and protection deadlines to regained
 control and independent recovery respectively.
 
+### Baseline publication and delegated capacity
+
+Follow the [Shared Platform review](shared-platform-review.md) from System Overall to the two
+Software Intake requests and back through their providers. The
+[native lifecycle probe](../../tests/fixtures/PlatformLifecycleProbe.sysml) exercises eight
+qualification cases, five source selections and eleven delegated writes. Check the
+`platformLifecycleAssessment` result and fixture digest in the published manifest. A complete
+mask is 16777215. The predicates distinguish approval of a candidate from permission to create
+a VM, and a new clone from a guest retaining its original approval.
+
+| Boundary | Isolated check | Site evidence still needed |
+| --- | --- | --- |
+| [Managed baseline](../operations/01-hosting/templates/template-lifecycle.md) | [Registry and lifecycle tests](../../tests/test_tier_template_baseline.py) exercise a scoped qualification, invalid evidence, supersession, withdrawal and historical identity. | Observe the artifact, disposable full clone and rollback. Compare the earlier guest before and after the successor. Apply `HL-VC-INDEPENDENT-CLONE` to each guest. |
+| [Delegated capacity](delegated-capacity.md) | [Generated writer tests](../../tests/test_delegated_capacity.py) exercise both tiers, stale or cross-scope grants, quota and reserve, altered plans, lost state, interrupted writes and replay. | For [HL-VC-PLATFORM-DELEGATION](../../architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml) qualify the authenticated ingress, ownership, effective permissions, exclusive state, actual plan and readback. Confirm refusal cannot be bypassed. |
+| [Intended use](shared-platform-review.md) | Trace a new request, retained guest, refusal and recovery across the same provider contracts. | Have each consuming owner assess the workflow and resulting service. Record that decision separately from the requirement verdicts. |
+
 ### Platform guest handoff
 
 For `HL-VC-PLATFORM-GUEST-HANDOFF`, compare a newly created guest with the accepted request.
@@ -139,6 +155,14 @@ Publication records all 21 synthetic cases in `platformGuestHandoffAssessment`.
 The [three selected guests](../reference/capabilities/04-hosting/02-provisioning.md#guest-provisioning-examples)
 use the same action definition. Check the two evidence sources independently. A guest release
 does not qualify the cache group or confirm a publication.
+
+For the [cache and publication handoff](guest-handoff.md), exercise the following checks offline.
+
+| Native decision | Implementation and negative case |
+| --- | --- |
+| `GuestCreationAllowed` | [Request and plan tests](../../tests/test_guest_plan.py) check full clones, template identity, boot hardware, disk inputs and network. Refuse an unqualified source or unknown required value. |
+| `GuestEvidenceCurrent` | [Handoff tests](../../tests/test_guest_handoff.py) bind both observations to the applied operation and individual key. Reject the other guest's data, mixed revisions and evidence from before a previous release. |
+| `GuestHandoffAllowed` | [Target checks](../../tests/test_guest_targets.py) compare the actual inventory and variables. [Deployment tests](../../tests/test_tier_ci_execution.py) with simulated tools check that a refusal blocks configuration and a fresh retry can resume without another apply. |
 
 At the site, inspect the [actual guest and providers](implementation-binding.md#platform-guest-handoff).
 For a mismatch after creation, check that the writer preserves the result for reconciliation
@@ -208,6 +232,7 @@ A successful plan cannot prove the backing chain.
 | --- | --- |
 | [VM-loss scenario](../../architecture/model/HomelabSystemSpecification.sysml) → [shared requirement](../../architecture/model/resilience/HomelabRecoveryRequirements.sysml) → [shared case](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml) | Select the function, VM population and redundancy target. Verify continuity through survivors for each one-VM loss. Assess standalone restoration separately. |
 | [Full-clone independence](../../architecture/model/cloud-infrastructure/shared-platform/PlatformRequirements.sysml) → [two cache selections](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml) | Apply [HL-VC-INDEPENDENT-CLONE](../../architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml) per key. Compare the effective creation request, retained disk identity and backing chain. Verify independent restart after source withdrawal only on separately authorized isolated capacity. |
+| [Sole publication worker](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml) → [HL-VC-PUBLISHER-RETURN](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeVerificationCases.sysml) | Confirm new publication stops on worker loss. Check the restored workspace, writer and a new accepted version. Verify refusal and the ability to recover the single worker again. |
 | [Cache member realization](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml) → [cache case](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeVerificationCases.sysml) | Compare exact VM keys, the VIP and member addresses. Test loss of the owner and of a standby separately, followed by recovery, retrieval and independent refusal checks. |
 | [Host loss and recovery](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml) | Verify quorum, placement, safe writes and restored protection. Check the residual service margin independently of the degraded host count. |
 | [Three-host baseline](../../architecture/model/configurations/ThreeHostBaseline.sysml) | Apply `checkHostLoss` and `checkRestoration` separately to each host from healthy state. Trace each affected service, OSD backing, remaining capacity, network eligibility and post-rejoin placement. Withdraw HA at two hosts and verify each service's residual margin. |
@@ -223,6 +248,38 @@ hosts pass the separation check. The [native placement checks](../../tests/test_
 also reject shared physical backing, a missing group binding or a consumer-owned copy. The fixture includes
 a late service return, a late repair despite continuity,
 missing evidence and missing SLA. The example seconds apply only to these tests.
+
+#### Protected capacity lifecycle
+
+Use the [private capacity and incident checks](protected-capacity.md) for all three examples.
+The [plan and readback tests](../../tests/test_capacity.py) exercise a standalone guest, the
+pair and an expanded cache group. They reject shared hosts, unknown placement and stale evidence.
+The [SLA tests](../../tests/test_restoration.py) separate both inclusive limits and retain prior
+misses. The [wrapper](../../tests/test_tier_ci_execution.py) and [HA role tests](../../tests/test_tier_proxmox_ha.py)
+use isolated inputs and simulated providers. They establish refusal paths only within those fixtures.
+Keep actual site commissioning, failure exercises and stakeholder decisions open until evidenced.
+
+Follow [the shared behavior](../reference/capabilities/04-hosting/README.md#protected-capacity-lifecycle)
+through the [three losses](../operations/06-resilience/README.md#remaining-protection).
+The [native capacity fixture](../../tests/fixtures/ProtectedCapacityProbe.sysml) reads the selected
+counts and remaining units from the same actions used in those scenarios. Expect `intake-1` to go
+from one to zero, the cache pair from two to one and the hosts from three to two. These counts
+bound the surviving population. Only a service probe can establish a working path.
+
+Publication also evaluates four separated guests on five eligible hosts and a twenty-host
+population. Reject a group with one eligible host, an HA selection of two hosts, a missing
+member and stale, co-located or unhealthy observations. Require both the guest request decision and separate Tier 0 authority to change the group.
+Withhold repair without approval,
+authority or a safe path. Check [fencing and original resources](../../tests/fixtures/ProxmoxHaBoundaryProbe.sysml)
+separately for a restart elsewhere.
+
+The [milestone fixture](../../tests/fixtures/RestorationMilestoneProbe.sysml) uses synthetic
+limits of 30 and 300 seconds. Equality passes. An observation for another incident, service,
+probe or SLA revision leaves that milestone open. Reject future completion times. An overdue milestone confirmed outstanding fails even if the other
+result is unknown. A later successful repair cannot clear a recorded miss. Require a plan
+with a named owner before admission. The [system case](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml)
+and [owner walkthrough](../../architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml)
+remain separate. No site SLA, service observation or stakeholder decision is supplied here.
 
 Older software-intake assessments belong to the retired model and their original revisions. They
 are historical evidence, not fresh passes for these new identities or for live operation. Preserve
@@ -369,7 +426,8 @@ capacity/create/resize, Tier 0 baseline publication, consumer node maintenance a
 to the same [native guarded functions](../../architecture/model/cloud-service-management/change-management/HomelabChangeFunctionalArchitecture.sysml).
 The [change assessments](../../architecture/model/cloud-service-management/change-management/HomelabChangeVerification.sysml)
 target exact-operation authority, state custody, protected baseline and independent change-state
-recovery. They are planned; no delegated interface or privileged enforcement is qualified here.
+recovery. The [bounded writer](delegated-capacity.md) exercises the cache and intake path
+in isolation. Live enforcement and the other change paths still need qualification.
 
 The [trust/evidence assessments](../../architecture/model/security-and-privacy/trust-and-evidence/HomelabTrustAndEvidenceVerification.sysml)
 cover public-object freshness/retrieval, protected originals versus approved copies, independently

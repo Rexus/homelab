@@ -16,6 +16,7 @@ import yaml
 from tier_repo_test_support import TierRepositoryTestCase, UPSTREAM
 from generated_files import RepositoryWriter
 from payload import TIERS, copy_payload, validate_layout
+from capacity_projection import published_model
 
 
 class SourceLayout(TierRepositoryTestCase):
@@ -41,7 +42,12 @@ class SourceLayout(TierRepositoryTestCase):
             source = UPSTREAM / name
             generated = self.root / f"verify-{name}"
             manifest = json.loads((generated / ".generated-files.json").read_text())
+            if name == "shared":
+                self.assertIn("scripts/capacity-model.json", manifest["files"])
             for relative in set(manifest["files"]) | set(manifest["owned"]):
+                if name == "shared" and relative == "scripts/capacity-model.json":
+                    self.assertEqual(json.loads((generated / relative).read_text()), published_model(UPSTREAM))
+                    continue
                 if relative in ("README.md", "docs/README.md", "docs/architecture/README.md",
                                 "docs/deployment/README.md", "docs/development/README.md",
                                 "docs/administration/README.md", "docs/administration/logging-evidence.md",

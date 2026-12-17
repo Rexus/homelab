@@ -1,0 +1,294 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "hsm-client-path",
+      "title": "Trust | Restricted PKCS#11 provider endpoints",
+      "owner": ".",
+      "subject": "HL-HSM-REMOTE-EXAMPLE",
+      "presentation": true,
+      "width": 1150,
+      "height": 690,
+      "boundaries": [
+        {
+          "id": "tier-0-hsm",
+          "label": "Tier 0 · trust infrastructure",
+          "kind": "tier",
+          "x": 394,
+          "y": 36,
+          "width": 736,
+          "height": 506
+        },
+        {
+          "id": "hsm-cryptography",
+          "label": "Cryptography guest network",
+          "kind": "network",
+          "x": 413,
+          "y": 75,
+          "width": 224,
+          "height": 441,
+          "parent": "tier-0-hsm"
+        },
+        {
+          "id": "hsm-provider-hosts",
+          "label": "Physical Proxmox hosts",
+          "kind": "group",
+          "x": 835,
+          "y": 75,
+          "width": 274,
+          "height": 441,
+          "parent": "tier-0-hsm"
+        },
+        {
+          "id": "hsm-client-network",
+          "label": "Permitted client network",
+          "kind": "network",
+          "x": 10,
+          "y": 180,
+          "width": 246,
+          "height": 178
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-HSM-REMOTE-CLIENT",
+          "x": 24,
+          "y": 221,
+          "width": 218,
+          "height": 104,
+          "parent": "hsm-client-network"
+        },
+        {
+          "element": "HL-HSM-REMOTE-PROVIDER-1",
+          "x": 430,
+          "y": 126,
+          "width": 193,
+          "height": 113,
+          "parent": "hsm-cryptography"
+        },
+        {
+          "element": "HL-HSM-REMOTE-PROVIDER-2",
+          "x": 430,
+          "y": 324,
+          "width": 193,
+          "height": 113,
+          "parent": "hsm-cryptography"
+        },
+        {
+          "element": "HL-HSM-REMOTE-HOST-1",
+          "x": 849,
+          "y": 128,
+          "width": 238,
+          "height": 63,
+          "parent": "hsm-provider-hosts"
+        },
+        {
+          "element": "HL-HSM-REMOTE-TOKEN-1",
+          "x": 857,
+          "y": 201,
+          "width": 224,
+          "height": 104,
+          "parent": "hsm-provider-hosts"
+        },
+        {
+          "element": "HL-HSM-REMOTE-HOST-2",
+          "x": 849,
+          "y": 326,
+          "width": 238,
+          "height": 63,
+          "parent": "hsm-provider-hosts"
+        },
+        {
+          "element": "HL-HSM-REMOTE-TOKEN-2",
+          "x": 857,
+          "y": 399,
+          "width": 224,
+          "height": 104,
+          "parent": "hsm-provider-hosts"
+        },
+        {
+          "element": "HL-HSM-REMOTE-CUSTODY",
+          "x": 525,
+          "y": 568,
+          "width": 345,
+          "height": 98
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-HSM-REMOTE-SSH-1",
+          "from": "HL-HSM-REMOTE-CLIENT",
+          "to": "HL-HSM-REMOTE-PROVIDER-1",
+          "points": [
+            [
+              242,
+              305
+            ],
+            [
+              322,
+              305
+            ],
+            [
+              322,
+              210
+            ],
+            [
+              430,
+              210
+            ]
+          ],
+          "label": [
+            331,
+            193
+          ]
+        },
+        {
+          "element": "HL-HSM-REMOTE-SSH-2",
+          "from": "HL-HSM-REMOTE-CLIENT",
+          "to": "HL-HSM-REMOTE-PROVIDER-2",
+          "points": [
+            [
+              242,
+              305
+            ],
+            [
+              322,
+              305
+            ],
+            [
+              322,
+              408
+            ],
+            [
+              430,
+              408
+            ]
+          ],
+          "label": [
+            331,
+            391
+          ]
+        },
+        {
+          "element": "HL-HSM-REMOTE-USB-1",
+          "from": "HL-HSM-REMOTE-PROVIDER-1",
+          "to": "HL-HSM-REMOTE-TOKEN-1",
+          "points": [
+            [
+              623,
+              224
+            ],
+            [
+              734,
+              224
+            ],
+            [
+              734,
+              285
+            ],
+            [
+              857,
+              285
+            ]
+          ],
+          "label": [
+            741,
+            268
+          ]
+        },
+        {
+          "element": "HL-HSM-REMOTE-USB-2",
+          "from": "HL-HSM-REMOTE-PROVIDER-2",
+          "to": "HL-HSM-REMOTE-TOKEN-2",
+          "points": [
+            [
+              623,
+              422
+            ],
+            [
+              734,
+              422
+            ],
+            [
+              734,
+              483
+            ],
+            [
+              857,
+              483
+            ]
+          ],
+          "label": [
+            741,
+            466
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usb-provider-members-and-recovery",
+      "title": "Trust | USB provider members and recovery",
+      "owner": ".",
+      "subject": "HL-HSM-REMOTE-EXAMPLE",
+      "presentation": true,
+      "width": 1742,
+      "height": 833,
+      "boundaries": [
+        {"id": "providers", "label": "Tier 0 · Independent provider members",
+         "kind": "group", "x": 442, "y": 28, "width": 1269, "height": 564},
+        {"id": "member1", "label": "Provider member on pve01",
+         "kind": "group", "parent": "providers", "x": 503, "y": 95, "width": 1121, "height": 209},
+        {"id": "member2", "label": "Provider member on pve02",
+         "kind": "group", "parent": "providers", "x": 503, "y": 344, "width": 1121, "height": 209},
+        {"id": "consumer", "label": "Permitted client network",
+         "kind": "network", "x": 26, "y": 218, "width": 334, "height": 180},
+        {"id": "custody", "label": "Independent key and wrapping recovery",
+         "kind": "group", "x": 1039, "y": 647, "width": 578, "height": 154}
+      ],
+      "nodes": [
+        {"element": "HL-HSM-REMOTE-CLIENT", "parent": "consumer",
+         "x": 47, "y": 269, "width": 291, "height": 101},
+        {"element": "HL-HSM-REMOTE-HOST-1", "parent": "member1",
+         "x": 951, "y": 129, "width": 227, "height": 73},
+        {"element": "HL-HSM-REMOTE-HOST-2", "parent": "member2",
+         "x": 951, "y": 378, "width": 227, "height": 73},
+        {"element": "HL-HSM-REMOTE-PROVIDER-1", "parent": "member1",
+         "x": 556, "y": 183, "width": 288, "height": 99},
+        {"element": "HL-HSM-REMOTE-PROVIDER-2", "parent": "member2",
+         "x": 556, "y": 432, "width": 288, "height": 99},
+        {"element": "HL-HSM-REMOTE-TOKEN-1", "parent": "member1",
+         "x": 1203, "y": 183, "width": 355, "height": 99},
+        {"element": "HL-HSM-REMOTE-TOKEN-2", "parent": "member2",
+         "x": 1203, "y": 432, "width": 355, "height": 99},
+        {"element": "HL-HSM-REMOTE-CUSTODY", "parent": "custody",
+         "x": 1080, "y": 697, "width": 490, "height": 79}
+      ],
+      "edges": [
+        {"element": "HL-HSM-REMOTE-SSH-1",
+         "from": "HL-HSM-REMOTE-CLIENT", "to": "HL-HSM-REMOTE-PROVIDER-1",
+         "points": [[338,302],[389,302],[389,233],[556,233]], "label": [461,213]},
+        {"element": "HL-HSM-REMOTE-SSH-2",
+         "from": "HL-HSM-REMOTE-CLIENT", "to": "HL-HSM-REMOTE-PROVIDER-2",
+         "points": [[338,339],[410,339],[410,482],[556,482]], "label": [470,462]},
+        {"element": "HL-HSM-REMOTE-USB-1",
+         "from": "HL-HSM-REMOTE-PROVIDER-1", "to": "HL-HSM-REMOTE-TOKEN-1",
+         "points": [[844,233],[1203,233]], "label": [1024,213]},
+        {"element": "HL-HSM-REMOTE-USB-2",
+         "from": "HL-HSM-REMOTE-PROVIDER-2", "to": "HL-HSM-REMOTE-TOKEN-2",
+         "points": [[844,482],[1203,482]], "label": [1024,462]},
+        {"element": "HL-HSM-REMOTE-PLACEMENT-1",
+         "from": "HL-HSM-REMOTE-PROVIDER-1", "to": "HL-HSM-REMOTE-HOST-1",
+         "points": [[710,183],[710,164],[951,164]], "label": [828,145]},
+        {"element": "HL-HSM-REMOTE-PLACEMENT-2",
+         "from": "HL-HSM-REMOTE-PROVIDER-2", "to": "HL-HSM-REMOTE-HOST-2",
+         "points": [[710,432],[710,413],[951,413]], "label": [828,394]},
+        {"element": "HL-HSM-REMOTE-RECOVERY-1",
+         "from": "HL-HSM-REMOTE-TOKEN-1", "to": "HL-HSM-REMOTE-CUSTODY",
+         "points": [[1558,233],[1665,233],[1665,735],[1570,735]], "label": [1551,622]},
+        {"element": "HL-HSM-REMOTE-RECOVERY-2",
+         "from": "HL-HSM-REMOTE-TOKEN-2", "to": "HL-HSM-REMOTE-CUSTODY",
+         "points": [[1380,531],[1380,697]], "label": [1249,624]}
+      ]
+    }
+  ]
+}

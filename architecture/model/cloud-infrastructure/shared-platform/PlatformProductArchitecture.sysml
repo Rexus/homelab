@@ -1,9 +1,28 @@
 package PlatformProductArchitecture {
+    private import PlatformFunctionalArchitecture::CapacityProtection;
     doc /* Repository-observed provider selection, checked 2026-12-05 against
         tier-2/terraform/modules/vm/main.tf: the proxmox_virtual_environment_vm resource,
         selected datastore disks and bridge/VLAN guest attachment. The other tier roots
         preserve their own resources/state. This captures existing selection rather than
         asserting a running site, a physical inventory or high availability. */
+
+    part <'HL-PLATFORM-DELEGATED-CLI'> 'Protected provisioning CLI' {
+        ref part authority : PlatformLogicalArchitecture::InfrastructureControl =
+            HomelabLogicalArchitecture::context.homelab.'Shared platform'.Control;
+        doc /* tier-0/scripts/delegated-capacity.py accepts bounded data for approved
+            cache and intake slots. Resolve the authenticated grant, protected inputs,
+            baseline registry, original tier state and credential scope outside the request.
+            Run only reviewed infrastructure code through shared/scripts/deploy.sh.
+            No guest configuration, template write or host administration is delegated.
+            Site identity, exclusive custody, quotas, placement and actual provider
+            privileges need independent qualification. No general Talos writer is selected. */
+    }
+    dependency <'HL-DELEGATED-CLI-BASELINE'> 'For new clones' from 'Protected provisioning CLI'
+        to PlatformGuestTemplates::'Active revision';
+    dependency <'HL-DELEGATED-CLI-BOUNDARY'> from 'Protected provisioning CLI'
+        to PlatformLogicalArchitecture::'Delegated provisioning'::'Infrastructure control';
+    dependency <'HL-DELEGATED-CLI-EXECUTION'> from 'Protected provisioning CLI'
+        to PlatformFunctionalArchitecture::DelegateTemplateCapacity;
 
     part def LocalGuestDiskService {
         doc /* Selected local guest-disk role, preserving the legacy platform/cache baseline.
@@ -210,6 +229,20 @@ package PlatformProductArchitecture {
         }
     }
     part <'HL-PRODUCT-PROXMOX'> virtualization : ThreeHostBaseline::ProxmoxTopology;
+    action <'HL-CAP-HOSTS'> recoverHostCapacity : CapacityProtection {
+        attribute :>> scope = PlatformRequirements::CapacityScope::haHosts;
+        ref part :>> units = virtualization.hosts;
+        attribute :>> selectedCount = virtualization.hostCount;
+        attribute :>> unitLost = true;
+        doc /* Evaluate each physical server loss and each affected service separately.
+            Withhold the prior HA claim pending safe rejoin, membership, state and
+            placement checks. The operator supplies host change authority independently
+            of any guest request. A free slot does not establish access to local disks. */
+    }
+    dependency <'HL-CAP-HOSTS-SCOPE'> from recoverHostCapacity
+        to HomelabRecoveryRequirements::hostHighAvailability;
+    dependency <'HL-CAP-HOSTS-RETURN'> from recoverHostCapacity::requalify
+        to PlatformAvailabilityScenarios::'Platform availability mechanisms'::'Post-rejoin placement qualification';
     dependency <'HL-PROXMOX-GROUP-CONTRACT'> from ProxmoxVirtualization::protectedGroups
         to PlatformRequirements::protectVmGroup;
     ref part <'HL-SDN-ALIGNED-REFERENCE'> 'Aligned guest SDN'[0..1] : ProxmoxProtectionAlignedSdnGroups

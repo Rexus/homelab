@@ -1,0 +1,126 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "foundation-bootstrap-reference",
+      "title": "Foundation ready for IaC | Execution and recovery",
+      "owner": ".",
+      "subject": "HL-FOUNDATION-REFERENCE",
+      "presentation": true,
+      "width": 1570,
+      "height": 690,
+      "boundaries": [
+        {
+          "id": "tier-zero",
+          "label": "Tier 0",
+          "kind": "group",
+          "x": 370,
+          "y": 50,
+          "width": 1170,
+          "height": 600
+        },
+        {
+          "id": "management",
+          "label": "Management Network / management",
+          "kind": "group",
+          "x": 415,
+          "y": 108,
+          "width": 1080,
+          "height": 344,
+          "parent": "tier-zero"
+        },
+        {
+          "id": "execution",
+          "label": "Execution Host",
+          "kind": "group",
+          "x": 481,
+          "y": 155,
+          "width": 490,
+          "height": 254,
+          "parent": "management"
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-FOUNDATION-OPERATOR",
+          "x": 26,
+          "y": 207,
+          "width": 300,
+          "height": 84
+        },
+        {
+          "element": "HL-FOUNDATION-EXECUTOR",
+          "x": 512,
+          "y": 225,
+          "width": 426,
+          "height": 68,
+          "parent": "execution"
+        },
+        {
+          "element": "HL-FOUNDATION-WORKSPACE",
+          "x": 512,
+          "y": 321,
+          "width": 426,
+          "height": 65,
+          "parent": "execution"
+        },
+        {
+          "element": "HL-FOUNDATION-PROXMOX",
+          "x": 1150,
+          "y": 227,
+          "width": 320,
+          "height": 84,
+          "parent": "management"
+        },
+        {
+          "element": "HL-FOUNDATION-RECOVERY",
+          "x": 512,
+          "y": 519,
+          "width": 560,
+          "height": 68,
+          "parent": "tier-zero"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-FOUNDATION-AUTHORIZED-SSH",
+          "from": "HL-FOUNDATION-OPERATOR",
+          "to": "HL-FOUNDATION-EXECUTOR",
+          "points": [
+            [
+              326,
+              249
+            ],
+            [
+              512,
+              249
+            ]
+          ],
+          "label": [
+            419,
+            236
+          ]
+        },
+        {
+          "element": "HL-FOUNDATION-SCOPED-API",
+          "from": "HL-FOUNDATION-EXECUTOR",
+          "to": "HL-FOUNDATION-PROXMOX",
+          "points": [
+            [
+              938,
+              269
+            ],
+            [
+              1150,
+              269
+            ]
+          ],
+          "label": [
+            1044,
+            248
+          ]
+        }
+      ]
+    }
+  ]
+}

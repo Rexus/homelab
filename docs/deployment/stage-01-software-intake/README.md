@@ -156,6 +156,11 @@ For redundant caches, use the [initial destinations qualified by Tier 0](../foun
 for `proxmox_node_name` in each [VM entry](../../../tier-2/terraform/deployments/cache/terraform.tfvars.example).
 Check the full plan. Multiple entries can otherwise inherit the same default. Give
 Tier 0 the complete group and VMIDs to prepare [enrollment](#cache-host-separation).
+Before planning, prepare the [reviewed capacity selection and SLA](../../engineering/protected-capacity.md#select-the-service-and-restoration-plan)
+in `.terraform/protection/cache/prod/selection.json`. Match the selected keys and VMIDs.
+Use the same rule name as Tier 0, such as `tier2-cache-separate` for the pair.
+[Select the approved guest profile](../../engineering/guest-handoff.md#approve-the-request)
+once and reference it from both cache keys.
 
 In **Tier 2 `.env.local`**, uncomment `TF_VAR_ssh_public_key_files` and use the actual absolute
 public-key path from [bootstrap SSH setup](../foundation/bootstrap/README.md#step-3-prepare-the-execution-accounts-ssh-key):
@@ -310,19 +315,34 @@ even when the collection is already installed: OS-packaged Ansible uses `python3
 an active venv receives its own `netaddr` dependency. Offline `check` mode verifies prepared
 dependencies without installing them.
 
-Run from **`<prefix>-tier-2/`**:
+From **`<prefix>-tier-2/`**, save a private plan for review.
 
 ```bash
-bash scripts/deploy.sh cache
+bash scripts/deploy.sh cache --plan-only --plan-file .terraform/plans/review.tfplan
 ```
 
-Before approval, run the [cache plan check](../../engineering/software-intake-readback.md)
-against the saved plan and the independently selected keys. It defaults to the reference pair.
-Reject shared creation nodes for a redundant group. Review a new plan for any membership change.
+The wrapper checks the selected group and its initial destinations. Inspect the adjacent
+`review.tfplan.capacity.json` and run the [cache plan check](../../engineering/software-intake-readback.md)
+against this binary and the independently selected keys. It defaults to the reference pair.
+Review a new plan for any membership change. Stop if placement or required inputs are unresolved.
 
-Review Terraform's displayed plan and enter `yes` to create the resources and run Ansible,
-or `no` to stop. Optional preview: add `--plan-only`. Approved unattended CI can use
-`--auto-approve` with prepared tools, credentials and SSH access.
+After approval, provision the guests. This command consumes the reviewed plan without another prompt.
+
+```bash
+bash scripts/deploy.sh cache --terraform-only --plan-file .terraform/plans/review.tfplan
+```
+
+[Record the actual provider and guest observations](../../engineering/guest-handoff.md#record-the-observations)
+in `.terraform/protection/cache/prod/guests.json`. Check the independent disks, boot profile,
+placement and network of **each** cache. Keep the receipt and state if either check fails.
+The next command verifies the handoff for the complete group before configuring either member.
+
+```bash
+bash scripts/deploy.sh cache --ansible-only
+```
+
+For a combined run that stopped after applying, [resume the handoff](../../engineering/guest-handoff.md#resume-after-a-hold).
+Do not provision again to retry configuration.
 
 **Expected:** all selected hosts accept SSH, Squid responds and exactly one host owns the VIP.
 The deployment host checks the VIP and each node checks its local proxy. For groups with peers,
@@ -346,7 +366,9 @@ as VMs move. Keepalived moves the VIP between healthy guests.
 In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml)
 and select **Stage 1 | Cache host separation**.
 
-After creation, confirm the complete group of stable keys and actual VMIDs with Tier 0.
+After creation, compare `.terraform/protection/cache/prod/applied.json` with the reviewed plan.
+Confirm the complete group of stable keys and actual VMIDs with Tier 0 using the
+[protected group handoff](../../engineering/protected-capacity.md#hand-off-a-protected-group-to-tier-0).
 Tier 0 follows the [Platform enrollment procedure and cache example](../foundation/proxmox/step-1b-cluster-ha.md#separate-redundant-vms)
 under its own change approval. Tier 2 deployment alone leaves placement unqualified.
 

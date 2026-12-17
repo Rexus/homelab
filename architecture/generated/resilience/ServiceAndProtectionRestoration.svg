@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1410 802" role="img" aria-labelledby="title" data-view-id="service-protection-restoration">
+<title id="title">Resilience | Service and protection restoration</title>
+<metadata>renderer=skyview-svg-12; source-sha256=613f8df3f613a50a0140902084b85a2d2b5c19b5b58e1eb39994da22b1c2ab2b; view-sha256=c2812d3ea5469a7b8f78f2286ab9688176ed39b330ea08ab5346a819dfb684f8</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1410" height="802" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="plan" data-boundary-kind="group" data-parent=""><title>Layout annotation: 1 · Identify the affected service and the event that starts both clocks</title>
+<rect x="18" y="17" width="1372" height="197" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="704" y="40" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">1 · Identify the affected service and the event that starts both clocks</text></g>
+<g data-model="HL-REQ-FAILURE-RESTORATION" data-parent="plan"><title>HomelabRecoveryRequirements::failureRestoration</title>
+<g transform="translate(50 66)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 118" width="330" height="118"><title>HomelabRecoveryRequirements::failureRestoration</title><rect class="diagram-card-outline" x=".75" y=".75" width="328.5" height="116.5" rx="3" fill="#e8e4f3" stroke="#7a6089" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«requirement»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">failureRestoration</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::ExtendedRequirement</text></svg><svg width="330" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Cover every affected service</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Include successful failover</text></svg></g></g>
+<g data-model="HL-RESTORATION-PLAN" data-parent="plan"><title>HomelabRecoveryRequirements::FailureRestorationPlan</title>
+<g transform="translate(533 66)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 338 118" width="338" height="118"><title>HomelabRecoveryRequirements::FailureRestorationPlan</title><rect class="diagram-card-outline" x=".75" y=".75" width="336.5" height="116.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item def»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">FailureRestorationPlan</text></svg><svg width="338" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Owner, procedure and probes</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">One failure and one service</text></svg></g></g>
+<g data-model="HL-RESTORATION-SLA" data-parent="plan"><title>HomelabRecoveryRequirements::RestorationSla</title>
+<g transform="translate(1020 66)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 337 118" width="337" height="118"><title>HomelabRecoveryRequirements::RestorationSla</title><rect class="diagram-card-outline" x=".75" y=".75" width="335.5" height="116.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item def»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">RestorationSla</text></svg><svg width="337" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Approved revision and origin</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Two elapsed time limits</text></svg></g></g>
+<g data-boundary="milestones" data-boundary-kind="group" data-parent=""><title>Layout annotation: 2 · Check each deadline</title>
+<rect x="18" y="288" width="1372" height="200" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="704" y="311" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">2 · Check each deadline</text></g>
+<g data-model="HL-SLA-SERVICE-EVIDENCE" data-parent="milestones"><title>HomelabRecoveryRequirements::AssessRestoration::service</title>
+<g transform="translate(46 338)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 258 118" width="258" height="118"><title>HomelabRecoveryRequirements::AssessRestoration::service</title><rect class="diagram-card-outline" x=".75" y=".75" width="256.5" height="116.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">service</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: MilestoneEvidence</text></svg><svg width="258" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">First confirmed service</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Zero needs continuity</text></svg></g></g>
+<g data-model="HL-SLA-SERVICE-CHECK" data-parent="milestones"><title>HomelabRecoveryRequirements::AssessRestoration::checkService</title>
+<g transform="translate(423 338)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 118" width="260" height="118"><title>HomelabRecoveryRequirements::AssessRestoration::checkService</title><rect class="diagram-card-outline" x=".75" y=".75" width="258.5" height="116.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">checkService</text></svg><svg width="260" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Service deadline</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Met, missed or open</text></svg></g></g>
+<g data-model="HL-SLA-PROTECTION-CHECK" data-parent="milestones"><title>HomelabRecoveryRequirements::AssessRestoration::checkProtection</title>
+<g transform="translate(723 338)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 118" width="260" height="118"><title>HomelabRecoveryRequirements::AssessRestoration::checkProtection</title><rect class="diagram-card-outline" x=".75" y=".75" width="258.5" height="116.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">checkProtection</text></svg><svg width="260" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Protection deadline</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Met, missed or open</text></svg></g></g>
+<g data-model="HL-SLA-PROTECTION-EVIDENCE" data-parent="milestones"><title>HomelabRecoveryRequirements::AssessRestoration::protection</title>
+<g transform="translate(1112 338)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 118" width="248" height="118"><title>HomelabRecoveryRequirements::AssessRestoration::protection</title><rect class="diagram-card-outline" x=".75" y=".75" width="246.5" height="116.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">protection</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: MilestoneEvidence</text></svg><svg width="248" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">First requalification</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">Of the selected level</text></svg></g></g>
+<g data-boundary="verdict" data-boundary-kind="group" data-parent=""><title>Layout annotation: 3 · SLA verdict</title>
+<rect x="18" y="568" width="1372" height="204" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="704" y="591" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">3 · SLA verdict</text></g>
+<g data-model="HL-SLA-JOINT-CHECK" data-parent="verdict"><title>HomelabRecoveryRequirements::AssessRestoration::combine</title>
+<g transform="translate(490 620)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 424 118" width="424" height="118"><title>HomelabRecoveryRequirements::AssessRestoration::combine</title><rect class="diagram-card-outline" x=".75" y=".75" width="422.5" height="116.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">combine</text></svg><svg width="424" height="118" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="72" font-size="15">Both verified within their own limits</text><text class="diagram-presentation-label" x="16" y="95" font-size="15">A miss prevails, even after later repair</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PLAN-CRITERIA" data-kind="dependency" data-from="HL-REQ-FAILURE-RESTORATION" data-to="HL-RESTORATION-PLAN"><title>HomelabRecoveryRequirements::Plan per failure</title><polyline class="relationship-line" points="380,125 533,125 "/>
+<path class="relationship-label-leader" d="M457 125 L457 117"/>
+<text x="457" y="112" class="relationship-label">Plan per failure</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-SLA-PLAN-TERMS" data-kind="dependency" data-from="HL-RESTORATION-PLAN" data-to="HL-RESTORATION-SLA"><title>HomelabRecoveryRequirements::Approved limits</title><polyline class="relationship-line" points="871,125 1020,125 "/>
+<path class="relationship-label-leader" d="M946 125 L946 117"/>
+<text x="946" y="112" class="relationship-label">Approved limits</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-SLA-SERVICE-PLAN" data-kind="dependency" data-from="HL-SLA-SERVICE-CHECK" data-to="HL-RESTORATION-PLAN"><title>HomelabRecoveryRequirements::AssessRestoration::Service target</title><polyline class="relationship-line" points="566,338 566,184 "/>
+<path class="relationship-label-leader" d="M566 249.5 L551 249.5"/>
+<text x="498" y="253" class="relationship-label">Service target</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-SLA-PROTECTION-PLAN" data-kind="dependency" data-from="HL-SLA-PROTECTION-CHECK" data-to="HL-RESTORATION-PLAN"><title>HomelabRecoveryRequirements::AssessRestoration::Protection target</title><polyline class="relationship-line" points="842,338 842,184 "/>
+<path class="relationship-label-leader" d="M842 249.5 L852.5 249.5"/>
+<text x="916" y="253" class="relationship-label">Protection target</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-SLA-SERVICE-PROBE" data-kind="dependency" data-from="HL-SLA-SERVICE-CHECK" data-to="HL-SLA-SERVICE-EVIDENCE"><title>HomelabRecoveryRequirements::AssessRestoration::Service probe</title><polyline class="relationship-line" points="423,397 304,397 "/>
+<path class="relationship-label-leader" d="M363 397 L363 389"/>
+<text x="363" y="384" class="relationship-label">Service probe</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-SLA-PROTECTION-PROBE" data-kind="dependency" data-from="HL-SLA-PROTECTION-CHECK" data-to="HL-SLA-PROTECTION-EVIDENCE"><title>HomelabRecoveryRequirements::AssessRestoration::Protection probe</title><polyline class="relationship-line" points="983,397 1112,397 "/>
+<path class="relationship-label-leader" d="M1047 397 L1047 389"/>
+<text x="1047" y="384" class="relationship-label">Protection probe</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-SLA-SERVICE-RESULT" data-kind="dependency" data-from="HL-SLA-JOINT-CHECK" data-to="HL-SLA-SERVICE-CHECK"><title>HomelabRecoveryRequirements::AssessRestoration::Service result</title><polyline class="relationship-line" points="566,620 566,456 "/>
+<path class="relationship-label-leader" d="M566 530.5 L549.5 530.5"/>
+<text x="498" y="534" class="relationship-label">Service result</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-SLA-PROTECTION-RESULT" data-kind="dependency" data-from="HL-SLA-JOINT-CHECK" data-to="HL-SLA-PROTECTION-CHECK"><title>HomelabRecoveryRequirements::AssessRestoration::Protection result</title><polyline class="relationship-line" points="842,620 842,456 "/>
+<path class="relationship-label-leader" d="M842 530.5 L854 530.5"/>
+<text x="916" y="534" class="relationship-label">Protection result</text></g>
+</svg>

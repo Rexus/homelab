@@ -1,0 +1,60 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "observability-kubernetes-diagnostic-export",
+      "title": "Observability | Kubernetes diagnostic metric export",
+      "owner": ".",
+      "subject": "HL-OBS-KAAS-DIAGNOSTICS",
+      "presentation": true,
+      "width": 1860,
+      "height": 881,
+      "boundaries": [
+        {"id": "services", "label": "Tier 1 · Services KaaS", "kind": "group",
+         "x": 22, "y": 32, "width": 1813, "height": 821},
+        {"id": "netdata-1", "label": "netdata-1 namespace · both agent roles", "kind": "group",
+         "x": 45, "y": 84, "width": 721, "height": 409, "parent": "services"},
+        {"id": "netdata-2", "label": "netdata-2 namespace", "kind": "group",
+         "x": 484, "y": 552, "width": 282, "height": 277, "parent": "services"},
+        {"id": "observability", "label": "observability namespace · bridge and retained metrics", "kind": "group",
+         "x": 983, "y": 84, "width": 824, "height": 674, "parent": "services"}
+      ],
+      "nodes": [
+        {"element": "HL-OBS-KAAS-DIAG-NODE", "x": 81, "y": 133, "width": 252, "height": 126, "parent": "netdata-1"},
+        {"element": "HL-OBS-KAAS-DIAG-STATE", "x": 81, "y": 318, "width": 252, "height": 127, "parent": "netdata-1"},
+        {"element": "HL-OBS-KAAS-DIAG-PARENT1", "x": 509, "y": 143, "width": 238, "height": 205, "parent": "netdata-1"},
+        {"element": "HL-OBS-KAAS-DIAG-HISTORY1", "x": 526, "y": 268, "width": 204, "height": 61, "parent": "HL-OBS-KAAS-DIAG-PARENT1"},
+        {"element": "HL-OBS-KAAS-DIAG-PARENT2", "x": 509, "y": 608, "width": 238, "height": 198, "parent": "netdata-2"},
+        {"element": "HL-OBS-KAAS-DIAG-HISTORY2", "x": 526, "y": 729, "width": 204, "height": 59, "parent": "HL-OBS-KAAS-DIAG-PARENT2"},
+        {"element": "HL-OBS-KAAS-DIAG-BRIDGE", "x": 1008, "y": 142, "width": 223, "height": 162, "parent": "observability"},
+        {"element": "HL-OBS-KAAS-DIAG-GATEWAY", "x": 1265, "y": 382, "width": 230, "height": 142, "parent": "observability"},
+        {"element": "HL-OBS-KAAS-DIAG-METRICS1", "x": 1560, "y": 248, "width": 225, "height": 131, "parent": "observability"},
+        {"element": "HL-OBS-KAAS-DIAG-METRICS2", "x": 1560, "y": 563, "width": 225, "height": 131, "parent": "observability"}
+      ],
+      "edges": [
+        {"element": "HL-OBS-KAAS-DIAG-NODE1", "from": "HL-OBS-KAAS-DIAG-NODE", "to": "HL-OBS-KAAS-DIAG-PARENT1",
+         "points": [[333,184],[509,184]], "label": [425,168]},
+        {"element": "HL-OBS-KAAS-DIAG-NODE2", "from": "HL-OBS-KAAS-DIAG-NODE", "to": "HL-OBS-KAAS-DIAG-PARENT2",
+         "points": [[81,195],[61,195],[61,542],[402,542],[402,656],[509,656]], "label": [252,522]},
+        {"element": "HL-OBS-KAAS-DIAG-STATE1", "from": "HL-OBS-KAAS-DIAG-STATE", "to": "HL-OBS-KAAS-DIAG-PARENT1",
+         "points": [[333,367],[452,367],[452,224],[509,224]], "label": [414,351]},
+        {"element": "HL-OBS-KAAS-DIAG-STATE2", "from": "HL-OBS-KAAS-DIAG-STATE", "to": "HL-OBS-KAAS-DIAG-PARENT2",
+         "points": [[333,417],[360,417],[360,691],[509,691]], "label": [414,721]},
+        {"element": "HL-OBS-KAAS-DIAG-PEER12", "from": "HL-OBS-KAAS-DIAG-PARENT1", "to": "HL-OBS-KAAS-DIAG-PARENT2",
+         "points": [[563,348],[563,608]], "label": [513,478]},
+        {"element": "HL-OBS-KAAS-DIAG-PEER21", "from": "HL-OBS-KAAS-DIAG-PARENT2", "to": "HL-OBS-KAAS-DIAG-PARENT1",
+         "points": [[690,608],[690,348]], "label": [790,478]},
+        {"element": "HL-OBS-KAAS-DIAG-SCRAPE", "from": "HL-OBS-KAAS-DIAG-BRIDGE", "to": "HL-OBS-KAAS-DIAG-PARENT1",
+         "points": [[1008,188],[747,188]], "label": [870,161]},
+        {"element": "HL-OBS-KAAS-DIAG-SAMPLES", "from": "HL-OBS-KAAS-DIAG-PARENT1", "to": "HL-OBS-KAAS-DIAG-BRIDGE",
+         "points": [[747,239],[1008,239]], "label": [875,220]},
+        {"element": "HL-OBS-KAAS-DIAG-EXPORT", "from": "HL-OBS-KAAS-DIAG-BRIDGE", "to": "HL-OBS-KAAS-DIAG-GATEWAY",
+         "points": [[1231,262],[1358,262],[1358,382]], "label": [1284,326]},
+        {"element": "HL-OBS-KAAS-DIAG-WRITE1", "from": "HL-OBS-KAAS-DIAG-GATEWAY", "to": "HL-OBS-KAAS-DIAG-METRICS1",
+         "points": [[1495,438],[1535,438],[1535,318],[1560,318]], "label": [1645,410]},
+        {"element": "HL-OBS-KAAS-DIAG-WRITE2", "from": "HL-OBS-KAAS-DIAG-GATEWAY", "to": "HL-OBS-KAAS-DIAG-METRICS2",
+         "points": [[1495,481],[1535,481],[1535,628],[1560,628]], "label": [1648,731]}
+      ]
+    }
+  ]
+}

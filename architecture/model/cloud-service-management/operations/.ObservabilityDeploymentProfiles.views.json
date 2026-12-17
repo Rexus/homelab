@@ -1,0 +1,95 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "observability-deployment-profiles",
+      "title": "Observability | Deployment profiles",
+      "owner": ".",
+      "subject": "HL-OBS-DEPLOYMENT-REFERENCE",
+      "presentation": true,
+      "width": 1200,
+      "height": 605,
+      "boundaries": [
+        {
+          "id": "available-profiles",
+          "label": "Stage 08 runtime alternatives \u00b7 select one",
+          "kind": "group",
+          "x": 58,
+          "y": 209,
+          "width": 1083,
+          "height": 313
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-OBS-DEPLOYMENT-REFERENCE",
+          "x": 30,
+          "y": 38,
+          "width": 1140,
+          "height": 155,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide"
+          }
+        },
+        {
+          "element": "HL-OBS-DEPLOYMENT-TELEMETRY",
+          "x": 58,
+          "y": 109,
+          "width": 420,
+          "height": 75,
+          "parent": "HL-OBS-DEPLOYMENT-REFERENCE"
+        },
+        {
+          "element": "HL-OBS-DEPLOYMENT-KAAS",
+          "x": 85,
+          "y": 282,
+          "width": 514,
+          "height": 208,
+          "parent": "available-profiles"
+        },
+        {
+          "element": "HL-OBS-DEPLOYMENT-VM",
+          "x": 629,
+          "y": 282,
+          "width": 484,
+          "height": 208,
+          "parent": "available-profiles"
+        },
+        {
+          "element": "HL-OBS-DEPLOYMENT-KAAS-CLUSTER",
+          "x": 108,
+          "y": 352,
+          "width": 214,
+          "height": 63,
+          "parent": "HL-OBS-DEPLOYMENT-KAAS"
+        },
+        {
+          "element": "HL-OBS-DEPLOYMENT-KAAS-INGEST",
+          "x": 344,
+          "y": 352,
+          "width": 224,
+          "height": 63,
+          "parent": "HL-OBS-DEPLOYMENT-KAAS"
+        },
+        {
+          "element": "HL-OBS-DEPLOYMENT-KAAS-ANALYSIS",
+          "x": 344,
+          "y": 421,
+          "width": 224,
+          "height": 58,
+          "parent": "HL-OBS-DEPLOYMENT-KAAS"
+        },
+        {
+          "element": "HL-OBS-DEPLOYMENT-VM-RUNTIME",
+          "x": 653,
+          "y": 352,
+          "width": 427,
+          "height": 80,
+          "parent": "HL-OBS-DEPLOYMENT-VM"
+        }
+      ],
+      "edges": []
+    }
+  ]
+}

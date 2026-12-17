@@ -67,7 +67,7 @@ def refresh(inputs, root, record, check=False):
         else:
             changes.append((target, local, data))
 
-    # A new workbench view or a moved source can leave an ignored file outside the registry.
+    # A new workbench view or a moved source can leave a layout outside the registry.
     for target in sorted(set(root.rglob(".*.views.json")) - destinations):
         problems.append(f"Unregistered local layout preserved. Review {target}")
     if problems:

@@ -81,7 +81,8 @@ locates existing supply and readers; trust, protected forwarding and independent
 
 1. Edit sources, trusted public-key fingerprints and limits in **Tier 1 `ansible/group_vars/intake.yml`**.
    Reinstall policy with the deployment recipe; do not edit generated `/etc/software-intake/policy.yml`.
-2. Run from **`<prefix>-tier-1/`**:
+2. Refresh [the worker observations](../../engineering/guest-handoff.md#resume-after-a-hold)
+   before each configuration release. Run from **`<prefix>-tier-1/`**.
 
    ```bash
    bash scripts/deploy.sh intake --ansible-only
@@ -116,8 +117,11 @@ To expand capacity:
 2. Run from **`<prefix>-tier-1/`**:
 
    ```bash
-   bash scripts/deploy.sh intake
+   bash scripts/deploy.sh intake --terraform-only
    ```
+
+   [Verify the guest](../../engineering/guest-handoff.md#record-the-observations) with the new
+   disk size. Then run `bash scripts/deploy.sh intake --ansible-only` to grow the filesystem.
 
 3. On **`intake-1`**, verify the retained UUID, mount restrictions and added space:
 
@@ -224,7 +228,7 @@ only after checking every consumer pin and the independent recovery copy.
    both disks. Protect private quarantine and the TLS key; ordinary readers receive only public content.
 3. Restore to an isolated target using the [VM recovery runbook](../06-resilience/recovery/virtual-machines.md), verify
    the data-disk UUID and restore policy/trust. Select that device/filesystem and pin its UUID in
-   `software_intake_data_uuid` before rerunning `deploy.sh intake` from **`<prefix>-tier-1/`**.
+   `software_intake_data_uuid` before [releasing the worker](../../engineering/guest-handoff.md) from **`<prefix>-tier-1/`**.
    Keep the timer off, verify retained hashes and HTTPS reads,
    refresh definitions, then pass a clean and rejected test source before reconnecting consumers.
 

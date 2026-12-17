@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1580 800" role="img" aria-labelledby="title" data-view-id="cache-full-clones">
 <title id="title">Stage 1 | Cache full-clone deployment</title>
-<metadata>renderer=skyview-svg-12; source-sha256=b6ab661806b8d93cf98fae908c7564c4de5371012e0ea250f93a72c0d6c94a51; view-sha256=805ab4793008c05bef2f2abeb6db5760e16c411e0d36c22ed9ba7103d4dd954b</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=07a978b1e5188ba51153cb92498e34740e2076d738939a54e18925728adf0ac2; view-sha256=805ab4793008c05bef2f2abeb6db5760e16c411e0d36c22ed9ba7103d4dd954b</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

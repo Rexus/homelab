@@ -8,6 +8,12 @@ package PlatformGuestTemplates {
     private import PlatformProductArchitecture::ProxmoxLinuxGuestOperatingSystem;
     private import PlatformProductArchitecture::QemuGuestAgent;
     private import PlatformProductArchitecture::QemuGuestAgentPackage;
+    private import PlatformLogicalArchitecture::TemplateRevision;
+    private import PlatformFunctionalArchitecture::QualifyTemplate;
+    private import PlatformFunctionalArchitecture::QualifiedTemplatePublication;
+    private import PlatformFunctionalArchitecture::TemplateGuestProvisioning;
+    private import HomelabChangeFunctionalArchitecture::RefuseChange;
+    private import HomelabChangeFunctionalArchitecture::CandidateArtifact;
 
     doc /* Tier 0 owns this reusable managed Linux profile. It is the common design behind
         the two Software Intake selections. The catalog resolves the actual approved revision,
@@ -61,4 +67,47 @@ package PlatformGuestTemplates {
     }
     dependency <'HL-MANAGED-LINUX-PROVISION'> 'Full clone'
         from ManagedLinuxGuest to 'Approved managed Linux template';
+
+    item <'HL-LINUX-CANDIDATE'> 'Applied template candidate' : CandidateArtifact {
+        doc /* tier-0/scripts/proxmox-templates.sh prepares a stopped candidate. Bind
+            the actual image digest, applied plan, VMID and profile. A shared catalog
+            entry is discovery metadata and conveys no production permission. */
+    }
+    action <'HL-LINUX-QUALIFY'> 'Qualify independent clone' : QualifyTemplate {
+        in item :>> candidate = 'Applied template candidate';
+    }
+    action <'HL-LINUX-RELEASE'> 'Publish approved revision' : QualifiedTemplatePublication {
+        ref action :>> trial = 'Qualify independent clone';
+        doc /* Tier 0 records an immutable revision and active approval in the protected
+            registry through tier-0/scripts/lib/template_baseline.py. Prefer a new source ID
+            for a successor. Replacing a source disk requires a separate authorized operation
+            and invalidation before mutation. Keep the prior records for existing guests. */
+    }
+    ref action <'HL-LINUX-REFUSE'> 'Withhold publication' : RefuseChange =
+        'Publish approved revision'.refuse;
+    ref item <'HL-LINUX-ACTIVE'> 'Active revision'[0..1] : TemplateRevision =
+        'Publish approved revision'.published;
+    ref action <'HL-LINUX-SELECT'> 'Select for new VM' : TemplateGuestProvisioning =
+        PlatformFunctionalArchitecture::provisionTemplateGuest;
+    ref part <'HL-LINUX-RETAIN'> 'Existing full clone' : ManagedLinuxGuest =
+        SoftwareIntakeProductArchitecture::referenceExample.'cache-1';
+    ref item <'HL-LINUX-HISTORY'> 'Retained provenance' : TemplateRevision =
+        'Existing full clone'.birthRevision;
+    dependency <'HL-LINUX-TRIAL'> 'Exact inputs' from 'Qualify independent clone' to 'Applied template candidate';
+    dependency <'HL-LINUX-ACCEPT'> 'Qualified' from 'Publish approved revision' to 'Qualify independent clone';
+    dependency <'HL-LINUX-DENY'> 'Failed check' from 'Withhold publication' to 'Qualify independent clone';
+    dependency <'HL-LINUX-ACTIVATE'> 'Committed' from 'Active revision' to 'Publish approved revision';
+    dependency <'HL-LINUX-CONSUME'> 'Match approval' from 'Select for new VM' to 'Active revision';
+    dependency <'HL-LINUX-RECORD'> 'Version record' from 'Retained provenance' to 'Publish approved revision' {
+        doc /* The publication that supplied this guest can predate today's active selection.
+            A successor never rebinds the guest or replaces its copy of scsi0. */
+    }
+    dependency <'HL-LINUX-ORIGIN'> 'Origin only' from 'Existing full clone' to 'Retained provenance';
+    dependency <'HL-LINUX-PROFILE'> from 'Applied template candidate' to ManagedLinuxTemplate;
+    dependency <'HL-LINUX-PUBLICATION-SCOPE'> from 'Publish approved revision'
+        to HomelabChangeUseCases::publishPlatformBaseline;
+    allocation <'HL-LINUX-QUALIFIER'> allocate 'Qualify independent clone'
+        to HomelabLogicalArchitecture::context.homelab.'Shared platform'.Control;
+    allocation <'HL-LINUX-PUBLISHER'> allocate 'Publish approved revision'
+        to HomelabLogicalArchitecture::context.homelab.'Shared platform'.Control;
 }

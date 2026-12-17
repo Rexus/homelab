@@ -7,12 +7,11 @@ import io
 from ipaddress import IPv4Address, IPv4Interface, IPv4Network
 import json
 from pathlib import Path
-import re
 
 import check_edge_disk_binding as binding
 import check_proxmox_separation as placement
 from check_control_plan import Rejected, current_model_sources, name, require, sha, valid_id
-from check_proxmox_separation import timestamp, unique_fields
+from proxmox_capacity import check_nic, known, normalized_mac, planned_resources, provider_mac, timestamp, unique_fields
 
 
 VM = "proxmox_virtual_environment_vm"
@@ -21,30 +20,6 @@ PROVIDER = "registry.terraform.io/bpg/proxmox"
 
 def placement_members(guests):
     return [{"vmid": guest["vm_id"], "node": guest["node_name"]} for guest in guests.values()]
-
-
-def planned_resources(module):
-    for row in module.get("resources", []):
-        yield module.get("address"), row
-    for child in module.get("child_modules", []):
-        yield from planned_resources(child)
-
-
-def known(mask, path):
-    """Terraform marks unknown leaves or an entire unknown block in change.after_unknown."""
-    for step in path:
-        if mask is False:
-            return
-        require(mask is not True, "unknown-planned-network-or-identity")
-        mask = mask[step] if isinstance(step, int) else mask.get(step, False)
-    require(mask is False, "unknown-planned-network-or-identity")
-
-
-def normalized_mac(value):
-    mac = value.lower()
-    require(re.fullmatch(r"[0-9a-f][02468ace](:[0-9a-f]{2}){5}", mac) and mac != "00:00:00:00:00:00",
-            "invalid-nic-mac")
-    return mac
 
 
 def full_clone_source(values):
@@ -78,10 +53,7 @@ def check_vm(values, expected):
             and values["name"] == expected["name"] and name(values["node_name"])
             and values["template"] is False and values["started"] is True, "planned-guest-identity-or-state")
     nic, = values["network_device"]
-    require(nic["model"] == "virtio" and nic["bridge"] == expected["bridge"]
-            and nic.get("vlan_id") == expected["vlan_id"] and nic["firewall"] is expected["nic_firewall"]
-            and nic.get("disconnected", False) is False and nic.get("enabled", True) is True
-            and not nic.get("trunks"), "planned-nic-mismatch")
+    check_nic(nic, expected["bridge"], expected["vlan_id"], expected["nic_firewall"])
     initialization, = values["initialization"]
     config, = initialization["ip_config"]
     ipv4, = config["ipv4"]
@@ -177,22 +149,6 @@ def check_plan(plan, expected, cache=None):
     claim = "redundant" if selection.redundant else "standalone"
     placement.check_plan(placement_members(guests), claim, group="cache")
     return guests, actions
-
-
-def provider_mac(vm, expected):
-    require(vm["name"] == expected["name"], "provider-identity-or-state")
-    require(set(vm["network"]) == {"net0"}, "unexpected-provider-nics")
-    nic = unique_fields(field.split("=", 1) for field in vm["network"]["net0"].split(","))
-    tag = expected["vlan_id"]
-    require(nic["bridge"] == expected["bridge"] and nic.get("tag") == (str(tag) if tag is not None else None)
-            and nic.get("firewall", "0") == str(int(expected["nic_firewall"]))
-            and nic.get("link_down", "0") == "0" and not nic.get("trunks"), "provider-nic-mismatch")
-    ip = unique_fields(field.split("=", 1) for field in vm["ipconfig0"].split(","))
-    require(ip["ip"] == expected["ipv4_address"] and ip["gw"] == expected["ipv4_gateway"],
-            "provider-cloud-init-mismatch")
-    mac = normalized_mac(nic["virtio"])
-    require(expected["mac"] in (None, mac), "provider-planned-mac-mismatch")
-    return mac
 
 
 def check_observation(receipt, guests, plan_sha, binding_sha, planned_at, max_age):

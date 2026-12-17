@@ -1,0 +1,95 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "platform-guest-provisioning",
+      "title": "Shared Platform | Guest provisioning and acceptance",
+      "owner": ".",
+      "subject": "HL-BEHAVIOR-PLATFORM-GUEST",
+      "presentation": true,
+      "width": 1394,
+      "height": 1046,
+      "compartments": {"documentation": "hide", "attributes": "hide", "ports": "hide"},
+      "boundaries": [
+        {"id": "creation", "label": "1 · Check the request, then create the guest only if authorized", "kind": "group", "x": 22, "y": 20, "width": 1350, "height": 400},
+        {"id": "observe", "label": "2 · Compare independent observations for the same change and guest", "kind": "group", "x": 22, "y": 444, "width": 1350, "height": 242},
+        {"id": "handoff", "label": "3 · Decide whether the owning tier can configure this guest", "kind": "group", "x": 22, "y": 712, "width": 1350, "height": 308}
+      ],
+      "nodes": [
+        {"element": "HL-GUEST-CHECK-SELECTION", "x": 533, "y": 68, "width": 328, "height": 116, "labels": [{"text": "Approved key, profile and source", "x": 16, "y": 72, "size": 15}, {"text": "Eligible providers and full copy", "x": 16, "y": 95, "size": 15}], "parent": "creation"},
+        {"element": "HL-GUEST-WITHHOLD-CREATION", "x": 51, "y": 68, "width": 306, "height": 116, "labels": [{"text": "Refuse before any write", "x": 16, "y": 72, "size": 15}, {"text": "Keep the original state", "x": 16, "y": 95, "size": 15}], "parent": "creation"},
+        {"element": "HL-GUEST-COPY-BOOT-DISK", "x": 533, "y": 281, "width": 328, "height": 110, "labels": [{"text": "Use an independent disk", "x": 16, "y": 72, "size": 15}], "parent": "creation"},
+        {"element": "HL-GUEST-ATTACH-NETWORK", "x": 1028, "y": 68, "width": 308, "height": 116, "labels": [{"text": "Connect to a prepared network", "x": 16, "y": 72, "size": 15}, {"text": "Traffic policy applies separately", "x": 16, "y": 95, "size": 15}], "parent": "creation"},
+        {"element": "HL-GUEST-START", "x": 1028, "y": 281, "width": 308, "height": 110, "labels": [{"text": "Initialize this machine", "x": 16, "y": 72, "size": 15}], "parent": "creation"},
+        {"element": "HL-GUEST-OBSERVE-PROVIDER", "x": 51, "y": 521, "width": 306, "height": 118, "labels": [{"text": "VM identity, host, disk backing,", "x": 16, "y": 72, "size": 15}, {"text": "NIC and protected settings", "x": 16, "y": 95, "size": 15}], "parent": "observe"},
+        {"element": "HL-GUEST-OBSERVE-GUEST", "x": 1028, "y": 521, "width": 308, "height": 118, "labels": [{"text": "Running identity, devices,", "x": 16, "y": 72, "size": 15}, {"text": "network and effective profile", "x": 16, "y": 95, "size": 15}], "parent": "observe"},
+        {"element": "HL-GUEST-INSPECT", "x": 533, "y": 521, "width": 328, "height": 118, "labels": [{"text": "Both reports current and scoped", "x": 16, "y": 72, "size": 15}, {"text": "Every comparison must match", "x": 16, "y": 95, "size": 15}], "parent": "observe"},
+        {"element": "HL-GUEST-RELEASE", "x": 533, "y": 812, "width": 328, "height": 124, "labels": [{"text": "Release this guest only", "x": 16, "y": 72, "size": 15}, {"text": "No service or HA verdict", "x": 16, "y": 95, "size": 15}], "parent": "handoff"},
+        {"element": "HL-GUEST-CONFIGURATION", "x": 51, "y": 812, "width": 306, "height": 124, "labels": [{"text": "Configure the authorized guest", "x": 16, "y": 72, "size": 15}, {"text": "Verify the service separately", "x": 16, "y": 95, "size": 15}], "parent": "handoff"},
+        {"element": "HL-GUEST-HOLD", "x": 1028, "y": 812, "width": 308, "height": 124, "labels": [{"text": "Preserve the partial result", "x": 16, "y": 72, "size": 15}, {"text": "Reconcile before retrying", "x": 16, "y": 95, "size": 15}], "parent": "handoff"}
+      ],
+      "edges": [
+        {"element": "HL-GUEST-CREATION-REFUSAL", "from": "HL-GUEST-WITHHOLD-CREATION", "to": "HL-GUEST-CHECK-SELECTION", "points": [[357, 126], [533, 126]], "label": [444, 113]},
+        {"element": "HL-GUEST-SOURCE-FOR-COPY", "from": "HL-GUEST-COPY-BOOT-DISK", "to": "HL-GUEST-CHECK-SELECTION", "points": [[697, 281], [697, 184]], "label": [766, 234]},
+        {"element": "HL-GUEST-BOOT-MEDIA", "from": "HL-GUEST-START", "to": "HL-GUEST-COPY-BOOT-DISK", "points": [[1028, 334], [861, 334]], "label": [944, 321]},
+        {"element": "HL-GUEST-START-NIC", "from": "HL-GUEST-START", "to": "HL-GUEST-ATTACH-NETWORK", "points": [[1182, 281], [1182, 184]], "label": [1236, 234]},
+        {"element": "HL-GUEST-POST-START-PROVIDER", "from": "HL-GUEST-OBSERVE-PROVIDER", "to": "HL-GUEST-START", "points": [[204, 521], [204, 408], [1128, 408], [1128, 391]], "label": [396, 396]},
+        {"element": "HL-GUEST-POST-START-OS", "from": "HL-GUEST-OBSERVE-GUEST", "to": "HL-GUEST-START", "points": [[1210, 521], [1210, 391]], "label": [1262, 501]},
+        {"element": "HL-GUEST-INSPECT-PROVIDER", "from": "HL-GUEST-INSPECT", "to": "HL-GUEST-OBSERVE-PROVIDER", "points": [[533, 580], [357, 580]], "label": [444, 567]},
+        {"element": "HL-GUEST-INSPECT-OS", "from": "HL-GUEST-INSPECT", "to": "HL-GUEST-OBSERVE-GUEST", "points": [[861, 580], [1028, 580]], "label": [944, 567]},
+        {"element": "HL-GUEST-ACCEPTED", "from": "HL-GUEST-RELEASE", "to": "HL-GUEST-INSPECT", "points": [[601, 812], [601, 786], [431, 786], [431, 668], [601, 668], [601, 639]], "label": [520, 658], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-GUEST-UNRESOLVED", "from": "HL-GUEST-HOLD", "to": "HL-GUEST-INSPECT", "points": [[1182, 812], [1182, 676], [799, 676], [799, 639]], "label": [1011, 665]},
+        {"element": "HL-GUEST-CONFIGURATION-INPUT", "from": "HL-GUEST-CONFIGURATION", "to": "HL-GUEST-RELEASE", "points": [[357, 873], [533, 873]], "label": [444, 859]}
+      ]
+    },
+    {
+      "id": "platform-protected-capacity",
+      "title": "Shared Platform | Protected capacity lifecycle",
+      "owner": ".",
+      "subject": "HL-BEHAVIOR-CAPACITY",
+      "presentation": true,
+      "width": 1590,
+      "height": 1016,
+      "compartments": {"documentation": "hide", "attributes": "hide", "ports": "hide"},
+      "boundaries": [
+        {"id": "select", "label": "1 · Admit the complete selection and inspect the resulting capacity", "kind": "group", "x": 18, "y": 18, "width": 1553, "height": 201},
+        {"id": "impact", "label": "2 · Withdraw the prior claim on loss", "kind": "group", "x": 18, "y": 254, "width": 1553, "height": 200},
+        {"id": "restore", "label": "3 · Recover and requalify", "kind": "group", "x": 18, "y": 488, "width": 1553, "height": 509}
+      ],
+      "nodes": [
+        {"element": "HL-CAP-REFUSE", "x": 44, "y": 70, "width": 280, "height": 118, "labels": [{"text": "No change authorized", "x": 16, "y": 72, "size": 15}, {"text": "Retain the accepted state", "x": 16, "y": 95, "size": 15}], "parent": "select"},
+        {"element": "HL-CAP-ELIGIBILITY", "x": 451, "y": 70, "width": 280, "height": 118, "labels": [{"text": "Owner, plan and authority", "x": 16, "y": 72, "size": 15}, {"text": "Eligible placement for all", "x": 16, "y": 95, "size": 15}], "parent": "select"},
+        {"element": "HL-CAP-ESTABLISH", "x": 858, "y": 70, "width": 280, "height": 118, "labels": [{"text": "Apply the approved scope", "x": 16, "y": 72, "size": 15}, {"text": "Enroll protected members", "x": 16, "y": 95, "size": 15}], "parent": "select"},
+        {"element": "HL-CAP-INITIAL", "x": 1265, "y": 70, "width": 280, "height": 118, "labels": [{"text": "Match identities and hosts", "x": 16, "y": 72, "size": 15}, {"text": "Check providers and rules", "x": 16, "y": 95, "size": 15}], "parent": "select"},
+        {"element": "HL-CAP-CLOCKS", "x": 44, "y": 304, "width": 280, "height": 118, "labels": [{"text": "Time both milestones", "x": 16, "y": 72, "size": 15}, {"text": "Keep every proven miss", "x": 16, "y": 95, "size": 15}], "parent": "impact"},
+        {"element": "HL-CAP-LOSS", "x": 451, "y": 304, "width": 280, "height": 118, "labels": [{"text": "One selected unit lost", "x": 16, "y": 72, "size": 15}, {"text": "Reassess each service", "x": 16, "y": 95, "size": 15}], "parent": "impact"},
+        {"element": "HL-CAP-MAINTAIN", "x": 858, "y": 304, "width": 280, "height": 118, "labels": [{"text": "Only the verified level", "x": 16, "y": 72, "size": 15}, {"text": "Recheck on change", "x": 16, "y": 95, "size": 15}], "parent": "impact"},
+        {"element": "HL-CAP-WITHHOLD", "x": 1265, "y": 304, "width": 280, "height": 118, "labels": [{"text": "No protected handoff", "x": 16, "y": 72, "size": 15}, {"text": "Resolve drift and retry", "x": 16, "y": 95, "size": 15}], "parent": "impact"},
+        {"element": "HL-CAP-SURVIVORS", "x": 451, "y": 538, "width": 280, "height": 118, "labels": [{"text": "Probe before repair", "x": 16, "y": 72, "size": 15}, {"text": "Include refusal and state", "x": 16, "y": 95, "size": 15}], "parent": "restore"},
+        {"element": "HL-CAP-ROUTE", "x": 858, "y": 538, "width": 280, "height": 118, "labels": [{"text": "Check safe ownership", "x": 16, "y": 72, "size": 15}, {"text": "Authority and resources", "x": 16, "y": 95, "size": 15}], "parent": "restore"},
+        {"element": "HL-CAP-SERVICE", "x": 1265, "y": 538, "width": 280, "height": 118, "labels": [{"text": "Restore the function", "x": 16, "y": 72, "size": 15}, {"text": "Verify the client path", "x": 16, "y": 95, "size": 15}], "parent": "restore"},
+        {"element": "HL-CAP-RETURN", "x": 44, "y": 772, "width": 280, "height": 118, "labels": [{"text": "Reinstate verified level", "x": 16, "y": 72, "size": 15}, {"text": "Keep SLA history separate", "x": 16, "y": 95, "size": 15}], "parent": "restore"},
+        {"element": "HL-CAP-RECHECK", "x": 451, "y": 772, "width": 280, "height": 118, "labels": [{"text": "Check all members again", "x": 16, "y": 72, "size": 15}, {"text": "Verify placement and state", "x": 16, "y": 95, "size": 15}], "parent": "restore"},
+        {"element": "HL-CAP-REPAIR", "x": 858, "y": 772, "width": 280, "height": 118, "labels": [{"text": "Repair or rejoin safely", "x": 16, "y": 72, "size": 15}, {"text": "Even if service continued", "x": 16, "y": 95, "size": 15}], "parent": "restore"},
+        {"element": "HL-CAP-ESCALATE", "x": 1265, "y": 772, "width": 280, "height": 118, "labels": [{"text": "Keep unsafe capacity out", "x": 16, "y": 72, "size": 15}, {"text": "Continue SLA assessment", "x": 16, "y": 95, "size": 15}], "parent": "restore"}
+      ],
+      "edges": [
+        {"element": "HL-CAP-REFUSAL", "from": "HL-CAP-REFUSE", "to": "HL-CAP-ELIGIBILITY", "points": [[324, 129], [451, 129]], "label": [387, 116], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CAP-SELECTION", "from": "HL-CAP-ESTABLISH", "to": "HL-CAP-ELIGIBILITY", "points": [[858, 129], [731, 129]], "label": [795, 116], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CAP-READBACK", "from": "HL-CAP-INITIAL", "to": "HL-CAP-ESTABLISH", "points": [[1265, 129], [1138, 129]], "label": [1202, 116], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CAP-ORIGIN", "from": "HL-CAP-CLOCKS", "to": "HL-CAP-LOSS", "points": [[324, 363], [451, 363]], "label": [387, 350], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CAP-BASELINE", "from": "HL-CAP-LOSS", "to": "HL-CAP-MAINTAIN", "points": [[731, 363], [858, 363]], "label": [794, 350], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CAP-VALID", "from": "HL-CAP-MAINTAIN", "to": "HL-CAP-INITIAL", "points": [[1055, 304], [1055, 243], [1310, 243], [1310, 188]], "label": [1180, 233], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CAP-HOLD", "from": "HL-CAP-WITHHOLD", "to": "HL-CAP-INITIAL", "points": [[1440, 304], [1440, 188]], "label": [1496, 239], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CAP-SURVIVING", "from": "HL-CAP-SURVIVORS", "to": "HL-CAP-LOSS", "points": [[498, 538], [498, 422]], "label": [567, 473], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CAP-IMPACT", "from": "HL-CAP-ROUTE", "to": "HL-CAP-SURVIVORS", "points": [[858, 597], [731, 597]], "label": [795, 584], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CAP-SERVICE-ROUTE", "from": "HL-CAP-SERVICE", "to": "HL-CAP-ROUTE", "points": [[1265, 597], [1138, 597]], "label": [1202, 584], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CAP-CAPACITY-ROUTE", "from": "HL-CAP-REPAIR", "to": "HL-CAP-ROUTE", "points": [[962, 772], [962, 656]], "label": [1006, 716], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CAP-BLOCKED", "from": "HL-CAP-ESCALATE", "to": "HL-CAP-ROUTE", "points": [[1380, 772], [1380, 716], [1090, 716], [1090, 656]], "label": [1230, 705], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CAP-REPAIRED", "from": "HL-CAP-RECHECK", "to": "HL-CAP-REPAIR", "points": [[731, 831], [858, 831]], "label": [794, 818], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CAP-REINSTATED", "from": "HL-CAP-RETURN", "to": "HL-CAP-RECHECK", "points": [[324, 831], [451, 831]], "label": [387, 818], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CAP-INCOMPLETE", "from": "HL-CAP-ESCALATE", "to": "HL-CAP-RECHECK", "points": [[1405, 890], [1405, 951], [591, 951], [591, 890]], "label": [1000, 940], "routeMoved": true, "labelMoved": true}
+      ]
+    }
+  ]
+}

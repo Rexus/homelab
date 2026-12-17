@@ -410,7 +410,8 @@ default, allow the [pinned Git sources](#collection-sources) and rerun the origi
    hosts for that route, or retain prepared archives instead. A regional hostname observed for one
    download is not a universal default. Preserve other required sources.
 
-3. From **`<prefix>-tier-2/`**, reconcile the existing cache pair:
+3. [Refresh guest evidence](../engineering/guest-handoff.md#resume-after-a-hold), then reconcile
+   the existing cache pair from **`<prefix>-tier-2/`**.
 
    ```bash
    bash scripts/deploy.sh cache --ansible-only

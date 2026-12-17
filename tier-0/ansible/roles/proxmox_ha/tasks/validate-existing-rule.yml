@@ -1,4 +1,20 @@
 ---
+- name: Require the protected group or explicit retirement when touching existing separation
+  ansible.builtin.assert:
+    that: >-
+      existing.rule in proxmox_ha_protection
+      or proxmox_ha_rules.get(existing.rule, {}).state | default('present') == 'absent'
+    fail_msg: >-
+      Include the complete protection request for {{ existing.rule }} or retire that rule explicitly.
+      Partial changes cannot bypass existing separation.
+  vars:
+    existing: "{{ proxmox_ha_existing_rule }}"
+  when:
+    - existing.type == 'resource-affinity'
+    - existing.affinity | default('') == 'negative'
+    - not existing.disable | default(false)
+    - existing.rule in proxmox_ha_rules or existing.resources | intersect(proxmox_ha_resolved_resources.values()) | length > 0
+
 - name: Require explicit removal before changing an existing rule's type
   ansible.builtin.assert:
     that: proxmox_ha_rules[proxmox_ha_existing_rule.rule].type == proxmox_ha_existing_rule.type

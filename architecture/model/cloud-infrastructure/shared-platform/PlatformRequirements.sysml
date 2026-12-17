@@ -1,6 +1,111 @@
 package PlatformRequirements {
     private import ScalarValues::Boolean;
     private import ScalarValues::String;
+    private import ScalarValues::Integer;
+    private import HomelabLogicalArchitecture::TierKind;
+
+    constraint def <'HL-TEMPLATE-QUALIFIED'> TemplateQualified {
+        in attribute candidate : String;
+        in attribute observed : String;
+        in attribute evidenceCurrent : Boolean;
+        in attribute profileVerified : Boolean;
+        in attribute independentBoot : Boolean;
+        in attribute managementConfirmed : Boolean;
+        in attribute recoveryReady : Boolean;
+        candidate != "" and candidate == observed and evidenceCurrent and
+            profileVerified and independentBoot and managementConfirmed and recoveryReady
+    }
+
+    constraint def <'HL-TEMPLATE-SOURCE-ALLOWED'> TemplateSourceAllowed {
+        in attribute newClone : Boolean;
+        in attribute requested : String;
+        in attribute recorded : String;
+        in attribute active : Boolean;
+        requested != "" and requested == recorded and (not newClone or active)
+    }
+
+    constraint def <'HL-DELEGATED-WRITE-ALLOWED'> DelegatedWriteAllowed {
+        in attribute consumer : TierKind;
+        in attribute stateTier : TierKind;
+        in attribute authorizedScope : String;
+        in attribute stateScope : String;
+        in attribute policyAllowsPlan : Boolean;
+        in attribute planStillExact : Boolean;
+        in attribute protectedWriter : Boolean;
+        in attribute exclusiveState : Boolean;
+        in attribute unusedExecution : Boolean;
+        (consumer == TierKind::tier1 or consumer == TierKind::tier2) and consumer == stateTier and
+            authorizedScope != "" and authorizedScope == stateScope and policyAllowsPlan and
+            planStillExact and protectedWriter and exclusiveState and unusedExecution
+    }
+
+    requirement <'HL-REQ-PLATFORM-DELEGATION'> boundedDelegation : SYSMOD::ExtendedRequirement {
+        subject control : PlatformLogicalArchitecture::InfrastructureControl;
+        frame HomelabConcept::operationalNeeds;
+        require constraint {
+            doc /* Infrastructure Control shall limit delegated VM writes to the authenticated
+                consumer's approved resources, profiles, quotas, topology and reserved capacity.
+                Use reviewed code, the original tier-owned state and one protected writer.
+                Recheck the authorized plan at execution. Return only scoped status. */
+        }
+        doc Source /* Refines the request boundary in docs/reference/capabilities/04-hosting/
+            02-provisioning.md. In-policy sizing is a consumer choice. Changing the Tier 0
+            baseline, replacing a guest or destroying its data requires separate authority. */
+    }
+    dependency <'HL-DELEGATION-REQUEST'> from boundedDelegation to HomelabChangeUseCases::changeDesiredCapacity;
+    dependency <'HL-DELEGATION-DECISION'> from boundedDelegation to HomelabSystemSpecification::changeAuthority;
+    dependency <'HL-DELEGATION-STATE'> from boundedDelegation to HomelabSystemSpecification::changeStateCustody;
+    dependency <'HL-DELEGATION-BASELINE'> from boundedDelegation to HomelabSystemSpecification::protectedGuestBaseline;
+    dependency <'HL-DELEGATION-CHECK'> from boundedDelegation to DelegatedWriteAllowed;
+    satisfy boundedDelegation by HomelabLogicalArchitecture::context.homelab.'Shared platform'.Control;
+    dependency <'HL-TEMPLATE-TRIAL-CRITERIA'> from TemplateQualified
+        to HomelabSystemSpecification::reusableGuestTemplates;
+    dependency <'HL-TEMPLATE-SOURCE-CRITERIA'> from TemplateSourceAllowed to independentTemplateClone;
+
+    enum def CapacityScope {
+        enum guest;
+        enum separatedGroup;
+        enum haHosts;
+    }
+    constraint def GroupChangeAllowed {
+        in attribute requestPermitted : Boolean;
+        in attribute platformWriterAuthorized : Boolean;
+        requestPermitted and platformWriterAuthorized
+    }
+    constraint def <'HL-CAPACITY-FITS'> CapacityFits {
+        in attribute scope : CapacityScope;
+        in attribute units : Integer;
+        in attribute eligibleHosts : Integer;
+        if scope == CapacityScope::haHosts ?
+            (HomelabRecoveryRequirements::HighAvailabilityPopulation(units) and units <= eligibleHosts)
+        else if scope == CapacityScope::separatedGroup ?
+            (HomelabRecoveryRequirements::VmDeploymentAllowed(units, true) and
+                ProxmoxHaBehavior::SeparateGroupFits(units, eligibleHosts))
+        else HomelabRecoveryRequirements::VmDeploymentAllowed(units, false) and eligibleHosts >= 1
+    }
+    constraint def <'HL-CAPACITY-QUALIFIED'> CapacityQualified {
+        in attribute scope : CapacityScope;
+        in attribute selected : Integer;
+        in attribute ready : Integer;
+        in attribute eligibleHosts : Integer;
+        in attribute currentExactMembership : Boolean;
+        in attribute placementConfirmed : Boolean;
+        in attribute providersHealthy : Boolean;
+        in attribute safeguardsConfirmed : Boolean;
+        CapacityFits(scope, selected, eligibleHosts) and ready == selected and
+            currentExactMembership and placementConfirmed and providersHealthy and safeguardsConfirmed
+    }
+    constraint def <'HL-CAPACITY-SURVIVORS'> SurvivorPath {
+        in attribute remaining : Integer;
+        in attribute pathVerified : Boolean;
+        remaining > 0 and pathVerified
+    }
+    constraint def <'HL-CAPACITY-REPAIR-ALLOWED'> RepairAllowed {
+        in attribute planApproved : Boolean;
+        in attribute recoveryAuthorized : Boolean;
+        in attribute safePathConfirmed : Boolean;
+        planApproved and recoveryAuthorized and safePathConfirmed
+    }
 
     constraint def <'HL-PLATFORM-GUEST-CREATION-ALLOWED'> GuestCreationAllowed {
         in attribute permitted : Boolean;

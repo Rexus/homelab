@@ -429,6 +429,15 @@ class CacheReadback(unittest.TestCase):
         with self.assertRaisesRegex(gate.Rejected, "missing-or-extra"):
             self.check()
 
+    def test_bpg_untagged_and_nullable_disconnect_are_shared_with_handoff(self):
+        self.expected["cache-1"]["vlan_id"] = None
+        for row in (self.first, self.change["after"]):
+            row["network_device"][0].update(vlan_id=0, disconnected=None)
+        self.check()
+        for change in ({"vlan_id": False}, {"vlan_id": 321}, {"disconnected": True}):
+            with patch.dict(self.first["network_device"][0], change), self.assertRaises(gate.Rejected):
+                self.check()
+
     def test_provider_plan_and_effective_inputs_must_match(self):
         inputs = self.plan["variables"]["vm_instances"]["value"]["cache-1"]
         for row, edit in ((inputs, {"network_zone_key": "other"}), (self.first, {"vm_id": 2412}),

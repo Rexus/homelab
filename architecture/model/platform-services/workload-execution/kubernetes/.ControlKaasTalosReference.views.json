@@ -1,0 +1,453 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "control-talos-vm-realization",
+      "title": "Control KaaS | Signed Talos VM realization",
+      "owner": ".",
+      "subject": "HL-TALOS-SIGNED-CONTROL-VM-TYPE",
+      "presentation": true,
+      "width": 1635,
+      "height": 850,
+      "boundaries": [
+        {
+          "id": "signed-control-vm",
+          "label": "Control plane VM · signed Talos reference",
+          "x": 24,
+          "y": 41,
+          "width": 1034,
+          "height": 786,
+          "kind": "group"
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-TALOS-VM-OS",
+          "x": 56,
+          "y": 103,
+          "width": 351,
+          "height": 260,
+          "parent": "signed-control-vm"
+        },
+        {
+          "element": "HL-TALOS-VM-ETCD",
+          "x": 77,
+          "y": 188,
+          "width": 302,
+          "height": 70,
+          "parent": "HL-TALOS-VM-OS"
+        },
+        {
+          "element": "HL-TALOS-VM-QEMU",
+          "x": 77,
+          "y": 267,
+          "width": 302,
+          "height": 70,
+          "parent": "HL-TALOS-VM-OS"
+        },
+        {
+          "element": "HL-TALOS-VM-SCSI0",
+          "x": 566,
+          "y": 104,
+          "width": 463,
+          "height": 258,
+          "parent": "signed-control-vm"
+        },
+        {
+          "element": "HL-TALOS-VM-STATE",
+          "x": 592,
+          "y": 184,
+          "width": 408,
+          "height": 69,
+          "parent": "HL-TALOS-VM-SCSI0"
+        },
+        {
+          "element": "HL-TALOS-VM-EPHEMERAL",
+          "x": 592,
+          "y": 263,
+          "width": 408,
+          "height": 69,
+          "parent": "HL-TALOS-VM-SCSI0"
+        },
+        {
+          "element": "HL-TALOS-VM-FIRMWARE",
+          "x": 56,
+          "y": 419,
+          "width": 352,
+          "height": 84,
+          "parent": "signed-control-vm"
+        },
+        {
+          "element": "HL-TALOS-VM-TRUST",
+          "x": 56,
+          "y": 551,
+          "width": 352,
+          "height": 73,
+          "parent": "signed-control-vm"
+        },
+        {
+          "element": "HL-TALOS-VM-EFI",
+          "x": 566,
+          "y": 387,
+          "width": 463,
+          "height": 72,
+          "parent": "signed-control-vm"
+        },
+        {
+          "element": "HL-TALOS-VM-NIC",
+          "x": 566,
+          "y": 484,
+          "width": 463,
+          "height": 92,
+          "parent": "signed-control-vm"
+        },
+        {
+          "element": "HL-TALOS-VM-NOCLOUD",
+          "x": 566,
+          "y": 616,
+          "width": 463,
+          "height": 72,
+          "parent": "signed-control-vm"
+        },
+        {
+          "element": "HL-TALOS-VM-TPM",
+          "x": 56,
+          "y": 724,
+          "width": 352,
+          "height": 76,
+          "parent": "signed-control-vm"
+        },
+        {
+          "element": "HL-TALOS-VM-TPM-STATE",
+          "x": 566,
+          "y": 724,
+          "width": 463,
+          "height": 76,
+          "parent": "signed-control-vm"
+        },
+        {
+          "element": "HL-TALOS-VM-MEDIA",
+          "x": 1256,
+          "y": 74,
+          "width": 351,
+          "height": 91
+        },
+        {
+          "element": "HL-TALOS-VM-DATASTORE",
+          "x": 1256,
+          "y": 321,
+          "width": 351,
+          "height": 371
+        },
+        {
+          "element": "HL-TALOS-VM-NETWORK",
+          "x": 1256,
+          "y": 727,
+          "width": 351,
+          "height": 93
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-TALOS-VM-BOOT-DISK",
+          "from": "HL-TALOS-VM-OS",
+          "to": "HL-TALOS-VM-SCSI0",
+          "points": [
+            [
+              407,
+              153
+            ],
+            [
+              566,
+              153
+            ]
+          ],
+          "label": [
+            485,
+            141
+          ]
+        },
+        {
+          "element": "HL-TALOS-VM-ETCD-BACKING",
+          "from": "HL-TALOS-VM-ETCD",
+          "to": "HL-TALOS-VM-EPHEMERAL",
+          "points": [
+            [
+              379,
+              216
+            ],
+            [
+              484,
+              216
+            ],
+            [
+              484,
+              297
+            ],
+            [
+              592,
+              297
+            ]
+          ],
+          "label": [
+            487,
+            286
+          ]
+        },
+        {
+          "element": "HL-TALOS-VM-INSTALL",
+          "from": "HL-TALOS-VM-FIRMWARE",
+          "to": "HL-TALOS-VM-MEDIA",
+          "points": [
+            [
+              408,
+              474
+            ],
+            [
+              442,
+              474
+            ],
+            [
+              442,
+              78
+            ],
+            [
+              1189,
+              78
+            ],
+            [
+              1189,
+              123
+            ],
+            [
+              1256,
+              123
+            ]
+          ],
+          "label": [
+            865,
+            65
+          ]
+        },
+        {
+          "element": "HL-TALOS-VM-FIRMWARE-KEYS",
+          "from": "HL-TALOS-VM-FIRMWARE",
+          "to": "HL-TALOS-VM-TRUST",
+          "points": [
+            [
+              207,
+              503
+            ],
+            [
+              207,
+              551
+            ]
+          ],
+          "label": [
+            300,
+            531
+          ]
+        },
+        {
+          "element": "HL-TALOS-VM-EFI-BACKING",
+          "from": "HL-TALOS-VM-FIRMWARE",
+          "to": "HL-TALOS-VM-EFI",
+          "points": [
+            [
+              408,
+              423
+            ],
+            [
+              566,
+              423
+            ]
+          ],
+          "label": [
+            486,
+            411
+          ]
+        },
+        {
+          "element": "HL-TALOS-VM-TPM-BACKING",
+          "from": "HL-TALOS-VM-TPM",
+          "to": "HL-TALOS-VM-TPM-STATE",
+          "points": [
+            [
+              408,
+              764
+            ],
+            [
+              566,
+              764
+            ]
+          ],
+          "label": [
+            482,
+            749
+          ]
+        },
+        {
+          "element": "HL-TALOS-VM-UNLOCK",
+          "from": "HL-TALOS-VM-SCSI0",
+          "to": "HL-TALOS-VM-TPM",
+          "points": [
+            [
+              566,
+              349
+            ],
+            [
+              519,
+              349
+            ],
+            [
+              519,
+              704
+            ],
+            [
+              237,
+              704
+            ],
+            [
+              237,
+              724
+            ]
+          ],
+          "label": [
+            343,
+            691
+          ]
+        },
+        {
+          "element": "HL-TALOS-VM-SEED",
+          "from": "HL-TALOS-VM-NIC",
+          "to": "HL-TALOS-VM-NOCLOUD",
+          "points": [
+            [
+              762,
+              576
+            ],
+            [
+              762,
+              616
+            ]
+          ],
+          "label": [
+            855,
+            600
+          ]
+        },
+        {
+          "element": "HL-TALOS-VM-DISK-STORE",
+          "from": "HL-TALOS-VM-SCSI0",
+          "to": "HL-TALOS-VM-DATASTORE",
+          "points": [
+            [
+              1029,
+              342
+            ],
+            [
+              1256,
+              342
+            ]
+          ],
+          "label": [
+            1133,
+            328
+          ]
+        },
+        {
+          "element": "HL-TALOS-VM-EFI-STORE",
+          "from": "HL-TALOS-VM-EFI",
+          "to": "HL-TALOS-VM-DATASTORE",
+          "points": [
+            [
+              1029,
+              417
+            ],
+            [
+              1256,
+              417
+            ]
+          ],
+          "label": [
+            1133,
+            402
+          ]
+        },
+        {
+          "element": "HL-TALOS-VM-SEED-STORE",
+          "from": "HL-TALOS-VM-NOCLOUD",
+          "to": "HL-TALOS-VM-DATASTORE",
+          "points": [
+            [
+              1029,
+              648
+            ],
+            [
+              1256,
+              648
+            ]
+          ],
+          "label": [
+            1133,
+            633
+          ]
+        },
+        {
+          "element": "HL-TALOS-VM-TPM-STORE",
+          "from": "HL-TALOS-VM-TPM-STATE",
+          "to": "HL-TALOS-VM-DATASTORE",
+          "points": [
+            [
+              1029,
+              758
+            ],
+            [
+              1082,
+              758
+            ],
+            [
+              1082,
+              670
+            ],
+            [
+              1256,
+              670
+            ]
+          ],
+          "label": [
+            1177,
+            690
+          ]
+        },
+        {
+          "element": "HL-TALOS-VM-NETWORK-ATTACHMENT",
+          "from": "HL-TALOS-VM-NIC",
+          "to": "HL-TALOS-VM-NETWORK",
+          "points": [
+            [
+              1029,
+              534
+            ],
+            [
+              1104,
+              534
+            ],
+            [
+              1104,
+              778
+            ],
+            [
+              1256,
+              778
+            ]
+          ],
+          "label": [
+            1179,
+            766
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "protected-logging-job-health",
+      "title": "Protected logging | Checkpoint and backup health",
+      "owner": ".",
+      "subject": "HL-LOG-JOB-HEALTH",
+      "presentation": true,
+      "width": 1510,
+      "height": 747,
+      "boundaries": [
+        {"id":"tier0","label":"Tier 0 · protected logging archive and recovery","kind":"tier","x":327,"y":28,"width":1150,"height":697},
+        {"id":"receiver","label":"Existing receiver · log-1","kind":"group","x":347,"y":65,"width":566,"height":294,"parent":"tier0"},
+        {"id":"backup","label":"Independent recovery host","kind":"group","x":347,"y":411,"width":566,"height":289,"parent":"tier0"},
+        {"id":"storage","label":"Independently administered storage","kind":"group","x":975,"y":65,"width":480,"height":635,"parent":"tier0"},
+        {"id":"observer","label":"Independent notification path","kind":"group","x":26,"y":289,"width":284,"height":388}
+      ],
+      "nodes": [
+        {"element":"HL-LOG-JOB-ARCHIVE-TIMER","x":368,"y":121,"width":211,"height":85,"parent":"receiver"},
+        {"element":"HL-LOG-JOB-ORIGINALS","x":368,"y":246,"width":211,"height":95,"parent":"receiver"},
+        {"element":"HL-LOG-JOB-ARCHIVE","x":619,"y":121,"width":267,"height":200,"parent":"receiver"},
+        {"element":"HL-LOG-JOB-NAS","x":1086,"y":255,"width":316,"height":113,"parent":"storage"},
+        {"element":"HL-LOG-JOB-BACKUP-TIMER","x":368,"y":483,"width":211,"height":91,"parent":"backup"},
+        {"element":"HL-LOG-JOB-BACKUP","x":619,"y":459,"width":267,"height":170,"parent":"backup"},
+        {"element":"HL-LOG-JOB-RESTIC-REPO","x":1086,"y":523,"width":316,"height":108,"parent":"storage"},
+        {"element":"HL-LOG-JOB-WATCHDOG","x":49,"y":340,"width":244,"height":132,"parent":"observer"},
+        {"element":"HL-LOG-JOB-OPERATOR","x":49,"y":575,"width":244,"height":82,"parent":"observer"}
+      ],
+      "edges": [
+        {"element":"HL-LOG-JOB-START-ARCHIVE","from":"HL-LOG-JOB-ARCHIVE-TIMER","to":"HL-LOG-JOB-ARCHIVE",
+         "points":[[579,173],[619,173]],"label":[581,111]},
+        {"element":"HL-LOG-JOB-ORIGINALS-READ","from":"HL-LOG-JOB-ORIGINALS","to":"HL-LOG-JOB-ARCHIVE",
+         "points":[[579,286],[619,286]],"label":[510,229]},
+        {"element":"HL-LOG-JOB-PUBLISH","from":"HL-LOG-JOB-ARCHIVE","to":"HL-LOG-JOB-NAS",
+         "points":[[886,213],[1009,213],[1009,306],[1086,306]],"label":[1105,198]},
+        {"element":"HL-LOG-JOB-ARCHIVE-CHECK-IN","from":"HL-LOG-JOB-ARCHIVE","to":"HL-LOG-JOB-WATCHDOG",
+         "points":[[886,275],[921,275],[921,378],[313,378],[313,407],[293,407]],"label":[508,368]},
+        {"element":"HL-LOG-JOB-START-BACKUP","from":"HL-LOG-JOB-BACKUP-TIMER","to":"HL-LOG-JOB-BACKUP",
+         "points":[[579,531],[619,531]],"label":[541,463]},
+        {"element":"HL-LOG-JOB-VERIFY-SOURCES","from":"HL-LOG-JOB-NAS","to":"HL-LOG-JOB-BACKUP",
+         "points":[[1086,330],[1018,330],[1018,509],[886,509]],"label":[1152,412]},
+        {"element":"HL-LOG-JOB-RETAIN-BACKUP","from":"HL-LOG-JOB-BACKUP","to":"HL-LOG-JOB-RESTIC-REPO",
+         "points":[[886,569],[1086,569]],"label":[983,551]},
+        {"element":"HL-LOG-JOB-BACKUP-CHECK-IN","from":"HL-LOG-JOB-BACKUP","to":"HL-LOG-JOB-WATCHDOG",
+         "points":[[619,603],[599,603],[599,663],[317,663],[317,432],[293,432]],"label":[521,651]},
+        {"element":"HL-LOG-JOB-MISSED-CHECK","from":"HL-LOG-JOB-WATCHDOG","to":"HL-LOG-JOB-OPERATOR",
+         "points":[[160,472],[160,575]],"label":[163,526]}
+      ]
+    }
+  ]
+}

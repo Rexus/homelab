@@ -1,0 +1,368 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "software-intake-use-case-coverage",
+      "title": "Software Intake | Retrieval goals and proxy checks",
+      "owner": ".",
+      "subject": "SoftwareIntakeUseCases",
+      "presentation": true,
+      "width": 1980,
+      "height": 1028,
+      "compartments": {
+        "documentation": "hide",
+        "ports": "hide",
+        "attributes": "hide"
+      },
+      "nodes": [
+        {
+          "element": "HL-UC-UPDATE",
+          "x": 30,
+          "y": 63,
+          "width": 246,
+          "height": 90
+        },
+        {
+          "element": "HL-UC-INTAKE-RETRIEVE",
+          "x": 520,
+          "y": 226,
+          "width": 380,
+          "height": 100
+        },
+        {
+          "element": "HL-FN-SUPPLY",
+          "x": 1180,
+          "y": 63,
+          "width": 270,
+          "height": 90
+        },
+        {
+          "element": "HL-REQ-INTAKE-ADMISSION",
+          "x": 1180,
+          "y": 226,
+          "width": 270,
+          "height": 100
+        },
+        {
+          "element": "HL-REQ-INTAKE-INTEGRITY",
+          "x": 1180,
+          "y": 390,
+          "width": 270,
+          "height": 90
+        },
+        {
+          "element": "HL-UC-BOOTSTRAP-CLONE",
+          "x": 30,
+          "y": 545,
+          "width": 246,
+          "height": 100
+        },
+        {
+          "element": "HL-SC-CONNECT-ALLOWED",
+          "x": 520,
+          "y": 545,
+          "width": 380,
+          "height": 100
+        },
+        {
+          "element": "HL-VC-INTAKE-CONNECT",
+          "x": 1180,
+          "y": 545,
+          "width": 270,
+          "height": 100
+        },
+        {
+          "element": "HL-SC-HTTP-DENIED",
+          "x": 520,
+          "y": 753,
+          "width": 380,
+          "height": 100
+        },
+        {
+          "element": "HL-VC-INTAKE-DENIAL",
+          "x": 1180,
+          "y": 753,
+          "width": 270,
+          "height": 100
+        },
+        {
+          "element": "HL-SC-CONNECT-DENIED",
+          "x": 520,
+          "y": 899,
+          "width": 380,
+          "height": 100
+        },
+        {
+          "element": "SoftwareIntakeProductArchitecture::SquidProxy",
+          "x": 1727,
+          "y": 681,
+          "width": 223,
+          "height": 134
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-INTAKE-MAINTENANCE-SCENARIO",
+          "from": "HL-UC-INTAKE-RETRIEVE",
+          "to": "HL-UC-UPDATE",
+          "points": [
+            [
+              520,
+              252
+            ],
+            [
+              398,
+              252
+            ],
+            [
+              398,
+              108
+            ],
+            [
+              276,
+              108
+            ]
+          ],
+          "label": [
+            398,
+            90
+          ]
+        },
+        {
+          "element": "HL-INTAKE-USE-CASE-FUNCTION",
+          "from": "HL-UC-INTAKE-RETRIEVE",
+          "to": "HL-FN-SUPPLY",
+          "points": [
+            [
+              900,
+              250
+            ],
+            [
+              1023,
+              250
+            ],
+            [
+              1023,
+              108
+            ],
+            [
+              1180,
+              108
+            ]
+          ],
+          "label": [
+            1040,
+            91
+          ]
+        },
+        {
+          "element": "HL-INTAKE-RETRIEVAL-GUARDRAIL",
+          "from": "HL-UC-INTAKE-RETRIEVE",
+          "to": "HL-REQ-INTAKE-ADMISSION",
+          "points": [
+            [
+              900,
+              277
+            ],
+            [
+              1180,
+              277
+            ]
+          ],
+          "label": [
+            1040,
+            266
+          ]
+        },
+        {
+          "element": "HL-INTAKE-RETRIEVAL-CLIENT-TRUST",
+          "from": "HL-UC-INTAKE-RETRIEVE",
+          "to": "HL-REQ-INTAKE-INTEGRITY",
+          "points": [
+            [
+              900,
+              307
+            ],
+            [
+              1040,
+              307
+            ],
+            [
+              1040,
+              435
+            ],
+            [
+              1180,
+              435
+            ]
+          ],
+          "label": [
+            1040,
+            458
+          ]
+        },
+        {
+          "element": "HL-BOOTSTRAP-CONNECT-SCENARIO",
+          "from": "HL-UC-BOOTSTRAP-CLONE",
+          "to": "HL-SC-CONNECT-ALLOWED",
+          "points": [
+            [
+              276,
+              589
+            ],
+            [
+              520,
+              589
+            ]
+          ],
+          "label": [
+            398,
+            573
+          ]
+        },
+        {
+          "element": "HL-VC-CONNECT-SCENARIO",
+          "from": "HL-VC-INTAKE-CONNECT",
+          "to": "HL-SC-CONNECT-ALLOWED",
+          "points": [
+            [
+              1180,
+              603
+            ],
+            [
+              900,
+              603
+            ]
+          ],
+          "label": [
+            1040,
+            584
+          ]
+        },
+        {
+          "element": "HL-VC-HTTP-DENIAL-SCENARIO",
+          "from": "HL-VC-INTAKE-DENIAL",
+          "to": "HL-SC-HTTP-DENIED",
+          "points": [
+            [
+              1180,
+              796
+            ],
+            [
+              900,
+              796
+            ]
+          ],
+          "label": [
+            1040,
+            778
+          ]
+        },
+        {
+          "element": "HL-VC-CONNECT-DENIAL-SCENARIO",
+          "from": "HL-VC-INTAKE-DENIAL",
+          "to": "HL-SC-CONNECT-DENIED",
+          "points": [
+            [
+              1180,
+              826
+            ],
+            [
+              1030,
+              826
+            ],
+            [
+              1030,
+              948
+            ],
+            [
+              900,
+              948
+            ]
+          ],
+          "label": [
+            1040,
+            970
+          ]
+        },
+        {
+          "element": "HL-INTAKE-SQUID-RELAY-CHECK",
+          "from": "HL-VC-INTAKE-CONNECT",
+          "to": "SoftwareIntakeProductArchitecture::SquidProxy",
+          "points": [
+            [
+              1450,
+              587
+            ],
+            [
+              1585,
+              587
+            ],
+            [
+              1585,
+              713
+            ],
+            [
+              1727,
+              713
+            ]
+          ],
+          "label": [
+            1588,
+            568
+          ]
+        },
+        {
+          "element": "HL-INTAKE-SQUID-DENIAL-CHECK",
+          "from": "HL-VC-INTAKE-DENIAL",
+          "to": "SoftwareIntakeProductArchitecture::SquidProxy",
+          "points": [
+            [
+              1450,
+              809
+            ],
+            [
+              1585,
+              809
+            ],
+            [
+              1585,
+              777
+            ],
+            [
+              1727,
+              777
+            ]
+          ],
+          "label": [
+            1588,
+            829
+          ]
+        },
+        {
+          "element": "HL-CACHE-PROXY-ADMISSION-DESIGN",
+          "from": "SoftwareIntakeProductArchitecture::SquidProxy",
+          "to": "HL-REQ-INTAKE-ADMISSION",
+          "points": [
+            [
+              1826,
+              681
+            ],
+            [
+              1826,
+              275
+            ],
+            [
+              1450,
+              275
+            ]
+          ],
+          "label": [
+            1628,
+            257
+          ]
+        }
+      ]
+    }
+  ]
+}

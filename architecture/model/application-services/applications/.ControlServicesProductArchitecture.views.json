@@ -1,0 +1,1303 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "vault-persistence-and-placement",
+      "title": "Vault | Claims, CSI and proposed physical placement",
+      "owner": ".",
+      "subject": "HL-PRODUCT-VAULT-RAFT",
+      "presentation": true,
+      "width": 1500,
+      "height": 842,
+      "boundaries": [
+        {
+          "id": "vault-reference",
+          "label": "Tier 0 · Vault reference and block class",
+          "kind": "group",
+          "x": 22,
+          "y": 38,
+          "width": 1455,
+          "height": 345
+        },
+        {
+          "id": "proposed-ceph",
+          "label": "Tier 0 · Proposed three-host Raft backing",
+          "kind": "group",
+          "x": 22,
+          "y": 397,
+          "width": 1455,
+          "height": 430
+        },
+        {
+          "id": "physical-slot-a",
+          "label": "Physical slot A · Declared allocations",
+          "kind": "group",
+          "x": 146,
+          "y": 512,
+          "width": 269,
+          "height": 296,
+          "parent": "proposed-ceph"
+        },
+        {
+          "id": "physical-slot-a-ceph",
+          "label": "Ceph MON and OSD services",
+          "kind": "group",
+          "x": 158,
+          "y": 548,
+          "width": 246,
+          "height": 75,
+          "parent": "physical-slot-a"
+        },
+        {
+          "id": "physical-slot-a-runtime",
+          "label": "Proxmox runtime",
+          "kind": "group",
+          "x": 158,
+          "y": 629,
+          "width": 246,
+          "height": 75,
+          "parent": "physical-slot-a"
+        },
+        {
+          "id": "physical-slot-a-equipment",
+          "label": "Physical server",
+          "kind": "group",
+          "x": 158,
+          "y": 710,
+          "width": 246,
+          "height": 75,
+          "parent": "physical-slot-a"
+        },
+        {
+          "id": "physical-slot-b",
+          "label": "Physical slot B · Declared allocations",
+          "kind": "group",
+          "x": 611,
+          "y": 512,
+          "width": 269,
+          "height": 296,
+          "parent": "proposed-ceph"
+        },
+        {
+          "id": "physical-slot-b-ceph",
+          "label": "Ceph MON and OSD services",
+          "kind": "group",
+          "x": 623,
+          "y": 548,
+          "width": 246,
+          "height": 75,
+          "parent": "physical-slot-b"
+        },
+        {
+          "id": "physical-slot-b-runtime",
+          "label": "Proxmox runtime",
+          "kind": "group",
+          "x": 623,
+          "y": 629,
+          "width": 246,
+          "height": 75,
+          "parent": "physical-slot-b"
+        },
+        {
+          "id": "physical-slot-b-equipment",
+          "label": "Physical server",
+          "kind": "group",
+          "x": 623,
+          "y": 710,
+          "width": 246,
+          "height": 75,
+          "parent": "physical-slot-b"
+        },
+        {
+          "id": "physical-slot-c",
+          "label": "Physical slot C · Declared allocations",
+          "kind": "group",
+          "x": 1076,
+          "y": 512,
+          "width": 269,
+          "height": 296,
+          "parent": "proposed-ceph"
+        },
+        {
+          "id": "physical-slot-c-ceph",
+          "label": "Ceph MON and OSD services",
+          "kind": "group",
+          "x": 1088,
+          "y": 548,
+          "width": 246,
+          "height": 75,
+          "parent": "physical-slot-c"
+        },
+        {
+          "id": "physical-slot-c-runtime",
+          "label": "Proxmox runtime",
+          "kind": "group",
+          "x": 1088,
+          "y": 629,
+          "width": 246,
+          "height": 75,
+          "parent": "physical-slot-c"
+        },
+        {
+          "id": "physical-slot-c-equipment",
+          "label": "Physical server",
+          "kind": "group",
+          "x": 1088,
+          "y": 710,
+          "width": 246,
+          "height": 75,
+          "parent": "physical-slot-c"
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-PRODUCT-VAULT-RAFT",
+          "x": 45,
+          "y": 80,
+          "width": 460,
+          "height": 254,
+          "parent": "vault-reference"
+        },
+        {
+          "element": "HL-VAULT-MEMBER-A",
+          "x": 63,
+          "y": 130,
+          "width": 424,
+          "height": 174,
+          "parent": "HL-PRODUCT-VAULT-RAFT"
+        },
+        {
+          "element": "HL-VAULT-VOLUME-A",
+          "x": 77,
+          "y": 201,
+          "width": 188,
+          "height": 74,
+          "parent": "HL-VAULT-MEMBER-A"
+        },
+        {
+          "element": "HL-VAULT-AUDIT-VOLUME-A",
+          "x": 285,
+          "y": 201,
+          "width": 188,
+          "height": 74,
+          "parent": "HL-VAULT-MEMBER-A"
+        },
+        {
+          "element": "HL-CONTROL-PLATFORM-BLOCK-CLASS",
+          "x": 665,
+          "y": 99,
+          "width": 231,
+          "height": 66,
+          "parent": "vault-reference"
+        },
+        {
+          "element": "HL-CONTROL-PLATFORM-BLOCK-OPTIONS",
+          "x": 1055,
+          "y": 94,
+          "width": 398,
+          "height": 182,
+          "parent": "vault-reference"
+        },
+        {
+          "element": "HL-CONTROL-PLATFORM-EXTERNAL-CSI",
+          "x": 1077,
+          "y": 147,
+          "width": 354,
+          "height": 48,
+          "parent": "HL-CONTROL-PLATFORM-BLOCK-OPTIONS"
+        },
+        {
+          "element": "HL-CONTROL-PLATFORM-RBD-CSI",
+          "x": 1077,
+          "y": 211,
+          "width": 354,
+          "height": 48,
+          "parent": "HL-CONTROL-PLATFORM-BLOCK-OPTIONS"
+        },
+        {
+          "element": "HL-CONTROL-PLATFORM-RBD-POOL",
+          "x": 1128,
+          "y": 309,
+          "width": 251,
+          "height": 57,
+          "parent": "vault-reference"
+        },
+        {
+          "element": "HL-PRODUCT-CEPH",
+          "x": 45,
+          "y": 443,
+          "width": 314,
+          "height": 54,
+          "parent": "proposed-ceph"
+        },
+        {
+          "element": "HL-CEPH-HOST-A",
+          "x": 171,
+          "y": 574,
+          "width": 219,
+          "height": 46,
+          "parent": "physical-slot-a-ceph"
+        },
+        {
+          "element": "HL-PROXMOX-HOST-A",
+          "x": 171,
+          "y": 655,
+          "width": 219,
+          "height": 46,
+          "parent": "physical-slot-a-runtime"
+        },
+        {
+          "element": "HL-HOST-A",
+          "x": 171,
+          "y": 736,
+          "width": 219,
+          "height": 46,
+          "parent": "physical-slot-a-equipment"
+        },
+        {
+          "element": "HL-CEPH-HOST-B",
+          "x": 636,
+          "y": 574,
+          "width": 219,
+          "height": 46,
+          "parent": "physical-slot-b-ceph"
+        },
+        {
+          "element": "HL-PROXMOX-HOST-B",
+          "x": 636,
+          "y": 655,
+          "width": 219,
+          "height": 46,
+          "parent": "physical-slot-b-runtime"
+        },
+        {
+          "element": "HL-HOST-B",
+          "x": 636,
+          "y": 736,
+          "width": 219,
+          "height": 46,
+          "parent": "physical-slot-b-equipment"
+        },
+        {
+          "element": "HL-CEPH-HOST-C",
+          "x": 1101,
+          "y": 574,
+          "width": 219,
+          "height": 46,
+          "parent": "physical-slot-c-ceph"
+        },
+        {
+          "element": "HL-PROXMOX-HOST-C",
+          "x": 1101,
+          "y": 655,
+          "width": 219,
+          "height": 46,
+          "parent": "physical-slot-c-runtime"
+        },
+        {
+          "element": "HL-HOST-C",
+          "x": 1101,
+          "y": 736,
+          "width": 219,
+          "height": 46,
+          "parent": "physical-slot-c-equipment"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-VAULT-CLAIMS-CLASS",
+          "from": "HL-PRODUCT-VAULT-RAFT",
+          "to": "HL-CONTROL-PLATFORM-BLOCK-CLASS",
+          "points": [
+            [
+              505,
+              131
+            ],
+            [
+              665,
+              131
+            ]
+          ],
+          "label": [
+            580,
+            112
+          ]
+        },
+        {
+          "element": "HL-CONTROL-PLATFORM-STORAGE-OWNER",
+          "from": "HL-CONTROL-PLATFORM-BLOCK-CLASS",
+          "to": "HL-CONTROL-PLATFORM-BLOCK-OPTIONS",
+          "points": [
+            [
+              896,
+              131
+            ],
+            [
+              1055,
+              131
+            ]
+          ],
+          "label": [
+            975,
+            112
+          ]
+        },
+        {
+          "element": "HL-CONTROL-PLATFORM-RBD-BACKING",
+          "from": "HL-CONTROL-PLATFORM-RBD-CSI",
+          "to": "HL-CONTROL-PLATFORM-RBD-POOL",
+          "points": [
+            [
+              1254,
+              259
+            ],
+            [
+              1254,
+              309
+            ]
+          ],
+          "label": [
+            1240,
+            286
+          ]
+        },
+        {
+          "element": "HL-VAULT-PROPOSED-RAFT-BACKING-A",
+          "from": "HL-VAULT-VOLUME-A",
+          "to": "HL-PRODUCT-CEPH",
+          "points": [
+            [
+              173,
+              275
+            ],
+            [
+              173,
+              443
+            ]
+          ],
+          "label": [
+            167,
+            368
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vault-audit-delivery-and-acceptance",
+      "title": "Vault | Audit delivery and independent acceptance",
+      "owner": ".",
+      "subject": "HL-PRODUCT-VAULT-RAFT",
+      "presentation": true,
+      "width": 1495,
+      "height": 745,
+      "boundaries": [
+        {
+          "id": "configured-route",
+          "label": "Repository reference · Vault stdout to protected intake",
+          "kind": "group",
+          "x": 24,
+          "y": 45,
+          "width": 1447,
+          "height": 159
+        },
+        {
+          "id": "member-audit",
+          "label": "Repository reference · Member A file audit claim",
+          "kind": "group",
+          "x": 24,
+          "y": 223,
+          "width": 583,
+          "height": 135
+        },
+        {
+          "id": "acceptance",
+          "label": "Required design · No qualified Vault receipt integration yet",
+          "kind": "group",
+          "x": 24,
+          "y": 375,
+          "width": 1447,
+          "height": 353
+        },
+        {
+          "id": "exchange",
+          "label": "Accepted independent receipt exchange",
+          "kind": "group",
+          "x": 42,
+          "y": 523,
+          "width": 1411,
+          "height": 187,
+          "parent": "acceptance"
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-CTRL-APPS-VAULT",
+          "x": 55,
+          "y": 102,
+          "width": 235,
+          "height": 65,
+          "parent": "configured-route"
+        },
+        {
+          "element": "HL-CTRL-APPS-LOG-FLUENT",
+          "x": 614,
+          "y": 102,
+          "width": 272,
+          "height": 65,
+          "parent": "configured-route"
+        },
+        {
+          "element": "HL-CTRL-APPS-LOG",
+          "x": 1196,
+          "y": 102,
+          "width": 239,
+          "height": 65,
+          "parent": "configured-route"
+        },
+        {
+          "element": "HL-VAULT-AUDIT-VOLUME-A",
+          "x": 55,
+          "y": 270,
+          "width": 225,
+          "height": 59,
+          "parent": "member-audit"
+        },
+        {
+          "element": "HL-PRODUCT-VAULT-RAFT",
+          "x": 55,
+          "y": 431,
+          "width": 230,
+          "height": 68,
+          "parent": "acceptance"
+        },
+        {
+          "element": "HL-REQ-CONTROL-AUDIT-RECEIPT",
+          "x": 1196,
+          "y": 431,
+          "width": 239,
+          "height": 68,
+          "parent": "acceptance"
+        },
+        {
+          "element": "HL-EVIDENCE-ACKNOWLEDGING-SERVICE",
+          "x": 61,
+          "y": 575,
+          "width": 317,
+          "height": 103,
+          "parent": "exchange"
+        },
+        {
+          "element": "HL-EVIDENCE-INDEPENDENT-INTAKE",
+          "x": 1112,
+          "y": 575,
+          "width": 321,
+          "height": 103,
+          "parent": "exchange"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-CTRL-APPS-VAULT-STDOUT",
+          "from": "HL-CTRL-APPS-VAULT",
+          "to": "HL-CTRL-APPS-LOG-FLUENT",
+          "points": [
+            [
+              290,
+              135
+            ],
+            [
+              614,
+              135
+            ]
+          ],
+          "label": [
+            453,
+            117
+          ]
+        },
+        {
+          "element": "HL-CTRL-APPS-VAULT-FORWARD",
+          "from": "HL-CTRL-APPS-LOG-FLUENT",
+          "to": "HL-CTRL-APPS-LOG",
+          "points": [
+            [
+              886,
+              135
+            ],
+            [
+              1196,
+              135
+            ]
+          ],
+          "label": [
+            1040,
+            117
+          ]
+        },
+        {
+          "element": "HL-VAULT-WRITE-AUDIT-GUARD",
+          "from": "HL-PRODUCT-VAULT-RAFT",
+          "to": "HL-REQ-CONTROL-AUDIT-RECEIPT",
+          "points": [
+            [
+              285,
+              462
+            ],
+            [
+              1196,
+              462
+            ]
+          ],
+          "label": [
+            740,
+            441
+          ]
+        },
+        {
+          "element": "HL-EVIDENCE-TERMINAL-SUBMISSION",
+          "from": "HL-EVIDENCE-ACKNOWLEDGING-SERVICE",
+          "to": "HL-EVIDENCE-INDEPENDENT-INTAKE",
+          "points": [
+            [
+              378,
+              601
+            ],
+            [
+              1112,
+              601
+            ]
+          ],
+          "label": [
+            747,
+            583
+          ]
+        },
+        {
+          "element": "HL-EVIDENCE-CORRELATED-RECEIPT",
+          "from": "HL-EVIDENCE-INDEPENDENT-INTAKE",
+          "to": "HL-EVIDENCE-ACKNOWLEDGING-SERVICE",
+          "points": [
+            [
+              1112,
+              654
+            ],
+            [
+              378,
+              654
+            ]
+          ],
+          "label": [
+            747,
+            673
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cnpg-claim-storage-and-backing",
+      "title": "Control | Database claims and backing",
+      "owner": ".",
+      "subject": "HL-VC-CNPG-CLAIM-STORAGE",
+      "presentation": true,
+      "compartments": {
+        "attributes": "hide",
+        "documentation": "hide",
+        "ports": "hide"
+      },
+      "width": 1510,
+      "height": 678,
+      "boundaries": [
+        {
+          "id": "database-idp",
+          "label": "Tier 0 · Keycloak PostgreSQL member claims",
+          "kind": "group",
+          "x": 20,
+          "y": 49,
+          "width": 845,
+          "height": 288
+        },
+        {
+          "id": "database-inventory",
+          "label": "Tier 0 · NetBox PostgreSQL member claims",
+          "kind": "group",
+          "x": 20,
+          "y": 358,
+          "width": 845,
+          "height": 288
+        },
+        {
+          "id": "planned-readback",
+          "label": "Site readback and qualification · Planned",
+          "kind": "group",
+          "x": 1065,
+          "y": 49,
+          "width": 428,
+          "height": 259
+        },
+        {
+          "id": "proposed-rbd-path",
+          "label": "Proposed RBD path · Physical backing requires site evidence",
+          "kind": "group",
+          "x": 1065,
+          "y": 331,
+          "width": 428,
+          "height": 184
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-PRODUCT-IDP-DB",
+          "x": 38,
+          "y": 84,
+          "width": 810,
+          "height": 237,
+          "parent": "database-idp"
+        },
+        {
+          "element": "HL-CNPG-IDP-EFFECTIVE-CLASS",
+          "x": 57,
+          "y": 256,
+          "width": 768,
+          "height": 48,
+          "parent": "HL-PRODUCT-IDP-DB",
+          "labels": [
+            {
+              "x": 282,
+              "y": 29,
+              "text": "CNPG override, otherwise the application StorageClass"
+            }
+          ]
+        },
+        {
+          "element": "HL-IDP-DB-MEMBER-A",
+          "x": 57,
+          "y": 121,
+          "width": 241,
+          "height": 97,
+          "parent": "HL-PRODUCT-IDP-DB"
+        },
+        {
+          "element": "HL-IDP-DB-VOLUME-A",
+          "x": 66,
+          "y": 160,
+          "width": 223,
+          "height": 50,
+          "parent": "HL-IDP-DB-MEMBER-A"
+        },
+        {
+          "element": "HL-IDP-DB-MEMBER-B",
+          "x": 321,
+          "y": 121,
+          "width": 241,
+          "height": 97,
+          "parent": "HL-PRODUCT-IDP-DB"
+        },
+        {
+          "element": "HL-IDP-DB-VOLUME-B",
+          "x": 330,
+          "y": 160,
+          "width": 223,
+          "height": 50,
+          "parent": "HL-IDP-DB-MEMBER-B"
+        },
+        {
+          "element": "HL-IDP-DB-MEMBER-C",
+          "x": 584,
+          "y": 121,
+          "width": 241,
+          "height": 97,
+          "parent": "HL-PRODUCT-IDP-DB"
+        },
+        {
+          "element": "HL-IDP-DB-VOLUME-C",
+          "x": 593,
+          "y": 160,
+          "width": 223,
+          "height": 50,
+          "parent": "HL-IDP-DB-MEMBER-C"
+        },
+        {
+          "element": "HL-PRODUCT-INVENTORY-DB",
+          "x": 38,
+          "y": 393,
+          "width": 810,
+          "height": 237,
+          "parent": "database-inventory"
+        },
+        {
+          "element": "HL-CNPG-INVENTORY-EFFECTIVE-CLASS",
+          "x": 57,
+          "y": 565,
+          "width": 768,
+          "height": 48,
+          "parent": "HL-PRODUCT-INVENTORY-DB",
+          "labels": [
+            {
+              "x": 282,
+              "y": 29,
+              "text": "CNPG override, otherwise the application StorageClass"
+            }
+          ]
+        },
+        {
+          "element": "HL-INVENTORY-DB-MEMBER-A",
+          "x": 57,
+          "y": 430,
+          "width": 241,
+          "height": 97,
+          "parent": "HL-PRODUCT-INVENTORY-DB"
+        },
+        {
+          "element": "HL-INVENTORY-DB-VOLUME-A",
+          "x": 66,
+          "y": 469,
+          "width": 223,
+          "height": 50,
+          "parent": "HL-INVENTORY-DB-MEMBER-A"
+        },
+        {
+          "element": "HL-INVENTORY-DB-MEMBER-B",
+          "x": 321,
+          "y": 430,
+          "width": 241,
+          "height": 97,
+          "parent": "HL-PRODUCT-INVENTORY-DB"
+        },
+        {
+          "element": "HL-INVENTORY-DB-VOLUME-B",
+          "x": 330,
+          "y": 469,
+          "width": 223,
+          "height": 50,
+          "parent": "HL-INVENTORY-DB-MEMBER-B"
+        },
+        {
+          "element": "HL-INVENTORY-DB-MEMBER-C",
+          "x": 584,
+          "y": 430,
+          "width": 241,
+          "height": 97,
+          "parent": "HL-PRODUCT-INVENTORY-DB"
+        },
+        {
+          "element": "HL-INVENTORY-DB-VOLUME-C",
+          "x": 593,
+          "y": 469,
+          "width": 223,
+          "height": 50,
+          "parent": "HL-INVENTORY-DB-MEMBER-C"
+        },
+        {
+          "element": "ControlPlatformProductArchitecture::QualifiedBlockStorageClass",
+          "x": 1114,
+          "y": 90,
+          "width": 330,
+          "height": 65,
+          "parent": "planned-readback"
+        },
+        {
+          "element": "HL-VC-CNPG-CLAIM-STORAGE",
+          "x": 1114,
+          "y": 216,
+          "width": 330,
+          "height": 72,
+          "parent": "planned-readback"
+        },
+        {
+          "element": "HL-PRODUCT-CEPH",
+          "x": 1114,
+          "y": 415,
+          "width": 330,
+          "height": 91,
+          "parent": "proposed-rbd-path",
+          "labels": [
+            {
+              "x": 12,
+              "y": 76,
+              "text": "Proposed Ceph RBD provider"
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-CNPG-IDP-CLASS-BIND-A",
+          "from": "HL-IDP-DB-MEMBER-A",
+          "to": "HL-CNPG-IDP-EFFECTIVE-CLASS",
+          "points": [
+            [
+              177,
+              218
+            ],
+            [
+              177,
+              256
+            ]
+          ],
+          "label": [
+            250,
+            240
+          ]
+        },
+        {
+          "element": "HL-CNPG-IDP-CLASS-BIND-B",
+          "from": "HL-IDP-DB-MEMBER-B",
+          "to": "HL-CNPG-IDP-EFFECTIVE-CLASS",
+          "points": [
+            [
+              441,
+              218
+            ],
+            [
+              441,
+              256
+            ]
+          ],
+          "label": [
+            514,
+            240
+          ]
+        },
+        {
+          "element": "HL-CNPG-IDP-CLASS-BIND-C",
+          "from": "HL-IDP-DB-MEMBER-C",
+          "to": "HL-CNPG-IDP-EFFECTIVE-CLASS",
+          "points": [
+            [
+              704,
+              218
+            ],
+            [
+              704,
+              256
+            ]
+          ],
+          "label": [
+            742,
+            240
+          ]
+        },
+        {
+          "element": "HL-CNPG-INVENTORY-CLASS-BIND-A",
+          "from": "HL-INVENTORY-DB-MEMBER-A",
+          "to": "HL-CNPG-INVENTORY-EFFECTIVE-CLASS",
+          "points": [
+            [
+              177,
+              527
+            ],
+            [
+              177,
+              565
+            ]
+          ],
+          "label": [
+            250,
+            549
+          ]
+        },
+        {
+          "element": "HL-CNPG-INVENTORY-CLASS-BIND-B",
+          "from": "HL-INVENTORY-DB-MEMBER-B",
+          "to": "HL-CNPG-INVENTORY-EFFECTIVE-CLASS",
+          "points": [
+            [
+              441,
+              527
+            ],
+            [
+              441,
+              565
+            ]
+          ],
+          "label": [
+            514,
+            549
+          ]
+        },
+        {
+          "element": "HL-CNPG-INVENTORY-CLASS-BIND-C",
+          "from": "HL-INVENTORY-DB-MEMBER-C",
+          "to": "HL-CNPG-INVENTORY-EFFECTIVE-CLASS",
+          "points": [
+            [
+              704,
+              527
+            ],
+            [
+              704,
+              565
+            ]
+          ],
+          "label": [
+            742,
+            549
+          ]
+        },
+        {
+          "element": "HL-VC-CNPG-KEYCLOAK-CLAIMS",
+          "from": "HL-VC-CNPG-CLAIM-STORAGE",
+          "to": "HL-PRODUCT-IDP-DB",
+          "points": [
+            [
+              1114,
+              230
+            ],
+            [
+              1015,
+              230
+            ],
+            [
+              1015,
+              121
+            ],
+            [
+              848,
+              121
+            ]
+          ],
+          "label": [
+            977,
+            106
+          ]
+        },
+        {
+          "element": "HL-VC-CNPG-NETBOX-CLAIMS",
+          "from": "HL-VC-CNPG-CLAIM-STORAGE",
+          "to": "HL-PRODUCT-INVENTORY-DB",
+          "points": [
+            [
+              1114,
+              269
+            ],
+            [
+              1029,
+              269
+            ],
+            [
+              1029,
+              435
+            ],
+            [
+              848,
+              435
+            ]
+          ],
+          "label": [
+            974,
+            421
+          ]
+        },
+        {
+          "element": "HL-VC-CNPG-BLOCK-CLASS",
+          "from": "HL-VC-CNPG-CLAIM-STORAGE",
+          "to": "ControlPlatformProductArchitecture::QualifiedBlockStorageClass",
+          "points": [
+            [
+              1279,
+              216
+            ],
+            [
+              1279,
+              155
+            ]
+          ],
+          "label": [
+            1277,
+            182
+          ]
+        },
+        {
+          "element": "HL-VC-CNPG-COMPARE-RBD",
+          "from": "HL-VC-CNPG-CLAIM-STORAGE",
+          "to": "HL-PRODUCT-CEPH",
+          "points": [
+            [
+              1279,
+              288
+            ],
+            [
+              1279,
+              415
+            ]
+          ],
+          "label": [
+            1284,
+            373
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cnpg-claim-collection-review",
+      "title": "Control | PostgreSQL databases, instances and claims",
+      "owner": ".",
+      "subject": "HL-VC-CNPG-CLAIM-STORAGE",
+      "presentation": true,
+      "width": 1750,
+      "height": 942,
+      "boundaries": [
+        {
+          "id": "identity",
+          "label": "keycloak-db · PostgreSQL cluster | 3 PostgreSQL instances",
+          "kind": "group",
+          "x": 28,
+          "y": 83,
+          "width": 806,
+          "height": 267
+        },
+        {
+          "id": "inventory",
+          "label": "netbox-db · PostgreSQL cluster | 3 PostgreSQL instances",
+          "kind": "group",
+          "x": 28,
+          "y": 369,
+          "width": 806,
+          "height": 258
+        },
+        {
+          "id": "readback",
+          "label": "Planned claim and storage verification",
+          "kind": "group",
+          "x": 962,
+          "y": 76,
+          "width": 762,
+          "height": 519
+        },
+        {
+          "id": "pattern",
+          "label": "Shared storage pattern  |  One data claim per PostgreSQL instance",
+          "kind": "group",
+          "x": 28,
+          "y": 647,
+          "width": 1696,
+          "height": 274
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-PRODUCT-IDP-DB",
+          "x": 47,
+          "y": 125,
+          "width": 765,
+          "height": 205,
+          "parent": "identity"
+        },
+        {
+          "element": "HL-CNPG-IDP-APPLICATION-DB",
+          "x": 67,
+          "y": 190,
+          "width": 209,
+          "height": 122,
+          "parent": "HL-PRODUCT-IDP-DB"
+        },
+        {
+          "element": "HL-CNPG-IDP-INSTANCE-COLLECTION",
+          "x": 289,
+          "y": 190,
+          "width": 242,
+          "height": 122,
+          "parent": "HL-PRODUCT-IDP-DB"
+        },
+        {
+          "element": "HL-CNPG-IDP-EFFECTIVE-CLASS",
+          "x": 544,
+          "y": 190,
+          "width": 250,
+          "height": 122,
+          "parent": "HL-PRODUCT-IDP-DB"
+        },
+        {
+          "element": "HL-PRODUCT-INVENTORY-DB",
+          "x": 47,
+          "y": 402,
+          "width": 765,
+          "height": 205,
+          "parent": "inventory"
+        },
+        {
+          "element": "HL-CNPG-INVENTORY-APPLICATION-DB",
+          "x": 67,
+          "y": 467,
+          "width": 209,
+          "height": 122,
+          "parent": "HL-PRODUCT-INVENTORY-DB"
+        },
+        {
+          "element": "HL-CNPG-INVENTORY-INSTANCE-COLLECTION",
+          "x": 289,
+          "y": 467,
+          "width": 242,
+          "height": 122,
+          "parent": "HL-PRODUCT-INVENTORY-DB"
+        },
+        {
+          "element": "HL-CNPG-INVENTORY-EFFECTIVE-CLASS",
+          "x": 544,
+          "y": 467,
+          "width": 250,
+          "height": 122,
+          "parent": "HL-PRODUCT-INVENTORY-DB"
+        },
+        {
+          "element": "HL-VC-CNPG-CLAIM-STORAGE",
+          "x": 1002,
+          "y": 285,
+          "width": 270,
+          "height": 99,
+          "parent": "readback"
+        },
+        {
+          "element": "ControlPlatformProductArchitecture::QualifiedBlockStorageClass",
+          "x": 1350,
+          "y": 149,
+          "width": 334,
+          "height": 92,
+          "parent": "readback"
+        },
+        {
+          "element": "HL-PRODUCT-CEPH",
+          "x": 1350,
+          "y": 418,
+          "width": 334,
+          "height": 104,
+          "parent": "readback"
+        },
+        {
+          "element": "HL-CNPG-PROPOSED-VOLUME",
+          "x": 99,
+          "y": 696,
+          "width": 1517,
+          "height": 195,
+          "parent": "pattern"
+        },
+        {
+          "element": "HL-CNPG-CLAIM-CLASS-REFERENCE",
+          "x": 136,
+          "y": 769,
+          "width": 641,
+          "height": 99,
+          "parent": "HL-CNPG-PROPOSED-VOLUME"
+        },
+        {
+          "element": "HL-CNPG-PER-CLAIM-READBACK",
+          "x": 825,
+          "y": 769,
+          "width": 755,
+          "height": 99,
+          "parent": "HL-CNPG-PROPOSED-VOLUME"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-VC-CNPG-KEYCLOAK-CLAIMS",
+          "from": "HL-VC-CNPG-CLAIM-STORAGE",
+          "to": "HL-PRODUCT-IDP-DB",
+          "points": [
+            [
+              1002,
+              315
+            ],
+            [
+              917,
+              315
+            ],
+            [
+              917,
+              220
+            ],
+            [
+              812,
+              220
+            ]
+          ],
+          "label": [
+            905,
+            195
+          ]
+        },
+        {
+          "element": "HL-VC-CNPG-NETBOX-CLAIMS",
+          "from": "HL-VC-CNPG-CLAIM-STORAGE",
+          "to": "HL-PRODUCT-INVENTORY-DB",
+          "points": [
+            [
+              1002,
+              359
+            ],
+            [
+              917,
+              359
+            ],
+            [
+              917,
+              485
+            ],
+            [
+              812,
+              485
+            ]
+          ],
+          "label": [
+            905,
+            516
+          ]
+        },
+        {
+          "element": "HL-VC-CNPG-BLOCK-CLASS",
+          "from": "HL-VC-CNPG-CLAIM-STORAGE",
+          "to": "ControlPlatformProductArchitecture::QualifiedBlockStorageClass",
+          "points": [
+            [
+              1272,
+              315
+            ],
+            [
+              1310,
+              315
+            ],
+            [
+              1310,
+              191
+            ],
+            [
+              1350,
+              191
+            ]
+          ],
+          "label": [
+            1384,
+            263
+          ]
+        },
+        {
+          "element": "HL-VC-CNPG-COMPARE-RBD",
+          "from": "HL-VC-CNPG-CLAIM-STORAGE",
+          "to": "HL-PRODUCT-CEPH",
+          "points": [
+            [
+              1272,
+              358
+            ],
+            [
+              1310,
+              358
+            ],
+            [
+              1310,
+              466
+            ],
+            [
+              1350,
+              466
+            ]
+          ],
+          "label": [
+            1416,
+            393
+          ]
+        }
+      ]
+    }
+  ]
+}

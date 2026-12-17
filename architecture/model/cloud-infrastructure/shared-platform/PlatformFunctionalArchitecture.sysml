@@ -1,19 +1,292 @@
 package PlatformFunctionalArchitecture {
+    private import HomelabRecoveryRequirements::AssessRestoration;
     private import ScalarValues::Boolean;
     private import ScalarValues::String;
     private import HomelabChangeFunctionalArchitecture::AcceptedState;
     private import HomelabChangeFunctionalArchitecture::ChangeProposal;
+    private import HomelabChangeFunctionalArchitecture::GuardedChange;
     private import PlatformLogicalArchitecture::TemplateDerivedGuest;
+    private import PlatformLogicalArchitecture::TemplateRevision;
+    private import HomelabLogicalArchitecture::TierKind;
 
-    action def <'HL-BEHAVIOR-PLATFORM-PROTECTION'> VmGroupProtection {
-        doc /* Resolve the consumer's whole VM group against approved placement and
-            available physical hosts. Refuse an incomplete or co-located plan. After
-            provisioning, Tier 0 enrolls the existing identities, applies the group
-            rule and reads back effective supervision and actual placements. Reconcile
-            on each change. Withhold a protected handoff until all checks pass.
-            Requalification alone permits inspection, never a new infrastructure write. */
+    private import ScalarValues::Integer;
+    private import PlatformRequirements::CapacityScope;
+    private import HomelabRecoveryRequirements::FailureRestorationPlan;
+
+    action def <'HL-FN-TEMPLATE-TRIAL'> QualifyTemplate {
+        in item candidate : HomelabChangeFunctionalArchitecture::CandidateArtifact;
+        in attribute observedRevision : String;
+        in attribute evidenceCurrent : Boolean;
+        in attribute profileVerified : Boolean;
+        in attribute independentBoot : Boolean;
+        in attribute managementConfirmed : Boolean;
+        in attribute recoveryReady : Boolean;
+        out item reviewed : TemplateRevision;
+        bind reviewed.source = candidate;
+        out attribute passed : Boolean = PlatformRequirements::TemplateQualified(
+            candidate.identity, observedRevision, evidenceCurrent, profileVerified,
+            independentBoot, managementConfirmed, recoveryReady);
+        doc /* Match independently observed image, plan and effective device settings to
+            the candidate. Verify protected settings, unique identity, a full clone booting
+            its own disk and the management response. Confirm retained recovery inputs.
+            Unknown findings fail. Trial authority does not admit production clones. */
     }
-    action <'HL-FN-PLATFORM-PROTECT-VMS'> protectVmGroup : VmGroupProtection;
+
+    action def <'HL-FN-QUALIFIED-PUBLICATION'> QualifiedTemplatePublication
+            specializes HomelabChangeFunctionalArchitecture::PlatformBaselinePublication {
+        in item proposal : ChangeProposal :>> GuardedChange::proposal;
+        in item currentState : AcceptedState :>> GuardedChange::currentState;
+        ref action trial : QualifyTemplate;
+        bind proposal.artifact = trial.reviewed;
+        attribute operationReady : Boolean :>> GuardedChange::operationReady =
+            trial.passed and currentState.owningTier == TierKind::tier0 and
+            trial.reviewed.identity != "" and trial.reviewed.securityProfileRevision != "" and
+            trial.reviewed.securityProfileRevision == proposal.proposalDetails.securityProfileRevision;
+        ref item published[0..1] : TemplateRevision =
+            if SequenceFunctions::size(GuardedChange::newlyCommittedState) == 1 ? trial.reviewed else null;
+        doc /* Qualify before admitting the exact publication under Tier 0 authority.
+            A failed or interrupted attempt emits no active revision. Preserve prior
+            records. Withdraw eligibility before overwriting a source. Requalify a
+            replacement or rollback through the same gate. No guest update is implied. */
+    }
+
+    item def <'HL-GUEST-TEMPLATE-ORIGIN'> TemplateOriginCheck specializes GuestProvisioningInputs::GuestKeyedRecord {
+        attribute approvedSelection : String;
+        attribute requestedRevision : String;
+        attribute createsGuest : Boolean;
+        ref item recorded : TemplateRevision;
+        attribute approvalActive : Boolean;
+        attribute allowed : Boolean = GuestProvisioningInputs::GuestKeyedRecord::logicalHostKey != "" and
+            approvedSelection != "" and
+            recorded.securityProfileRevision != "" and PlatformRequirements::TemplateSourceAllowed(
+                createsGuest, requestedRevision, recorded.identity, approvalActive);
+        doc /* One key in the exact authorized selection of guest revisions. Resolve a
+            new source from active approval. For a retained guest use the recorded birth
+            revision of that key and VM identity. A group can contain both cases. */
+    }
+
+    action def <'HL-FN-DELEGATE-TEMPLATE'> DelegateTemplateCapacity
+            specializes HomelabChangeFunctionalArchitecture::CapacityChange {
+        in item proposal : ChangeProposal :>> GuardedChange::proposal;
+        in item currentState : AcceptedState :>> GuardedChange::currentState;
+        attribute consumer : TierKind;
+        attribute authorizedScope : String;
+        attribute policyAllowsPlan : Boolean;
+        attribute planStillExact : Boolean;
+        attribute protectedWriter : Boolean;
+        attribute exclusiveState : Boolean;
+        attribute unusedExecution : Boolean;
+        ref item origins[1..*] : TemplateOriginCheck;
+        attribute operationReady : Boolean :>> GuardedChange::operationReady =
+            PlatformRequirements::DelegatedWriteAllowed(
+                consumer, currentState.owningTier, authorizedScope, currentState.scopeIdentity,
+                policyAllowsPlan, planStillExact, protectedWriter, exclusiveState, unusedExecution) and
+            origins->ControlFunctions::forAll {
+                in origin : TemplateOriginCheck;
+                origin.allowed and origin.approvedSelection == proposal.artifact.identity and
+                    origin.recorded.securityProfileRevision == proposal.proposalDetails.securityProfileRevision
+            };
+        doc /* The protected writer resolves the grant, policy and original state independently
+            of the request. Check the entire planned scope and each selected guest at apply.
+            Any creation needs active approval. For a retained guest verify original provenance
+            and reject replacement, source mutation and destructive changes. Check signed-off
+            code, inputs, exact plan, quotas and placement again under exclusion. An already
+            consumed grant cannot write again. Reconcile an uncertain result before a fresh
+            authorization. The decision supplies neither guest handoff nor HA qualification. */
+    }
+    dependency <'HL-FN-DELEGATED-SCOPE'> from DelegateTemplateCapacity to PlatformRequirements::boundedDelegation;
+    dependency <'HL-FN-DELEGATED-SOURCE'> from DelegateTemplateCapacity to QualifiedTemplatePublication::published;
+    dependency <'HL-FN-TEMPLATE-TRIAL-OBLIGATION'> from QualifyTemplate
+        to HomelabSystemSpecification::reusableGuestTemplates;
+
+    item def CapacityReadback {
+        attribute ready : Integer;
+        attribute eligibleHosts : Integer;
+        attribute currentExactMembership : Boolean;
+        attribute placementConfirmed : Boolean;
+        attribute providersHealthy : Boolean;
+        attribute safeguardsConfirmed : Boolean;
+        doc /* One fresh observation of the whole selection. Match every identity to
+            the approved population. Check placement, backing, networks and usable
+            capacity. Check recoverability of an individual guest, effective supervision
+            and separation of a protected group, or independent hosts, quorum and state
+            for an HA cluster. Unknown or stale inputs cannot give positive findings. */
+    }
+    action def CheckCapacity {
+        in attribute scope : CapacityScope;
+        in attribute selected : Integer;
+        in item observed : CapacityReadback;
+        out attribute qualified : Boolean = PlatformRequirements::CapacityQualified(
+            scope, selected, observed.ready, observed.eligibleHosts, observed.currentExactMembership,
+            observed.placementConfirmed, observed.providersHealthy, observed.safeguardsConfirmed);
+    }
+
+    action def <'HL-BEHAVIOR-CAPACITY'> CapacityProtection {
+        doc /* Review one selected population and one affected service per failure.
+            Apply the same checks to a new selection and after each change. An incident
+            withdraws the previous claim. A recovered single guest remains standalone.
+            Requalification is inspection only. It never authorizes a repair or change. */
+        attribute scope : CapacityScope;
+        attribute selectedCount : Integer;
+        ref part units[selectedCount];
+        attribute changePermitted : Boolean;
+        in item plan : FailureRestorationPlan;
+        in attribute planApproved : Boolean;
+        attribute unitLost : Boolean;
+        action <'HL-CAP-ELIGIBILITY'> checkEligibility {
+            in attribute eligibleHosts : Integer;
+            in attribute completePlacement : Boolean;
+            out attribute allowed : Boolean = changePermitted and completePlacement and
+                HomelabRecoveryRequirements::PlanReady(planApproved, plan) and
+                PlatformRequirements::CapacityFits(scope, selectedCount, eligibleHosts);
+            doc /* Require the owner, procedure, probes and applicable SLA before
+                accepting coverage. Check all intended identities, independent destinations
+                and providers against the authorized request before any change. */
+        }
+        action <'HL-CAP-REFUSE'> refuseChange {
+            doc /* Keep the accepted selection. Record unresolved placement, scope or plan. */
+        }
+        action <'HL-CAP-ESTABLISH'> establishCapacity {
+            doc /* Apply only the accepted selection through its authorized writer.
+                Reconcile existing identities and the required protection mechanisms. */
+        }
+        action <'HL-CAP-INITIAL'> verifySelection : CheckCapacity {
+            in attribute :>> scope = CapacityProtection::scope;
+            in attribute :>> selected = selectedCount;
+        }
+        action <'HL-CAP-MAINTAIN'> maintainSelection {
+            doc /* Retain only the verified level while the evidence remains current.
+                Reassess the complete selection after any change or loss of coverage. */
+        }
+        action <'HL-CAP-WITHHOLD'> withholdClaim {
+            doc /* Preserve observations and reconcile drift before a new handoff. */
+        }
+        action <'HL-CAP-LOSS'> recordLoss {
+            out attribute remaining : Integer = selectedCount - 1;
+            out attribute redundantPopulation : Boolean =
+                HomelabRecoveryRequirements::RedundantPopulation(remaining);
+            out attribute haPopulation : Boolean = scope == CapacityScope::haHosts and
+                HomelabRecoveryRequirements::HighAvailabilityPopulation(remaining);
+            doc /* On loss of any one selected unit record the incident origin and
+                withdraw the original qualification. These are structural upper bounds.
+                Determine all actual affected units and services before using a survivor.
+                Reopen the assessment for correlated loss or a change in failure scope. */
+        }
+        action <'HL-CAP-SURVIVORS'> assessSurvivors {
+            in attribute survivingPathVerified : Boolean;
+            out attribute serviceContinues : Boolean =
+                PlatformRequirements::SurvivorPath(recordLoss.remaining, survivingPathVerified);
+            doc /* The owner tests the agreed function through independent survivors
+                before any repair. Record denial and integrity checks. An unconfirmed
+                path gives no continuity credit, even after later service restoration. */
+        }
+        action <'HL-CAP-ROUTE'> assessRecovery {
+            in attribute recoveryAuthorized : Boolean;
+            in attribute safePathConfirmed : Boolean;
+            out attribute safe : Boolean = PlatformRequirements::RepairAllowed(
+                planApproved, recoveryAuthorized, safePathConfirmed);
+            doc /* Confirm independent inputs, ownership and the specific approved path.
+                An unsafe alternate restart does not preclude separately authorized repair
+                in place. Recheck on each retry. Preserve the incident clock. */
+        }
+        action <'HL-CAP-ESCALATE'> escalate {
+            doc /* Keep the affected capacity out of service. Retain the original
+                bindings and escalate under the plan. Keep probing both milestones. */
+        }
+        action <'HL-CAP-SERVICE'> restoreService {
+            doc /* Execute the authorized service recovery path when the function
+                cannot be confirmed on survivors. Reconcile uncertain state first.
+                A sole guest can require its own capacity to return before this probe. */
+        }
+        action <'HL-CAP-REPAIR'> restoreCapacity {
+            doc /* Repair or rejoin the missing capacity under the selected authority,
+                including when the service survived. Preserve safe placement. Do not
+                repeat a repair already made to restore service. */
+        }
+        action <'HL-CAP-RECHECK'> requalify : CheckCapacity {
+            in attribute :>> scope = CapacityProtection::scope;
+            in attribute :>> selected = selectedCount;
+        }
+        action <'HL-CAP-RETURN'> confirmReturn {
+            doc /* Reinstate only the selected capacity claim. This does not close
+                the historical SLA verdict or prove continuity through survivors. */
+        }
+        action <'HL-CAP-CLOCKS'> assessDeadlines : AssessRestoration {
+            in item :>> plan = CapacityProtection::plan;
+            in attribute :>> approvedPlanAndSla = planApproved;
+            doc /* Run from the loss onward including while blocked. The owner supplies
+                the first verified service finding. Tier 0 supplies the first positive
+                requalification of this selection. Retain these records across retries. */
+        }
+
+        first start then checkEligibility;
+        first checkEligibility;
+        then decide;
+        if (checkEligibility.allowed) then establishCapacity;
+        else //* No writer handoff */ refuseChange;
+        first establishCapacity then verifySelection;
+        first verifySelection;
+        then decide;
+        if (verifySelection.qualified) then maintainSelection;
+        else //* Incomplete readback */ withholdClaim;
+        first maintainSelection;
+        if unitLost then recordLoss;
+        first recordLoss then assessSurvivors;
+        first recordLoss then assessDeadlines;
+        first assessSurvivors then assessRecovery;
+        first assessRecovery;
+        then decide;
+        if (assessRecovery.safe and assessSurvivors.serviceContinues) then capacityRepairDue;
+        if (assessRecovery.safe and not assessSurvivors.serviceContinues) then restoreService;
+        else //* Unsafe or unauthorized */ blocked;
+        first restoreService then capacityRepairDue;
+        merge capacityRepairDue;
+        then restoreCapacity;
+        first restoreCapacity then requalify;
+        first requalify;
+        then decide;
+        if (requalify.qualified) then confirmReturn;
+        else //* Protection remains degraded */ blocked;
+        merge blocked;
+        then escalate;
+
+        dependency <'HL-CAP-REFUSAL'> 'Ineligible' from refuseChange to checkEligibility;
+        dependency <'HL-CAP-SELECTION'> 'Admitted' from establishCapacity to checkEligibility;
+        dependency <'HL-CAP-READBACK'> 'Actual state' from verifySelection to establishCapacity;
+        dependency <'HL-CAP-HOLD'> 'Unconfirmed' from withholdClaim to verifySelection;
+        dependency <'HL-CAP-VALID'> 'Confirmed' from maintainSelection to verifySelection;
+        dependency <'HL-CAP-BASELINE'> 'Prior selection' from recordLoss to maintainSelection;
+        dependency <'HL-CAP-SURVIVING'> 'Remaining units' from assessSurvivors to recordLoss;
+        dependency <'HL-CAP-IMPACT'> 'Service finding' from assessRecovery to assessSurvivors;
+        dependency <'HL-CAP-BLOCKED'> 'Blocked' from escalate to assessRecovery;
+        dependency <'HL-CAP-SERVICE-ROUTE'> 'If needed' from restoreService to assessRecovery;
+        dependency <'HL-CAP-CAPACITY-ROUTE'> 'Safe path' from restoreCapacity to assessRecovery;
+        dependency <'HL-CAP-REPAIRED'> 'Fresh readback' from requalify to restoreCapacity;
+        dependency <'HL-CAP-REINSTATED'> 'Qualified' from confirmReturn to requalify;
+        dependency <'HL-CAP-INCOMPLETE'> 'Still degraded' from escalate to requalify;
+        dependency <'HL-CAP-ORIGIN'> 'One start event' from assessDeadlines to recordLoss;
+    }
+
+    action def <'HL-BEHAVIOR-PLATFORM-PROTECTION'> VmGroupProtection specializes CapacityProtection {
+        ref action request : HomelabChangeFunctionalArchitecture::CapacityChange;
+        ref part group : ProxmoxHaBehavior::KeepSeparateRule;
+        attribute :>> scope = CapacityScope::separatedGroup;
+        ref part service : HomelabRecoveryRequirements::VmBackedService;
+        attribute :>> selectedCount = service.memberCount;
+        assert constraint { service.requireVmRedundancy and selectedCount == group.resourceCount }
+        ref part :>> units = group.resources;
+        attribute platformWriterAuthorized : Boolean;
+        attribute :>> changePermitted = PlatformRequirements::GroupChangeAllowed(
+            request.permitted, platformWriterAuthorized);
+        doc /* Verify the Tier 0 writer's authority for this exact group, rule and
+            operation separately from the consumer's capacity request. Requalification
+            needs no writer. Tier 0 enrolls the existing VMIDs and applies the group rule. Verify
+            the full membership, actual supervision and separate physical placements
+            after creation, movement, restart and repair. Keep an unplaceable VM down. */
+    }
+    action <'HL-FN-PLATFORM-PROTECT-VMS'> protectVmGroup : VmGroupProtection {
+        ref action :>> request = HomelabChangeFunctionalArchitecture::changeCapacity;
+    }
     allocation <'HL-ALLOC-PROTECT-VMS'> 'Group protection' allocate protectVmGroup
         to HomelabLogicalArchitecture::context.homelab.'Shared platform';
     dependency <'HL-FN-PROTECTION-OBLIGATION'> 'Enforce membership'
@@ -21,6 +294,33 @@ package PlatformFunctionalArchitecture {
     dependency <'HL-FN-PROTECTION-PLAN'> from protectVmGroup to HomelabChangeFunctionalArchitecture::changeCapacity;
     dependency <'HL-FN-PROTECTION-PROVIDER'> from protectVmGroup
         to PlatformProductArchitecture::ProxmoxVirtualization::protectedGroups;
+
+    allocation <'HL-ALLOC-CAP-ADMIT'> allocate protectVmGroup.checkEligibility
+        to HomelabLogicalArchitecture::context.homelab.'Shared platform'.Control;
+    allocation <'HL-ALLOC-CAP-REPAIR'> allocate protectVmGroup.restoreCapacity
+        to HomelabLogicalArchitecture::context.homelab.'Shared platform'.Hosting;
+    allocation <'HL-ALLOC-CAP-VERIFY'> allocate protectVmGroup.requalify
+        to HomelabLogicalArchitecture::context.homelab.'Shared platform'.Control;
+    allocation <'HL-ALLOC-CAP-SERVICE'> allocate protectVmGroup.assessSurvivors
+        to HomelabLogicalArchitecture::context.'Service owners';
+    dependency <'HL-CAP-PATH-AUTHORITY'> from CapacityProtection::assessRecovery
+        to HomelabSystemSpecification::changeAuthority;
+    dependency <'HL-CAP-OBLIGATION'> from CapacityProtection::assessDeadlines
+        to HomelabRecoveryRequirements::failureRestoration;
+    dependency <'HL-CAP-CONTINUITY-EVIDENCE'> 'Before repair'
+        from CapacityProtection::assessDeadlines::checkService to CapacityProtection::assessSurvivors;
+    dependency <'HL-CAP-SERVICE-EVIDENCE'> 'When continuity was lost'
+        from CapacityProtection::assessDeadlines::checkService to CapacityProtection::restoreService;
+    dependency <'HL-CAP-RETURN-EVIDENCE'> 'First positive readback'
+        from CapacityProtection::assessDeadlines::checkProtection to CapacityProtection::requalify;
+    dependency <'HL-CAP-PEER-PATH'> from VmGroupProtection::assessSurvivors
+        to PlatformAvailabilityScenarios::'Fail over to running application members';
+    dependency <'HL-CAP-RESTART-ROUTE'> 'Only for a restart elsewhere' from VmGroupProtection::assessRecovery
+        to ProxmoxHaBehavior::originalGuestRestartElsewherePermitted;
+    dependency <'HL-CAP-SEPARATION-CHECK'> from VmGroupProtection::requalify
+        to ProxmoxHaBehavior::resourceRulePlacementQualified;
+    dependency <'HL-CAP-SUPERVISION-CHECK'> from VmGroupProtection::requalify
+        to ProxmoxHaBehavior::restoredProtectionQualified;
 
     item def GuestOperationRecord specializes GuestProvisioningInputs::GuestKeyedRecord {
         attribute changeIdentity : String;
@@ -64,7 +364,7 @@ package PlatformFunctionalArchitecture {
         action <'HL-GUEST-CHECK-SELECTION'> checkSelection {
             in item candidate : ChangeProposal = TemplateGuestProvisioning::proposal;
             in attribute key : String = TemplateGuestProvisioning::guestKey;
-            out item qualifiedSource : HomelabChangeFunctionalArchitecture::ArtifactReference;
+            out item origin : TemplateOriginCheck;
             out attribute keyInScope : Boolean;
             out attribute profileAccepted : Boolean;
             out attribute fullCopy[0..1] : Boolean;
@@ -76,8 +376,12 @@ package PlatformFunctionalArchitecture {
         }
         attribute mayCreate : Boolean = PlatformRequirements::GuestCreationAllowed(
             permitted and operationIdentity != "" and guestKey != "" and checkSelection.keyInScope,
-            checkSelection.profileAccepted and guest.fullClone, checkSelection.providersReady,
-            checkSelection.qualifiedSource.identity, proposal.proposalDetails.artifactIdentity,
+            checkSelection.profileAccepted and guest.fullClone and checkSelection.origin.createsGuest and
+                checkSelection.origin.allowed and checkSelection.origin.logicalHostKey == guestKey and
+                checkSelection.origin.approvedSelection == proposal.proposalDetails.artifactIdentity and
+                checkSelection.origin.recorded.securityProfileRevision == proposal.proposalDetails.securityProfileRevision,
+            checkSelection.providersReady,
+            checkSelection.origin.recorded.identity, checkSelection.origin.requestedRevision,
             checkSelection.fullCopy);
         action <'HL-GUEST-WITHHOLD-CREATION'> withholdCreation {
             out item retainedState : AcceptedState = TemplateGuestProvisioning::currentState;
@@ -86,8 +390,9 @@ package PlatformFunctionalArchitecture {
         }
         action <'HL-GUEST-COPY-BOOT-DISK'> copyBootDisk {
             in part target : TemplateDerivedGuest = TemplateGuestProvisioning::guest;
-            in item sourceImage : HomelabChangeFunctionalArchitecture::ArtifactReference =
-                TemplateGuestProvisioning::checkSelection.qualifiedSource;
+            in item sourceImage : TemplateRevision =
+                TemplateGuestProvisioning::checkSelection.origin.recorded;
+            bind target.birthRevision = sourceImage;
             doc /* Create a guest-owned copy on the selected backing. Retain the approved
                 source identity as provenance. Attach any separately selected data disks
                 through their own creation or reuse path. */
@@ -230,6 +535,8 @@ package PlatformFunctionalArchitecture {
 
     dependency <'HL-PLATFORM-GUEST-COPY-RULE'> from provisionTemplateGuest::copyBootDisk
         to PlatformRequirements::independentTemplateClone;
+    dependency <'HL-PLATFORM-GUEST-PUBLISHED'> from provisionTemplateGuest::checkSelection
+        to QualifiedTemplatePublication::published;
     dependency <'HL-PLATFORM-GUEST-SECURITY'> from provisionTemplateGuest::checkSelection
         to HomelabSystemSpecification::protectedGuestBaseline;
     dependency <'HL-PLATFORM-GUEST-NETWORK'> from provisionTemplateGuest::attachGuestNetwork

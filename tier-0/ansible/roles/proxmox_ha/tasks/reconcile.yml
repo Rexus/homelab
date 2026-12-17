@@ -8,9 +8,19 @@
       register: proxmox_ha_existing_rules
       no_log: true
 
+    - name: Require unambiguous affinity rule readback before reconciliation
+      ansible.builtin.assert:
+        that:
+          - rules is sequence and rules is not string and rules is not mapping
+          - rules | map(attribute='rule') | unique(case_sensitive=true) | length == rules | length
+        fail_msg: Resolve missing or duplicate affinity rule records before changing HA.
+      vars:
+        rules: "{{ proxmox_ha_existing_rules.rules }}"
+
     - name: Start a fresh map of explicitly selected VM identifiers
       ansible.builtin.set_fact:
         proxmox_ha_resolved_resources: {}
+        proxmox_ha_observed_vms: {}
 
     - name: Resolve and verify each selected existing VM
       ansible.builtin.include_tasks: resolve-resource.yml
@@ -52,12 +62,21 @@
         loop_var: proxmox_ha_existing_rule
         label: "{{ proxmox_ha_existing_rule.rule }}"
 
+    - name: Verify the current physical placement of all protected groups before any HA write
+      ansible.builtin.include_tasks: verify-placement.yml
+      loop: "{{ proxmox_ha_protection | dict2items }}"
+      loop_control:
+        loop_var: proxmox_ha_group
+        label: "{{ proxmox_ha_group.key }}"
+      vars:
+        request: "{{ proxmox_ha_group.value }}"
+
     - name: Show the selected HA bindings and execution mode
       ansible.builtin.debug:
         msg:
           resources: "{{ proxmox_ha_resolved_resources }}"
           rules: "{{ proxmox_ha_rules.keys() | list }}"
-          mode: "{{ 'Validate inputs and VM identities only' if ansible_check_mode else 'Apply HA membership and affinity' }}"
+          mode: "{{ 'Read-only HA preflight' if ansible_check_mode else 'Apply HA membership and affinity' }}"
           effect: Proxmox schedules the selected VM request states and affinity constraints.
 
     # The membership module has no check-mode support. Keep preview behavior consistent

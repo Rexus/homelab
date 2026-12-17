@@ -1,0 +1,59 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "delivery-kubernetes-job-image-start",
+      "title": "Kubernetes runner | Job image startup",
+      "owner": ".",
+      "subject": "HL-DELIVERY-BUILD-JOB-SELECTED-SCENARIO",
+      "presentation": true,
+      "width": 972,
+      "height": 190,
+      "nodes": [
+        {
+          "element": "HL-DELIVERY-BUILD-JOB-IMAGE-START",
+          "x": 38,
+          "y": 55,
+          "width": 278,
+          "height": 99,
+          "compartments": {
+            "documentation": "hide"
+          }
+        },
+        {
+          "element": "HomelabLogicalArchitecture::context.homelab.'Services KaaS'",
+          "x": 660,
+          "y": 55,
+          "width": 277,
+          "height": 99,
+          "compartments": {
+            "documentation": "hide",
+            "attributes": "hide",
+            "ports": "hide"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-ALLOC-KUBERNETES-JOB-IMAGE-START",
+          "from": "HL-DELIVERY-BUILD-JOB-IMAGE-START",
+          "to": "HomelabLogicalArchitecture::context.homelab.'Services KaaS'",
+          "points": [
+            [
+              316,
+              104
+            ],
+            [
+              660,
+              104
+            ]
+          ],
+          "label": [
+            487,
+            89
+          ]
+        }
+      ]
+    }
+  ]
+}

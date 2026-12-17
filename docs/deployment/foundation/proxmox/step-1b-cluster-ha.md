@@ -173,6 +173,11 @@ proxmox_ha_rules:
     resources: [cache-1, cache-2]
 ```
 
+These two maps select the desired state. Before running the role, add the
+[reviewed membership and separate Tier 0 approval](../../../engineering/protected-capacity.md#hand-off-a-protected-group-to-tier-0)
+for every enabled negative rule. Match `tier2-cache-separate` to the Tier 2 receipt above.
+The role checks actual placement before writing. Verify the effective result afterwards.
+
 Keep the rule active after a loss. If no eligible independent destination remains, leave
 the member pending and follow the [service restoration plan](../../../operations/06-resilience/recovery/README.md#plan-for-every-failure).
 Three separated VMs on three hosts leave one waiting after a host loss. To recover all three

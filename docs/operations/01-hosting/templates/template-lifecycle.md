@@ -20,6 +20,8 @@ and no concurrent publisher or clone-maintenance operation.
 | Recreate one template with a new image but the same VMID? | [Fast-track rebuild](template-rebuild.md) |
 | Bring manually created templates under IaC? | [Adopt](#how-are-existing-templates-adopted) |
 | Check fixed RAM and empty CloudInit accounts? | [Verify policy](#how-is-template-policy-verified) |
+| Approve a managed Linux source for delegated clones? | [Qualify a revision](#how-is-a-managed-linux-revision-qualified) |
+| Stop new clones from an approved source? | [Withdraw a revision](#how-is-a-revision-withdrawn) |
 | Recover a failed upload/apply? | [Recover publication](#what-if-publication-fails) |
 | Select or roll back the default image? | [Promote](#how-is-a-tested-image-promoted-or-rolled-back) |
 | Replace a disk, refresh packages or remove old images? | [Image maintenance](#how-are-template-disks-and-packages-maintained) |
@@ -86,6 +88,8 @@ Talos uses fresh approved raw images; Linux package-refresh recipes do not apply
 
 5. Boot disposable clones on the approved test network. Check OS boot, networking,
    guest control, provisioning and rollback. Do not boot the template itself.
+   For delegated Linux guests, [qualify that publication](#how-is-a-managed-linux-revision-qualified)
+   before selecting it for production.
 
 **Expected:** stopped template candidates exist, policy verification passes and Shared
 references are synchronized. This does not upgrade existing guests or select a new default.
@@ -155,6 +159,81 @@ Require `ballooning_disabled: true`, `cloud_init_accounts_cleared: true` and
 This checks fixed RAM and cleared CloudInit accounts only. Clone boot, disks and
 networking have their own acceptance checks. An **Apply complete** line is insufficient.
 
+## How is a managed Linux revision qualified?
+
+Tier 0 approves the source for new delegated guests. Use the same protected execution host,
+cluster and persistent `.terraform/protection/` directory for publication and provisioning.
+Restrict writes to the Tier 0 operator. Back up the directory with the corresponding state.
+The wrapper and [delegated provisioning](../../../engineering/delegated-capacity.md) share
+an exclusive lock. Stop other writers, including GUI maintenance, before collecting evidence.
+
+[![A disposable full clone qualifies a source while an existing guest retains its original revision](../../../../architecture/generated/platform/hosting/PlatformBaselineLifecycle.svg)](../../../../architecture/generated/platform/hosting/PlatformBaselineLifecycle.svg)
+
+*A passed trial lets Tier 0 release a revision for new VMs. A failed trial withholds the
+release. The existing cache guest keeps its own boot disk and the revision used at creation.*
+In SkyView, open [PlatformGuestTemplates.sysml](../../../../architecture/model/cloud-infrastructure/shared-platform/hosting/PlatformGuestTemplates.sysml)
+and select **Shared Platform | Managed Linux baseline lifecycle**.
+
+1. **Identify the candidate.** After successful apply, open the private
+   `.terraform/protection/template-baselines.json`. Copy the complete object under
+   `candidates` for the selected catalog key, for example `rocky-build-1`, into a new private
+   JSON file. Keep the VMID, node, title, image, provider, consumer, candidate and plan
+   digests and `publishedAt` unchanged. Stop if the candidate is absent. A source must
+   have eligible Linux boot settings and explicit evidence that it carries no TPM state.
+2. **Check the actual source.** Verify release provenance and the approved unpacked artifact
+   independently. Match the applied image and the template's actual boot volume against
+   the import or replacement records. Adoption and catalog edits alone cannot establish
+   which bytes reached an existing disk. Boot a disposable **full** clone with a different
+   VMID. Verify that it owns its disk, initializes with the intended network, satisfies
+   the selected boot security profile and responds through the guest management channel.
+   Keep the observations, recovery instructions and approval with the change record.
+3. **Record the Tier 0 decision.** Add the following fields to the copied JSON object.
+   Record a passing check only when its observation is available for this publication.
+
+   | Field | Evidence |
+   | --- | --- |
+   | `observedImageSHA256`, `cloneVmid` | Independently measured unpacked image hash in lowercase hex and integer trial VMID |
+   | `profileRevision` | Verified profile revision matching the delegated request's `securityProfileRevision` |
+   | `changeId`, `approvedBy`, `rollback` | Authorized change, Tier 0 approver and retained recovery target or procedure |
+   | `observedAt`, `approvedAt`, `expiresAt` | ISO 8601 timestamps with time zone. Collect evidence after publication and approve after observation. Use the decision before it expires. |
+   | `checks` | JSON object with boolean `true` for each of `approvedArtifact`, `sourceDiskVerified`, `templatePolicy`, `fullClone`, `independentBootDisk`, `bootSecurity`, `guestManagement`, `initialization`, `network` and `rollbackReady` |
+
+4. **Activate the tested revision.** From `<prefix>-tier-0/` on the protected execution host,
+   use the key from Step 1 and the file approved in Step 3.
+
+   ```bash
+   read -r -p "Catalog key (example: rocky-build-1): " TEMPLATE_KEY
+   read -r -p "Private approval file (example: /protected/change-42.json): " EVIDENCE
+   bash scripts/proxmox-templates.sh qualify --template "$TEMPLATE_KEY" --evidence "$EVIDENCE"
+   ```
+
+   Confirm that the printed SHA-256 revision is the `active` entry for this VMID. Record
+   it in the authorized guest profile and baseline request. Retain the original approval
+   file alongside its observations. The command checks the supplied decision and binds its
+   digest to the revision. It cannot authenticate an approver or observe guest health.
+   Protected access and independent review remain necessary.
+
+For a failed check, stop selection and correct the cause. A newer failed trial submitted
+against the same candidate withdraws its approval. If the source remains active, for
+example after a check outside this workflow, [withdraw it](#how-is-a-revision-withdrawn). Requalify
+against a fresh publication. The command never edits a guest or the Shared default.
+
+## How is a revision withdrawn?
+
+Before manual retirement, rebuild or a rollback that disallows further use, stop clone
+jobs and review the exact key and its current `active` revision in the private registry.
+From `<prefix>-tier-0/` on the protected execution host, withdraw that approval.
+
+```bash
+read -r -p "Catalog key (example: rocky-build-1): " TEMPLATE_KEY
+read -r -p "Active revision (64 hexadecimal digits from the registry): " REVISION
+bash scripts/proxmox-templates.sh withdraw --template "$TEMPLATE_KEY" --revision "$REVISION"
+```
+
+Confirm the VMID has no active entry. Its old record remains under `revisions` so that
+existing independent full clones can be checked against their original source. Neither
+the template nor its disks are removed. A new clone needs an active source.
+
 <a id="interrupted-publication"></a>
 
 ## What if publication fails?
@@ -167,6 +246,12 @@ then its [partial-publication recovery steps](template-troubleshooting.md#how-is
 to prepare a new adoption plan and return to publication. Review successful prior work and all
 remaining changes. The wrapper discards plans after apply attempts; do not retry an older saved plan.
 
+Before changing templates, apply suspends approvals. Only a successful publication can
+resume a previously active source whose VM and image are both unchanged in the reviewed
+plan, free of reported drift and still match the approved source. After interruption or a
+changed source, republish and repeat qualification for affected delegated guests before
+creating new clones. Preserve the existing registry and independent guest history.
+
 **Stop:** incomplete remote image bytes, uncertain resource ownership or unexplained
 replacement. Do not remove lifecycle guards or delete backing disks to force progress.
 
@@ -176,6 +261,7 @@ replacement. Do not remove lifecycle guards or delete backing disks to force pro
 
 1. Complete publication and disposable-clone acceptance. Successful apply refreshes
    Shared references while preserving its default and older entries.
+   For delegated guests, check the [active revision](#how-is-a-managed-linux-revision-qualified).
 2. In Shared's `templates/proxmox-catalog.tfvars`, set `default_linux_vm_template_id`
    to the tested Linux image. Keep the previous approved entry for rollback. A tier/setup
    can select another approved ID explicitly; see [consumer selection](../../../reference/template-catalog.md#how-consumers-use-it).
@@ -184,6 +270,8 @@ replacement. Do not remove lifecycle guards or delete backing disks to force pro
 4. To roll back the **selection**, restore the previous approved default/override and
    review the affected tier's plan. Already-created guests need their own product recovery
    or replacement path; changing the catalog does not rewrite them.
+   For delegated provisioning, select the retained active revision or republish and
+   requalify the restored source. Changing a default alone cannot reactivate it.
 
 For another Proxmox cluster, record its destination IDs under one owner. Transfer
 and offline custody remain explicit operations, not routes created by this workflow.
@@ -206,6 +294,12 @@ New versioned VMIDs are the main path. Same-ID replacement is explicitly destruc
 and separate; never give two Terraform roots ownership of the same template.
 Retain approved artifacts independently of a live Tier 1 registry or Git service.
 
+Use `replace-disk --preview` for read-only inspection. The interactive replacement and
+the pinned `--execute` path suspend the selected source **before** handing control to
+the maintenance play. A declined or interrupted operation also leaves this gate closed.
+Retain the old boot volume, confirm the actual disk and [republish](#local-workflow)
+before [qualifying](#how-is-a-managed-linux-revision-qualified) the replacement or rollback.
+
 ## How is a template removed?
 
 **Run in:** Proxmox GUI. The template wrapper has **no `destroy` action**; both template
@@ -216,6 +310,7 @@ instead; it retains the catalog entry and clears only the confirmed old image bi
 
 1. Stop publisher/clone jobs. Retain independent approved images/checksums and any
    required guest backups. Verify the exact template name and VMID against Tier 0's catalog.
+   [Withdraw an active approval](#how-is-a-revision-withdrawn) before removal.
 2. Prove no linked clones or retained snapshots require its base disks. Check the
    surviving bootstrap too: a **full clone** is independent; a linked clone still needs
    its base. Use the [dependency checks](linked-clones.md#verify-zfs-dependencies).
@@ -260,6 +355,8 @@ the removed revision.
 3. Set protected absolute `TEMPLATE_STATE_PATH` and `TEMPLATE_CATALOG_FILE` paths,
    local image/provider access and masked/protected credentials. Keep a writable sibling
    Shared checkout, or set an existing `TEMPLATE_SHARED_CATALOG_FILE`.
+   Mount the same persistent, protected `.terraform/protection/` for plan, apply,
+   qualification and delegated provisioning. The example does not provision this storage.
 4. Validate in GitLab CI Lint. Restrict logs/artifacts to the intended project/maintainers,
    protect the publish environment and serialize the jobs. The `maintainer` artifact
    access mode requires GitLab 18.4+. [4][5]

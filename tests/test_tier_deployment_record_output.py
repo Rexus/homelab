@@ -2,6 +2,7 @@
 
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import unittest
 
@@ -29,7 +30,10 @@ if tool == "terraform":
     for arg in args:
         if arg.startswith("-out="):
             pathlib.Path(arg[5:]).write_text("fixture saved plan")
-    if step in ("output", "show"):
+    if "template_candidates" in args:
+        print(json.dumps({"rocky": {"vm_id": 110, "title": "rocky-10", "node_name": "pve01",
+                                    "family": "redhat", "tags": ["rocky"]}}))
+    elif step in ("output", "show"):
         print("{}")
 elif tool == "ansible-doc":
     print(json.dumps({name: {"doc": {"module": name}} for name in args
@@ -101,31 +105,31 @@ elif tool == "ansible-doc":
     def test_deploy_reminds_after_full_or_ansible_runs_and_labels_terraform_only(self):
         self.collection("shared", "tier-2")
         repo = self.root / "homelab-tier-2"
-        self.check_success(self.run_script(repo, "init-local-files", "--setup", "cache"))
+        self.check_success(self.run_script(repo, "init-local-files", "--setup", "edge"))
         self.environment.update(TF_VAR_proxmox_api_url="https://pve.example.invalid:8006/",
                                 TF_VAR_proxmox_api_token_id="fixture@pve!provision",
                                 TF_VAR_proxmox_api_token_secret="fixture-disposable-value")
 
         for flags in ([], ["--ansible-only"], ["--terraform-only"]):
             with self.subTest(flags=flags):
-                self.check_success(self.run_script(repo, "deploy", "cache", *flags), reminder=True,
+                self.check_success(self.run_script(repo, "deploy", "edge", *flags), reminder=True,
                                    infrastructure="--terraform-only" in flags)
         for flags in (["--plan-only"], ["--plan-only", "--terraform-only"], ["--destroy"],
                       ["--destroy", "--terraform-only"], ["--recipe", "maintenance"],
-                      ["--ansible-only", "--playbook", "maintenance/cache.yml"]):
+                      ["--ansible-only", "--playbook", "maintenance/edge.yml"]):
             with self.subTest(flags=flags):
-                self.check_success(self.run_script(repo, "deploy", "cache", *flags))
+                self.check_success(self.run_script(repo, "deploy", "edge", *flags))
         for flags, tool, step in (([], "terraform", "init"), ([], "terraform", "apply"),
                                   (["--terraform-only"], "terraform", "apply"),
-                                  ([], "ansible-playbook", "cache.yml"),
-                                  (["--ansible-only"], "ansible-playbook", "cache.yml")):
+                                  ([], "ansible-playbook", "edge.yml"),
+                                  (["--ansible-only"], "ansible-playbook", "edge.yml")):
             with self.subTest(flags=flags, step=step):
-                self.check_failure(self.run_script(repo, "deploy", "cache", *flags,
+                self.check_failure(self.run_script(repo, "deploy", "edge", *flags,
                                    RECORD_FAIL_TOOL=tool, RECORD_FAIL_STEP=step))
 
         # The reminder is also informational when the project record does not exist yet.
         self.record.unlink()
-        result = self.run_script(repo, "deploy", "cache", "--ansible-only")
+        result = self.run_script(repo, "deploy", "edge", "--ansible-only")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn(f"Deployment checklist: {self.record}", result.stdout)
         self.assertFalse(self.record.exists())
@@ -165,6 +169,9 @@ elif tool == "ansible-doc":
         # The same standalone script also supports an upstream source-tree checkout.
         source_repo = repo.with_name("tier-0")
         repo.rename(source_repo)
+        # Renaming a generated checkout does not reverse prefix substitution.
+        script = "scripts/proxmox-templates.sh"
+        shutil.copyfile(UPSTREAM / "tier-0" / script, source_repo / script)
         self.check_success(self.run_script(source_repo, "proxmox-templates", "plan"))
         result = self.run_script(source_repo, "proxmox-templates", "apply")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

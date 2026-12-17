@@ -253,6 +253,22 @@ the same live resource into another state. Review every plan against the allocat
 
 ## Run a deployment
 
+For a delegated cache or intake request, start with the
+[Tier 0 capacity writer](../engineering/delegated-capacity.md). It uses the same protected
+selection and Terraform plan checks as the operator flow below. Keep the
+[template approval](../operations/01-hosting/templates/template-lifecycle.md)
+and infrastructure credentials with Tier 0.
+
+For `cache` and `intake`, restore the [private capacity selection](../engineering/protected-capacity.md)
+in the tier workspace before planning, including CI. The wrapper checks every plan and binds a
+saved plan to its adjacent `.capacity.json`. A successful Terraform apply records `applied.json`
+under `.terraform/protection/<setup>/<environment>/`. Use `--terraform-only` to provision,
+[record independent provider and guest observations](../engineering/guest-handoff.md)
+in the same directory and then run `--ansible-only`. Combined runs hold configuration when the
+observations are unavailable. A release must match the effective inventory and current operation.
+After a configuration attempt, renew both observations before retrying. Maintenance uses its own
+recipe. The HA change belongs to Tier 0.
+
 After completing [environment isolation](#environment-isolation), deploy a setup from its owning tier:
 
 Run from **`<prefix>-tier-0/`**.

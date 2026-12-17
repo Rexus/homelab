@@ -423,6 +423,10 @@ expose only the details needed at that level.
 
 ### Shared platform and network attachment
 
+Use the [Shared Platform and Software Intake review](shared-platform-review.md) to compare
+both owners, follow the template and request through the selected guests and check refusal
+and recovery. [Delegated capacity](delegated-capacity.md) covers the protected writer.
+
 From **Shared platform** in System Overall, open the [Platform solution](../../architecture/generated/platform/SharedPlatformSolution.svg).
 Follow a consumer such as [Software Intake](#software-intake) through Proxmox to its
 [physical backing](#physical-backing). The [installation guide](../deployment/foundation/proxmox/README.md#figure-platform-solution)
@@ -444,10 +448,14 @@ Each guest needs its own result. Only the cache pair needs a group decision in t
    Apply the [Platform requirements](../../architecture/model/cloud-infrastructure/shared-platform/PlatformRequirements.sysml)
    before releasing a guest for configuration. A [mismatch after creation](implementation-binding.md#platform-guest-handoff)
    requires reconciliation. The service owner checks the application separately.
-3. **Maintain protection.** For a protected group, check [every member](implementation-binding.md#platform-vm-protection)
-   after a change. On host loss, the owner checks the surviving service and its
-   [restoration deadlines](../operations/06-resilience/recovery/README.md#plan-for-every-failure).
-   Tier 0 rechecks eligibility and placement before renewing the protection claim.
+3. **Maintain protection.** Trace [capacity admission and restoration](../reference/capabilities/04-hosting/README.md#protected-capacity-lifecycle)
+   from `CapacityProtection` to the [publication worker and cache pair](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml)
+   and the [host cluster](../../architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml).
+   The cache pair specializes the shared behavior through `VmGroupProtection`. Check
+   [every enrolled member](implementation-binding.md#platform-vm-protection) against its rule.
+   On loss, identify [what remains usable](../operations/06-resilience/README.md#remaining-protection).
+   Tier 0 rechecks the selected capacity. The owner probes the service and records
+   [both milestones](../operations/06-resilience/recovery/README.md#plan-for-every-failure).
    Record [verification results and the service owner's decision](../../architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml)
    separately.
 

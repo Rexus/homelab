@@ -1,0 +1,54 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "platform-recovery-cutover",
+      "title": "Recovery | Verified restore and controlled cutover",
+      "owner": ".",
+      "subject": "HL-REC-CUTOVER",
+      "presentation": true,
+      "width": 1604,
+      "height": 875,
+      "compartments": {"documentation":"hide","ports":"hide","attributes":"hide"},
+      "boundaries": [
+        {"id":"independent","label":"Independent recovery and custody","kind":"group","x":35,"y":69,"width":1012,"height":218},
+        {"id":"per-cluster","label":"Selected Tier 0 / Tier 1 recovery scope","kind":"group","x":563,"y":331,"width":1011,"height":320},
+        {"id":"proxmox","label":"Selected Proxmox guests","kind":"group","x":1167,"y":670,"width":407,"height":177}
+      ],
+      "nodes": [
+        {"element":"HL-REC-CUTOVER-CUSTODY","x":62,"y":144,"width":374,"height":116,
+         "parent":"independent","compartments":{"documentation":"show"}},
+        {"element":"HL-REC-CUTOVER-RUNNER","x":619,"y":144,"width":399,"height":116,
+         "parent":"independent","compartments":{"documentation":"show"}},
+        {"element":"HL-REC-CUTOVER-FENCES","x":62,"y":380,"width":374,"height":414},
+        {"element":"HL-REC-CUTOVER-FLUX-FENCE","x":81,"y":445,"width":335,"height":59,"parent":"HL-REC-CUTOVER-FENCES"},
+        {"element":"HL-REC-CUTOVER-WRITER-FENCE","x":81,"y":525,"width":335,"height":59,"parent":"HL-REC-CUTOVER-FENCES"},
+        {"element":"HL-REC-CUTOVER-HA-FENCE","x":81,"y":605,"width":335,"height":59,"parent":"HL-REC-CUTOVER-FENCES"},
+        {"element":"HL-REC-CUTOVER-NIC-FENCE","x":81,"y":685,"width":335,"height":59,"parent":"HL-REC-CUTOVER-FENCES"},
+        {"element":"HL-REC-CUTOVER-TARGET","x":1205,"y":389,"width":337,"height":136,"parent":"per-cluster"},
+        {"element":"HL-REC-CUTOVER-JOB","x":1221,"y":449,"width":305,"height":52,"parent":"HL-REC-CUTOVER-TARGET"},
+        {"element":"HL-REC-CUTOVER-ACCEPT","x":619,"y":389,"width":399,"height":165,
+         "parent":"per-cluster","compartments":{"documentation":"show"}},
+        {"element":"HL-REC-CUTOVER-WRITER","x":1205,"y":555,"width":337,"height":72,"parent":"per-cluster"},
+        {"element":"HL-REC-CUTOVER-NETWORK","x":1205,"y":725,"width":337,"height":95,
+         "parent":"proxmox","compartments":{"documentation":"show"}}
+      ],
+      "edges": [
+        {"element":"HL-REC-CUTOVER-PLAN","from":"HL-REC-CUTOVER-CUSTODY","to":"HL-REC-CUTOVER-RUNNER",
+         "points":[[436,206],[619,206]],"label":[527,188]},
+        {"element":"HL-REC-CUTOVER-FENCE","from":"HL-REC-CUTOVER-FENCES","to":"HL-REC-CUTOVER-RUNNER",
+         "points":[[436,411],[498,411],[498,241],[619,241]],"label":[516,318]},
+        {"element":"HL-REC-CUTOVER-RESTORE","from":"HL-REC-CUTOVER-RUNNER","to":"HL-REC-CUTOVER-TARGET",
+         "points":[[1018,203],[1374,203],[1374,389]],"label":[1256,184]},
+        {"element":"HL-REC-CUTOVER-VERIFIED","from":"HL-REC-CUTOVER-TARGET","to":"HL-REC-CUTOVER-ACCEPT",
+         "points":[[1205,428],[1018,428]],"label":[1115,378]},
+        {"element":"HL-REC-CUTOVER-RESUME","from":"HL-REC-CUTOVER-ACCEPT","to":"HL-REC-CUTOVER-WRITER",
+         "points":[[1018,483],[1112,483],[1112,579],[1205,579]],"label":[1109,469]},
+        {"element":"HL-REC-CUTOVER-OPERATING","from":"HL-REC-CUTOVER-WRITER","to":"HL-REC-CUTOVER-ACCEPT",
+         "points":[[1205,608],[1094,608],[1094,535],[1018,535]],"label":[1051,639]},
+        {"element":"HL-REC-CUTOVER-RECONNECT","from":"HL-REC-CUTOVER-ACCEPT","to":"HL-REC-CUTOVER-NETWORK",
+         "points":[[787,554],[787,774],[1205,774]],"label":[998,758]}
+      ]
+    }
+  ]
+}

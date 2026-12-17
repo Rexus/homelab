@@ -1,0 +1,264 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "lab-runtime-profiles",
+      "title": "Lab | Independent workload deployment roots",
+      "owner": ".",
+      "subject": "HL-LAB-RUNTIME-REFERENCE",
+      "presentation": true,
+      "width": 1730,
+      "height": 782,
+      "boundaries": [
+        {
+          "id": "tier2",
+          "label": "Tier 2  |  Retains capacity, deployment inputs and each root’s state",
+          "kind": "group",
+          "x": 24,
+          "y": 63,
+          "width": 1680,
+          "height": 531
+        },
+        {
+          "id": "tier0",
+          "label": "Tier 0  |  Authorized execution",
+          "kind": "group",
+          "x": 34,
+          "y": 638,
+          "width": 1660,
+          "height": 112
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-LAB-DIRECT-GUESTS",
+          "x": 56,
+          "y": 120,
+          "width": 586,
+          "height": 445,
+          "parent": "tier2"
+        },
+        {
+          "element": "HL-LAB-DIRECT-STATE",
+          "x": 83,
+          "y": 199,
+          "width": 245,
+          "height": 80,
+          "parent": "HL-LAB-DIRECT-GUESTS"
+        },
+        {
+          "element": "HL-LAB-VM-EXAMPLE",
+          "x": 350,
+          "y": 301,
+          "width": 228,
+          "height": 88,
+          "parent": "HL-LAB-DIRECT-GUESTS"
+        },
+        {
+          "element": "HL-LAB-LXC-EXAMPLE",
+          "x": 350,
+          "y": 434,
+          "width": 228,
+          "height": 88,
+          "parent": "HL-LAB-DIRECT-GUESTS"
+        },
+        {
+          "element": "HL-LAB-EXAMPLE-APPLICATION-NET",
+          "x": 669,
+          "y": 355,
+          "width": 210,
+          "height": 103,
+          "parent": "tier2"
+        },
+        {
+          "element": "HL-LAB-TALOS-ROOT",
+          "x": 904,
+          "y": 120,
+          "width": 538,
+          "height": 445,
+          "parent": "tier2"
+        },
+        {
+          "element": "HL-LAB-TALOS-STATE",
+          "x": 933,
+          "y": 199,
+          "width": 248,
+          "height": 80,
+          "parent": "HL-LAB-TALOS-ROOT"
+        },
+        {
+          "element": "HL-LAB-RUNTIME-KAAS",
+          "x": 930,
+          "y": 353,
+          "width": 155,
+          "height": 105,
+          "parent": "HL-LAB-TALOS-ROOT"
+        },
+        {
+          "element": "HL-LAB-RUNTIME-TALOS",
+          "x": 1129,
+          "y": 353,
+          "width": 231,
+          "height": 105,
+          "parent": "HL-LAB-TALOS-ROOT"
+        },
+        {
+          "element": "HL-LAB-RUNTIME-WORKLOAD-NET",
+          "x": 1481,
+          "y": 353,
+          "width": 198,
+          "height": 105,
+          "parent": "tier2"
+        },
+        {
+          "element": "HL-LAB-RUNTIME-TIER0",
+          "x": 728,
+          "y": 674,
+          "width": 288,
+          "height": 64,
+          "parent": "tier0"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-LAB-VM-EXAMPLE-LINK",
+          "from": "HL-LAB-VM-EXAMPLE",
+          "to": "HL-LAB-EXAMPLE-APPLICATION-NET",
+          "points": [
+            [
+              578,
+              345
+            ],
+            [
+              623,
+              345
+            ],
+            [
+              623,
+              392
+            ],
+            [
+              669,
+              392
+            ]
+          ],
+          "label": [
+            463,
+            293
+          ]
+        },
+        {
+          "element": "HL-LAB-LXC-EXAMPLE-LINK",
+          "from": "HL-LAB-LXC-EXAMPLE",
+          "to": "HL-LAB-EXAMPLE-APPLICATION-NET",
+          "points": [
+            [
+              578,
+              477
+            ],
+            [
+              625,
+              477
+            ],
+            [
+              625,
+              428
+            ],
+            [
+              669,
+              428
+            ]
+          ],
+          "label": [
+            463,
+            542
+          ]
+        },
+        {
+          "element": "HL-LAB-KAAS-TALOS-REALIZATION",
+          "from": "HL-LAB-RUNTIME-KAAS",
+          "to": "HL-LAB-RUNTIME-TALOS",
+          "points": [
+            [
+              1085,
+              403
+            ],
+            [
+              1129,
+              403
+            ]
+          ],
+          "label": [
+            1107,
+            333
+          ]
+        },
+        {
+          "element": "HL-LAB-KAAS-EXAMPLE-NET",
+          "from": "HL-LAB-RUNTIME-TALOS",
+          "to": "HL-LAB-RUNTIME-WORKLOAD-NET",
+          "points": [
+            [
+              1360,
+              403
+            ],
+            [
+              1481,
+              403
+            ]
+          ],
+          "label": [
+            1416,
+            333
+          ]
+        },
+        {
+          "element": "HL-LAB-DIRECT-AUTHORITY",
+          "from": "HL-LAB-DIRECT-GUESTS",
+          "to": "HL-LAB-RUNTIME-TIER0",
+          "points": [
+            [
+              338,
+              565
+            ],
+            [
+              338,
+              705
+            ],
+            [
+              728,
+              705
+            ]
+          ],
+          "label": [
+            522,
+            685
+          ]
+        },
+        {
+          "element": "HL-LAB-TALOS-AUTHORITY",
+          "from": "HL-LAB-TALOS-ROOT",
+          "to": "HL-LAB-RUNTIME-TIER0",
+          "points": [
+            [
+              1198,
+              565
+            ],
+            [
+              1198,
+              705
+            ],
+            [
+              1016,
+              705
+            ]
+          ],
+          "label": [
+            1189,
+            685
+          ]
+        }
+      ]
+    }
+  ]
+}

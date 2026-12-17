@@ -8,12 +8,23 @@ package HomelabRecoveryVerificationCases {
             Include faults where failover keeps the service available. Reject uncovered rows. */
         doc Action /* In an authorized exercise or incident record the agreed start event,
             first confirmed service return and requalification of the selected protection.
-            Keep the evidence for both outcomes. Escalate a missed target to the owner. */
+            Run AssessRestoration per service and failure using the applicable plan and
+            the same incident origin for both observations. Preserve the first confirmed
+            times and any previous misses in the incident record. Escalate to the owner. */
+        doc Method /* Exercise equality at each deadline, late completion and an outstanding
+            milestone positively observed past its limit. Repeat with missing evidence,
+            a different start event, an unapproved plan and an unknown target. Refuse
+            a future time or evidence for another service, probe or SLA revision. Pair a
+            proven miss with an unresolved result, then recheck after successful repair. */
         doc Acceptance /* Apply MeetsRestorationSla per row. Continuous operation requires
-            evidence of continuity for zero service interruption. An unresolved row cannot
-            pass. A late repair remains a miss even when the service returned in time. */
+            evidence of continuity for zero service interruption. Only two met milestones
+            and a passing joint check qualify. An unproven milestone remains open even
+            after its deadline. A confirmed miss prevails over an open result and remains
+            a miss after later recovery. Assess current service and protection separately. */
     }
     dependency <'HL-VC-RESTORATION-CLOCK'> from assessFailureRestoration to HomelabRecoveryRequirements::MeetsRestorationSla;
+    dependency <'HL-VC-RESTORATION-ROW'> 'Evaluate each affected service'
+        from assessFailureRestoration to HomelabRecoveryRequirements::AssessRestoration;
     verification def <'HL-VC-VM-LOSS'> assessVmLoss {
         subject service : HomelabRecoveryRequirements::VmBackedService;
         objective { verify HomelabRecoveryRequirements::vmLoss; }

@@ -1,0 +1,316 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "control-basic-platform",
+      "title": "Control KaaS | Basic platform reference deployment",
+      "owner": ".",
+      "subject": "HL-CONTROL-PLATFORM-REFERENCE",
+      "presentation": true,
+      "width": 1530,
+      "height": 756,
+      "boundaries": [
+        {
+          "id": "tier0",
+          "label": "Tier 0 · Reference assembly",
+          "kind": "tier",
+          "x": 308,
+          "y": 44,
+          "width": 1196,
+          "height": 683
+        },
+        {
+          "id": "control-network",
+          "label": "Control cluster network",
+          "kind": "group",
+          "x": 327,
+          "y": 84,
+          "width": 770,
+          "height": 620,
+          "parent": "tier0"
+        },
+        {
+          "id": "addons",
+          "label": "Control KaaS · Platform add-ons",
+          "kind": "group",
+          "x": 350,
+          "y": 181,
+          "width": 725,
+          "height": 504,
+          "parent": "control-network"
+        },
+        {
+          "id": "node-services",
+          "label": "Node services",
+          "kind": "group",
+          "x": 366,
+          "y": 212,
+          "width": 693,
+          "height": 130,
+          "parent": "addons"
+        },
+        {
+          "id": "platform-services",
+          "label": "Platform services",
+          "kind": "group",
+          "x": 366,
+          "y": 357,
+          "width": 693,
+          "height": 142,
+          "parent": "addons"
+        },
+        {
+          "id": "reconciliation",
+          "label": "Reconciliation",
+          "kind": "group",
+          "x": 366,
+          "y": 514,
+          "width": 693,
+          "height": 157,
+          "parent": "addons"
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-CONTROL-PLATFORM-KAAS",
+          "x": 365,
+          "y": 117,
+          "width": 230,
+          "height": 52,
+          "parent": "control-network"
+        },
+        {
+          "element": "HL-CONTROL-PLATFORM-NETWORK",
+          "x": 824,
+          "y": 117,
+          "width": 231,
+          "height": 52,
+          "parent": "control-network"
+        },
+        {
+          "element": "HL-CONTROL-PLATFORM-CILIUM",
+          "x": 388,
+          "y": 245,
+          "width": 215,
+          "height": 72,
+          "parent": "node-services"
+        },
+        {
+          "element": "HL-CONTROL-PLATFORM-BLOCK-CLASS",
+          "x": 796,
+          "y": 245,
+          "width": 241,
+          "height": 72,
+          "parent": "node-services"
+        },
+        {
+          "element": "HL-CONTROL-PLATFORM-CERT",
+          "x": 388,
+          "y": 393,
+          "width": 184,
+          "height": 70,
+          "parent": "platform-services"
+        },
+        {
+          "element": "HL-CONTROL-PLATFORM-INGRESS",
+          "x": 590,
+          "y": 393,
+          "width": 240,
+          "height": 70,
+          "parent": "platform-services"
+        },
+        {
+          "element": "HL-CONTROL-PLATFORM-CNPG",
+          "x": 848,
+          "y": 393,
+          "width": 189,
+          "height": 70,
+          "parent": "platform-services"
+        },
+        {
+          "element": "HL-CONTROL-PLATFORM-FLUX",
+          "x": 825,
+          "y": 541,
+          "width": 213,
+          "height": 52,
+          "parent": "reconciliation"
+        },
+        {
+          "element": "HL-CONTROL-PLATFORM-GIT-RESOURCE",
+          "x": 387,
+          "y": 541,
+          "width": 248,
+          "height": 52,
+          "parent": "reconciliation"
+        },
+        {
+          "element": "HL-CONTROL-PLATFORM-KUSTOMIZATION",
+          "x": 825,
+          "y": 610,
+          "width": 213,
+          "height": 52,
+          "parent": "reconciliation"
+        },
+        {
+          "element": "HL-CONTROL-PLATFORM-GIT",
+          "x": 34,
+          "y": 541,
+          "width": 229,
+          "height": 52
+        },
+        {
+          "element": "HL-CONTROL-PLATFORM-BLOCK-OPTIONS",
+          "x": 1188,
+          "y": 201,
+          "width": 288,
+          "height": 245,
+          "parent": "tier0"
+        },
+        {
+          "element": "HL-CONTROL-PLATFORM-EXTERNAL-CSI",
+          "x": 1206,
+          "y": 302,
+          "width": 251,
+          "height": 54,
+          "parent": "HL-CONTROL-PLATFORM-BLOCK-OPTIONS"
+        },
+        {
+          "element": "HL-CONTROL-PLATFORM-RBD-CSI",
+          "x": 1206,
+          "y": 373,
+          "width": 251,
+          "height": 54,
+          "parent": "HL-CONTROL-PLATFORM-BLOCK-OPTIONS"
+        },
+        {
+          "element": "HL-CONTROL-PLATFORM-RBD-POOL",
+          "x": 1206,
+          "y": 507,
+          "width": 251,
+          "height": 75,
+          "parent": "tier0"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-CONTROL-PLATFORM-STORAGE-OWNER",
+          "from": "HL-CONTROL-PLATFORM-BLOCK-CLASS",
+          "to": "HL-CONTROL-PLATFORM-BLOCK-OPTIONS",
+          "points": [
+            [
+              1037,
+              281
+            ],
+            [
+              1188,
+              281
+            ]
+          ],
+          "label": [
+            1115,
+            266
+          ]
+        },
+        {
+          "element": "HL-CONTROL-PLATFORM-RBD-BACKING",
+          "from": "HL-CONTROL-PLATFORM-RBD-CSI",
+          "to": "HL-CONTROL-PLATFORM-RBD-POOL",
+          "points": [
+            [
+              1330,
+              427
+            ],
+            [
+              1330,
+              507
+            ]
+          ],
+          "label": [
+            1320,
+            484
+          ]
+        },
+        {
+          "element": "HL-CONTROL-PLATFORM-FLUX-SOURCE",
+          "from": "HL-CONTROL-PLATFORM-FLUX",
+          "to": "HL-CONTROL-PLATFORM-GIT-RESOURCE",
+          "points": [
+            [
+              825,
+              568
+            ],
+            [
+              635,
+              568
+            ]
+          ],
+          "label": [
+            730,
+            552
+          ]
+        },
+        {
+          "element": "HL-CONTROL-PLATFORM-GIT-SOURCE",
+          "from": "HL-CONTROL-PLATFORM-GIT-RESOURCE",
+          "to": "HL-CONTROL-PLATFORM-GIT",
+          "points": [
+            [
+              387,
+              568
+            ],
+            [
+              263,
+              568
+            ]
+          ],
+          "label": [
+            325,
+            534
+          ]
+        },
+        {
+          "element": "HL-CONTROL-PLATFORM-FLUX-APPLY",
+          "from": "HL-CONTROL-PLATFORM-FLUX",
+          "to": "HL-CONTROL-PLATFORM-KUSTOMIZATION",
+          "points": [
+            [
+              967,
+              593
+            ],
+            [
+              967,
+              610
+            ]
+          ],
+          "label": [
+            925,
+            602
+          ]
+        },
+        {
+          "element": "HL-CONTROL-PLATFORM-KUSTOMIZATION-SOURCE",
+          "from": "HL-CONTROL-PLATFORM-KUSTOMIZATION",
+          "to": "HL-CONTROL-PLATFORM-GIT-RESOURCE",
+          "points": [
+            [
+              825,
+              636
+            ],
+            [
+              522,
+              636
+            ],
+            [
+              522,
+              593
+            ]
+          ],
+          "label": [
+            668,
+            618
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "vmid-allocation-convention",
+      "title": "Shared platform | VMID allocation and retained identity",
+      "owner": ".",
+      "subject": "HL-VMID-ALLOCATION-REFERENCE",
+      "presentation": true,
+      "width": 1510,
+      "height": 725,
+      "boundaries": [
+        {"id": "new-allocations", "label": "New cluster ID candidates", "kind": "group",
+         "x": 38, "y": 188, "width": 436, "height": 382},
+        {"id": "retained-identities", "label": "Existing and adopted identities", "kind": "group",
+         "x": 1055, "y": 191, "width": 410, "height": 383}
+      ],
+      "nodes": [
+        {"element": "HL-VMID-ALLOCATION-GUEST", "x": 65, "y": 245, "width": 365, "height": 121, "parent": "new-allocations"},
+        {"element": "HL-VMID-ALLOCATION-TEMPLATE", "x": 65, "y": 447, "width": 365, "height": 87, "parent": "new-allocations"},
+        {"element": "HL-VMID-ALLOCATION-RESERVATION", "x": 633, "y": 338, "width": 306, "height": 107},
+        {"element": "HL-VMID-ALLOCATION-RETAINED", "x": 1090, "y": 343, "width": 331, "height": 95, "parent": "retained-identities"},
+        {"element": "HL-VMID-ALLOCATION-TIER2", "x": 590, "y": 66, "width": 345, "height": 93},
+        {"element": "HL-VMID-ALLOCATION-TIER0", "x": 558, "y": 602, "width": 345, "height": 83},
+        {"element": "HL-VMID-ALLOCATION-CUTOVER", "x": 1090, "y": 488, "width": 331, "height": 70, "parent": "retained-identities"}
+      ],
+      "edges": [
+        {"element": "HL-VMID-ALLOCATION-GUEST-OWNER", "from": "HL-VMID-ALLOCATION-GUEST",
+         "to": "HL-VMID-ALLOCATION-TIER2", "points": [[326, 245], [326, 112], [590, 112]], "label": [455, 94]},
+        {"element": "HL-VMID-ALLOCATION-NEW-RESERVATION", "from": "HL-VMID-ALLOCATION-GUEST",
+         "to": "HL-VMID-ALLOCATION-RESERVATION", "points": [[430, 307], [542, 307], [542, 358], [633, 358]],
+         "label": [520, 286]},
+        {"element": "HL-VMID-ALLOCATION-TEMPLATE-OWNER", "from": "HL-VMID-ALLOCATION-TEMPLATE",
+         "to": "HL-VMID-ALLOCATION-TIER0", "points": [[289, 534], [289, 648], [558, 648]], "label": [432, 625]},
+        {"element": "HL-VMID-ALLOCATION-CATALOG-RESERVATION", "from": "HL-VMID-ALLOCATION-TEMPLATE",
+         "to": "HL-VMID-ALLOCATION-RESERVATION", "points": [[430, 477], [535, 477], [535, 421], [633, 421]],
+         "label": [554, 498]},
+        {"element": "HL-VMID-ALLOCATION-LEGACY-RESERVATION", "from": "HL-VMID-ALLOCATION-RESERVATION",
+         "to": "HL-VMID-ALLOCATION-RETAINED", "points": [[939, 389], [1090, 389]], "label": [1030, 321]},
+        {"element": "HL-VMID-ALLOCATION-CHANGE-RESERVATION", "from": "HL-VMID-ALLOCATION-CUTOVER",
+         "to": "HL-VMID-ALLOCATION-RESERVATION", "points": [[1090, 526], [984, 526], [984, 431], [939, 431]],
+         "label": [998, 593]},
+        {"element": "HL-VMID-ALLOCATION-RETAIN-STATE", "from": "HL-VMID-ALLOCATION-CUTOVER",
+         "to": "HL-VMID-ALLOCATION-RETAINED", "points": [[1252, 488], [1252, 438]], "label": [1301, 463]}
+      ]
+    }
+  ]
+}

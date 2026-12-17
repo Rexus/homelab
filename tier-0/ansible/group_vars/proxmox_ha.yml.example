@@ -3,6 +3,8 @@
 #   ansible/roles/proxmox_ha/defaults/main.yml
 #   ansible/roles/proxmox_ha/tasks/validate.yml
 #   ansible/roles/proxmox_ha/tasks/validate-rule.yml
+#   ansible/roles/proxmox_ha/tasks/validate-protection.yml
+#   ansible/roles/proxmox_ha/tasks/verify-placement.yml
 # Native modules and their supported fields:
 # https://docs.ansible.com/projects/ansible/latest/collections/community/proxmox/proxmox_cluster_ha_resources_module.html
 # https://docs.ansible.com/projects/ansible/latest/collections/community/proxmox/proxmox_cluster_ha_rules_module.html
@@ -46,6 +48,33 @@ proxmox_ha_rules: {}
 #     affinity: negative
 #     resources: [k8ctl-1, k8ctl-2, k8ctl-3]
 #
+# Include a reviewed handoff for each enabled negative resource-affinity rule.
+# Use the complete planned membership and the site node-to-physical-host mapping.
+# All protected guests must already be running on distinct mapped hosts.
+# Their requested HA state must be started. Replace the illustrative hashes.
+# proxmox_ha_protection:
+#   tier0-control-plane-separate:
+#     members: {k8ctl-1: 101, k8ctl-2: 102, k8ctl-3: 103}
+#     hosts:
+#       - {nodeName: pve01, physicalHostId: asset-a}
+#       - {nodeName: pve02, physicalHostId: asset-b}
+#       - {nodeName: pve03, physicalHostId: asset-c}
+#     planSHA256: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+#     bindingSHA256: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+#
+# For --check, omit approvals. For a write, Tier 0 supplies a separate private
+# input after independently verifying the plan, binding, handoff and current
+# scoped API writer permission. Never accept approval from the consumer.
+# Record the decision on the consumer's request separately from the permission
+# of the Tier 0 writer. Both must be true for the approved operation.
+# proxmox_ha_authorizations:
+#   tier0-control-plane-separate:
+#     requestPermitted: false
+#     writerAuthorized: false
+#     planSHA256: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+#     bindingSHA256: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+#
 # A VMID selection can replace one name lookup, for example:
 #   k8ctl-1: {vmid: 101}
-# To remove that group, set its rule and selected resources to state: absent.
+# To retire the group, remove its handoff and approval and explicitly set its
+# rule and any memberships to remove to state: absent.

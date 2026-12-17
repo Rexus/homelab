@@ -91,6 +91,11 @@ Each resource defaults to `hastate: started`, `max_restart: 1` and `max_relocate
 `state: present` manages HA membership, and `state: absent` removes it. Omitted entries
 are left unmanaged. The playbook changes existing guests' HA policy and can trigger moves.
 
+Supply [the reviewed group and separate write approval](../../engineering/protected-capacity.md#hand-off-a-protected-group-to-tier-0)
+for each enabled Keep Separate rule, including the control-plane example. Supply the complete
+`proxmox_ha_protection` map for check mode. For an authorized write include Tier 0's matching
+`proxmox_ha_authorizations` in its private inputs and retire that approval after use.
+
 For redundant members, select **Keep Separate / negative resource affinity**. Add a
 strict node rule only when a real hardware, storage or security requirement limits the hosts.
 Use one equal-priority host set when combining node and resource affinity.

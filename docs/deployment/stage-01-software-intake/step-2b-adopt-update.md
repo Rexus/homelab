@@ -88,6 +88,8 @@ Keep only accepted client/source scopes. Review raw `cache_squid_extra_options`,
 the generated policy. This is the existing-cache reconciliation procedure; the
 [optional settings reference](../../reference/proxy-cache.md) supplies field and behavior details.
 
+[Verify the existing guests](../../engineering/guest-handoff.md#resume-after-a-hold) before deployment.
+Retain the original state and template history. Record both current observations for each member.
 Run from **`<prefix>-tier-2/`**, without concurrent package jobs:
 
 ```bash

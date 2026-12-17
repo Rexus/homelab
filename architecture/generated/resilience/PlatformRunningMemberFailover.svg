@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1110 202" role="img" aria-labelledby="title" data-view-id="availability-running-member-failover">
 <title id="title">Availability | Running-member failover</title>
-<metadata>renderer=skyview-svg-12; source-sha256=a767991fa0ef329d89838040fdfa81ed0bd985811619def191e778feb822690e; view-sha256=f5137059b69b9f1ef26f0c8cba9f4457f9ec76da530f4ee04e575e58a724c1ad</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=eeb4a06a780fda5c9cc5f4f36048cc34a8c8b0cc020ec7400143134b44f31d18; view-sha256=f5137059b69b9f1ef26f0c8cba9f4457f9ec76da530f4ee04e575e58a724c1ad</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

@@ -108,7 +108,8 @@ class IntakeCompute(TierRepositoryTestCase):
         inventory = yaml.safe_load((tier / "ansible/inventory/hosts.yml").read_text())
         self.assertIn("intake-1", inventory["all"]["children"]["software_intake"]["hosts"])
 
-        # Capture dispatcher arguments without executing prechecks, SSH or the service installer.
+        # Freshly initialized input files cannot release a guest for configuration.
+        # The successful dispatcher path with independent evidence is in test_tier_ci_execution.
         tools = self.parent / "dispatch-tools"
         tools.mkdir()
         log = tools / "ansible.jsonl"
@@ -120,9 +121,11 @@ class IntakeCompute(TierRepositoryTestCase):
         environment.update(PATH=str(tools) + os.pathsep + environment["PATH"], INTAKE_DISPATCH_LOG=str(log))
         deployed = subprocess.run(["bash", "scripts/deploy.sh", "intake", "--ansible-only"],
                                    cwd=tier, env=environment, capture_output=True, text=True, timeout=60)
-        self.assertEqual(deployed.returncode, 0, deployed.stdout + deployed.stderr)
+        self.assertNotEqual(deployed.returncode, 0, deployed.stdout + deployed.stderr)
+        self.assertIn("selection.json", deployed.stderr)
         calls = [json.loads(line) for line in log.read_text().splitlines()]
-        self.assertEqual(calls[-1][-1], str(tier / "ansible/playbooks/intake.yml"))
+        self.assertEqual(len(calls), 1)
+        self.assertIn(str(tier / "ansible/playbooks/control-node.yml"), calls[0])
         self.assertIn("@" + str(tier / "ansible/group_vars/intake.yml"), calls[-1])
         recipe = yaml.safe_load((tier / "ansible/playbooks/intake.yml").read_text())
         self.assertEqual(recipe[0]["ansible.builtin.import_playbook"], "deployment/intake.yml")

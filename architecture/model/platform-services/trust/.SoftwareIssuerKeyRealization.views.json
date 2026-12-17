@@ -1,0 +1,51 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "software-issuer-key-custody",
+      "title": "Trust | Software issuer key custody",
+      "owner": ".",
+      "subject": "HL-SOFT-ISSUER-REFERENCE",
+      "presentation": true,
+      "width": 1950,
+      "height": 892,
+      "boundaries": [
+        {"id": "ca1", "label": "ca-1 · Software token installation and original data", "kind": "group",
+         "x": 24, "y": 34, "width": 1234, "height": 824},
+        {"id": "pem", "label": "Separate encrypted PEM profile", "kind": "group",
+         "x": 1320, "y": 34, "width": 590, "height": 306},
+        {"id": "custody", "label": "Independent recovery custody", "kind": "group",
+         "x": 1320, "y": 410, "width": 590, "height": 448}
+      ],
+      "nodes": [
+        {"element": "HL-SOFT-ISSUER-VM", "x": 80, "y": 105, "width": 290, "height": 106, "parent": "ca1"},
+        {"element": "HL-SOFT-ISSUER-DEBIAN", "x": 603, "y": 105, "width": 320, "height": 106, "parent": "ca1"},
+        {"element": "HL-SOFT-ISSUER-OPENXPKI", "x": 80, "y": 296, "width": 305, "height": 122, "parent": "ca1"},
+        {"element": "HL-SOFT-ISSUER-PROVIDER", "x": 603, "y": 296, "width": 355, "height": 122, "parent": "ca1"},
+        {"element": "HL-SOFT-ISSUER-TOKEN", "x": 110, "y": 630, "width": 385, "height": 116, "parent": "ca1"},
+        {"element": "HL-SOFT-ISSUER-DISK", "x": 777, "y": 630, "width": 375, "height": 116, "parent": "ca1"},
+        {"element": "HL-SOFT-ISSUER-PEM", "x": 1385, "y": 127, "width": 420, "height": 108, "parent": "pem"},
+        {"element": "HL-SOFT-ISSUER-PINS", "x": 1385, "y": 476, "width": 420, "height": 108, "parent": "custody"},
+        {"element": "HL-SOFT-ISSUER-BACKUP", "x": 1385, "y": 634, "width": 420, "height": 112, "parent": "custody"}
+      ],
+      "edges": [
+        {"element": "HL-SOFT-ISSUER-SIGN", "from": "HL-SOFT-ISSUER-OPENXPKI", "to": "HL-SOFT-ISSUER-PROVIDER",
+         "points": [[385,353],[603,353]], "label": [494,331]},
+        {"element": "HL-SOFT-ISSUER-USE-PEM", "from": "HL-SOFT-ISSUER-OPENXPKI", "to": "HL-SOFT-ISSUER-PEM",
+         "points": [[80,349],[54,349],[54,80],[1594,80],[1594,127]], "label": [1130,71]},
+        {"element": "HL-SOFT-ISSUER-PLACEMENT", "from": "HL-SOFT-ISSUER-PROVIDER", "to": "HL-SOFT-ISSUER-DEBIAN",
+         "points": [[755,296],[755,211]], "label": [599,269]},
+        {"element": "HL-SOFT-ISSUER-USE-TOKEN", "from": "HL-SOFT-ISSUER-PROVIDER", "to": "HL-SOFT-ISSUER-TOKEN",
+         "points": [[757,418],[757,552],[304,552],[304,630]], "label": [490,531]},
+        {"element": "HL-SOFT-ISSUER-TOKEN-DISK", "from": "HL-SOFT-ISSUER-TOKEN", "to": "HL-SOFT-ISSUER-DISK",
+         "points": [[495,690],[777,690]], "label": [636,666]},
+        {"element": "HL-SOFT-ISSUER-RESTORE-TOKEN", "from": "HL-SOFT-ISSUER-DISK", "to": "HL-SOFT-ISSUER-BACKUP",
+         "points": [[1152,690],[1385,690]], "label": [1269,668]},
+        {"element": "HL-SOFT-ISSUER-RESTORE-VM", "from": "HL-SOFT-ISSUER-VM", "to": "HL-SOFT-ISSUER-BACKUP",
+         "points": [[228,105],[228,93],[1216,93],[1216,609],[1594,609],[1594,634]], "label": [1422,602]},
+        {"element": "HL-SOFT-ISSUER-ORIGINAL-PINS", "from": "HL-SOFT-ISSUER-TOKEN", "to": "HL-SOFT-ISSUER-PINS",
+         "points": [[303,746],[303,799],[1282,799],[1282,525],[1385,525]], "label": [930,778]}
+      ]
+    }
+  ]
+}

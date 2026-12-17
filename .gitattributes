@@ -1,6 +1,9 @@
 # Source-tier commands must also work from Windows checkouts through WSL.
 *.sh text eol=lf
 *.sysml text eol=lf
+# SkyView compares adjacent layouts with the publication selections byte for byte.
+architecture/model/**/.*.views.json text eol=lf
+architecture/model/.skyview/layouts/**/*.json text eol=lf
 # Preserve exact renderer bytes, including embedded stylesheet line endings.
 architecture/generated/*.svg -text
 architecture/generated/**/*.svg -text

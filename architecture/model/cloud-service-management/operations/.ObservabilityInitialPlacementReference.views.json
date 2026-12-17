@@ -1,0 +1,341 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "observability-dedicated-vm-initial-placement",
+      "title": "Observability | Dedicated VM initial placement",
+      "owner": ".",
+      "subject": "HL-OBS-VM-STARTER-PLACEMENT",
+      "presentation": true,
+      "width": 1510,
+      "height": 768,
+      "boundaries": [
+        {
+          "id": "guest-scope",
+          "label": "Tier 1 · Optional dedicated VMs · Observability network",
+          "kind": "group",
+          "x": 32,
+          "y": 45,
+          "width": 1444,
+          "height": 486
+        },
+        {
+          "id": "host-a-guests",
+          "label": "Guests initially on pve01",
+          "kind": "group",
+          "x": 75,
+          "y": 112,
+          "width": 405,
+          "height": 378,
+          "parent": "guest-scope"
+        },
+        {
+          "id": "host-b-guests",
+          "label": "Guests initially on pve02",
+          "kind": "group",
+          "x": 555,
+          "y": 112,
+          "width": 405,
+          "height": 378,
+          "parent": "guest-scope"
+        },
+        {
+          "id": "host-c-guests",
+          "label": "Guests initially on pve03",
+          "kind": "group",
+          "x": 1035,
+          "y": 112,
+          "width": 405,
+          "height": 378,
+          "parent": "guest-scope"
+        },
+        {
+          "id": "proxmox-host-scope",
+          "label": "Tier 0 · Proxmox runtimes",
+          "kind": "group",
+          "x": 32,
+          "y": 598,
+          "width": 1444,
+          "height": 142
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-OBS-VM-OTEL-1",
+          "x": 109,
+          "y": 157,
+          "width": 241,
+          "height": 75,
+          "parent": "host-a-guests"
+        },
+        {
+          "element": "HL-OBS-VM-METRIC-1",
+          "x": 109,
+          "y": 269,
+          "width": 241,
+          "height": 75,
+          "parent": "host-a-guests"
+        },
+        {
+          "element": "HL-OBS-VM-SEARCH-1",
+          "x": 109,
+          "y": 381,
+          "width": 241,
+          "height": 75,
+          "parent": "host-a-guests"
+        },
+        {
+          "element": "HL-OBS-VM-OTEL-2",
+          "x": 589,
+          "y": 157,
+          "width": 241,
+          "height": 75,
+          "parent": "host-b-guests"
+        },
+        {
+          "element": "HL-OBS-VM-METRIC-2",
+          "x": 589,
+          "y": 269,
+          "width": 241,
+          "height": 75,
+          "parent": "host-b-guests"
+        },
+        {
+          "element": "HL-OBS-VM-SEARCH-2",
+          "x": 589,
+          "y": 381,
+          "width": 241,
+          "height": 75,
+          "parent": "host-b-guests"
+        },
+        {
+          "element": "HL-OBS-VM-SEARCH-3",
+          "x": 1069,
+          "y": 157,
+          "width": 241,
+          "height": 75,
+          "parent": "host-c-guests"
+        },
+        {
+          "element": "HL-OBS-PLACEMENT-HOST-A",
+          "x": 121,
+          "y": 645,
+          "width": 251,
+          "height": 75,
+          "parent": "proxmox-host-scope"
+        },
+        {
+          "element": "HL-OBS-PLACEMENT-HOST-B",
+          "x": 601,
+          "y": 645,
+          "width": 251,
+          "height": 75,
+          "parent": "proxmox-host-scope"
+        },
+        {
+          "element": "HL-OBS-PLACEMENT-HOST-C",
+          "x": 1081,
+          "y": 645,
+          "width": 251,
+          "height": 75,
+          "parent": "proxmox-host-scope"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-OBS-INITIAL-OTEL-1",
+          "from": "HL-OBS-VM-OTEL-1",
+          "to": "HL-OBS-PLACEMENT-HOST-A",
+          "points": [
+            [
+              350,
+              193
+            ],
+            [
+              371,
+              193
+            ],
+            [
+              371,
+              553
+            ],
+            [
+              163,
+              553
+            ],
+            [
+              163,
+              645
+            ]
+          ],
+          "label": [
+            156,
+            540
+          ]
+        },
+        {
+          "element": "HL-OBS-INITIAL-METRIC-1",
+          "from": "HL-OBS-VM-METRIC-1",
+          "to": "HL-OBS-PLACEMENT-HOST-A",
+          "points": [
+            [
+              350,
+              305
+            ],
+            [
+              406,
+              305
+            ],
+            [
+              406,
+              568
+            ],
+            [
+              235,
+              568
+            ],
+            [
+              235,
+              645
+            ]
+          ],
+          "label": [
+            240,
+            554
+          ]
+        },
+        {
+          "element": "HL-OBS-INITIAL-SEARCH-1",
+          "from": "HL-OBS-VM-SEARCH-1",
+          "to": "HL-OBS-PLACEMENT-HOST-A",
+          "points": [
+            [
+              350,
+              417
+            ],
+            [
+              441,
+              417
+            ],
+            [
+              441,
+              583
+            ],
+            [
+              307,
+              583
+            ],
+            [
+              307,
+              645
+            ]
+          ],
+          "label": [
+            318,
+            569
+          ]
+        },
+        {
+          "element": "HL-OBS-INITIAL-OTEL-2",
+          "from": "HL-OBS-VM-OTEL-2",
+          "to": "HL-OBS-PLACEMENT-HOST-B",
+          "points": [
+            [
+              830,
+              193
+            ],
+            [
+              915,
+              193
+            ],
+            [
+              915,
+              663
+            ],
+            [
+              852,
+              663
+            ]
+          ],
+          "label": [
+            755,
+            525
+          ]
+        },
+        {
+          "element": "HL-OBS-INITIAL-METRIC-2",
+          "from": "HL-OBS-VM-METRIC-2",
+          "to": "HL-OBS-PLACEMENT-HOST-B",
+          "points": [
+            [
+              830,
+              305
+            ],
+            [
+              939,
+              305
+            ],
+            [
+              939,
+              681
+            ],
+            [
+              852,
+              681
+            ]
+          ],
+          "label": [
+            755,
+            548
+          ]
+        },
+        {
+          "element": "HL-OBS-INITIAL-SEARCH-2",
+          "from": "HL-OBS-VM-SEARCH-2",
+          "to": "HL-OBS-PLACEMENT-HOST-B",
+          "points": [
+            [
+              830,
+              417
+            ],
+            [
+              963,
+              417
+            ],
+            [
+              963,
+              699
+            ],
+            [
+              852,
+              699
+            ]
+          ],
+          "label": [
+            755,
+            571
+          ]
+        },
+        {
+          "element": "HL-OBS-INITIAL-SEARCH-3",
+          "from": "HL-OBS-VM-SEARCH-3",
+          "to": "HL-OBS-PLACEMENT-HOST-C",
+          "points": [
+            [
+              1190,
+              232
+            ],
+            [
+              1190,
+              645
+            ]
+          ],
+          "label": [
+            1236,
+            549
+          ]
+        }
+      ]
+    }
+  ]
+}

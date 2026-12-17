@@ -1,0 +1,51 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "vault-dedicated-vm-runtime",
+      "title": "Vault | Dedicated VM runtime",
+      "owner": ".",
+      "subject": "HL-VAULT-SERVER-VM-PROFILE",
+      "presentation": true,
+      "width": 1720,
+      "height": 910,
+      "boundaries": [
+        {"id": "tier0", "label": "Tier 0 · dedicated Vault reference", "kind": "group",
+         "x": 335, "y": 57, "width": 959, "height": 796},
+        {"id": "recovery", "label": "Independent custody and recovery", "kind": "group",
+         "x": 1354, "y": 57, "width": 346, "height": 553}
+      ],
+      "nodes": [
+        {"element": "HL-VAULT-SERVER-VM-OPERATOR", "x": 26, "y": 275, "width": 245, "height": 126},
+        {"element": "HL-VAULT-SERVER-VM-NETWORK", "x": 376, "y": 131, "width": 282, "height": 114, "parent": "tier0"},
+        {"element": "HL-VAULT-SERVER-VM-GUEST", "x": 690, "y": 94, "width": 560, "height": 570, "parent": "tier0"},
+        {"element": "HL-VAULT-SERVER-VM-OS", "x": 715, "y": 147, "width": 510, "height": 256, "parent": "HL-VAULT-SERVER-VM-GUEST"},
+        {"element": "HL-VAULT-SERVER-VM-PRODUCT", "x": 744, "y": 202, "width": 452, "height": 174, "parent": "HL-VAULT-SERVER-VM-OS"},
+        {"element": "HL-VAULT-SERVER-VM-TLS-API", "x": 796, "y": 264, "width": 360, "height": 86, "parent": "HL-VAULT-SERVER-VM-PRODUCT"},
+        {"element": "HL-VAULT-SERVER-VM-NIC", "x": 721, "y": 418, "width": 282, "height": 66, "parent": "HL-VAULT-SERVER-VM-GUEST"},
+        {"element": "HL-VAULT-SERVER-VM-DISK", "x": 715, "y": 507, "width": 510, "height": 132, "parent": "HL-VAULT-SERVER-VM-GUEST"},
+        {"element": "HL-VAULT-SERVER-VM-RAFT", "x": 744, "y": 563, "width": 452, "height": 52, "parent": "HL-VAULT-SERVER-VM-DISK"},
+        {"element": "HL-VAULT-SERVER-VM-PROXMOX", "x": 376, "y": 719, "width": 354, "height": 100, "parent": "tier0"},
+        {"element": "HL-VAULT-SERVER-VM-LOCAL-STORAGE", "x": 880, "y": 719, "width": 370, "height": 100, "parent": "tier0"},
+        {"element": "HL-VAULT-SERVER-VM-CUSTODY", "x": 1382, "y": 136, "width": 290, "height": 98, "parent": "recovery"},
+        {"element": "HL-VAULT-SERVER-VM-BACKUP", "x": 1382, "y": 439, "width": 290, "height": 105, "parent": "recovery"}
+      ],
+      "edges": [
+        {"element": "HL-VAULT-SERVER-VM-BOOTSTRAP", "from": "HL-VAULT-SERVER-VM-OPERATOR", "to": "HL-VAULT-SERVER-VM-TLS-API",
+         "points": [[271, 347], [305, 347], [305, 323], [796, 323]], "label": [487, 350]},
+        {"element": "HL-VAULT-SERVER-VM-ATTACHMENT", "from": "HL-VAULT-SERVER-VM-GUEST", "to": "HL-VAULT-SERVER-VM-NETWORK",
+         "points": [[690, 448], [530, 448], [530, 245]], "label": [505, 474]},
+        {"element": "HL-VAULT-SERVER-VM-RAFT-BACKING", "from": "HL-VAULT-SERVER-VM-PRODUCT", "to": "HL-VAULT-SERVER-VM-RAFT",
+         "points": [[1165, 376], [1165, 563]], "label": [1088, 491]},
+        {"element": "HL-VAULT-SERVER-VM-PLACEMENT", "from": "HL-VAULT-SERVER-VM-GUEST", "to": "HL-VAULT-SERVER-VM-PROXMOX",
+         "points": [[723, 664], [723, 678], [556, 678], [556, 719]], "label": [570, 700]},
+        {"element": "HL-VAULT-SERVER-VM-DISK-BACKING", "from": "HL-VAULT-SERVER-VM-DISK", "to": "HL-VAULT-SERVER-VM-LOCAL-STORAGE",
+         "points": [[1091, 639], [1091, 719]], "label": [950, 688]},
+        {"element": "HL-VAULT-SERVER-VM-RESTORE", "from": "HL-VAULT-SERVER-VM-PRODUCT", "to": "HL-VAULT-SERVER-VM-BACKUP",
+         "points": [[1196, 248], [1326, 248], [1326, 403], [1524, 403], [1524, 439]], "label": [1504, 383]},
+        {"element": "HL-VAULT-SERVER-VM-UNSEAL-CUSTODY", "from": "HL-VAULT-SERVER-VM-OPERATOR", "to": "HL-VAULT-SERVER-VM-CUSTODY",
+         "points": [[148, 275], [148, 35], [1524, 35], [1524, 136]], "label": [832, 25]}
+      ]
+    }
+  ]
+}

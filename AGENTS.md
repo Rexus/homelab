@@ -167,12 +167,15 @@ or in the owning element's native documentation. Do not rely on chat history.
   image, VM and devices. Expand services in the guest detail and keep shared providers outside.
   Omit repeated detail from one view while preserving its native trace and a route to the detail.
 - Use PascalCase filenames with a subject and artifact suffix, such as
-  `SoftwareIntakeRequirements.sysml`, and descriptive kebab-case owner folders. Track only native
-  `.sysml` in the model tree. Preserve package names, semantic IDs and view IDs on path-only moves.
+  `SoftwareIntakeRequirements.sysml`, and descriptive kebab-case owner folders. Track native
+  `.sysml` and their SkyView layouts in the model tree. Preserve package names, semantic IDs
+  and view IDs on path-only moves.
   Update all references, view inputs, procedures that link to the model and automated checks.
-- Keep versioned saved views under `scripts/skyview/`. Run `python3 scripts/skyview/local_views.py`
-  to prepare ignored copies beside the native files. [Reconcile local layout edits](docs/engineering/publication.md#use-skyview)
-  with their owning selections before refreshing or publishing. Preserve layouts and default colours.
+- Keep the publication selections under `scripts/skyview/` and track matching
+  `.<stem>.views.json` files beside their native sources so a fresh checkout opens in SkyView.
+  [Reconcile layout edits](docs/engineering/publication.md#use-skyview) before refreshing or publishing.
+  Run `python3 scripts/skyview/local_views.py --check` and include both paths in the same change.
+  Preserve layouts and default colours.
 - Register and publish every saved view under `scripts/skyview/`. Write its SVG and the
   shared manifest under `architecture/generated/`. Give every published view
   at least one visible home in a reader guide under `docs/`. A link, index entry, engineering

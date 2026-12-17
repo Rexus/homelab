@@ -72,7 +72,7 @@ package PlatformUseCases {
             HomelabLogicalArchitecture::context.Administrators;
         actor owner : HomelabLogicalArchitecture::ServiceOwner =
             HomelabLogicalArchitecture::context.'Service owners';
-        objective { doc /* Regain the selected protection after one physical host fails
+        objective { doc /* Regain the selected capacity after one VM or physical host fails
             while preserving the original guests, their data and their owning state. */ }
         ref action requalify : PlatformFunctionalArchitecture::VmGroupProtection =
             PlatformFunctionalArchitecture::protectVmGroup;
@@ -87,6 +87,10 @@ package PlatformUseCases {
             escalate through the restoration plan. Never co-locate members to clear
             the degraded state. Replacement requires separate authorization. */
     }
+    dependency <'HL-PLATFORM-RESTORE-SINGLE'> 'Standalone recovery'
+        from SoftwareIntakeProductArchitecture::recoverPublisher to restoreProtectedCapacity;
+    dependency <'HL-PLATFORM-RESTORE-HOSTS'> 'Host population'
+        from PlatformProductArchitecture::recoverHostCapacity to restoreProtectedCapacity;
     dependency <'HL-PLATFORM-RESTORE-SCOPE'> from restoreProtectedCapacity
         to HomelabSystemSpecification::continueAfterHostLoss;
     dependency <'HL-PLATFORM-RESTORE-RESTART'> 'Conditional recovery of the original guest'

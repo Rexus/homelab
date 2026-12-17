@@ -33,6 +33,8 @@ cache_vm_defaults = {
 # Keys match the logical Ansible hosts. Add matching inventory and IP entries for new members.
 # Cache guests require full clones. Leave full_clone unset or true.
 # The template supplies the initial copy. Existing linked guests need a separate migration.
+# Set proxmox_node_name in each redundant member to a different qualified host.
+# A common default node cannot pass the protected group check.
 # Additional members behind one keepalived VIP add failover capacity. For parallel throughput,
 # use separate endpoints or load balancing.
 # Fresh VMs select TPM 2.0 below. Omit tpm or set tpm = null to opt out (legacy default).

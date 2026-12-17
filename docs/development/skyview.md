@@ -6,12 +6,12 @@ Use the existing Homelab folder in [SkyView](https://127.0.0.1:8081). **Saving s
 changes files in the selected checkout.** Check the branch and preserve any unsaved source or
 layout drafts before switching branches or refreshing files.
 
-From the Homelab repository root in Linux or WSL, prepare the saved views on first use and
-after pulling layout changes. The second command shows the directory as the server sees it
-when it runs in the same environment.
+A fresh checkout includes the saved views beside their SysML files. From the Homelab
+repository root in Linux or WSL, check that they match the publication selections and
+print the folder path as the server sees it in that environment.
 
 ```bash
-python3 scripts/skyview/local_views.py
+python3 scripts/skyview/local_views.py --check
 realpath architecture/model
 ```
 
@@ -20,6 +20,7 @@ Choose the approved **homelab → architecture → model**, then **Select folder
 If the approved location is missing, check the server's folder approvals and choose
 **Refresh approved locations**. Use the Linux path visible to the server in WSL.
 **Git → Clone** creates a separate checkout. Reserve ZIP imports for offline reviews.
+Before editing layouts, follow the [saved view workflow](../engineering/publication.md#use-skyview).
 
 Reuse that registration. Check for `HomelabProject.sysml` at the project root.
 After a source edit outside SkyView, bring the workbench into focus. If a file moved,
@@ -64,6 +65,11 @@ for the optional VNet hierarchy.
    For settings shared with `intake-1`, open **cloud-infrastructure → shared-platform → hosting → PlatformGuestTemplates.sysml
    → Diagrams → Platform | Reusable Linux template and guest**. The approved item supplies
    the source. The managed OS supplies the agent for each VM.
+   In the same file, select **Shared Platform | Managed Linux baseline lifecycle**.
+   Follow the [publication decision](../operations/01-hosting/templates/template-lifecycle.md)
+   to a new VM and compare the retained origin of an existing guest. Use
+   **PlatformLogicalArchitecture.sysml → Diagrams → Shared Platform | Delegated VM lifecycle authority**
+   to trace the two [requests](../engineering/delegated-capacity.md).
 5. For [reusable Software Intake roles](../../architecture/generated/software-intake/SoftwareIntakeLogicalView.svg),
    use **HomelabLogicalArchitecture.sysml → Diagrams → Software Intake | Logical service boundary**.
    The reusable logical definition is in **platform-services → software-supply → software-intake
@@ -103,6 +109,9 @@ Open the **Diagrams** branch of these sources for the additional saved views.
 | [Shared Platform \| Use cases](../../architecture/generated/platform/PlatformUseCaseCoverage.svg) | `cloud-infrastructure/shared-platform/PlatformUseCases.sysml` |
 | [Shared Platform \| Obligations](../../architecture/generated/platform/PlatformObligations.svg) | `cloud-infrastructure/shared-platform/PlatformRequirements.sysml` |
 | [Shared Platform \| Guest provisioning and acceptance](../../architecture/generated/platform/PlatformGuestProvisioning.svg) | `cloud-infrastructure/shared-platform/PlatformFunctionalArchitecture.sysml` |
+| [Shared Platform \| Protected capacity lifecycle](../../architecture/generated/platform/PlatformProtectedCapacity.svg) | `cloud-infrastructure/shared-platform/PlatformFunctionalArchitecture.sysml` |
+| [Resilience \| Degradation and remaining protection](../../architecture/generated/resilience/PlatformDegradation.svg) | `resilience/PlatformAvailabilityScenarios.sysml` |
+| [Resilience \| Service and protection restoration](../../architecture/generated/resilience/ServiceAndProtectionRestoration.svg) | `resilience/HomelabRecoveryRequirements.sysml` |
 | [Shared Platform \| Guest provisioning examples](../../architecture/generated/platform/PlatformGuestExamples.svg) | `platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml` |
 | [Shared Platform \| Ceph OSD backing and physical media](../../architecture/generated/platform/CephOsdPhysicalBacking.svg) | `cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml` |
 | [Shared Platform \| Tagged bridge and SDN VNet](../../architecture/generated/platform/ProxmoxGuestAttachmentVariants.svg) | `cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml` |
