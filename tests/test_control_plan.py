@@ -26,7 +26,7 @@ def item(resource_type, key, values):
             "name": "node", "index": key, "values": values}
 
 
-def plan_for_test(workers):
+def plan_for_test(workers, tier="tier-0"):
     resources, outputs, inputs = [], {}, {}
     population = list(zip(VOTERS, SLOTS, [101, 102, 103]))
     if workers:
@@ -34,18 +34,21 @@ def plan_for_test(workers):
     for index, (key, host, vmid) in enumerate(population, start=10):
         role = "controlplane" if key in VOTERS else "worker"
         ip = f"192.0.2.{index}"
-        vm = {"name": key, "node_name": host, "vm_id": vmid, "tags": ["tier-0", "talos", role]}
+        vm = {"name": key, "node_name": host, "vm_id": vmid, "tags": [tier, "talos", role]}
         resources.extend([item("proxmox_virtual_environment_vm", key, vm),
-                          item("talos_machine_configuration_apply", key, {"node": ip})])
+                          item("talos_machine_configuration_apply", key, {"node": ip, "endpoint": ip})])
         outputs[key] = {"node_name": host, "vm_id": vmid, "role": role, "ip": ip, "pool": None}
         inputs[key] = {"node_name": host, "vm_id": vmid}
+    resources.append({"address": "talos_machine_bootstrap.cluster", "mode": "managed", "type": "talos_machine_bootstrap",
+                      "name": "cluster", "values": {"node": outputs[VOTERS[0]]["ip"]}})
+    settings = {"name": CLUSTER, "bootstrap_node": VOTERS[0], "allow_scheduling_on_control_planes": not workers}
     return {"format_version": "1.2", "terraform_version": "1.11.0", "complete": True, "errored": False,
-            "variables": {"nodes": {"value": inputs}, "cluster": {"value": {"name": CLUSTER}}},
+            "variables": {"nodes": {"value": inputs}, "cluster": {"value": settings}},
             "planned_values": {"root_module": {"resources": resources},
                                "outputs": {"nodes": {"value": outputs}}}}
 
 
-def selection_for_test():
+def selection_for_test(role="control"):
     sources = {"example.sysml": gate.sha(b"test input")}
     tool = {"revision": "fixture", "executableSHA256": "fixture"}
     lock = {"skyview": tool, "standardsLockSHA256": "fixture"}
@@ -53,13 +56,13 @@ def selection_for_test():
     receipt = {"status": "passed", "selectedConfiguration": gate.CONFIGURATION, "tool": tool,
                "standardsLockSHA256": "fixture", "allMaterialToolInputsUnchanged": True,
                "modelSourcesSHA256": source_digest, "sourceHashes": sources, "modelFiles": len(sources),
-               "nativeOutcomes": {"platformCounts": True, "controlPopulationBinding": True,
-                                  "controlQuorumPlacement": True},
+               "nativeOutcomes": {"platformCounts": True, role + "PopulationBinding": True,
+                                  role + "VoterSeparation": True, role + "QuorumPlacement": True},
                "selectedParameters": {"hostCount": [3], "oneHostFailureBudget": [1],
-                                      "control.controlPlaneMemberCount": [3], "control.quorum": [2],
-                                      "control.controlPlaneMembersByHost": [1, 1, 1], "control.workerCount": None},
-               "placementConsistency": {"status": "passed", "observedVoterVectors": {"control": [1, 1, 1]},
-                                        "collectionSizes": {"control": 3}}}
+                                      f"{role}.controlPlaneMemberCount": [3], f"{role}.quorum": [2],
+                                      f"{role}.controlPlaneMembersByHost": [1, 1, 1], f"{role}.workerCount": None},
+               "placementConsistency": {"status": "passed", "observedVoterVectors": {role: [1, 1, 1]},
+                                        "collectionSizes": {role: 3}}}
     return {"nativeValidation": {"status": "passed"}, "configurationAssessment": receipt}, sources, lock
 
 
@@ -108,6 +111,60 @@ class TestControlPlan(unittest.TestCase):
         self.assertEqual(self.check(plan_for_test(workers=False))[3]["talosGuests"], 3)
         with self.assertRaisesRegex(gate.Rejected, "selected-worker-count-mismatch"):
             self.check(workers=[0])
+
+    def test_selects_each_owning_tier_and_rejects_another_or_conflicting_root(self):
+        for role, tier in (("lab", "tier-2"), ("services", "tier-1"), ("control", "tier-0")):
+            with self.subTest(role=role):
+                manifest, sources, lock = selection_for_test(role)
+                topology = gate.selected_topology(manifest, sources, lock, role)
+                plan = plan_for_test(workers=False, tier=tier)
+                self.assertEqual(gate.check_plan(plan, SLOTS, *topology, role)[3]["controlVoters"], 3)
+                tags = plan["planned_values"]["root_module"]["resources"][0]["values"]["tags"]
+                tags.append("tier-2" if tier != "tier-2" else "tier-0")
+                with self.assertRaisesRegex(gate.Rejected, "inconsistent-tier"):
+                    gate.check_plan(plan, SLOTS, *topology, role)
+                tags.remove(tier)
+                with self.assertRaisesRegex(gate.Rejected, "inconsistent-tier"):
+                    gate.check_plan(plan, SLOTS, *topology, role)
+                manifest["configurationAssessment"]["nativeOutcomes"][role + "VoterSeparation"] = False
+                with self.assertRaisesRegex(gate.Rejected, "obligations-not-passed"):
+                    gate.selected_topology(manifest, sources, lock, role)
+
+    def test_selected_worker_count_needs_its_own_native_outcome(self):
+        manifest, sources, lock = selection_for_test("services")
+        selection = manifest["configurationAssessment"]
+        selection["selectedParameters"]["services.workerCount"] = [1]
+        selection["nativeOutcomes"]["servicesCounts"] = False
+        with self.assertRaisesRegex(gate.Rejected, "native-selection-incomplete"):
+            gate.selected_topology(manifest, sources, lock, "services")
+        selection["nativeOutcomes"]["servicesCounts"] = True
+        topology = gate.selected_topology(manifest, sources, lock, "services")
+        gate.check_plan(plan_for_test(True, "tier-1"), SLOTS, *topology, "services")
+        with self.assertRaisesRegex(gate.Rejected, "selected-worker-count-mismatch"):
+            gate.check_plan(plan_for_test(False, "tier-1"), SLOTS, *topology, "services")
+
+    def test_bootstrap_target_and_effective_machine_endpoint_must_match(self):
+        settings = self.plan["variables"]["cluster"]["value"]
+        settings["bootstrap_node"] = "k8node-1"
+        with self.assertRaisesRegex(gate.Rejected, "bootstrap-must-target-selected-voter"):
+            self.check()
+        settings["bootstrap_node"] = VOTERS[1]
+        with self.assertRaisesRegex(gate.Rejected, "bootstrap-must-target-selected-voter"):
+            self.check()
+        self.resources[-1]["values"]["node"] = self.outputs[VOTERS[1]]["ip"]
+        self.check()
+        self.resources[1]["values"]["endpoint"] = self.outputs[VOTERS[1]]["ip"]
+        with self.assertRaisesRegex(gate.Rejected, "unknown-or-inconsistent-talos-apply-endpoint"):
+            self.check()
+
+    def test_compact_selection_needs_explicit_control_plane_scheduling(self):
+        plan = plan_for_test(workers=False)
+        settings = plan["variables"]["cluster"]["value"]
+        for scheduling in (False, None, "true"):
+            with self.subTest(scheduling=scheduling):
+                settings["allow_scheduling_on_control_planes"] = scheduling
+                with self.assertRaisesRegex(gate.Rejected, "no-workload-scheduling-path"):
+                    self.check(plan)
 
     def test_incomplete_plan_or_deferred_change(self):
         self.plan["complete"] = False
@@ -240,6 +297,31 @@ class TestControlPlan(unittest.TestCase):
         self.assertEqual(result["failureTest"], "not-performed")
         for identifier in [*VOTERS, *SLOTS, CLUSTER, "fixture-hw-"]:
             self.assertNotIn(identifier, printed.getvalue())
+
+    def test_published_selection_against_each_tiers_simulated_plan_and_observation(self):
+        publication = gate.ROOT / "architecture/generated/manifest.json"
+        with tempfile.TemporaryDirectory() as directory:
+            hosts, plan, observation = (Path(directory) / key for key in ("hosts", "plan", "observation"))
+            hosts.write_text(json.dumps({"hosts": [{"nodeName": node, "physicalHostId": f"host-{i}"}
+                                                   for i, node in enumerate(SLOTS)]}))
+            for role, tier in (("lab", "tier-2"), ("services", "tier-1"), ("control", "tier-0")):
+                with self.subTest(role=role):
+                    plan.write_text(json.dumps(plan_for_test(workers=False, tier=tier)))
+                    guests = [{"name": key, "vmId": 101 + i, "nodeName": SLOTS[i], "resourceType": "qemu",
+                               "template": False} for i, key in enumerate(VOTERS)]
+                    observation.write_text(json.dumps({
+                        "clusterName": CLUSTER, "observedAt": datetime.now(timezone.utc).isoformat(),
+                        "planSHA256": gate.sha(plan.read_bytes()), "proxmoxGuests": guests, "talosVotingMembers": VOTERS,
+                    }))
+                    args = ["--selection", str(publication), "--cluster-role", role, "--terraform-plan", str(plan),
+                            "--host-slots", str(hosts), "--observation", str(observation), "--max-observation-age", "60"]
+                    with redirect_stdout(io.StringIO()) as output:
+                        self.assertEqual(gate.main(args), 0, output.getvalue())
+                    result = json.loads(output.getvalue())
+                    self.assertEqual(result["clusterRole"], role)
+                    for phase in ("plan", "observation"):
+                        self.assertEqual(result[phase]["status"], "passed")
+                        self.assertEqual(result[phase]["minimumVotersAfterOneHostLoss"], 2)
 
 
 if __name__ == "__main__":

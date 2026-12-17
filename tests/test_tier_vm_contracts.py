@@ -1,8 +1,6 @@
 """Configuration must reach VM resources without typed boundaries dropping fields."""
 
-from pathlib import Path
-
-from tier_repo_test_support import TierRepositoryTestCase, UPSTREAM
+from tier_repo_test_support import TierRepositoryTestCase, UPSTREAM, template_guest_roots
 
 
 class VmConfigurationFlow(TierRepositoryTestCase):
@@ -17,7 +15,7 @@ class VmConfigurationFlow(TierRepositoryTestCase):
                 strip_string_quotes=True, with_comments=False))
 
         for base, prefix in ((UPSTREAM, ''), (self.root, 'verify-')):
-            checked = 0
+            checked = set()
             for tier in range(3):
                 owner = base / f'{prefix}tier-{tier}/terraform'
                 environment = load(owner / 'modules/environment_guests/variables.tf')
@@ -33,5 +31,5 @@ class VmConfigurationFlow(TierRepositoryTestCase):
                     self.assertEqual(root_schema, schema, main)
                     for name in fields + (('usb_devices',) if tier == 0 else ()):
                         self.assertEqual(modules['vms'][name], '${each.value.' + name + '}', (main, name))
-                    checked += 1
-            self.assertEqual(checked, 16)
+                    checked.add((tier, main.parent.name))
+            self.assertSetEqual(checked, template_guest_roots())

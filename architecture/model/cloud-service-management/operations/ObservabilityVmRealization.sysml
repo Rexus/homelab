@@ -8,6 +8,7 @@ package ObservabilityVmRealization {
     private import PlatformNetworkArchitecture::GuestNetworkSegment;
     private import PlatformProductArchitecture::LinuxGuestOperatingSystem;
     private import PlatformProductArchitecture::LinuxVirtualGuest;
+    private import PlatformProductArchitecture::TemplateDerivedLinuxGuest;
     private import PlatformProductArchitecture::LocalGuestDiskService;
     private import PlatformProductArchitecture::PreparedSdnGuestAttachment;
     private import PlatformProductArchitecture::ProxmoxVirtualization;
@@ -89,7 +90,7 @@ package ObservabilityVmRealization {
             tier-1/ansible/roles/observability_vm/defaults/main.yml and tasks/main.yml.
             Missing or wrong storage must not fall through to the OS root filesystem. */
     }
-    part def ObservabilityVm specializes LinuxVirtualGuest {
+    part def ObservabilityVm specializes TemplateDerivedLinuxGuest {
         part dataDisk : QualifiedObservabilityDataDisk;
         doc /* The VM root owns the selected Proxmox guest NIC, separate boot and data
             disks, and approved clone inputs. Source: tier-1/terraform/deployments/

@@ -17,8 +17,9 @@ The placement and procedure figures below describe the concrete lab VM, LXC and 
 
 [![Separate Linux VM and LXC and Lab KaaS deployment roots with their example networks](../../../architecture/generated/lab-environments/LabRuntimeProfiles.svg)](../../../architecture/generated/lab-environments/LabRuntimeProfiles.svg)
 
-**Design view:** *Tier 2 owns both roots and their original state. The Linux guest example attaches `lab-1` and
-`util-1` to the application network. The Talos root uses the separate Lab workload network. An
+**Design view:** *Tier 2 owns both roots and their original state. The Linux root connects
+`lab-1`, a full clone of an approved VM template, and `util-1`, an LXC container, to the
+application network. The Talos root uses the separate Lab workload network. An
 authorized Tier 0 operator handles provisioning. Qualify a dedicated Tier 2 attachment before
 provisioning untrusted direct guests.*
 In SkyView, open [HomelabLabEnvironmentSpecification.sysml](../../../architecture/model/application-services/lab-environments/HomelabLabEnvironmentSpecification.sysml)
@@ -224,7 +225,12 @@ They have independent roots and state. Deploy both only when both runtimes are r
 ### Step 2a: Linux VM/LXC labs
 
 This branch provisions `lab-1`/`util-1` from the [VM/LXC part of the runtime figure](#figure-workload-runtimes).
-Retain only the guests selected for this environment; application installation follows at Step 3.
+
+For `lab-1`, check the [approved source and independent boot disk](../../engineering/implementation-binding.md#other-service-owners)
+against the Tier 2 plan and the resulting VM. Keep the original creation record across
+template changes. Check the container's own image and storage separately.
+
+Retain only the guests selected for this environment. Install applications in Step 3.
 
 #### 1. Create local inputs
 
@@ -315,7 +321,12 @@ Run from **`<prefix>-tier-2/`**.
 
 ```bash
 bash scripts/kubernetes-cluster.sh plan
+bash scripts/kubernetes-cluster.sh export-plan
 ```
+
+Before apply, [check the saved topology](../stage-04-kubernetes/procedures/talos-terraform.md#review-saved-topology)
+with `--cluster-role lab`. Resolve any mismatch. Retain the protected export for the
+[membership check](../stage-04-kubernetes/procedures/talos-terraform.md#verify-and-hand-over) before handoff.
 
 Review node addresses, disks, template, network and placement. This is a dedicated saved-plan
 workflow, not Linux `deploy.sh`; it has no `--plan-only` or `--auto-approve` flag.

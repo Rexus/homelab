@@ -144,9 +144,33 @@ etcd recovery material and workload backups outside that cluster.
 
 ## Implementation
 
+[![Three tier-owned cluster roots provision VMs on the shared Proxmox provider](../../../../architecture/generated/platform/kubernetes/KubernetesClusterProvisioning.svg)](../../../../architecture/generated/platform/kubernetes/KubernetesClusterProvisioning.svg)
+
+**Who can change a cluster?** Each tier keeps its own state. The protected operator
+provisions the node VMs under Tier 0 infrastructure authority. The arrows show
+provisioning dependencies. Sharing hosts gives no access to another cluster.
+In SkyView, open [KubernetesProductArchitecture.sysml](../../../../architecture/model/platform-services/workload-execution/kubernetes/KubernetesProductArchitecture.sysml)
+and select **Kubernetes | Cluster provisioning**.
+
 Each tier owns `terraform/deployments/kubernetes/`, its Ansible inventory host keys
 and IP reservations, and `clusters/tierN/` manifests. Shared owns the stateless
 command and approved image/sizing references, never cluster resources or inventory.
+
+The [cluster scenario](../../../../architecture/model/platform-services/workload-execution/kubernetes/KubernetesUseCases.sysml)
+uses one [provisioning behavior](../../../../architecture/model/platform-services/workload-execution/kubernetes/KubernetesFunctionalArchitecture.sysml)
+with [three distinct targets](../../../../architecture/model/platform-services/workload-execution/kubernetes/KubernetesLogicalArchitecture.sysml).
+Each target has its own [API authority, control state and credentials](../../../../architecture/model/platform-services/workload-execution/kubernetes/KubernetesRequirements.sysml).
+The selected operator root controls both VM creation and Talos bootstrap. It can write machine
+configuration and export administrator credentials. Keep that root and its original backend under
+protected execution. The [delegated capacity path](../../../engineering/delegated-capacity.md)
+only accepts the Software Intake selections. Extending it to a cluster requires a separate
+review of writer permissions, state custody and permitted node changes.
+
+Use the [topology check](../../../engineering/implementation-binding.md#verify-the-selected-control-kaas-topology)
+on each tier's saved plan and current membership. The
+[cluster cases](../../../../architecture/model/platform-services/workload-execution/kubernetes/KubernetesVerificationCases.sysml)
+also require independent authority checks. Treat a plan match, a current membership match,
+an API probe, a host-loss result and the owner's acceptance as separate findings.
 
 The supplied roots support explicit node definitions and a `node-pool` label.
 They do not install an autoscaler, self-service controller, add-ons or applications.

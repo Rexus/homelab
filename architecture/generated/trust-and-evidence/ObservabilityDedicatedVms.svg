@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1510 920" role="img" aria-labelledby="title" data-view-id="dedicated-observability-vms">
 <title id="title">Dedicated observability VMs | Runtime and local state</title>
-<metadata>renderer=skyview-svg-12; source-sha256=1974c491aff07d6f5fe4af255287fce9370099cf82ee2ca3d9683430ec8846b5; view-sha256=f5439a2276776f394aebaebce69f1ca66f194d549af72d95726aa5d78967cdac</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=2e51d118e36bec571fcafd4c5261d8dd09369a3612dad074ec212c6f9ae9e407; view-sha256=f5439a2276776f394aebaebce69f1ca66f194d549af72d95726aa5d78967cdac</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

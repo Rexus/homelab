@@ -8,6 +8,7 @@ package GitLabDataBackupRealization {
     private import HomelabTrustAndEvidenceContracts::RecoveryMaterial;
     private import PlatformProductArchitecture::LinuxGuestOperatingSystem;
     private import PlatformProductArchitecture::LinuxVirtualGuest;
+    private import PlatformProductArchitecture::TemplateDerivedLinuxGuest;
     private import PlatformProductArchitecture::ProxmoxVirtualization;
     private import PlatformProductArchitecture::VirtualGuestDisk;
 
@@ -72,7 +73,7 @@ package GitLabDataBackupRealization {
         dependency 'Quiesces only this data component'
             from 'development-data-backup.service' to component;
     }
-    part def GitLabDataGuestBackup specializes LinuxVirtualGuest {
+    part def GitLabDataGuestBackup specializes TemplateDerivedLinuxGuest {
         part linux : BackupGuestOperatingSystem :>> LinuxVirtualGuest::linux;
         part 'scsi0 · live source disk' : VirtualGuestDisk :>> LinuxVirtualGuest::bootDisk;
         doc /* Selected Tier 1 Terraform guests use the independent application attachment

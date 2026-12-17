@@ -7,9 +7,10 @@ package PodmanRunnerVmRealization {
     private import PlatformBootIntegrity::VirtualTpm;
     private import PlatformNetworkArchitecture::GuestNetworkLink;
     private import PlatformNetworkArchitecture::GuestNetworkSegment;
-    private import PlatformProductArchitecture::ApprovedLinuxGuestTemplate;
+    private import PlatformProductArchitecture::LinuxScsiTemplate;
     private import PlatformProductArchitecture::LinuxGuestOperatingSystem;
     private import PlatformProductArchitecture::LinuxVirtualGuest;
+    private import PlatformProductArchitecture::TemplateDerivedLinuxGuest;
     private import PlatformProductArchitecture::LocalGuestDiskService;
     private import PlatformProductArchitecture::ProxmoxVirtualNic;
     private import PlatformProductArchitecture::ProxmoxVirtualization;
@@ -51,7 +52,7 @@ package PodmanRunnerVmRealization {
             may be installed here. Services, repository identity and job execution
             remain to be accepted separately. */
     }
-    part def GeneralPodmanRunnerVm specializes LinuxVirtualGuest {
+    part def GeneralPodmanRunnerVm specializes TemplateDerivedLinuxGuest {
         part virtualTpm[0..1] : VirtualTpm;
     }
     part def GeneralPodmanRunnerReference;
@@ -87,9 +88,10 @@ package PodmanRunnerVmRealization {
             PlatformProductArchitecture::virtualization;
         ref part <'HL-BUILD-PODMAN-DISK-PROVIDER'> 'Proxmox local guest disks' : LocalGuestDiskService =
             PlatformProductArchitecture::virtualization.'Local guest disks';
-        item <'HL-BUILD-PODMAN-TEMPLATE'> 'Approved Red Hat-family clone source' : ApprovedLinuxGuestTemplate;
+        item <'HL-BUILD-PODMAN-TEMPLATE'> 'Approved Red Hat-family clone source' : LinuxScsiTemplate;
 
         part <'HL-BUILD-PODMAN-VM'> 'runner-1' : GeneralPodmanRunnerVm {
+            ref item :>> sourceTemplate = 'General Podman runner reference'.'Approved Red Hat-family clone source';
             part <'HL-BUILD-PODMAN-OS'> 'Linux guest OS' : PodmanRunnerLinuxOs :>> LinuxVirtualGuest::linux {
                 part <'HL-BUILD-PODMAN-RUNNER'> 'GitLab Runner' : GeneralGitLabRunner :>> PodmanRunnerLinuxOs::runner {
                     port jobs : JobServiceEndpoint :>> GeneralGitLabRunner::jobs;

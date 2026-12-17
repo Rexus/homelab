@@ -25,8 +25,8 @@ def hashed(record):
     return sha256(encoded(record)).hexdigest()
 
 
-def readback(selected, report):
-    sample = dict(observedAt=seconds_ago(5), bindingSHA256=hashed(selected),
+def readback(selected, report, *, age=5):
+    sample = dict(observedAt=seconds_ago(age), bindingSHA256=hashed(selected),
                   inventoryComplete=True, hosts=deepcopy(selected["hosts"]), startEventIdentity="fault-1")
     if not report:
         for host in sample["hosts"]:
@@ -220,6 +220,21 @@ class Capacity(unittest.TestCase):
         self.file("receipt", dict(self.report, appliedAt=seconds_ago(1)))
         with self.assertRaises(gate.Rejected):
             self.observe()
+
+    def test_receipt_must_still_match_each_selected_template_and_boot_policy(self):
+        guest = self.report["members"][-1]["guest"]
+        firmware = guest["firmware"]
+        for obj, change in (
+                (guest, {"revision": "successor"}), (guest, {"templateVmid": 9102}),
+                (guest, {"templateNode": "node-b"}), (guest, {"templateTitle": "other"}),
+                (guest, {"agentEnabled": False}), (guest, {"secureBoot": 1}),
+                (firmware, {"bios": "seabios"}), (firmware, {"machine": "other"}),
+                (firmware, {"scsiHardware": "other"}), (firmware, {"tpm": None}),
+                (firmware["tpm"], {"version": "v1.2"}), (firmware["efi"], {"preEnrolledKeys": False})):
+            with self.subTest(change=change), patch.dict(obj, change):
+                self.file("receipt", self.report)
+                with self.assertRaises(gate.Rejected):
+                    self.observe()
 
     def test_single_worker_loses_publication_and_must_regain_recoverability(self):
         self.select("intake")

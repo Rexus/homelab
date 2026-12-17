@@ -50,6 +50,7 @@ One exercise can supply evidence for both. Keep the two conclusions separate.
 | [Foundation](../../architecture/model/cloud-service-management/foundation/FoundationVerificationCases.sysml) | `HL-VC-FOUNDATION` checks the preconditions for handing over to Stage 1. | `HL-VAL-FOUNDATION` asks whether the administrator can regain control without the failed execution path. |
 | [Bootstrap](../../architecture/model/cloud-service-management/bootstrap/BootstrapVerificationCases.sysml) | `HL-VC-BOOTSTRAP-ACCESS` checks the selected execution host and acquisition route. | Supply the results to `HL-VAL-FOUNDATION` for the same recovery walkthrough. |
 | [Guest provisioning](../../architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml) | Check [guest handoff](#platform-guest-handoff) and [disk independence](#reusable-vm-templates) separately. | `HL-VAL-PLATFORM` asks whether a service owner can use new capacity while existing services and authority boundaries survive a baseline change. |
+| [Kubernetes](../../architecture/model/platform-services/workload-execution/kubernetes/KubernetesVerificationCases.sysml) | Apply `HL-VC-K8S-AUTHORITY` to Lab, Services and Control separately. | For `HL-VAL-K8S`, can each operator use the accepted API, correct a refused change and recover access without taking another tier's authority? Walk through Control recovery with Lab unavailable. |
 | [Protected capacity](../../architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml) | `HL-VC-PLATFORM-VM-PROTECTION` checks [group membership and placement](#vm-and-host-loss). | `HL-VAL-PROTECTED-CAPACITY` asks whether the owner and operator can identify the surviving service, choose a safe recovery action and tell when protection returns. |
 | [Software Intake](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeVerificationCases.sysml) | `HL-VC-INTAKE-HIT` checks one eligible repeated request. | `HL-VAL-INTAKE` asks whether reuse helps the operator's actual workload on the constrained link. |
 
@@ -81,11 +82,13 @@ does not restate requirement text or maintain a separate trace inventory.
 | Tier recovery | [Recovery requirements](../../architecture/model/resilience/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml), `HL-VC-TIER0-RECOVERY` and `HL-VC-TIER1-RECOVERY` | Not executed; commissioned subjects, independent inputs and accepted recovery procedures remain unqualified |
 | Control write durability, `HL-REQ-CONTROL-WRITES` | [Recovery requirements](../../architecture/model/resilience/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml), `HL-VC-CONTROL-WRITES` | Not executed; complete dataset/success-boundary coverage, durable flushes and safe promotion/fencing remain unqualified |
 | Independent receipt for audit-required Control writes, `HL-REQ-CONTROL-AUDIT-RECEIPT` | [Recovery requirements](../../architecture/model/resilience/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml), `HL-VC-CONTROL-AUDIT-RECEIPT` | Planned; observe the durable state, corresponding independent logging receipt and subsequent client success across host loss, retries and recovery |
+| Cluster authority, `HL-REQ-K8S-AUTHORITY` | [Kubernetes requirements](../../architecture/model/platform-services/workload-execution/kubernetes/KubernetesRequirements.sysml) | [Lab, Services and Control](../../architecture/model/platform-services/workload-execution/kubernetes/KubernetesVerificationCases.sysml) | [Isolated plan and observation cases](../../tests/test_control_plan.py) check each role's [topology and bootstrap target](implementation-binding.md#verify-the-selected-control-kaas-topology). Credentials, state isolation, API access and recovery need separate site checks. |
 | KaaS host loss, `HL-REQ-KAAS-HOST-LOSS` | [Recovery requirements](../../architecture/model/resilience/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml), `HL-VC-KAAS-HOST-LOSS` | Not executed; placement, endpoints, surviving capacity and numeric timing acceptance remain open |
 | Control/Lab independence, `HL-REQ-CONTROL-LAB-INDEPENDENCE` | [Recovery requirements](../../architecture/model/resilience/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml), `HL-VC-CONTROL-LAB-LOSS` | Not executed; commissioned Control probes and independent startup/recovery inputs remain unqualified |
 | Foundation handoff, `HL-REQ-FOUNDATION-HANDOFF` | [Foundation requirements](../../architecture/model/cloud-service-management/foundation/FoundationRequirements.sysml) | [HL-VC-FOUNDATION](../../architecture/model/cloud-service-management/foundation/FoundationVerificationCases.sysml) | [Synthetic decisions](#foundation-handoff) exercise readiness logic. Independent recovery and site handoff remain open. |
 | Bootstrap access, `HL-REQ-BOOTSTRAP-ACCESS` | [Bootstrap requirements](../../architecture/model/cloud-service-management/bootstrap/BootstrapRequirements.sysml) | [HL-VC-BOOTSTRAP-ACCESS](../../architecture/model/cloud-service-management/bootstrap/BootstrapVerificationCases.sysml) | The [handoff fixture](#foundation-handoff) checks route selection. Actual host access and recovery remain open. |
 | Guest handoff, `HL-REQ-PLATFORM-GUEST-HANDOFF` | [Platform requirements](../../architecture/model/cloud-infrastructure/shared-platform/PlatformRequirements.sysml) | [HL-VC-PLATFORM-GUEST-HANDOFF](../../architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml) | [Synthetic findings](#platform-guest-handoff) exercise release and refusal. Provider observations and enforced handoff remain open. |
+| Delegated provisioning, `HL-REQ-PLATFORM-DELEGATION` | [Platform requirements](../../architecture/model/cloud-infrastructure/shared-platform/PlatformRequirements.sysml) | [HL-VC-PLATFORM-DELEGATION](../../architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml) | [Generated writer and handoff](#from-a-request-to-service-checks) cover both selected roots. Authenticating the requester, preventing bypass and enforcing exclusive provider writes remain site work. |
 | Independent guest disks, `HL-REQ-INDEPENDENT-CLONE` | [Platform requirements](../../architecture/model/cloud-infrastructure/shared-platform/PlatformRequirements.sysml) | [HL-VC-INDEPENDENT-CLONE](../../architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml) | Check [each selected guest](#reusable-vm-templates). Disk backing and independence at the site remain open. |
 | Reusable VM templates, `HL-REQ-REUSABLE-TEMPLATES` | [System specification](../../architecture/model/HomelabSystemSpecification.sysml) | [HL-VC-REUSABLE-TEMPLATES](../../architecture/model/cloud-service-management/change-management/HomelabChangeVerification.sysml) | [Cross-tier checks](#reusable-vm-templates) cover separate steps. Site approval, observed reuse and benefits remain open. |
 | Avoid repeated downloads, `HL-REQ-INTAKE-REUSE` | [Intake requirements](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeRequirements.sysml) | [HL-VC-INTAKE-HIT](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeVerificationCases.sysml) | [Isolated Squid check](../../tests/test_tier_cache_policy.py) passed for eligible HTTP variants on one member. Site savings remain unmeasured. |
@@ -107,7 +110,8 @@ define when the operator must withhold Stage 1.
 Apply the [operator checklist](../deployment/foundation/README.md#foundation-ready) for the
 selected execution host and acquisition route. Record findings with the current installation
 and source revision. The [native fixture](../../tests/fixtures/FoundationHandoffProbe.sysml)
-checks two successful routes and ten refusals. It supplies synthetic findings. The operator
+checks two successful routes and thirteen refusals. These include an empty revision, a
+different revision at the same VMID and a withdrawn approval. The operator
 still verifies the revision behind the VMID, both restores and each prerequisite at the site.
 The model does not authorize or run a deployment.
 
@@ -169,6 +173,27 @@ For a mismatch after creation, check that the writer preserves the result for re
 and withholds configuration. The probe tests the predicates in isolation. It leaves enforcement,
 service readiness and the [owner's assessment](#stakeholder-validation) open.
 
+#### From a request to service checks
+
+Run the [integrated regression](../../tests/test_delegated_capacity_handoff.py) in a Linux
+test environment with the [publication job's dependencies](../../.github/workflows/skyview-publication.yml).
+
+```bash
+PYTHONPATH=tests python3 -m unittest -v test_delegated_capacity_handoff
+```
+
+For each generated tier, follow the same request through the Tier 0 writer and the owning
+tier's configuration wrapper. The test uses command doubles for infrastructure and Ansible.
+The selection, plan comparison, applied receipt, handoff and service decisions use the
+repository's implementation. Check the cache pair together and the publication worker alone.
+
+| Boundary | Required outcome |
+| --- | --- |
+| Before apply | A linked or unknown copy and a withdrawn approval must stop the write. A requalified successor can support a new full clone. |
+| After apply | Use the resulting receipt and separate synthetic provider and guest samples. Reject the wrong change, backing disk, agent state or configuration target. Even matching receipt and observation revisions must agree with the approved profile. |
+| Correction | Keep state and the original receipt intact. Fresh matching evidence releases only the intended play. Confirm exactly one simulated apply. A later source change cannot relabel a retained guest. |
+| Service check | Withhold cache service or protection on failed cold retrieval or lost host separation. Withhold fresh publication on stale output. Guest release alone proves none of these outcomes. |
+
 ### Reusable VM templates
 
 For `HL-VC-INDEPENDENT-CLONE`, follow the same request through the capacity writer and
@@ -176,7 +201,9 @@ For `HL-VC-INDEPENDENT-CLONE`, follow the same request through the capacity writ
 With an authorized request and unknown copy mode, expect no provider write and no new
 committed revision. If inspection fails after creation, retain the actual state for
 reconciliation and withhold the guest from the consumer. Compare the writer's recorded
-outcome with the guest and disk observations. This integration check remains open.
+outcome with the guest and disk observations. The [integrated regression](#from-a-request-to-service-checks)
+covers this decision with synthetic observations. Actual backing chains, restart without the
+original source and retained data after replacement remain open.
 
 Follow the [managed Linux profile](implementation-binding.md#reusable-vm-templates) from Tier 0
 through Shared to new Tier 1 and Tier 2 guests. The [publication](../../tests/test_tier_template_publication.py),

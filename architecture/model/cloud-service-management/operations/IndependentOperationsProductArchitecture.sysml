@@ -1,7 +1,8 @@
 package IndependentOperationsProductArchitecture {
-    private import PlatformProductArchitecture::ApprovedLinuxGuestTemplate;
+    private import PlatformProductArchitecture::LinuxScsiTemplate;
     private import PlatformProductArchitecture::LinuxGuestOperatingSystem;
     private import PlatformProductArchitecture::LinuxVirtualGuest;
+    private import PlatformProductArchitecture::TemplateDerivedLinuxGuest;
     private import PlatformProductArchitecture::LocalGuestDiskService;
     private import PlatformProductArchitecture::ProxmoxHostRuntime;
     private import PlatformProductArchitecture::ProxmoxVirtualNic;
@@ -49,7 +50,7 @@ package IndependentOperationsProductArchitecture {
     part def ProtectedLogGuestOs specializes LinuxGuestOperatingSystem {
         part receiver : SyslogNgReceiver;
     }
-    part def ProtectedLogReceiverVm specializes LinuxVirtualGuest,
+    part def ProtectedLogReceiverVm specializes TemplateDerivedLinuxGuest,
         HomelabTrustAndEvidenceContracts::IndependentOperationsVmExecution {
         part linux : ProtectedLogGuestOs :>> LinuxVirtualGuest::linux;
         part recordsDisk : ProtectedLogDataDisk;
@@ -170,7 +171,7 @@ package IndependentOperationsProductArchitecture {
             and from protected logging receivers. Qualify runtime placement and recoverability. */
     }
 
-    part def ManagedMonitoringVm specializes IndependentMonitoringDeployment, LinuxVirtualGuest,
+    part def ManagedMonitoringVm specializes IndependentMonitoringDeployment, TemplateDerivedLinuxGuest,
         HomelabTrustAndEvidenceContracts::IndependentOperationsVmExecution {
         part linux : IndependentMonitoringOs :>> LinuxVirtualGuest::linux;
         ref part host[0..1] : ProxmoxHostRuntime;
@@ -198,6 +199,7 @@ package IndependentOperationsProductArchitecture {
             variant part existing : AcceptedExistingMonitoringHost;
         }
         ref part <'HL-OPS-MONITOR-VM'> 'mon-1'[0..1] : ManagedMonitoringVm subsets placement {
+            ref item :>> sourceTemplate = 'Independent monitoring placement reference'.'Approved RedHat-family clone source';
             part <'HL-OPS-MONITOR-OS'> 'RedHat-family guest OS' : IndependentMonitoringOs
                 :>> ManagedMonitoringVm::linux {
                 part <'HL-OPS-MONITOR-NETDATA'> 'Native Netdata parent' : NetdataMonitoringProcess
@@ -223,7 +225,7 @@ package IndependentOperationsProductArchitecture {
             PlatformProductArchitecture::virtualization;
         ref part <'HL-OPS-MONITOR-STORAGE'> 'Proxmox local guest disks' : LocalGuestDiskService =
             PlatformProductArchitecture::virtualization.'Local guest disks';
-        item <'HL-OPS-MONITOR-TEMPLATE'> 'Approved RedHat-family clone source' : ApprovedLinuxGuestTemplate;
+        item <'HL-OPS-MONITOR-TEMPLATE'> 'Approved RedHat-family clone source' : LinuxScsiTemplate;
 
         dependency <'HL-OPS-MONITOR-MGMT-ADMISSION'> 'Uses management'
             from 'mon-1'::'VirtIO NIC' to 'Management guest attachment';
@@ -262,6 +264,7 @@ package IndependentOperationsProductArchitecture {
             : HomelabTrustAndEvidenceContracts::IndependentOperationsVmExecution =
                 HomelabLogicalArchitecture::context.homelab.'Operations and recovery'.'Protected logging'.execution;
         part <'HL-OPS-LOG-VM'> 'log-1' : ProtectedLogReceiverVm {
+            ref item :>> sourceTemplate = 'Protected logging reference path'.'Approved EL10 clone source';
             part <'HL-OPS-LOG-OS'> 'EL10 guest OS' : ProtectedLogGuestOs :>> ProtectedLogReceiverVm::linux {
                 part <'HL-OPS-LOG-SYSLOG-NG'> 'syslog-ng' : SyslogNgReceiver :>> ProtectedLogGuestOs::receiver;
             }
@@ -275,11 +278,12 @@ package IndependentOperationsProductArchitecture {
                 separate 100 GiB data disk. These example sizes and identity are not site inventory. */
         }
         part <'HL-OPS-LOG-OPTIONAL-VM'> 'log-2 / optional'[0..1] : ProtectedLogReceiverVm {
+            ref item :>> sourceTemplate = 'Protected logging reference path'.'Approved EL10 clone source';
             doc /* The commented Terraform/Ansible example adds VMID 502 with its own local disks
                 and same management network and receiver recipe. Choose a separate physical host
                 and verify independence. Neither routing nor replication is installed by this. */
         }
-        item <'HL-OPS-LOG-TEMPLATE'> 'Approved EL10 clone source' : ApprovedLinuxGuestTemplate;
+        item <'HL-OPS-LOG-TEMPLATE'> 'Approved EL10 clone source' : LinuxScsiTemplate;
         ref part <'HL-OPS-LOG-NETWORK'> 'Management guest attachment' : GuestNetworkSegment =
             PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Host management' {
             port guests : GuestNetworkLink :>> GuestNetworkSegment::guests;

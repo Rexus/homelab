@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1510 949" role="img" aria-labelledby="title" data-view-id="gitlab-data-filesystem-backup">
 <title id="title">GitLab data VMs | Cold component copies to NAS</title>
-<metadata>renderer=skyview-svg-12; source-sha256=59316053f63f9ee6f79a24ce124457f71de74312cc7d6ebdc075a09ec984ab8c; view-sha256=d6f56a11694eec87ae1b6fec2e6e9180cb0bf2d2f1349def36a3360db07097ca</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=0b1fa360ab483abae4e84a46bc98bf0840808e35e752a0d64763d7106b8192f0; view-sha256=d6f56a11694eec87ae1b6fec2e6e9180cb0bf2d2f1349def36a3360db07097ca</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

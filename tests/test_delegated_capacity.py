@@ -26,7 +26,24 @@ def store(path, value):
 
 
 @unittest.skipUnless(os.name == "posix", "Protected writer requires Linux")
-class Delegation(TierRepositoryTestCase):
+class DelegatedCapacityCase(TierRepositoryTestCase):
+    def qualify(self, image_sha, plan_sha):
+        source = self.plan["variables"]["proxmox_template_catalog"]["value"]["9101"]
+        baseline.publish(self.registry, {"linux": dict(source, vm_id=9101, sha256=image_sha)},
+                         plan_sha, endpoint=self.endpoint)
+        candidate = baseline.read_registry(self.registry)["candidates"]["linux"]
+        now = datetime.now(timezone.utc)
+        evidence = dict(candidate, profileRevision="profile-1", observedAt=now.isoformat(),
+                        approvedAt=now.isoformat(), expiresAt=(now + timedelta(hours=1)).isoformat(),
+                        approvedBy="fixture", changeId="qualify-" + image_sha[:8],
+                        observedImageSHA256=candidate["imageSHA256"], cloneVmid=8158, rollback="restore",
+                        checks={k: True for k in baseline.QUALIFICATION_CHECKS})
+        return baseline.qualify(self.registry, "linux", evidence)["revision"]
+
+    def replace_template(self, revision, image_sha, plan_sha):
+        baseline.withdraw(self.registry, "linux", revision)
+        return self.qualify(image_sha, plan_sha)
+
     def prepare(self, setup="cache"):
         tier = "tier-2" if setup == "cache" else "tier-1"
         self.generate("--repo", "shared", "--repo", "tier-0", "--repo", tier)
@@ -44,23 +61,15 @@ class Delegation(TierRepositoryTestCase):
         self.binding = self.private / "selection.json"
         self.plan = plan_for(self.selection)
         variables = self.plan["variables"]
-        endpoint = "https://provider.invalid"
-        credentials = dict(PROXMOX_API_URL=endpoint, PROXMOX_API_TOKEN_ID="writer!fixture",
+        self.endpoint = "https://provider.invalid"
+        credentials = dict(PROXMOX_API_URL=self.endpoint, PROXMOX_API_TOKEN_ID="writer!fixture",
                            PROXMOX_API_TOKEN_SECRET="private-fixture")
         variables.update({k.lower(): {"value": value} for k, value in credentials.items()})
         keys = ["test-public-key"]
         variables.update(ssh_public_keys={"value": keys}, ssh_public_key_files={"value": []})
-        source = variables["proxmox_template_catalog"]["value"]["9101"]
-        baseline.publish(self.registry, {"linux": dict(source, vm_id=9101, sha256="d" * 64)},
-                         "e" * 64, endpoint=endpoint)
-        candidate = baseline.read_registry(self.registry)["candidates"]["linux"]
+        self.revision = self.qualify("d" * 64, "e" * 64)
         now = datetime.now(timezone.utc)
         expiry = (now + timedelta(hours=1)).isoformat()
-        evidence = dict(candidate, profileRevision="profile-1", observedAt=now.isoformat(),
-                        approvedAt=now.isoformat(), expiresAt=expiry, approvedBy="fixture", changeId="qualify",
-                        observedImageSHA256=candidate["imageSHA256"], cloneVmid=8158, rollback="restore",
-                        checks={k: True for k in baseline.QUALIFICATION_CHECKS})
-        self.revision = baseline.qualify(self.registry, "linux", evidence)["revision"]
         self.selection["guestProfiles"]["linux"]["revision"] = self.revision
         store(self.binding, self.selection)
         self.tools = self.parent / "commands"
@@ -115,7 +124,7 @@ if command == "apply":
         quota = dict(cores=8, members=2, memoryMiB=8192, diskGiB=560)
         self.policy = dict(project="project-a", setup=setup, environment="prod", requesters=["operator"],
                            securityProfileRevision="profile-1", configurationRevision=snapshot["configurationRevision"],
-                           executionIdentity=pwd.getpwuid(os.geteuid()).pw_name, quota=quota, providerUrl=endpoint,
+                           executionIdentity=pwd.getpwuid(os.geteuid()).pw_name, quota=quota, providerUrl=self.endpoint,
                            providerTokenId=credentials["PROXMOX_API_TOKEN_ID"], datastores=["local"],
                            attachments=[{"bridge": "vmbr0", "vlanId": 22}])
         self.decision = dict(validFrom=now.isoformat(), expiresAt=expiry, authenticatedRequester="operator",
@@ -129,6 +138,16 @@ if command == "apply":
                              requestSHA256=sha256(self.raw).hexdigest())
         store(self.scope / "decision.json", self.decision)
         self.run_dir = self.scope / "runs" / self.decision["requestSHA256"]
+
+    def reauthorize(self, change_id, revision):
+        self.selection["guestRequest"]["changeId"] = self.request["changeId"] = change_id
+        self.selection["guestProfiles"]["linux"]["revision"] = revision
+        for member in self.request["members"].values():
+            member["baseline"] = revision
+        store(self.binding, self.selection)
+        self.request.update(self.invoke("snapshot"))
+        self.policy["configurationRevision"] = self.request["configurationRevision"]
+        self.authorize()
 
     def invoke(self, action, *, accepted=True, raw=None):
         store(self.tools / "show.json", self.plan)
@@ -145,6 +164,8 @@ if command == "apply":
                                        "requestSHA256": self.decision["requestSHA256"]})
         return payload
 
+
+class Delegation(DelegatedCapacityCase):
     def test_two_cache_slots_one_write_no_replay(self):
         self.prepare()
         self.invoke("plan")
@@ -166,17 +187,9 @@ if command == "apply":
         self.invoke("snapshot", accepted=False)
         state.write_text("fixture")
         baseline.withdraw(self.registry, "linux", self.revision)
-        self.selection["guestRequest"]["changeId"] = self.request["changeId"] = "denied-new-clone"
-        store(self.binding, self.selection)
-        self.request.update(self.invoke("snapshot"))
-        self.policy["configurationRevision"] = self.request["configurationRevision"]
-        self.authorize()
+        self.reauthorize("denied-new-clone", self.revision)
         self.invoke("plan", accepted=False)
-        self.selection["guestRequest"]["changeId"] = self.request["changeId"] = "retained-change"
-        store(self.binding, self.selection)
-        self.request.update(self.invoke("snapshot"))
-        self.policy["configurationRevision"] = self.request["configurationRevision"]
-        self.authorize()
+        self.reauthorize("retained-change", self.revision)
         change = self.plan["resource_changes"][0]["change"]
         change.update(actions=["update"], before=deepcopy(change["after"]))
         change["before"]["cpu"][0]["cores"] = 2

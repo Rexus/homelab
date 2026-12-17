@@ -199,6 +199,7 @@ NAMES = {"system-context": "HomelabSystemContext.svg", "system-overall": "Homela
          "offsite-recovery-path": "resilience/OffsiteRecoveryPath.svg",
          "keycloak-files-recovery": "control-services/KeycloakFilesRecovery.svg",
          "netbox-paired-recovery": "control-services/NetBoxPairedRecovery.svg",
+         "kubernetes-cluster-provisioning": "platform/kubernetes/KubernetesClusterProvisioning.svg",
          "control-basic-platform": "platform/kubernetes/ControlBasicPlatform.svg",
          "control-talos-vm-realization": "platform/kubernetes/ControlKaasTalosVmRealization.svg",
          "control-application-reference": "control-services/ControlApplicationReference.svg",
@@ -420,6 +421,8 @@ VIEW_INPUTS = {"system-context": (RENDER_SOURCE, CONFIG), "system-overall": (REN
                    HERE / "RecoveryAccessArchitecture.views.json"),
                "complete-host-loss-recovery": (MODEL_ROOT / "resilience/RecoveryAccessArchitecture.sysml",
                    HERE / "RecoveryAccessArchitecture.views.json"),
+               "kubernetes-cluster-provisioning": (KUBERNETES_ROOT / "KubernetesProductArchitecture.sysml",
+                   HERE / "KubernetesProductArchitecture.views.json"),
                "control-basic-platform": (KUBERNETES_ROOT / "ControlPlatformProductArchitecture.sysml",
                    HERE / "ControlPlatformProductArchitecture.views.json"),
                "control-talos-vm-realization": (KUBERNETES_ROOT / "ControlKaasTalosReference.sysml",
@@ -779,8 +782,8 @@ NATIVE_PROBES = {
         "Independent synthetic deadlines, incomplete evidence and retained misses. Site SLA targets remain open.",
     ),
     "foundationHandoffAssessment": (
-        "FoundationHandoffProbe", 12,
-        "Synthetic connected and offline handoffs, template selection and recovery refusals. Site findings remain open.",
+        "FoundationHandoffProbe", 15,
+        "Synthetic connected and offline handoffs, VMID and active revision checks and recovery refusals. Site findings remain open.",
     ),
     "platformLifecycleAssessment": (
         "PlatformLifecycleProbe", 24,

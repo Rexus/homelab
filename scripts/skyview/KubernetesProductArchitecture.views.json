@@ -1,0 +1,67 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "kubernetes-cluster-provisioning",
+      "title": "Kubernetes | Cluster provisioning",
+      "owner": ".",
+      "subject": "HL-K8S-PROVISIONING",
+      "presentation": true,
+      "width": 1110,
+      "height": 702,
+      "compartments": { "documentation": "hide", "attributes": "hide", "ports": "hide" },
+      "nodes": [
+        { "element": "HL-K8S-LAB-SERVICE", "x": 26, "y": 56, "width": 204, "height": 146,
+          "labels": [
+            { "text": "Tier 2", "x": 16, "y": 89, "size": 16 },
+            { "text": "Independent API", "x": 16, "y": 116, "size": 16 }
+          ] },
+        { "element": "HL-K8S-LAB-ROOT", "x": 420, "y": 56, "width": 258, "height": 146,
+          "labels": [
+            { "text": "Tier 2 Terraform state", "x": 16, "y": 89, "size": 16 },
+            { "text": "VMs and Talos bootstrap", "x": 16, "y": 116, "size": 16 }
+          ] },
+        { "element": "HL-K8S-SERVICES-SERVICE", "x": 26, "y": 278, "width": 204, "height": 146,
+          "labels": [
+            { "text": "Tier 1", "x": 16, "y": 89, "size": 16 },
+            { "text": "Independent API", "x": 16, "y": 116, "size": 16 }
+          ] },
+        { "element": "HL-K8S-SERVICES-ROOT", "x": 420, "y": 278, "width": 258, "height": 146,
+          "labels": [
+            { "text": "Tier 1 Terraform state", "x": 16, "y": 89, "size": 16 },
+            { "text": "VMs and Talos bootstrap", "x": 16, "y": 116, "size": 16 }
+          ] },
+        { "element": "HL-K8S-CONTROL-SERVICE", "x": 26, "y": 500, "width": 204, "height": 146,
+          "labels": [
+            { "text": "Tier 0", "x": 16, "y": 89, "size": 16 },
+            { "text": "Independent API", "x": 16, "y": 116, "size": 16 }
+          ] },
+        { "element": "HL-K8S-CONTROL-ROOT", "x": 420, "y": 500, "width": 258, "height": 146,
+          "labels": [
+            { "text": "Tier 0 Terraform state", "x": 16, "y": 89, "size": 16 },
+            { "text": "VMs and Talos bootstrap", "x": 16, "y": 116, "size": 16 }
+          ] },
+        { "element": "HL-K8S-EXECUTION", "x": 858, "y": 56, "width": 226, "height": 590,
+          "labels": [
+            { "text": "Tier 0 hosting", "x": 16, "y": 92, "size": 16 },
+            { "text": "Shared physical hosts", "x": 16, "y": 332, "size": 16 },
+            { "text": "Separate VM groups", "x": 16, "y": 358, "size": 16 }
+          ] }
+      ],
+      "edges": [
+        { "element": "HL-K8S-LAB-SETUP", "from": "HL-K8S-LAB-SERVICE", "to": "HL-K8S-LAB-ROOT",
+          "points": [[230,129],[420,129]], "label": [325,112] },
+        { "element": "HL-K8S-LAB-VM", "from": "HL-K8S-LAB-ROOT", "to": "HL-K8S-EXECUTION",
+          "points": [[678,129],[858,129]], "label": [768,112] },
+        { "element": "HL-K8S-SERVICES-SETUP", "from": "HL-K8S-SERVICES-SERVICE", "to": "HL-K8S-SERVICES-ROOT",
+          "points": [[230,351],[420,351]], "label": [325,334] },
+        { "element": "HL-K8S-SERVICES-VM", "from": "HL-K8S-SERVICES-ROOT", "to": "HL-K8S-EXECUTION",
+          "points": [[678,351],[858,351]], "label": [768,334] },
+        { "element": "HL-K8S-CONTROL-SETUP", "from": "HL-K8S-CONTROL-SERVICE", "to": "HL-K8S-CONTROL-ROOT",
+          "points": [[230,573],[420,573]], "label": [325,556] },
+        { "element": "HL-K8S-CONTROL-VM", "from": "HL-K8S-CONTROL-ROOT", "to": "HL-K8S-EXECUTION",
+          "points": [[678,573],[858,573]], "label": [768,556] }
+      ]
+    }
+  ]
+}

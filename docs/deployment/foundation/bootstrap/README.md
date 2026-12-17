@@ -5,9 +5,10 @@ working repositories, stages approved artifacts, trusts the Proxmox API and owns
 the initial local inputs/state. It is not a CI runner and needs no hosted GitLab,
 FreeIPA, Vault or Kubernetes.
 
-Use a protected existing Linux host or the reference `boot-1` VM. An existing host starts at
-**Step 3** and skips Proxmox VM creation/login checks. Proxmox API trust is needed later
-because this repository provisions Proxmox resources, not because bootstrap requires that hypervisor.
+Use a protected existing Linux host or the reference `boot-1` VM. On an existing host,
+verify the execution account, SSH host identity, independent console access, DNS and time.
+Start at [Step 2](#step-2-verify-sudo-access) and use that host and account wherever the
+guide says `boot-1` and `automation`. Both paths require verified Proxmox API access.
 
 <a id="figure-1-bootstrap-execution-host"></a>
 <a id="reference-bootstrap-execution-host"></a>
@@ -74,8 +75,9 @@ then verify sudo and prepare its workspace below.
 1. In the Proxmox GUI, select the tested Linux template, then **Clone > Full Clone**.
    A full clone removes the template/base-disk dependency; do not use a linked clone
    for this recovery execution host.
-   Record the approved image revision and digest, source node, VMID and disk, and the
-   completed clone task. Check the resulting `scsi0` identity and backing chain on the
+   Record the original manual approval, protected profile, image revision and digest,
+   source node, VMID and disk, and the completed clone task. Check the resulting
+   `scsi0` identity and backing chain on the
    selected storage. Stop if the disk still depends on the source or its independence is unverified.
 2. Enter the settings below; configure the clone's **Cloud-Init** before starting it.
 3. Start the clone. Verify its SSH host key through the console, then log in as
@@ -139,7 +141,8 @@ temporary acquisition path is not permission for unrestricted Tier 0 Internet ac
 
 ## Step 2: Verify sudo access
 
-Run on **`boot-1`** as `automation`; this checks sudo without a cached password or an interactive prompt:
+Run on the selected execution host as its execution account. Check sudo without
+a cached password or an interactive prompt.
 
 ```bash
 sudo -k -n true
@@ -159,6 +162,12 @@ Do not run the whole deployment as root or store a sudo password in Git.
 <a id="prepare-bootstrap-storage"></a>
 
 ## Step 3: Prepare workspace storage
+
+**Existing Linux host.** Retain its storage layout. Verify the intended filesystem
+with `findmnt -T /srv/tier0` before writing. Check the execution account has private,
+writable `src`, `artifacts`, `offline` and `tmp/proxmox-upload` directories there,
+adequate free space and an independent restore path. Resolve missing prerequisites with
+the host owner. Skip disk and home changes and [select acquisition in Step 5](#step-5-select-tool-acquisition).
 
 **Run on `boot-1` as `automation`.** Choose **3a** or **3b** below; both rejoin at Step 4.
 
@@ -584,11 +593,13 @@ selection is valid only after that shared datastore exists.
 
 ## Step 19: Protect the recovery set
 
-Back up every required bootstrap disk and the selected [recovery set](../../../operations/06-resilience/backups/recovery-set.md)
-independently of this host/storage, including ignored inputs, inventories, `.env.local`, original state when present
-and required recovery material. Follow [backup planning](../../../operations/06-resilience/backups/virtual-machines.md)
-and test [bootstrap recovery](../../../operations/06-resilience/recovery/bootstrap.md) before relying on this host.
-Keep protecting newer state after later operations; Git ignore rules are not access control or backup.
+Keep the selected [recovery set](../../../operations/06-resilience/backups/recovery-set.md)
+independent of this host and storage. Include ignored inputs, inventories, `.env.local`,
+original state when present and required recovery material. On the VM path, include
+[every required disk](../../../operations/06-resilience/backups/virtual-machines.md).
+Test [bootstrap recovery](../../../operations/06-resilience/recovery/bootstrap.md) before
+relying on this host. After publication or delegation starts, protect the latest
+`.terraform/protection/` history alongside each tier's state.
 
 **Ready:** operator SSH/console, usable outbound SSH key/agent, tools, artifacts,
 verified API trust, scoped credentials, configured Shared profile and independent recovery.

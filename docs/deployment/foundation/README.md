@@ -18,8 +18,8 @@ and select **Foundation ready for IaC | Execution and recovery**.
 
 The [bootstrap host](bootstrap/README.md) can be `boot-1` on the
 [management network](../../../tier-0/terraform/common.tfvars.example) or an approved Linux
-host with a verified route to the same API. The first manual template makes bootstrap
-possible. Tier 0 manages [catalog publication](../../../tier-0/terraform/deployments/templates/main.tf)
+host with a verified route to the same API. Only the `boot-1` path needs the first manual
+template. Tier 0 manages [catalog publication](../../../tier-0/terraform/deployments/templates/main.tf)
 later. Preparation assumes an independent recovery destination and installs no backup service.
 
 For planned teardown and a new installation, use [resource retirement](../../operations/01-hosting/provisioning.md).
@@ -27,7 +27,7 @@ For an existing environment lost to failure, use [backup recovery](../../operati
 
 **Start on:** an independent privileged workstation with physical/console recovery access.
 **Working repository:** `<prefix>-tier-0` after generation (source: `tier-0/`).
-**Continue on:** `boot-1`, then the generated `<prefix>-tier-0` repository.
+**Continue on:** the selected execution host, then the generated `<prefix>-tier-0` repository.
 **Design:** [hosting](../../reference/capabilities/04-hosting/README.md) and
 [network boundaries](../../reference/capabilities/05-networking/README.md).
 
@@ -88,6 +88,10 @@ do not rebuild the same rules.
 
 ## Step 2: Create the first Linux template manually
 
+If an approved Linux host will run the first deployments, skip manual template creation
+and [prepare that host in Step 3](#step-3-prepare-the-bootstrap-execution-host).
+Both routes qualify the managed Linux source for new service guests in Steps 4–9.
+
 Use the [VMID quick reference](../../conventions/vmid-convention.md) before reserving
 template or guest IDs; its allocation plan applies to Terraform-managed VMs and containers too.
 
@@ -113,7 +117,8 @@ In SkyView, open [BootstrapProductArchitecture.sysml](../../../architecture/mode
 and select **Foundation bootstrap | boot-1 guest realization**.
 
 Follow [Bootstrap execution host](bootstrap/README.md) for the selected branch.
-Choose the workspace layout **3a or 3b**, optional **3c** and acquisition route **3d or 3e**.
+Verify the existing host's workspace or choose the VM layout **3a or 3b** and optional **3c**.
+Choose acquisition route **3d or 3e** on either host.
 Finish repository generation, SSH key preparation and API trust before **3f**.
 
 | Path / option | Detailed guide | Rejoin |
@@ -127,7 +132,7 @@ Finish repository generation, SSH key preparation and API trust before **3f**.
 
 | Location | Configure before continuing |
 | --- | --- |
-| Bootstrap VM | Tooling, independently verified Proxmox CA trust and a usable execution-account SSH key/agent |
+| Execution host | Tooling, independently verified Proxmox CA trust and a usable execution-account SSH key/agent |
 | Architecture `platform-standards.md` | Actual node names, VMIDs, network/VLAN allocations and selected options |
 | Shared `config/platform.tfvars` | Initial destination node, live-disk storage classes and common application network |
 | Tier 0 `.env.local` | Verified API endpoint, scoped token and local public-key paths |
@@ -301,6 +306,11 @@ on each new or changed candidate. Check disks, network, guest control and operat
 Qualify its firmware, CloudInit and guest-agent settings. A previously accepted unchanged image
 needs no second manual import; this check qualifies what Step 6 actually published.
 
+Record which exact source, image digest and protected profile passed the trial. For delegated
+Linux guests, have Tier 0 [qualify that publication](../../operations/01-hosting/templates/template-lifecycle.md#how-is-a-managed-linux-revision-qualified)
+and retain the returned revision with the trial evidence. Successful catalog synchronization
+alone leaves the candidate unapproved.
+
 ## Step 8: Test guest backup and restore
 
 [Back up and restore a disposable clone](../../operations/06-resilience/backups/virtual-machines.md#quick-steps),
@@ -316,8 +326,14 @@ edit that file in **`<prefix>-shared/`** and set `default_linux_vm_template_id` 
 default_linux_vm_template_id = 9101
 ```
 
-`9101` is the Rocky example; select the actual tested catalog entry. Future publication preserves
-this selection. Talos is not the default image for Linux services.
+`9101` is the Rocky example. Select the actual tested catalog entry. Future publication
+preserves this selection. Talos is not the default image for Linux services.
+
+Look up the selected VMID in Tier 0's current approvals for this cluster. Match the approval
+revision to the one recorded with the disposable clone in Step 7. On the delegated path
+use the VMID's `active` entry in `.terraform/protection/template-baselines.json`.
+If the revision is absent, withdrawn or different, stop even when the VMID is unchanged.
+Return to Step 7 for the current candidate. Keep the original creation record for `boot-1`.
 
 **IaC:** Tier 0 owns the [publication inputs](../../../tier-0/templates/proxmox.yml.example),
 [script](../../../tier-0/scripts/proxmox-templates.sh),
@@ -361,8 +377,9 @@ choose supported firmware controls before installation; this final step verifies
 Use the guided existing-host preparation for any remaining boot changes, one server at a time.
 
 Then complete the [common hardening checkpoint](../../operations/01-hosting/guest-hardening.md) for
-bootstrap and accepted templates. Retain independent API/SSH recovery and a full-clone bootstrap
-backup including its workspace disk. Remove disposable clone credentials/resources after acceptance.
+bootstrap and accepted templates. Retain independent API/SSH recovery. Back up the full
+bootstrap VM including its workspace disk, or verify the existing host's independent
+recovery set. Remove disposable clone credentials/resources after acceptance.
 Record the selected boot profile with each template; signed-media/EFI/vTPM changes require their
 qualified maintenance path before consumers inherit them. Persistent local records cover this early
 stage; later identity, Vault and protected logging are not prerequisites for closing Foundation.
@@ -380,7 +397,8 @@ withhold the [Stage 1 handoff](../../engineering/verification.md#foundation-hand
 - [ ] Hosts/networks are reachable through protected, tested paths.
 - [ ] Proxmox host security, observed Secure Boot/TPM state and any hardware exceptions are recorded.
 - [ ] Bootstrap tools, verified API access, SSH and independent recovery copies work.
-- [ ] Template clones boot and the selected Linux VMID is recorded in Shared.
+- [ ] Template clones boot and the selected Linux VMID is recorded in Shared. The tested
+      revision still matches Tier 0's active approval for new clones.
 - [ ] Guest backup/restore and original-state recovery have recorded results.
 
 Before provisioning the cache pair, follow the

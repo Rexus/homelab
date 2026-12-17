@@ -1,4 +1,4 @@
-"""Compare a saved Tier 0 Talos plan with the checked native Control topology."""
+"""Compare one tier's saved Talos plan with its checked native Kubernetes topology."""
 
 import argparse
 from collections import Counter
@@ -12,6 +12,8 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "shared/scripts"))
 from proxmox_capacity import Rejected, host_slots, name, require, valid_id
 from selected_configurations import CONFIGURATION, HERE, MODEL_ROOT, ROOT, sha, snapshot
+
+TIER_TAG = {"control": "tier-0", "services": "tier-1", "lab": "tier-2"}
 
 
 def read_json(path):
@@ -39,26 +41,28 @@ def checked_selection(receipt, sources, lock):
     return receipt
 
 
-def selected_topology(receipt, sources, lock):
+def selected_topology(receipt, sources, lock, role="control"):
     receipt = checked_selection(receipt, sources, lock)
     outcomes = receipt["nativeOutcomes"]
-    require(all(outcomes[key] is True for key in ("platformCounts", "controlPopulationBinding", "controlQuorumPlacement")),
-            "native-control-obligations-not-passed")
+    require(role in TIER_TAG and outcomes["platformCounts"] is True and
+            all(outcomes[role + check] is True for check in ("PopulationBinding", "VoterSeparation", "QuorumPlacement")),
+            f"native-{role}-obligations-not-passed")
     parameters = receipt["selectedParameters"]
     hosts, = parameters["hostCount"]
     budget, = parameters["oneHostFailureBudget"]
-    voters, = parameters["control.controlPlaneMemberCount"]
-    quorum, = parameters["control.quorum"]
-    vector = parameters["control.controlPlaneMembersByHost"]
-    workers = parameters["control.workerCount"]
+    voters, = parameters[f"{role}.controlPlaneMemberCount"]
+    quorum, = parameters[f"{role}.quorum"]
+    vector = parameters[f"{role}.controlPlaneMembersByHost"]
+    workers = parameters[f"{role}.workerCount"]
     placement = receipt["placementConsistency"]
-    require(placement["status"] == "passed" and placement["observedVoterVectors"]["control"] == vector
-            and placement["collectionSizes"]["control"] == voters, "native-placement-not-passed")
+    require(placement["status"] == "passed" and placement["observedVoterVectors"][role] == vector
+            and placement["collectionSizes"][role] == voters, "native-placement-not-passed")
     require(all(valid_id(value) for value in (hosts, voters, quorum)) and type(budget) is int and budget == 1
             and isinstance(vector, list) and len(vector) == hosts
             and all(type(value) is int and value >= 0 for value in vector) and sum(vector) == voters
             and (workers is None or (isinstance(workers, list) and len(workers) == 1
-                                    and type(workers[0]) is int and workers[0] >= 0)), "native-selection-incomplete")
+                                    and type(workers[0]) is int and workers[0] >= 0
+                                    and outcomes[role + "Counts"] is True)), "native-selection-incomplete")
     return vector, quorum, workers
 
 
@@ -126,7 +130,7 @@ def check_vector(guests, voters, slots, expected, quorum):
             "minimumVotersAfterOneHostLoss": survivors}
 
 
-def check_plan(plan, slots, expected, quorum, workers):
+def check_plan(plan, slots, expected, quorum, workers, role="control"):
     require(plan["format_version"].split(".")[0] == "1" and plan["complete"] is True and plan["errored"] is False
             and not plan.get("deferred_changes"), "unsupported-or-incomplete-terraform-plan")
     final = plan["planned_values"]
@@ -138,9 +142,20 @@ def check_plan(plan, slots, expected, quorum, workers):
     output = effective_nodes_output(plan, final)
     inputs = plan["variables"]["nodes"]["value"]
     require(isinstance(inputs, dict) and instances.keys() == inputs.keys(), "control-input-and-guest-populations-differ")
-    cluster = plan["variables"]["cluster"]["value"]["name"]
+    settings = plan["variables"]["cluster"]["value"]
+    cluster = settings["name"]
     require(name(cluster), "unknown-control-cluster-name")
-    guests, voters, counts = check_population(instances, configurations, output, slots, expected, quorum, workers)
+    guests, voters, counts = check_population(instances, configurations, output, slots, expected, quorum,
+                                              workers, TIER_TAG[role])
+    bootstrap = settings.get("bootstrap_node")
+    bootstrap_targets = [resource for resource in resources if resource.get("mode") == "managed"
+                         and resource.get("type") == "talos_machine_bootstrap"]
+    require(name(bootstrap) and bootstrap in voters and len(bootstrap_targets) == 1
+            and bootstrap_targets[0]["address"] == "talos_machine_bootstrap.cluster"
+            and bootstrap_targets[0]["values"].get("node") == output[bootstrap]["ip"],
+            "bootstrap-must-target-selected-voter")
+    require(len(guests) > len(voters) or settings.get("allow_scheduling_on_control_planes") is True,
+            "no-workload-scheduling-path")
     require(all(inputs[key].get("vm_id") == guest["vmId"] for key, guest in guests.items()),
             "control-planned-vmid-differs-from-iac-input")
     require(all(inputs[key].get("node_name") == guests[key]["nodeName"] for key in voters),
@@ -149,7 +164,7 @@ def check_plan(plan, slots, expected, quorum, workers):
     return guests, voters, cluster, counts
 
 
-def check_population(instances, configurations, output, slots, expected, quorum, workers):
+def check_population(instances, configurations, output, slots, expected, quorum, workers, tier_tag):
     require(isinstance(output, dict) and instances and instances.keys() == output.keys() == configurations.keys(),
             "control-guest-apply-and-output-populations-differ")
     guests, voters, vmids, endpoints = {}, set(), set(), set()
@@ -159,14 +174,15 @@ def check_population(instances, configurations, output, slots, expected, quorum,
         require(role in ("controlplane", "worker"), "unknown-talos-role")
         tags = vm.get("tags")
         require(isinstance(tags, list) and all(name(tag) for tag in tags)
-                and {"tier-0", "talos", role}.issubset(tags)
-                and not {"tier-1", "tier-2", "worker" if role == "controlplane" else "controlplane"}.intersection(tags),
+                and set(tags).intersection(TIER_TAG.values()) == {tier_tag}
+                and "talos" in tags and set(tags).intersection(("worker", "controlplane")) == {role},
                 "inconsistent-tier-or-talos-role-tags")
         require(valid_id(vmid) and vmid not in vmids and name(node) and vm.get("name") == key
                 and row.get("vm_id") == vmid and row.get("node_name") == node,
                 "unknown-or-inconsistent-control-vm-identity")
         ip = row.get("ip")
-        require(name(ip) and ip not in endpoints and configurations[key].get("node") == ip,
+        require(name(ip) and ip not in endpoints and configurations[key].get("node") == ip
+                and configurations[key].get("endpoint") == ip,
                 "unknown-or-inconsistent-talos-apply-endpoint")
         IPv4Address(ip)
         endpoints.add(ip)
@@ -204,20 +220,21 @@ def check_observation(receipt, plan_sha, plan_guests, plan_voters, cluster, slot
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--selection", required=True, type=Path, help="Current native report or publication manifest")
-    parser.add_argument("--terraform-plan", required=True, type=Path, help="Private saved Tier 0 plan from terraform show -json")
+    parser.add_argument("--cluster-role", choices=TIER_TAG, default="control", help="Selected KaaS role (default control)")
+    parser.add_argument("--terraform-plan", required=True, type=Path, help="Private tier-local plan from terraform show -json")
     parser.add_argument("--host-slots", required=True, type=Path, help="Private physical host mapping in selected native order")
     parser.add_argument("--observation", type=Path, help="Optional normalized read-only Proxmox and Talos observations")
     parser.add_argument("--max-observation-age", type=int, help="Site-approved observation age in seconds")
     args = parser.parse_args(argv)
-    result = {"plan": {"status": "not-checked"}, "observation": {"status": "not-checked"},
+    result = {"clusterRole": args.cluster_role, "plan": {"status": "not-checked"}, "observation": {"status": "not-checked"},
               "failureTest": "not-performed", "ceph": "out-of-scope"}
     purpose = "plan"
     try:
         vector, quorum, workers = selected_topology(read_json(args.selection), current_model_sources(),
-                                                     read_json(HERE / "toolchain.lock.json"))
+                                                     read_json(HERE / "toolchain.lock.json"), args.cluster_role)
         slots = host_slots(read_json(args.host_slots), len(vector))
         raw_plan = args.terraform_plan.read_bytes()
-        guests, voters, cluster, counts = check_plan(json.loads(raw_plan), slots, vector, quorum, workers)
+        guests, voters, cluster, counts = check_plan(json.loads(raw_plan), slots, vector, quorum, workers, args.cluster_role)
         result[purpose] = {"status": "passed", **counts}
         if args.observation or args.max_observation_age is not None:
             purpose = "observation"

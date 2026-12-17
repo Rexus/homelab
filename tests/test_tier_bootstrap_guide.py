@@ -39,6 +39,22 @@ class BootstrapGuide(TierRepositoryTestCase):
             self.assertIn('bootstrap/README.md', foundation)
             self.assertIn('Adoption leaves the bootstrap VM outside Terraform', foundation)
             self.assertIn('step-2-protect-provisioning-access-and-state', foundation)
+            # Existing execution hosts skip the manual VM but rejoin before acquisition
+            # and before qualifying the source for new service guests.
+            manual = foundation.split(steps[1])[1].split(steps[2])[0]
+            self.assertIn('](#step-3-prepare-the-bootstrap-execution-host)', manual)
+            bootstrap = (docs / 'deployment/foundation/bootstrap/README.md').read_text()
+            storage = bootstrap.split('## Step 3:')[1].split('### 3a:')[0]
+            self.assertIn('](#step-5-select-tool-acquisition)', storage)
+            trial = foundation.split(steps[6])[1].split(steps[7])[0]
+            self.assertIn('template-lifecycle.md#how-is-a-managed-linux-revision-qualified)', trial)
+            selection = foundation.split(steps[8])[1].split(steps[9])[0]
+            self.assertIn('default_linux_vm_template_id', selection)
+            self.assertIn('template-baselines.json', selection)
+            recovery = (docs / 'operations/06-resilience/recovery/bootstrap.md').read_text()
+            branch = recovery.split('## 2.')[1].split('## 3.')[0]
+            self.assertIn('](#7-select-the-authoritative-workspace-copy)', branch)
+            self.assertIn('README.md#plan-for-every-failure)', recovery)
             path = (docs / 'paths/tier-0/README.md').read_text()
             self.assertIn('bootstrap execution host', path)
             handover = (docs / 'deployment/stage-09-development/procedures/handover.md').read_text()

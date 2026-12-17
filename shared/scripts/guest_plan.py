@@ -42,27 +42,53 @@ def _source(values, profile):
             "unapproved-clone-source")
 
 
-def _firmware(values, profile):
-    require(values["bios"] == profile["bios"] in ("seabios", "ovmf")
-            and name(values["machine"]) and values["machine"] == profile["machine"]
-            and name(values["scsi_hardware"]) and values["scsi_hardware"] == profile["scsiHardware"]
-            and values["boot_order"] == ["scsi0"], "unapproved-boot-hardware")
-    efi, tpm = None, None
+def _check_firmware(firmware, profile):
+    require(firmware["bios"] == profile["bios"] in ("seabios", "ovmf")
+            and name(firmware["machine"]) and firmware["machine"] == profile["machine"]
+            and name(firmware["scsiHardware"]) and firmware["scsiHardware"] == profile["scsiHardware"],
+            "unapproved-boot-hardware")
+    efi, tpm = firmware["efi"], firmware["tpm"]
     if profile["bios"] == "ovmf":
-        row, = values["efi_disk"]
-        require(row["type"] == "4m" and row["pre_enrolled_keys"] is profile["preEnrolledKeys"]
-                and name(row["datastore_id"]), "unapproved-efi")
-        efi = {"datastore": row["datastore_id"], "type": row["type"], "preEnrolledKeys": row["pre_enrolled_keys"]}
+        require(efi is not None and efi["type"] == "4m" and efi["preEnrolledKeys"] is profile["preEnrolledKeys"]
+                and name(efi["datastore"]), "unapproved-efi")
     else:
-        require(values["efi_disk"] == [] and not profile["preEnrolledKeys"], "unexpected-efi")
+        require(efi is None and profile["preEnrolledKeys"] is False, "unexpected-efi")
     if profile["tpmVersion"] is not None:
-        row, = values["tpm_state"]
-        require(row["version"] == profile["tpmVersion"] == "v2.0" and name(row["datastore_id"]), "unapproved-tpm")
-        tpm = {"datastore": row["datastore_id"], "version": row["version"]}
+        require(tpm is not None and tpm["version"] == profile["tpmVersion"] == "v2.0"
+                and name(tpm["datastore"]), "unapproved-tpm")
     else:
-        require(values["tpm_state"] == [], "unexpected-tpm")
-    return {"bios": values["bios"], "machine": values["machine"], "scsiHardware": values["scsi_hardware"],
-            "efi": efi, "tpm": tpm}
+        require(tpm is None, "unexpected-tpm")
+
+
+def _firmware(values, profile):
+    require(values["boot_order"] == ["scsi0"], "unapproved-boot-hardware")
+    efi, tpm = None, None
+    if values["efi_disk"] != []:
+        row, = values["efi_disk"]
+        efi = {"datastore": row["datastore_id"], "type": row["type"], "preEnrolledKeys": row["pre_enrolled_keys"]}
+    if values["tpm_state"] != []:
+        row, = values["tpm_state"]
+        tpm = {"datastore": row["datastore_id"], "version": row["version"]}
+    firmware = {"bios": values["bios"], "machine": values["machine"], "scsiHardware": values["scsi_hardware"],
+                "efi": efi, "tpm": tpm}
+    _check_firmware(firmware, profile)
+    return firmware
+
+
+def _approved_origin(profile):
+    require(valid_id(profile["templateVmid"]) and all(
+        name(profile[k]) for k in ("templateNode", "templateTitle", "revision")), "unqualified-template")
+    require(type(profile["secureBoot"]) is bool and type(profile["preEnrolledKeys"]) is bool
+            and (not profile["secureBoot"] or profile["bios"] == "ovmf"), "invalid-boot-policy")
+    return {k: profile[k] for k in ("templateVmid", "templateNode", "templateTitle", "revision", "secureBoot")}
+
+
+def check_receipt_profile(guest, profile):
+    """Recheck against the selected origin, independent of the observation and current catalog."""
+    origin = _approved_origin(profile)
+    require(guest["agentEnabled"] is True and all(
+        type(guest[k]) is type(v) and guest[k] == v for k, v in origin.items()), "guest-receipt-profile-mismatch")
+    _check_firmware(guest["firmware"], profile)
 
 
 def _check_creation(vm, variables, profile, catalog, guest, node):
@@ -157,18 +183,14 @@ def planned_guest(values, delta, variables, key, approved, *, resources=()):
             "default_vm_network_zone_key", "shared_network_zones", "network_zones",
         )}
         vm = inputs["vm_instances"][key]
-        source = approved["templateVmid"]
-        require(valid_id(source) and all(name(approved[k]) for k in ("templateNode", "templateTitle", "revision")),
-                "unqualified-template")
+        origin = _approved_origin(approved)
         if delta["actions"] == ["create"]:
-            catalog = inputs["proxmox_template_catalog"][str(source)]
+            catalog = inputs["proxmox_template_catalog"][str(origin["templateVmid"])]
             template_tpm = catalog.get("tpm_state_present")
             require(catalog["title"] == approved["templateTitle"] and name(catalog["family"])
                     and catalog["family"] not in ("windows", "talos", "other")
                     and (template_tpm is False or (template_tpm is None and approved["tpmVersion"] is None)),
                     "unqualified-template")
-        require(type(approved["secureBoot"]) is bool and type(approved["preEnrolledKeys"]) is bool
-                and (not approved["secureBoot"] or approved["bios"] == "ovmf"), "invalid-boot-policy")
         _known_hardware(delta["after_unknown"], values)
 
         def project(row):
@@ -176,9 +198,7 @@ def planned_guest(values, delta, variables, key, approved, *, resources=()):
             agent, = row["agent"]
             require(agent["enabled"] is True, "agent-channel-disabled")
             init, = row["initialization"]
-            return {"templateVmid": source, "templateNode": approved["templateNode"],
-                    "templateTitle": approved["templateTitle"], "revision": approved["revision"],
-                    "secureBoot": approved["secureBoot"], "firmware": _firmware(row, approved),
+            return {**origin, "firmware": _firmware(row, approved),
                     "agentEnabled": agent["enabled"], "disks": _storage(vm, inputs, row, init),
                     "initializationDatastore": init["datastore_id"],
                     "nic": _network(vm, inputs, resources, row, init)}

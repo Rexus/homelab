@@ -42,6 +42,13 @@ the active approval for each creation and the previous applied revision for each
 Tie `revision` to an independently retained build or release record and verify the actual copy
 against it. Withhold configuration if this evidence is missing.
 
+If the checker reports `guest-receipt-profile-mismatch`, hold the play. Compare the receipt
+with the protected per-key approval, original plan and provider record. Never rewrite a
+receipt or accept a later catalog entry to clear a mismatch. For an observation error,
+collect fresh evidence and [retry configuration](#provision-and-inspect) against the original
+apply. For an untrusted receipt or a different resource, reconcile under the original writer
+before proceeding. See the [isolated examples](verification.md#from-a-request-to-service-checks).
+
 Use explicit boot hardware. Match the VM's firmware and policy, including whether Secure Boot
 must actually be active. Pre-enrolled keys alone cannot prove its state. Set `tpmVersion` to
 `null` for an approved profile without a TPM. This check covers the selected boot hardware

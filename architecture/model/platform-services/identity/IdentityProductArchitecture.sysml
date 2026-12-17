@@ -9,9 +9,10 @@ package IdentityProductArchitecture {
     private import PlatformBootIntegrity::VirtualTpm;
     private import PlatformNetworkArchitecture::GuestNetworkLink;
     private import PlatformNetworkArchitecture::GuestNetworkSegment;
-    private import PlatformProductArchitecture::ApprovedLinuxGuestTemplate;
+    private import PlatformProductArchitecture::LinuxScsiTemplate;
     private import PlatformProductArchitecture::ProxmoxLinuxGuestOperatingSystem;
     private import PlatformProductArchitecture::LinuxVirtualGuest;
+    private import PlatformProductArchitecture::TemplateDerivedLinuxGuest;
     private import PlatformProductArchitecture::LocalGuestDiskService;
     private import PlatformProductArchitecture::ProxmoxGuestAttachment;
     private import PlatformProductArchitecture::ProxmoxVirtualization;
@@ -36,7 +37,7 @@ package IdentityProductArchitecture {
         part freeipa : FreeIpaDirectoryRuntime;
     }
 
-    part def FreeIpaMember specializes LinuxVirtualGuest {
+    part def FreeIpaMember specializes TemplateDerivedLinuxGuest {
         part linux : DirectoryGuestOperatingSystem :>> LinuxVirtualGuest::linux;
         port ldaps : IdentityEndpoint;
         port replication : IdentityEndpoint;
@@ -71,6 +72,7 @@ package IdentityProductArchitecture {
             doc /* Reference writer: keycloak-db-rw with verified TLS. */
         }
         part <'HL-IDENTITY-REFERENCE-PRIMARY'> 'idm-1 · FreeIPA primary' : FreeIpaMember {
+            ref item :>> sourceTemplate = 'Identity deployment reference'.'Approved Enterprise Linux clone source';
             port ldaps : IdentityEndpoint :>> FreeIpaMember::ldaps;
             port replication : IdentityEndpoint :>> FreeIpaMember::replication;
             part <'HL-IDM-1-OS'> 'EL guest OS' : DirectoryGuestOperatingSystem :>> FreeIpaMember::linux {
@@ -95,6 +97,7 @@ package IdentityProductArchitecture {
                 unlock needs an independently accepted policy and site evidence. */
         }
         part <'HL-IDENTITY-REFERENCE-REPLICA'> 'idm-2 · FreeIPA CA replica' : FreeIpaMember {
+            ref item :>> sourceTemplate = 'Identity deployment reference'.'Approved Enterprise Linux clone source';
             port ldaps : IdentityEndpoint :>> FreeIpaMember::ldaps;
             port replication : IdentityEndpoint :>> FreeIpaMember::replication;
             part <'HL-IDM-2-OS'> 'EL guest OS' : DirectoryGuestOperatingSystem :>> FreeIpaMember::linux {
@@ -118,7 +121,7 @@ package IdentityProductArchitecture {
             doc /* Fresh starter specializes the guest TPM only. Boot enforcement or volume
                 unlock needs an independently accepted policy and site evidence. */
         }
-        item <'HL-IDM-EL-TEMPLATE'> 'Approved Enterprise Linux clone source' : ApprovedLinuxGuestTemplate {
+        item <'HL-IDM-EL-TEMPLATE'> 'Approved Enterprise Linux clone source' : LinuxScsiTemplate {
             doc /* The starter requires a FreeIPA-qualified, TPM-free clone source. Use the
                 accepted Tier 0 catalog and image, with per-guest override if needed. */
         }

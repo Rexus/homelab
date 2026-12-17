@@ -18,6 +18,9 @@ owners, versions, backup IDs/times and integrity records. Record unused capabili
 
 ## What must be retained?
 
+- [ ] **Existing Linux execution host:** when selected, retain its approved recovery procedure,
+  host access and workspace backup independently of the original host. On the manual VM path
+  retain the following VM backup instead.
 - [ ] **Bootstrap VM:** accepted full-VM backup of the execution host, including the OS and any
   workspace/additional PV disks, relocated `/home`, mount/SELinux configuration and local tools. Record its actual name;
   `boot-1` is the starter example. A full clone on the same storage is not an independent backup.
@@ -30,6 +33,10 @@ owners, versions, backup IDs/times and integrity records. Record unused capabili
 - [ ] **Original IaC identity:** every tier's original state/backend recovery point, workspace/
   environment selection, ignored tfvars, inventories, group vars and local environment inputs.
   Preserve partial-apply state too; Git alone does not contain these files.
+- [ ] **Provisioning history:** when using managed publication or delegation, retain each tier's
+  private `.terraform/protection/` with the corresponding state. Include active and withdrawn
+  approvals, original guest revisions, applied receipts and consumed change IDs. Keep this
+  material under the writer's protected custody. [Reconcile before resuming](../recovery/bootstrap.md#8-restore-the-original-inputs-and-state).
 - [ ] **Matching code and references:** recorded tier/Shared revisions, provider lockfiles,
   Shared platform profile/template catalog and project standards, in the sibling repository layout.
 - [ ] **Approved software:** guest/template images and checksums, matching OS packages, wheels,
@@ -77,6 +84,7 @@ and the [product procedures](../recovery/README.md) for exact capture contracts.
 | --- | --- |
 | Bootstrap tooling, trust and keys are ready | Back up every required bootstrap disk and qualify restore before depending on that VM |
 | A state-changing operation completes or partly fails | Protect the resulting original state and matching ignored inputs; a newer state copy can supersede the bootstrap VM's older copy |
+| A publication approval changes or a delegated request is consumed | Capture the protected history even if Terraform state is unchanged. Check for later attempts before resuming a writer. |
 | Application data changes | Capture product-native points on the schedule required by its RPO; pair database/media/key versions |
 | Host/network/storage or approved software changes | Update configuration exports, recovery mapping and matching artifacts |
 | Before destructive work or upgrades | Capture a coherent accepted set and verify independent access before proceeding |

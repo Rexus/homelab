@@ -100,6 +100,15 @@ class SelectedConfigurationAssessment(unittest.TestCase):
             self.assertEqual(selected["cloneMode"], manual["cloneMode"])
             self.assertEqual(selected["sourceDisk"]["id"], "HL-MANAGED-LINUX-SOURCE-DISK")
         self.assertNotEqual(consumers["cache"]["os"], consumers["publication"]["os"])
+        examples = placement["serviceCloneExamples"]
+        for member in ("PRIMARY", "REPLICA"):
+            directory = examples["HL-IDENTITY-REFERENCE-" + member]
+            self.assertEqual(directory["target"]["id"], "HL-IDM-EL-TEMPLATE")
+        for guest, expected in (("HL-ISSUER-PRODUCT-VM", "HL-ISSUER-PRODUCT-TEMPLATE"),
+                                ("HL-OPS-LOG-VM", "HL-OPS-LOG-TEMPLATE"),
+                                ("HL-OPS-MONITOR-VM", "HL-OPS-MONITOR-TEMPLATE")):
+            self.assertEqual(examples[guest]["target"]["id"], expected)
+        self.assertTrue(all(item["cloneMode"] == manual["cloneMode"] for item in examples.values()))
         self.assertEqual(summary["selectedParameters"]["postgresMemberCount"], [3])
         for database in ("identityDatabase", "inventoryDatabase"):
             for subject in (database, database + "Logical"):
@@ -358,6 +367,15 @@ class SelectedConfigurationAssessment(unittest.TestCase):
         self.assertEqual(self.assess(models, "alternate-template")["status"], "failed")
         report = json.loads((self.evidence / "alternate-template.json").read_bytes())
         self.assertIn("Expected shared platform template reference on cache", report["error"])
+
+    def test_service_cannot_substitute_another_approved_image(self):
+        models = self.project("issuer-source")
+        self.replace_one(models / "platform-services/trust/HomelabIssuerProductArchitecture.sysml",
+                         "sourceTemplate = 'Infrastructure issuer reference'.'Approved Debian 12 amd64 clone source';",
+                         "sourceTemplate = IdentityProductArchitecture::'Identity deployment reference'.'Approved Enterprise Linux clone source';")
+        self.assertEqual(self.assess(models, "issuer-source")["status"], "failed")
+        report = json.loads((self.evidence / "issuer-source.json").read_bytes())
+        self.assertIn("Incorrect clone source", report["error"])
 
     def test_13_copied_guest_agent_is_rejected(self):
         models = self.project("copied-agent")

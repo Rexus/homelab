@@ -11,6 +11,14 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(UPSTREAM / "scripts/tier-repos"))
 
 
+def template_guest_roots():
+    """The connected ceremony builder uses a template. The offline session boots an ISO."""
+    roots = {(tier, setup) for tier in range(3)
+             for setup in (UPSTREAM / f"tier-{tier}/.deployment-setups").read_text().splitlines()}
+    roots.remove((0, "ceremony"))
+    return roots
+
+
 class TierRepositoryTestCase(unittest.TestCase):
     def setUp(self):
         temp_root = UPSTREAM / ".tmp"

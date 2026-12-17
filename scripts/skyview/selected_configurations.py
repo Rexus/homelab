@@ -46,6 +46,30 @@ def run_json(command, request=None, cwd=ROOT, timeout=300):
     return json.loads(result.stdout)
 
 
+# Bounded selectors for existing product examples. No site VMIDs, source revisions or
+# permission to use the delegated writer are inferred from an architectural reference.
+CLONE_EXAMPLES = (
+    ("IdentityProductArchitecture::'Identity deployment reference'",
+     "Approved Enterprise Linux clone source", ("idm-1 · FreeIPA primary", "idm-2 · FreeIPA CA replica")),
+    ("HomelabIssuerProductArchitecture::'Infrastructure issuer reference'",
+     "Approved Debian 12 amd64 clone source", ("ca-1",)),
+    ("VaultServerDeploymentProfiles::'Dedicated Vault VM'",
+     "Approved Red Hat-family clone source", ("vault-1",)),
+    ("IndependentOperationsProductArchitecture::'Protected logging reference path'",
+     "Approved EL10 clone source", ("log-1", "log-2 / optional")),
+    ("IndependentOperationsProductArchitecture::'Independent monitoring placement reference'",
+     "Approved RedHat-family clone source", ("mon-1",)),
+    ("GitLabStandaloneVmRealization::'Standalone GitLab VM reference'",
+     "Approved Red Hat-family clone source", ("git-1",)),
+    ("PodmanRunnerVmRealization::'General Podman runner reference'",
+     "Approved Red Hat-family clone source", ("runner-1",)),
+    ("HomelabDeliveryReferenceConfigurations::'Build execution boundaries'",
+     "Approved Enterprise Linux clone source", ("iac-1 / trusted runner option",)),
+    ("GuestProvisioningInputs::'Lab VM provisioning input example'",
+     "Approved Linux clone source", ("lab-2 · guide example",)),
+)
+
+
 def queries(configuration=CONFIGURATION, placements=True):
     fields = ["hostCount", "oneHostFailureBudget"]
     for role in ("lab", "services", "control"):
@@ -88,6 +112,10 @@ def queries(configuration=CONFIGURATION, placements=True):
             "diskRole": "PlatformProductArchitecture::LinuxScsiTemplate::sourceDisk",
             "manualGuest": BOOTSTRAP_REFERENCE + "::'boot-1 · manual full clone'",
             "manualSource": BOOTSTRAP_REFERENCE + "::'Approved manual Linux template'",
+            "examples": {
+                f"{owner}::'{key}'": f"{owner}::'{source}'"
+                for owner, source, keys in CLONE_EXAMPLES for key in keys
+            },
             "osType": "PlatformGuestTemplates::ManagedLinuxGuestOperatingSystem",
             "service": "QEMU guest agent",
             "consumers": {
@@ -337,6 +365,7 @@ def placement_consistency(inspection):
         stateful[role] = len(mapping)
     return {"status": "passed", "scope": "ThreeHostBaseline allocations, cache membership and initial host separation, manual and managed Linux reuse",
             "manualLinuxClone": inspection["manualClone"],
+            "serviceCloneExamples": inspection["serviceClones"],
             "managedLinuxReuse": inspection["guestProfile"],
             "cacheMemberIds": sorted(cache_ids),
             "cacheInitialPhysicalHosts": cache_hosts,

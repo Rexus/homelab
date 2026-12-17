@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1338 544" role="img" aria-labelledby="title" data-view-id="lab-application-access">
 <title id="title">Private Lab Application</title>
-<metadata>renderer=skyview-svg-12; source-sha256=3b255fda586e92251003f888e8d1cc61d4d6795fcc0e664235b6cc47acbcf1ef; view-sha256=5fb867702b6f426450c3789665780176b7b898e5fae0951e0143f92b296ccfd4</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=846ab7508dbfe024add21c86362a475fd000f9bfad7e7171fcec84b3cbc7c1fb; view-sha256=5fb867702b6f426450c3789665780176b7b898e5fae0951e0143f92b296ccfd4</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

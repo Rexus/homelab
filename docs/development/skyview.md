@@ -211,6 +211,7 @@ Open the **Diagrams** branch of these sources for the additional saved views.
 | [Control \| Keycloak database file backup](../../architecture/generated/control-services/KeycloakFilesBackup.svg) | `application-services/applications/ControlApplicationsReference.sysml` |
 | [Recovery \| Independent and offsite copies](../../architecture/generated/resilience/OffsiteRecoveryPath.svg) | `resilience/RecoveryAccessArchitecture.sysml` |
 | [Control \| Keycloak database file recovery](../../architecture/generated/control-services/KeycloakFilesRecovery.svg) | `application-services/applications/ControlApplicationsReference.sysml` |
+| [Kubernetes \| Cluster provisioning](../../architecture/generated/platform/kubernetes/KubernetesClusterProvisioning.svg) | `platform-services/workload-execution/kubernetes/KubernetesProductArchitecture.sysml` |
 | [Control KaaS \| Signed Talos VM realization](../../architecture/generated/platform/kubernetes/ControlKaasTalosVmRealization.svg) | `platform-services/workload-execution/kubernetes/ControlKaasTalosReference.sysml` |
 | [Control KaaS \| Basic platform reference deployment](../../architecture/generated/platform/kubernetes/ControlBasicPlatform.svg) | `platform-services/workload-execution/kubernetes/ControlPlatformProductArchitecture.sysml` |
 | [Control \| Application reference placement](../../architecture/generated/control-services/ControlApplicationReference.svg) | `application-services/applications/ControlApplicationsReference.sysml` |
@@ -261,6 +262,7 @@ own structural questions and do not display every behavior or obligation.
 | Where are authorization, denial, state custody and recovery handoffs connected? | `cloud-service-management/change-management/HomelabChangeFunctionalArchitecture.sysml` |
 | Who retains approved artifacts, and how does the runtime retrieve the accepted digest? | `platform-services/software-supply/software-delivery/HomelabArtifactSupply.sysml` |
 | Which sources can a publisher change, and what confirms the accepted release actually reached its target? | `platform-services/software-supply/software-delivery/HomelabDeliveryIntegration.sysml` |
+| Which operator can provision each cluster, and what must pass before handoff? | Open **Kubernetes \| Cluster provisioning** in `platform-services/workload-execution/kubernetes/KubernetesProductArchitecture.sysml`, then follow `KubernetesVerificationCases.sysml` in the same folder. |
 | What does Services KaaS host, and what remains independent of Control KaaS? | `HomelabCapabilityArchitecture.sysml` |
 | How do public trust objects, evidence and compatible recovery sets cross boundaries? | `security-and-privacy/trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml` |
 | How are certificate enrollment and access to a scoped secret accepted or refused? | `platform-services/trust/HomelabCertificateEnrollment.sysml` and `platform-services/trust/HomelabSecretAccess.sysml` |

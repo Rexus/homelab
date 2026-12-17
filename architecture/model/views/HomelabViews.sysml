@@ -720,6 +720,17 @@ package HomelabViews {
         and a straight-line commissioning path. Their saved selections do not establish
         general native view-filter execution. */
 
+    viewpoint def <'HL-VP-KUBERNETES-CLUSTER-PROVISIONING'> ClusterProvisioningViewpoint {
+        doc /* Which tier owns each cluster's infrastructure and bootstrap state, and
+            which provider supplies the virtual machines for all three clusters? */
+    }
+    viewpoint clusterProvisioningViewpoint : ClusterProvisioningViewpoint;
+    view <'HL-VIEW-KUBERNETES-CLUSTER-PROVISIONING'> clusterProvisioning {
+        satisfy clusterProvisioningViewpoint;
+        expose KubernetesProductArchitecture::'Cluster provisioning';
+        expose KubernetesProductArchitecture::'Cluster provisioning'::*;
+    }
+
     viewpoint def <'HL-VP-CONTROL-BASIC-PLATFORM'> ControlBasicPlatformViewpoint {
         doc /* Which Stage 4 products and dependencies make Control KaaS ready for its applications? */
     }

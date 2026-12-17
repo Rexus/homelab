@@ -4,9 +4,10 @@ package HomelabIssuerProductArchitecture {
     private import HomelabTrustAndEvidenceContracts::PublicTrustObjectOutput;
     private import HomelabTrustAndEvidenceContracts::PublicCaCertificate;
     private import HomelabTrustAndEvidenceContracts::SignedCertificateRevocationList;
-    private import PlatformProductArchitecture::ApprovedLinuxGuestTemplate;
+    private import PlatformProductArchitecture::LinuxScsiTemplate;
     private import PlatformProductArchitecture::ProxmoxLinuxGuestOperatingSystem;
     private import PlatformProductArchitecture::LinuxVirtualGuest;
+    private import PlatformProductArchitecture::TemplateDerivedLinuxGuest;
     private import PlatformProductArchitecture::LocalGuestDiskService;
     private import PlatformProductArchitecture::ProxmoxVirtualization;
     private import PlatformProductArchitecture::ProxmoxVirtualNic;
@@ -76,7 +77,8 @@ package HomelabIssuerProductArchitecture {
             HomelabLogicalArchitecture::context.homelab.Trust.'Certificate issuance';
         ref part <'HL-ISSUER-PRODUCT-EXECUTION'> 'Dedicated issuer execution role' : DedicatedAuthorityVmExecution =
             HomelabLogicalArchitecture::context.homelab.Trust.'Certificate issuance'.execution;
-        part <'HL-ISSUER-PRODUCT-VM'> 'ca-1' : LinuxVirtualGuest {
+        part <'HL-ISSUER-PRODUCT-VM'> 'ca-1' : TemplateDerivedLinuxGuest {
+            ref item :>> sourceTemplate = 'Infrastructure issuer reference'.'Approved Debian 12 amd64 clone source';
             part <'HL-ISSUER-PRODUCT-OS'> 'Debian guest OS' : IssuerGuestOperatingSystem
                 :>> PlatformProductArchitecture::LinuxVirtualGuest::linux {
                 part <'HL-ISSUER-PRODUCT-QEMU-AGENT'> 'QEMU guest agent'[1] : QemuGuestAgent
@@ -120,7 +122,7 @@ package HomelabIssuerProductArchitecture {
                 ref item :>> machine = 'Infrastructure issuer reference'::'Boot boundary for ca-1';
             }
         }
-        item <'HL-ISSUER-PRODUCT-TEMPLATE'> 'Approved Debian 12 amd64 clone source' : ApprovedLinuxGuestTemplate;
+        item <'HL-ISSUER-PRODUCT-TEMPLATE'> 'Approved Debian 12 amd64 clone source' : LinuxScsiTemplate;
         item <'HL-ISSUER-PRODUCT-BOOT-BOUNDARY'> 'Boot boundary for ca-1' : IssuerGuestBootBoundary {
             ref part :>> guest = 'Infrastructure issuer reference'::'ca-1';
             ref part :>> guestTpm = 'Infrastructure issuer reference'::'ca-1'.'Guest vTPM state';

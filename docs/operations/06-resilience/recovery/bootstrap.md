@@ -1,9 +1,11 @@
 # Recover the bootstrap execution host
 
 Restore the machine that holds provisioning tools and the original tier-owned inputs/state.
-Use its VM backup before recovering dependent services; GitLab, SSO and Vault are not prerequisites.
+Use the independent recovery set for the selected VM or existing Linux host before
+recovering dependent services. GitLab, SSO and Vault are not prerequisites.
 
-**Run on:** an independent privileged workstation, the replacement Proxmox host, then the restored bootstrap.
+**Run on:** an independent privileged workstation, the replacement Proxmox host if restoring
+a VM, then the restored bootstrap.
 **Required backup set:** [bootstrap and provisioning records](../backups/recovery-set.md).
 **Design:** [independent execution](../../../reference/capabilities/04-hosting/02-provisioning.md#execution-contexts).
 
@@ -26,13 +28,18 @@ Use its VM backup before recovering dependent services; GitLab, SSO and Vault ar
 
 ## 1. Fence the old bootstrap
 
-Stop its runner/jobs and prevent the old VM from returning while its replacement is active.
+Stop its runner/jobs and prevent the old execution host from returning while its replacement is active.
 Only one execution host may write each state.
 
 ## 2. Obtain the backup and independent credentials
 
 On **the independent privileged workstation**, obtain the selected backup, its integrity record,
 separate NAS/PBS credentials and decryption keys. Do not obtain the only key from the Vault being restored.
+
+**Existing Linux host.** Use its owner's approved recovery procedure to restore the
+protected execution environment. Verify [host access and workspace storage](../../../deployment/foundation/bootstrap/README.md#step-3-prepare-workspace-storage)
+on the replacement. Keep jobs disabled and [resume at Step 7](#7-select-the-authoritative-workspace-copy).
+Only the `boot-1` VM path needs the Proxmox restore in Steps 3–6.
 
 ## 3. Select the replacement Proxmox host
 
@@ -105,6 +112,14 @@ Follow [input custody](input-custody.md) and
 [original-state recovery](original-state-etcd.md#recover-original-state) to restore the latest coherent
 original state, ignored inventory/group vars/tfvars, credentials and cluster secrets.
 
+Where publication or delegation was in use, reconcile each tier's protected
+`.terraform/protection/` history with that state. Compare the latest applied receipts,
+creation revisions, template withdrawals and consumed requests with independent records
+and actual provider inventory. Stop if a revision, writer or partial result is in doubt.
+Keep old approvals and handoffs as history. Require fresh authorization and
+[guest observations](../../../engineering/guest-handoff.md#record-the-observations)
+before resuming the relevant changes.
+
 ## 9. Quarantine old plans and caches
 
 Retain `.terraform/state/` and dependency lockfiles. Quarantine old saved plans and initialization caches
@@ -139,6 +154,8 @@ Do not apply against VMs still awaiting restoration: a missing VM can be propose
 Continue with the originating [one-VM](virtual-machines.md), [host](host.md) or
 [whole-platform](platform.md) recovery task. Re-enable writers only after its state and service checks pass.
 Back up the recovered bootstrap/workspace again and qualify its independent restore path.
+Record restored control and requalified independent recovery as separate
+[SLA milestones](README.md#plan-for-every-failure) for this incident.
 
 ## References
 

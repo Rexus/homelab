@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import unittest
 
-from capacity_fixture import guest_evidence, plan_for, selection
+from capacity_fixture import guest_evidence, install_guest_tools, plan_for, selection
 from tier_repo_test_support import TierRepositoryTestCase, UPSTREAM
 
 
@@ -99,39 +99,10 @@ if tool == 'terraform' and sys.argv[1] == 'apply' and os.getenv('TEST_CANCEL_APP
         for key, row in zip(self.selected["members"], plan["resource_changes"]):
             nic = row["change"]["after"]["initialization"][0]["ip_config"][0]
             addresses[key] = nic["ipv4"][0]["address"].split("/")[0]
-        group = "cache" if setup == "cache" else "software_intake"
-        self.targets = self.commands / "targets.json"
-        self.targets.write_text(json.dumps({
-            group: {"hosts": list(addresses)},
-            "_meta": {"hostvars": {key: {"ansible_host": ip, "platform_host_ips": addresses}
-                                   for key, ip in addresses.items()}},
-        }))
-        self.guest_log = self.commands / "guest-calls.jsonl"
+        self.targets, self.guest_log = install_guest_tools(self.commands, setup, addresses)
         self.environment = {"PATH": self.environment["PATH"], "HOME": self.temp.name,
                             "TEST_TARGETS": str(self.targets), "TEST_GUEST_LOG": str(self.guest_log),
                             "TEST_CI_LOG": str(self.log), "TEST_SHOW_JSON": str(self.show_json)}
-        for tool in ("ansible-playbook", "ansible-inventory"):
-            self.executable(tool, """#!/usr/bin/env python3
-import fcntl, json, os, pathlib, sys
-if any(arg.endswith('/control-node.yml') for arg in sys.argv):
-    sys.exit(0)
-tool = pathlib.Path(sys.argv[0]).name
-with open(os.environ['TEST_GUEST_LOG'], 'a') as output:
-    output.write(json.dumps([tool, *sys.argv[1:]]) + '\\n')
-if not any('/maintenance/' in arg for arg in sys.argv):
-    fd = os.open(os.environ['TEST_LOCK_PATH'], os.O_RDONLY)
-    try:
-        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except BlockingIOError:
-        pass
-    else:
-        sys.exit('Released the protection lock before configuration finished')
-if tool == 'ansible-inventory':
-    assert '--list' in sys.argv and pathlib.Path.cwd().name == 'ansible'
-    print(pathlib.Path(os.environ['TEST_TARGETS']).read_text())
-else:
-    sys.exit(int(os.environ.get('TEST_CONFIGURATION_EXIT', '0')))
-""")
         self.executable("terraform", """#!/usr/bin/env python3
 import json, os, pathlib, sys
 args = sys.argv[1:]

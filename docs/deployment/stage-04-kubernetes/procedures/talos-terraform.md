@@ -240,7 +240,20 @@ Run from the selected cluster owner: **`<prefix>-tier-0/`**, `<prefix>-tier-1/` 
 
 ```bash
 bash scripts/kubernetes-cluster.sh plan
+bash scripts/kubernetes-cluster.sh export-plan
 ```
+
+<a id="review-saved-topology"></a>
+
+**Review the saved topology.** If the owning guide already ran `plan` and `export-plan`,
+use that export. Running `plan` again replaces the review target.
+Keep the exported `secrets/talos/plan.json` private. Retain the exact bytes with the
+protected change record for the membership check in step 14. A new plan or a successful
+apply removes the working export. From the Homelab source checkout, follow the
+[topology check](../../../engineering/implementation-binding.md#verify-the-selected-control-kaas-topology)
+with this plan, the physical host mapping and `--cluster-role control` (Tier 0),
+`--cluster-role services` (Tier 1) or `--cluster-role lab` (Tier 2). Stop on a missing
+or conflicting role, bootstrap node, scheduling path or voter placement.
 
 Review every VMID, chosen boot artifact, initial host, disk, EFI/TPM state, MAC, endpoint and secret
 resource before continuing. A failed re-plan removes the saved plan so an older
@@ -270,6 +283,7 @@ gate the apply job on approval of that exact protected plan; there is no additio
 | --- | --- |
 | `init` | Seed missing local input files; no infrastructure access |
 | `plan` | Initialize providers/local backend, validate, refresh, and save `.terraform/plans/talos.tfplan` |
+| `export-plan` | Export that saved plan as private JSON for the topology check |
 | `apply` | Apply the reviewed saved plan; remove it after success |
 | `credentials` | Export client files and per-node configurations to ignored `secrets/talos/` |
 | `verify-security` | Recheck authenticated Secure Boot/UKI and selected TPM-bound system volumes for signed-path nodes; report the retained policy for template-path nodes |
@@ -356,6 +370,12 @@ With CNI disabled for Cilium, nodes/DNS can remain unready until the
 After installation, stop on unhealthy nodes or system pods. Confirm the independent API endpoint,
 CNI, and [failover checks](../../foundation/proxmox/step-1b-cluster-ha.md#prove-failover) before services
 depend on this cluster. Terraform completion alone does not prove readiness.
+
+Compare fresh Proxmox inventory and voting membership with the protected plan from step 7
+using the same [topology check](../../../engineering/implementation-binding.md#verify-the-selected-control-kaas-topology)
+with `--observation` and the approved `--max-observation-age`. Resolve missing evidence
+or mismatches against the original state before handoff. Verify actual scheduling,
+API authorization and protected node settings separately. Release only scoped access.
 
 Continue with the [cluster-foundation checklist](kubernetes.md#cluster-foundation).
 Tier 0 uses Flux against `clusters/tier0/`. Tier 1 uses its independent Flux platform source with

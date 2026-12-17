@@ -8,6 +8,7 @@ package CeremonyEnvironmentReference {
     private import PlatformNetworkArchitecture::GuestNetworkLink;
     private import PlatformNetworkArchitecture::GuestNetworkSegment;
     private import PlatformProductArchitecture::LinuxVirtualGuest;
+    private import PlatformProductArchitecture::TemplateDerivedLinuxGuest;
     private import PlatformProductArchitecture::ProxmoxVirtualization;
 
     item def PublicCeremonyImage {
@@ -19,7 +20,7 @@ package CeremonyEnvironmentReference {
     port def PublicCeremonyImageOutput { out item image[0..1] : PublicCeremonyImage; }
     port def PublicCeremonyImageInput { in item image[0..1] : PublicCeremonyImage; }
 
-    part def ConnectedCeremonyBuilder specializes LinuxVirtualGuest {
+    part def ConnectedCeremonyBuilder specializes TemplateDerivedLinuxGuest {
         port buildResult : PublicCeremonyImageOutput;
     }
     part def PublicCeremonyImageHandoff {

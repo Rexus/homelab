@@ -71,6 +71,48 @@ before configuration. Then check each service independently.
    For every loss, record the owner, original start event and separate [SLA milestones](../operations/06-resilience/recovery/README.md#plan-for-every-failure)
    for service return and restored protection. Preserve earlier misses.
 
+## Commissioning before Software Intake
+
+[Bootstrap](../deployment/foundation/bootstrap/README.md) supplies the management computer.
+[Foundation](../deployment/foundation/README.md#foundation-ready) decides whether Stage 1 may
+begin. Neither needs the future cache, publication worker or delegated writer to get started.
+
+| Decision | Trace and check |
+| --- | --- |
+| Establish execution | Follow [the Bootstrap cases](../../architecture/model/cloud-service-management/bootstrap/BootstrapVerificationCases.sysml) through either approved host and its selected acquisition route. Only `boot-1` needs the manual full clone. Retain its original approval, boot disk and workspace when the template changes. An existing host stays under its own owner. |
+| Admit Stage 1 | Both [installation paths](../../architecture/model/deployment/HomelabDeploymentLifecycle.sysml) use the [Foundation decision](../../architecture/model/cloud-service-management/foundation/FoundationFunctionalArchitecture.sysml). Match Shared's default VMID and the current Tier 0 approval to the disposable clone's record. A changed revision at the same VMID needs a new trial. Each [consumer request](guest-handoff.md) still checks its effective selection and observations separately. |
+| Recover control | [Recover the original writer and state](../operations/06-resilience/recovery/bootstrap.md) without the failed host. Keep guest restore and state recovery as distinct checks. Reassess after changing the host, acquisition route, selected source or recovery set. |
+
+The [Foundation fixture](verification.md#foundation-handoff) checks the readiness decision
+with supplied findings. Site access, actual disk independence, both restores and the
+owner's [recovery assessment](../../architecture/model/cloud-service-management/foundation/FoundationVerificationCases.sysml)
+remain open.
+
+## Other platform consumers
+
+Start with the service's execution choice. A template-derived VM inherits the
+[independent copy contract](implementation-binding.md#other-service-owners).
+An installed node, an existing execution host and a workload inside a Kubernetes
+namespace each have different creation and recovery paths. The current delegated writer
+accepts only `cache` and `intake`. Keep the original operator, state and installation
+procedure everywhere else.
+
+| Consumer and provider | What must match before release or recovery |
+| --- | --- |
+| [Directory](../../architecture/model/platform-services/identity/IdentityProductArchitecture.sysml) and [issuer](../../architecture/model/platform-services/trust/HomelabIssuerProductArchitecture.sysml) | The Tier 0 `foundation` root can hold both FreeIPA members and `ca-1` in the same state. Keep the directory's qualified Enterprise Linux source separate from the issuer's Debian source. Check replication, authentication and issuer identity separately. A new clone cannot replace signing custody. |
+| [Protected logging and independent monitoring](../../architecture/model/cloud-service-management/operations/IndependentOperationsProductArchitecture.sysml) | Check the `syslog` receiver's protected data mount and delivery. A second receiver needs its own enrollment and failure test. Check `mon-1` only for the managed VM option of `foundation`. Test visibility with the monitored service unavailable. |
+| [Observability](../../architecture/model/cloud-service-management/operations/ObservabilityVmRealization.sysml) | Each Tier 1 `observability` VM inherits the same full-copy setting. Qualify its effective source, boot disk and separate telemetry volume per key. A missing data mount must stop writes. Verify ingestion and queries independently of protected logging. |
+| [Secrets](../../architecture/model/platform-services/trust/VaultServerDeploymentProfiles.sysml) | Apply the VM check to `vault-1` in `vault` only for that profile. A Control KaaS workload uses cluster access and storage instead. Verify unseal and recovery against the selected custody path. |
+| [Delivery](connected-architecture.md#software-delivery) | Review `infrastructure-runner`, `development`, `development-data` and `podman-runner` in their owning tiers. Verify the trusted runner's scoped authority separately from build execution. Retain the application and data restore points together. |
+| [Edge and applications](connected-architecture.md#public-edge-and-applications) | Check each selected `edge` member, Control API gateway in `cluster-endpoint` and Linux VM in `lab` against its own source. Test VIP ownership, routes and independent policy enforcement. A container in the same inventory has no VM boot disk. |
+| [Kubernetes](connected-architecture.md#the-three-kubernetes-roles) | Each tier's `kubernetes` root combines VMs and Talos. Check the selected template copy or fresh media path, placement, membership and API separately. Delegating VM writes would also expose cluster initialization and state unless a narrower authority is established. |
+
+Withhold the affected service when any required check fails. Preserve the last accepted
+state and the attempted result. Reconcile under its original owner before another write.
+On loss, reassess shared host and storage dependencies for every affected consumer and use
+the [two restoration milestones](../operations/06-resilience/recovery/README.md#plan-for-every-failure).
+Repeat this review when an execution option, source, authority or failure domain changes.
+
 ## Evidence and review triggers
 
 | Scope | Decision and reason to reopen |

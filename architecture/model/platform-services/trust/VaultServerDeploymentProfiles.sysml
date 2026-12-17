@@ -10,8 +10,9 @@ package VaultServerDeploymentProfiles {
     private import HomelabRuntimeTrust::ServiceTlsIdentity;
     private import PlatformNetworkArchitecture::GuestNetworkLink;
     private import PlatformNetworkArchitecture::GuestNetworkSegment;
-    private import PlatformProductArchitecture::ApprovedLinuxGuestTemplate;
+    private import PlatformProductArchitecture::LinuxScsiTemplate;
     private import PlatformProductArchitecture::LinuxVirtualGuest;
+    private import PlatformProductArchitecture::TemplateDerivedLinuxGuest;
     private import PlatformProductArchitecture::LocalGuestDiskService;
     private import PlatformProductArchitecture::ProxmoxLinuxGuestOperatingSystem;
     private import PlatformProductArchitecture::ProxmoxVirtualization;
@@ -81,7 +82,7 @@ package VaultServerDeploymentProfiles {
             role remains on the guest OS filesystem backed by this disk in the starter.
             Actual device, datastore, mount and effective Vault path require readback. */
     }
-    part def DedicatedVaultVm specializes LinuxVirtualGuest;
+    part def DedicatedVaultVm specializes TemplateDerivedLinuxGuest;
 
     part <'HL-VAULT-SERVER-KAAS-PROFILE'> 'Control KaaS Vault' : VaultServerProfile {
         ref part <'HL-VAULT-SERVER-KAAS-PRODUCT'> 'Existing Control Vault topology' : VaultTopology =
@@ -100,7 +101,7 @@ package VaultServerDeploymentProfiles {
             PlatformProductArchitecture::virtualization;
         ref part <'HL-VAULT-SERVER-VM-LOCAL-STORAGE'> 'Proxmox local guest disks' : LocalGuestDiskService =
             PlatformProductArchitecture::virtualization.'Local guest disks';
-        item <'HL-VAULT-SERVER-VM-TEMPLATE'> 'Approved Red Hat-family clone source' : ApprovedLinuxGuestTemplate;
+        item <'HL-VAULT-SERVER-VM-TEMPLATE'> 'Approved Red Hat-family clone source' : LinuxScsiTemplate;
         ref part <'HL-VAULT-SERVER-VM-OPERATOR'> 'Authorized operators' : Administrator =
             HomelabLogicalArchitecture::context.Administrators {
             port peerIdentity : ClientTlsIdentity;
@@ -116,6 +117,7 @@ package VaultServerDeploymentProfiles {
             HomelabLogicalArchitecture::context.homelab.'Operations and recovery'.'Protected logging';
 
         part <'HL-VAULT-SERVER-VM-GUEST'> 'vault-1' : DedicatedVaultVm {
+            ref item :>> sourceTemplate = 'Dedicated Vault VM'.'Approved Red Hat-family clone source';
             part <'HL-VAULT-SERVER-VM-OS'> 'Linux guest OS' : VaultGuestOperatingSystem :>> LinuxVirtualGuest::linux {
                 part <'HL-VAULT-SERVER-VM-PRODUCT'> 'HashiCorp Vault' : VaultServerSoftware
                     :>> VaultGuestOperatingSystem::vault {

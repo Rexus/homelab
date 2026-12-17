@@ -98,7 +98,12 @@ Run from **`<prefix>-tier-1/`**.
 
 ```bash
 bash scripts/kubernetes-cluster.sh plan
+bash scripts/kubernetes-cluster.sh export-plan
 ```
+
+Before apply, [check the saved topology](../../stage-04-kubernetes/procedures/talos-terraform.md#review-saved-topology)
+with `--cluster-role services`. Resolve any mismatch. Retain the protected export for the
+[membership check](../../stage-04-kubernetes/procedures/talos-terraform.md#verify-and-hand-over) before handoff.
 
 Expect a saved plan. Unlike Linux `deploy.sh`, this cluster script requires separate `plan`
 and `apply` commands; it has no `--plan-only` or `--auto-approve` flag.

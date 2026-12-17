@@ -9,15 +9,14 @@ import unittest
 
 import hcl2
 
-from tier_repo_test_support import TierRepositoryTestCase
+from tier_repo_test_support import TierRepositoryTestCase, template_guest_roots
 
 
 class VmTpmStarters(TierRepositoryTestCase):
     def test_fresh_starters_select_tpm_without_changing_local_configs_or_state_on_refresh(self):
         self.generate()
         retained = {}
-        services = 0
-        builders = 0
+        checked = set()
         for tier in range(3):
             repo = self.root / f'verify-tier-{tier}'
             for deployment in sorted((repo / 'terraform/deployments').iterdir()):
@@ -31,11 +30,12 @@ class VmTpmStarters(TierRepositoryTestCase):
                 guests = values['vm_instances']
                 self.assertTrue(guests)
                 self.assertTrue(all('tpm' not in guest for guest in values.get('lxc_instances', {}).values()))
-                if deployment.name in ('immutable-template', 'template-refresh'):
-                    builders += 1
+                checked.add((tier, deployment.name))
+                # The two template builders and the connected public ISO builder
+                # have no vTPM selected in their starters. Test explicit selection below.
+                if (tier, deployment.name) in {(0, 'immutable-template'), (0, 'template-refresh'), (0, 'ceremony-build')}:
                     self.assertTrue(all(guest.get('tpm') is None for guest in guests.values()))
                     continue
-                services += 1
                 self.assertTrue(all(guest['tpm'] == {} for guest in guests.values()), example)
                 self.assertIn('tpm = null to opt out (legacy default)', example.read_text())
                 self.assertIn('tpm_state_present = false', example.read_text())
@@ -46,7 +46,7 @@ class VmTpmStarters(TierRepositoryTestCase):
                 state.write_text(json.dumps({'version': 4, 'serial': 7, 'resources': [],
                                              'outputs': {'recovery': {'value': 'preserve'}}}))
                 retained.update({local: local.read_bytes(), state: state.read_bytes()})
-        self.assertEqual((services, builders), (14, 2))
+        self.assertSetEqual(checked, template_guest_roots())
         self.generate('--refresh')
         for path, original in retained.items():
             self.assertEqual(path.read_bytes(), original, path)
@@ -120,7 +120,7 @@ class VmTpm(TierRepositoryTestCase):
 
     def test_every_linux_root_passes_creation_only_tpm_and_null_keeps_no_tpm(self):
         self.generate()
-        count = 0
+        checked = set()
         for tier in range(3):
             deployments = self.root / f'verify-tier-{tier}/terraform/deployments'
             for deployment in sorted(deployments.iterdir()):
@@ -128,7 +128,7 @@ class VmTpm(TierRepositoryTestCase):
                 if not main.is_file() or 'each.value.firmware' not in main.read_text():
                     continue
                 with self.subTest(tier=tier, setup=deployment.name):
-                    count += 1
+                    checked.add((tier, deployment.name))
                     fixture, configuration, inputs = self.fixture(deployment)
                     absent = self.plan(fixture)
                     self.assertEqual(absent['actions'], ['create'])
@@ -146,7 +146,7 @@ class VmTpm(TierRepositoryTestCase):
                     inherited = self.plan(fixture)
                     self.assertEqual(inherited['after']['tpm_state'],
                                      [{'version': 'v2.0', 'datastore_id': 'disk-store'}])
-        self.assertEqual(count, 16, 'Update the test coverage when adding a Linux deployment root.')
+        self.assertSetEqual(checked, template_guest_roots())
 
     def test_tpm_rejects_unverified_or_populated_sources_invalid_values_and_template_reuse(self):
         self.generate()

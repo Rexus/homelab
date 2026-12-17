@@ -7,9 +7,10 @@ package GitLabStandaloneVmRealization {
     private import PlatformLogicalArchitecture::GuestStorageProvider;
     private import PlatformNetworkArchitecture::GuestNetworkLink;
     private import PlatformNetworkArchitecture::GuestNetworkSegment;
-    private import PlatformProductArchitecture::ApprovedLinuxGuestTemplate;
+    private import PlatformProductArchitecture::LinuxScsiTemplate;
     private import PlatformProductArchitecture::LinuxGuestOperatingSystem;
     private import PlatformProductArchitecture::LinuxVirtualGuest;
+    private import PlatformProductArchitecture::TemplateDerivedLinuxGuest;
     private import PlatformProductArchitecture::PreparedSdnGuestAttachment;
     private import PlatformProductArchitecture::ProxmoxVirtualNic;
     private import PlatformProductArchitecture::ProxmoxVirtualization;
@@ -68,7 +69,7 @@ package GitLabStandaloneVmRealization {
             filesystem identity, canonical mount and free space. Existing populated paths
             require a separate migration or restore decision before changing layout. */
     }
-    part def GitLabStandaloneVm specializes LinuxVirtualGuest {
+    part def GitLabStandaloneVm specializes TemplateDerivedLinuxGuest {
         port publishedHttps : GitHttpsEndpoint;
         port publishedGitSsh : GitSshEndpoint;
         part dataDisk[0..1] : VirtualGuestDisk;
@@ -101,12 +102,13 @@ package GitLabStandaloneVmRealization {
                 map and approved site overlay. The alias alone selects neither the physical
                 backing nor Ceph and establishes no availability or live migration. */
         }
-        item <'HL-GITLAB-VM-TEMPLATE'> 'Approved Red Hat-family clone source' : ApprovedLinuxGuestTemplate;
+        item <'HL-GITLAB-VM-TEMPLATE'> 'Approved Red Hat-family clone source' : LinuxScsiTemplate;
         item <'HL-GITLAB-VM-IMAGE'> 'Approved GitLab CE container image' : QualifiedGitLabImage;
         ref part <'HL-GITLAB-VM-BACKUP-CUSTODY'> 'Independent recovery copy' : BackupRecovery =
             RecoveryAccessArchitecture::'Authorized recovery path'.'Independent retained copy';
 
         part <'HL-GITLAB-VM-GUEST'> 'git-1' : GitLabStandaloneVm {
+            ref item :>> sourceTemplate = 'Standalone GitLab VM reference'.'Approved Red Hat-family clone source';
             port publishedHttps : GitHttpsEndpoint :>> GitLabStandaloneVm::publishedHttps;
             port publishedGitSsh : GitSshEndpoint :>> GitLabStandaloneVm::publishedGitSsh;
             part <'HL-GITLAB-VM-OS'> 'Linux guest OS' : GitLabLinuxOperatingSystem :>> LinuxVirtualGuest::linux {

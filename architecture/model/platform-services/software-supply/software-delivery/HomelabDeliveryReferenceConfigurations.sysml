@@ -11,7 +11,7 @@ package HomelabDeliveryReferenceConfigurations {
     private import PlatformLogicalArchitecture::RetainedRecoveryInputs;
     private import PlatformNetworkArchitecture::GuestNetworkLink;
     private import PlatformNetworkArchitecture::GuestNetworkSegment;
-    private import PlatformProductArchitecture::ApprovedLinuxGuestTemplate;
+    private import PlatformProductArchitecture::LinuxScsiTemplate;
     private import PlatformProductArchitecture::LocalGuestDiskService;
     private import PlatformProductArchitecture::ProxmoxVirtualization;
     private import PlatformProductArchitecture::ProxmoxVirtualNic;
@@ -59,7 +59,7 @@ package HomelabDeliveryReferenceConfigurations {
         part runner : ProtectedInfrastructureRunner;
         item workspace : LocalExecutionWorkspace;
     }
-    part def InfrastructureRunnerVm specializes PlatformProductArchitecture::LinuxVirtualGuest,
+    part def InfrastructureRunnerVm specializes PlatformProductArchitecture::TemplateDerivedLinuxGuest,
         PlatformLogicalArchitecture::InfrastructureControl {
         part linux : InfrastructureRunnerLinuxOs :>> PlatformProductArchitecture::LinuxVirtualGuest::linux;
     }
@@ -292,6 +292,7 @@ package HomelabDeliveryReferenceConfigurations {
                 release acceptance. */
         }
         part <'HL-DELIVERY-REFERENCE-CI-RUNNER'> 'iac-1 / trusted runner option' : InfrastructureRunnerVm {
+            ref item :>> sourceTemplate = 'Build execution boundaries'.'Approved Enterprise Linux clone source';
             part <'HL-IAC-RUNNER-OS'> 'Enterprise Linux guest OS' : InfrastructureRunnerLinuxOs
                 :>> InfrastructureRunnerVm::linux {
                 part <'HL-IAC-RUNNER-SERVICE'> 'GitLab Runner' : ProtectedInfrastructureRunner
@@ -345,7 +346,7 @@ package HomelabDeliveryReferenceConfigurations {
                 source. Boot enforcement or encrypted storage needs its own qualified profile. */
         }
         item <'HL-IAC-RUNNER-TEMPLATE'> 'Approved Enterprise Linux clone source'
-            : ApprovedLinuxGuestTemplate;
+            : LinuxScsiTemplate;
         ref part <'HL-IAC-RUNNER-HOSTING'> 'Proxmox virtual execution' : ProxmoxVirtualization =
             PlatformProductArchitecture::virtualization;
         ref part <'HL-IAC-RUNNER-STORAGE'> 'Proxmox local guest disks' : LocalGuestDiskService =

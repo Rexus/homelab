@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1513 661" role="img" aria-labelledby="title" data-view-id="linux-guest-deployment-state">
 <title id="title">Linux guest deployment | State and configuration handoff</title>
-<metadata>renderer=skyview-svg-12; source-sha256=5fcd5c9fbd1978e1b9e7e910629c932b204e1ad3e259e679693fc620133f17c5; view-sha256=85cd5128a1729a4046c4c54f690c97a34b4f21435229c574c881b69e6fd7df44</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=9e555ee38df6a49b0d79043b1958124640ca2467c60220fd039e9a566690ca08; view-sha256=85cd5128a1729a4046c4c54f690c97a34b4f21435229c574c881b69e6fd7df44</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

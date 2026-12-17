@@ -94,7 +94,7 @@ package HomelabLabEnvironmentSpecification {
             ref part <'HL-LAB-EXAMPLE-LOCAL-DISKS'> 'Proxmox local guest disks'
                 : PlatformProductArchitecture::LocalGuestDiskService =
                     PlatformProductArchitecture::virtualization.'Local guest disks';
-            part <'HL-LAB-VM-EXAMPLE'> 'lab-1 · Linux VM'[0..1] : PlatformProductArchitecture::LinuxVirtualGuest {
+            part <'HL-LAB-VM-EXAMPLE'> 'lab-1 · Linux VM'[0..1] : PlatformProductArchitecture::TemplateDerivedLinuxGuest {
                 part <'HL-LAB-VM-EXAMPLE-NIC'> 'VirtIO NIC' : PlatformProductArchitecture::ProxmoxVirtualNic
                     :>> PlatformProductArchitecture::LinuxVirtualGuest::nic {
                     port attachment :>> PlatformProductArchitecture::ProxmoxVirtualNic::attachment;
@@ -102,7 +102,8 @@ package HomelabLabEnvironmentSpecification {
                 part <'HL-LAB-VM-EXAMPLE-DISK'> 'OS disk' : PlatformProductArchitecture::VirtualGuestDisk
                     :>> PlatformProductArchitecture::LinuxVirtualGuest::bootDisk;
                 ref item <'HL-LAB-VM-EXAMPLE-IMAGE'> 'Approved VM clone source'
-                    : PlatformProductArchitecture::ApprovedLinuxGuestTemplate;
+                    : PlatformProductArchitecture::LinuxScsiTemplate
+                    :>> PlatformProductArchitecture::TemplateDerivedLinuxGuest::sourceTemplate;
                 doc /* Reuse the approved Linux VM clone contract. Tier 2 supplies the actual
                     resource inputs and site chooses the eligible host. */
             }

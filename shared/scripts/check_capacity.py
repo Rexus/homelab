@@ -11,7 +11,7 @@ import re
 import sys
 import tempfile
 
-from guest_plan import planned_guest
+from guest_plan import check_receipt_profile, planned_guest
 from check_restoration import assess_restoration, parse_json, plan_ready, read_json
 from proxmox_capacity import (Rejected, check_freshness, check_observation, check_plan, host_slots,
                               known, name, planned_resources, require, timestamp, unique_fields, valid_id)
@@ -263,6 +263,9 @@ def check_applied(selected, binding, report):
     expected = receipt(selected, report["members"], report["plannedAt"], report["planSHA256"], binding)
     require(report == {**expected, "appliedAt": report["appliedAt"]}
             and timestamp(report["plannedAt"]) <= timestamp(report["appliedAt"]), "wrong-apply-receipt")
+    for member in report["members"]:
+        profile = selected["memberProfiles"][member["key"]]
+        check_receipt_profile(member["guest"], selected["guestProfiles"][profile])
 
 
 def observe(args, selected, binding):

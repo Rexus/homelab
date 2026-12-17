@@ -14,9 +14,11 @@ package HomelabAccessProductArchitecture {
     private import PlatformProductArchitecture::ApprovedLinuxBootImage;
     private import PlatformProductArchitecture::ApprovedLinuxOsImageContent;
     private import PlatformProductArchitecture::ApprovedLinuxGuestTemplate;
+    private import PlatformProductArchitecture::LinuxScsiTemplate;
     private import PlatformProductArchitecture::LinuxCloneDeviceDefaults;
     private import PlatformProductArchitecture::ProxmoxLinuxGuestOperatingSystem;
     private import PlatformProductArchitecture::LinuxVirtualGuest;
+    private import PlatformProductArchitecture::TemplateDerivedLinuxGuest;
     private import PlatformProductArchitecture::LocalGuestDiskService;
     private import PlatformProductArchitecture::ProxmoxHostRuntime;
     private import PlatformProductArchitecture::ProxmoxVirtualNic;
@@ -56,7 +58,7 @@ package HomelabAccessProductArchitecture {
             with different preferred owners without enabling an application frontend. */
     }
 
-    part def <'HL-EDGE-GUEST-TYPE'> ReferenceEdgeMember specializes LinuxVirtualGuest {
+    part def <'HL-EDGE-GUEST-TYPE'> ReferenceEdgeMember specializes TemplateDerivedLinuxGuest {
         port listen : ServiceEndpoint;
         port origin : ServiceEndpoint;
         attribute referenceVmid : Integer;
@@ -102,8 +104,9 @@ package HomelabAccessProductArchitecture {
                 approved per-guest identity and IPv4 inputs. The Linux template preparation
                 guide uses IDE slot 2 and leaves site inputs unset until cloning. */
         }
-        ref item <'HL-EDGE-GUEST-TEMPLATE'> 'Approved Linux clone source' : ApprovedLinuxGuestTemplate {
-            part <'HL-EDGE-TEMPLATE-SCSI0'> 'Template scsi0' : VirtualGuestDisk {
+        ref item <'HL-EDGE-GUEST-TEMPLATE'> 'Approved Linux clone source' : LinuxScsiTemplate
+            :>> TemplateDerivedLinuxGuest::sourceTemplate {
+            part <'HL-EDGE-TEMPLATE-SCSI0'> 'Template scsi0' : VirtualGuestDisk :>> LinuxScsiTemplate::sourceDisk {
                 doc /* Disk owned by the stopped template. Terraform imports the approved
                     SHA-256-pinned image to this slot. The selected Tier 2 full clone owns
                     its own disk. Sources: Tier 0 proxmox_templates and Tier 2 vm modules. */

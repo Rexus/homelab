@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1450 500" role="img" aria-labelledby="title" data-view-id="independent-health-runtime">
 <title id="title">Independent health | Detection and notification</title>
-<metadata>renderer=skyview-svg-12; source-sha256=4e0c369fc4710a97c96ee90992e8864734e5999e571790fa4e184da396a012eb; view-sha256=806e7d6ac7101608f0ba16fdc036320575864b9b1f1968ba51c3f7d8a4c2089d</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=82bf8b71f95fc3d697392c4b7ca22b7969ace14810802781031cb7b69092a5b6; view-sha256=806e7d6ac7101608f0ba16fdc036320575864b9b1f1968ba51c3f7d8a4c2089d</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

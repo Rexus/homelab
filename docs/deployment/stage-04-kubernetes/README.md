@@ -277,7 +277,12 @@ set +a
 export PROXMOX_VE_ENDPOINT="${PROXMOX_API_URL:?Set the real Proxmox API URL}"
 export PROXMOX_VE_API_TOKEN="${PROXMOX_API_TOKEN_ID:?Set the token ID}=${PROXMOX_API_TOKEN_SECRET:?Set the token secret}"
 bash scripts/kubernetes-cluster.sh plan
+bash scripts/kubernetes-cluster.sh export-plan
 ```
+
+Before apply, [check the saved topology](procedures/talos-terraform.md#review-saved-topology)
+with `--cluster-role control`. Retain the protected plan export for the membership
+check in Step 19. Resolve any mismatch before continuing.
 
 Review every VMID, image, MAC, live disk, initial host, complete patch list, endpoint and secret resource.
 Do not print tokens or disable TLS verification. This dedicated helper **requires a saved plan**.
@@ -582,7 +587,9 @@ kubectl get nodes -o wide
 kubectl get pods -A
 ```
 
-Stop on unexpected nodes, contexts or unhealthy system pods. Confirm protected collection still passes after
+For the newly provisioned cluster, [compare actual membership](procedures/talos-terraform.md#verify-and-hand-over)
+with the protected plan export from Step 8. Stop on unexpected nodes, contexts or unhealthy system pods.
+Confirm protected collection still passes after
 all consumers, then complete the [cluster-foundation gates](procedures/kubernetes.md#cluster-foundation):
 real traffic/DNS/image access, persistent claim recovery, intended private ingress/TLS, database capability,
 Flux commit/decryption, native node/pod/API logging and independent failure/recovery behavior.

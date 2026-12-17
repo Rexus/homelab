@@ -190,6 +190,15 @@ scope. Protected logs alone leave the privacy assessment open.
 
 ### The three Kubernetes roles
 
+Start with [cluster provisioning](../reference/capabilities/04-hosting/03-kubernetes.md#implementation).
+Follow the [operator scenario](../../architecture/model/platform-services/workload-execution/kubernetes/KubernetesUseCases.sysml)
+through the [change and inspection decisions](../../architecture/model/platform-services/workload-execution/kubernetes/KubernetesFunctionalArchitecture.sysml)
+to [the three existing service occurrences](../../architecture/model/platform-services/workload-execution/kubernetes/KubernetesLogicalArchitecture.sysml).
+Each operator retains the combined VM and Talos state in that tier. Compare
+[the selected topology](implementation-binding.md#verify-the-selected-control-kaas-topology)
+and [authority checks](../../architecture/model/platform-services/workload-execution/kubernetes/KubernetesVerificationCases.sysml)
+before accepting a cluster. Then check each workload separately.
+
 - [Control | NetBox cache workload](../../architecture/generated/control-services/kubernetes/ControlNetBoxCacheWorkload.svg)
   How do the NetBox namespace, headless Service and StatefulSet relate to the cache Pods?
 - [Control | NetBox network dependencies](../../architecture/generated/control-services/kubernetes/ControlNetBoxNetworkDependencies.svg)

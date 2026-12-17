@@ -24,13 +24,14 @@ package HomelabPrivateApiEndpoint {
         doc /* The Tier 0 role installs the distribution packages on the approved Enterprise Linux
             clone. Keepalived uses one unicast VRRP instance per configured private endpoint. */
     }
-    part def ApiGateway specializes PlatformProductArchitecture::LinuxVirtualGuest {
+    part def ApiGateway specializes PlatformProductArchitecture::TemplateDerivedLinuxGuest {
         port frontend : PrivateApiEndpoint;
         port backend : PrivateApiEndpoint;
         part 'Enterprise Linux guest OS' : ApiGatewayOs :>> PlatformProductArchitecture::LinuxVirtualGuest::linux;
         part 'OS disk' : PlatformProductArchitecture::VirtualGuestDisk
             :>> PlatformProductArchitecture::LinuxVirtualGuest::bootDisk;
-        ref item 'Approved Linux VM clone source' : PlatformProductArchitecture::ApprovedLinuxGuestTemplate;
+        ref item 'Approved Linux VM clone source' : PlatformProductArchitecture::LinuxScsiTemplate
+            :>> PlatformProductArchitecture::TemplateDerivedLinuxGuest::sourceTemplate;
         bind frontend = 'Enterprise Linux guest OS'.HAProxy.frontend;
         bind backend = 'Enterprise Linux guest OS'.HAProxy.backend;
         dependency <'HL-PRIVATE-API-OS-BOOT'> 'Boots from its own cloned OS disk'

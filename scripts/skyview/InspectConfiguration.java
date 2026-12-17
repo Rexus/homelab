@@ -148,6 +148,17 @@ public class InspectConfiguration {
         var manual = checkClone(manualGuest, manualSource, cloneMode, sourceRole, diskRole);
         manual.put("guest", symbol(manualGuest));
         result.put("manualClone", manual);
+        // A service may need a different OS qualification. Bind its own template
+        // while requiring the same inherited full-copy mode and owned source disk.
+        var examples = new TreeMap<String,Object>();
+        for (var entry : query.getAsJsonObject("examples").entrySet()) {
+            var guest = (PartUsage)engine.resolve(entry.getKey());
+            var source = (ItemUsage)engine.resolve(entry.getValue().getAsString());
+            var selected = checkClone(guest, source, cloneMode, sourceRole, diskRole);
+            if (guest.getDeclaredShortName() == null || examples.put(guest.getDeclaredShortName(), selected) != null)
+                throw new IllegalArgumentException("Expected a distinct named clone example: " + entry.getKey());
+        }
+        result.put("serviceClones", examples);
         var osType = (PartDefinition)engine.resolve(query.get("osType").getAsString());
         var service = feature(osType, query.get("service").getAsString());
         if (!(service instanceof PartUsage agent) || agent.getOwningType() != osType

@@ -27,9 +27,14 @@ variable "template_node_name" {
 }
 
 variable "full_clone" {
-  description = "Clone type at creation. Defaults to full; changing it does not convert an existing linked clone."
+  description = "Create an independent full clone. Changing this input cannot convert an existing linked disk."
   type        = bool
   default     = true
+
+  validation {
+    condition     = var.full_clone == true
+    error_message = "A template-derived VM must own its boot disk. Omit full_clone or select true. Migrate existing linked disks separately."
+  }
 }
 
 variable "firmware" {

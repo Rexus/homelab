@@ -6,8 +6,9 @@ package GuestProvisioningInputs {
     private import HomelabTierOwnership::TierRepositoryScope;
     private import PlatformNetworkArchitecture::GuestNetworkLink;
     private import PlatformNetworkArchitecture::GuestNetworkSegment;
-    private import PlatformProductArchitecture::ApprovedLinuxGuestTemplate;
+    private import PlatformProductArchitecture::LinuxScsiTemplate;
     private import PlatformProductArchitecture::LinuxVirtualGuest;
+    private import PlatformProductArchitecture::TemplateDerivedLinuxGuest;
     private import PlatformProductArchitecture::LocalGuestDiskService;
     private import PlatformProductArchitecture::ProxmoxVirtualNic;
     private import PlatformProductArchitecture::ProxmoxVirtualization;
@@ -133,13 +134,14 @@ package GuestProvisioningInputs {
         part <'HL-GUEST-INPUTS-ANSIBLE'> 'Tier 2 Ansible guest configuration' : TierAnsibleGuestConfiguration {
             ref item :>> common = 'lab-2 illustrative inputs'.'One inventory and ordered data vars';
         }
-        part <'HL-GUEST-INPUTS-VM'> 'lab-2 · guide example' : LinuxVirtualGuest {
+        part <'HL-GUEST-INPUTS-VM'> 'lab-2 · guide example' : TemplateDerivedLinuxGuest {
+            ref item :>> sourceTemplate = 'Lab VM provisioning input example'.'Approved Linux clone source';
             part <'HL-GUEST-INPUTS-NIC'> 'VirtIO NIC' : ProxmoxVirtualNic :>> LinuxVirtualGuest::nic {
                 port attachment : GuestNetworkLink :>> ProxmoxVirtualNic::attachment;
             }
             part <'HL-GUEST-INPUTS-DISK'> 'scsi0 · OS disk' : VirtualGuestDisk :>> LinuxVirtualGuest::bootDisk;
         }
-        item <'HL-GUEST-INPUTS-TEMPLATE'> 'Approved Linux clone source' : ApprovedLinuxGuestTemplate;
+        item <'HL-GUEST-INPUTS-TEMPLATE'> 'Approved Linux clone source' : LinuxScsiTemplate;
         ref part <'HL-GUEST-INPUTS-PROXMOX'> 'Proxmox virtual execution' : ProxmoxVirtualization =
             PlatformProductArchitecture::virtualization;
         ref part <'HL-GUEST-INPUTS-LOCAL-DISK'> 'Proxmox local guest disks' : LocalGuestDiskService =

@@ -23,8 +23,11 @@ package FoundationVerificationCases {
             host security and bootstrap results, including exceptions and independent access.
             Record the approved revision and template VMID used for a disposable full clone,
             then read the selected Linux VMID independently from Shared. Check the revised
-            selection against its own qualification if the default changes. The earlier
-            manual boot-1 source can differ. Repeat with an approved existing execution host. */
+            selection against its own qualification if the default changes. Keep the VMID
+            fixed and substitute another approved revision, omit revision evidence or withdraw
+            approval. Each must block handoff until the selected revision has its own current
+            successful trial and approval. The earlier manual boot-1 source can differ.
+            Repeat with an approved existing execution host. */
         doc Refusal /* Exercise a different Shared VMID, an unqualified clone, a missing guest
             restore result and a missing original-state recovery result separately. Each
             prevents entry to Stage 1. A successful backup job alone cannot pass either

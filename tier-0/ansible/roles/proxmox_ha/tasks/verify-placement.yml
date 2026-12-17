@@ -27,10 +27,8 @@
   ansible.builtin.assert:
     that:
       - item.resources is sequence and item.resources is not string and item.resources is not mapping
-      - >-
-        (item.resources | difference(selected) | length == 0)
-        if item.rule == proxmox_ha_group.key
-        else (item.resources | intersect(selected) | length == 0)
+      - item.rule != proxmox_ha_group.key or (item.resources | difference(selected) | length == 0)
+      - item.rule == proxmox_ha_group.key or (item.resources | intersect(selected) | length == 0)
     fail_msg: >-
       Existing rule {{ item.rule }} conflicts with {{ proxmox_ha_group.key }}.
       Resolve the previous membership explicitly before enrollment.

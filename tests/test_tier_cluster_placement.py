@@ -8,19 +8,25 @@ import unittest
 
 import yaml
 
-from tier_repo_test_support import TierRepositoryTestCase
+from tier_repo_test_support import TierRepositoryTestCase, template_guest_roots
 
 
 class ClusterPlacement(TierRepositoryTestCase):
     def test_every_generated_root_forwards_template_source_node(self):
         self.generate()
-        count = 0
-        for tier in ("tier-0", "tier-1", "tier-2"):
-            repo = self.root / f"verify-{tier}"
+        checked = set()
+        for tier in range(3):
+            repo = self.root / f"verify-tier-{tier}"
             for setup in (repo / ".deployment-setups").read_text().splitlines():
                 root = repo / "terraform/deployments" / setup
                 main = (root / "main.tf").read_text()
                 variables = (root / "variables.tf").read_text()
+                if (tier, setup) == (0, "ceremony"):
+                    self.assertRegex(main, r'boot_order\s*=\s*\["ide2"\]')
+                    self.assertIn('proxmox_virtual_environment_file.image[each.value.node_name].id', main)
+                    self.assertNotIn('module "vms"', main)
+                    self.assertNotRegex(main, r'\bclone\s*\{')
+                    continue
                 self.assertRegex(main, r"template_node_name\s*=\s*each.value.template_node_name")
                 self.assertIn('variable "proxmox_template_catalog"', variables)
                 self.assertRegex(main, r"proxmox_template_catalog\s*=\s*var.proxmox_template_catalog")
@@ -28,8 +34,8 @@ class ClusterPlacement(TierRepositoryTestCase):
                     self.assertRegex(main.split('module "lxcs"')[1], r"vlan_id\s*=\s*each.value.vlan_id")
                 else:
                     self.assertEqual(setup, 'cluster-endpoint')
-                count += 1
-        self.assertEqual(count, 16)
+                checked.add((tier, setup))
+        self.assertSetEqual(checked, template_guest_roots())
         for tier in ("tier-0", "tier-1", "tier-2"):
             vm = (self.root / f"verify-{tier}/terraform/modules/vm/main.tf").read_text()
             self.assertIn("node_name, clone, description, operating_system, serial_device,", vm)

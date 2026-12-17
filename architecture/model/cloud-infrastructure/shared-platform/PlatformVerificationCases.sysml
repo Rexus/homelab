@@ -97,6 +97,14 @@ package PlatformVerificationCases {
     }
     dependency <'HL-VC-CLONE-CREATION'> 'Exercise the creation branch'
         from assessIndependentTemplateClone to PlatformFunctionalArchitecture::provisionTemplateGuest;
+    dependency <'HL-VC-CLONE-SCOPES'> 'Evaluate each applicable Linux selection'
+        from assessIndependentTemplateClone to PlatformProductArchitecture::TemplateDerivedLinuxGuest {
+        doc /* Apply independently to each selected guest and its own creation record.
+            The issuer, directory, monitoring and logging guests may require different
+            source qualifications. Check the original boot disk and retained service data
+            before and after a successor. Restore from the owner's trusted recovery inputs.
+            This check gives no provisioning authority to a consumer. */
+    }
     dependency <'HL-VC-CLONE-REFUSAL'> 'Check unauthorized requests separately'
         from assessIndependentTemplateClone to HomelabChangeVerification::assessChangeAuthority;
 

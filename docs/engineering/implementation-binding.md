@@ -21,7 +21,7 @@ procedure and the selected operating configuration owns its values.
 - [Platform VM protection](#platform-vm-protection)
 - [Cache host separation](#cache-host-separation)
 - [Software Intake guest networks](#software-intake-guest-networks)
-- [Verify the selected Control KaaS topology](#verify-the-selected-control-kaas-topology)
+- [Verify each selected KaaS topology](#verify-the-selected-control-kaas-topology)
 - [Project the Control database count into Ansible](#project-the-control-database-count-into-ansible)
 - [Verify rendered Control database counts](#verify-rendered-control-database-counts)
 - [Check the NetBox workload and network paths](#check-the-netbox-workload-and-network-paths)
@@ -43,7 +43,7 @@ procedure and the selected operating configuration owns its values.
 | `HL-PRODUCT-PUBLICATION` | Tier 1 [acquisition](../../tier-1/ansible/roles/software_intake/files/runtime/tasks/source.yml), [scan](../../tier-1/ansible/roles/software_intake/files/runtime/tasks/scan.yml), [publication](../../tier-1/ansible/roles/software_intake/files/runtime/tasks/publish.yml) and [quarantine](../../tier-1/ansible/roles/software_intake/files/runtime/tasks/quarantine.yml) | Distinct optional verified-publication implementation; its gates are not features of the Tier 2 proxy or proof of current malware-definition qualification |
 | `HL-PLATFORM`, `HL-PRODUCT-PROXMOX`, `HL-HARDWARE` | [Guest VM module](../../tier-2/terraform/modules/vm/main.tf), [foundation procedure](../deployment/foundation/README.md) | Repository-selected execution, disk and attachment owners; the native accepted three-host allocation is to-be intent, not discovered devices, commissioned capacity or failure-domain proof |
 | `HL-KAAS-LAB`, `HL-KAAS-SERVICES`, `HL-KAAS-CONTROL` | [Kubernetes authority](../reference/capabilities/04-hosting/03-kubernetes.md), tier-local node roots in [Tier 0](../../tier-0/terraform/deployments/kubernetes/machines.tf), [Tier 1](../../tier-1/terraform/deployments/kubernetes/machines.tf) and [Tier 2](../../tier-2/terraform/deployments/kubernetes/machines.tf) | Existing separate-authority inputs support the accepted three-member topology; native placement allocates nine members across three hosts, while migration enforcement, endpoints and surviving capacity remain unqualified |
-| `HL-CFG-PLATFORM-TYPE`, `HL-THREE-HOST-CONFIGURATION` | [Configuration contract](../../architecture/model/cloud-infrastructure/shared-platform/hosting/PlatformConfiguration.sysml), [selected baseline](../../architecture/model/configurations/ThreeHostBaseline.sysml), [Tier 0 example](../../tier-0/terraform/deployments/kubernetes/terraform.tfvars.example) | [Control topology](#verify-the-selected-control-kaas-topology) is checked against a supplied Terraform plan. [PostgreSQL counts](#project-the-control-database-count-into-ansible) feed Ansible. Worker and OSD selections remain open. |
+| `HL-CFG-PLATFORM-TYPE`, `HL-THREE-HOST-CONFIGURATION` | [Configuration contract](../../architecture/model/cloud-infrastructure/shared-platform/hosting/PlatformConfiguration.sysml), [selected baseline](../../architecture/model/configurations/ThreeHostBaseline.sysml), [Tier 0 example](../../tier-0/terraform/deployments/kubernetes/terraform.tfvars.example) | Check [Lab, Services and Control](#verify-the-selected-control-kaas-topology) against each tier's own Terraform plan. [PostgreSQL counts](#project-the-control-database-count-into-ansible) feed Ansible. Worker and OSD selections remain open. |
 | `HL-PRODUCT-CEPH` | [RBD CSI profile](../../shared/ansible/roles/cluster_platform/templates/ceph-rbd.yml.j2), [storage qualification](../../shared/ansible/roles/cluster_platform/tasks/storage.yml) | Consumers of an existing Ceph pool; they do not commission the proposed replicated block service or establish its pool settings, host placement, durable flushes or degraded capacity |
 | `HL-PRODUCT-IDP-DB`, `HL-PRODUCT-INVENTORY-DB` | [Control CNPG template](../../tier-0/ansible/roles/control_applications/templates/database.yml.j2), [defaults](../../tier-0/ansible/roles/control_applications/defaults/main.yml) | Per-product databases share a generated count default. The template sets Kubernetes-host anti-affinity. Synchronous durability, failover quorum, physical placement, fencing and client commit behavior remain unqualified. |
 | `HL-PRODUCT-VAULT-RAFT` | [Control Vault values](../../tier-0/ansible/roles/control_applications/templates/vault-values.yml.j2), [seal guards](../../tier-0/ansible/roles/control_applications/tasks/vault-seal.yml) | Existing Raft and three-replica defaults with selectable seal inputs; dedicated member volumes, physical separation, flush/quorum behavior and independent unseal still require qualification; no seal migration is selected |
@@ -167,6 +167,27 @@ The cache and publication worker can use different approved revisions of this pr
    A corrected input cannot establish disk independence for an existing guest.
 
 Use the [cross-tier assessment](verification.md#reusable-vm-templates) to check actual reuse.
+
+### Other service owners
+
+The [independent clone requirement](../../architecture/model/cloud-infrastructure/shared-platform/PlatformRequirements.sysml)
+applies to **every template-derived VM**. All three VM modules now validate `full_clone`
+before creation. The default is true. An explicit false or a null reaching the module
+is refused. A root may resolve an omitted optional value to its full-copy default.
+Run each tier's `terraform test` from `terraform/modules/vm` with the provider installed.
+The [mocked placement cases](../../tier-0/terraform/modules/vm/tests/placement.tftest.hcl)
+check refusal, creation and a later source change while retaining the original clone.
+For older installations, [migrate linked disks](../operations/01-hosting/templates/linked-clones.md)
+before withdrawing the old source. The validation cannot inspect or convert those disks.
+
+Follow [the service owners](shared-platform-review.md#other-platform-consumers) to their
+specific OS and recovery needs. The publication field `placementConsistency.serviceCloneExamples`
+checks named source bindings through the native parser. Its keys are model occurrences,
+including optional choices. The [negative case](../../tests/test_selected_configuration_assessment.py)
+substitutes the directory image for the issuer image. Both can be valid Linux templates,
+but their qualifications are different. Profiles without a selected image retain that
+decision with the site. Granting access to a service's own play does not grant infrastructure
+write access. Only the two [delegated roots](delegated-capacity.md) implement that workflow.
 Catalog membership alone cannot establish approval or guest compliance.
 
 ### Publication and delegated execution
@@ -410,20 +431,27 @@ provider. The guest tests run `terraform console -plan` on each generated resolv
 managed resources or Proxmox configuration and compare controller-only Ansible assertions.
 The standard publication job leaves this separate tool check out.
 
-## Verify the selected Control KaaS topology
+<a id="verify-the-selected-control-kaas-topology"></a>
+
+## Verify each selected KaaS topology
 
 The [selected native configuration](../../architecture/model/configurations/ThreeHostBaseline.sysml)
-supplies the Control voter count, quorum, one-host failure budget and voter distribution across
-physical slots. The Tier 0 Terraform root supplies the resource keys, VMIDs and concrete site settings.
+supplies the voter count, quorum, one-host failure budget and voter distribution across
+physical slots for Lab, Services and Control. Each tier's Terraform root supplies the
+resource keys, VMIDs and concrete site settings.
 Apply the comparison to the full final resource set from the saved plan. A plan with no changes can
 satisfy the design. A count of three by itself leaves open whether the voters share a failure domain.
 
-The owning Tier 0 workflow uses `bash scripts/kubernetes-cluster.sh plan` and
-`bash scripts/kubernetes-cluster.sh export-plan` to prepare a protected, saved plan review. From
-the Homelab source checkout, run the [read-only topology check](../../scripts/skyview/check_control_plan.py):
+The owning operator uses `bash scripts/kubernetes-cluster.sh plan` and
+`bash scripts/kubernetes-cluster.sh export-plan` to prepare a private review. Retain the exact
+export under protected custody before apply, as the wrapper removes the working export.
+Run the [topology check](../../scripts/skyview/check_control_plan.py) from the source checkout.
+Use `--cluster-role lab` for Tier 2, `services` for Tier 1 or `control` for Tier 0 (the default).
+Select the matching tier's plan, host mapping and observation for each run.
 
 ```bash
 python3 scripts/skyview/check_control_plan.py \
+  --cluster-role control \
   --selection architecture/generated/manifest.json \
   --terraform-plan path/to/tier-0/secrets/talos/plan.json \
   --host-slots path/to/control-host-slots.json
@@ -432,7 +460,8 @@ python3 scripts/skyview/check_control_plan.py \
 The private host mapping contains `hosts`, an array in native slot order. Each row has the verified
 Proxmox `nodeName` and independently established `physicalHostId`. The checker joins the full
 planned Proxmox and Talos populations by resource key, validates each required identity and role,
-compares the Control voter distribution with the native vector, and evaluates the minimum quorum
+checks the selected tier tag, Talos targets, bootstrap voter and scheduling path,
+compares that role's voter distribution with the native vector, and evaluates the minimum quorum
 after losing any one host. It reports planned VM creates, replacements and deletes separately from
 that end-state result. Keep the saved binary plan and its JSON private. The JSON can contain secrets.
 [Terraform plan JSON format](https://developer.hashicorp.com/terraform/internals/json-format)

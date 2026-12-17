@@ -74,7 +74,7 @@ Set these per guest in **the owning tier's `terraform/deployments/<setup>/terraf
 | Field | Behavior |
 | --- | --- |
 | `size`, `cores`, `memory` | Shared VM profile, with optional per-field CPU/RAM overrides; memory is MiB. See [scaling and host capacity](capabilities/04-hosting/01-runtime.md#scaling-and-host-capacity) |
-| `full_clone` | Creation-only; `true` by default. Changing it does not convert an existing linked clone; use [full-clone cutover](../operations/01-hosting/change-vmid.md) |
+| `full_clone` | Omit or set to `true`. Every tier's VM module rejects linked copies. Changing an input cannot convert an existing linked disk. Preserve the source until [full-clone migration](../operations/01-hosting/templates/linked-clones.md) is verified. |
 | `firmware` | Creation-only BIOS/machine/SCSI/EFI profile from the selected Shared template; optional complete creation override. Existing/imported boot hardware is preserved; see the [catalog contract](template-catalog.md#how-consumers-use-it) |
 | `tpm` | New service starters select `{}`: unique TPM 2.0, inherited VM-image storage; optional `datastore_id` override. Requires the actual source catalog's `tpm_state_present = false`. Null/omitted retains the legacy request; existing TPM state stays preserved. [Creation and maintenance](../operations/01-hosting/guest-hardening.md#guest-tpm) |
 | `initialization_datastore_id` | Optional Cloud-Init media datastore override; omission uses the selected storage-class mapping |

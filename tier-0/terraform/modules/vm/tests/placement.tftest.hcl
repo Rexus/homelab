@@ -11,8 +11,71 @@ variables {
   disk_size_gb       = 32
 }
 
+run "reject_linked_clone_before_creation" {
+  command = plan
+
+  variables {
+    full_clone = false
+  }
+
+  expect_failures = [var.full_clone]
+}
+
+run "reject_null_clone_mode" {
+  command = plan
+
+  variables {
+    full_clone = null
+  }
+
+  expect_failures = [var.full_clone]
+}
+
+# Creation-only firmware is visible before the first mock apply.
+run "explicit_firmware_and_interface_inputs_reach_the_vm" {
+  command = plan
+
+  variables {
+    firmware = {
+      bios                  = "ovmf"
+      machine               = "q35"
+      scsi_hardware         = "virtio-scsi-pci"
+      efi_pre_enrolled_keys = false
+    }
+    initialization_datastore_id = "vm-storage"
+    nic_firewall                = false
+    full_clone                  = true
+  }
+
+  assert {
+    condition = (
+      proxmox_virtual_environment_vm.this.bios == "ovmf" &&
+      proxmox_virtual_environment_vm.this.machine == "q35" &&
+      proxmox_virtual_environment_vm.this.scsi_hardware == "virtio-scsi-pci" &&
+      length(proxmox_virtual_environment_vm.this.efi_disk) == 1 &&
+      !proxmox_virtual_environment_vm.this.efi_disk[0].pre_enrolled_keys
+    )
+    error_message = "An explicitly matched UEFI template must retain its firmware contract."
+  }
+
+  assert {
+    condition = (
+      proxmox_virtual_environment_vm.this.clone[0].full &&
+      !proxmox_virtual_environment_vm.this.network_device[0].firewall &&
+      proxmox_virtual_environment_vm.this.initialization[0].datastore_id == "vm-storage" &&
+      !proxmox_virtual_environment_vm.this.disk[0].iothread
+    )
+    error_message = "Explicit clone/NIC/media inputs must reach the resource; PCI SCSI does not support IOThread."
+  }
+}
+
 run "create_on_selected_node_from_remote_template" {
   command = apply
+
+  assert {
+    condition     = proxmox_virtual_environment_vm.this.clone[0].full
+    error_message = "The new VM must own an independent copy of the source disk."
+  }
 
   assert {
     condition     = proxmox_virtual_environment_vm.this.network_device[0].firewall
@@ -39,8 +102,14 @@ run "retain_current_placement_but_manage_hardware" {
   command = plan
 
   variables {
-    node_name = "pve03"
-    memory    = 8192
+    node_name      = "pve03"
+    memory         = 8192
+    template_vm_id = 9101
+  }
+
+  assert {
+    condition     = proxmox_virtual_environment_vm.this.clone[0].vm_id == 9100 && proxmox_virtual_environment_vm.this.clone[0].full
+    error_message = "A successor template must leave the retained full clone on its original creation record."
   }
 
   assert {
@@ -54,42 +123,5 @@ run "retain_current_placement_but_manage_hardware" {
       proxmox_virtual_environment_vm.this.memory[0].floating == 0
     )
     error_message = "RAM overrides must stay managed and retain disabled ballooning."
-  }
-}
-
-run "explicit_firmware_and_interface_inputs_reach_the_vm" {
-  command = plan
-
-  variables {
-    firmware = {
-      bios                  = "ovmf"
-      machine               = "q35"
-      scsi_hardware         = "virtio-scsi-pci"
-      efi_pre_enrolled_keys = false
-    }
-    initialization_datastore_id = "vm-storage"
-    nic_firewall                = false
-    full_clone                  = false
-  }
-
-  assert {
-    condition = (
-      proxmox_virtual_environment_vm.this.bios == "ovmf" &&
-      proxmox_virtual_environment_vm.this.machine == "q35" &&
-      proxmox_virtual_environment_vm.this.scsi_hardware == "virtio-scsi-pci" &&
-      length(proxmox_virtual_environment_vm.this.efi_disk) == 1 &&
-      !proxmox_virtual_environment_vm.this.efi_disk[0].pre_enrolled_keys
-    )
-    error_message = "An explicitly matched UEFI template must retain its firmware contract."
-  }
-
-  assert {
-    condition = (
-      !proxmox_virtual_environment_vm.this.clone[0].full &&
-      !proxmox_virtual_environment_vm.this.network_device[0].firewall &&
-      proxmox_virtual_environment_vm.this.initialization[0].datastore_id == "vm-storage" &&
-      !proxmox_virtual_environment_vm.this.disk[0].iothread
-    )
-    error_message = "Explicit clone/NIC/media inputs must reach the resource; PCI SCSI does not support IOThread."
   }
 }

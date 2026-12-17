@@ -23,11 +23,15 @@ package BootstrapVerificationCases {
         subject guest : ManualBootstrapVm = 'Bootstrap execution host realization'.'boot-1 · manual full clone';
         doc /* Manual VM path only. Record the approved image, source VMID and disk, operator
             full-copy task, resulting disk and backing chain. Reject an unknown or linked base.
-            A later catalog adoption or replacement preserves the existing boot and workspace
-            disks. The existing Linux host path has no clone to assess. */
+            Preserve the original manual approval and protected profile as the guest's
+            birth revision. A later catalog adoption or replacement preserves that record
+            and the existing boot and workspace disks. The existing Linux host path has
+            no clone to assess. */
     }
     dependency <'HL-BOOT1-VERIFY-CLONE'> 'Qualify the manual VM when selected'
         from assessBootstrapAccess to checkBootstrapClone;
+    dependency <'HL-BOOT1-VERIFY-ORIGIN'> 'Retain the manual approval'
+        from checkBootstrapClone to 'Bootstrap execution host realization'::'boot-1 · manual full clone'::birthRevision;
 
     verification <'HL-VC-BOOTSTRAP-RETURN'> checkBootstrapRestoration :
         HomelabRecoveryVerificationCases::assessFailureRestoration {

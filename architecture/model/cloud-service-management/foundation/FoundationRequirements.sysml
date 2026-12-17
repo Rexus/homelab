@@ -1,6 +1,7 @@
 package FoundationRequirements {
     private import ScalarValues::Boolean;
     private import ScalarValues::Integer;
+    private import ScalarValues::String;
 
     requirement <'HL-REQ-FOUNDATION-HANDOFF'> qualifiedFoundationHandoff : SYSMOD::ExtendedRequirement {
         subject system : HomelabLogicalArchitecture::Homelab = HomelabLogicalArchitecture::context.homelab;
@@ -9,7 +10,8 @@ package FoundationRequirements {
             doc /* Homelab shall withhold Stage 1 until the operator verifies protected access,
                 records host security and exceptions, and proves bootstrap and recovery access
                 using the selected acquisition route. The tested clone must use the approved
-                Linux template selected in Shared. Require separate successful results for
+                Linux template selected in Shared and its revision must still be approved
+                for new clones. Require separate successful results for
                 guest restoration and recovery of the original state and writer bindings. */
         }
     }
@@ -36,12 +38,16 @@ package FoundationRequirements {
         in attribute cloneQualified : Boolean;
         in attribute testedTemplateId : Integer;
         in attribute sharedTemplateId : Integer;
+        in attribute testedRevision : String;
+        in attribute selectedRevision : String;
+        in attribute approvalActive : Boolean;
         in attribute guestRestoreVerified : Boolean;
         in attribute originalStateRecoveryVerified : Boolean;
         protectedAccessVerified and hostSecurityRecorded and
             BootstrapRequirements::BootstrapAccessAllowed(
                 bootstrapVerified, offline, connectedSourceVerified, offlineBundleVerified) and
             cloneQualified and testedTemplateId > 0 and testedTemplateId == sharedTemplateId and
+            PlatformRequirements::TemplateSourceAllowed(true, selectedRevision, testedRevision, approvalActive) and
             guestRestoreVerified and originalStateRecoveryVerified
     }
 }

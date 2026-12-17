@@ -119,10 +119,12 @@ and logging. At actions 8/9, from **the owning tier root**, run:
 
 ```bash
 bash scripts/kubernetes-cluster.sh plan
+bash scripts/kubernetes-cluster.sh export-plan
 ```
 
 Require only the intended new VMs and ISO uploads, OVMF/q35, a unique `tpm_state` per VM,
-EFI `4m`, ISO `ide0` and network-only NoCloud `ide2`. Review before applying:
+EFI `4m`, ISO `ide0` and network-only NoCloud `ide2`. Complete
+the [tier's topology review](talos-terraform.md#review-saved-topology) before applying.
 
 ```bash
 bash scripts/kubernetes-cluster.sh apply
@@ -144,12 +146,14 @@ From **the owning tier root**, prepare the plan:
 
 ```bash
 bash scripts/kubernetes-cluster.sh plan
+bash scripts/kubernetes-cluster.sh export-plan
 ```
 
 Review before continuing: require the ISO media to change to `none`, with the existing CD-ROM
 device and disk-first boot order retained. Stop on any boot-order/hardware replacement or unrelated
 VM change; use [serial maintenance](../../../operations/01-hosting/maintenance.md#talos-updates)
 for a separate required change. The approved ISO remains retained in storage/state.
+Repeat the [topology review](talos-terraform.md#review-saved-topology) on the new saved plan.
 
 After accepting **that saved plan**, run from **the same tier root**:
 
