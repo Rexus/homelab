@@ -115,6 +115,25 @@ package PlatformConfiguration {
     dependency <'HL-CFG-PROTECTION-CONTRACT'> from SeparateVmPlacement
         to PlatformRequirements::protectVmGroup;
 
+    constraint def <'HL-CFG-BALANCED-PAIR-LOAD'> BalancedPairLoad {
+        in hostCount : Integer;
+        in pairCount : Integer;
+        in slotsPerHost : Integer;
+        in loadByHost : Integer[0..*] ordered nonunique;
+        doc /* Equal-size VMs on interchangeable hosts only. Each load must be the floor
+            or ceiling of 2 * pairCount / hostCount. Evaluate full membership on the
+            starting pool and again on survivors if full repair there is proposed.
+            Check each group's SeparateVmPlacement and simultaneous restart eligibility
+            independently. Balance is an example objective, never an HA prerequisite. */
+        ProxmoxHaBehavior::SeparateGroupFits(2, hostCount) and pairCount > 0 and
+        SequenceFunctions::size(loadByHost) == hostCount and
+        NumericalFunctions::sum(loadByHost) == 2 * pairCount and
+        loadByHost->forAll { in load : Integer;
+            load >= 0 and load <= slotsPerHost and
+            (load - 1) * hostCount < 2 * pairCount and
+            (load + 1) * hostCount > 2 * pairCount }
+    }
+
     constraint def <'HL-CFG-QUORUM-PLACEMENT'> OneHostQuorumPlacement {
         in hostCount : Integer;
         in memberCount : Integer;

@@ -14,7 +14,7 @@ package PodmanRunnerVmRealization {
     private import PlatformProductArchitecture::LocalGuestDiskService;
     private import PlatformProductArchitecture::ProxmoxVirtualNic;
     private import PlatformProductArchitecture::ProxmoxVirtualization;
-    private import PlatformProductArchitecture::TaggedBridgeGuestAttachment;
+    private import PlatformProductArchitecture::ProxmoxSdnVNet;
     private import PlatformProductArchitecture::VirtualGuestDisk;
 
     item def AuthorizedJobExchange;
@@ -82,8 +82,8 @@ package PodmanRunnerVmRealization {
             doc /* The documented reference places allowed source and registry listeners
                 here. The exact deployed listener, route and firewall evidence are site facts. */
         }
-        ref part <'HL-BUILD-PODMAN-TAGGED'> 'Tagged Proxmox bridge attachment' : TaggedBridgeGuestAttachment =
-            PlatformProductArchitecture::guestAttachmentProfile.'Tagged bridge';
+        ref part <'HL-BUILD-PODMAN-TAGGED'> 'Delivery edge VNet' : ProxmoxSdnVNet =
+            PlatformProductArchitecture::'Aligned guest SDN'.'Edge / DMZ'.'Delivery edge VNet';
         ref part <'HL-BUILD-PODMAN-HOSTING'> 'Proxmox virtual execution' : ProxmoxVirtualization =
             PlatformProductArchitecture::virtualization;
         ref part <'HL-BUILD-PODMAN-DISK-PROVIDER'> 'Proxmox local guest disks' : LocalGuestDiskService =
@@ -128,8 +128,8 @@ package PodmanRunnerVmRealization {
             to 'Approved OCI registry'.publication.requests;
         connection <'HL-BUILD-PODMAN-NIC-ATTACHMENT'> 'Attached to delivery edge'
             connect 'runner-1'.'VirtIO NIC'.attachment to 'Delivery edge network'.guests;
-        dependency <'HL-BUILD-PODMAN-TAGGED-ROUTE'> 'Uses the configured tagged bridge'
-            from 'Delivery edge network' to 'Tagged Proxmox bridge attachment';
+        dependency <'HL-BUILD-PODMAN-TAGGED-ROUTE'> 'Uses the build VNet'
+            from 'Delivery edge network' to 'Delivery edge VNet';
         dependency <'HL-BUILD-PODMAN-VM-HOST'> 'Runs on Proxmox'
             from 'runner-1' to 'Proxmox virtual execution';
         dependency <'HL-BUILD-PODMAN-DISK-BACKING'> 'Backed by local block storage'
@@ -137,7 +137,7 @@ package PodmanRunnerVmRealization {
         dependency <'HL-BUILD-PODMAN-CLONE'> 'Cloned from the approved Linux source'
             from 'runner-1'::'Linux guest OS' to 'Approved Red Hat-family clone source';
         doc Binding /* Tier 1 terraform/deployments/podman-runner selects the reference VM.
-            Tier 1 network inputs own the bridge/tag for delivery_edge. Size, address,
+            Tier 1 network inputs select the build VNet for delivery_edge. Size, address,
             datastore ID and actual host are implementation selections. The selected recipe
             is ansible/playbooks/deployment/podman-runner.yml and roles/podman_runner.
             This optional Tier 1 build VM is separate from Tier 2 public access and Tier 0

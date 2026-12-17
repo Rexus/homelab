@@ -43,9 +43,10 @@ observability_search_admin_dns: [CN=opensearch-bootstrap.services.example.org]
 observability_search_bootstrap: false
 # Tier 1 pod sources (children, parent peers, metric bridge/operator proxy), plus node SNAT.
 observability_netdata_allow_from: 10.245.* 10.20.20.*
-# Observed source networks: Tier 0 management/projections, Tier 1 nodes, Tier 2 edge and lab nodes.
+# Protected projection from log-1, Tier 1 nodes, Tier 2 edge and lab nodes.
+# If mon-1 exports metrics, add its approved address (reference 10.10.14.70/32).
 # Replace/narrow these for the actual route/SNAT policy; routed pod sources need their own CIDRs.
-observability_telemetry_cidrs: [10.10.10.0/24, 10.20.20.0/24, 10.30.30.0/24, 10.42.20.0/24]
+observability_telemetry_cidrs: [10.10.14.30/32, 10.20.20.0/24, 10.30.30.0/24, 10.42.20.0/24]
 observability_operator_namespace: operations
 observability_egress:
   - {cidr: REPLACE_WITH_IDP_INGRESS_IP/32, ports: [443]}  # Resolve the accepted issuer endpoint.

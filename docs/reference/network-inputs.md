@@ -32,8 +32,7 @@ from the [example plan](capabilities/05-networking/README.md#example-network-pla
 ```hcl
 network_zones = {
   application = {
-    bridge       = "vmbr0"
-    vlan_id      = 420
+    bridge       = "lab"
     cidr_ipv4    = "10.42.20.0/24"
     gateway_ipv4 = "10.42.20.1"
   }
@@ -42,8 +41,9 @@ network_zones = {
 
 On the gateway, assign the subnet to `Services` or a separate `Lab` zone when
 its policy differs. The firewall-zone
-name is not a Terraform field. With Proxmox SDN, use the short VNet ID as
-`bridge` and omit `vlan_id` when tagging is handled by the VNet.
+name is independent of Terraform. The default attachment uses the applied VNet ID as
+`bridge`, with `vlan_id` omitted or null. The VNet supplies the tag on the fabric trunk.
+The example keeps explicit addressing. [Subnet lookup](#sdn-subnet-lookup) is optional.
 The [SDN field guide](../deployment/foundation/proxmox/step-1c-sdn.md) maps these keys to
 zone IDs, VNet IDs, VLAN tags and gateway firewall zones. An SDN zone's DNS fields
 manage DNS records through an API integration; guest resolver settings are separate.
@@ -68,6 +68,11 @@ vm_instances = {
 Set the matching guest IP in that tier's Ansible group vars. The shared
 inventory mechanism supplies it to both Terraform and Ansible; do not
 maintain a second address list in VM placement variables.
+
+For an existing site that needs a direct bridge, use an explicit IaC override
+with the VLAN-aware bridge, guest `vlan_id` and the site's subnet and gateway.
+Leave lookup off. Review the [cutover checks](../conventions/network-plan.md#separate-host-and-vm-administration)
+before changing existing guests. A prepared VNet already owns its VLAN tag.
 
 ## Guest NIC firewall
 
@@ -154,8 +159,9 @@ An HTTPS connection test must use the same URL and trust environment as the depl
 Keep TLS verification enabled while correcting endpoint, trust or connectivity settings.
 
 Keep the SDN/network backup with recovery records. Changing the subnet can change
-guest network configuration: review the plan. If SDN cannot be recovered yet,
-deliberately restore an explicit network entry from the approved record.
+guest network configuration. Review the plan before applying. If only subnet lookup is
+unavailable, use approved explicit addressing on the same active VNet. If the VNet itself is
+missing, restore its underlying trunk and apply the VNet before starting attached guests.
 
 ## Field reference
 

@@ -56,6 +56,7 @@ and select **Availability | Running-member failover**.
 - [What each mechanism provides](#what-each-mechanism-provides)
 - [What happens during a failure](#what-happens-during-a-failure)
 - [How scaling changes the failure budget](#how-scaling-changes-the-failure-budget)
+  - [Balance independent VM pairs](#balance-independent-vm-pairs)
 - [Two scheduling layers](#two-scheduling-layers)
 - [Choose protection for the service](#choose-protection-for-the-service)
 - [Deployment and operation](#deployment-and-operation)
@@ -96,10 +97,47 @@ behavior and measured interruption, rather than treating either label as an avai
 
 ### Planned host maintenance
 
-In the first row of [Figure 1](#figure-availability-cases), both hosts remain available while
-execution state is transferred. The guest briefly switches to the destination. There is one
-logical VM, not a second application member. Host maintenance also needs a plan for guests
-that cannot migrate because of local devices, storage or placement constraints. [1]
+Tier 0 needs to [service any one host](../../../../architecture/model/HomelabSystemSpecification.sysml)
+while keeping the platform highly available. The
+[ordinary HA selection](../../../../architecture/model/configurations/ThreeHostBaseline.sysml)
+starts with three independent hosts. [Planned maintenance](../../../../architecture/model/resilience/HomelabRecoveryRequirements.sysml)
+must leave at least three available, so the minimum starting population is **four**.
+Count only healthy physical hosts eligible for the workload. Any host can take a turn
+under maintenance without reserving a dedicated spare.
+
+| Eligible hosts before the drain | Hosts left after one drain | Population check |
+| --- | --- | --- |
+| 3 | 2 | Refuse. Only the redundant population remains. |
+| 4 | 3 | Minimum candidate for maintenance with HA |
+| 5, 10 or 100 | 4, 9 or 99 | The existing pool meets the minimum. No extra server is required by this rule. |
+
+**Quorum is a separate check.** With four Proxmox nodes voting once each, a majority
+requires three votes. One offline host leaves three. A further loss leaves two, so this
+voting arrangement cannot preserve cluster quorum through that failure. Refuse the drain
+unless the site's voting design covers both absences. An independent external vote needs
+its own qualification and supplies no guest capacity. [6]
+
+**Check the whole workload.** In [Figure 1](#figure-availability-cases), live migration
+transfers one VM between healthy hosts. It creates no replica. Account for local devices,
+storage, network access and hard placement rules before moving any guest. [1]
+
+For the [three independent VM pairs](#balance-independent-vm-pairs), two equal VM slots on each
+of four hosts suffice to evacuate one host onto the other three. A further host loss
+leaves only four slots for six VMs. Restoring all six while keeping peers apart requires
+three slots on each survivor. The [placement check](../../../engineering/implementation-binding.md#screen-a-maintenance-window)
+uses equal slots. Check actual resource demands and possible destinations together for
+every target and subsequent loss.
+
+**An unexpected loss interrupts maintenance.** For the minimum pool, **4 → 3 → 2 → 3 → 4**
+means drain one host, lose a different host, recover the failed host first, then return
+the maintenance target. At two, suspend planned work and follow the SLA recovery plan.
+Check actual service and quorum before relying on either.
+
+For any starting population `N`, [resume the same window](../../../operations/01-hosting/proxmox-ha.md#interrupted-host-maintenance)
+only after restoring and requalifying the `N − 1` hosts outside maintenance and confirming
+authorization to resume. A ten-host pool must recover from eight to nine before work resumes.
+Verify all ten and full protection before [draining another host](../../../operations/01-hosting/proxmox-ha.md#node-maintenance).
+A planned change never substitutes for an authorized host-loss test.
 
 ### Unexpected host loss
 
@@ -161,6 +199,40 @@ host/storage overhead and growth as well as guests. Free RAM distributed across 
 cannot accommodate a VM too large for each host. Growth consumes the same reserve used for
 recovery; revisit the failure test after resizing or adding members.
 
+### Balance independent VM pairs
+
+Suppose three independent functions each need two VMs and can serve with one healthy
+member. Give each function its own **Keep Separate** rule. The scheduler may place VMs
+from different groups together. It must keep peers on distinct physical servers.
+One rule across all six VMs would require six eligible servers.
+
+Assume equally sized VMs and three independent, equally capable hosts. There are
+`3 × 2 / 2 = 3` distinct ways to choose two hosts. Using each combination once places
+`6 / 3 = 2` VMs on each host. The table shows the result of the
+[automated placement check](../../../engineering/implementation-binding.md#verify-multiple-protected-pairs).
+Evaluate actual placements against the constraints even when the scheduler chooses other hosts.
+
+| Group | Separate initial hosts | After losing `pve01` | Eligible restart with peers kept apart |
+| --- | --- | --- | --- |
+| Pair 1 | `pve01`, `pve02` | One member on `pve02` | `pve03` |
+| Pair 2 | `pve03`, `pve01` | One member on `pve03` | `pve02` |
+| Pair 3 | `pve02`, `pve03` | Both members remain | None needed |
+
+**Survival.** Losing any host removes one member from each of two pairs. All three
+functions retain a member. Verify that each survivor can carry its load, reach its data
+and serve its clients. Checking only the total VM count per host could hide a pair placed together.
+
+**Restart capacity.** Restoring six VMs across two survivors requires three VM slots
+on each. Reserve one spare slot per host before the failure. If both remaining spares
+were on `pve02`, pair 1 could not use either because its peer already runs there.
+Check eligibility, CPU, memory, network access and every required disk for all affected guests.
+Withhold restart until fencing and safe ownership are confirmed.
+
+**Requalification.** Even after all pairs are running, the two-host cluster has lost
+its HA status. Restore the host population, recheck quorum, placement and capacity, and
+verify each service again. Record [service return and restored protection](../../../operations/06-resilience/recovery/README.md#plan-for-every-failure)
+against their separate SLA deadlines.
+
 ## Two scheduling layers
 
 | Layer | Placement unit | Constraint belongs here |
@@ -181,7 +253,7 @@ capacity. Relaxing the rule changes the failure model; it must be a deliberate d
 
 | Need | Selected mechanisms | Remaining failure to test |
 | --- | --- | --- |
-| Planned hardware work | Qualified migration and one-host maintenance | Local disks/devices, transfer load and capacity |
+| Planned hardware work with HA | [One-host maintenance](#planned-host-maintenance) with at least four eligible hosts | Quorum, placement and capacity during the drain and a subsequent loss |
 | Automatic return after a host dies | VM HA plus safe disk access and N+1 capacity | Fencing, no-quorum and blocked-placement cases |
 | Shorter interruption for client requests | Independent application members and routing/client failover | Process/member loss and client retries |
 | Continued writes after member loss | Native database/consensus replication | Majority, lag, data integrity and shared storage loss |
@@ -208,3 +280,4 @@ Measure outage and data loss against the service's recovery time and recovery po
 3. [etcd: quorum and failure tolerance](https://etcd.io/docs/v3.6/faq/#what-is-failure-tolerance).
 4. [Kubernetes: pod topology spread](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/).
 5. [Microsoft: active-active and active-passive failover cluster models](https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview).
+6. [Proxmox VE Cluster Manager, Quorum and Corosync External Vote Support](https://github.com/proxmox/pve-docs/blob/master/pvecm.adoc).

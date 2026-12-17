@@ -68,10 +68,21 @@ class SelectedConfigurationAssessment(unittest.TestCase):
         self.assertEqual(summary["status"], "passed")
         self.assertTrue(all(summary["nativeOutcomes"].values()))
         self.assertEqual(summary["unselectedFields"], ["ceph.osdCountsByHost", "control.workerCount", "lab.workerCount", "services.workerCount"])
-        self.assertEqual(summary["placementConsistency"]["collectionSizes"]["physical"], 3)
+        self.assertTrue(summary["nativeOutcomes"]["hostHaPopulation"])
+        self.assertTrue(summary["nativeOutcomes"]["maintenanceHostPopulation"])
+        self.assertEqual(summary["selectedParameters"]["maintenance.hostCount"], [4])
+        self.assertEqual(summary["placementConsistency"]["maintenanceRuntimePhysicalHosts"], {
+            f"FourHostMaintenance::runtimes::pve{i:02}": f"FourHostMaintenance::servers::server{i:02}"
+            for i in range(1, 5)})
+        self.assertEqual(summary["placementConsistency"]["maintenanceAdmission"], "not assessed")
+        self.assertEqual(summary["selectedParameters"]["hostCount"], [3])
         self.assertTrue(summary["nativeOutcomes"]["cacheHostSeparation"])
         cache_count = "SoftwareIntakeProductArchitecture::CacheService::memberCount"
         placement = summary["placementConsistency"]
+        for collection, count in (("physical", "PlatformLogicalArchitecture::ServerEquipmentGroup::hostCount"),
+                                  ("runtime", "PlatformProductArchitecture::ProxmoxVirtualization::hostCount")):
+            self.assertEqual(placement["collectionSizes"][collection], 3)
+            self.assertEqual(placement["nativeMultiplicityUpperBoundReferences"][collection], [count])
         self.assertEqual(placement["cacheCountRefinement"],
                          [cache_count, "HomelabRecoveryRequirements::VmBackedService::memberCount"])
         self.assertEqual(placement["nativeMultiplicityUpperBoundReferences"]["cache"], [cache_count])
@@ -119,9 +130,11 @@ class SelectedConfigurationAssessment(unittest.TestCase):
         models = self.project("twenty")
         fixture = models / "ConfigurationAssessmentVariants.sysml"
         fixture.write_bytes((ROOT / "tests/fixtures/configuration/ConfigurationAssessmentVariants.sysml").read_bytes())
+        # This validates the entire project plus the fixture. Allow the same time
+        # as workflow.validate for the complete model, including report writing.
         checked = subprocess.run([os.environ["SKYVIEW_BIN"], "lint", "-project-dir", str(models),
-                                  "-toolchain", os.environ["SKYVIEW_SYSML_HOME"], "-timeout", "5m", "-report",
-                                  str(self.evidence / "variant-native-validation.json")], capture_output=True, text=True, timeout=360)
+                                  "-toolchain", os.environ["SKYVIEW_SYSML_HOME"], "-timeout", "10m", "-report",
+                                  str(self.evidence / "variant-native-validation.json")], capture_output=True, text=True, timeout=660)
         (self.evidence / "variant-native-validation.log").write_text(checked.stdout + checked.stderr)
         self.assertEqual(checked.returncode, 0, checked.stdout + checked.stderr)
         base = "ConfigurationAssessmentVariants::"
@@ -149,11 +162,45 @@ class SelectedConfigurationAssessment(unittest.TestCase):
         self.assertFalse(summary["nativeOutcomes"]["labQuorumPlacement"])
         self.assertFalse(summary["nativeOutcomes"]["cephReplicaPlacement"])
 
+    def test_maintenance_vote_margin_is_separate_from_host_count(self):
+        # Equal independent votes with the original majority threshold. Three votes
+        # suffice during a four-voter drain, but cannot tolerate another lost vote.
+        loss = "HomelabRecoveryRequirements::CanLoseOneUnit"
+        count = "FourHostMaintenance::configuration.hostCount"
+        checks = {
+            "fourVotesFirstAbsence": f"{loss}({count}, 3, true)",
+            "fourVotesNoRemainingMargin": f"not {loss}({count} - 1, 3, true)",
+            "fiveVotesRemainingMargin": f"{loss}(5 - 1, 3, true)",
+            "unqualifiedPathRefused": f"not {loss}(5 - 1, 3, false)",
+        }
+        summary = self.assess(self.project("maintenance-votes"), "maintenance-votes", native_checks=checks)
+        self.assertEqual(summary["status"], "passed")
+        for key in checks:
+            self.assertTrue(summary["nativeOutcomes"][key])
+
+    def test_maintenance_rejects_ordinary_ha_population(self):
+        models = self.project("maintenance-three")
+        self.replace_one(models / "configurations/FourHostMaintenance.sysml", "hostCount = 4;", "hostCount = 3;")
+        summary = self.assess(models, "maintenance-three")
+        self.assertEqual(summary["status"], "failed")
+        self.assertTrue(summary["nativeOutcomes"]["hostHaPopulation"])
+        self.assertFalse(summary["nativeOutcomes"]["maintenanceHostPopulation"])
+
+    def test_maintenance_rejects_colocated_runtimes(self):
+        models = self.project("maintenance-shared")
+        self.replace_one(models / "configurations/FourHostMaintenance.sysml",
+                         "pve04 to servers.server04;", "pve04 to servers.server03;")
+        summary = self.assess(models, "maintenance-shared")
+        self.assertEqual(summary["status"], "failed")
+        self.assertTrue(summary["nativeOutcomes"]["maintenanceHostPopulation"])
+        report = json.loads((self.evidence / "maintenance-shared.json").read_bytes())
+        self.assertIn("distinct physical hosts", report["error"])
+
     def test_03_actual_allocation_mismatch_is_rejected_with_valid_parameter_predicates(self):
         models = self.project("wrong-allocation")
         self.replace_one(models / "cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml",
-                         "'Lab KaaS'.memberB to virtualization.hostB;",
-                         "'Lab KaaS'.memberB to virtualization.hostA;")
+                         "'Lab KaaS'.memberB to virtualization.pve02;",
+                         "'Lab KaaS'.memberB to virtualization.pve01;")
         summary = self.assess(models, "wrong-allocation")
         self.assertEqual(summary["status"], "failed")
         self.assertTrue(all(summary["nativeOutcomes"].values()))
@@ -239,9 +286,19 @@ class SelectedConfigurationAssessment(unittest.TestCase):
         self.assertEqual(summary["status"], "passed")
         parts = summary["ownedParts"]
         views = [view for path in layouts for view in json.loads(path.read_bytes())["views"]]
-        observed = assess_containment(parts, views)
+        placement = summary["placementConsistency"]
+        observed = assess_containment(parts, views, placement)
         self.assertEqual(observed["status"], "passed")
         self.assertEqual((observed["networks"], observed["vnets"]), (17, 10))
+        # Keep every selected member present and correctly nested, but transpose two endpoints.
+        for key, prefix in (("shared-platform-solution", "HL-PLACE-PROXMOX-"),
+                            ("host-maintenance-window", "HL-MAINT-PLACE-")):
+            solution = next(v for v in views if v["id"] == key)
+            first, second = [edge for edge in solution["edges"] if edge["element"].startswith(prefix)][:2]
+            first["to"], second["to"] = second["to"], first["to"]
+            with self.assertRaisesRegex(RuntimeError, "runtime-to-server allocations"):
+                assess_containment(parts, views, placement)
+            first["to"], second["to"] = second["to"], first["to"]
         for name, child, replacement in (("controlled-proxy-pair",
                                           "occurrence:HL-PRODUCT-CACHE-1#Linux%20guest%20OS/Squid", "tier-2-cache"),
                                          ("controlled-proxy-pair", "HL-PRODUCT-CACHE-LISTENER", "tier-2-cache"),
@@ -255,7 +312,8 @@ class SelectedConfigurationAssessment(unittest.TestCase):
                                           "occurrence:HL-VERIFIED-PUBLICATION-LINUX#QEMU%20guest%20agent",
                                           "HL-VERIFIED-PUBLICATION-GUEST"),
                                          ("cache-guest-realization", "HL-CACHE-NIC", "HL-CACHE-OS"),
-                                         ("shared-platform-solution", "occurrence:HL-PRODUCT-PROXMOX#hostA",
+                                         ("host-maintenance-window", "HL-MAINT-RUNTIME-04", "HL-MAINT-SERVERS"),
+                                         ("shared-platform-solution", "occurrence:HL-PRODUCT-PROXMOX#pve01",
                                           "occurrence:HL-SYSTEM#Hardware/Physical%20servers"),
                                          ("shared-platform-solution", "occurrence:HL-SYSTEM#Hardware/Storage%20devices",
                                           "HL-PRODUCT-PROXMOX"),
@@ -267,14 +325,14 @@ class SelectedConfigurationAssessment(unittest.TestCase):
                 original_parent = node["parent"]
                 node["parent"] = replacement
                 with self.assertRaisesRegex(RuntimeError, "inside its native owner"):
-                    assess_containment(parts, views)
+                    assess_containment(parts, views, placement)
                 node["parent"] = original_parent
 
         for role in ("HL-CACHE-EXTERNAL-EDGE", "HL-CACHE-SHARED-VIP", "HL-CACHE-VNET"):
             with self.subTest(copied=role):
                 copied = {**parts, role: {**parts[role], "composite": True}}
                 with self.assertRaisesRegex(RuntimeError, "Expected native reference " + role):
-                    assess_containment(copied, views)
+                    assess_containment(copied, views, placement)
 
         # Keep the original selectors, names and nesting. Only the native ownership changes.
         original = "part <'HL-CACHE-SQUID'> Squid"
@@ -283,7 +341,7 @@ class SelectedConfigurationAssessment(unittest.TestCase):
         changed = self.assess(models, "containment-reference", part_owners=PART_OWNERS)
         self.assertEqual(changed["status"], "passed")
         with self.assertRaisesRegex(RuntimeError, "Expected native composite part HL-CACHE-SQUID"):
-            assess_containment(changed["ownedParts"], views)
+            assess_containment(changed["ownedParts"], views, changed["placementConsistency"])
 
     def test_10_shared_guest_change_reaches_both_keys_and_refuses_local_copies(self):
         models = self.project("shared-cache-guest")
@@ -307,8 +365,8 @@ class SelectedConfigurationAssessment(unittest.TestCase):
 
     def test_cache_placement_rejects_colocation_and_incomplete_rule(self):
         for scenario, before, after, reason in (
-            ("shared-host", "'cache-2' to PlatformProductArchitecture::virtualization.hostB;",
-             "'cache-2' to PlatformProductArchitecture::virtualization.hostA;", "share a physical host"),
+            ("shared-host", "'cache-2' to PlatformProductArchitecture::virtualization.pve02;",
+             "'cache-2' to PlatformProductArchitecture::virtualization.pve01;", "share a physical host"),
             ("unbound-rule", "bind 'Keep Separate'.resources = members;", "", "entire service collection"),
             ("copied-rule", "ref part <'HL-CACHE-HA-RULE'>", "part <'HL-CACHE-HA-RULE'>",
              "must reference a Platform-owned rule"),
@@ -321,6 +379,16 @@ class SelectedConfigurationAssessment(unittest.TestCase):
                 self.assertEqual(self.assess(models, scenario)["status"], "failed")
                 report = json.loads((self.evidence / (scenario + ".json")).read_bytes())
                 self.assertIn(reason, report["error"])
+
+    def test_cache_members_cannot_share_a_nic_connection(self):
+        models = self.project("copied-cache-attachment")
+        self.replace_one(models / INTAKE_PRODUCT,
+                         "bind 'cache-2 NIC' = 'cache-2'.'Via edge';",
+                         "bind 'cache-2 NIC' = 'cache-1'.'Via edge';")
+        result = self.assess(models, "copied-cache-attachment")
+        self.assertEqual(result["status"], "failed")
+        report = json.loads((self.evidence / "copied-cache-attachment.json").read_bytes())
+        self.assertIn("wrong cache SDN attachment", report["error"])
 
     def test_cache_members_cannot_share_a_static_address_assignment(self):
         models = self.project("copied-cache-address")

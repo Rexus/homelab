@@ -11,8 +11,8 @@ package HomelabPlacementViews {
             port attachment : PlatformLogicalArchitecture::PhysicalAttachment
                 :>> PlatformLogicalArchitecture::ServerEquipment::attachment;
         }
-        ref part <'VIEW-HL-PROXMOX-HOST-A'> 'Proxmox A' : PlatformProductArchitecture::ProxmoxHostRuntime =
-            PlatformProductArchitecture::virtualization.hostA;
+        ref part <'VIEW-HL-PROXMOX-HOST-A'> pve01 : PlatformProductArchitecture::ProxmoxHostRuntime =
+            PlatformProductArchitecture::virtualization.pve01;
         ref part <'VIEW-HL-CEPH-HOST-A'> 'Ceph MON and OSD services A' : PlatformProductArchitecture::CephHostServices =
             PlatformProductArchitecture::replicatedBlock.hostA;
         ref part <'VIEW-HL-LAB-MEMBER-A'> 'Lab member A' : HomelabLogicalArchitecture::ClusterControlPlaneMember =
@@ -44,8 +44,8 @@ package HomelabPlacementViews {
             port attachment : PlatformLogicalArchitecture::PhysicalAttachment
                 :>> PlatformLogicalArchitecture::ServerEquipment::attachment;
         }
-        ref part <'VIEW-HL-PROXMOX-HOST-B'> 'Proxmox B' : PlatformProductArchitecture::ProxmoxHostRuntime =
-            PlatformProductArchitecture::virtualization.hostB;
+        ref part <'VIEW-HL-PROXMOX-HOST-B'> pve02 : PlatformProductArchitecture::ProxmoxHostRuntime =
+            PlatformProductArchitecture::virtualization.pve02;
         ref part <'VIEW-HL-CEPH-HOST-B'> 'Ceph MON and OSD services B' : PlatformProductArchitecture::CephHostServices =
             PlatformProductArchitecture::replicatedBlock.hostB;
         ref part <'VIEW-HL-LAB-MEMBER-B'> 'Lab member B' : HomelabLogicalArchitecture::ClusterControlPlaneMember =
@@ -77,8 +77,8 @@ package HomelabPlacementViews {
             port attachment : PlatformLogicalArchitecture::PhysicalAttachment
                 :>> PlatformLogicalArchitecture::ServerEquipment::attachment;
         }
-        ref part <'VIEW-HL-PROXMOX-HOST-C'> 'Proxmox C' : PlatformProductArchitecture::ProxmoxHostRuntime =
-            PlatformProductArchitecture::virtualization.hostC;
+        ref part <'VIEW-HL-PROXMOX-HOST-C'> pve03 : PlatformProductArchitecture::ProxmoxHostRuntime =
+            PlatformProductArchitecture::virtualization.pve03;
         ref part <'VIEW-HL-CEPH-HOST-C'> 'Ceph MON and OSD services C' : PlatformProductArchitecture::CephHostServices =
             PlatformProductArchitecture::replicatedBlock.hostC;
         ref part <'VIEW-HL-LAB-MEMBER-C'> 'Lab member C' : HomelabLogicalArchitecture::ClusterControlPlaneMember =

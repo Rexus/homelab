@@ -9,11 +9,11 @@ package ObservabilityInitialPlacementReference {
         ref part alternative : ObservabilityRuntimeProfile =
             ObservabilityDeploymentProfiles::'Dedicated VM observability';
         ref part <'HL-OBS-PLACEMENT-HOST-A'> 'pve01 · Proxmox slot A' : ProxmoxHostRuntime =
-            PlatformProductArchitecture::virtualization.hostA;
+            PlatformProductArchitecture::virtualization.pve01;
         ref part <'HL-OBS-PLACEMENT-HOST-B'> 'pve02 · Proxmox slot B' : ProxmoxHostRuntime =
-            PlatformProductArchitecture::virtualization.hostB;
+            PlatformProductArchitecture::virtualization.pve02;
         ref part <'HL-OBS-PLACEMENT-HOST-C'> 'pve03 · Proxmox slot C' : ProxmoxHostRuntime =
-            PlatformProductArchitecture::virtualization.hostC;
+            PlatformProductArchitecture::virtualization.pve03;
 
         allocation <'HL-OBS-INITIAL-OTEL-1'> 'Place otel-1' allocate
             ObservabilityVmRealization::'Dedicated observability VMs'.'otel-1' to 'pve01 · Proxmox slot A';

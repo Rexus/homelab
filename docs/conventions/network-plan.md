@@ -49,7 +49,7 @@ site plan and avoid duplicate IDs on shared trunks; local requirements can selec
 | --- | --- |
 | [DMZ](#dmz-zone) / `dmz` | `edge`, `build`; ordinary clients on a separate subnet in the baseline |
 | [Services](#services-zone) / `services` | `access`, `app`, `obs`, `lab` |
-| [Control](#control-zone) / `control` | `ident`, `control`, `crypto`; optional `admin` split and backup/archive endpoints |
+| [Control](#control-zone) / `control` | `ident`, `control`, `admin`, `crypto` and separate backup/archive endpoints |
 | [Fabric](#fabric-zone) / none required | Host management, BMC/IPMI, Corosync and Ceph networks; host underlay |
 
 DMZ occupies the **Edge layer**, Services the **Application / Services layer**.
@@ -73,17 +73,18 @@ and select **Shared Platform | Reference networks by protection zone**.
 
 Follow a network in either direction. For example, External edge belongs to Edge / DMZ.
 The [gateway policy zone](../../architecture/model/cloud-infrastructure/shared-platform/networking/FoundationNetworkCommissioning.sysml)
-references that scope. In the [aligned SDN option](../../architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml)
-the Edge / DMZ SDN zone owns an optional VNet that presents External edge. The
+references that scope. In the [selected SDN design](../../architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml)
+the Edge / DMZ SDN zone owns the `edge` VNet that presents External edge. The
 [cache VM](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml)
-owns its NIC and connects it to that same shared network. The direct-bridge option needs no VNet.
+owns its NIC and connects it to that shared network through the VNet.
 Check the selected attachment, resolved subnet and gateway, then review admitted traffic separately.
 
 ## Network allocations
 
-**SDN VNet ID** below is the attachment ID in the selected SDN variant. `—` means no guest VNet
-is required. Existing direct-bridge examples continue using `vmbr0` plus the VLAN
-tag until deliberately changed to a prepared VNet. Aliases are suggested labels.
+Use the **SDN VNet ID** as the guest's `bridge`. Each VNet owns its VLAN tag on the
+manually prepared `vmbr0` fabric. Leave the guest tag unset. The separate `vmbr1`
+storage bridge stays outside guest SDN. `—` means no guest VNet is required.
+Aliases are suggested labels.
 
 ### DMZ zone
 
@@ -108,7 +109,7 @@ tag until deliberately changed to a prepared VNet. Aliases are suggested labels.
 | --- | --- | --- | --- | --- | --- |
 | `12` | `ident` | Directory authority | `10.10.12.0/24` | `10.10.12.1` | `identity`: directory primary/replica, DNS and Kerberos. |
 | `13` | `control` | Control cluster | `10.10.13.0/24` | `10.10.13.1` | Cluster nodes hosting federation, secrets and control tools. |
-| `14` | `admin` | VM administration | `10.10.14.0/24` | `10.10.14.1` | Optional dedicated split for the Linux `management` attachment; not the current starter default. |
+| `14` | `admin` | VM administration | `10.10.14.0/24` | `10.10.14.1` | Tier 0 `management` attachment, bootstrap and template NICs. |
 | `220` | `crypto` | Cryptographic services | `10.20.21.0/24` | `10.20.21.1` | `cryptography`: issuing CA, optional HSM gateways and standalone secrets variant. |
 | `140` | `—` | Backup and archive | `10.20.40.0/24` | `10.20.40.1` | Existing storage endpoints, not the Ceph transport fabric; separate Storage zone if policy differs. |
 
@@ -116,7 +117,7 @@ tag until deliberately changed to a prepared VNet. Aliases are suggested labels.
 
 | VLAN ID | SDN VNet ID (2–8 chars) | Network label / Alias | Subnet | Gateway | Comments |
 | --- | --- | --- | --- | --- | --- |
-| `10` | `—` | Host management | `10.10.10.0/24` | `10.10.10.1` | Existing Proxmox management underlay; starter `management` guests currently share this network. |
+| `10` | `—` | Host management | `10.10.10.0/24` | `10.10.10.1` | Proxmox host UI, SSH and API underlay. |
 | Site-defined | `—` | Out-of-band management | Site-defined | Site-defined or none | IPMI/BMC/controllers; only the approved administrative path. |
 | `20` | `—` | Cluster quorum | Site-defined | None | Corosync host interfaces; outside guest SDN. |
 | `21` | `—` | Storage clients | Site-defined | None | Ceph client transport; “public” in Ceph does not mean Internet-facing. |
@@ -145,27 +146,28 @@ Control KaaS nodes use the Control cluster network. These reference attachments 
 In SkyView, open [PlatformNetworkArchitecture.sysml](../../architecture/model/cloud-infrastructure/shared-platform/networking/PlatformNetworkArchitecture.sysml)
 and select **Shared Platform | Selected network attachments across tiers**.
 
-The following rows describe **current starter inputs**, including direct bridge
-attachments and optional variants. Creating a zone or writing a table does not
-move a resource. The [network input contract](../reference/network-inputs.md) defines overrides
+The following rows map **starter inputs** to prepared VNets. VLAN numbers belong
+to the VNets. Addressing uses explicit subnets and gateways by default. The [network input contract](../reference/network-inputs.md) defines overrides
 and [SDN lookup](../reference/network-inputs.md#sdn-subnet-lookup).
 
 | Deployment / example units | Owning repository and source inputs | Current attachment | Capability guide |
 | --- | --- | --- | --- |
-| Protected logging: `log-1` | Tier 0 [syslog](../../tier-0/terraform/deployments/syslog/terraform.tfvars.example) | `management` → `vmbr0`, VLAN 10; selected `admin` split requires overrides | [Stage 3](../deployment/stage-03-logging/README.md) |
-| Infrastructure CI: `iac-1` | Tier 0 [runner](../../tier-0/terraform/deployments/infrastructure-runner/terraform.tfvars.example) | `management` → VLAN 10; same split decision as logging | [Stage 9](../deployment/stage-09-development/README.md) |
+| Bootstrap `boot-1` and template NICs | Tier 0 [manual clone](../deployment/foundation/bootstrap/README.md), [catalog](../../tier-0/templates/proxmox.yml.example) | `admin`, VLAN 14 | [Bootstrap](../deployment/foundation/bootstrap/README.md) |
+| API gateways and VIP | Tier 0 [gateway inputs](../../tier-0/ansible/group_vars/cluster_endpoint.yml.example) | `management` → `admin`, VLAN 14 | [API endpoint](../deployment/stage-04-kubernetes/procedures/api-endpoint.md) |
+| Protected logging: `log-1` | Tier 0 [syslog](../../tier-0/terraform/deployments/syslog/terraform.tfvars.example) | `management` → `admin`, VLAN 14 | [Stage 3](../deployment/stage-03-logging/README.md) |
+| Infrastructure CI: `iac-1` | Tier 0 [runner](../../tier-0/terraform/deployments/infrastructure-runner/terraform.tfvars.example) | `management` → `admin`, VLAN 14 | [Stage 9](../deployment/stage-09-development/README.md) |
 | Issuer: `ca-1` | Tier 0 [foundation](../../tier-0/terraform/deployments/foundation/terraform.tfvars.example) | `cryptography` → `crypto`, VLAN 220 | [Stage 2](../deployment/stage-02-trust/README.md) |
 | Directory: `idm-1`, `idm-2` | Tier 0 [foundation](../../tier-0/terraform/deployments/foundation/terraform.tfvars.example) | `identity` → `ident`, VLAN 12 | [Stage 5](../deployment/stage-05-identity/README.md) |
 | Control cluster; Keycloak, cluster Vault and control tools | Tier 0 [cluster](../../tier-0/terraform/deployments/kubernetes/terraform.tfvars.example) | Nodes → `control`, VLAN 13; no separate `access` node attachment | [Stage 4](../deployment/stage-04-kubernetes/README.md), [Stage 6](../deployment/stage-06-secrets/README.md) |
 | HSM gateways; standalone Vault alternative | Tier 0 [HSM](../../tier-0/terraform/deployments/hsm/terraform.tfvars.example), [Vault](../../tier-0/terraform/deployments/vault/terraform.tfvars.example) | `cryptography` → `crypto`, VLAN 220 | [Trust](../deployment/stage-02-trust/README.md), [Secrets](../deployment/stage-06-secrets/README.md) |
 | Platform cluster; delivery, observability, GitLab and build pods | Tier 1 [cluster](../../tier-1/terraform/deployments/kubernetes/terraform.tfvars.example) | Nodes → `app`, VLAN 120; pods are not automatically DMZ VLAN members | [Stage 7](../deployment/stage-07-delivery/README.md), [Stage 8](../deployment/stage-08-observability/README.md), [Stage 9](../deployment/stage-09-development/README.md) |
 | Development data: database, cache and repository storage | Tier 1 [development data](../../tier-1/terraform/deployments/development-data/terraform.tfvars.example) | `application` → `app`, VLAN 120 | [Stage 9](../deployment/stage-09-development/README.md) |
-| Optional external VM runner: `runner-1` | Tier 1 [Podman runner](../../tier-1/terraform/deployments/podman-runner/terraform.tfvars.example) | `delivery_edge` → `vmbr0`, VLAN 321; `build` is the SDN alternative | [Development platform](../deployment/stage-09-development/README.md) |
+| Optional external VM runner: `runner-1` | Tier 1 [Podman runner](../../tier-1/terraform/deployments/podman-runner/terraform.tfvars.example) | `delivery_edge` → `build`, VLAN 321 | [Development platform](../deployment/stage-09-development/README.md) |
 | Optional VM observability: `otel-*`, `metric-*`, `search-*` | Tier 1 [VM alternative](../../tier-1/terraform/deployments/observability/terraform.tfvars.example) | `observability` → `obs`, VLAN 130; OS baseline, not product installers | [VM option](../deployment/stage-08-observability/step-1b-dedicated-vms.md) |
-| Ordinary proxy/cache: `cache-1`, `cache-2` | Tier 2 [cache](../../tier-2/terraform/deployments/cache/terraform.tfvars.example) | `external_edge` → `vmbr0`, VLAN 320; `edge` is the SDN alternative | [Stage 1](../deployment/stage-01-software-intake/README.md) |
-| Edge load balancers: `lb-*` | Tier 2 [edge](../../tier-2/terraform/deployments/edge/terraform.tfvars.example) | `external_edge` → VLAN 320 | [Edge publication](../deployment/stage-07-delivery/README.md) |
-| Lab cluster | Tier 2 [cluster](../../tier-2/terraform/deployments/kubernetes/terraform.tfvars.example) | Nodes → `vmbr0`, VLAN 420; `lab` is the SDN alternative | [Stage 10](../deployment/stage-10-lab-environments/README.md) |
-| Linux lab: `lab-1`, `util-1` | Tier 2 [lab](../../tier-2/terraform/deployments/lab/terraform.tfvars.example) | `application` inherits shared VLAN 120 until the lab override is selected | [Lab attachment override](../reference/network-inputs.md#guest-attachment) |
+| Ordinary proxy/cache: `cache-1`, `cache-2` | Tier 2 [cache](../../tier-2/terraform/deployments/cache/terraform.tfvars.example) | `external_edge` → `edge`, VLAN 320 | [Stage 1](../deployment/stage-01-software-intake/README.md) |
+| Edge load balancers: `lb-*` | Tier 2 [edge](../../tier-2/terraform/deployments/edge/terraform.tfvars.example) | `external_edge` → `edge`, VLAN 320 | [Edge publication](../deployment/stage-07-delivery/README.md) |
+| Lab cluster | Tier 2 [cluster](../../tier-2/terraform/deployments/kubernetes/terraform.tfvars.example) | Nodes → `lab`, VLAN 420 | [Stage 10](../deployment/stage-10-lab-environments/README.md) |
+| Linux lab: `lab-1`, `util-1` | Tier 2 [lab](../../tier-2/terraform/deployments/lab/terraform.tfvars.example) | `application` inherits shared `app`, VLAN 120 until the lab override is selected | [Lab attachment override](../reference/network-inputs.md#guest-attachment) |
 
 ## Segmentation
 
@@ -174,7 +176,7 @@ policy does require an explicit boundary. Keep the following distinctions visibl
 
 - `edge` and `build` remain separate VLANs even in DMZ; public listeners and
   external build jobs receive different endpoint rules.
-- `ident`, `control` and `crypto` remain separate VLANs in Control. Consumption
+- `ident`, `control`, `admin` and `crypto` remain separate VLANs in Control. Consumption
   of OIDC or certificate APIs does not grant directory, cluster or HSM administration.
 - The protected log receiver stays under Tier 0 ownership. Observability reads
   approved projections; membership in Services supplies no archive deletion authority.
@@ -190,19 +192,17 @@ for VNet/subnet preparation. These are manual network prerequisites.
 
 ## Separate host and VM administration
 
-The supplied `management` entry currently mixes protected VMs with the host
-management subnet. The proposed `admin` / VLAN 14 row is a selectable split,
-not an already-deployed network or an automatic migration.
+For a new installation, prepare `control/admin` on VLAN 14 before the first template.
+Tier 0's `network_zones.management` selects this VNet for administrative guests.
+Keep Proxmox UI, API and SSH endpoints on the Fabric underlay, VLAN 10.
+Authorize only the necessary paths from approved administrators and execution hosts.
+Keep BMC, quorum and storage transport on their respective networks.
 
-For a new installation, prepare `admin` in Control, then point Tier 0's
-`network_zones.management` at it and record matching guest IPs in tier-local group
-vars. Keep Proxmox management, BMC interfaces and Corosync/Ceph transport in Fabric,
-with separate VLANs and only the required management routes. Update dependent DNS, logging targets and firewall rules with
-the selected addresses before running the deployment.
-
-An existing installation needs a planned readdressing cutover, verified recovery
-access and rollback. Review every affected deployment plan; changing a zone label
-alone does not move guests or separate their interfaces.
+For existing installations, preserve working inputs until a reviewed cutover.
+Record current NICs, addresses and a rollback path with independent console access.
+Review affected guest and template plans, inventory, VIPs, DNS, access rules, log
+destinations and client settings together. Verify the new paths and expected denials
+before retiring old ones. Updating examples or creating a VNet leaves existing NICs unchanged.
 
 ## References
 

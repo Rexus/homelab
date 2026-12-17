@@ -195,7 +195,7 @@ Edit in **`<prefix>-tier-1/`**:
 | File | Set |
 | --- | --- |
 | `.env.local` | Actual Proxmox endpoint/token and local SSH public-key paths |
-| `terraform/common.tfvars` | Applied `delivery_edge` VNet, or its explicit bridge/VLAN/subnet |
+| `terraform/common.tfvars` | `delivery_edge` → `build` VNet, no guest tag, approved subnet and gateway |
 | `terraform/deployments/intake/terraform.tfvars` | Free VMID, placement, memory and data-disk capacity |
 | `ansible/group_vars/all.yml` | Domain and the clone's SSH user |
 | `ansible/group_vars/intake.yml` | Reserved `intake-1` IP, HTTPS identity/files, reader CIDRs, proxy and selected sources |
@@ -263,7 +263,8 @@ Select the definition supply in **Tier 1 `ansible/group_vars/intake.yml`** befor
 Allow only approved clients to `intake-1:443`, bootstrap management to SSH and the worker to its
 approved proxy, DNS/time and protected logging. Deny direct Internet bypass independently.
 Nginx also restricts readers to `software_intake_allowed_cidrs`; this is a shared reader scope,
-not per-repository user authentication.
+not per-repository user authentication. The starter authorizes just `boot-1`
+(`10.10.14.20/32`) from `admin`. Add each approved reader on this VNet separately.
 
 <a id="3-provision-the-vm"></a>
 <a id="4-prepare-the-data-filesystem"></a>
@@ -316,7 +317,9 @@ One VM is not HA; its outage pauses both new intake and its publication endpoint
 [![The intake-1 full clone, its Delivery edge NIC and its separately backed OS and data disks](../../../architecture/generated/software-intake/VerifiedPublicationGuestRealization.svg)](../../../architecture/generated/software-intake/VerifiedPublicationGuestRealization.svg)
 
 **Design view:** *Figure: `intake-1` takes a full copy of the approved template's `scsi0`. Its one VirtIO NIC
-attaches to Delivery edge. Both the `scsi0` boot disk and `scsi1` data disk use the local datastore
+attaches to Delivery edge via the `build` VNet. The diagram lists the shared `guests` port and its
+local name `build` for that same attachment. Leave the guest VLAN tag unset.
+Both the `scsi0` boot disk and `scsi1` data disk use the local datastore
 class. The [Tier 1 starter inputs](../../../tier-1/terraform/deployments/intake/terraform.tfvars.example)
 specify the disk capacities. Ansible checks and mounts the qualified XFS data filesystem at
 `/srv/intake` by UUID. The actual host, datastore, clone source and UUID are site inputs.*

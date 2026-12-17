@@ -23,7 +23,7 @@ and select **Private Control Kubernetes API Endpoint**.
 
 [![Separate physical gateway placements and the private VIP single-owner recovery check](../../../../architecture/generated/platform/kubernetes/PrivateApiGatewayBacking.svg)](../../../../architecture/generated/platform/kubernetes/PrivateApiGatewayBacking.svg)
 
-**Design view:** *Both Linux gateways use the management network and start on the separate example hosts. After losing
+**Design view:** *Both Linux gateways use the `admin` VNet and start on the separate example hosts. After losing
 an active gateway, the surviving peer must hold the same VIP and serve new authenticated API requests.
 After both gateways return, verify one owner again. Inspect actual host separation, API readiness and
 backend quorum before accepting the endpoint.*
@@ -100,7 +100,8 @@ the planned backends use the separate control-cluster network, not the gateway m
 Prepare two physical placement targets, an approved Enterprise Linux template,
 storage, Proxmox API access and a private subnet before running the setup. The
 reference provisions `api-gw-1` and `api-gw-2` on separate Proxmox hosts with fixed
-addresses `10.10.10.60` and `10.10.10.61`; the control-cluster VIP is `10.10.10.62`.
+addresses `10.10.14.60` and `10.10.14.61` on the `admin` VNet. Their control-cluster
+API VIP is `10.10.14.62`. Verify routed access to the API backends on `control`.
 These addresses are separate from the supplied logging and runner examples.
 Replace them with reviewed site reservations. Retain the pair's original Tier 0
 provisioning inputs and independent state for recovery.

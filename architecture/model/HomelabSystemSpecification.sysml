@@ -79,12 +79,12 @@ package HomelabSystemSpecification {
     use case <'HL-UC-HOST-LOSS'> continueAfterHostLoss : SYSMOD::SystemUseCase {
         subject system : HomelabLogicalArchitecture::Homelab;
         actor administrator : HomelabLogicalArchitecture::Administrator;
-        doc Goal /* Continue accepted cluster and Control service functions after one of the
-            three shared physical hosts fails, then repair without losing acknowledged writes. */
-        doc Scenario /* Start from healthy independent Lab/Services/Control three-member KaaS,
-            one member of each per Proxmox host. A host fails. Surviving cluster quorums, storage
+        doc Goal /* Continue accepted cluster and Control service functions after one shared
+            physical host fails, then repair without losing acknowledged writes. */
+        doc Scenario /* Start with healthy Lab, Services and Control KaaS, each with its
+            three voters on distinct hosts. A host fails. Surviving cluster quorums, storage
             and service authorities establish safe degraded operation. Clients reconnect/retry
-            through accepted endpoints. Keep two members per KaaS until authorized host repair,
+            through accepted endpoints. Keep at least two voters per KaaS until authorized repair,
             then rejoin/catch up while preserving authoritative state. */
         doc Alternatives /* If quorum, durable replication or safe writer authority is missing,
             stop acknowledging success rather than silently relaxing protection. Retain
@@ -104,6 +104,33 @@ package HomelabSystemSpecification {
         to HomelabRecoveryRequirements::kaasHostLoss;
     dependency <'HL-HOST-LOSS-RESTORE'> from continueAfterHostLoss
         to HomelabRecoveryRequirements::failureRestoration;
+    use case <'HL-UC-HOST-MAINTENANCE'> maintainHost : SYSMOD::SystemUseCase {
+        subject system : HomelabLogicalArchitecture::Homelab;
+        actor operator : HomelabLogicalArchitecture::Administrator =
+            HomelabLogicalArchitecture::context.Administrators;
+        actor owner : HomelabLogicalArchitecture::ServiceOwner =
+            HomelabLogicalArchitecture::context.'Service owners';
+        objective { doc /* Service one physical host while preserving HA for the running system. */ }
+        ref action maintenance : PlatformFunctionalArchitecture::MaintainHost =
+            PlatformFunctionalArchitecture::maintainHostCapacity;
+        doc Scenario /* The operator identifies one host and the authorized work. With
+            the service owners, qualify the planned placements without that host. Drain it,
+            confirm continued service and HA, then perform the work. Rejoin, catch up and
+            requalify the full selection before considering another host. */
+        doc Interruption /* An unexpected loss of another host suspends planned work.
+            Keep the maintenance target excluded. Invoke the affected services' SLA
+            plans, assess the survivors and prioritize safely returning the failed host.
+            At the minimum, four hosts become three during the drain and two after the
+            fault. Withhold HA. Requalify the original three, verify service and obtain
+            renewed authority before resuming the same work. Return the maintenance
+            target and qualify all four before considering the next drain. */
+        doc Alternatives /* Defer unsafe or unproven work. Escalate if recovery is
+            unsafe or evidence is missing. A planned drain supplies no failure evidence.
+            Larger pools follow the same sequence with their own selected membership. */
+    }
+    dependency <'HL-HOST-MAINTENANCE-NEED'> from maintainHost to HomelabConcept::operationalNeeds;
+    dependency <'HL-HOST-MAINTENANCE-AUTHORITY'> from maintainHost to changeAuthority;
+    dependency <'HL-HOST-MAINTENANCE-LOSS'> 'Unexpected host failure' from maintainHost to continueAfterHostLoss;
     use case <'HL-UC-UPDATE'> maintainSoftware : SYSMOD::SystemUseCase {
         subject system : HomelabLogicalArchitecture::Homelab = HomelabLogicalArchitecture::context.homelab;
         actor maintainer : HomelabLogicalArchitecture::Administrator = HomelabLogicalArchitecture::context.Administrators;

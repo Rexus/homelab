@@ -82,7 +82,8 @@ evaluates the selected network key against the native reference and provider. It
 and Shared inputs, Ansible targets, VM names and listener. Compare all final
 `module.vms["…"].proxmox_virtual_environment_vm.this` resources, including unchanged VMs, with
 the [root](../../tier-2/terraform/deployments/cache/main.tf) and
-[VM module](../../tier-2/terraform/modules/vm/main.tf). A lookup-based VNet needs its resolved
+[VM module](../../tier-2/terraform/modules/vm/main.tf). Expect `edge` and no guest VLAN tag
+for both starter NICs. The default uses explicit addressing. Optional lookup needs its resolved
 `module.environment.data.external.sdn_network` subnet and gateway in the plan.
 A [provider-assigned NIC address](https://raw.githubusercontent.com/bpg/terraform-provider-proxmox/v0.106.0/docs/resources/virtual_environment_vm.md)
 can be unknown at creation. The checker compares a known planned MAC with the provider after installation.

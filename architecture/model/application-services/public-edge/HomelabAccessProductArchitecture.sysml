@@ -127,7 +127,7 @@ package HomelabAccessProductArchitecture {
                 :>> ApprovedLinuxGuestTemplate::deviceDefaults {
                 doc /* The prepared Linux template provides a first VirtIO NIC and a CloudInit
                     device with site account, secret and static IP inputs unset. The VM module
-                    selects the real bridge, VLAN, NIC firewall and initialization inputs for
+                    selects the VNet ID, NIC firewall and initialization inputs for
                     the guest. The approved reusable source must exclude populated TPM state. */
             }
         }
@@ -197,7 +197,7 @@ package HomelabAccessProductArchitecture {
             shared Proxmox supplies execution, the prepared network and local disk provider.
             The starter chooses a small guest. Node, datastore ID, backing device, physical
             separation and exact clone-source identity remain site inputs. One guest NIC carries
-            its permitted paths via external_edge, vmbr0/VLAN 320 in the common example. Network
+            its permitted paths via external_edge, the edge VNet in the common example. Network
             attachment and optional VIP ownership do not authorize any application or host port. */
     }
 

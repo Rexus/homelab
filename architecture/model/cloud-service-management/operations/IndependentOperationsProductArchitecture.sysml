@@ -176,10 +176,10 @@ package IndependentOperationsProductArchitecture {
         part linux : IndependentMonitoringOs :>> LinuxVirtualGuest::linux;
         ref part host[0..1] : ProxmoxHostRuntime;
         ref part managementNetwork : GuestNetworkSegment {
-            port guests : GuestNetworkLink :>> GuestNetworkSegment::guests;
+            port admin : GuestNetworkLink :>> GuestNetworkSegment::guests;
         }
         connection <'HL-OPS-MONITOR-MGMT-CONNECTION'> 'Attaches to management'
-            connect nic.attachment to managementNetwork.guests;
+            connect nic.attachment to managementNetwork.admin;
         doc /* The foundation VM recipe uses one guest disk for boot and local Netdata history.
             Actual Proxmox host, template, storage and network inputs require site approval. */
     }
@@ -213,13 +213,13 @@ package IndependentOperationsProductArchitecture {
             part <'HL-OPS-MONITOR-BOOT-DISK'> 'scsi0 · OS and local history' : VirtualGuestDisk
                 :>> LinuxVirtualGuest::bootDisk;
             ref part :>> ManagedMonitoringVm::managementNetwork =
-                PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Host management';
+                PlatformNetworkArchitecture::'Platform network plan'.'Control'.'VM administration';
         }
         ref part <'HL-OPS-MONITOR-EXISTING'> 'Accepted existing host'[0..1]
             : AcceptedExistingMonitoringHost subsets placement;
-        ref part <'HL-OPS-MONITOR-MGMT'> 'Management guest attachment' : GuestNetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Host management' {
-            port guests : GuestNetworkLink :>> GuestNetworkSegment::guests;
+        ref part <'HL-OPS-MONITOR-MGMT'> 'VM administration' : GuestNetworkSegment =
+            PlatformNetworkArchitecture::'Platform network plan'.'Control'.'VM administration' {
+            port admin : GuestNetworkLink :>> GuestNetworkSegment::guests;
         }
         ref part <'HL-OPS-MONITOR-PROXMOX'> 'Proxmox virtual execution' : ProxmoxVirtualization =
             PlatformProductArchitecture::virtualization;
@@ -228,7 +228,7 @@ package IndependentOperationsProductArchitecture {
         item <'HL-OPS-MONITOR-TEMPLATE'> 'Approved RedHat-family clone source' : LinuxScsiTemplate;
 
         dependency <'HL-OPS-MONITOR-MGMT-ADMISSION'> 'Uses management'
-            from 'mon-1'::'VirtIO NIC' to 'Management guest attachment';
+            from 'mon-1'::'VirtIO NIC' to 'VM administration';
         dependency <'HL-OPS-MONITOR-HOSTING'> 'Runs on managed Proxmox'
             from 'mon-1' to 'Proxmox virtual execution';
         dependency <'HL-OPS-MONITOR-TEMPLATE-CHOICE'> 'Cloned from approved template'
@@ -284,9 +284,9 @@ package IndependentOperationsProductArchitecture {
                 and verify independence. Neither routing nor replication is installed by this. */
         }
         item <'HL-OPS-LOG-TEMPLATE'> 'Approved EL10 clone source' : LinuxScsiTemplate;
-        ref part <'HL-OPS-LOG-NETWORK'> 'Management guest attachment' : GuestNetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Host management' {
-            port guests : GuestNetworkLink :>> GuestNetworkSegment::guests;
+        ref part <'HL-OPS-LOG-NETWORK'> 'VM administration' : GuestNetworkSegment =
+            PlatformNetworkArchitecture::'Platform network plan'.'Control'.'VM administration' {
+            port admin : GuestNetworkLink :>> GuestNetworkSegment::guests;
         }
         ref part <'HL-OPS-LOG-HOSTING'> 'Proxmox virtual execution' : ProxmoxVirtualization =
             PlatformProductArchitecture::virtualization;
@@ -334,9 +334,9 @@ package IndependentOperationsProductArchitecture {
             to 'log-1'.'EL10 guest OS'.'syslog-ng';
         allocation <'HL-OPS-LOG-EXECUTION-REALIZATION'> allocate 'Independent logging VM execution' to 'log-1';
         connection <'HL-OPS-LOG-NETWORK-ATTACHMENT'> 'Attached to management network'
-            connect 'log-1'.'VirtIO NIC'.attachment to 'Management guest attachment'.guests;
+            connect 'log-1'.'VirtIO NIC'.attachment to 'VM administration'.admin;
         dependency <'HL-OPS-LOG-MANAGEMENT-ADMISSION'> 'Requires approved management attachment'
-            from 'log-1'::'VirtIO NIC' to 'Management guest attachment';
+            from 'log-1'::'VirtIO NIC' to 'VM administration';
         dependency <'HL-OPS-LOG-TEMPLATE-CLONE'> 'Cloned from approved template'
             from 'log-1'::'EL10 guest OS' to 'Approved EL10 clone source';
         dependency <'HL-OPS-LOG-VM-HOSTING'> 'Uses Proxmox virtual execution' from 'log-1' to 'Proxmox virtual execution';
@@ -347,7 +347,7 @@ package IndependentOperationsProductArchitecture {
         dependency <'HL-OPS-LOG-ALIAS-TARGET'> 'Default CNAME target' from 'logs service alias' to 'log-1';
         dependency <'HL-OPS-LOG-PRODUCER-TARGET'> 'One sender target' from 'Enrolled sources' to 'logs service alias';
         dependency <'HL-OPS-LOG-ALTERNATE-NETWORK'> 'Same management attachment if selected'
-            from 'log-2 / optional' to 'Management guest attachment';
+            from 'log-2 / optional' to 'VM administration';
         dependency <'HL-OPS-LOG-SENDER-INGRESS-OPTION'> 'Direct TLS peers if selected'
             from 'Enrolled sources' to 'Unselected redundant routing'::'Sender failover or dual submission' {
             doc /* Conditional design dependency only. Selected senders would use the receiver A

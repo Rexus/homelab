@@ -66,7 +66,11 @@ class BootstrapGuide(TierRepositoryTestCase):
 
     def test_manual_profile_is_not_an_invented_terraform_or_inventory_resource(self):
         guide = (UPSTREAM / 'docs/deployment/foundation/bootstrap/README.md').read_text()
-        for term in ('**Manual:**', '`boot-1`', 'management', 'example VLAN 10',
+        attachment = next(row for row in guide.splitlines() if row.startswith('| Guest attachment |'))
+        for term in ('`admin` VNet', 'VLAN 14', 'Leave **VLAN Tag** blank'):
+            self.assertIn(term, attachment)
+        self.assertRegex(guide, r'host-management API and SSH endpoints\s+\(example VLAN 10\)')
+        for term in ('**Manual:**', '`boot-1`', '`10.10.14.20/24`',
                      'Corosync or Ceph', 'not an IaC', 'outside', 'not a CI runner',
                      'one writer per root', 'independent recovery', 'not another name'):
             self.assertIn(term, guide)

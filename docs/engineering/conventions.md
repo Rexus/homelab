@@ -160,6 +160,27 @@ for the reusable contract and [ThreeHostBaseline](../../architecture/model/confi
 for accepted values, named subsets and contextual specialization. Generic logical/product types
 consume those parameters through native collection multiplicities and bindings.
 
+For example, [`ProxmoxVirtualization`](../../architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml)
+defines `hosts[hostCount]` using one `ProxmoxHostRuntime` type. `ThreeHostBaseline::ProxmoxTopology`
+selects exactly three occurrences, `pve01`, `pve02` and `pve03`. Platform allocates them to
+the independent physical servers `hostA`, `hostB` and `hostC`, respectively. Reuse those occurrences
+in the [Platform solution](../deployment/foundation/proxmox/README.md#figure-platform-solution)
+and consumer placement views.
+Keep [site name mappings](../deployment/foundation/proxmox/README.md#step-1-record-host-values)
+private. Select a different topology for another host count.
+
+[FourHostMaintenance](../../architecture/model/configurations/FourHostMaintenance.sysml)
+selects the same runtime and server types for a different question. Can any one host
+be taken out for planned work while the others retain HA? Apply
+[`HostMaintenancePopulation`](../../architecture/model/resilience/HomelabRecoveryRequirements.sysml)
+to the existing eligible pool. It reuses `HighAvailabilityPopulation` after excluding
+one host. Four is the smallest eligible count. A ten-host pool still has ten hosts.
+The host under maintenance can rotate. Keep the unexpected-loss budget independent.
+If another host fails, suspend planned work and prioritize recovery of the failed host.
+Distinguish requalifying the drained selection for the same window from restoring the
+full selection before the next drain. For four hosts the sequence is 4 → 3 → 2 → 3 → 4.
+Check [the window](verification.md#planned-host-maintenance) separately from the population.
+
 Expose variable counts as parameters and use them in native collection multiplicities. Add native
 constraints for bounds, replica/quorum relationships, allocation and independent failure domains;
 a count attribute that leaves the collection fixed does not make the model configurable. Separate
@@ -216,8 +237,11 @@ use the same count. Recheck both file orders when changing the native validator.
 | Redundant | At least two independent units at the specified boundary | Loss of any one from healthy operation leaves a safe path with sufficient capacity. |
 | Highly available host cluster | At least three independent hosts, with at least two after one loss | Verify placement, service survival, quorum, state and the applicable deadlines. |
 
-Classify the selected design and current condition separately. At three hosts a loss can
-leave a two-host population. Withdraw HA at two. Recalculate each service's ability to lose
+The [native HA rule](../../architecture/model/resilience/HomelabRecoveryRequirements.sysml)
+defines `HighAvailabilityPopulation(n)` as `RedundantPopulation(n - 1)`. Requiring at least
+two independent hosts after one loss gives a minimum of three. A single-host pilot satisfies
+the generic `hostCount >= 1` bound and has no host redundancy. Classify the selected design and
+current condition separately. Withdraw HA at two. Recalculate each service's ability to lose
 another unit using its actual survivor requirement. The size of a quorum never follows the
 number of reachable voters. Two VMs on one host do not provide two host failure domains.
 
@@ -228,6 +252,13 @@ Each consumer references a rule from `virtualization.protectedGroups` and suppli
 complete set of VMs for that function. Bind a parameterized population to its existing
 collection and count. Keep independent functions in separate rules. A quorum check and
 an initial placement alone cannot establish continued separation.
+
+Keep the provider design independent of any particular consumer. Show generic guest
+behavior, protected groups and host constraints in the provider overview. Place named
+guests, initial assignments and service-specific checks in the consumer's design.
+Use [multiple independent pairs](implementation-binding.md#verify-multiple-protected-pairs)
+to verify how groups share capacity. Treat a balanced example as a test case and check
+the actual placement again after moves, host loss and repair.
 
 Record [a restoration plan](../operations/06-resilience/recovery/README.md#plan-for-every-failure)
 for every failure, including when a standby took over. The SLA supplies the timing.
@@ -334,8 +365,11 @@ See [Kubernetes Service DNS](https://kubernetes.io/docs/concepts/services-networ
 Saved SkyView selections reference the same native identities. Use native parts for containment.
 A VM owns its OS, NIC and disks. The guest OS owns its services. Each network belongs to one
 [network zone](../../architecture/model/cloud-infrastructure/shared-platform/networking/PlatformNetworkArchitecture.sysml).
-The gateway owns policy zones. Proxmox can own SDN zones containing VNets. Both refer to the
-network plan. A shared network stays outside the guest and connects at the NIC port.
+The gateway owns policy zones. Proxmox owns the selected SDN zones and VNets. Both refer
+to the network plan. A shared network stays outside the guest. Connect its VNet at the
+NIC port and trace tagging to the manually prepared fabric bridge. Keep host management,
+quorum and storage transport outside guest SDN. Direct bridge tagging remains an explicit
+IaC override. Subnet lookup is independent of the attachment.
 Frames can mark tier bands or alternatives and carry no engineering relationship.
 Native tier attributes own capability tier membership. Place Tier 2 at the top, Tier 1 in the
 middle, Tier 0 at the bottom and hardware below.

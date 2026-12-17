@@ -19,6 +19,7 @@ procedure and the selected operating configuration owns its values.
 - [Reusable VM templates](#reusable-vm-templates)
 - [Platform guest handoff](#platform-guest-handoff)
 - [Platform VM protection](#platform-vm-protection)
+  - [Verify multiple protected pairs](#verify-multiple-protected-pairs)
 - [Cache host separation](#cache-host-separation)
 - [Software Intake guest networks](#software-intake-guest-networks)
 - [Verify each selected KaaS topology](#verify-the-selected-control-kaas-topology)
@@ -174,9 +175,10 @@ The [independent clone requirement](../../architecture/model/cloud-infrastructur
 applies to **every template-derived VM**. All three VM modules now validate `full_clone`
 before creation. The default is true. An explicit false or a null reaching the module
 is refused. A root may resolve an omitted optional value to its full-copy default.
-Run each tier's `terraform test` from `terraform/modules/vm` with the provider installed.
-The [mocked placement cases](../../tier-0/terraform/modules/vm/tests/placement.tftest.hcl)
-check refusal, creation and a later source change while retaining the original clone.
+In the upstream Homelab checkout, run `terraform test` from each tier's `terraform/modules/vm`
+with the provider installed. The upstream `tests/placement.tftest.hcl` cases check refusal,
+creation and a later source change while retaining the original clone. Generated tiers
+include the [VM implementation](../../tier-0/terraform/modules/vm/main.tf) and omit the test fixtures.
 For older installations, [migrate linked disks](../operations/01-hosting/templates/linked-clones.md)
 before withdrawing the old source. The validation cannot inspect or convert those disks.
 
@@ -277,6 +279,70 @@ require an independent complete plan comparison.
 | [Control](../../architecture/model/platform-services/workload-execution/kubernetes/ControlKaasTalosReference.sysml), [Services and Lab](../../architecture/model/platform-services/workload-execution/kubernetes/TalosKaasMemberRealization.sysml) | One voter group per cluster. Preserve each quorum and check [control-plane placement](#verify-the-selected-control-kaas-topology). Workers and scheduled workloads have separate roles. |
 | [API gateways](../../architecture/model/platform-services/workload-execution/kubernetes/HomelabPrivateApiEndpoint.sysml), [directory](../../architecture/model/platform-services/identity/IdentityProductArchitecture.sysml) and [public edge](../../architecture/model/application-services/public-edge/HomelabAccessProductArchitecture.sysml) | One group per function. Prove endpoint continuity or directory replication separately. |
 | [Dedicated observability](../../architecture/model/cloud-service-management/operations/ObservabilityVmRealization.sysml) | Separate collector, metrics and search groups wherever the function claims protection. A lone Grafana instance gains no replica. |
+
+### Verify multiple protected pairs
+
+The [platform verification case](../../architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml)
+uses [SeparateVmPlacement and BalancedPairLoad](../../architecture/model/cloud-infrastructure/shared-platform/hosting/PlatformConfiguration.sysml).
+Publication evaluates [ten native examples](../../tests/fixtures/VmPairSpreadProbe.sysml) for the
+per-group and aggregate conditions. The [automated placement tests](../../tests/test_vm_pairs.py)
+also check whether competing restarts can all use distinct eligible slots.
+
+From the upstream checkout, run the offline [placement check](../../scripts/skyview/check_vm_pairs.py)
+against the [published selection](../../architecture/generated/manifest.json). It constructs a
+balanced example for independent VM pairs and evaluates every single-host loss. The
+[worked example](../reference/capabilities/04-hosting/05-availability.md#balance-independent-vm-pairs)
+explains why the surviving members and the restart destinations need separate checks.
+
+```bash
+python3 scripts/skyview/check_vm_pairs.py --selection architecture/generated/manifest.json --pairs 3 --slots-per-host 3
+```
+
+With the three-host baseline, expect two members of different groups and one free slot per host.
+
+| Result | What to check |
+| --- | --- |
+| `balanced` | Host loads differ by at most one VM and use of any two-host combination differs by at most one pair. |
+| `survivesEveryLoss` | Each pair retains at least one member after each single-host loss. |
+| `canRestoreEveryPair` | For each loss, all displaced members fit simultaneously on eligible survivors without moving their peers. |
+
+Repeat with `--slots-per-host 2`. Each pair still has a survivor, but neither missing
+member fits. Expect `canRestoreEveryPair` to be false and a nonzero exit.
+
+For a synthetic host population, replace `--selection architecture/generated/manifest.json`
+with `--hosts N`, substituting the desired count for `N`. The command assumes equally sized
+VMs eligible on all hosts. It does not configure hosts, write Terraform inputs or predict
+a scheduler's choices.
+Use the following check on each real group and verify the combined resource budget,
+storage, network access, service behavior and [recovery deadlines](protected-capacity.md)
+at the site.
+
+### Screen a maintenance window
+
+Add `--maintenance` to use the published [four-host selection](../../architecture/model/configurations/FourHostMaintenance.sysml).
+The ordinary check and the existing deployment projection still use the three-host baseline.
+Changing the selection does not add a Proxmox host to a site or change a Terraform input.
+
+```bash
+python3 scripts/skyview/check_vm_pairs.py --selection architecture/generated/manifest.json --maintenance --pairs 3 --slots-per-host 3
+```
+
+Inspect `maintenance.drains` for all four targets. For each drain the checker moves every
+displaced member together, keeps its peer in place and tries each additional single-host
+loss on the resulting placement. Three slots per host allow six members to fit on the
+last two hosts. Repeat with two slots. Evacuation fits but simultaneous restoration
+fails. Expect `canMaintainHA` to be false and the command to exit nonzero. Add
+`--unavailable pve01` to the first command to check refusal from a degraded pool.
+
+With `--hosts N`, the same check uses exactly N synthetic hosts. The alternate placement
+search stops after 1,024 assignments per drain. Treat `evacuation-search-limit` as
+inconclusive. All outcomes concern equal VM slots only. Check actual voting, fencing,
+storage, network, guest compatibility and service recovery under the
+[maintenance procedure](../operations/01-hosting/proxmox-ha.md#node-maintenance).
+After an unexpected loss, keep planned work suspended. A successful placement
+calculation supplies no evidence that the failed host has returned or that service
+has recovered. Apply the [separate release checks](verification.md#planned-host-maintenance)
+before resuming the interrupted window or admitting another drain.
 
 ### Check a protected VM group
 
@@ -386,15 +452,16 @@ Both networks belong to Edge / DMZ. A guest's tier controls administration indep
 
 | Consumer and guest reference | Provider and selector | Owners of concrete inputs |
 | --- | --- | --- |
-| Tier 2 cache pair, `HL-CACHE-EXTERNAL-EDGE` | `HL-NET-EXTERNAL-EDGE`, `external_edge` | [Cache deployment](../../tier-2/terraform/deployments/cache/terraform.tfvars.example), [tier networks](../../tier-2/terraform/common.tfvars.example), [addresses and VIP](../../tier-2/ansible/group_vars/cache.yml.example), [inventory](../../tier-2/ansible/inventory/hosts.yml.example) |
-| Tier 1 publication worker, `HL-VERIFIED-PUBLICATION-NETWORK` | `HL-NET-DELIVERY-EDGE`, `delivery_edge` | [Intake deployment](../../tier-1/terraform/deployments/intake/terraform.tfvars.example), [tier networks](../../tier-1/terraform/common.tfvars.example), [address](../../tier-1/ansible/group_vars/intake.yml.example), [inventory](../../tier-1/ansible/inventory/hosts.yml.example) |
+| Tier 2 cache pair, `HL-CACHE-EXTERNAL-EDGE` | `HL-NET-EXTERNAL-EDGE`, `external_edge` → `edge` | [Cache deployment](../../tier-2/terraform/deployments/cache/terraform.tfvars.example), [tier networks](../../tier-2/terraform/common.tfvars.example), [addresses and VIP](../../tier-2/ansible/group_vars/cache.yml.example), [inventory](../../tier-2/ansible/inventory/hosts.yml.example) |
+| Tier 1 publication worker, `HL-VERIFIED-PUBLICATION-NETWORK` | `HL-NET-DELIVERY-EDGE`, `delivery_edge` → `build` | [Intake deployment](../../tier-1/terraform/deployments/intake/terraform.tfvars.example), [tier networks](../../tier-1/terraform/common.tfvars.example), [address](../../tier-1/ansible/group_vars/intake.yml.example), [inventory](../../tier-1/ansible/inventory/hosts.yml.example) |
 
 The [binding check](../../scripts/skyview/check_edge_disk_binding.py) resolves the VM selector
-or deployment default, then compares it with both native `inputKey` values. Tier network entries
-replace a complete [shared entry](../../shared/config/platform.tfvars). The chosen CIDR supplies
-the prefix. Trace the Ansible target into the guest module, NIC and cloud-init arguments.
-A different network can be internally consistent across Terraform and Ansible and still fail
-the native comparison. VLAN-aware bridges and prepared VNets have different tag rules.
+or deployment default, then compares it with both native `inputKey` values. For the checked-in
+examples, compare `bridge` with the provider's `vnetName` and require an absent or null
+guest tag. A tier override replaces a complete [shared entry](../../shared/config/platform.tfvars).
+The selected CIDR supplies the prefix. Trace the Ansible target into the guest module,
+NIC and cloud-init arguments. Site overrides retain the logical key. Check actual attachment
+and tagging against the reviewed site mapping, plan and provider inventory.
 
 For the [cache pair](../deployment/stage-01-software-intake/README.md#cache-guest-realization),
 `HL-CACHE-EXTERNAL-EDGE` references `HL-NET-EXTERNAL-EDGE`. Its subnet supplies the settings
@@ -402,12 +469,12 @@ for both `platform_host_ips` entries. The service and both keepalived processes 
 `HL-PRODUCT-CACHE-LISTENER` under that network. Check `cache_proxy_vip_cidr` separately
 from the member addresses and retain its own prefix, including a site-selected `/32`.
 
-The starter attaches each NIC to the tagged bridge. In the
-[prepared alternative](../../architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml),
-`CacheGuestOnPreparedEdge` inherits that same VM definition and connects its NIC to the
-existing VNet's guest port. The alias identifies the port in the model. The applied VNet
-ID selects the bridge in Terraform. Verify that the NIC has no additional tag. Check the
-[guest route, DNS and service endpoint](software-intake-readback.md) independently.
+Both members use `VirtualCacheGuest`, which specializes `CacheGuestOnPreparedEdge`.
+That shared definition connects its NIC to the [prepared VNet](../../architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml).
+The VNet exposes the network's guest port by binding. Each overview connection binds
+to its member's inherited attachment. Verify a single NIC path through `edge` with
+no guest VLAN tag. Check the [guest route, DNS and service endpoint](software-intake-readback.md)
+independently.
 
 Use the [pinned publication environment](publication.md#publish-and-check) and the Python
 dependencies in the [workflow](../../.github/workflows/skyview-publication.yml) from the upstream root.
@@ -560,10 +627,9 @@ the private client HTTPS ingress have separate acceptance paths.
   binds the runner's storage, management network, original workspace and scoped secret interface.
   The [Tier 0 runner starter](../../tier-0/terraform/deployments/infrastructure-runner/terraform.tfvars.example)
   supplies the `scsi0` capacity and the NIC's `network_zone_key`. The
-  [Tier 0 network inputs](../../tier-0/terraform/common.tfvars.example) own the bridge or VNet ID,
-  guest tag, IPv4 CIDR and gateway. The reference selects a tagged bridge. In the SDN alternative,
-  the prepared VNet presents the network and its tag belongs to the VNet. An SDN-managed address
-  profile may supply the subnet and gateway through the provider lookup.
+  [Tier 0 network inputs](../../tier-0/terraform/common.tfvars.example) select `admin` as
+  the VNet ID, with no guest tag and explicit IPv4 CIDR and gateway. An optional subnet
+  lookup can supply addressing independently of that attachment.
   The [guest binding check](../../scripts/skyview/check_edge_disk_binding.py) reads the actual
   inputs and checks the Proxmox NIC and disk arguments. Its source comparisons cover checked-in
   inputs and isolated alternatives. Site qualification uses the resolved plan and network records.
@@ -575,9 +641,10 @@ the private client HTTPS ingress have separate acceptance paths.
 
 ### Check the runner's management NIC
 
-Follow `HL-NET-HOST-MANAGEMENT` under Fabric in the
+Follow `HL-NET-VM-ADMINISTRATION` under Control in the
 [network plan](../../architecture/model/cloud-infrastructure/shared-platform/networking/PlatformNetworkArchitecture.sysml).
-The runner selects `management`. Terraform merges shared inputs with tier overrides.
+The runner selects `management`. Its NIC uses the `admin` VNet on VLAN 14. Host management
+stays on the VLAN 10 underlay in Fabric. Terraform merges shared inputs with tier overrides.
 [Group variables](../../tier-0/ansible/group_vars/infrastructure_runner.yml.example) supply
 `platform_host_ips["iac-1"]` to the [inventory](../../tier-0/ansible/inventory/hosts.yml.example).
 The checked-in static example must resolve `ansible_host` to that address. The address and gateway
@@ -595,6 +662,7 @@ python3 -m unittest discover -s tests -p test_guest_iac_bindings.py
 
 With `--native`, the pinned evaluator compares the Terraform key with `inputKey` on both
 the runner's network reference (`HL-IAC-RUNNER-MANAGEMENT`) and its shared provider.
+For the public starter, also check the VNet ID against `vnetName` and reject a guest tag.
 Without that flag the command checks only implementation inputs. The check follows the
 starter's explicit inventory expression and module arguments through
 the Proxmox NIC and cloud-init IPv4 inputs. It rejects a conflicting address or guest tag on an

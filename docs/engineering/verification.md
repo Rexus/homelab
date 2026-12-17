@@ -116,8 +116,11 @@ still verifies the revision behind the VMID, both restores and each prerequisite
 The model does not authorize or run a deployment.
 
 For [network commissioning](../../architecture/model/cloud-infrastructure/shared-platform/networking/FoundationNetworkCommissioning.sysml)
-check the selected attachment on every eligible destination. Include a missing trunk or VNet
-and two VNets claiming the same bridge and VLAN across zones as refusal cases.
+check the fabric and storage paths separately. Verify each selected VNet on every eligible
+destination before attaching a template or guest. Check the applied VNet ID, the fabric
+trunk and VLAN, and a guest NIC with no additional tag. Exercise missing VNets or trunks,
+an extra NIC tag and two VNets claiming the same bridge and VLAN across zones as refusal
+cases. Verify effective routes, DNS, approved listeners and expected denials separately.
 
 The [Bootstrap access criteria](../../architecture/model/cloud-service-management/bootstrap/BootstrapRequirements.sysml)
 apply to the selected host and acquisition route. Foundation uses the same `BootstrapAccessAllowed`
@@ -561,6 +564,56 @@ The [VMID format probe](../../tests/fixtures/VmidAllocationFormatProbe.sysml) sc
 guest and template number combinations. The [allocation model](../../architecture/model/cloud-service-management/change-management/HomelabVmidAllocationReference.sysml)
 keeps format separate from booked cluster-wide uniqueness and retained identity. Apply the
 site review and approved cutover case when an existing ID is affected.
+
+### Planned host maintenance
+
+The [system case](../../architecture/model/HomelabSystemSpecification.sysml) derives
+[`HL-REQ-HOST-MAINTENANCE`](../../architecture/model/resilience/HomelabRecoveryRequirements.sysml).
+The [native probe](../../tests/fixtures/HostMaintenanceProbe.sysml) checks that the ordinary
+three-host baseline meets the HA population rule and fails the maintenance rule. Two also
+fails. Four, five, ten and one hundred pass the maintenance population check. Publication
+records these seven cases and thirteen recovery checks in `hostMaintenanceAssessment`.
+The selection gate
+also checks the actual count bindings, membership and runtime allocations in
+[FourHostMaintenance](../../architecture/model/configurations/FourHostMaintenance.sysml).
+
+The [native selection tests](../../tests/test_selected_configuration_assessment.py)
+also apply `CanLoseOneUnit` to equal votes with the original majority threshold.
+Four votes can lose one and keep three. With one already offline, the remaining three
+cannot lose another and still meet that threshold. Five votes leave four after a drain
+and can lose one further vote if the surviving paths are qualified. These cases are
+independent of the published population result.
+
+For [`HL-VC-HOST-MAINTENANCE`](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml),
+review each target from a fully qualified pool. Check all moves together and each covered
+loss with the target still absent. The [pair calculation](implementation-binding.md#screen-a-maintenance-window)
+covers a bounded placement question. Actual votes, fencing, storage, network paths, capacity,
+health and the ability to meet each restoration SLA require separate evidence. Refuse work
+on a missing check or an existing degradation. After an unexpected loss stop the rollout,
+invoke recovery, and record service return and restoration of protection separately.
+
+Use the [interrupted window](../operations/01-hosting/proxmox-ha.md#interrupted-host-maintenance)
+to distinguish the two decisions. For a selected population of `N`, assume a planned
+drain and one unexpected failure on a different host. Keep each SLA's original clock
+and preserve any missed deadline across retries.
+
+| Observed state | Four-host example | Decision |
+| --- | --- | --- |
+| One host drained | `pve04` excluded, three qualified | Start authorized work only if the preflight and drain checks pass. |
+| A second host fails | `pve02` fails, two remain | Suspend work. Withdraw the HA claim. Verify each survivor path and prioritize safe recovery of `pve02`. |
+| The failed host returns | `pve02` rejoins, three qualified | [`MaintenanceResumeAllowed`](../../architecture/model/cloud-infrastructure/shared-platform/PlatformRequirements.sysml) requires the correct returning host, the original target still excluded, a qualified `N − 1` selection, service confirmation and renewed authority. Resume only this window. |
+| The target returns | `pve04` rejoins, four qualified | Require all `N` identities and full protection before a fresh admission decision for any other host. |
+
+Reject a return of the wrong host, an unknown identity, stale protection evidence or the
+original authorization alone. Repeat at five hosts. Three survivors after the loss still
+meet the ordinary HA population minimum, yet the interrupted selection requires four to
+resume and five before another drain. Keep the service owner's observations and approval
+separate from the result of the synthetic checks.
+
+For `HL-VAL-HOST-MAINTENANCE`, the operator and affected service owners review a permitted
+window, a refusal and an interruption against their intended use. Require fresh evidence
+that the full selection is healthy before considering the next host. Record their decision
+separately from the verification result.
 
 ### Proxmox guest recovery and cluster maintenance
 

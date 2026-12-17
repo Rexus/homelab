@@ -13,7 +13,6 @@ variables {
       image_datastore_id = "local"
       image_path         = abspath("tests/fixtures/template-image.${family == "talos" ? "raw" : "qcow2"}")
       sha256             = filesha256("tests/fixtures/template-image.${family == "talos" ? "raw" : "qcow2"}")
-      bridge             = "custody0"
     }
   }
 }
@@ -44,6 +43,7 @@ run "publish_unconfigured_templates" {
 
   assert {
     condition = alltrue([for key, vm in proxmox_virtual_environment_vm.template :
+      vm.network_device[0].bridge == "admin" && coalesce(vm.network_device[0].vlan_id, 0) == 0 &&
       vm.network_device[0].firewall && vm.network_device[0].mtu == 1500 &&
       vm.memory[0].dedicated == 2048 && vm.memory[0].floating == 0 &&
       vm.disk[0].size == 10 &&
@@ -73,6 +73,7 @@ run "build_overrides_agent_tags_and_uploaded_filename" {
     images = { for key, image in var.images : key => merge(image, {
       family          = key == "talos" ? "talos" : "redhat", distribution = key,
       qemu_agent      = false, tags = ["approved"],
+      bridge          = "vmbr0", vlan_id = 14,
       nic_firewall    = false, nic_mtu = 9000, scsi_hardware = "virtio-scsi-pci",
       image_file_name = "${key}-original-upload.${key == "talos" ? "raw" : "qcow2"}"
     }) }
@@ -80,12 +81,21 @@ run "build_overrides_agent_tags_and_uploaded_filename" {
   assert {
     condition = alltrue([for key, vm in proxmox_virtual_environment_vm.template :
       !vm.agent[0].enabled && contains(vm.tags, "approved") && contains(vm.tags, key) &&
+      vm.network_device[0].bridge == "vmbr0" && vm.network_device[0].vlan_id == 14 &&
       !vm.network_device[0].firewall && vm.network_device[0].mtu == 9000 &&
       vm.scsi_hardware == "virtio-scsi-pci" && !vm.disk[0].iothread &&
       proxmox_virtual_environment_file.image[key].source_file[0].file_name == "${key}-original-upload.${key == "talos" ? "raw" : "qcow2"}"
     ])
     error_message = "Build overrides must preserve agent/NIC settings, tags and existing upload names."
   }
+}
+
+run "reject_second_tag_on_admin_vnet" {
+  command = plan
+  variables {
+    images = { for key, image in var.images : key => merge(image, { vlan_id = 14 }) }
+  }
+  expect_failures = [var.images]
 }
 
 run "reject_missing_storage_class_resolution" {

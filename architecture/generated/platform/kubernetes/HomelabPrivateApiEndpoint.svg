@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1690 560" role="img" aria-labelledby="title" data-view-id="private-kubernetes-api-endpoint">
 <title id="title">Private Control Kubernetes API Endpoint</title>
-<metadata>renderer=skyview-svg-12; source-sha256=84f93106a7571e99990fcdf6182a0955b703ec5f3821d5d62c1d506f0e68b55d; view-sha256=baf1c8f11c2fa9703be03b4a86fb5c307fd5ba9358a6677512b7ba03bd41efdd</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=920110d16028ebce7a9ca611fa2bd93bd8a6ada5b2264cc3fbaa7a4bf5633eaf; view-sha256=3f7710ca98c46ca4f23ec3ba940959bdf70637363e39033edfd03e45c39c5b60</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;
@@ -94,9 +94,9 @@
 <marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
 <marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
 </defs>
-<g data-boundary="management" data-boundary-kind="group" data-parent=""><title>Layout annotation: Management network · independent gateway VMs</title>
+<g data-boundary="management" data-boundary-kind="group" data-parent=""><title>Layout annotation: VM administration · admin · independent gateway VMs</title>
 <rect x="388" y="105" width="758" height="330" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
-<text x="767" y="128" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Management network · independent gateway VMs</text></g>
+<text x="767" y="128" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">VM administration · admin · independent gateway VMs</text></g>
 <g data-model="HL-PRIVATE-API-VIP" data-parent="management"><title>HomelabPrivateApiEndpoint::Private Control API reference::Control API VIP</title>
 <g transform="translate(412 235)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 197 60" width="197" height="60"><title>HomelabPrivateApiEndpoint::Private Control API reference::Control API VIP</title><rect class="diagram-card-outline" x=".75" y=".75" width="195.5" height="58.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Control API VIP</text><rect class="diagram-card-port" data-diagram-port="HomelabPrivateApiEndpoint::Private Control API reference::Control API VIP::frontend" x="1" y="19.166666666666668" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabPrivateApiEndpoint::Private Control API reference::Control API VIP::frontend" x="191" y="19.166666666666668" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabPrivateApiEndpoint::Private Control API reference::Control API VIP::dispatch" x="1" y="35.833333333333336" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/><rect class="diagram-card-port" data-diagram-port="HomelabPrivateApiEndpoint::Private Control API reference::Control API VIP::dispatch" x="191" y="35.833333333333336" width="5" height="5" rx="1" fill="#d1f6fe" stroke="#38788a"/></svg></g></g>
 <g data-model="HL-PRIVATE-API-GW1" data-parent="management"><title>HomelabPrivateApiEndpoint::Private Control API reference::api-gw-1 · HAProxy / Keepalived</title>

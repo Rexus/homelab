@@ -7,6 +7,7 @@ observed independently before any configuration is released.
 
 from ipaddress import IPv4Address, IPv4Interface, IPv4Network
 import json
+import re
 
 from proxmox_capacity import Rejected, check_nic, known, name, normalized_mac, require, unique_fields, valid_id
 
@@ -153,6 +154,9 @@ def _network(vm, variables, resources, values, init):
     zone = zones[key]
     subnet = zone
     if zone.get("sdn_lookup") is True:
+        require(name(zone["bridge"]) and re.fullmatch(r"[A-Za-z][A-Za-z0-9]{1,7}", zone["bridge"])
+                and all(zone.get(field) is None for field in ("vlan_id", "cidr_ipv4", "gateway_ipv4")),
+                "invalid-sdn-lookup-input")
         address = "module.environment.data.external.sdn_network[" + json.dumps(key) + "]"
         lookup, = [row["values"] for module, row in resources if module == "module.environment"
                    and row["mode"] == "data" and row["type"] == "external" and row["address"] == address]

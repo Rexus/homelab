@@ -49,7 +49,7 @@ def workflow_guides(writer, repo, docs, prefix):
 def repository_guides(writer, repo, prefix, scope):
     selections = {
         "tier-0": (
-            "| Hosting | Draft: Proxmox; select single host or HA, bridge or SDN | Templates and Kubernetes roots; host readiness checks |\n"
+            "| Hosting | Proxmox with prepared guest VNets on the fabric bridge. Select single host or HA | Templates and Kubernetes roots; host readiness checks |\n"
             "| Identity | Draft: dedicated FreeIPA pair and cluster identity provider | Foundation root; directory health and OIDC checks |\n"
             "| Cryptography | Draft: OpenXPKI infrastructure CA, separate offline clca root and sibling FreeIPA CA; select custody variant | Tier 0 runtime installer and two-phase identity recipe; qualify production policy, custody, enrollment and recovery |"
         ),

@@ -18,7 +18,8 @@ machine_config_patches = []
 # Leave user/password/SSH/custom user-data unset. DNS inherits the host default;
 # add dns_servers only if a qualified independent bootstrap DNS override is needed.
 # Null retains the earlier DHCP-reservation path for existing clusters.
-# SDN alternative: use sdn_vnet instead of prefix_length/gateway; match all node bridges and omit NIC tags.
+# Each node uses the prepared VNet as its bridge. The VNet owns the VLAN tag.
+# Optional SDN subnet lookup: use sdn_vnet instead of prefix_length/gateway and match all node bridges.
 # Reference: docs/reference/network-inputs.md#sdn-subnet-lookup
 bootstrap_network = { prefix_length = 24, gateway = "10.42.20.1" }
 
@@ -55,15 +56,15 @@ cluster = {
 nodes = {
   wctl-1 = {
     vm_id = 3101, node_name = "pve01", mac_address = "02:00:00:00:23:00"
-    datastore_id = "shared", bridge = "vmbr0", vlan_id = 420, size = "medium"
+    datastore_id = "shared", bridge = "lab", size = "medium"
   }
   wctl-2 = {
     vm_id = 3102, node_name = "pve02", mac_address = "02:00:00:00:23:01"
-    datastore_id = "shared", bridge = "vmbr0", vlan_id = 420, size = "medium"
+    datastore_id = "shared", bridge = "lab", size = "medium"
   }
   wctl-3 = {
     vm_id = 3103, node_name = "pve03", mac_address = "02:00:00:00:23:02"
-    datastore_id = "shared", bridge = "vmbr0", vlan_id = 420, size = "medium"
+    datastore_id = "shared", bridge = "lab", size = "medium"
   }
 }
 

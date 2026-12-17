@@ -95,6 +95,7 @@ cache_squid_data_mount_opts: defaults,noatime,nodiratime,logbufs=8
 # Replace with the actual approved client subnets; add later consumers deliberately.
 cache_squid_allowed_cidrs:
   - 10.10.10.0/24
+  - 10.10.14.20/32  # boot-1 on the VM administration VNet
   - 10.30.30.0/24
 
 # First use case: controlled repository/update access for restricted systems.

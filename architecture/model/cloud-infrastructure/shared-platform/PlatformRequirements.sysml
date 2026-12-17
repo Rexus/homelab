@@ -107,6 +107,18 @@ package PlatformRequirements {
         planApproved and recoveryAuthorized and safePathConfirmed
     }
 
+    constraint def <'HL-MAINTENANCE-RESUME-ALLOWED'> MaintenanceResumeAllowed {
+        in attribute target : String;
+        in attribute failed : String;
+        in attribute returned : String;
+        in attribute targetExcluded : Boolean;
+        in attribute drainedPoolQualified : Boolean;
+        in attribute servicesConfirmed : Boolean;
+        in attribute renewedAuthority : Boolean;
+        target != "" and failed != "" and failed != target and returned == failed and
+            targetExcluded and drainedPoolQualified and servicesConfirmed and renewedAuthority
+    }
+
     constraint def <'HL-PLATFORM-GUEST-CREATION-ALLOWED'> GuestCreationAllowed {
         in attribute permitted : Boolean;
         in attribute profileAccepted : Boolean;
@@ -184,6 +196,9 @@ package PlatformRequirements {
         doc Scope /* Applies across tiers, guest operating systems and provisioning paths.
             Require the complete group at creation, scale, move, replacement and repair.
             If no separate target is eligible, keep the affected member unavailable.
+            Apply the rule independently to each function. When claiming concurrent
+            restart capacity after a host loss, account for all affected groups together.
+            The same free resource cannot be credited to multiple simultaneous recoveries.
             A standalone VM can retain its endpoint without claiming this protection.
             HA also requires the cluster, service and restoration checks. */
     }

@@ -10,6 +10,21 @@ class ProxmoxGuides(TierRepositoryTestCase):
         self.generate()
         for docs in (UPSTREAM / "docs", self.root / "verify-architecture/docs/auto-docs"):
             ha = (docs / "deployment/foundation/proxmox/step-1b-cluster-ha.md").read_text()
+            self.assertIn("#planned-host-maintenance", ha)
+            runbook = (docs / "operations/01-hosting/proxmox-ha.md").read_text()
+            start = runbook.index('id="node-maintenance"')
+            self.assertLess(runbook.index("HostMaintenanceWindow.svg", start),
+                            runbook.index("ha-manager crm-command node-maintenance enable", start))
+            self.assertIn("Shared Platform | Maintain one host with HA", runbook)
+            incident = runbook.index('id="interrupted-host-maintenance"', start)
+            recovery = runbook[incident:runbook.index('id="cluster-maintenance"', incident)]
+            self.assertIn("4 → 3 → 2 → 3 → 4", recovery)
+            self.assertIn("N − 1", recovery)
+            self.assertIn("original SLA", recovery)
+            sequence = ("Suspend planned work", "Prioritize restoring", "resume the same window",
+                        "fresh authority", "Complete the original task", "another drain")
+            positions = [recovery.index(label) for label in sequence]
+            self.assertEqual(positions, sorted(positions))
             for term in ("Proxmox VE 9+", "9.2+ native HA", "fenced", "cold restart",
                          "HA-managed resources only", "does not create the host cluster",
                          "(failover.md)", "reference/proxmox-ha.md", "(step-10b-proxlb.md)"):

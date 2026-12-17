@@ -32,7 +32,8 @@ class TemplatePublication(TierRepositoryTestCase):
     def test_catalog_common_fields_and_implementation_are_not_duplicated(self):
         catalog = yaml.safe_load((UPSTREAM / 'tier-0/templates/proxmox.yml.example').read_text())
         self.assertEqual(catalog['all']['storage_class'], 'shared')
-        self.assertEqual(catalog['all']['vlan_id'], 10)
+        self.assertEqual(catalog['all']['bridge'], 'admin')
+        self.assertIsNone(catalog['all']['vlan_id'])
         self.assertFalse(catalog['all'].get('efi_pre_enrolled_keys', False))
         for name in ('debian-build-1', 'alma-build-1', 'rocky-build-1'):
             self.assertIs(catalog['templates'][name]['efi_pre_enrolled_keys'], True)
@@ -94,7 +95,7 @@ output "test_memory_floating" {
         raw_digest = hashlib.sha256(raw_fixture.read_bytes()).hexdigest()
         catalog = {
             'all': dict(node_name='pve01', storage_class='shared', image_datastore_id='local',
-                        bridge='control', vlan_id=10, family='redhat', bios='ovmf',
+                        bridge='vmbr0', vlan_id=10, family='redhat', bios='ovmf',
                         tags=['approved'], cloud_init_drive=True, memory_mb=4096, disk_size_gb=32),
             'templates': {
                 'alma': dict(distribution='alma', release='10.0', vm_id=9100, name='alma-template',
@@ -142,7 +143,7 @@ output "test_memory_floating" {
                                 description=f'redhat 10.0; sha256={digest}',
                                 scsi0='ceph-vm:base-9100-disk-0,discard=on,iothread=1,size=32G',
                                 efidisk0='ceph-vm:base-9100-disk-1,efitype=4m,pre-enrolled-keys=0,size=4M',
-                                net0='virtio=02:00:00:00:00:01,bridge=control,tag=10,firewall=1,mtu=1500',
+                                net0='virtio=02:00:00:00:00:01,bridge=vmbr0,tag=10,firewall=1,mtu=1500',
                                 unused0='ceph-vm:base-9100-disk-9')
                     if cloud_init_type is not None:
                         data['citype'] = cloud_init_type

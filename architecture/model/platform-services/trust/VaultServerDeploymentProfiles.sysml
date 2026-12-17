@@ -161,7 +161,7 @@ package VaultServerDeploymentProfiles {
             terraform/deployments/vault example and VM modules own host, template, disk,
             capacity and NIC values. The effective node uses the guest override or Tier 0
             default. The shared network definition and site overlay own its attachment mode,
-            bridge or VNet, VLAN and address. The Control network zone is independent of Tier 0
+            VNet ID and address. The Control network zone is independent of Tier 0
             deployment ownership and does not establish a firewall grant. The modeled starter
             is one member on one guest; optional multi-node expansion requires its own design
             and verification. Proxmox hosting alone does not qualify host or local-disk loss. */

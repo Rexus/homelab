@@ -1,0 +1,42 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "host-maintenance-window",
+      "title": "Shared Platform | Maintain one host with HA",
+      "owner": ".",
+      "subject": "HL-MAINT-CONFIG",
+      "presentation": true,
+      "width": 1710,
+      "height": 884,
+      "compartments": {"documentation": "hide", "ports": "hide", "attributes": "hide"},
+      "nodes": [
+        {"element": "HL-UC-HOST-MAINTENANCE", "x": 30, "y": 34, "width": 322, "height": 166, "labels": [{"text": "Plan one authorized drain.", "x": 16, "y": 90, "size": 16}, {"text": "Keep HA throughout the work.", "x": 16, "y": 114, "size": 16}]},
+        {"element": "HL-REQ-HOST-MAINTENANCE", "x": 465, "y": 34, "width": 322, "height": 166, "labels": [{"text": "At least three eligible hosts", "x": 16, "y": 90, "size": 16}, {"text": "must remain after the drain.", "x": 16, "y": 114, "size": 16}]},
+        {"element": "HL-FN-HOST-MAINTENANCE", "x": 900, "y": 34, "width": 322, "height": 166, "labels": [{"text": "On loss, suspend work.", "x": 16, "y": 90, "size": 16}, {"text": "Recover the failed host first.", "x": 16, "y": 114, "size": 16}, {"text": "Recheck HA and authority.", "x": 16, "y": 138, "size": 16}]},
+        {"element": "HL-VC-HOST-MAINTENANCE", "x": 1335, "y": 34, "width": 344, "height": 166, "labels": [{"text": "Check quorum and service.", "x": 16, "y": 90, "size": 16}, {"text": "Resume at 3 qualified hosts.", "x": 16, "y": 114, "size": 16}, {"text": "Require 4 for the next drain.", "x": 16, "y": 138, "size": 16}]},
+        {"element": "HL-MAINT-CONFIG", "x": 30, "y": 310, "width": 310, "height": 542, "labels": [{"text": "Interrupted window", "x": 16, "y": 112, "size": 16}, {"text": "4 → 3 → 2 → 3 → 4", "x": 16, "y": 136, "size": 16}, {"text": "Three hosts alone", "x": 16, "y": 184, "size": 16}, {"text": "3 selected   →   2 eligible", "x": 16, "y": 208, "size": 16}, {"text": "Defer the work.", "x": 16, "y": 232, "size": 16}, {"text": "Larger pools", "x": 16, "y": 280, "size": 16}, {"text": "Use the same minimum.", "x": 16, "y": 304, "size": 16}, {"text": "Count existing hosts.", "x": 16, "y": 328, "size": 16}, {"text": "Before each window", "x": 16, "y": 376, "size": 16}, {"text":  "Check actual votes, storage,", "x": 16, "y": 400, "size": 16}, {"text": "network and VM placement.", "x": 16, "y": 424, "size": 16}, {"text": "Stop if proof is missing.", "x": 16, "y": 448, "size": 16}]},
+        {"element": "HL-MAINT-RUNTIMES", "x": 400, "y": 310, "width": 550, "height": 542, "labels": [{"text": "Any one node may be drained. Here the target is pve04.", "x": 16, "y": 83, "size": 16}]},
+        {"element": "HL-MAINT-SERVERS", "x": 1129, "y": 310, "width": 550, "height": 542, "labels": [{"text": "Four independent hosts  ·  Verify the failure domains.", "x": 16, "y": 83, "size": 16}]},
+        {"element": "HL-MAINT-RUNTIME-01", "x": 420, "y": 418, "width": 510, "height": 91, "parent": "HL-MAINT-RUNTIMES", "labels": [{"text": "Remain eligible", "x": 16, "y": 76, "size": 16}]},
+        {"element": "HL-MAINT-SERVER-01", "x": 1149, "y": 418, "width": 510, "height": 91, "parent": "HL-MAINT-SERVERS", "labels": []},
+        {"element": "HL-MAINT-RUNTIME-02", "x": 420, "y": 524, "width": 510, "height": 91, "parent": "HL-MAINT-RUNTIMES", "labels": [{"text": "Remain eligible", "x": 16, "y": 76, "size": 16}]},
+        {"element": "HL-MAINT-SERVER-02", "x": 1149, "y": 524, "width": 510, "height": 91, "parent": "HL-MAINT-SERVERS", "labels": []},
+        {"element": "HL-MAINT-RUNTIME-03", "x": 420, "y": 630, "width": 510, "height": 91, "parent": "HL-MAINT-RUNTIMES", "labels": [{"text": "Remain eligible", "x": 16, "y": 76, "size": 16}]},
+        {"element": "HL-MAINT-SERVER-03", "x": 1149, "y": 630, "width": 510, "height": 91, "parent": "HL-MAINT-SERVERS", "labels": []},
+        {"element": "HL-MAINT-RUNTIME-04", "x": 420, "y": 736, "width": 510, "height": 91, "parent": "HL-MAINT-RUNTIMES", "labels": [{"text": "Drain for this window", "x": 16, "y": 76, "size": 16}]},
+        {"element": "HL-MAINT-SERVER-04", "x": 1149, "y": 736, "width": 510, "height": 91, "parent": "HL-MAINT-SERVERS", "labels": []}
+      ],
+      "edges": [
+        {"element": "HL-HOST-MAINTENANCE-ORIGIN", "from": "HL-REQ-HOST-MAINTENANCE", "to": "HL-UC-HOST-MAINTENANCE", "points": [[465, 118], [352, 118]]},
+        {"element": "HL-FN-HOST-MAINTENANCE-RULE", "from": "HL-FN-HOST-MAINTENANCE", "to": "HL-REQ-HOST-MAINTENANCE", "points": [[900, 118], [787, 118]]},
+        {"element": "HL-VC-HOST-MAINTENANCE-PATH", "from": "HL-VC-HOST-MAINTENANCE", "to": "HL-FN-HOST-MAINTENANCE", "points": [[1335, 118], [1222, 118]]},
+        {"element": "HL-MAINT-SELECTION-RULE", "from": "HL-MAINT-CONFIG", "to": "HL-REQ-HOST-MAINTENANCE", "points": [[185, 310], [185, 252], [626, 252], [626, 200]]},
+        {"element": "HL-MAINT-PLACE-01", "from": "HL-MAINT-RUNTIME-01", "to": "HL-MAINT-SERVER-01", "points": [[930, 463], [1149, 463]]},
+        {"element": "HL-MAINT-PLACE-02", "from": "HL-MAINT-RUNTIME-02", "to": "HL-MAINT-SERVER-02", "points": [[930, 569], [1149, 569]]},
+        {"element": "HL-MAINT-PLACE-03", "from": "HL-MAINT-RUNTIME-03", "to": "HL-MAINT-SERVER-03", "points": [[930, 675], [1149, 675]]},
+        {"element": "HL-MAINT-PLACE-04", "from": "HL-MAINT-RUNTIME-04", "to": "HL-MAINT-SERVER-04", "points": [[930, 781], [1149, 781]]}
+      ]
+    }
+  ]
+}

@@ -103,10 +103,10 @@ The steps below cover the broader host-loss and independently commissioned recov
    for one accepted recovery host. Restore the necessary gateway/switch configuration first if it was lost too.
 2. Prepare live disks and reconnect the existing [NAS/PBS backup target](../backups/virtual-machines.md#quick-steps).
    Do not initialize an old Ceph pool or overwrite surviving storage while creating the replacement platform.
-3. Apply the recorded bridge/VNet/VLAN and recovery-network mapping. Establish the intended cluster
-   membership before restoring guests onto joining nodes: join operations replace node cluster
-   configuration, and joining nodes must not already contain guests. [1] Add later nodes empty;
-   qualify quorum, storage and placement before adding HA.
+3. Verify the recorded bridge, VNet and VLAN mappings against the recovery network.
+   Join empty hosts before restoring guests. Joining replaces the node's cluster configuration. [1]
+   Verify the applied guest VNet on each destination before restoring its guests, including
+   the bootstrap VM. Qualify quorum, storage and placement before adding HA.
 
 ## 3. Restore the bootstrap and original records
 

@@ -69,9 +69,9 @@ package CeremonyEnvironmentReference {
     part <'HL-CEREMONY-ENVIRONMENT'> 'Ceremony environment reference' {
         ref part <'HL-CEREMONY-ENV-BOOTSTRAP'> 'boot-1 · approved bootstrap'[0..1] : ManualBootstrapVm =
             BootstrapProductArchitecture::'Bootstrap execution host realization'.'boot-1 · manual full clone';
-        ref part <'HL-CEREMONY-ENV-MGMT-NET'> 'Host management network' : GuestNetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Host management' {
-            port guests : GuestNetworkLink :>> GuestNetworkSegment::guests;
+        ref part <'HL-CEREMONY-ENV-MGMT-NET'> 'VM administration' : GuestNetworkSegment =
+            PlatformNetworkArchitecture::'Platform network plan'.'Control'.'VM administration' {
+            port admin : GuestNetworkLink :>> GuestNetworkSegment::guests;
         }
         part <'HL-CEREMONY-ENV-BUILDER'> 'cbuild-1 · public image builder' : ConnectedCeremonyBuilder {
             attribute tier : TierKind = TierKind::tier0;
@@ -110,7 +110,7 @@ package CeremonyEnvironmentReference {
         dependency <'HL-CEREMONY-ENV-PROVISION'> 'Requires controlled bootstrap provisioning'
             from 'cbuild-1 · public image builder' to 'boot-1 · approved bootstrap';
         connection <'HL-CEREMONY-ENV-ATTACHMENT'> 'Connected builder network'
-            connect 'cbuild-1 · public image builder'.nic.attachment to 'Host management network'.guests;
+            connect 'cbuild-1 · public image builder'.nic.attachment to 'VM administration'.admin;
         flow <'HL-CEREMONY-ENV-REVIEW'> 'Public ISO and build receipt'
             from 'cbuild-1 · public image builder'.buildResult.image to 'Public ISO review and handoff'.candidate.image;
         flow <'HL-CEREMONY-ENV-ADMIN-IMAGE'> 'Accepted public ISO for administration'

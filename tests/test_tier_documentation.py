@@ -339,8 +339,10 @@ class RepositoryDocumentation(TierRepositoryTestCase):
         self.assertIn("state and identity migration", content)
         for abbreviation in ("boot", "lb", "repo", "kv", "pctl", "wctl", "util", "cadm"):
             self.assertIn(f"| `{abbreviation}` |", content)
-        for example in ("critical", "restricted",
-                        "10.10.10.0/24", "10.20.20.0/24", "10.30.30.0/24"):
+        for example in ("critical", "restricted", "10.20.20.0/24", "10.30.30.0/24",
+                        "`vmbr0` for fabric", "`vmbr1` for storage",
+                        "| `10` | — | Host management | `10.10.10.0/24`",
+                        "| `14` | `admin` | VM administration | `10.10.14.0/24`"):
             self.assertIn(example, content)
         self.assertLess(len(content.splitlines()), 140)
         self.assertNotRegex(content, r"T[012]-(?:Edge|Application|Control)")

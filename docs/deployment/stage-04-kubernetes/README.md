@@ -224,8 +224,10 @@ For physical-host redundancy, set distinct initial `node_name` values in
 Use the actual host names. After the VMs exist, **option 9b below** maintains separation through HA rules.
 
 Use the matching image, installer schematic, `talosctl` and native schema. This root does not read Linux
-`common.tfvars`. Applied SDN lookup can supply the bootstrap prefix/gateway; all node bridges must select
-that VNet without an extra VLAN tag. A NoCloud drive supplies network settings only.
+`common.tfvars`. Set each node's bridge to the applied `control` VNet without a guest
+VLAN tag. Keep explicit bootstrap prefix and gateway inputs unless choosing
+[SDN subnet lookup](../../reference/network-inputs.md#sdn-subnet-lookup).
+A NoCloud drive supplies network settings only.
 
 ## Step 6: Append image-access and CNI/storage patches
 

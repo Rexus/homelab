@@ -119,7 +119,7 @@ The following example illustrates one synthetic cache VM.
     "templateVmid": 9101, "templateNode": "node-a", "templateTitle": "rocky-template-build-1",
     "revision": "published-revision-1", "full": true, "sourceVolumeId": "vm-9101-disk-0"
   },
-  "network": {"net0": "virtio=02:00:00:00:00:01,bridge=vmbr0,tag=22,firewall=1"},
+  "network": {"net0": "virtio=02:00:00:00:00:01,bridge=edge,firewall=1"},
   "ipconfig0": "ip=192.0.2.11/24,gw=192.0.2.1",
   "disks": {
     "scsi0": {"datastore": "local", "sizeGiB": 30, "volumeId": "vm-2411-disk-0", "backingVolumeId": null},

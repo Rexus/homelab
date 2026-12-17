@@ -316,14 +316,32 @@ package HomelabViews {
         expose SoftwareIntakeProductArchitecture::provisionSecondCache;
         expose SoftwareIntakeProductArchitecture::provisionPublisher;
     }
+    viewpoint def <'HL-VP-HOST-MAINTENANCE'> HostMaintenanceViewpoint {
+        doc /* Why do we need at least four independent hosts to maintain any one
+            while retaining HA, and what else must the operator verify? */
+    }
+    viewpoint hostMaintenanceViewpoint : HostMaintenanceViewpoint;
+    view <'HL-VIEW-HOST-MAINTENANCE-WINDOW'> hostMaintenanceWindow {
+        satisfy hostMaintenanceViewpoint;
+        expose HomelabSystemSpecification::maintainHost;
+        expose HomelabRecoveryRequirements::hostMaintenance;
+        expose HomelabRecoveryVerificationCases::assessHostMaintenance;
+        expose PlatformFunctionalArchitecture::maintainHostCapacity;
+        expose FourHostMaintenance::configuration;
+        expose FourHostMaintenance::runtimes;
+        expose FourHostMaintenance::servers;
+    }
     viewpoint def <'HL-VP-PLATFORM-SOLUTION'> SharedPlatformSolutionViewpoint {
-        doc /* How does Tier 0 provision and protect the reference cache pair, and which
-            selected providers and physical hosts supply the shared resources? */
+        doc /* How does Tier 0 provide guests and spread independently protected VM groups?
+            Which nodes run on independent servers and why does host HA require three? */
     }
     viewpoint sharedPlatformSolutionViewpoint : SharedPlatformSolutionViewpoint;
     view <'HL-VIEW-PLATFORM-SOLUTION'> sharedPlatformSolution {
         satisfy sharedPlatformSolutionViewpoint;
-        expose SoftwareIntakeProductArchitecture::referenceExample;
+        expose HomelabRecoveryRequirements::hostHighAvailability;
+        expose PlatformProductArchitecture::recoverHostCapacity;
+        expose HomelabChangeFunctionalArchitecture::changeCapacity;
+        expose PlatformVerificationCases::assessProtectedVmGroup;
         expose HomelabLogicalArchitecture::context::homelab::'Shared platform';
         expose PlatformFunctionalArchitecture::provisionTemplateGuest;
         expose PlatformFunctionalArchitecture::protectVmGroup;
@@ -622,7 +640,7 @@ package HomelabViews {
     viewpoint platformNetworkAttachmentsViewpoint : PlatformNetworkAttachmentsViewpoint;
     view <'HL-VIEW-PLATFORM-NETWORK-ATTACHMENTS'> platformNetworkAttachments {
         satisfy platformNetworkAttachmentsViewpoint;
-        expose PlatformNetworkArchitecture::'Software Intake proxy pair';
+        expose SoftwareIntakeProductArchitecture::'Software Intake proxy pair';
         expose PlatformNetworkArchitecture::'Lab KaaS node interfaces';
         expose PlatformNetworkArchitecture::'runner-1 / Podman option';
         expose PlatformNetworkArchitecture::'Services KaaS node interfaces';
@@ -636,7 +654,7 @@ package HomelabViews {
     viewpoint def <'HL-VP-CACHE-GUEST-REALIZATION'> CacheGuestRealizationViewpoint {
         doc /* What does each cache VM own? Follow the shared definition through Linux,
             Squid, keepalived, the guest agent, local disks and initialization. Which
-            network supplies the static configuration and optional prepared VNet port? */
+            network supplies the static configuration and prepared VNet port? */
     }
     viewpoint cacheGuestRealizationViewpoint : CacheGuestRealizationViewpoint;
     view <'HL-VIEW-CACHE-GUEST-REALIZATION'> cacheGuestRealization {
@@ -949,12 +967,13 @@ package HomelabViews {
 
 
     viewpoint def <'HL-VP-GUEST-ATTACHMENT-VARIANTS'> GuestAttachmentVariantsViewpoint {
-        doc /* How does the guest NIC select a tagged bridge or a prepared SDN VNet,
-            and which Proxmox element owns the shared network attachment? */
+        doc /* Which Proxmox zones and VNets supply the selected guests, and how does
+            an explicit tagged-bridge override in IaC differ from that selection? */
     }
     viewpoint guestAttachmentVariantsViewpoint : GuestAttachmentVariantsViewpoint;
     view <'HL-VIEW-GUEST-ATTACHMENT-VARIANTS'> guestAttachmentVariants {
         satisfy guestAttachmentVariantsViewpoint;
+        expose PlatformProductArchitecture::'Aligned guest SDN';
         expose PlatformProductArchitecture::guestAttachmentProfile;
         expose PlatformProductArchitecture::TaggedBridgeGuestAttachment;
         expose PlatformProductArchitecture::ProxmoxSdnZone;

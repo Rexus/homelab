@@ -31,7 +31,7 @@
         },
         {
           "id": "management",
-          "label": "Management network · management",
+          "label": "VM administration · admin",
           "kind": "group",
           "x": 635,
           "y": 102,
@@ -258,7 +258,7 @@
         },
         {
           "id": "management",
-          "label": "Management network · management",
+          "label": "VM administration · admin",
           "kind": "group",
           "x": 1170,
           "y": 83,

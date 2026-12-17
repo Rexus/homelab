@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1740 820" role="img" aria-labelledby="title" data-view-id="dedicated-observability-delivery">
 <title id="title">Dedicated observability VMs | Metrics and search delivery</title>
-<metadata>renderer=skyview-svg-12; source-sha256=2e51d118e36bec571fcafd4c5261d8dd09369a3612dad074ec212c6f9ae9e407; view-sha256=a4791ce4e9d3bc4cc5cae19e2262e523df5106a24162d5f6213f5ad4b0877fda</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=281a22f36f00c8f7f631cf70ff62d397d24a80f01a441cb575eb1e343043b60d; view-sha256=a4791ce4e9d3bc4cc5cae19e2262e523df5106a24162d5f6213f5ad4b0877fda</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

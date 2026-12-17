@@ -2,10 +2,9 @@ package FoundationNetworkCommissioning {
     private import HomelabLogicalArchitecture::Administrator;
     private import PlatformLogicalArchitecture::NetworkEquipment;
     private import PlatformLogicalArchitecture::NetworkPolicyEnforcement;
-    private import PlatformNetworkArchitecture::GuestNetworkSegment;
     private import PlatformNetworkArchitecture::NetworkSegment;
     private import PlatformNetworkArchitecture::NetworkZone;
-    private import PlatformProductArchitecture::ProxmoxGuestAttachment;
+    private import PlatformProductArchitecture::SdnGuestAccess;
 
     abstract part def GatewayCommissioningProfile;
     part def UniFiGatewayProfile specializes GatewayCommissioningProfile {
@@ -45,8 +44,8 @@ package FoundationNetworkCommissioning {
     }
     part def ProxmoxTaggedUplink {
         doc /* Inspect the explicit tagged set and matching native/drop policy at both ends.
-            Preserve a qualified host management path during cutover. Guest address and bridge
-            or prepared VNet selection are owned by the guest implementation inputs. */
+            Preserve a qualified host management path during cutover. Prepare the fabric and
+            storage bridges manually. Apply the guest VNets on the fabric bridge before the first clone. */
     }
 
     part def NetworkCommissioningReference;
@@ -86,9 +85,9 @@ package FoundationNetworkCommissioning {
         part <'HL-NET-COMMISSIONING-HOST-TRUNK'> 'Proxmox uplink profile' : ProxmoxTaggedUplink;
         ref part <'HL-NET-COMMISSIONING-CLIENT-LAN'> 'Ordinary client network' : NetworkSegment =
             PlatformNetworkArchitecture::'Platform network plan'.'Edge / DMZ'.'Ordinary clients';
-        ref part <'HL-NET-COMMISSIONING-HOST-MGMT'> 'Host management' : GuestNetworkSegment =
+        ref part <'HL-NET-COMMISSIONING-HOST-MGMT'> 'Host management' : NetworkSegment =
             PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Host management';
-        ref part <'HL-NET-COMMISSIONING-GUEST-ATTACHMENT'> 'Prepared guest attachment' : ProxmoxGuestAttachment =
+        ref part <'HL-NET-COMMISSIONING-GUEST-ATTACHMENT'> 'Prepared guest attachment' : SdnGuestAccess =
             PlatformProductArchitecture::virtualization.'Guest attachment';
         action <'HL-NET-COMMISSIONING-PERFORM'> commissionNetwork : CommissionFoundationNetwork;
 
@@ -151,8 +150,8 @@ package FoundationNetworkCommissioning {
         doc Method /* Planned inspection and controlled test-port cutover before relying on the
             network for Foundation guests. Run the existing network-admission case for policy. */
         doc Placement /* For each selected guest network and every eligible destination, trace
-            the NIC through its tagged bridge or prepared VNet to the host uplink and switch.
-            For a VNet require active membership and no second guest tag. Across all SDN zones
+            the NIC through the applied VNet and fabric bridge to the host uplink and switch.
+            Require active membership and no second guest tag. Across all SDN zones
             reject two different VNets with the same bridge and VLAN. Apply the same check in
             the consolidated guest zone. An absent destination path blocks that placement.
             Verify management, quorum and storage transport separately on the Fabric paths. */
@@ -175,7 +174,7 @@ package FoundationNetworkCommissioning {
     dependency <'HL-NET-COMMISSIONING-POLICY-VERIFY'> 'Reuses network-admission verification'
         from assessNetworkCommissioning to HomelabNetworkPolicy::assessNetworkAdmission;
     dependency <'HL-NET-COMMISSIONING-ATTACHMENT'> 'Check the selected attachment on every destination'
-        from assessNetworkCommissioning to PlatformProductArchitecture::guestAttachmentProfile;
+        from assessNetworkCommissioning to PlatformProductArchitecture::'Aligned guest SDN';
     dependency <'HL-NET-COMMISSIONING-UNDERLAY'> 'Continues to the accepted Proxmox underlay'
         from 'Foundation network commissioning'::'Proxmox uplink profile'
         to ProxmoxHostNetworkRealization::underlayProfile;

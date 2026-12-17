@@ -1,7 +1,7 @@
 # Recipe/schema: ansible/roles/ceremony_image/defaults/main.yml
 # Only the connected public image builder is reachable through Ansible.
 platform_host_ips:
-  cbuild-1: 10.10.10.51
+  cbuild-1: 10.10.14.51
 
 # A new revision is required for every change to public tools, packages or build policy.
 # Native FIDO2 disk-unlock tooling is included; enrollment remains a local optional ceremony.

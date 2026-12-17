@@ -73,8 +73,9 @@ Service labels identify interfaces; numbered VM names identify individual machin
 
 ## Networks and VLANs
 
-**SDN VNet ID:** 2–8 lowercase letters/digits, starting with a letter; no hyphens or underscores.
-**Network label / Alias:** readable text; separate from the SDN ID and VM/DNS naming.
+Manually prepare `vmbr0` for fabric and `vmbr1` for storage. Use the VNet ID as each guest NIC’s `bridge` without a VLAN tag.
+VNet IDs use 2–8 lowercase letters or digits, starting with a letter, with no hyphens or underscores.
+Keep the readable network alias separate from the VNet ID and VM names.
 
 ### Zone mapping
 
@@ -82,7 +83,7 @@ Service labels identify interfaces; numbered VM names identify individual machin
 | --- | --- |
 | [DMZ](#dmz-zone) / `dmz` | `edge`, `build`; separate client subnet |
 | [Services](#services-zone) / `services` | `access`, `app`, `obs`, `lab` |
-| [Control](#control-zone) / `control` | `ident`, `control`, `crypto`; optional `admin` |
+| [Control](#control-zone) / `control` | `ident`, `control`, `admin`, `crypto` |
 | [Fabric](#fabric-zone) / — | Host management, BMC, Corosync and Ceph |
 | Offline custody / — | Disconnected ceremony network |
 
@@ -91,7 +92,7 @@ Service labels identify interfaces; numbered VM names identify individual machin
 | VLAN ID | SDN VNet ID (2–8 chars) | Network label / Alias | Subnet | Gateway | Comments |
 | --- | --- | --- | --- | --- | --- |
 | `320` | `edge` | External edge | `10.30.30.0/24` | `10.30.30.1` | Edge load balancers and ordinary proxy/cache. |
-| `321` | `build` | Delivery edge | `10.30.31.0/24` | `10.30.31.1` | Build runners and selected mirrors. |
+| `321` | `build` | Delivery edge | `10.30.31.0/24` | `10.30.31.1` | Verified intake and optional build runner. |
 | Set locally | — | Ordinary clients | Set locally | Set locally | Separate wired/WiFi subnet. |
 
 ### Services zone
@@ -109,7 +110,7 @@ Service labels identify interfaces; numbered VM names identify individual machin
 | --- | --- | --- | --- | --- | --- |
 | `12` | `ident` | Directory authority | `10.10.12.0/24` | `10.10.12.1` | Directory primary/replica. |
 | `13` | `control` | Control cluster | `10.10.13.0/24` | `10.10.13.1` | Control Kubernetes services. |
-| `14` | `admin` | VM administration | `10.10.14.0/24` | `10.10.14.1` | Optional split; current starters use VLAN 10. |
+| `14` | `admin` | VM administration | `10.10.14.0/24` | `10.10.14.1` | Tier 0 guest `management` input and template NIC. |
 | `220` | `crypto` | Cryptographic services | `10.20.21.0/24` | `10.20.21.1` | Issuer, signing and standalone secrets. |
 | `140` | — | Backup and archive | `10.20.40.0/24` | `10.20.40.1` | Selected storage endpoints. |
 
@@ -117,7 +118,7 @@ Service labels identify interfaces; numbered VM names identify individual machin
 
 | VLAN ID | SDN VNet ID (2–8 chars) | Network label / Alias | Subnet | Gateway | Comments |
 | --- | --- | --- | --- | --- | --- |
-| `10` | — | Host management | `10.10.10.0/24` | `10.10.10.1` | Current starter management attachment. |
+| `10` | — | Host management | `10.10.10.0/24` | `10.10.10.1` | Host UI, API and SSH outside guest SDN. |
 | Set locally | — | Out-of-band management | Set locally | Set locally or none | BMC/IPMI. |
 | `20` | — | Cluster quorum | Set locally | None | Corosync. |
 | `21` | — | Storage clients | Set locally | None | Ceph client transport. |

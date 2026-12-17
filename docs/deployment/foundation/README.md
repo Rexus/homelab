@@ -64,7 +64,7 @@ Existing infrastructure is valid after the same checks.
 | Order | Action | Complete when |
 | --- | --- | --- |
 | 1 | [Prepare the gateway, switches and VLANs](network/unifi.md#bring-up-the-network) | Management access, DNS/time, guest VLANs and a recovery path work |
-| 2 | [Install Proxmox and configure its host network](proxmox/README.md#first-deployment-order) | Console/UI work; `vmbr0` and the approved VLAN trunks are active |
+| 2 | [Prepare Proxmox hosts and guest networks](proxmox/README.md#first-deployment-order) | Console/UI work, fabric and storage paths verified, selected VNets active |
 | 3 | [Select live storage and an independent backup destination](storage/README.md) | Actual datastore IDs and recovery access are recorded |
 | 4 | [Apply and test firewall policy](network/firewall.md) | Required paths work and unauthorized paths fail |
 
@@ -80,9 +80,9 @@ do not rebuild the same rules.
 
 | Path / option | Action now | Continue |
 | --- | --- | --- |
-| 1a: single host | Use one prepared host; no cluster or automatic failover | Storage/firewall checks above, then Step 2 |
-| 1b: cluster | [Join empty hosts and prepare HA](proxmox/step-1b-cluster-ha.md) | Storage/firewall checks, then Step 2; enroll/test a disposable guest in Step 10 |
-| 1c: SDN, optional with either host path | [Create and apply VNets, Steps 1–3](proxmox/step-1c-sdn.md) | Storage/firewall checks above, then Step 2; finish SDN attachment inputs after bootstrap in Step 3 |
+| 1a: single host | Use one prepared host without automatic failover | Step 1c |
+| 1b: cluster | [Join empty hosts and prepare HA](proxmox/step-1b-cluster-ha.md) | Step 1c now, disposable HA guest in Step 10 |
+| 1c: SDN for both host paths | [Activate guest VNets, Steps 1–3](proxmox/step-1c-sdn.md) | Storage/firewall checks, then Step 2. Finish IaC inputs in Step 3f |
 
 <a id="step-1-create-the-first-linux-template-manually"></a>
 
@@ -128,7 +128,7 @@ Finish repository generation, SSH key preparation and API trust before **3f**.
 | 3c: home on data disk, optional after 3a | [Bind-mount home](bootstrap/step-3c-bootstrap-home.md) | Bootstrap tool acquisition, before repositories/environments are created |
 | 3d: connected tools, main | [Install approved tools and generate repositories](bootstrap/README.md#2a-install-git-terraform-and-ansible) | Bootstrap execution-key setup |
 | 3e: offline tools instead | [Prepare, transfer and install the bundle](bootstrap/step-3e-bootstrap-offline.md) | Bootstrap execution-key setup |
-| 3f: manage hosts | [Initialize and verify existing-host management](../../operations/01-hosting/README.md) | SDN attachment inputs if 1c was selected; then Foundation Step 4 |
+| 3f: manage hosts | [Initialize and verify existing-host management](../../operations/01-hosting/README.md) | Finish SDN attachment inputs before Step 4 |
 
 | Location | Configure before continuing |
 | --- | --- |
@@ -164,7 +164,7 @@ Register existing hosts in [`hypervisors`](../../../tier-0/ansible/inventory/hos
 and verify [host playbook](../../../tier-0/ansible/playbooks/proxmox-hosts.yml) access.
 Retain the template inputs, API CA trust and token established during bootstrap.
 
-If **1c** was selected, finish [SDN attachment inputs](proxmox/step-1c-sdn.md#step-4-authorize-and-connect-iac) now.
+Finish [SDN attachment inputs](proxmox/step-1c-sdn.md#step-4-authorize-and-connect-iac) now.
 Return here for **Step 4**. After Stage 1 establishes the selected software-supply route, use
 [Proxmox update access](../../operations/02-software-intake/host-updates.md) to configure and test host
 updates through it. Host-management tasks use SSH. The `foundation` Terraform root owns the selected
@@ -222,7 +222,7 @@ Edit in **`<prefix>-tier-0/`**.
 | `all.node_name` | Actual node holding the templates |
 | `all.storage_class` | A live-disk class configured in Shared; an explicit `datastore_id` overrides it |
 | `all.image_datastore_id` | Existing datastore accepting **Import** files, often `local` |
-| `all.bridge`, `all.vlan_id` | Prepared `vmbr0`/VLAN, or activated SDN VNet with `vlan_id: null` |
+| `all.bridge`, `all.vlan_id` | Activated VNet ID (`admin`) with `vlan_id: null` |
 | Each selected build | Actual `vm_id`, `name`, OS family/distribution, exact release, local `image_path` and unpacked `sha256` |
 | Existing uploaded files | `image_file_name`: exact Import basename, even if its prefix uses an older VMID |
 

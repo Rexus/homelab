@@ -12,7 +12,7 @@
       "boundaries": [
         {
           "id": "main-transport-path",
-          "label": "Fabric · management and guest trunk",
+          "label": "Manual fabric bridge · host management and Proxmox SDN trunk",
           "kind": "group",
           "x": 560,
           "y": 35,
@@ -21,7 +21,7 @@
         },
         {
           "id": "storage-transport-path",
-          "label": "Storage fabric · host-only transport",
+          "label": "Manual storage bridge · host-only transport",
           "kind": "group",
           "x": 560,
           "y": 455,

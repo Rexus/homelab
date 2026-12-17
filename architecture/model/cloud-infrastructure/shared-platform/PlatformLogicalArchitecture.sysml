@@ -92,8 +92,8 @@ package PlatformLogicalArchitecture {
             Tier 0 defines and publishes base templates and the mandatory security/trust
             configuration, including protected root/privileged-access settings. The consuming
             tier owns maintenance and rollout of its deployed guests and workloads using
-            approved software through the accepted Software Intake or Software Delivery path;
-            maintenance authority does not include redefining or weakening that mandatory
+            approved software through the authorized distribution path.
+            Maintenance authority does not include redefining or weakening that mandatory
             baseline. Template publication and updating an existing guest are separate actions.
             Template defaults alone do not establish enforced restrictions after deployment.
             Exact delegated operations, permitted configuration fields, artifact/profile

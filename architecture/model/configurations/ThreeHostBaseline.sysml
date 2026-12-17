@@ -1,5 +1,6 @@
 package ThreeHostBaseline {
     private import HomelabRecoveryVerificationCases::assessHostDegradation;
+    private import PlatformProductArchitecture::ProxmoxHostRuntime;
     doc /* Selected to-be configuration retained from owner decisions on 2026-12-05.
         A/B/C and concrete counts belong here, not in reusable definitions. These are design
         slots, not a discovered inventory. Workers, OSD counts, disk sizes, capacity and both
@@ -7,6 +8,9 @@ package ThreeHostBaseline {
     part <'HL-THREE-HOST-CONFIGURATION'> configuration : PlatformConfiguration::PlatformConfiguration {
         attribute :>> hostCount = 3;
         attribute :>> oneHostFailureBudget = 1;
+        assert constraint <'HL-THREE-HOST-HA-MINIMUM'> {
+            HomelabRecoveryRequirements::HighAvailabilityPopulation(hostCount)
+        }
         part :>> lab {
             attribute :>> controlPlaneMemberCount = 3;
             attribute :>> quorum = 2;
@@ -117,11 +121,16 @@ package ThreeHostBaseline {
     }
 
     part def ProxmoxTopology specializes PlatformProductArchitecture::ProxmoxVirtualization {
+        doc /* The three node names follow tier-0/terraform/deployments/kubernetes/terraform.tfvars.example.
+            Each selects the same runtime type. Its allocation identifies the independent server.
+            A site maps its own node names to physical assets. The HA population requirement
+            leaves at least two independent hosts after one loss. Recheck quorum and service
+            separately before counting either as available. */
         ref part :>> configuration = ThreeHostBaseline::configuration;
-        part <'HL-PROXMOX-HOST-A'> hostA : PlatformProductArchitecture::ProxmoxHostRuntime subsets hosts;
-        part <'HL-PROXMOX-HOST-B'> hostB : PlatformProductArchitecture::ProxmoxHostRuntime subsets hosts;
-        part <'HL-PROXMOX-HOST-C'> hostC : PlatformProductArchitecture::ProxmoxHostRuntime subsets hosts;
-        part :>> hosts = (hostA, hostB, hostC);
+        part <'HL-PROXMOX-HOST-A'> pve01 : ProxmoxHostRuntime subsets hosts;
+        part <'HL-PROXMOX-HOST-B'> pve02 : ProxmoxHostRuntime subsets hosts;
+        part <'HL-PROXMOX-HOST-C'> pve03 : ProxmoxHostRuntime subsets hosts;
+        part :>> hosts = (pve01, pve02, pve03);
     }
     part def CephTopology specializes PlatformProductArchitecture::CephReplicatedBlockService {
         ref part :>> configuration = ThreeHostBaseline::configuration.ceph;

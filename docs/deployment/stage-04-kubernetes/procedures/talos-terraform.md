@@ -103,10 +103,11 @@ or merged; add the Talos groups from the inventory example when upgrading.
 
 ### 2. Edit inventory, addresses and hardware
 
-For an existing applied SDN subnet, select
-[`bootstrap_network.sdn_vnet`](../../../reference/network-inputs.md#sdn-subnet-lookup)
-instead of repeating prefix/gateway values. Node IPs remain in this tier's group vars;
-all node bridges must select that VNet with no additional VLAN tag.
+Check each node's `bridge` against the applied VNet for its cluster and leave the NIC
+tag unset. The examples keep the prefix and gateway in `bootstrap_network`.
+To read them from an applied SDN subnet, use
+[`bootstrap_network.sdn_vnet`](../../../reference/network-inputs.md#sdn-subnet-lookup).
+Node IPs remain in this tier's group vars.
 
 Edit in the selected cluster owner: **`<prefix>-tier-0/`**, **`<prefix>-tier-1/`** or **`<prefix>-tier-2/`**.
 
@@ -165,7 +166,7 @@ are not a health-gated parallel upgrade procedure.
 | --- | --- | --- | --- |
 | 0 | `control` VNet | `10.10.13.10-12` | `clusters/tier0/` |
 | 1 | `app` VNet | `10.20.20.110-112` | `clusters/tier1/` |
-| 2 | `vmbr0`, VLAN 420 | `10.42.20.10-12` | `clusters/tier2/` |
+| 2 | `lab` VNet | `10.42.20.10-12` | `clusters/tier2/` |
 
 These are reviewed example allocations from the [network map](../../../reference/capabilities/05-networking/README.md#example-network-plan).
 Create the selected attachment on every eligible Proxmox node before planning.

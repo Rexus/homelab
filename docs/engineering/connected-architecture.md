@@ -223,8 +223,8 @@ before accepting a cluster. Then check each workload separately.
   The signed boot image and installer schematic supply the matching guest-agent extension.
   Proxmox separately enables the agent channel for the selected VM.
   The [Lab and Services starter member mappings](../../architecture/model/platform-services/workload-execution/kubernetes/TalosKaasMemberRealization.sysml)
-  bind `wctl-1/2/3` and `pctl-1/2/3` to their existing A/B/C member and Proxmox runtime
-  slots. Each mapping selects a guest already in its Talos collection. Confirm actual per-root
+  bind `wctl-1/2/3` and `pctl-1/2/3` to members A/B/C on Proxmox nodes `pve01`, `pve02`
+  and `pve03`, respectively. Each mapping selects an existing Talos guest. Confirm actual per-root
   placement against the resolved plan and site readback before qualifying host loss.
 - [Independent Lab deployment roots](../../architecture/generated/lab-environments/LabRuntimeProfiles.svg)
   shows the Linux VM and LXC examples and the separate Talos root. The [Stage 10 guide](../deployment/stage-10-lab-environments/README.md#figure-workload-runtimes)
@@ -432,35 +432,30 @@ expose only the details needed at that level.
 
 ### Shared platform and network attachment
 
-Use the [Shared Platform and Software Intake review](shared-platform-review.md) to compare
-both owners, follow the template and request through the selected guests and check refusal
-and recovery. [Delegated capacity](delegated-capacity.md) covers the protected writer.
-
 From **Shared platform** in System Overall, open the [Platform solution](../../architecture/generated/platform/SharedPlatformSolution.svg).
-Follow a consumer such as [Software Intake](#software-intake) through Proxmox to its
+Follow guest provisioning and group protection through Proxmox to the
 [physical backing](#physical-backing). The [installation guide](../deployment/foundation/proxmox/README.md#figure-platform-solution)
 explains which resources to prepare for the chosen site.
 
 For the behavior behind that solution, start with the [platform use cases](../reference/capabilities/04-hosting/README.md#shared-platform-use-cases)
-and [obligations](../reference/capabilities/04-hosting/README.md#design-constraints). Follow the
+and [obligations](../reference/capabilities/04-hosting/README.md#design-constraints). Apply the
 [guest acceptance decision](../reference/capabilities/04-hosting/02-provisioning.md#guest-provisioning-and-acceptance)
-into [the cache pair and publication worker](../reference/capabilities/04-hosting/02-provisioning.md#guest-provisioning-examples).
-Each guest needs its own result. Only the cache pair needs a group decision in these examples.
+to every guest. Assess each protected group separately and check the
+[shared recovery capacity](implementation-binding.md#verify-multiple-protected-pairs) across groups.
 
 1. **Request capacity.** Follow the [service owner's request](../../architecture/model/cloud-infrastructure/shared-platform/PlatformUseCases.sysml)
    through [creation or refusal](../../architecture/model/cloud-infrastructure/shared-platform/PlatformFunctionalArchitecture.sysml).
    The consuming tier chooses the number and size of guests within policy. Tier 0 controls admission,
    privileged execution, templates and host settings. Verify the [delegated authority](../reference/capabilities/04-hosting/02-provisioning.md)
-   before offering self-service.
+   and [protected writer](delegated-capacity.md) before offering self-service.
 2. **Hand over a guest.** Trace the [provider roles](../../architecture/model/cloud-infrastructure/shared-platform/PlatformLogicalArchitecture.sysml)
    to [the selected resources](../../architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml).
    Apply the [Platform requirements](../../architecture/model/cloud-infrastructure/shared-platform/PlatformRequirements.sysml)
    before releasing a guest for configuration. A [mismatch after creation](implementation-binding.md#platform-guest-handoff)
    requires reconciliation. The service owner checks the application separately.
 3. **Maintain protection.** Trace [capacity admission and restoration](../reference/capabilities/04-hosting/README.md#protected-capacity-lifecycle)
-   from `CapacityProtection` to the [publication worker and cache pair](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml)
-   and the [host cluster](../../architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml).
-   The cache pair specializes the shared behavior through `VmGroupProtection`. Check
+   from `CapacityProtection` to the [host cluster](../../architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml).
+   For each function using `VmGroupProtection`, check
    [every enrolled member](implementation-binding.md#platform-vm-protection) against its rule.
    On loss, identify [what remains usable](../operations/06-resilience/README.md#remaining-protection).
    Tier 0 rechecks the selected capacity. The owner probes the service and records
@@ -468,12 +463,16 @@ Each guest needs its own result. Only the cache pair needs a group decision in t
    Record [verification results and the service owner's decision](../../architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml)
    separately.
 
+To trace a concrete consumer, use the [Shared Platform and Software Intake review](shared-platform-review.md).
+The [cache pair and publication worker](../reference/capabilities/04-hosting/02-provisioning.md#guest-provisioning-examples)
+share the guest contract. Only the pair requests group protection in that example.
+
 For a guest attachment, start at [the network plan](../../architecture/model/cloud-infrastructure/shared-platform/networking/PlatformNetworkArchitecture.sysml).
 Each of its four zones owns its network parts. A network can have subnets with a CIDR and an
 optional gateway. The [gateway](../../architecture/model/cloud-infrastructure/shared-platform/networking/FoundationNetworkCommissioning.sysml)
 owns policy zones that reference the same scopes. Only routed Fabric traffic needs the corresponding
 gateway path. Check switching and host-local paths at their own enforcement points.
-For a management change, follow Fabric → Host management → the runner NIC and
+For a management guest change, follow Control → VM administration → `admin` VNet → runner NIC and
 [its Terraform and Ansible inputs](implementation-binding.md#ceph-device-backing-and-protected-execution).
 Then follow references back to the other consumers before changing a shared subnet.
 
@@ -499,10 +498,11 @@ storage purposes to the unselected OVS/RSTP design; commissioning requires indep
   dependencies use a separate axis. A virtual NIC's attachment describes connectivity, while admission
   describes whether a selected communication is allowed.
   The [platform product model](../../architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml)
-  explains the [tagged bridge and prepared SDN VNet alternatives](../../architecture/generated/platform/ProxmoxGuestAttachmentVariants.svg). In the SDN path the Proxmox zone
-  owns the VNet and the VNet presents the shared network. The guest NIC points to the chosen
-  attachment. [SDN preparation](../deployment/foundation/proxmox/step-1c-sdn.md)
-  owns the platform setup and the guest inputs select the existing VNet.
+  compares [VNet and direct bridge tagging](../../architecture/generated/platform/ProxmoxGuestAttachmentVariants.svg).
+  The selected Proxmox zone owns the VNet and the VNet presents the shared network.
+  [SDN preparation](../deployment/foundation/proxmox/step-1c-sdn.md) follows manual setup of the
+  fabric and storage bridges. Each guest selects the applied VNet on the fabric bridge
+  without an extra NIC tag. Direct bridge tagging is an explicit IaC override.
   The three-group SDN reference aligns its groups to Edge/DMZ, Services and Control. Sites can
   also use one guest group. VNet assignment still follows each network's protection policy, and
   routed enforcement belongs to the gateway.
@@ -582,6 +582,15 @@ storage purposes to the unselected OVS/RSTP design; commissioning requires indep
   evidence for those gates. Control writers and acknowledgment need their separate checks.
   [Qualified HA maintenance](../../architecture/generated/resilience/ClusterHaMaintenanceAcceptance.svg)
   follows the disarm and armed readbacks for a planned maintenance trial.
+- For a [planned one-host drain](../operations/01-hosting/proxmox-ha.md#node-maintenance),
+  follow `maintainHost` → `hostMaintenance` → [`maintainHostCapacity`](../../architecture/model/cloud-infrastructure/shared-platform/PlatformFunctionalArchitecture.sysml).
+  The action takes its population and units from [FourHostMaintenance](../../architecture/model/configurations/FourHostMaintenance.sysml).
+  Trace each runtime to its own server. Keep HA armed and check the remaining resources
+  for each affected consumer. On [interruption](../operations/01-hosting/proxmox-ha.md#interrupted-host-maintenance),
+  follow `suspendWork` to the per-service SLA assessment and authorized recovery. Trace
+  `checkRecoveredPool` and `reviewResume` to the decision to resume the same window,
+  then `returnTarget` and `requalify` to the full selection. [Verification and validation](verification.md#planned-host-maintenance)
+  cover both decisions.
 
 ### Independent operations and recovery
 

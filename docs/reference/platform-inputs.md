@@ -278,6 +278,8 @@ For new signed nodes, `secure_boot` instead selects an approved local ISO/hash/I
 fresh EFI/TPM state and optional TPM-bound system encryption. This uses `template_vm_id = null`
 and the matching signed NoCloud installer. Follow [the signed installation inputs](../deployment/stage-04-kubernetes/procedures/secure-boot.md#3-configure-the-boot-policy).
 Existing clusters retain their boot/encryption policy; refreshing code does not convert them.
+The [network plan](../conventions/network-plan.md#deployment-mapping) assigns each
+cluster a prepared SDN VNet. Use its ID as the node bridge with no guest tag.
 The optional [SDN subnet lookup](network-inputs.md#sdn-subnet-lookup) replaces
 explicit prefix/gateway inputs with an existing VNet reference for either path.
 

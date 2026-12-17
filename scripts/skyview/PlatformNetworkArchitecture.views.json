@@ -112,6 +112,7 @@
         },
         {
           "element": "HL-NET-VM-ADMINISTRATION",
+          "labels": [{"text": "admin · VLAN 14", "x": 13, "y": 68, "size": 14}],
           "x": 656,
           "y": 303,
           "width": 246,
@@ -136,6 +137,7 @@
         },
         {
           "element": "HL-NET-HOST-MANAGEMENT",
+          "labels": [{"text": "Host only · VLAN 10", "x": 13, "y": 68, "size": 14}],
           "x": 963,
           "y": 103,
           "width": 246,

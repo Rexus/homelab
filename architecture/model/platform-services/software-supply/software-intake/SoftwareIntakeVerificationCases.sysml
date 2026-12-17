@@ -1,5 +1,23 @@
 package SoftwareIntakeVerificationCases {
     private import HomelabRecoveryVerificationCases::assessFailureRestoration;
+    case <'HL-INTAKE-CAPACITY-EXERCISE'> exerciseIntakeCapacity {
+        subject intake : SoftwareIntakeLogicalArchitecture::IntakeService =
+            HomelabLogicalArchitecture::context.homelab.'Software Intake';
+        doc /* Apply the platform checks to two independent grants and state owners.
+            Compare the Tier 2 cache pair with the Tier 1 publication worker. Retain the
+            technical results separately from the owner and operator validation decision. */
+    }
+    dependency <'HL-VC-DELEGATED-CACHE'> from exerciseIntakeCapacity
+        to SoftwareIntakeProductArchitecture::cacheCapacity;
+    dependency <'HL-VC-DELEGATED-INTAKE'> from exerciseIntakeCapacity
+        to SoftwareIntakeProductArchitecture::publicationCapacity;
+    dependency <'HL-INTAKE-DELEGATION-CHECK'> from exerciseIntakeCapacity
+        to PlatformVerificationCases::assessDelegation;
+    dependency <'HL-INTAKE-CAPACITY-WALKTHROUGH'> from exerciseIntakeCapacity
+        to PlatformVerificationCases::validateProtectedCapacity;
+    dependency <'HL-VAL-CAP-PUBLISHER'> from exerciseIntakeCapacity to checkPublisherRestoration;
+    dependency <'HL-VAL-CAP-CACHE'> from exerciseIntakeCapacity to assessCacheHostLoss;
+
     verification <'HL-VC-PUBLISHER-RETURN'> checkPublisherRestoration :
         assessFailureRestoration {
         subject system : HomelabLogicalArchitecture::Homelab = HomelabLogicalArchitecture::context.homelab;
@@ -26,8 +44,8 @@ package SoftwareIntakeVerificationCases {
         doc Setup /* Resolve exact members, unique addresses, VIP, approved targets and
             per-failure plans. A standalone selection tests repair only. Reject one
             member with a redundancy target before deployment. */
-        doc Network /* Match every NIC to external_edge. Check the tagged bridge or the
-            prepared VNet ID with no extra guest tag. Check the guest address, subnet prefix,
+        doc Network /* Match every NIC to external_edge. Require the active edge VNet on every
+            eligible host with no extra guest tag. Check the guest address, subnet prefix,
             default route and effective resolvers. Verify the advertised VIP with its own
             prefix and resolve the service name to that address from an approved client.
             Record a direct-IP response separately. It cannot establish DNS acceptance. */

@@ -11,6 +11,10 @@ package HomelabRecoveryRequirements {
         in attribute independentHosts : Integer;
         RedundantPopulation(independentHosts - 1)
     }
+    constraint def <'HL-HOST-MAINTENANCE-POPULATION'> HostMaintenancePopulation {
+        in attribute hostCount : Integer;
+        HighAvailabilityPopulation(hostCount - 1)
+    }
     constraint def <'HL-ONE-LOSS-MARGIN'> CanLoseOneUnit {
         in attribute availableUnits : Integer;
         in attribute requiredSurvivors : Integer;
@@ -90,6 +94,42 @@ package HomelabRecoveryRequirements {
     dependency <'HL-HA-HOST-SCENARIO'> from HomelabSystemSpecification::continueAfterHostLoss to hostHighAvailability;
     dependency <'HL-HA-CONTROL'> from hostHighAvailability to controlWriteDurability;
     dependency <'HL-HA-KAAS'> from hostHighAvailability to kaasHostLoss;
+
+    requirement <'HL-REQ-HOST-MAINTENANCE'> hostMaintenance : SYSMOD::ExtendedRequirement {
+        subject system : HomelabLogicalArchitecture::Homelab;
+        frame HomelabConcept::operationalNeeds;
+        require constraint {
+            doc /* Homelab shall support planned maintenance of any one physical host
+                while retaining HA on the remaining hosts. Admit a drain only from a
+                qualified selection of at least four independent eligible hosts. Confirm
+                the remaining HA protection before taking the host offline and while
+                planned work proceeds. Requalify the full selection before another drain. */
+        }
+        require constraint {
+            doc /* On unexpected loss of a second host, Homelab shall suspend planned
+                work, withdraw the previous qualification and invoke each affected
+                service's approved SLA restoration plan. Prioritize safe recovery of the
+                failed host while keeping the maintenance target excluded. Resume the
+                same window only with fresh authority, confirmed service and verified HA
+                for the entire drained selection including the returned host. Escalate
+                unresolved recovery and preserve the original incident clocks. */
+        }
+        doc Rationale /* Three hosts meet the HA population floor. Draining one of three
+            would deliberately leave only two. Count the host under maintenance once
+            within the selected population, with no dedicated spare or further increment
+            for larger pools. The fault is an interruption, never a planned second
+            drain. For N selected hosts, assess N−2 survivors and restore N−1 before
+            resuming. At four, two survivors meet only the redundancy population floor.
+            Continued operation and quorum require independent evidence. */
+        doc Evidence /* Check every affected service and provider with the target excluded.
+            Preserve the selected single-host loss guarantees on that placement. Count
+            voters, data replicas and workload capacity independently. Refuse work on
+            missing or adverse evidence. A population check alone cannot establish HA. */
+    }
+    dependency <'HL-HOST-MAINTENANCE-ORIGIN'> from hostMaintenance to HomelabSystemSpecification::maintainHost;
+    dependency <'HL-HOST-MAINTENANCE-MINIMUM'> from hostMaintenance to HostMaintenancePopulation;
+    dependency <'HL-HOST-MAINTENANCE-HA'> 'Retain HA during work' from hostMaintenance to hostHighAvailability;
+    dependency <'HL-HOST-MAINTENANCE-RESTORE'> 'Interrupted window' from hostMaintenance to failureRestoration;
 
     item def <'HL-RESTORATION-SLA'> RestorationSla {
         attribute revision : String;
@@ -354,7 +394,8 @@ package HomelabRecoveryRequirements {
         doc Timing /* For Control, the owner accepts a few minutes of automatic failover interruption;
             an exact maximum duration and per-service functional probes remain to be agreed.
             Do not invent a numeric deadline or claim a timing pass. This does not promise
-            continuous availability of every workload or a fourth spare physical host. */
+            continuous availability of every workload. Planned host maintenance has its
+            own admission criteria. */
         doc SourceStatus /* Accepted owner direction, 2026-12-05. Placement, surviving capacity,
             endpoints and failure observations remain unverified. */
     }

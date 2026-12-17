@@ -77,7 +77,7 @@ package SoftwareIntakeProductArchitecture {
         doc /* These are the dedicated-volume choices of this reference solution.
             Capacity, datastore identity and mount evidence are per guest. */
     }
-    part def <'HL-CACHE-GUEST'> VirtualCacheGuest specializes PlatformGuestTemplates::ManagedLinuxGuest {
+    part def <'HL-CACHE-GUEST'> VirtualCacheGuest specializes CacheGuestOnPreparedEdge {
         part <'HL-CACHE-OS'> 'Linux guest OS' : ManagedLinuxGuestOperatingSystem
             :>> PlatformGuestTemplates::ManagedLinuxGuest::linux {
             port cacheMount : CacheAccessPort;
@@ -94,6 +94,8 @@ package SoftwareIntakeProductArchitecture {
             port attachment : GuestNetworkLink
                 :>> PlatformProductArchitecture::ProxmoxVirtualNic::attachment;
         }
+        connection <'HL-CACHE-SDN-LINK'> 'Via edge'
+            connect 'VirtIO NIC'.attachment to 'Prepared VNet'.'External edge';
         bind 'Linux guest OS'.'Static IPv4'.guestLink = 'VirtIO NIC'.attachment;
         dependency <'HL-CACHE-OS-INTERFACE'> 'On this interface'
             from 'Linux guest OS'::'Static IPv4' to 'VirtIO NIC';
@@ -123,16 +125,13 @@ package SoftwareIntakeProductArchitecture {
             devices and installed services. Fresh TPM state assumes the TPM-free template
             selected for new guests. No upgrade of old guests or Secure Boot claim follows. */
     }
-    part def <'HL-CACHE-EDGE-VNET'> CacheGuestOnPreparedEdge specializes VirtualCacheGuest {
-        doc /* Alternative for a commissioned edge VNet. Reuse the guest, NIC and OS.
-            The starter remains on a tagged bridge. Select the VNet by ID and leave
-            the guest VLAN tag unset. External edge is the readable port alias. */
+    part def <'HL-CACHE-EDGE-VNET'> CacheGuestOnPreparedEdge specializes PlatformGuestTemplates::ManagedLinuxGuest {
+        doc /* The selected guest profile references the prepared edge VNet. The NIC
+            supplies its ID without a second VLAN tag. External edge names its guest port. */
         ref part <'HL-CACHE-VNET'> 'Prepared VNet' : ProxmoxSdnVNet =
             PlatformProductArchitecture::'Aligned guest SDN'.'Edge / DMZ'.'External edge VNet' {
-            port 'External edge' : GuestNetworkLink :>> ProxmoxSdnVNet::guestAttachment;
+            ref port 'External edge' : GuestNetworkLink :>> ProxmoxSdnVNet::guestAttachment;
         }
-        connection <'HL-CACHE-SDN-LINK'> 'SDN only'
-            connect VirtualCacheGuest::'VirtIO NIC'.attachment to 'Prepared VNet'.'External edge';
     }
     part def <'HL-CACHE-SERVICE'> CacheService specializes HomelabRecoveryRequirements::VmBackedService {
         attribute memberCount : ScalarValues::Natural :>> HomelabRecoveryRequirements::VmBackedService::memberCount;
@@ -233,6 +232,8 @@ package SoftwareIntakeProductArchitecture {
             connect 'cache-1'.'VirtIO NIC'.attachment to 'External edge'.guests;
         connection <'HL-CACHE-2-EDGE-ATTACHMENT'> 'cache-2 NIC'
             connect 'cache-2'.'VirtIO NIC'.attachment to 'External edge'.guests;
+        bind 'cache-1 NIC' = 'cache-1'.'Via edge';
+        bind 'cache-2 NIC' = 'cache-2'.'Via edge';
         dependency <'HL-CACHE-VIP-EDGE'> 'Service address and name'
             from 'External edge'::'Cache VIP' to 'External edge'::'IPv4 subnet and DNS';
         dependency <'HL-CACHE-1-CLONE-SOURCE'> 'Full clone · cache-1'
@@ -273,13 +274,18 @@ package SoftwareIntakeProductArchitecture {
             services inside each example Linux guest. Proxmox enables the QEMU agent channel by
             default; the approved template must actually contain the agent. Keepalived checks
             local Squid and may advertise the separate VIP when that member is active. The
-            bridge or VNet, clone source, local datastore ID and physical node are site inputs.
+            VNet ID, clone source, local datastore ID and physical node are site inputs.
             Connections expose possible listener/member paths, not concurrent ownership
             or load balancing. Per-member data is disposable; there is no shared cache-volume
             assumption. Existing mounted cache storage must retain its UUID and data; storage.yml
             inspects/validates before stopping Squid or preparing a device. Defaults alone allow
             data_disk_enabled=false; dedicated disks are this explicit example selection. */
     }
+    ref part <'HL-NET-REFERENCE-CACHE-PAIR'> 'Software Intake proxy pair' : HostSeparatedCacheService =
+        referenceExample;
+    dependency <'HL-NET-REFERENCE-CACHE-ATTACHMENT'> 'Tier 2 proxy pair attachment'
+        from 'Software Intake proxy pair' to PlatformNetworkArchitecture::'Platform network plan'::'Edge / DMZ'::'External edge';
+
     action <'HL-CACHE-CAPACITY-CHANGE'> cacheCapacity : DelegateTemplateCapacity {
         attribute :>> consumer = HomelabLogicalArchitecture::TierKind::tier2;
         doc /* One Tier 2 request for the selected pair. Apply the shared provisioning
@@ -326,9 +332,9 @@ package SoftwareIntakeProductArchitecture {
             Tier 0 to reconcile the whole group. VIP continuity is a separate service check. */
     }
     allocation <'HL-CACHE-INITIAL-1'> 'Initial placement' allocate
-        referenceExample.'cache-1' to PlatformProductArchitecture::virtualization.hostA;
+        referenceExample.'cache-1' to PlatformProductArchitecture::virtualization.pve01;
     allocation <'HL-CACHE-INITIAL-2'> 'Initial placement of peer' allocate
-        referenceExample.'cache-2' to PlatformProductArchitecture::virtualization.hostB;
+        referenceExample.'cache-2' to PlatformProductArchitecture::virtualization.pve02;
     dependency <'HL-CACHE-HA-1'> 'HA member 1'
         from referenceExample::'cache-1' to HostSeparatedCacheService::'Keep Separate';
     dependency <'HL-CACHE-HA-2'> 'HA member 2'
@@ -666,8 +672,8 @@ package SoftwareIntakeProductArchitecture {
             }
             ref part <'HL-VERIFIED-PUBLICATION-NETWORK'> 'Delivery edge' : GuestNetworkSegment =
                 PlatformNetworkArchitecture::'Platform network plan'.'Edge / DMZ'.'Delivery edge' {
-                port guests : GuestNetworkLink :>> GuestNetworkSegment::guests;
-                doc /* The Tier 1 common example owns the bridge, VLAN and subnet values in
+                port build : GuestNetworkLink :>> GuestNetworkSegment::guests;
+                doc /* The Tier 1 common example owns the build VNet ID and subnet inputs in
                     network_zones.delivery_edge. Sharing this native network identity with
                     runner-1 neither colocates these guests nor grants either service access. */
             }
@@ -699,8 +705,8 @@ package SoftwareIntakeProductArchitecture {
             }
             part <'HL-VERIFIED-PUBLICATION-TPM-STATE'> 'vTPM state' : VirtualGuestDisk;
 
-            connection <'HL-VERIFIED-PUBLICATION-NIC-LINK'> 'One guest network attachment'
-                connect 'VirtIO NIC'.attachment to 'Delivery edge'.guests;
+            connection <'HL-VERIFIED-PUBLICATION-NIC-LINK'> 'build VNet · no guest tag'
+                connect 'VirtIO NIC'.attachment to 'Delivery edge'.build;
             dependency <'HL-VERIFIED-PUBLICATION-ATTACHMENT-PROVIDER'> 'Uses prepared Proxmox guest attachment'
                 from 'Delivery edge' to PlatformProductArchitecture::virtualization::'Guest attachment';
             dependency <'HL-VERIFIED-PUBLICATION-BOOT'> 'Boots from'
@@ -761,6 +767,8 @@ package SoftwareIntakeProductArchitecture {
     }
     allocation <'HL-ALLOC-INTAKE-DELEGATION'> allocate publicationCapacity
         to PlatformProductArchitecture::'Protected provisioning CLI';
+    dependency <'HL-PLATFORM-RESTORE-SINGLE'> 'Standalone recovery'
+        from recoverPublisher to PlatformUseCases::restoreProtectedCapacity;
     action <'HL-CAP-PUBLISHER'> recoverPublisher : CapacityProtection {
         attribute :>> scope = PlatformRequirements::CapacityScope::guest;
         ref part :>> units = 'Verified publication reference'.'intake-1';

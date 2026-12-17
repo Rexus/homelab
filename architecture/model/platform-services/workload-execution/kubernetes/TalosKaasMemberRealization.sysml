@@ -132,7 +132,7 @@ package TalosKaasMemberRealization {
         ref part :>> clusterNetwork = PlatformNetworkArchitecture::'Platform network plan'.'Services'.'Lab environments';
         part 'Reference datastore input' : SharedStarterDatastore;
         ref part :>> starterDatastore = 'Reference datastore input';
-        doc /* Tier 2 example vmbr0/VLAN 420; node name and datastore backing remain site inputs. */
+        doc /* Tier 2 uses the prepared lab VNet. Node name and datastore backing remain site inputs. */
     }
     part <'HL-TALOS-SERVICES-REFERENCE-RUNTIME'> 'Services Talos reference runtime' : TalosClusterRuntime {
         ref part :>> cluster = HomelabLogicalArchitecture::context.homelab.'Services KaaS';
@@ -164,19 +164,19 @@ package TalosKaasMemberRealization {
             attribute :>> nodeInputKey = "wctl-1";
             ref part :>> logicalMember = HomelabLogicalArchitecture::context.homelab.'Lab KaaS'.memberA;
             ref part :>> starterGuest subsets 'Lab Talos reference runtime'.controlPlaneGuests;
-            ref part :>> initialRuntime = PlatformProductArchitecture::virtualization.hostA;
+            ref part :>> initialRuntime = PlatformProductArchitecture::virtualization.pve01;
         }
         item <'HL-TALOS-LAB-STARTER-B'> 'wctl-2 · voter B' : TalosStarterVoterMapping {
             attribute :>> nodeInputKey = "wctl-2";
             ref part :>> logicalMember = HomelabLogicalArchitecture::context.homelab.'Lab KaaS'.memberB;
             ref part :>> starterGuest subsets 'Lab Talos reference runtime'.controlPlaneGuests;
-            ref part :>> initialRuntime = PlatformProductArchitecture::virtualization.hostB;
+            ref part :>> initialRuntime = PlatformProductArchitecture::virtualization.pve02;
         }
         item <'HL-TALOS-LAB-STARTER-C'> 'wctl-3 · voter C' : TalosStarterVoterMapping {
             attribute :>> nodeInputKey = "wctl-3";
             ref part :>> logicalMember = HomelabLogicalArchitecture::context.homelab.'Lab KaaS'.memberC;
             ref part :>> starterGuest subsets 'Lab Talos reference runtime'.controlPlaneGuests;
-            ref part :>> initialRuntime = PlatformProductArchitecture::virtualization.hostC;
+            ref part :>> initialRuntime = PlatformProductArchitecture::virtualization.pve03;
         }
     }
 
@@ -189,19 +189,19 @@ package TalosKaasMemberRealization {
             attribute :>> nodeInputKey = "pctl-1";
             ref part :>> logicalMember = HomelabLogicalArchitecture::context.homelab.'Services KaaS'.memberA;
             ref part :>> starterGuest subsets 'Services Talos reference runtime'.controlPlaneGuests;
-            ref part :>> initialRuntime = PlatformProductArchitecture::virtualization.hostA;
+            ref part :>> initialRuntime = PlatformProductArchitecture::virtualization.pve01;
         }
         item <'HL-TALOS-SERVICES-STARTER-B'> 'pctl-2 · voter B' : TalosStarterVoterMapping {
             attribute :>> nodeInputKey = "pctl-2";
             ref part :>> logicalMember = HomelabLogicalArchitecture::context.homelab.'Services KaaS'.memberB;
             ref part :>> starterGuest subsets 'Services Talos reference runtime'.controlPlaneGuests;
-            ref part :>> initialRuntime = PlatformProductArchitecture::virtualization.hostB;
+            ref part :>> initialRuntime = PlatformProductArchitecture::virtualization.pve02;
         }
         item <'HL-TALOS-SERVICES-STARTER-C'> 'pctl-3 · voter C' : TalosStarterVoterMapping {
             attribute :>> nodeInputKey = "pctl-3";
             ref part :>> logicalMember = HomelabLogicalArchitecture::context.homelab.'Services KaaS'.memberC;
             ref part :>> starterGuest subsets 'Services Talos reference runtime'.controlPlaneGuests;
-            ref part :>> initialRuntime = PlatformProductArchitecture::virtualization.hostC;
+            ref part :>> initialRuntime = PlatformProductArchitecture::virtualization.pve03;
         }
     }
 

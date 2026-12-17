@@ -51,7 +51,7 @@ class MonitoringProvisioning(TierRepositoryTestCase):
         activate_monitor(repo)
         enabled = yaml.safe_load((repo / "ansible/group_vars/foundation.yml").read_text())
         self.assertEqual(enabled["platform_host_ips"],
-                         dict(original["platform_host_ips"], **{"mon-1": "10.10.10.70"}))
+                         dict(original["platform_host_ips"], **{"mon-1": "10.10.14.70"}))
 
     @unittest.skipUnless(os.name != "nt" and shutil.which("terraform"), "Requires native Terraform")
     def test_native_mock_plan_adds_only_monitor_to_the_same_foundation_root(self):
@@ -73,7 +73,7 @@ variables {
   }
   ansible_group_vars_paths = ["../../../ansible/group_vars/all.yml", "../../../ansible/group_vars/foundation.yml"]
   network_zones = {
-    management = {bridge = "vmbr0", cidr_ipv4 = "10.10.10.0/24", gateway_ipv4 = "10.10.10.1"}
+    management = {bridge = "admin", cidr_ipv4 = "10.10.14.0/24", gateway_ipv4 = "10.10.14.1"}
     identity = {bridge = "ident", cidr_ipv4 = "10.10.12.0/24", gateway_ipv4 = "10.10.12.1"}
     cryptography = {bridge = "crypto", cidr_ipv4 = "10.20.21.0/24", gateway_ipv4 = "10.20.21.1"}
   }
@@ -106,7 +106,9 @@ run "stage_six_enabled" {
     condition = (
       module.environment.vm_instances["mon-1"].vm_id == 511 &&
       module.environment.vm_instances["mon-1"].network_zone_key == "management" &&
-      module.environment.vm_instances["mon-1"].ipv4_address == "10.10.10.70/24" &&
+      module.environment.vm_instances["mon-1"].bridge == "admin" &&
+      module.environment.vm_instances["mon-1"].vlan_id == null &&
+      module.environment.vm_instances["mon-1"].ipv4_address == "10.10.14.70/24" &&
       module.environment.vm_instances["mon-1"].disk_size_gb == 40 &&
       module.environment.vm_instances["mon-1"].template_vm_id == 9101
     )
@@ -155,7 +157,7 @@ run "stage_six_enabled" {
                 probe.write_text(yaml.safe_dump([{
                     "hosts": "infrastructure_monitoring", "gather_facts": False,
                     "tasks": [{"ansible.builtin.assert": {"that": [
-                        "ansible_host == '" + ("192.0.2.60" if external else "10.10.10.70") + "'",
+                        "ansible_host == '" + ("192.0.2.60" if external else "10.10.14.70") + "'",
                     ]}}],
                 }]), encoding="utf-8")
                 invocation = command.replace(playbook, f"'{probe}'")

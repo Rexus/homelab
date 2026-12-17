@@ -38,6 +38,7 @@ maintains enrollment and placement rules for the existing guests.
 - [Choose failback and balancing](#scheduling)
 - [Move a running VM](#live-migration)
 - [Maintain one host](#node-maintenance)
+  - [Recover an unexpected host loss during maintenance](#interrupted-host-maintenance)
 - [Disarm and re-arm the whole cluster](#cluster-maintenance)
 - [Recover an error or waiting resource](#failed-recovery)
 - [Remove a rule or HA enrollment](#undo)
@@ -434,9 +435,29 @@ and select **Availability | Placement after a host rejoins**.
 
 ## How do I maintain one host?
 
-1. Verify quorum, storage health, application quorum and spare eligible capacity.
-   A strict three-on-three separation rule can block evacuation of one control-plane VM.
-2. Run in **an authorized Proxmox host shell**. [1]
+Keep cluster HA armed while Tier 0 evacuates one host for approved work. Start from a
+healthy pool with **at least four independent, eligible hosts**. Taking one of three
+offline would deliberately leave just two. Defer the work if the pool is degraded or
+the [maintenance checks](../../reference/capabilities/04-hosting/05-availability.md#planned-host-maintenance)
+fail. [Cluster-wide disarm](#cluster-maintenance) suspends protection and requires a separate decision.
+
+[![One of four Proxmox hosts drains while three remain eligible](../../../architecture/generated/platform/hosting/HostMaintenanceWindow.svg)](../../../architecture/generated/platform/hosting/HostMaintenanceWindow.svg)
+
+**Design view.** *Any one of the four hosts can be the maintenance target. Check the
+remaining three before taking it offline. Restore the full pool and verify protection
+before the next drain.*
+In SkyView, open [FourHostMaintenance.sysml](../../../architecture/model/configurations/FourHostMaintenance.sysml)
+and select **Shared Platform | Maintain one host with HA**.
+
+1. Confirm the approved host and window, independent console access, backups and the
+   [owner and SLA for recovery](../06-resilience/recovery/README.md#plan-for-every-failure).
+   Review [quorum and fencing](#read-status) and the actual guest placements and rules.
+   Model the proposed drain and each possible additional host loss. Check cluster, storage
+   and service quorum, safe writes, network paths, peer separation and capacity for all
+   required restarts together. **Stop** on a failed check, missing or stale evidence,
+   an active drain or a blocked move.
+2. From **an authorized Proxmox shell on a host that will stay online**, enter the
+   approved node name from `pvecm nodes` (for example, `pve04`). [1][8]
 
    ```bash
    read -r -p 'Proxmox node to maintain: ' HA_NODE
@@ -444,19 +465,56 @@ and select **Availability | Placement after a host rejoins**.
    ha-manager status
    ```
 
-3. Wait for HA resources and active workers to leave that host. Check its full guest
-   list and handle non-HA guests through their owner's procedure. Then perform the
-   selected host-update or hardware task.
-4. Verify hardware, storage and networks after return. In the **same host shell**,
-   release maintenance and inspect the resulting moves.
+3. Wait for HA resources to move, workers to finish and the target's local HA manager
+   to release its watchdog. Look for `watchdog closed (disabled)` in the target's
+   `pve-ha-lrm` log for this drain. The `maintenance` label can appear earlier. [8]
+   Check the full guest list and handle non-HA guests through their owner's procedure.
+   Compare the actual placement with the plan. Verify peer separation, service health,
+   active HA and recovery capacity before and throughout the approved work. If a check
+   fails, suspend planned work until the cause is resolved and protection reverified.
+   If another host fails, follow the
+   [interrupted maintenance procedure](#interrupted-host-maintenance) immediately.
+4. On return, verify hardware, storage, networks, cluster membership and data catch-up. In the
+   **same host shell**, release maintenance and inspect the resulting moves. [8]
 
    ```bash
    ha-manager crm-command node-maintenance disable "$HA_NODE"
    ha-manager status
    ```
 
-5. Check replicas, service endpoints and recovery headroom before maintaining another host.
-   [Host updates](../02-software-intake/host-updates.md#how-are-proxmox-updates-installed)
+5. Confirm the host is eligible again, HA is armed and the full pool has quorum and
+   recovery headroom. Record the observed placements, replica health, data access and
+   endpoint checks. Repeat the admission checks for the next host only after this one passes.
+
+[Host updates](../02-software-intake/host-updates.md#how-are-proxmox-updates-installed)
+
+<a id="interrupted-host-maintenance"></a>
+
+### What if another host fails during maintenance?
+
+Suppose `pve04` is drained and `pve02` fails. The minimum pool follows **4 → 3 → 2 → 3 → 4**.
+The first return to three can qualify the interrupted work on `pve04`. Only the return
+to four can qualify a new drain.
+
+1. **Suspend planned work.** Leave `pve04` in a safe state and open an incident under
+   each affected service's [restoration plan and SLA](../06-resilience/recovery/README.md#plan-for-every-failure).
+   Record the SLA start event. Two hosts provide no assurance of quorum or usable service.
+   Check fencing, write authority, data integrity and service health. Keep unsafe writes
+   and restarts blocked. Preserve the configured quorum thresholds and separation rules.
+2. **Prioritize restoring `pve02`.** Follow the approved recovery path to repair and
+   rejoin the failed host. Verify its identity and data catch-up. If recovery changes
+   the selected identity, keep the window on hold and reassess the changed selection.
+   Record service return and restored protection separately against the original SLA
+   event. Retain any missed deadline.
+3. **Decide whether to resume the same window.** With `pve04` still excluded, verify
+   the full set of `N − 1` eligible hosts for a pool that started with `N`. Require
+   armed HA, cluster, storage and service quorum, safe writes, separated peers, usable
+   endpoints and capacity for the next covered loss. Confirm service health with the
+   owner and obtain fresh authority to resume the remaining work. If any check is open, keep
+   work suspended and escalate under the recovery plan.
+4. **Complete the original task.** Once cleared, resume work on `pve04` only. Follow
+   [actions 4–5](#node-maintenance) to return it and verify all `N` hosts and full
+   protection before considering another drain. Each new target requires a fresh decision.
 
 <a id="cluster-maintenance"></a>
 
@@ -551,7 +609,7 @@ ha-manager status
 
 ## References
 
-Official sources checked 2026-11-14. The field reference owns exact defaults and API names.
+Sources 1–7 checked 2026-11-14. The field reference owns exact defaults and API names.
 
 1. [HA manager procedures and native CLI](https://github.com/proxmox/pve-ha-manager/blob/master/src/PVE/CLI/ha_manager.pm).
 2. [HA fencing/status implementation](https://github.com/proxmox/pve-ha-manager/blob/master/src/PVE/API2/HA/Status.pm).
@@ -560,6 +618,7 @@ Official sources checked 2026-11-14. The field reference owns exact defaults and
 5. [Resource-affinity constraints](https://github.com/proxmox/pve-ha-manager/blob/master/src/PVE/HA/Rules/ResourceAffinity.pm).
 6. [CRS controls](https://github.com/proxmox/pve-manager/blob/master/www/manager6/form/CRSOptions.js).
 7. [QEMU migration requirements](https://github.com/proxmox/pve-docs/blob/master/qm.adoc#qm_migration).
+8. [Proxmox VE HA manager, Node Maintenance](https://github.com/proxmox/pve-docs/blob/master/ha-manager.adoc#ha_manager_node_maintenance).
 
 [2]: https://github.com/proxmox/pve-ha-manager/blob/master/src/PVE/API2/HA/Status.pm
 [5]: https://github.com/proxmox/pve-ha-manager/blob/master/src/PVE/HA/Rules/ResourceAffinity.pm

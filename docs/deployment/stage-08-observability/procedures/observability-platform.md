@@ -77,7 +77,7 @@ Match network inputs to the selected deployment in **`<prefix>-tier-1/`**:
 | Tier 1 nodes / API backends | `ansible/group_vars/talos.yml`: `10.20.20.110–112`; verify the live `kubernetes` Service IP before retaining `10.112.0.1` |
 | Netdata children, parents and metric bridge | `terraform/deployments/kubernetes/terraform.tfvars`: pod CIDR `10.245.0.0/16`; Netdata's source patterns include `10.245.*`, not just node addresses |
 | Tier 2 lab sources | **`<prefix>-tier-2/`**, `ansible/group_vars/talos.yml`: `10.42.20.10–12`; permit the actual node-SNAT or routed pod sources |
-| Protected projections | **`<prefix>-tier-0/`**, `ansible/group_vars/syslog.yml`: `log-1` at `10.10.10.30`; add independently selected monitoring sources |
+| Protected projections | **`<prefix>-tier-0/`**, `ansible/group_vars/syslog.yml`: `log-1` at `10.10.14.30`. Add `10.10.14.70/32` only when `mon-1` exports metrics |
 | IdP and optional backup endpoint | Resolve the accepted existing endpoints; no ingress or object-store IP is allocated by this recipe |
 
 Narrow these examples to actual peers. Recheck policy when adding workers or changing source NAT; [14]

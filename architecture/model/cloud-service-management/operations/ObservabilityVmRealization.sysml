@@ -10,7 +10,7 @@ package ObservabilityVmRealization {
     private import PlatformProductArchitecture::LinuxVirtualGuest;
     private import PlatformProductArchitecture::TemplateDerivedLinuxGuest;
     private import PlatformProductArchitecture::LocalGuestDiskService;
-    private import PlatformProductArchitecture::PreparedSdnGuestAttachment;
+    private import PlatformProductArchitecture::ProxmoxSdnVNet;
     private import PlatformProductArchitecture::ProxmoxVirtualization;
     private import PlatformProductArchitecture::ProxmoxVirtualNic;
     private import PlatformProductArchitecture::VirtualGuestDisk;
@@ -123,8 +123,8 @@ package ObservabilityVmRealization {
             PlatformNetworkArchitecture::'Platform network plan'.'Services'.'Observability backends' {
             port guests : GuestNetworkLink :>> GuestNetworkSegment::guests;
         }
-        ref part <'HL-OBS-VM-SDN'> 'Prepared SDN attachment' : PreparedSdnGuestAttachment =
-            PlatformProductArchitecture::guestAttachmentProfile.'Prepared SDN VNet';
+        ref part <'HL-OBS-VM-SDN'> 'Prepared SDN attachment' : ProxmoxSdnVNet =
+            PlatformProductArchitecture::'Aligned guest SDN'.Services.'Observability backends VNet';
         ref part <'HL-OBS-VM-HOSTING'> 'Proxmox virtual execution' : ProxmoxVirtualization =
             PlatformProductArchitecture::virtualization;
         ref part <'HL-OBS-VM-LOCAL-STORAGE'> 'Proxmox local guest disks' : LocalGuestDiskService =

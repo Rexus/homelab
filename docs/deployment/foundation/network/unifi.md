@@ -121,7 +121,7 @@ Layers describe protection; zones group networks with compatible policy,
 independently of tier ownership.
 Assign each network to one zone. [1]
 
-For the optional Proxmox SDN path, use the matching `dmz`, `services` and
+For Proxmox SDN guest attachments, use the matching `dmz`, `services` and
 `control` groups in the [SDN field guide](../proxmox/step-1c-sdn.md). Create the VLAN
 membership on both platforms; SDN groups do not configure the gateway's policy.
 
@@ -129,8 +129,8 @@ membership on both platforms; SDN groups do not configure the gateway's policy.
 | --- | --- | --- |
 | Edge | built-in `DMZ` | separate `external_edge`, `client` and `delivery_edge` VLANs |
 | Application | custom `Services` | `application`, application-only `access`, telemetry |
-| Control: privileged guest services | custom `Control` | `identity`, `control_cluster`, `cryptography`; selected VM-administration split |
-| Control: hardware and host transport | custom `Fabric` | host management, BMC/IPMI, Corosync and Ceph; guest-management split described in the network plan |
+| Control: privileged guest services | custom `Control` | `identity`, `control_cluster`, `cryptography`, VM administration (`admin`) |
+| Control: hardware and host transport | custom `Fabric` | host management, BMC/IPMI, Corosync and Ceph |
 | Offline custody | none on the connected gateway | isolated ceremony/recovery fabric |
 
 Use a separate `Lab` or other purpose-named zone when its policy differs.
@@ -147,9 +147,10 @@ VPN, and same-zone policies; they are not this repository's intended rules. [1]
 
 Keep these as separate VLANs/subnets even when assigned to DMZ. Add explicit
 DMZ-to-DMZ rules for named listeners and retain a deny fallback. Client membership
-does not publish a WAN listener. Privileged jump hosts and bootstrap VMs target
-Control; the [current mixed management attachment](../../../conventions/network-plan.md#separate-host-and-vm-administration)
-needs explicit inputs to separate it from Fabric. A remote-access entry requires its own reviewed policy.
+does not publish a WAN listener. Privileged jump hosts and bootstrap VMs use
+[VM administration in Control](../../../conventions/network-plan.md#separate-host-and-vm-administration).
+Allow approved administrative paths to Fabric endpoints separately. A remote-access
+entry requires its own reviewed policy.
 
 <a id="apply-the-policy"></a>
 

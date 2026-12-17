@@ -27,8 +27,9 @@ for change authority, state custody, reusable templates and guest security. In t
 
 ## Walk the selected design in both directions
 
-Start with the [Platform solution](../deployment/foundation/proxmox/README.md#figure-platform-solution)
-and [Cache solution](../deployment/stage-01-software-intake/README.md#figure-1-controlled-proxy-pair).
+Start with the [Platform solution](../deployment/foundation/proxmox/README.md#figure-platform-solution).
+Check its [placement behavior across independent VM pairs](implementation-binding.md#verify-multiple-protected-pairs)
+before tracing one consumer through the [Cache solution](../deployment/stage-01-software-intake/README.md#figure-1-controlled-proxy-pair).
 The [guest examples](../reference/capabilities/04-hosting/02-provisioning.md#guest-provisioning-examples)
 apply `TemplateGuestProvisioning` to three distinct guests from the same
 [managed Linux definition](../../architecture/model/cloud-infrastructure/shared-platform/hosting/PlatformGuestTemplates.sysml).
@@ -37,14 +38,14 @@ before configuration. Then check each service independently.
 
 - **Tier 2 retrieval.** `cacheCapacity` covers both `cache-1` and `cache-2`. Follow the
   [guest NIC](../deployment/stage-01-software-intake/README.md#cache-guest-realization) to External
-  edge and the selected tagged bridge or prepared VNet. Check one VIP owner, an allowed cold
+  edge through the prepared `edge` VNet. Check one VIP owner, an allowed cold
   retrieval, denial and independent egress enforcement. A disposable `scsi1` can start cold.
 - **Tier 1 publication.** `publicationCapacity` covers only `intake-1`. Follow the
   [worker and disks](../deployment/stage-02-trust/step-15b-verified-intake.md#figure-2-intake-worker-and-disks)
   to Delivery edge and the local disk provider. Require the qualified `scsi1` UUID at
   `/srv/intake`, an authorized fresh publication, reader verification and rejection of invalid input.
 - **Physical loss.** Trace [placement and physical backing](connected-architecture.md#physical-backing).
-  The cache starts on Proxmox slots A and B on distinct servers. Resolve the worker's destination,
+  The cache pair starts on `pve01` and `pve02` on distinct servers. Resolve the worker's destination,
   actual media, NICs and switch paths at the site. A host failure can affect both services.
   Recheck every affected VM and its storage access before counting a recovery destination.
 

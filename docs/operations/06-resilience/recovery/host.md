@@ -61,7 +61,10 @@ when permanently retiring a fenced node; replacement-node naming and guest recor
 
 Follow [Proxmox foundation](../../../deployment/foundation/proxmox/README.md#first-deployment-order).
 Join an existing cluster while the replacement node is still **empty**, before restoring guests.
-Recreate required physical bridges/VLANs or apply selected SDN configuration, then prepare live storage. [1]
+Restore the recorded fabric and storage bridges, host paths and switch trunks first.
+Then [restore and activate the guest VNets](../../../deployment/foundation/proxmox/step-1c-sdn.md)
+for SDN guests. Verify attachments on all eligible destinations before starting VMs.
+For a recorded direct attachment retain its exact bridge and tag. Prepare live storage. [1]
 
 ## 5. Reconnect the backup target
 

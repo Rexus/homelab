@@ -42,6 +42,8 @@ class CapacityProjection(unittest.TestCase):
 
     def test_actual_native_inputs_and_pins_must_match(self):
         for name in ("architecture/model/configurations/ThreeHostBaseline.sysml",
+                     "architecture/model/configurations/FourHostMaintenance.sysml",
+                     "tests/fixtures/HostMaintenanceProbe.sysml",
                      "scripts/skyview/toolchain.lock.json", "scripts/skyview/InspectConfiguration.java",
                      "tests/fixtures/ProtectedCapacityProbe.sysml", "tests/fixtures/RestorationMilestoneProbe.sysml"):
             with self.subTest(path=name):
@@ -55,7 +57,8 @@ class CapacityProjection(unittest.TestCase):
 
     def test_stale_or_partial_publication_refused(self):
         for field in ("platformLifecycleAssessment", "nativeValidation", "configurationAssessment", "proxmoxHaAssessment",
-                      "availabilityAssessment", "protectedCapacityAssessment", "restorationMilestoneAssessment"):
+                      "hostMaintenanceAssessment",
+                      "availabilityAssessment", "vmPairSpreadAssessment", "protectedCapacityAssessment", "restorationMilestoneAssessment"):
             with self.subTest(field=field):
                 result = self.receipt[field]
                 result["status"] = "failed"
@@ -78,6 +81,7 @@ class CapacityProjection(unittest.TestCase):
             (selection, "modelSourcesSHA256", "other"),
             (selection, "driverSHA256", "other"),
             (selection["nativeOutcomes"], "hostHaPopulation", 1),
+            (selection["nativeOutcomes"], "maintenanceHostPopulation", False),
             (selection["nativeOutcomes"], "cacheHostSeparation", False),
             (selection["declaredHostCountBindings"], "status", "skipped"),
             (selection["placementConsistency"]["collectionSizes"], "runtime", 2),
@@ -90,6 +94,10 @@ class CapacityProjection(unittest.TestCase):
                 record[field] = invalid
                 self.reject()
                 record[field] = original
+
+    def test_missing_consumer_result_cannot_pass_as_a_smaller_selection(self):
+        del self.assessment["nativeOutcomes"]["cacheHostSeparation"]
+        self.reject()
 
     def test_missing_or_ambiguous_receipt_refused(self):
         self.manifest.unlink()

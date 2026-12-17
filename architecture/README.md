@@ -111,6 +111,13 @@ Follow [a service owner's request](../docs/engineering/connected-architecture.md
 from approved capacity to a guest ready for configuration. For installation, start with the
 [Proxmox foundation](../docs/deployment/foundation/proxmox/README.md#figure-platform-solution).
 
+For planned host work, follow [maintainHost](model/HomelabSystemSpecification.sysml) through
+[the HA requirement](model/resilience/HomelabRecoveryRequirements.sysml) to the
+[four-host selection](model/configurations/FourHostMaintenance.sysml) and
+[maintenance decision](../docs/operations/01-hosting/proxmox-ha.md#node-maintenance).
+Three hosts meet the normal HA population rule. At least four are needed to keep three
+eligible during a drain. Check all affected providers and services before admitting work.
+
 | Follow one question | Foundation | Bootstrap | Platform |
 | --- | --- | --- | --- |
 | Who needs the outcome? | [Administrator regains control](model/cloud-service-management/foundation/FoundationUseCases.sysml) | [Administrator prepares an execution host](model/cloud-service-management/bootstrap/BootstrapUseCases.sysml) | [Service owner requests capacity](model/cloud-infrastructure/shared-platform/PlatformUseCases.sysml) |

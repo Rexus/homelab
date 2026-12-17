@@ -1,8 +1,9 @@
 package PlatformProductArchitecture {
     private import PlatformFunctionalArchitecture::CapacityProtection;
-    doc /* Repository-observed provider selection, checked 2026-12-05 against
+    doc /* Selected guest delivery uses prepared Proxmox SDN VNets on the fabric bridge.
+        Repository implementation in
         tier-2/terraform/modules/vm/main.tf: the proxmox_virtual_environment_vm resource,
-        selected datastore disks and bridge/VLAN guest attachment. The other tier roots
+        selected datastore disks and VNet ID in the NIC bridge field. The other tier roots
         preserve their own resources/state. This captures existing selection rather than
         asserting a running site, a physical inventory or high availability. */
 
@@ -10,7 +11,7 @@ package PlatformProductArchitecture {
         ref part authority : PlatformLogicalArchitecture::InfrastructureControl =
             HomelabLogicalArchitecture::context.homelab.'Shared platform'.Control;
         doc /* tier-0/scripts/delegated-capacity.py accepts bounded data for approved
-            cache and intake slots. Resolve the authenticated grant, protected inputs,
+            consumer slots. Resolve the authenticated grant, protected inputs,
             baseline registry, original tier state and credential scope outside the request.
             Run only reviewed infrastructure code through shared/scripts/deploy.sh.
             No guest configuration, template write or host administration is delegated.
@@ -25,26 +26,26 @@ package PlatformProductArchitecture {
         to PlatformFunctionalArchitecture::DelegateTemplateCapacity;
 
     part def LocalGuestDiskService {
-        doc /* Selected local guest-disk role, preserving the legacy platform/cache baseline.
+        doc /* Local guest disks require access to the selected host's storage.
             The Terraform module also permits explicitly selected datastore classes; this
             observation does not forbid other qualified storage or select them for every guest. */
     }
     part def ProxmoxGuestAttachment {
-        doc /* Virtual NIC attached to the selected host bridge and VLAN. The configured
+        doc /* A guest NIC needs a prepared attachment to its selected network. The configured
             firewall flag and attachment do not establish the external enforcement policy. */
     }
     part def <'HL-TAGGED-GUEST-ATTACHMENT-TYPE'> TaggedBridgeGuestAttachment specializes ProxmoxGuestAttachment {
         ref part <'HL-TAGGED-GUEST-BRIDGE'> bridge : ProxmoxHostNetworkRealization::VlanAwareBridge;
-        doc /* The NIC selects a VLAN-aware bridge and has a guest VLAN tag. The implementation
+        doc /* Explicit IaC override only. The NIC selects a VLAN-aware bridge. The implementation
             provides the bridge, tag and any IPv4 settings. */
     }
     part def <'HL-PROXMOX-SDN-VNET-TYPE'> ProxmoxSdnVNet {
         ref part <'HL-SDN-VNET-SEGMENT'> network : PlatformNetworkArchitecture::GuestNetworkSegment;
         attribute referenceId[0..1] : ScalarValues::String = network.vnetName;
-        port guestAttachment : PlatformNetworkArchitecture::GuestNetworkLink;
-        connection <'HL-SDN-VNET-NETWORK'> 'Presents the shared network'
-            connect guestAttachment to network.guests;
-        doc /* A prepared Proxmox VNet presents a guest network. The selected VLAN-backed VNet
+        ref port guestAttachment : PlatformNetworkArchitecture::GuestNetworkLink;
+        binding <'HL-SDN-VNET-NETWORK'> 'Presents the shared network'
+            bind guestAttachment = network.guests;
+        doc /* The VNet exposes the same multipoint port used in the network views. The VNet
             applies its own tagging. Foundation Step 1c prepares it, and guest Terraform
             consumes the existing VNet by its ID. */
     }
@@ -72,10 +73,10 @@ package PlatformProductArchitecture {
             ref part <'HL-SDN-EDGE-SCOPE'> scope : PlatformNetworkArchitecture::NetworkZone =
                 PlatformNetworkArchitecture::'Platform network plan'.'Edge / DMZ';
             attribute :>> protectionAlignment = scope.classification;
-            part <'HL-SDN-EDGE-VNET'> 'External edge VNet'[0..1] : ProxmoxSdnVNet subsets vnets {
+            part <'HL-SDN-EDGE-VNET'> 'External edge VNet' : ProxmoxSdnVNet subsets vnets {
                 ref part :>> network = PlatformNetworkArchitecture::'Platform network plan'.'Edge / DMZ'.'External edge';
             }
-            part <'HL-SDN-DELIVERY-VNET'> 'Delivery edge VNet'[0..1] : ProxmoxSdnVNet subsets vnets {
+            part <'HL-SDN-DELIVERY-VNET'> 'Delivery edge VNet' : ProxmoxSdnVNet subsets vnets {
                 ref part :>> network = PlatformNetworkArchitecture::'Platform network plan'.'Edge / DMZ'.'Delivery edge';
             }
         }
@@ -86,13 +87,13 @@ package PlatformProductArchitecture {
             part <'HL-SDN-ACCESS-VNET'> 'Application access VNet'[0..1] : ProxmoxSdnVNet subsets vnets {
                 ref part :>> network = PlatformNetworkArchitecture::'Platform network plan'.'Services'.'Application access';
             }
-            part <'HL-SDN-APPLICATION-VNET'> 'Application VNet'[0..1] : ProxmoxSdnVNet subsets vnets {
+            part <'HL-SDN-APPLICATION-VNET'> 'Application VNet' : ProxmoxSdnVNet subsets vnets {
                 ref part :>> network = PlatformNetworkArchitecture::'Platform network plan'.'Services'.'Application services';
             }
             part <'HL-SDN-OBSERVABILITY-VNET'> 'Observability backends VNet'[0..1] : ProxmoxSdnVNet subsets vnets {
                 ref part :>> network = PlatformNetworkArchitecture::'Platform network plan'.'Services'.'Observability backends';
             }
-            part <'HL-SDN-LAB-VNET'> 'Lab environments VNet'[0..1] : ProxmoxSdnVNet subsets vnets {
+            part <'HL-SDN-LAB-VNET'> 'Lab environments VNet' : ProxmoxSdnVNet subsets vnets {
                 ref part :>> network = PlatformNetworkArchitecture::'Platform network plan'.'Services'.'Lab environments';
             }
         }
@@ -100,22 +101,26 @@ package PlatformProductArchitecture {
             ref part <'HL-SDN-CONTROL-SCOPE'> scope : PlatformNetworkArchitecture::NetworkZone =
                 PlatformNetworkArchitecture::'Platform network plan'.'Control';
             attribute :>> protectionAlignment = scope.classification;
-            part <'HL-SDN-DIRECTORY-VNET'> 'Directory authority VNet'[0..1] : ProxmoxSdnVNet subsets vnets {
+            part <'HL-SDN-DIRECTORY-VNET'> 'Directory authority VNet' : ProxmoxSdnVNet subsets vnets {
                 ref part :>> network = PlatformNetworkArchitecture::'Platform network plan'.'Control'.'Directory authority';
             }
-            part <'HL-SDN-CONTROL-VNET'> 'Control VNet'[0..1] : ProxmoxSdnVNet subsets vnets {
+            part <'HL-SDN-CONTROL-VNET'> 'Control VNet' : ProxmoxSdnVNet subsets vnets {
                 ref part :>> network = PlatformNetworkArchitecture::'Platform network plan'.'Control'.'Control cluster';
             }
-            part <'HL-SDN-ADMIN-VNET'> 'VM administration VNet'[0..1] : ProxmoxSdnVNet subsets vnets {
+            part <'HL-SDN-ADMIN-VNET'> 'VM administration VNet' : ProxmoxSdnVNet subsets vnets {
                 ref part :>> network = PlatformNetworkArchitecture::'Platform network plan'.'Control'.'VM administration';
             }
-            part <'HL-SDN-CRYPTOGRAPHY-VNET'> 'Cryptographic services VNet'[0..1] : ProxmoxSdnVNet subsets vnets {
+            part <'HL-SDN-CRYPTOGRAPHY-VNET'> 'Cryptographic services VNet' : ProxmoxSdnVNet subsets vnets {
                 ref part :>> network = PlatformNetworkArchitecture::'Platform network plan'.'Control'.'Cryptographic services';
             }
         }
-        doc /* The three-group Foundation reference. Deployment owns resource identifiers
-            and chooses which networks use a prepared VNet. Host management, quorum and
-            Ceph transport remain separate Fabric paths. A single guest group is also supported. */
+        doc /* The three selected groups serve guest NICs. Prepare each required VNet before
+            provisioning its consumers. Host management, quorum and Ceph stay outside guest SDN. */
+    }
+    part def <'HL-SDN-GUEST-PROVIDER'> SdnGuestAccess specializes ProxmoxGuestAttachment {
+        ref part groups : ProxmoxSdnGroups;
+        doc /* One shared provider presents the prepared VNets to eligible hosts. Each NIC
+            selects one VNet from these groups. Guest Terraform does not configure hosts. */
     }
     part def <'HL-SDN-GUEST-ATTACHMENT-TYPE'> PreparedSdnGuestAttachment specializes ProxmoxGuestAttachment {
         ref part <'HL-SDN-ATTACHMENT-VNET'> vnet : ProxmoxSdnVNet;
@@ -219,13 +224,16 @@ package PlatformProductArchitecture {
                 Unprotected guests need no rule. Never merge independent functions. */
         }
         part <'HL-PRODUCT-GUEST-DISK'> 'Local guest disks' : LocalGuestDiskService;
-        part <'HL-PRODUCT-GUEST-NETWORK'> 'Guest attachment' : ProxmoxGuestAttachment;
-        variation part guestSdn[0..1] : ProxmoxSdnGroups {
-            variant part aligned : ProxmoxProtectionAlignedSdnGroups;
-            variant part consolidated : ProxmoxSdnGroups {
-                part guests : ProxmoxSdnZone subsets sdnZones;
-                part :>> sdnZones = guests;
-            }
+        part <'HL-PRODUCT-GUEST-NETWORK'> 'Guest attachment' : SdnGuestAccess {
+            ref part :>> groups = ProxmoxVirtualization::guestSdn;
+        }
+        part guestSdn : ProxmoxProtectionAlignedSdnGroups;
+    }
+    variation part guestSdnProfile[0..1] : ProxmoxSdnGroups {
+        variant part aligned : ProxmoxProtectionAlignedSdnGroups;
+        variant part consolidated : ProxmoxSdnGroups {
+            part guests : ProxmoxSdnZone subsets sdnZones;
+            part :>> sdnZones = guests;
         }
     }
     part <'HL-PRODUCT-PROXMOX'> virtualization : ThreeHostBaseline::ProxmoxTopology;
@@ -239,46 +247,45 @@ package PlatformProductArchitecture {
             placement checks. The operator supplies host change authority independently
             of any guest request. A free slot does not establish access to local disks. */
     }
-    dependency <'HL-CAP-HOSTS-SCOPE'> from recoverHostCapacity
+    dependency <'HL-CAP-HOSTS-SCOPE'> 'Apply the HA rule' from recoverHostCapacity
         to HomelabRecoveryRequirements::hostHighAvailability;
     dependency <'HL-CAP-HOSTS-RETURN'> from recoverHostCapacity::requalify
         to PlatformAvailabilityScenarios::'Platform availability mechanisms'::'Post-rejoin placement qualification';
     dependency <'HL-PROXMOX-GROUP-CONTRACT'> from ProxmoxVirtualization::protectedGroups
         to PlatformRequirements::protectVmGroup;
-    ref part <'HL-SDN-ALIGNED-REFERENCE'> 'Aligned guest SDN'[0..1] : ProxmoxProtectionAlignedSdnGroups
-        subsets virtualization.guestSdn {
-        doc /* Typed access to the selected SDN when its zones follow the protection plan.
-            No zones or VNets are created by this reference. A tagged bridge needs none. */
+    ref part <'HL-SDN-ALIGNED-REFERENCE'> 'Aligned guest SDN' : ProxmoxProtectionAlignedSdnGroups
+        = virtualization.guestSdn {
+        doc /* Reuse the selected zones and VNets without creating a second inventory. */
     }
     part def ProxmoxHostRuntime {
         doc /* Proxmox execution on one tangible host, not another equipment instance.
             Logical control-plane member allocations designate distinct VMs on this runtime.
             Capacity, placement enforcement, quorum and fencing remain unverified. */
     }
-    allocation <'HL-PLACE-PROXMOX-A'> 'Runtime on server A' allocate virtualization.hostA
+    allocation <'HL-PLACE-PROXMOX-A'> 'Runtime on server A' allocate virtualization.pve01
         to HomelabLogicalArchitecture::context.homelab.Hardware.'Physical servers'.hostA;
-    allocation <'HL-PLACE-PROXMOX-B'> 'Runtime on server B' allocate virtualization.hostB
+    allocation <'HL-PLACE-PROXMOX-B'> 'Runtime on server B' allocate virtualization.pve02
         to HomelabLogicalArchitecture::context.homelab.Hardware.'Physical servers'.hostB;
-    allocation <'HL-PLACE-PROXMOX-C'> 'Runtime on server C' allocate virtualization.hostC
+    allocation <'HL-PLACE-PROXMOX-C'> 'Runtime on server C' allocate virtualization.pve03
         to HomelabLogicalArchitecture::context.homelab.Hardware.'Physical servers'.hostC;
     allocation <'HL-PLACE-LAB-A'> allocate
-        HomelabLogicalArchitecture::context.homelab.'Lab KaaS'.memberA to virtualization.hostA;
+        HomelabLogicalArchitecture::context.homelab.'Lab KaaS'.memberA to virtualization.pve01;
     allocation <'HL-PLACE-LAB-B'> allocate
-        HomelabLogicalArchitecture::context.homelab.'Lab KaaS'.memberB to virtualization.hostB;
+        HomelabLogicalArchitecture::context.homelab.'Lab KaaS'.memberB to virtualization.pve02;
     allocation <'HL-PLACE-LAB-C'> allocate
-        HomelabLogicalArchitecture::context.homelab.'Lab KaaS'.memberC to virtualization.hostC;
+        HomelabLogicalArchitecture::context.homelab.'Lab KaaS'.memberC to virtualization.pve03;
     allocation <'HL-PLACE-SERVICES-A'> allocate
-        HomelabLogicalArchitecture::context.homelab.'Services KaaS'.memberA to virtualization.hostA;
+        HomelabLogicalArchitecture::context.homelab.'Services KaaS'.memberA to virtualization.pve01;
     allocation <'HL-PLACE-SERVICES-B'> allocate
-        HomelabLogicalArchitecture::context.homelab.'Services KaaS'.memberB to virtualization.hostB;
+        HomelabLogicalArchitecture::context.homelab.'Services KaaS'.memberB to virtualization.pve02;
     allocation <'HL-PLACE-SERVICES-C'> allocate
-        HomelabLogicalArchitecture::context.homelab.'Services KaaS'.memberC to virtualization.hostC;
+        HomelabLogicalArchitecture::context.homelab.'Services KaaS'.memberC to virtualization.pve03;
     allocation <'HL-PLACE-CONTROL-A'> allocate
-        HomelabLogicalArchitecture::context.homelab.'Control KaaS'.memberA to virtualization.hostA;
+        HomelabLogicalArchitecture::context.homelab.'Control KaaS'.memberA to virtualization.pve01;
     allocation <'HL-PLACE-CONTROL-B'> allocate
-        HomelabLogicalArchitecture::context.homelab.'Control KaaS'.memberB to virtualization.hostB;
+        HomelabLogicalArchitecture::context.homelab.'Control KaaS'.memberB to virtualization.pve02;
     allocation <'HL-PLACE-CONTROL-C'> allocate
-        HomelabLogicalArchitecture::context.homelab.'Control KaaS'.memberC to virtualization.hostC;
+        HomelabLogicalArchitecture::context.homelab.'Control KaaS'.memberC to virtualization.pve03;
 
     part def CephMonitor;
 
@@ -371,9 +378,9 @@ package PlatformProductArchitecture {
             through RBD CSI; it does not establish these pool or physical placement settings. */
     }
     part <'HL-PRODUCT-CEPH'> replicatedBlock : ThreeHostBaseline::CephTopology;
-    allocation <'HL-PLACE-CEPH-A'> allocate replicatedBlock.hostA to virtualization.hostA;
-    allocation <'HL-PLACE-CEPH-B'> allocate replicatedBlock.hostB to virtualization.hostB;
-    allocation <'HL-PLACE-CEPH-C'> allocate replicatedBlock.hostC to virtualization.hostC;
+    allocation <'HL-PLACE-CEPH-A'> allocate replicatedBlock.hostA to virtualization.pve01;
+    allocation <'HL-PLACE-CEPH-B'> allocate replicatedBlock.hostB to virtualization.pve02;
+    allocation <'HL-PLACE-CEPH-C'> allocate replicatedBlock.hostC to virtualization.pve03;
     dependency <'HL-CEPH-STORAGE-EQUIPMENT'> 'Requires qualified physical storage'
         from replicatedBlock
         to HomelabLogicalArchitecture::context::homelab::Hardware::'Storage devices';

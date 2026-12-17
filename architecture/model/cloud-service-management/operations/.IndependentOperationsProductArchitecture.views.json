@@ -1165,7 +1165,7 @@
         },
         {
           "id": "management",
-          "label": "Host management · management",
+          "label": "VM administration · admin",
           "kind": "group",
           "x": 337,
           "y": 84,

@@ -5,7 +5,7 @@ package ProxmoxHostNetworkRealization {
     private import PlatformLogicalArchitecture::NetworkEquipment;
     private import PlatformLogicalArchitecture::PhysicalAttachment;
     private import PlatformNetworkArchitecture::NetworkSegment;
-    private import PlatformProductArchitecture::ProxmoxGuestAttachment;
+    private import PlatformProductArchitecture::SdnGuestAccess;
 
     port def HostLayerTwoLink;
     part def SwitchPortChoice {
@@ -99,21 +99,21 @@ package ProxmoxHostNetworkRealization {
     part def <'HL-DIRECT-CEPH-FABRIC-TYPE'> DirectMeshStorageTopology specializes HostStorageFabric {
         part <'HL-DIRECT-CEPH-HOST-A'> 'Host A storage attachment' : DirectStorageMeshHost {
             ref part :>> equipment = HomelabLogicalArchitecture::context.homelab.Hardware.'Physical servers'.hostA;
-            ref part :>> hypervisor = PlatformProductArchitecture::virtualization.hostA;
+            ref part :>> hypervisor = PlatformProductArchitecture::virtualization.pve01;
             part <'HL-DIRECT-CEPH-A-TO-B'> 'NIC to Host B' : DirectStoragePeerNic :>> DirectStorageMeshHost::peerOne;
             part <'HL-DIRECT-CEPH-A-TO-C'> 'NIC to Host C' : DirectStoragePeerNic :>> DirectStorageMeshHost::peerTwo;
             part <'HL-DIRECT-CEPH-OVS-A'> 'OVS vmbr1 with RSTP' : OvsRstpStorageBridge :>> DirectStorageMeshHost::ovs;
         }
         part <'HL-DIRECT-CEPH-HOST-B'> 'Host B storage attachment' : DirectStorageMeshHost {
             ref part :>> equipment = HomelabLogicalArchitecture::context.homelab.Hardware.'Physical servers'.hostB;
-            ref part :>> hypervisor = PlatformProductArchitecture::virtualization.hostB;
+            ref part :>> hypervisor = PlatformProductArchitecture::virtualization.pve02;
             part <'HL-DIRECT-CEPH-B-TO-C'> 'NIC to Host C' : DirectStoragePeerNic :>> DirectStorageMeshHost::peerOne;
             part <'HL-DIRECT-CEPH-B-TO-A'> 'NIC to Host A' : DirectStoragePeerNic :>> DirectStorageMeshHost::peerTwo;
             part <'HL-DIRECT-CEPH-OVS-B'> 'OVS vmbr1 with RSTP' : OvsRstpStorageBridge :>> DirectStorageMeshHost::ovs;
         }
         part <'HL-DIRECT-CEPH-HOST-C'> 'Host C storage attachment' : DirectStorageMeshHost {
             ref part :>> equipment = HomelabLogicalArchitecture::context.homelab.Hardware.'Physical servers'.hostC;
-            ref part :>> hypervisor = PlatformProductArchitecture::virtualization.hostC;
+            ref part :>> hypervisor = PlatformProductArchitecture::virtualization.pve03;
             part <'HL-DIRECT-CEPH-C-TO-A'> 'NIC to Host A' : DirectStoragePeerNic :>> DirectStorageMeshHost::peerOne;
             part <'HL-DIRECT-CEPH-C-TO-B'> 'NIC to Host B' : DirectStoragePeerNic :>> DirectStorageMeshHost::peerTwo;
             part <'HL-DIRECT-CEPH-OVS-C'> 'OVS vmbr1 with RSTP' : OvsRstpStorageBridge :>> DirectStorageMeshHost::ovs;
@@ -197,10 +197,10 @@ package ProxmoxHostNetworkRealization {
         }
         ref part <'HL-UNDERLAY-HOST-MANAGEMENT'> 'Host management · UI, API, SSH' : NetworkSegment =
             PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Host management';
-        ref part <'HL-UNDERLAY-GUEST-TRUNK'> 'Guest VLAN trunk' : ProxmoxGuestAttachment =
+        ref part <'HL-UNDERLAY-GUEST-TRUNK'> 'Guest VLAN trunk' : SdnGuestAccess =
             PlatformProductArchitecture::virtualization.'Guest attachment' {
-            doc /* Direct bridge/VLAN or SDN VNet attachment ultimately uses a prepared local
-                underlay. Exact member networks and protection zones belong to the network plan. */
+            doc /* The operator prepares vmbr0 for the VLAN-backed SDN zones and vmbr1 for
+                storage before guest provisioning. No guest VNet uses the storage bridge. */
         }
         ref part 'Example guest networks'[0..*] : NetworkSegment = (
             PlatformNetworkArchitecture::'Platform network plan'.'Services'.'Application access',
@@ -278,6 +278,8 @@ package ProxmoxHostNetworkRealization {
 
     dependency <'HL-UNDERLAY-FOUNDATION'> 'Reference wiring of prepared guest attachment'
         from PlatformProductArchitecture::virtualization::'Guest attachment' to underlayProfile;
+    dependency <'HL-UNDERLAY-SDN-FABRIC'> 'VLAN-backed guest VNets use the fabric bridge'
+        from PlatformProductArchitecture::'Aligned guest SDN' to underlayProfile::switchedDualFabric::vmbr0;
     dependency <'HL-UNDERLAY-CEPH-PROFILE'> 'Ceph needs a qualified host storage fabric'
         from PlatformProductArchitecture::replicatedBlock to HostStorageFabric;
 }

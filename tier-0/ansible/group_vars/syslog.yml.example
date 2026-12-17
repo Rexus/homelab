@@ -5,9 +5,9 @@
 # Guest package access: common proxy in all.yml; receiver-specific DNF/APT sources in this file.
 # Schema: Shared ansible/roles/baseline/defaults/main.yml; bootstrap.yml configures boot-1 only.
 platform_host_ips:
-  log-1: 10.10.10.30
-  # log-2: 10.10.10.31
-  # rec-1: 10.10.10.32  # enable with the independent backup VM in Terraform/inventory
+  log-1: 10.10.14.30
+  # log-2: 10.10.14.31
+  # rec-1: 10.10.14.32  # enable with the independent backup VM in Terraform/inventory
 
 # Optional Rocky sources for a restricted cache: uncomment for Rocky receivers.
 # Other distributions must use their own existing repository files and approved sources.

@@ -6,6 +6,7 @@ import unittest
 import xml.etree.ElementTree as ET
 from urllib.parse import urlsplit
 
+import hcl2
 import yaml
 
 from tier_repo_test_support import UPSTREAM
@@ -20,6 +21,15 @@ LINKS = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 def inventory_groups(tier):
     path = UPSTREAM / tier / "ansible/inventory/hosts.yml.example"
     return yaml.safe_load(path.read_text())["all"]["children"]
+
+
+def starter_proxmox_nodes(tier):
+    """Resolve the selected control-plane placements, independent of worker counts."""
+    path = UPSTREAM / tier / "terraform/deployments/kubernetes/terraform.tfvars.example"
+    nodes = hcl2.loads(path.read_text(encoding="utf-8"), serialization_options=hcl2.SerializationOptions(
+        strip_string_quotes=True, with_comments=False))["nodes"]
+    members = inventory_groups(tier)["talos_control_plane"]["hosts"]
+    return tuple(nodes[key]["node_name"] for key in sorted(members))
 
 
 def guest_names(groups):
@@ -61,18 +71,24 @@ class DeploymentViews(unittest.TestCase):
                 self.assertEqual(page[figure.start() - 1:figure.start()], "[")
                 self.assertTrue(page[figure.end():].startswith(f"]({relative_svg})"))
 
-    def test_platform_solution_connects_the_cache_to_the_selected_providers(self):
+    def test_platform_solution_provisions_and_verifies_independent_vm_groups(self):
         svg = ET.parse(UPSTREAM / "architecture/generated/platform/SharedPlatformSolution.svg")
+        for path in ("platform/SharedPlatformSolution.svg", "platform/hosting/PlatformBaselineLifecycle.svg"):
+            diagram = ET.parse(UPSTREAM / "architecture/generated" / path)
+            self.assertNotRegex(visible_label(diagram), r"(?i)\bcache\b|\bintake\b")
+            self.assertFalse(any("CACHE" in element.get("data-model", "") for element in diagram.iter()))
         edges = {e.get("data-relation"): (e.get("data-from"), e.get("data-to"))
                  for e in svg.iter() if e.get("data-relation")}
         platform = "occurrence:HL-SYSTEM#Shared%20platform"
         proxmox = "HL-PRODUCT-PROXMOX"
         for request, action, assignment in (
-            ("HL-CACHE-CREATION-PATH", "HL-FN-PLATFORM-GUEST", "HL-ALLOC-PLATFORM-GUEST"),
-            ("HL-CACHE-PROTECTION-PATH", "HL-FN-PLATFORM-PROTECT-VMS", "HL-ALLOC-PROTECT-VMS"),
+            ("HL-FN-GUEST-PLAN", "HL-FN-PLATFORM-GUEST", "HL-ALLOC-PLATFORM-GUEST"),
+            ("HL-FN-PROTECTION-PLAN", "HL-FN-PLATFORM-PROTECT-VMS", "HL-ALLOC-PROTECT-VMS"),
         ):
-            self.assertEqual(edges[request], ("HL-PRODUCT-CACHE-EXAMPLE", action))
+            self.assertEqual(edges[request], (action, "HL-FN-CAPACITY"))
             self.assertEqual(edges[assignment], (action, platform))
+        self.assertEqual(edges["HL-VC-PROTECTION-PATH"],
+                         ("HL-VC-PLATFORM-VM-PROTECTION", "HL-FN-PLATFORM-PROTECT-VMS"))
         self.assertEqual(edges["HL-ALLOC-HOSTING-PRODUCT"], (platform + "/Hosting", proxmox))
         self.assertEqual(edges["HL-ALLOC-STORAGE-PRODUCT"], (platform + "/Guest%20storage/local",
                          f"occurrence:{proxmox}#Local%20guest%20disks"))
@@ -80,9 +96,64 @@ class DeploymentViews(unittest.TestCase):
                          "HL-PRODUCT-CEPH"))
         self.assertEqual(edges["HL-ALLOC-NETWORK-PRODUCT"], (platform + "/Guest%20network",
                          f"occurrence:{proxmox}#Guest%20attachment"))
-        for slot in "ABC":
+        self.assertEqual(edges["HL-CAP-HOSTS-SCOPE"], ("HL-CAP-HOSTS", "HL-REQ-HOST-HA"))
+        self.assertEqual(edges["HL-DEG-HOSTS"], ("HL-CAP-HOSTS", proxmox))
+
+        selected = starter_proxmox_nodes("tier-0")
+        self.assertEqual(len(selected), 3)
+        self.assertEqual(len(set(selected)), 3)
+        for tier in ("tier-1", "tier-2"):
+            self.assertEqual(starter_proxmox_nodes(tier), selected, tier)
+        runtimes = {e.get("data-model"): visible_label(e) for e in svg.iter()
+                    if e.get("data-parent") == proxmox and "ProxmoxHostRuntime" in visible_label(e)}
+        self.assertEqual(set(runtimes), {f"occurrence:{proxmox}#{name}" for name in selected})
+        for slot, name in zip("ABC", selected):
+            runtime = f"occurrence:{proxmox}#{name}"
+            self.assertIn(name, runtimes[runtime])
             self.assertEqual(edges[f"HL-PLACE-PROXMOX-{slot}"], (
-                f"occurrence:{proxmox}#host{slot}", f"occurrence:HL-SYSTEM#Hardware/Physical%20servers/host{slot}"))
+                runtime, f"occurrence:HL-SYSTEM#Hardware/Physical%20servers/host{slot}"))
+
+    def test_host_maintenance_uses_the_same_runtime_type_on_four_distinct_servers(self):
+        svg = ET.parse(UPSTREAM / "architecture/generated/platform/hosting/HostMaintenanceWindow.svg")
+        nodes = {e.get("data-model"): e for e in svg.iter() if e.get("data-model")}
+        allocations = {e.get("data-from"): e.get("data-to") for e in svg.iter()
+                       if e.get("data-kind") == "allocation"}
+        self.assertEqual(len(allocations), 4)
+        for index in range(1, 5):
+            runtime = f"HL-MAINT-RUNTIME-{index:02}"
+            server = f"HL-MAINT-SERVER-{index:02}"
+            self.assertEqual(allocations[runtime], server)
+            self.assertEqual(nodes[runtime].get("data-parent"), "HL-MAINT-RUNTIMES")
+            self.assertEqual(nodes[server].get("data-parent"), "HL-MAINT-SERVERS")
+            self.assertIn(f"pve{index:02}", visible_label(nodes[runtime]))
+            self.assertIn("ProxmoxHostRuntime", visible_label(nodes[runtime]))
+        for kind in ("UC", "REQ", "FN", "VC"):
+            self.assertIn(f"HL-{kind}-HOST-MAINTENANCE", nodes)
+        self.assertIn("4 → 3 → 2 → 3 → 4", visible_label(nodes["HL-MAINT-CONFIG"]))
+        self.assertIn("Recover the failed host first", visible_label(nodes["HL-FN-HOST-MAINTENANCE"]))
+        self.assertNotRegex(visible_label(svg), r"(?i)\bcache\b|\bintake\b")
+
+    def test_guest_vnets_and_host_fabric_have_separate_roles(self):
+        platform = UPSTREAM / "architecture/generated/platform"
+        solution = ET.parse(platform / "SharedPlatformSolution.svg")
+        role = next(e for e in solution.iter()
+                    if e.get("data-model") == "occurrence:HL-PRODUCT-PROXMOX#Guest%20attachment")
+        self.assertIn("Prepared SDN VNet", visible_label(role))
+        variants = visible_label(ET.parse(platform / "ProxmoxGuestAttachmentVariants.svg"))
+        self.assertIn("IaC override only", variants)
+        self.assertIn("Proxmox SDN on vmbr0", variants)
+        plan = ET.parse(platform / "networking/PlatformReferenceNetworkPlan.svg")
+        segments = {e.get("data-model"): e for e in plan.iter() if e.get("data-model")}
+        for segment, zone, label in (("VM-ADMINISTRATION", "CONTROL", "admin · VLAN 14"),
+                                     ("HOST-MANAGEMENT", "FABRIC", "Host only · VLAN 10")):
+            node = segments["HL-NET-" + segment]
+            self.assertEqual(node.get("data-parent"), "HL-NET-ZONE-" + zone)
+            self.assertIn(label, visible_label(node))
+        underlay = ET.parse(platform / "networking/ProxmoxSwitchedHostNetworking.svg")
+        targets = {e.get("data-relation"): e.get("data-to") for e in underlay.iter()}
+        self.assertEqual(targets["HL-UNDERLAY-GUEST-BRIDGE"], "HL-UNDERLAY-BRIDGE0")
+        for path in ("PUBLIC", "CLUSTER"):
+            self.assertEqual(targets[f"HL-UNDERLAY-CEPH-{path}-BRIDGE"], "HL-UNDERLAY-BRIDGE1")
 
     def test_platform_examples_share_behavior_but_keep_tier_requests_and_guest_results_separate(self):
         svg = ET.parse(UPSTREAM / "architecture/generated/platform/PlatformGuestExamples.svg")
@@ -149,9 +220,11 @@ class DeploymentViews(unittest.TestCase):
         svg = ET.parse(UPSTREAM / "architecture/generated/software-intake/SoftwareIntakeCacheHostPlacement.svg")
         edges = {e.get("data-relation"): (e.get("data-from"), e.get("data-to"))
                  for e in svg.iter() if e.get("data-relation")}
+        # These are initial design placements. The cache root leaves site assignments open.
+        selected = starter_proxmox_nodes("tier-0")
         for i, slot in enumerate(("A", "B"), 1):
             member = f"HL-PRODUCT-CACHE-{i}"
-            runtime = f"occurrence:HL-PRODUCT-PROXMOX#host{slot}"
+            runtime = f"occurrence:HL-PRODUCT-PROXMOX#{selected[i - 1]}"
             equipment = f"occurrence:HL-SYSTEM#Hardware/Physical%20servers/host{slot}"
             self.assertEqual(edges[f"HL-CACHE-HA-{i}"], (member, "HL-CACHE-HA-RULE"))
             self.assertEqual(edges[f"HL-CACHE-INITIAL-{i}"], (member, runtime))
@@ -259,6 +332,11 @@ class DeploymentViews(unittest.TestCase):
             link = links["HL-CACHE-" + key]
             self.assertEqual((link.get("data-from"), link.get("data-to")), (start, end))
         self.assertIn("Prepared VNet.External edge", visible_label(links["HL-CACHE-SDN-LINK"]))
+        self.assertIn("edge · no guest VLAN tag", visible_label(parts["HL-CACHE-VNET"]))
+        intake = ET.parse(svg_file.with_name("VerifiedPublicationGuestRealization.svg"))
+        delivery = next(e for e in intake.iter() if e.get("data-relation") == "HL-VERIFIED-PUBLICATION-NIC-LINK")
+        self.assertEqual(delivery.get("data-to"), "HL-VERIFIED-PUBLICATION-NETWORK")
+        self.assertIn("build VNet", visible_label(delivery))
 
     def test_both_guests_are_full_clones_of_one_template(self):
         svg = ET.parse(UPSTREAM / "architecture/generated/software-intake/SoftwareIntakeCacheFullClones.svg")

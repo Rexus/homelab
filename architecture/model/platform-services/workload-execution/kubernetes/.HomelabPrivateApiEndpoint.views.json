@@ -12,7 +12,7 @@
       "boundaries": [
         {
           "id": "management",
-          "label": "Management network · independent gateway VMs",
+          "label": "VM administration · admin · independent gateway VMs",
           "kind": "group",
           "x": 388,
           "y": 105,

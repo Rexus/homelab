@@ -170,7 +170,7 @@ an exclusive lock. Stop other writers, including GUI maintenance, before collect
 [![A disposable full clone qualifies a source while an existing guest retains its original revision](../../../../architecture/generated/platform/hosting/PlatformBaselineLifecycle.svg)](../../../../architecture/generated/platform/hosting/PlatformBaselineLifecycle.svg)
 
 *A passed trial lets Tier 0 release a revision for new VMs. A failed trial withholds the
-release. The existing cache guest keeps its own boot disk and the revision used at creation.*
+release. Each existing full clone keeps its own boot disk and the revision used at creation.*
 In SkyView, open [PlatformGuestTemplates.sysml](../../../../architecture/model/cloud-infrastructure/shared-platform/hosting/PlatformGuestTemplates.sysml)
 and select **Shared Platform | Managed Linux baseline lifecycle**.
 

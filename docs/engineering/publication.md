@@ -71,7 +71,7 @@ native view filters.
 | `platform-baseline-lifecycle` | `HL-VIEW-PLATFORM-BASELINE-LIFECYCLE` | [Shared Platform \| Managed Linux baseline lifecycle](../../architecture/generated/platform/hosting/PlatformBaselineLifecycle.svg) | Which qualification authorizes a new VM and what remains after a successor replaces the source? |
 | `managed-linux-template` | `HL-VIEW-MANAGED-LINUX` | [Platform \| Reusable Linux template and guest](../../architecture/generated/platform/hosting/ManagedLinuxTemplate.svg) | Which parts belong to the approved source and which belong to each managed guest? |
 | `cache-full-clones` | `HL-VIEW-CACHE-CLONES` | [Stage 1 \| Cache full-clone deployment](../../architecture/generated/software-intake/SoftwareIntakeCacheFullClones.svg) | Which template supplies the two independent VM boot disks and what does each VM own? |
-| `cache-guest-realization` | `HL-VIEW-CACHE-GUEST-REALIZATION` | [Stage 1 \| Cache guest realization](../../architecture/generated/software-intake/SoftwareIntakeCacheGuestRealization.svg) | How does each guest use its services, disks, network settings and optional SDN port? |
+| `cache-guest-realization` | `HL-VIEW-CACHE-GUEST-REALIZATION` | [Stage 1 \| Cache guest realization](../../architecture/generated/software-intake/SoftwareIntakeCacheGuestRealization.svg) | How does each guest use its services, disks, network settings and prepared VNet port? |
 | `cache-host-placement` | `HL-VIEW-CACHE-HOST-PLACEMENT` | [Stage 1 \| Cache host separation](../../architecture/generated/software-intake/SoftwareIntakeCacheHostPlacement.svg) | Which physical hosts initially run the two guests and which Proxmox HA rule keeps them apart? |
 | `platform-reference-attachments` | `HL-VIEW-PLATFORM-NETWORK-ATTACHMENTS` | [Shared Platform \| Selected network attachments across tiers](../../architecture/generated/platform/networking/PlatformReferenceNetworkAttachments.svg) | Which networks do selected guest and cluster deployments consume? |
 | `platform-reference-network-plan` | `HL-VIEW-PLATFORM-NETWORK-PLAN` | [Shared Platform \| Reference networks by protection zone](../../architecture/generated/platform/networking/PlatformReferenceNetworkPlan.svg) | Which named networks belong to each protection zone? |
@@ -95,7 +95,8 @@ native view filters.
 | `offline-ca-ceremony` | `HL-VIEW-OFFLINE-CA-CEREMONY` | [HomelabOfflineCertificateAuthority.svg](../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg) | What crosses the offline root boundary during subordinate enrollment? |
 | `runtime-service-trust` | `HL-VIEW-RUNTIME-SERVICE-TRUST` | [HomelabRuntimeTrust.svg](../../architecture/generated/service-access/HomelabRuntimeTrust.svg) | How does the client verify the identity presented by the serving endpoint after enrollment? |
 | `shared-platform-providers` | `HL-VIEW-PLATFORM-PROVIDERS` | [Shared platform providers](../../architecture/generated/platform/SharedPlatformProviders.svg) | Which execution, storage, network and physical backing roles serve the tiers? |
-| `shared-platform-solution` | `HL-VIEW-PLATFORM-SOLUTION` | [Shared Platform \| Platform solution](../../architecture/generated/platform/SharedPlatformSolution.svg) | Which Tier 0 providers and physical hosts support guest provisioning and protection for the reference cache pair? |
+| `shared-platform-solution` | `HL-VIEW-PLATFORM-SOLUTION` | [Shared Platform \| Platform solution](../../architecture/generated/platform/SharedPlatformSolution.svg) | How does Tier 0 provision guests and keep the members of each protected group on independent hosts? |
+| `host-maintenance-window` | `HL-VIEW-HOST-MAINTENANCE-WINDOW` | [Shared Platform \| Maintain one host with HA](../../architecture/generated/platform/hosting/HostMaintenanceWindow.svg) | Which hosts remain during a planned drain and what must be verified before continuing? |
 | `platform-use-case-coverage` | `HL-VIEW-PLATFORM-USE-CASES` | [Shared Platform \| Use cases](../../architecture/generated/platform/PlatformUseCaseCoverage.svg) | Who requests capacity, checks placement and assesses recovery? |
 | `platform-obligations` | `HL-VIEW-PLATFORM-OBLIGATIONS` | [Shared Platform \| Obligations](../../architecture/generated/platform/PlatformObligations.svg) | Which checks apply to every guest and which apply to a protected group? |
 | `platform-guest-provisioning` | `HL-VIEW-PLATFORM-GUEST-PROVISIONING` | [Shared Platform \| Guest provisioning and acceptance](../../architecture/generated/platform/PlatformGuestProvisioning.svg) | When may a guest be created and released for configuration? |
@@ -340,7 +341,8 @@ SkyView reads the adjacent JSON files for presentation. Native evaluation fixtur
 `tests/` remain available in the checkout for the tests that own them.
 
 These exports are the publication baseline. The pinned Linux check verifies native SysML, screens
-the selected three-host configuration, and compares regenerated SVGs and the manifest byte for byte.
+the three-host HA baseline and [four-host maintenance selection](../../architecture/model/configurations/FourHostMaintenance.sysml),
+and compares regenerated SVGs and the manifest byte for byte.
 The guide check verifies published embeds and their exact native captions. It also checks that
 the original reader figures remain visible in order unless covered by a recorded replacement.
 
@@ -489,6 +491,7 @@ their OSs, devices and services, network plan zones and networks, gateway policy
 aligned Proxmox profile's SDN zones and VNets. It compares selected nesting in the proxy, guest,
 network and attachment views with the native parents. In the [Platform solution](../deployment/foundation/proxmox/README.md#figure-platform-solution)
 it checks the nesting of the selected provider roles, Proxmox runtimes and physical equipment.
+It also compares each runtime's server in the view with the native allocation.
 The renderer check compares the SVG's
 declared parents with the saved view. This is a bounded structural check. A new gateway policy
 or VNet still needs review of its target and the independently enforced traffic rules.

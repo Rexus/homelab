@@ -75,6 +75,11 @@ or in the owning element's native documentation. Do not rely on chat history.
   The selected [three-host configuration](architecture/model/configurations/ThreeHostBaseline.sysml)
   refines the reusable [platform contracts](architecture/model/cloud-infrastructure/shared-platform/hosting/PlatformConfiguration.sysml);
   a different topology gets its own selection rather than edits to the three-host baseline slots.
+  For planned host maintenance, use the [four-host selection](architecture/model/configurations/FourHostMaintenance.sysml)
+  and `HostMaintenancePopulation`. Exclude one target from the existing healthy pool and
+  retain the HA minimum. Four is the floor for this use case. Count larger pools as they are.
+  Check the evacuated placement and each further covered loss against actual quorum, fencing,
+  workload, network and storage constraints. Requalify the full pool before the next drain.
   Keep host, voter, worker, disk and replica counts independent. Check the accepted baseline,
   a materially different eligible case and an ineligible boundary. Put product input limits
   such as the current Talos Terraform voter counts under the selected implementation.
@@ -112,6 +117,11 @@ or in the owning element's native documentation. Do not rely on chat history.
   Keep native viewpoint definitions and placement projections under `views/`.
 - Put shared contracts and providers in their owning package. Connect subsystem contributions to
   system requirements and verification with typed native relationships and stable identifiers.
+  Keep the provider independent of its example consumers. Use generic requests, VM groups
+  and protection behavior in the platform solution. Bind named workloads under their owning
+  consumer and show them in deployment or integration views. For multiple protected groups,
+  derive a placement and test each host loss across the whole pool. Verify peer separation,
+  surviving members and simultaneous restart capacity separately. Balance alone proves none of them.
   Keep cross-owner system baselines in `configurations/` and vendored native libraries in `libraries/`.
 - Keep every selected System Overall part on the [connected review map](docs/engineering/connected-architecture.md).
   Follow its usage or reusable type to logical responsibilities, scenarios and obligations, then to
@@ -140,7 +150,11 @@ or in the owning element's native documentation. Do not rely on chat history.
   explicit input consumed by the owning root. IaC retains stable resource keys and concrete site
   settings. Review resource replacements and deletions in the plan before any authorized apply.
 - Show a VM NIC inside its VM and the shared network outside. Connect at the actual NIC port.
-  Trace a tagged bridge and a prepared SDN VNet to their Proxmox providers in the platform detail.
+  Select a prepared Proxmox SDN VNet for guest NICs in the product and starter inputs. Supply
+  the VNet ID as the bridge without a second guest VLAN tag. Subnet lookup is independent.
+  Prepare the host bridges manually. Carry guest SDN on the fabric bridge and keep storage
+  separate. Keep host management on VLAN 10 and VM administration on the admin VNet on VLAN 14.
+  Retain the direct tagged-bridge path as an explicit IaC override and test it separately.
 - Keep the need and the selected solution separate. Qualify product-specific features under their
   product and selection conditions. Guest management is a capability. A QEMU guest agent and its
   enabled Proxmox channel are distinct elements of a selected implementation. Firmware enforces Secure

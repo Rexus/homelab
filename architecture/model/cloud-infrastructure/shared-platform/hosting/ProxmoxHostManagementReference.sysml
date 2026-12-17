@@ -2,7 +2,7 @@ package ProxmoxHostManagementReference {
     private import HomelabLogicalArchitecture::Administrator;
     private import HomelabLogicalArchitecture::ManagementComputer;
     private import PlatformProductArchitecture::ProxmoxHostRuntime;
-    private import PlatformNetworkArchitecture::GuestNetworkSegment;
+    private import PlatformNetworkArchitecture::NetworkSegment;
 
     item def HostManagementCommand;
     item def HostManagementResult;
@@ -49,7 +49,7 @@ package ProxmoxHostManagementReference {
             ref part :>> operator =
                 HomelabFoundationReference::'Foundation bootstrap reference'.'Privileged workstation · console / recovery';
         }
-        ref part <'HL-PROXMOX-HOST-MGMT-NETWORK'> 'Host management network' : GuestNetworkSegment =
+        ref part <'HL-PROXMOX-HOST-MGMT-NETWORK'> 'Host management network' : NetworkSegment =
             PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Host management';
 
         dependency <'HL-PROXMOX-HOST-MGMT-USES-INPUTS'> 'Scoped inventory and local key'

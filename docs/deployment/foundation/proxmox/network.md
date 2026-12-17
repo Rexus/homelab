@@ -1,8 +1,8 @@
 # Proxmox host networking
 
-Prepare a VLAN-aware guest trunk while preserving host-management access. The expanded
-fabric/storage layout below is an option for clustered hosts; the initial path needs only
-the verified `vmbr0` attachment described in Step 1.
+Manually prepare the fabric bridge (`vmbr0`) and storage bridge (`vmbr1`) on each host.
+Keep host-management access working while bringing up the fabric trunk. Guest SDN
+later uses `vmbr0` to present the approved VLANs as VNets.
 
 <a id="figure-1-separated-fabric-and-storage-paths"></a>
 
@@ -59,7 +59,7 @@ This is the selected dual-fabric reference, not the minimum initial trunk: `bond
 Ceph and the second Corosync path are optional selections, not prerequisites for a single-host pilot.
 The [shared platform profile](../../../../shared/config/platform.tfvars) and
 [Tier 0 network inputs](../../../../tier-0/terraform/common.tfvars.example)
-reference prepared bridges; guest Terraform does not create these bonds or host fabrics.
+reference prepared VNets. Guest Terraform leaves the underlying bridges and bonds to the operator.
 
 <details>
 <summary>SkyView design view</summary>
@@ -87,7 +87,7 @@ and select **Shared Platform | Guest providers and physical equipment**.
 - [Recommended host pattern](#recommended-host-pattern)
 - [Bonds and bridges](#bonds-and-bridges)
 - [Storage fabric OVS/RSTP](#storage-fabric-ovsrstp)
-- [Optional SDN for guest networks](#optional-sdn-for-guest-networks)
+- [SDN for guest networks](#sdn-for-guest-networks)
 - [Host-side VLANs](#host-side-vlans)
 - [VLAN strategy](#vlan-strategy)
 - [MTU planning](#mtu-planning)
@@ -97,7 +97,7 @@ and select **Shared Platform | Guest providers and physical equipment**.
 
 [![Physical switch ports through Proxmox NICs and bonds to the guest and storage bridges](../../../../architecture/generated/platform/networking/ProxmoxSwitchedHostNetworking.svg)](../../../../architecture/generated/platform/networking/ProxmoxSwitchedHostNetworking.svg)
 
-**Design view:** *Figure: The optional switched layout uses the 1500-MTU `bond0` and `vmbr0` fabric for management, guest VLANs and the first Corosync link. The 9000-MTU `bond1` and `vmbr1` fabric carries Ceph client and replication traffic, with a second Corosync link when selected. The site qualifies actual ports, MTU and migration transport.*
+**Design view:** *Figure: The switched reference layout uses the 1500-MTU `bond0` and `vmbr0` fabric for management, guest VLANs and the first Corosync link. The 9000-MTU `bond1` and `vmbr1` fabric carries Ceph client and replication traffic, with a second Corosync link when selected. The site qualifies actual ports, MTU and migration transport.*
 In SkyView, open [ProxmoxHostNetworkRealization.sysml](../../../../architecture/model/cloud-infrastructure/hardware/networking/ProxmoxHostNetworkRealization.sysml)
 and select **Shared Platform | Proxmox switched host networking**.
 
@@ -115,7 +115,7 @@ The initial path needs one VLAN-aware bridge, not every optional fabric below.
    | --- | --- |
    | Name | `vmbr0`, consistently on every eligible host |
    | Bridge ports | Actual prepared uplink NIC or previously configured bond; no guessed NIC names |
-   | VLAN aware | Enabled for the selected tagged guest networks |
+   | VLAN aware | Enabled for the selected VNet VLANs |
    | VLAN IDs | Only approved VLANs carried by the upstream trunk |
    | IPv4/CIDR and gateway | Preserve the verified host-management placement; guest VLAN gateways stay on the router |
    | MTU | `1500` for the initial path, matching the prepared underlay |
@@ -134,14 +134,13 @@ before declaring the path ready.
 
 | Selection | Continue with | Return after |
 | --- | --- | --- |
-| Direct guest bridge/VLAN | Record `vmbr0` and the actual VLANs for later guest inputs | Host-network validation below |
+| Reference storage path | [Prepare `vmbr1`](#bonds-and-bridges) manually with the selected storage uplink and approved VLANs | Storage path and end-to-end MTU verified |
 | Additional NIC capacity/resilience | [Bonds and bridges](#bonds-and-bridges) | Switch-side aggregation and host path are verified |
 | Direct full-mesh Ceph fabric | [OVS/RSTP alternative](#storage-fabric-ovsrstp) | Separate storage path, MTU and loop recovery are qualified |
 
-The remaining sections explain these choices and their constraints. They are not
-additional steps required for the single-bridge starting path.
+A pilot using local storage can defer the storage bridge until it needs storage networking.
 After validating the selected host paths, return to [Proxmox host setup, Step 5](README.md#step-5-select-optional-branches-before-adding-guests)
-to choose cluster/SDN once, then continue to Foundation storage/firewall acceptance.
+to decide on clustering, then activate guest VNets before Foundation storage/firewall acceptance.
 
 ## Purpose
 
@@ -155,7 +154,8 @@ This guide does not redefine the global network model. It assumes the external
 switching, routing, and firewalling already exist.
 
 In this Proxmox guide, `management` means the host-management network used to
-reach the Proxmox web UI, API, and SSH.
+reach the Proxmox web UI, API, and SSH on VLAN 10. The Linux guest input key
+`management` selects the separate `admin` VNet on VLAN 14.
 
 ## Shared network reference
 
@@ -182,8 +182,7 @@ On the Proxmox side, decide and document:
 - which bridge carries the normal fabric traffic
 - which bridge carries storage traffic when separating storage
 - whether the bridges are VLAN-aware
-- whether guest/workload networks consume Proxmox SDN VNets or non-SDN
-  bridge-and-VLAN tagging
+- which guest VLANs to carry on `vmbr0` for the selected SDN VNets
 - whether any trunks allow native or untagged VLANs at all
 - whether `corosync`, `ceph_public`, or `ceph_cluster` use shared or dedicated
   uplinks
@@ -192,11 +191,9 @@ On the Proxmox side, decide and document:
 
 ## Recommended host pattern
 
-For the first deployment, a switched VLAN-aware `vmbr0` at MTU 1500 is sufficient
-when capacity and availability requirements permit it. Keep management reachable;
-introduce bonds, separate storage and jumbo frames only after that path is verified.
-[Figure 1](#figure-1-separated-fabric-and-storage-paths) is an expanded option,
-not a minimum hardware requirement.
+Bring up the VLAN-aware `vmbr0` fabric at MTU 1500 first. Verify management access.
+For [Figure 1](#figure-1-separated-fabric-and-storage-paths), add `vmbr1` on the
+storage uplink and validate storage MTU along the entire path. Keep guest SDN off `vmbr1`.
 
 This is a connected-host pattern, including protected Tier 0 control systems.
 Offline `ceremony` and custody assets require separate isolated hosts/fabric;
@@ -227,7 +224,7 @@ Bonding and bridge notes:
 - keep `vmbr1` VLAN-aware and allow only the needed storage VLANs and the
   second Corosync VLAN on it, for example `20-22`
 - keep `vmbr0` VLAN-aware and carry the remaining allowed VLAN IDs there, for
-  example `10-12 120 220 320`
+  example `10-14 120 130 220 320-321 420`
 
 ## Storage fabric OVS/RSTP
 
@@ -296,7 +293,9 @@ Run on **the selected Proxmox host as an authorized root operator**.
 ovs-appctl rstp/show
 ```
 
-## Optional SDN for guest networks
+<a id="optional-sdn-for-guest-networks"></a>
+
+## SDN for guest networks
 
 Follow [Step 1c: SDN guest networks](step-1c-sdn.md) before attaching guests.
 The procedure owns VNet setup and Terraform attachment examples; the host underlay
@@ -316,9 +315,8 @@ hosts themselves use.
 | `ceph_public` | `vmbr1` | `9000` | separate from guest traffic when possible; do not move this into SDN |
 | `ceph_cluster` | `vmbr1` | `9000` | keep distinct from `ceph_public` for Ceph replication and recovery; do not move this into SDN |
 
-Guest networks such as `access`, `identity`, `application`, `external_edge`,
-and `cryptography` can be consumed either through Proxmox SDN VNets
-or through non-SDN bridge-and-VLAN tagging on `vmbr0`.
+Guest networks use [VNet IDs](../../../conventions/network-plan.md#network-allocations)
+on the fabric trunk. The VNet owns its VLAN tag.
 
 ## VLAN strategy
 
@@ -330,14 +328,13 @@ Recommended practice:
 
 - record deployable guest network attachments in Terraform `network_zones` so
   automation matches the host implementation
-- for SDN, record the VNet ID as `bridge` and omit `vlan_id`
-- for non-SDN networking, record the Linux bridge as `bridge` and set
-  `vlan_id` to tag the VM NIC
+- record the VNet ID as `bridge` and omit `vlan_id`. Direct bridge tagging remains an
+  [explicit IaC override](../../../reference/network-inputs.md#guest-attachment)
 - keep host-only platform VLANs in the Proxmox host/network documentation
 - decide the reserved VLAN ID ranges early because later changes are harder
   across bridges, guests, switches, and firewalls
 - group related VLAN IDs so bridge expressions stay easier to read, for
-  example `10-12 120 220 320` on `vmbr0` instead of one long ad hoc list
+  example `10-14 120 130 220 320-321 420` on `vmbr0` instead of one long ad hoc list
 
 ## MTU planning
 
@@ -384,9 +381,7 @@ When using the single-trunk fallback:
 - put host IPs on bridges or VLAN subinterfaces, not on the physical slave NICs
 - use descriptions on each bond, bridge, and VLAN so it is obvious what they
   carry, for example `fabric bridge`, `management port`, or `ceph cluster port`
-- start with a simple host network layout before adding more complex bond
-  separation, and add the fabric or storage split later if it is not needed
-  on day one
+- verify management and storage connectivity independently before enabling guest attachments
 - this repository does not configure the physical switch, router, or firewall
 
 ## Validation checklist
@@ -396,9 +391,9 @@ Before running automation, confirm:
 - every node has the expected bond and bridge layout
 - host-management access is working on every node
 - VLAN tags exist end-to-end on the underlay where needed
-- guest bridge names or SDN VNet IDs line up with the local `network_zones`
-  values
-- SDN VNets exist before Terraform attaches VMs to them
+- after the host setup's SDN step, every selected VNet is active on each eligible host
+  before the first template or guest attaches
+- template, Linux guest and Kubernetes inputs use the VNet IDs without guest tags
 - SDN VNets are only used for guest/workload networks, not host-management,
   Corosync, or Ceph transport networks
 - any intentional native/untagged management path matches both ends; no bridge or trunk accidentally exposes another network

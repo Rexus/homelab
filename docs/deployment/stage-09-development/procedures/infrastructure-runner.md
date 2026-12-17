@@ -4,7 +4,7 @@
 [Stage 9, Step 18](../README.md#step-4-hand-over-infrastructure-execution).
 **Return:** to Step 19 for Vault credential/job tests and original-state handover before routine apply.
 Its direct-CI trust decision is also required at Stage 9 Step 16, before creating the Vault policy.
-The reference adds `iac-1` on the management network, outside Kubernetes.
+The reference adds `iac-1` on the VM administration VNet (`admin`), outside Kubernetes.
 It survives a control-cluster outage, but not loss of its hypervisor/storage;
 retain the independent recovery workstation.
 
@@ -28,7 +28,7 @@ settings and test them; tags alone are not access control. [1]
 
 [![The protected iac-1 guest, scoped job and secret paths, and an independent recovery workstation](../../../../architecture/generated/software-delivery/ProtectedInfrastructureRunner.svg)](../../../../architecture/generated/software-delivery/ProtectedInfrastructureRunner.svg)
 
-**Design view:** *Figure: The selected Tier 0 runner’s VirtIO NIC attaches to Host management through the tagged bridge selected in the Tier 0 starter. Its workspace uses the VM-owned `scsi0` copied from the approved template during a full clone. The approved job uses the scoped Vault interface. Its workspace takes the original bindings at the fenced handover. The separate workstation restores from independently retained inputs.*
+**Design view:** *Figure: The selected Tier 0 runner’s VirtIO NIC uses the `admin` VNet for VM administration. Its workspace uses the VM-owned `scsi0` copied from the approved template during a full clone. The approved job uses the scoped Vault interface. Its workspace takes the original bindings at the fenced handover. The separate workstation restores from independently retained inputs.*
 In SkyView, open [HomelabDeliveryReferenceConfigurations.sysml](../../../../architecture/model/platform-services/software-supply/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
 and select **Development | Protected infrastructure runner and recovery**.
 The [clone provenance view](../../../../architecture/generated/service-access/PublicEdgeCloneProvenance.svg)
@@ -42,7 +42,8 @@ Run from **`<prefix>-tier-0/`**.
 bash scripts/init-local-files.sh --setup infrastructure-runner
 ```
 
-Review VMID, management attachment, `iac-1` address and approved Linux image.
+Review VMID, `admin` attachment, `iac-1` address (example `10.10.14.50`) and approved Linux image.
+If using a package cache or mirror, verify access from the runner's approved address separately.
 The runner role intentionally supports the RedHat family only.
 Prepare signed RPM repositories and approved versions of GitLab Runner,
 Terraform, Vault CLI, Ansible and optional cluster/image tools.

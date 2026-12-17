@@ -42,7 +42,7 @@ package BootstrapProductArchitecture {
         part linux : BootstrapGuestLinux :>> PlatformProductArchitecture::LinuxVirtualGuest::linux;
         part secondaryDisk[0..1] : VirtualGuestDisk;
         ref part managementNetwork : GuestNetworkSegment {
-            port guests : PlatformNetworkArchitecture::GuestNetworkLink :>> PlatformNetworkArchitecture::GuestNetworkSegment::guests;
+            port admin : PlatformNetworkArchitecture::GuestNetworkLink :>> PlatformNetworkArchitecture::GuestNetworkSegment::guests;
         }
         item bootBoundary : PlatformBootIntegrity::GuestBootBoundary {
             ref part :>> PlatformBootIntegrity::GuestBootBoundary::execution =
@@ -58,7 +58,7 @@ package BootstrapProductArchitecture {
             variant part expandedRoot : BootstrapExpandedLvmRoot;
         }
         connection <'HL-BOOT1-MGMT-CONNECTION'> 'Typed management attachment'
-            connect nic.attachment to managementNetwork.guests;
+            connect nic.attachment to managementNetwork.admin;
         doc /* Tier 0 manually full-clones a tested Linux template. No linked base-disk or
             Terraform ownership is introduced. Actual host, image version, datastore, guest
             identity and accepted network parameters remain operator inputs. */
@@ -105,7 +105,7 @@ package BootstrapProductArchitecture {
                     expanded LVM root path, a second disk is needed only for the selected volume
                     group extension. This attachment is independent of the template disk clone. */
             }
-            ref part :>> ManualBootstrapVm::managementNetwork = PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Host management';
+            ref part :>> ManualBootstrapVm::managementNetwork = PlatformNetworkArchitecture::'Platform network plan'.'Control'.'VM administration';
             ref part separateWorkspace[0..1] : BootstrapSeparateFilesystem subsets ManualBootstrapVm::workspaceLayout {
                 ref part :>> BootstrapSeparateFilesystem::disk = 'scsi1 · workspace, state and artifacts';
                 ref item :>> BootstrapWorkspaceLayout::workspace =
@@ -121,8 +121,8 @@ package BootstrapProductArchitecture {
         ref part <'HL-BOOT1-EXISTING'> 'Approved existing Linux host'[0..1] : ApprovedExistingBootstrapHost subsets placement {
             ref part :>> BootstrapExecutionPlacement::executionRole = 'Bootstrap execution host realization'.executionRole;
         }
-        ref part <'HL-BOOT1-MGMT'> 'Host management · management' : GuestNetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Host management';
+        ref part <'HL-BOOT1-MGMT'> 'VM administration · admin' : GuestNetworkSegment =
+            PlatformNetworkArchitecture::'Platform network plan'.'Control'.'VM administration';
         ref part <'HL-BOOT1-STORAGE'> 'Qualified live VM storage' : GuestStorageProvider =
             HomelabLogicalArchitecture::context.homelab.'Shared platform'.'Guest storage';
         item <'HL-BOOT1-TEMPLATE'> 'Approved manual Linux template' : LinuxScsiTemplate {
@@ -133,7 +133,7 @@ package BootstrapProductArchitecture {
         item <'HL-BOOT1-PROVENANCE'> 'Versioned tool and image provenance'[0..*] : BootstrapInputProvenance;
 
         dependency <'HL-BOOT1-MGMT-ATTACHMENT'> 'Selected management attachment'
-            from 'boot-1 · manual full clone'::'Management NIC' to 'Host management · management';
+            from 'boot-1 · manual full clone'::'Management NIC' to 'VM administration · admin';
         dependency <'HL-BOOT1-FULL-CLONE'> 'Full-clone source'
             from 'boot-1 · manual full clone' to 'Approved manual Linux template';
         dependency <'HL-BOOT1-GUEST-BOOT'> 'Boots from the guest disk'

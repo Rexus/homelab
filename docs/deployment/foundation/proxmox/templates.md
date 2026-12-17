@@ -257,7 +257,7 @@ When a disposable VM performed preparation, run this example on **the receiving 
 or controller**, using its accepted SSH access to that preparation VM:
 
 ```bash
-read -r -p 'Preparation VM SSH destination (example automation@10.10.10.60): ' DEBIAN_PREP_SSH
+read -r -p 'Preparation VM SSH destination (example automation@10.10.14.80): ' DEBIAN_PREP_SSH
 read -r -e -p 'Absolute prepared file on that VM (example /srv/tier0/artifacts/debian-12/debian-12-generic-amd64-agent.qcow2): ' DEBIAN_PREPARED_IMAGE
 read -r -e -p 'New absolute local output file (example /srv/tier0/artifacts/debian-12-generic-amd64-agent.qcow2): ' DEBIAN_AGENT_LOCAL
 scp "$DEBIAN_PREP_SSH:$DEBIAN_PREPARED_IMAGE" "$DEBIAN_AGENT_LOCAL"
@@ -309,7 +309,7 @@ The following values are a starting profile; clones receive their actual sizing/
 | Disks: target | Approved Proxmox live storage; discard when supported; cache **None** for the clustered path | Same; leave IO thread off with the non-Single controller |
 | CPU | 2 cores initially; a common cluster CPU baseline, normally **x86-64-v3** on compatible hosts | Do not use `kvm64`; validate against the selected Talos release |
 | Memory | 2048 MiB template default; **Ballooning unchecked** for all server templates; size each clone for its actual role | Same; Talos does not support memory hotplug [2] |
-| Network | VirtIO NIC, `vmbr0` by default, NIC firewall enabled, MTU 1500; select the actual VLAN | Same; each clone receives its own static NoCloud IP |
+| Network | VirtIO NIC, **Bridge** `admin`, **VLAN Tag** blank, NIC firewall enabled, MTU 1500 | Same; each clone receives its own static NoCloud IP |
 | Confirm | Review imported disk/EFI storage; **do not start** | Same |
 
 Use a CPU model supported by **every eligible destination**, not `host` by default.
@@ -319,7 +319,7 @@ qualify live migration on mixed hardware.
 For IaC publication, set the shared template bridge/VLAN under `all:`; the publisher
 selects NIC and OS-specific controller defaults without per-image tuning. Optional
 overrides are listed in the [catalog reference](../../../operations/01-hosting/templates/template-lifecycle.md#catalog-fields-and-defaults).
-For an existing [SDN VNet](step-1c-sdn.md), set `bridge` to its ID and
+For the applied [SDN VNet](step-1c-sdn.md), set `bridge` to the ID (`admin`) and
 `vlan_id: null`. Activate the VNet with **Datacenter > SDN > Apply** before this GUI import;
 the authorized GUI operator uses existing administrative access. Grant the publisher's VNet
 permissions later during bootstrap API setup. The publisher attaches the template; it does not create zones,
@@ -348,7 +348,9 @@ with its own unused VMID. Do not boot/configure the reusable template.
 
 ## Step 8: Configure and qualify the clone
 
-On the **clone**, open **Cloud-Init > IP Config (net0)** and set its static IPv4/CIDR and gateway.
+On the **clone**, verify the intended VNet and blank VLAN tag under **Hardware**.
+Open **Cloud-Init > IP Config (net0)** and set a reserved static IPv4/CIDR and the
+gateway for that VNet. Check the effective resolver separately.
 For a Linux access test, add the approved test user's public key on this clone only.
 For Talos, leave **User, Password, SSH public keys, DNS and other fields at defaults**;
 regenerate the initialization image if edited. Its NoCloud drive supplies **networking only**. [4]

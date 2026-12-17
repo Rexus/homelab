@@ -35,9 +35,48 @@ class GuestIacBindingTests(unittest.TestCase):
     def runner_vars(self, address):
         return self.fixture("runner.yml", f"platform_host_ips:\n  iac-1: {address}\n")
 
-    def test_checked_in_starters_select_valid_disks_and_a_tagged_runner_bridge(self):
+    def test_checked_in_starters_select_valid_disks_and_vnets_with_explicit_addresses(self):
         BINDING.check("edge")
-        BINDING.check("infrastructure-runner")
+        for profile, vnet in (("infrastructure-runner", "admin"), ("cache", "edge"), ("intake", "build")):
+            with self.subTest(profile=profile):
+                for guest in BINDING.check(profile).values():
+                    self.assertEqual(guest["bridge"], vnet)
+                    self.assertIsNone(guest["vlan_id"])
+                    self.assertFalse(guest["sdn_lookup"])
+                    self.assertIsNotNone(guest["ipv4_gateway"])
+                    if profile == "infrastructure-runner":
+                        self.assertTrue(guest["ipv4_address"].startswith("10.10.14."))
+
+    def test_shared_tier_and_kubernetes_starters_use_prepared_vnets(self):
+        shared = BINDING.read_hcl(ROOT / "shared/config/platform.tfvars")["shared_network_zones"]
+        self.assertEqual(BINDING.prepared_vnet(shared["application"]), "app")
+        for tier, cluster, other in (
+            (0, "control", {"identity": "ident", "cryptography": "crypto"}),
+            (1, "app", {"observability": "obs"}),
+            (2, "lab", {}),
+        ):
+            terraform = ROOT / f"tier-{tier}/terraform"
+            zones = BINDING.read_hcl(terraform / "common.tfvars.example")["network_zones"]
+            for key, vnet in other.items():
+                with self.subTest(tier=tier, key=key):
+                    self.assertEqual(BINDING.prepared_vnet(zones[key]), vnet)
+                    BINDING.network_settings(zones[key])
+            nodes = BINDING.read_hcl(terraform / "deployments/kubernetes/terraform.tfvars.example")["nodes"]
+            with self.subTest(tier=tier, cluster=cluster):
+                self.assertEqual({BINDING.prepared_vnet(node) for node in nodes.values()}, {cluster})
+
+    def test_prepared_vnet_forbids_an_extra_tag_even_without_address_lookup(self):
+        with self.assertRaisesRegex(ValueError, "must omit the guest VLAN tag"):
+            BINDING.prepared_vnet({"bridge": "admin", "vlan_id": 14, "sdn_lookup": False})
+
+    def test_site_can_explicitly_choose_a_vlan_aware_bridge(self):
+        network = self.network_fixture(
+            'bridge = "vmbr0", vlan_id = 14, cidr_ipv4 = "192.0.2.0/24", gateway_ipv4 = "192.0.2.1"'
+        )
+        guests = BINDING.check("infrastructure-runner", network_inputs=network,
+                               group_vars=self.runner_vars("192.0.2.100"))
+        guest = guests["iac-1"]
+        self.assertEqual((guest["bridge"], guest["vlan_id"], guest["sdn_lookup"]), ("vmbr0", 14, False))
 
     @classmethod
     def generate(cls):
@@ -326,11 +365,26 @@ platform_hostname_suffix: test
             with self.assertRaisesRegex(ValueError, "Native guest network check failed"):
                 BINDING.assess_networks(selections)
             report = json.loads((Path(work) / "guest-networks.json").read_bytes())
-        for name in ("runnerNetworkKey", "hostManagementKey", "cacheNetworkKey", "externalEdgeKey",
-                     "intakeNetworkKey", "deliveryEdgeKey"):
+        for name in ("runnerNetworkKey", "vmAdministrationBinding", "cacheNetworkKey", "externalEdgeBinding",
+                     "intakeNetworkKey", "deliveryEdgeBinding"):
             self.assertIs(report["summary"]["nativeOutcomes"][name], False, name)
         for name in BINDING.cache_checks(BINDING.cache_selection()):
             self.assertIs(report["summary"]["nativeOutcomes"][name], True, name)
+
+    @unittest.skipUnless(all(os.environ.get(key) for key in
+                             ("SKYVIEW_BIN", "SKYVIEW_SYSML_HOME", "SKYVIEW_NATIVE_ADAPTER")),
+                         "Requires the pinned native evaluator")
+    def test_native_provider_rejects_a_different_vnet_with_the_correct_key(self):
+        keys = {"infrastructure-runner": "management", "cache": "external_edge", "intake": "delivery_edge"}
+        wrong = {"infrastructure-runner": "control", "cache": "build", "intake": "edge"}
+        with tempfile.TemporaryDirectory() as work, patch.object(sys, "path", [str(SCRIPT.parent), *sys.path]), \
+                patch.object(BINDING, "REPORTS", Path(work)):
+            with self.assertRaisesRegex(ValueError, "Native guest network check failed"):
+                BINDING.assess_networks(keys, reference_vnets=wrong)
+            report = json.loads((Path(work) / "guest-networks.json").read_bytes())
+        outcomes = report["summary"]["nativeOutcomes"]
+        self.assertEqual({name for name, result in outcomes.items() if not result},
+                         {"vmAdministrationBinding", "externalEdgeBinding", "deliveryEdgeBinding"})
 
     def test_prepared_vnet_looks_up_addresses_without_a_guest_tag(self):
         network = self.network_fixture('bridge = "testvnet", sdn_lookup = true')

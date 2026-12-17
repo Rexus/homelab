@@ -25,7 +25,7 @@ class ReceiverPreflight(TierRepositoryTestCase):
         valid.update(
             ansible_os_family='RedHat', ansible_distribution_major_version='10',
             syslog_ng_data_uuid='data-uuid', syslog_ng_effective_data_uuid='data-uuid',
-            syslog_ng_listen_address='10.10.10.30',
+            syslog_ng_listen_address='10.10.14.30',
             syslog_ng_tls_ca_src='/local/ca', syslog_ng_tls_cert_src='/local/cert', syslog_ng_tls_key_src='/local/key',
             syslog_ng_sources=[dict(name='pve01', address='10.10.10.11', tier=0, tls_dn='CN=pve01')],
             syslog_ng_root_facts=[dict(uuid='root-uuid', device='/dev/vda1')],

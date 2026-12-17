@@ -15,8 +15,8 @@ package PlatformGuestTemplates {
     private import HomelabChangeFunctionalArchitecture::RefuseChange;
     private import HomelabChangeFunctionalArchitecture::CandidateArtifact;
 
-    doc /* Tier 0 owns this reusable managed Linux profile. It is the common design behind
-        the two Software Intake selections. The catalog resolves the actual approved revision,
+    doc /* Tier 0 owns this reusable managed Linux profile for independent full clones.
+        The catalog resolves the actual approved revision,
         VMID and source node for each deployment. Different approved revisions can coexist.
         Other OS families and profiles require their own qualification. */
     item def <'HL-MANAGED-LINUX-TEMPLATE'> ManagedLinuxTemplate specializes LinuxScsiTemplate {
@@ -29,7 +29,12 @@ package PlatformGuestTemplates {
         }
         part <'HL-MANAGED-LINUX-SOURCE-DISK'> 'Template scsi0' : VirtualGuestDisk :>> LinuxScsiTemplate::sourceDisk;
         item <'HL-MANAGED-LINUX-DEFAULTS'> 'Initial NIC and CloudInit defaults' : LinuxCloneDeviceDefaults
-            :>> ApprovedLinuxGuestTemplate::deviceDefaults;
+            :>> ApprovedLinuxGuestTemplate::deviceDefaults {
+            ref part initialNetwork : PlatformProductArchitecture::ProxmoxSdnVNet =
+                PlatformProductArchitecture::'Aligned guest SDN'.Control.'VM administration VNet';
+            doc /* Tier 0 prepares the template NIC on admin. Each full clone selects
+                its own network independently before its first start. */
+        }
         dependency <'HL-MANAGED-LINUX-IMPORT'> 'Image import' from 'Template scsi0' to 'Approved boot image';
         doc /* The stopped source contains the approved OS and installed integration package.
             Verify image digest, required protected settings and device defaults. Exclude guest
@@ -89,8 +94,10 @@ package PlatformGuestTemplates {
         'Publish approved revision'.published;
     ref action <'HL-LINUX-SELECT'> 'Select for new VM' : TemplateGuestProvisioning =
         PlatformFunctionalArchitecture::provisionTemplateGuest;
-    ref part <'HL-LINUX-RETAIN'> 'Existing full clone' : ManagedLinuxGuest =
-        SoftwareIntakeProductArchitecture::referenceExample.'cache-1';
+    ref part <'HL-LINUX-RETAIN'> 'Existing full clone' : ManagedLinuxGuest {
+        doc /* Bind this role to the guest under review. Its own birth revision stays
+            available when Tier 0 publishes a successor for later guests. */
+    }
     ref item <'HL-LINUX-HISTORY'> 'Retained provenance' : TemplateRevision =
         'Existing full clone'.birthRevision;
     dependency <'HL-LINUX-TRIAL'> 'Exact inputs' from 'Qualify independent clone' to 'Applied template candidate';

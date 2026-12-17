@@ -76,26 +76,29 @@ def hcl_block(document, kind, *labels):
     return contents
 
 
-def native_network_checks(profile, key):
+def native_network_checks(profile, key, vnet=None):
     """Match the actual Terraform selector against the guest reference and owning provider."""
     if not isinstance(key, str) or not re.fullmatch(r"[a-zA-Z0-9_-]+", key):
         raise ValueError(f"Expected a literal network key for {profile}.")
     if profile == "infrastructure-runner":
         guest = ("HomelabDeliveryReferenceConfigurations::'Build execution boundaries'."
-                 "'iac-1 / trusted runner option'.'Host management network'")
-        provider = NETWORK_PLAN + "'Fabric'.'Host management'"
-        names = ("runnerNetworkKey", "hostManagementKey")
+                 "'iac-1 / trusted runner option'.'VM administration'")
+        provider = NETWORK_PLAN + "'Control'.'VM administration'"
+        names = ("runnerNetworkKey", "vmAdministrationBinding")
     elif profile == "cache":
         guest = "SoftwareIntakeProductArchitecture::referenceExample.'External edge'"
         provider = NETWORK_PLAN + "'Edge / DMZ'.'External edge'"
-        names = ("cacheNetworkKey", "externalEdgeKey")
+        names = ("cacheNetworkKey", "externalEdgeBinding")
     elif profile == "intake":
         guest = "SoftwareIntakeProductArchitecture::'Verified publication reference'.'intake-1'.'Delivery edge'"
         provider = NETWORK_PLAN + "'Edge / DMZ'.'Delivery edge'"
-        names = ("intakeNetworkKey", "deliveryEdgeKey")
+        names = ("intakeNetworkKey", "deliveryEdgeBinding")
     else:
         raise ValueError(f"No native network binding for {profile}.")
-    return {name: f"{owner}.inputKey == {json.dumps(key)}" for name, owner in zip(names, (guest, provider))}
+    checks = {name: f"{owner}.inputKey == {json.dumps(key)}" for name, owner in zip(names, (guest, provider))}
+    if vnet is not None:
+        checks[names[1]] += f" and {provider}.vnetName == {json.dumps(vnet)}"
+    return checks
 
 
 def cache_checks(selection):
@@ -109,12 +112,13 @@ def cache_checks(selection):
     return checks
 
 
-def assess_networks(selections, cache=None):
+def assess_networks(selections, cache=None, *, reference_vnets=None):
     from selected_configurations import assess_selected
 
     checks = {}
     for profile, key in selections.items():
-        checks.update(native_network_checks(profile, key))
+        vnet = reference_vnets[profile] if reference_vnets is not None else None
+        checks.update(native_network_checks(profile, key, vnet))
     if "cache" in selections:
         checks.update(cache_checks(cache or cache_selection()))
     profile = next(iter(selections)) if len(selections) == 1 else None
@@ -175,6 +179,14 @@ def vm_name(name, setup):
     return f"{prefix}-{name}" if prefix else name
 
 
+def prepared_vnet(entry):
+    if entry.get("vlan_id") is not None:
+        raise ValueError("A prepared SDN VNet attachment must omit the guest VLAN tag.")
+    if not re.fullmatch(r"[A-Za-z][A-Za-z0-9]{1,7}", entry["bridge"]):
+        raise ValueError("Select a prepared SDN VNet ID.")
+    return entry["bridge"]
+
+
 def network_settings(entry):
     bridge, vlan = entry["bridge"], entry.get("vlan_id")
     lookup = entry.get("sdn_lookup", False)
@@ -183,12 +195,9 @@ def network_settings(entry):
     if vlan is not None and (type(vlan) is not int or not 1 <= vlan <= 4094):
         raise ValueError("A guest VLAN tag must be an integer from 1 through 4094.")
     if lookup:
-        if vlan is not None:
-            raise ValueError("An SDN lookup attachment must omit the guest VLAN tag.")
+        prepared_vnet(entry)
         if any(entry.get(field) is not None for field in ("cidr_ipv4", "gateway_ipv4")):
             raise ValueError("An SDN lookup must omit the explicit subnet and gateway.")
-        if not re.fullmatch(r"[A-Za-z][A-Za-z0-9]{1,7}", bridge):
-            raise ValueError("Select a prepared SDN VNet ID.")
         return None, None
     network = IPv4Network(entry["cidr_ipv4"])
     gateway = IPv4Address(str(entry["gateway_ipv4"])) if entry.get("gateway_ipv4") else None
@@ -394,6 +403,11 @@ def check(profile="edge", starter=None, network_inputs=None, group_vars=None, in
                              hcl_block(declarations, "variable", "default_linux_vm_template_id")["default"])
     key, entry = select_network(profile, members, variables, declarations)
     network, gateway = network_settings(entry)
+    # Only public starters select this product's VNet IDs. Site inputs can use a
+    # different VNet or a direct bridge, checked against their own plan and inventory.
+    reference_vnets = None
+    if not initialized and starter is None and network_inputs is None and shared_inputs is None:
+        reference_vnets = {profile: prepared_vnet(entry)}
     ansible = tier / "ansible"
     hosts = inventory or ansible / "inventory" / ("hosts.yml" + suffix)
     tree = yaml.safe_load(hosts.read_text(encoding="utf-8-sig"))["all"]
@@ -442,7 +456,7 @@ def check(profile="edge", starter=None, network_inputs=None, group_vars=None, in
         elif network is not None and not initialized:
             print(f"{name}: Ansible target {guest}, expected guest address {address}, gateway {gateway}.")
     if native:
-        assess_networks({profile: key}, cache)
+        assess_networks({profile: key}, cache, reference_vnets=reference_vnets)
     if cache:
         if any(guest["template_vm_id"] is None for guest in result.values()):
             print("Full-clone wiring checked. Template selection deferred to initialized inputs.")
@@ -466,7 +480,7 @@ def main():
     parser.add_argument("--initialized", action="store_true",
                         help="Read initialized base inputs only. Environment and command-line overlays are excluded.")
     parser.add_argument("--native", action="store_true",
-                        help="Evaluate guest and provider network keys and cache VM eligibility in SysML.")
+                        help="Evaluate network keys, starter VNet selections and cache VM eligibility in SysML.")
     add_cache_arguments(parser)
     args = parser.parse_args()
     if args.native and args.profile == "edge":
@@ -480,13 +494,15 @@ def main():
         if args.profile == "all":
             if any(value for name, value in vars(args).items() if name not in ("profile", "native")):
                 parser.error("Use a single profile for input overrides.")
-            selections = {}
+            selections, vnets = {}, {}
             for profile in TIERS:
                 result = check(profile)
                 if result:
-                    selections[profile] = next(iter(result.values()))["network_zone_key"]
+                    guest = next(iter(result.values()))
+                    selections[profile] = guest["network_zone_key"]
+                    vnets[profile] = guest["bridge"]
             if args.native:
-                assess_networks(selections)
+                assess_networks(selections, reference_vnets=vnets)
         else:
             check(**vars(args))
     except Exception as error:

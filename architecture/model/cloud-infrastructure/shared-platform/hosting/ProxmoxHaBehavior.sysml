@@ -169,11 +169,11 @@ package ProxmoxHaBehavior {
             assumes independently qualified mobile disk backing. It does not configure or
             establish actual site placements, storage, HA enrollment or readiness. */
         ref part <'HL-HA-DIRECTORY-INITIAL-HOST-A'> 'pve01 · initial host'
-            : ProxmoxHostRuntime = PlatformProductArchitecture::virtualization.hostA;
+            : ProxmoxHostRuntime = PlatformProductArchitecture::virtualization.pve01;
         ref part <'HL-HA-DIRECTORY-INITIAL-HOST-B'> 'pve02 · initial host'
-            : ProxmoxHostRuntime = PlatformProductArchitecture::virtualization.hostB;
+            : ProxmoxHostRuntime = PlatformProductArchitecture::virtualization.pve02;
         ref part <'HL-HA-DIRECTORY-INITIAL-HOST-C'> 'pve03 · recovery capacity'
-            : ProxmoxHostRuntime = PlatformProductArchitecture::virtualization.hostC;
+            : ProxmoxHostRuntime = PlatformProductArchitecture::virtualization.pve03;
         ref part <'HL-HA-DIRECTORY-INITIAL-IDM-1'> 'idm-1 · running'
             : FreeIpaMember = IdentityProductArchitecture::'Identity deployment reference'.'idm-1 · FreeIPA primary';
         ref part <'HL-HA-DIRECTORY-INITIAL-IDM-2'> 'idm-2 · running'
@@ -204,11 +204,11 @@ package ProxmoxHaBehavior {
             disk starter does not establish that premise. Directory recovery, replication and
             client acceptance remain separate checks after restart. */
         ref part <'HL-HA-DIRECTORY-HOST-A'> 'pve01 · unavailable and fenced'
-            : ProxmoxHostRuntime = PlatformProductArchitecture::virtualization.hostA;
+            : ProxmoxHostRuntime = PlatformProductArchitecture::virtualization.pve01;
         ref part <'HL-HA-DIRECTORY-HOST-B'> 'pve02 · survivor'
-            : ProxmoxHostRuntime = PlatformProductArchitecture::virtualization.hostB;
+            : ProxmoxHostRuntime = PlatformProductArchitecture::virtualization.pve02;
         ref part <'HL-HA-DIRECTORY-HOST-C'> 'pve03 · eligible target'
-            : ProxmoxHostRuntime = PlatformProductArchitecture::virtualization.hostC;
+            : ProxmoxHostRuntime = PlatformProductArchitecture::virtualization.pve03;
         ref part <'HL-HA-DIRECTORY-IDM-1'> 'Original idm-1 · restarted'
             : FreeIpaMember = IdentityProductArchitecture::'Identity deployment reference'.'idm-1 · FreeIPA primary';
         ref part <'HL-HA-DIRECTORY-IDM-2'> 'Original idm-2 · continues running'

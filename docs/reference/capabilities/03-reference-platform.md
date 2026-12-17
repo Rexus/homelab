@@ -56,7 +56,7 @@ Follow the Tier 0 placements through their focused views.
 - The [protected infrastructure runner](../../../architecture/generated/software-delivery/ProtectedInfrastructureRunner.svg),
   [protected logging receiver](../../../architecture/generated/trust-and-evidence/ProtectedLoggingReceiverRealization.svg)
   and [independent monitor](../../../architecture/generated/trust-and-evidence/IndependentMonitoringPlacement.svg)
-  have separate reference guests on `management`.
+  have separate guests on `management`, the `admin` VNet in Control.
 
 ## Table of contents
 

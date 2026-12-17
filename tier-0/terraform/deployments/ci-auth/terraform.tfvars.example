@@ -11,6 +11,6 @@ projects = {
     namespace_id = "REPLACE_WITH_NUMERIC_NAMESPACE_ID"
     branch       = "main"
     secret_path  = "kv/data/ci/tier0"
-    runner_cidrs = ["10.10.10.50/32"]
+    runner_cidrs = ["10.10.14.50/32"]
   }
 }

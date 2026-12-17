@@ -16,7 +16,7 @@ Both receivers use the same [receiver recipe](../../../tier-0/ansible/playbooks/
 `logs` still resolves to `log-1`. The dashed alternate path requires a routing integration;
 adding `log-2` does not install sender failover, a shared VIP or the stronger durable-handoff contract.
 Host A/B remain explicit because this view compares independently placed receivers and their local disks.
-Both guest interfaces use `management`; distinct host placement must be selected and verified.
+Both guest interfaces use `management` on the `admin` VNet. Select and verify distinct hosts.
 
 **Working repository:** `<prefix>-tier-0` (source: `tier-0/`).
 **Branch from:** [Step 6](README.md#step-6-select-receiver-topology), when the required failure contract exceeds a single collector.

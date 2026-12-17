@@ -56,7 +56,7 @@ Retain one values/resource owner when transferring a release to a delivery contr
 
 | Stage | Capability | Repository support |
 | --- | --- | --- |
-| Foundation | Proxmox, physical network, optional HA/SDN, firewall | Operator procedures; no complete host/network installer. Selected existing-guest HA resources and affinity rules have a [Tier 0 Ansible recipe](../operations/01-hosting/proxmox-ha.md); cluster membership, storage and fencing remain prerequisites |
+| Foundation | Proxmox, physical network, guest SDN, optional HA, firewall | Operator procedures; no complete host/network installer. Selected existing-guest HA resources and affinity rules have a [Tier 0 Ansible recipe](../operations/01-hosting/proxmox-ha.md); cluster membership, storage and fencing remain prerequisites |
 | Foundation | Approved VM templates | Tier 0 publication root and local/CD commands; shared consumer references |
 | 1 option 8b; reused later | Linux host controls | Shared native SSH/chrony/firewalld/audit role with tier-local guarded recipes and site-owned allowlists after the target service VMs exist; no universal egress or appliance installer |
 | Foundation | Storage interfaces | Commissioned NAS/file storage and existing S3-compatible endpoints where required by consumers; qualification and handoff contracts only. No storage gateway/NAS/RGW installer or inferred HA/WORM |

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1510 768" role="img" aria-labelledby="title" data-view-id="observability-dedicated-vm-initial-placement">
 <title id="title">Observability | Dedicated VM initial placement</title>
-<metadata>renderer=skyview-svg-12; source-sha256=1eec464d413de5a63f52a7e74e37c4db992d6dc20b9173343dca5aba6b5be25e; view-sha256=7cd85b224cbb38987012bd418a4e19f04d8c0abeb7559dfd5ef76c3222ddc7ac</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=6bbcd05b53c8a39bead91e2f9134a4088c05eb4fab0b8606e5c940ba2d8b1455; view-sha256=7cd85b224cbb38987012bd418a4e19f04d8c0abeb7559dfd5ef76c3222ddc7ac</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

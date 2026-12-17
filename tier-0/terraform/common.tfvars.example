@@ -16,11 +16,12 @@
 # Optional SDN lookup: keep bridge, set sdn_lookup = true, and omit VLAN/CIDR/gateway fields.
 # Contract: docs/reference/network-inputs.md#sdn-subnet-lookup
 network_zones = {
+  # Guest administration only. Host management stays on the separate fabric.
   management = {
-    bridge       = "vmbr0"
-    vlan_id      = 10
-    cidr_ipv4    = "10.10.10.0/24"
-    gateway_ipv4 = "10.10.10.1"
+    bridge       = "admin"
+    vlan_id      = null
+    cidr_ipv4    = "10.10.14.0/24"
+    gateway_ipv4 = "10.10.14.1"
   }
   identity = {
     bridge       = "ident"

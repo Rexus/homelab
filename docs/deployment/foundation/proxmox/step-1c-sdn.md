@@ -10,9 +10,9 @@ policy and host-management/storage fabrics retain their existing owners. No gues
 Consuming tiers own their guest-network inputs.
 
 **Branch from:** [Step 1](../README.md#step-1-prepare-hosts-and-networks), before attaching guests.
-**Change:** use VLAN-backed SDN VNets instead of direct bridge/VLAN guest attachments.
+**Change:** present guest VLANs as VNets on both the single-host and cluster paths.
 **Return:** [host options](README.md#step-5-select-optional-branches-before-adding-guests)
-after activation; finish the selected host options and storage/firewall checks before the first template.
+after activation. Complete storage and firewall checks before the first template.
 API authorization and local inputs follow during [Foundation Step 3](../README.md#step-3-prepare-the-bootstrap-execution-host),
 before template IaC and Foundation completion.
 **Design:** [network placement](../../../reference/capabilities/05-networking/README.md).
@@ -30,9 +30,9 @@ before template IaC and Foundation completion.
 
 [![Two guest NIC attachment choices and the Proxmox-owned SDN VNet](../../../../architecture/generated/platform/ProxmoxGuestAttachmentVariants.svg)](../../../../architecture/generated/platform/ProxmoxGuestAttachmentVariants.svg)
 
-**Design view:** *The upper section compares guest tagging on a VLAN-aware bridge with a prepared
-VNet that owns its tagging. Below, three Proxmox zones own the optional VNets. Each points to
-one shared network. Terraform selects the actual bridge or VNet ID, guest tag and addressing.*
+**Design view:** *The reference uses the prepared VNet path. Three Proxmox SDN zones
+own VNets that present the shared networks. A VNet supplies the tag, so the NIC selects
+only its ID. Direct tagging on a VLAN-aware bridge remains an explicit IaC override.*
 In SkyView, open [PlatformProductArchitecture.sysml](../../../../architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml)
 and select **Shared Platform | Tagged bridge and SDN VNet**.
 
@@ -43,14 +43,15 @@ The example uses a UniFi gateway for routing, DHCP and DNS, and a VLAN-aware `vm
 trunk on each eligible Proxmox node. SDN creates guest attachments; it does not
 create the gateway's networks or firewall rules. [1]
 
-Keep host-management, Corosync and Ceph transport outside this guest SDN setup.
+Keep host management, Corosync and Ceph transport outside this guest SDN setup.
+Manually prepare the separate `vmbr1` storage path for the two-bridge design.
 Test on a non-critical guest VLAN before changing existing attachments. For HA,
 the bridge, trunks and VNets must work on
 [every eligible destination](step-1b-cluster-ha.md#make-guests-movable).
 
 Record selected IDs and VLAN conventions under **Networks and VLANs** in the
-architecture repository's `platform-standards.md`. This worksheet is project-owned;
-existing projects update it manually. The values below are reference choices.
+architecture repository's `platform-standards.md`. Before bootstrap generates that
+worksheet, use the protected record from [host setup](README.md#step-1-record-host-values).
 
 ## Step 1: Create the VLAN zones
 
@@ -108,8 +109,9 @@ be blocked. Restart affected guests for the setting to take effect. [1]
 Use the [zone/VNet network plan](../../../conventions/network-plan.md#network-allocations)
 for the per-zone **VLAN ID, Name, Alias, Subnet and Gateway** values. Its
 [deployment mapping](../../../conventions/network-plan.md#deployment-mapping) identifies
-which current inputs use SDN and which still use direct bridge/VLAN attachments.
-Create only the selected networks; optional reference entries are not existing deployments. [4]
+the VNet required for each guest. Prepare `admin` in `control` on VLAN 14 for
+the first template and `boot-1`. Add the other selected VNets before their first
+template or guest uses them. [4]
 
 Fabric groups hardware/host networks on UniFi. Host management,
 Corosync and Ceph interfaces stay on the underlay and need no guest SDN zones.
@@ -121,7 +123,7 @@ VLAN 10 stays on its existing underlay attachment.
 Gateway rules govern routed traffic between VLANs. Peer traffic within one VNet
 needs its own approved guest-firewall or isolation policy.
 
-Choose **2a or 2b**, then continue at **Step 3**:
+Use **2a** for the supplied examples or **2b** for optional subnet discovery. Continue at **Step 3**.
 
 ### 2a: Keep subnet values in IaC
 
@@ -211,11 +213,11 @@ tier-local. Kubernetes roots use their own machine attachment inputs in
 `terraform/deployments/kubernetes/`; they do not load Linux `common.tfvars`.
 Use the selected VNet as `bridge` and omit/null the guest's `vlan_id` in either path.
 
-For templates, edit the existing `all:` section in **Tier 0's `templates/proxmox.yml`**;
-preserve its other fields. For example, a selected `ident` VNet attachment is:
+For templates, check the existing `all:` section in **Tier 0's `templates/proxmox.yml`**.
+The first template and the managed examples use the VM administration VNet.
 
 ```yaml
-bridge: ident
+bridge: admin
 vlan_id: null
 ```
 
@@ -255,10 +257,10 @@ so the selected resolver can resolve that domain as well.
 
 After **Datacenter > SDN > Apply** succeeds and the VNet checks pass, return to
 [host options](README.md#step-5-select-optional-branches-before-adding-guests), then storage/firewall acceptance.
-Complete Step 4 above after bootstrap API setup; return directly to Foundation catalog editing afterward.
-If templates are
-already managed, return directly to [Foundation Step 4](../README.md#step-4-publish-and-test-vm-templates)
-to review their attachment change. Changing SDN configuration alone does not update guest NICs.
+Complete Step 4 above after bootstrap API setup, then continue at
+[Foundation Step 4](../README.md#step-4-publish-and-test-vm-templates).
+For existing installations, [plan the cutover](../../../conventions/network-plan.md#separate-host-and-vm-administration)
+before changing guest or template inputs. SDN activation leaves existing guest NICs unchanged.
 
 ## References
 

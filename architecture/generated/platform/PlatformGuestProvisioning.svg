@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1394 1046" role="img" aria-labelledby="title" data-view-id="platform-guest-provisioning">
 <title id="title">Shared Platform | Guest provisioning and acceptance</title>
-<metadata>renderer=skyview-svg-12; source-sha256=eebd416438a52690bce3cd03bbe9c65bf34c474a145b29843aaa97446379865d; view-sha256=bc68ab9d773bd4475ffddfb1807746082d22fcec5d405ca3a93ef8a4528a828c</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=2cd0ad9a1c535e7c906ddf8b8e568ab948be17041deec8c515f12728d830ddd4; view-sha256=bc68ab9d773bd4475ffddfb1807746082d22fcec5d405ca3a93ef8a4528a828c</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MODEL_ROOT = ROOT / "architecture/model"
 HERE = Path(__file__).resolve().parent
 CONFIGURATION = "ThreeHostBaseline::configuration"
+MAINTENANCE = "FourHostMaintenance::configuration"
 SYSTEM = "HomelabLogicalArchitecture::context::homelab"
 CACHE_REFERENCE = "SoftwareIntakeProductArchitecture::referenceExample"
 CACHE_COUNT = "SoftwareIntakeProductArchitecture::CacheService::memberCount"
@@ -81,7 +82,12 @@ def queries(configuration=CONFIGURATION, placements=True):
     values = {field: configuration + "::" + field.replace(".", "::") for field in fields}
     collections = {}
     if placements:
+        values["maintenance.hostCount"] = MAINTENANCE + "::hostCount"
         collections = {
+            "maintenancePhysical": {"owner": "FourHostMaintenance::servers", "feature": "hosts",
+                                    "sharedDefinition": "PlatformLogicalArchitecture::ServerEquipment"},
+            "maintenanceRuntime": {"owner": "FourHostMaintenance::runtimes", "feature": "hosts",
+                                   "sharedDefinition": "PlatformProductArchitecture::ProxmoxHostRuntime"},
             "physical": {"owner": SYSTEM + "::Hardware::'Physical servers'", "feature": "hosts"},
             "runtime": {"owner": "PlatformProductArchitecture::virtualization", "feature": "hosts"},
             "storage": {"owner": "PlatformProductArchitecture::replicatedBlock", "feature": "storageHosts",
@@ -146,6 +152,9 @@ def obligations(inspection=None, configuration=CONFIGURATION):
     pending = []
     if configuration == CONFIGURATION:
         result["hostHaPopulation"] = f"HomelabRecoveryRequirements::HighAvailabilityPopulation({configuration}.hostCount)"
+        result["maintenanceHostPopulation"] = (
+            f"PlatformConfiguration::PlatformCounts({MAINTENANCE}.hostCount, {MAINTENANCE}.oneHostFailureBudget) and "
+            f"HomelabRecoveryRequirements::HostMaintenancePopulation({MAINTENANCE}.hostCount)")
         result["cacheDeployment"] = (
             f"{CACHE_REFERENCE}.requireVmRedundancy and "
             f"HomelabRecoveryRequirements::VmDeploymentAllowed({CACHE_REFERENCE}.memberCount, "
@@ -245,6 +254,11 @@ def check_cache_bindings(bindings, keyed):
     """Follow the selected deployment's guest network bindings."""
     for member, name in keyed.items():
         slot = member.removeprefix("HL-PRODUCT-CACHE-")
+        # The overview and shared guest detail must identify the same NIC connection.
+        overview = (f"HL-CACHE-{slot}-EDGE-ATTACHMENT",)
+        attachments = [path(binding["target"]) for binding in bindings if path(binding["source"]) == overview]
+        require(attachments == [(member, "HL-CACHE-SDN-LINK")],
+                "Missing, duplicate or wrong cache SDN attachment for " + name)
         expected = {
             ("HL-CACHE-HOST-IP",): ("HL-CACHE-EXTERNAL-EDGE", "HL-CACHE-IP-" + slot),
             ("HL-CACHE-KEEPALIVED", "SoftwareIntakeProductArchitecture::KeepalivedProcess::advertisedEndpoint"):
@@ -289,6 +303,8 @@ def placement_consistency(inspection):
             and mode["values"][0] is True,
             "Every selected template-derived Linux guest must inherit the full-clone selection")
     count_features = {"physical": "ServerEquipmentGroup::hostCount", "runtime": "ProxmoxVirtualization::hostCount",
+                      "maintenancePhysical": "ServerEquipmentGroup::hostCount",
+                      "maintenanceRuntime": "ProxmoxVirtualization::hostCount",
                       "cache": "CacheService::memberCount",
                       "storage": "CephReplicatedBlockService::storageHostCount", "monitors": "CephReplicatedBlockService::monitorCount",
                       **{role: "KubernetesService::controlPlaneMemberCount" for role in ("lab", "services", "control")}}
@@ -320,6 +336,18 @@ def placement_consistency(inspection):
     runtime = {member: destination(member, "runtime", "physical")
                for member in members["runtime"]}
     require(len(set(runtime.values())) == len(physical), "Runtime allocations are not one per physical host")
+    maintenance_count = parameter(inspection, "maintenance.hostCount")
+    require(len(members["maintenancePhysical"]) == len(members["maintenanceRuntime"]) == maintenance_count,
+            "Maintenance membership/count mismatch")
+    for owner, type_name in (("HL-MAINT-SERVERS", "PlatformLogicalArchitecture::ServerEquipmentGroup"),
+                             ("HL-MAINT-RUNTIMES", "PlatformProductArchitecture::ProxmoxVirtualization")):
+        targets = [path(b["target"]) for b in inspection["bindings"]
+                   if path(b["source"]) == (owner, type_name + "::configuration")]
+        require(targets == [("HL-MAINT-CONFIG",)], "Missing/ambiguous maintenance configuration binding: " + owner)
+    maintenance = {member: destination(member, "maintenanceRuntime", "maintenancePhysical")
+                   for member in members["maintenanceRuntime"]}
+    require(set(maintenance.values()) == set(members["maintenancePhysical"]),
+            "Maintenance runtimes must occupy distinct physical hosts")
     cache_hosts = {key: runtime[destination(member, "cache", "runtime")] for key, member in keyed.items()}
     require(len(set(cache_hosts.values())) == len(cache_hosts),
             "Cache members share a physical host in the selected initial placement")
@@ -363,10 +391,13 @@ def placement_consistency(inspection):
             mapping[member] = member_hosts[target[-1]["name"]]
         require(len(set(mapping.values())) == len(mapping), "Selected stateful members share a physical host: " + role)
         stateful[role] = len(mapping)
-    return {"status": "passed", "scope": "ThreeHostBaseline allocations, cache membership and initial host separation, manual and managed Linux reuse",
+    return {"status": "passed", "scope": "ThreeHostBaseline allocations, cache membership and initial host separation, manual and managed Linux reuse, FourHostMaintenance host allocations",
+            "maintenanceRuntimePhysicalHosts": maintenance,
+            "maintenanceAdmission": "not assessed",
             "manualLinuxClone": inspection["manualClone"],
             "serviceCloneExamples": inspection["serviceClones"],
             "managedLinuxReuse": inspection["guestProfile"],
+            "runtimePhysicalHosts": runtime,
             "cacheMemberIds": sorted(cache_ids),
             "cacheInitialPhysicalHosts": cache_hosts,
             "platformGroupReferences": group_ids,

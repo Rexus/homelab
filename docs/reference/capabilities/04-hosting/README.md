@@ -86,8 +86,11 @@ loss, the owner checks the surviving service while the operator restores protect
 In SkyView, open [PlatformUseCases.sysml](../../../../architecture/model/cloud-infrastructure/shared-platform/PlatformUseCases.sysml)
 and select **Shared Platform | Use cases**.
 
-The [cache pair and publication worker](02-provisioning.md#guest-provisioning-examples)
-use the same provisioning behavior. Only the pair needs host separation in this example.
+The same provisioning behavior serves standalone guests and members of protected groups.
+Tier 0 enforces separation within each group. See how
+[three independent VM pairs share three hosts](05-availability.md#balance-independent-vm-pairs).
+For [planned maintenance with HA](05-availability.md#planned-host-maintenance), start with
+at least four eligible hosts so three remain while one is offline.
 After a failure, record [service return and restored protection](../../../operations/06-resilience/recovery/README.md#plan-for-every-failure)
 against their separate deadlines.
 
@@ -197,8 +200,9 @@ needed for that decision.
 In SkyView, open [PlatformFunctionalArchitecture.sysml](../../../../architecture/model/cloud-infrastructure/shared-platform/PlatformFunctionalArchitecture.sysml)
 and select **Shared Platform | Protected capacity lifecycle**.
 
-The cache pair can continue serving clients through one surviving VM while it has no
-further VM loss margin. The single publication worker has no peer to take over. Assess
+A protected pair can lose one VM and still serve if the surviving member meets the
+service criteria. It has no further VM loss margin. A standalone guest has no peer to
+take over. Assess
 [what protection remains](../../../operations/06-resilience/README.md#remaining-protection)
 for each affected service. After repair, recheck the selected capacity and the owner's
 service criteria before restoring the original protection claim.

@@ -44,7 +44,7 @@ restriction, not a zone's architectural colour or permission for its whole subne
 | --- | --- |
 | Green — Routine | Normal published-service or approved proxy paths; allow only their named endpoints/listeners |
 | Amber — Selective | Peer, monitoring or operational paths; allow only the specific participating systems |
-| Red — Restricted | Privileged boundaries or the temporary log-intake exception; tightly scoped allows only |
+| Red — Restricted | Privileged boundaries or protected log intake; tightly scoped allows only |
 
 
 <a id="reference-connected-zone-matrix"></a>
@@ -54,10 +54,10 @@ restriction, not a zone's architectural colour or permission for its whole subne
 block-beta
   columns 5
   Direction["Source ↓<br/>Destination →"] Ddmz["DMZ"] Dservices["Services"] Dcontrol["Control"] Dfabric["Fabric<br/>management"]
-  Sdmz["DMZ"] DD["Selective<br/>PEERS · EGRESS<br/>SERVICE"] DS["Routine<br/>INGRESS<br/>SERVICE"] DC["Restricted<br/>SERVICE<br/>ARCHIVE"] DF["Restricted<br/>LOG-IN†"]
-  Sservices["Services"] SD["Routine<br/>EGRESS"] SS["Selective<br/>PEERS · SERVICE<br/>MONITOR"] SC["Restricted<br/>SERVICE<br/>ARCHIVE"] SF["Restricted<br/>LOG-IN†"]
-  Scontrol["Control"] CD["Selective<br/>ADMIN · MONITOR<br/>EGRESS"] CS["Selective<br/>ADMIN · MONITOR<br/>SERVICE"] CC["Selective<br/>PEERS · ADMIN<br/>SERVICE<br/>ARCHIVE"] CF["Restricted<br/>ADMIN · MONITOR<br/>SERVICE"]
-  Sfabric["Fabric<br/>management"] FD["Routine<br/>EGRESS"] FS["Selective<br/>SERVICE"] FC["Restricted<br/>SERVICE<br/>ARCHIVE"] FF["Restricted<br/>PEERS · ADMIN<br/>SERVICE"]
+  Sdmz["DMZ"] DD["Selective<br/>PEERS · EGRESS<br/>SERVICE"] DS["Routine<br/>INGRESS<br/>SERVICE"] DC["Restricted<br/>SERVICE · LOG-IN†<br/>ARCHIVE"] DF["Restricted<br/>Deny"]
+  Sservices["Services"] SD["Routine<br/>EGRESS"] SS["Selective<br/>PEERS · SERVICE<br/>MONITOR"] SC["Restricted<br/>SERVICE · LOG-IN†<br/>ARCHIVE"] SF["Restricted<br/>Deny"]
+  Scontrol["Control"] CD["Selective<br/>ADMIN · MONITOR<br/>EGRESS"] CS["Selective<br/>ADMIN · MONITOR<br/>SERVICE"] CC["Selective<br/>PEERS · ADMIN<br/>SERVICE · LOG-IN†<br/>ARCHIVE"] CF["Restricted<br/>ADMIN · MONITOR<br/>SERVICE"]
+  Sfabric["Fabric<br/>management"] FD["Routine<br/>EGRESS"] FS["Selective<br/>SERVICE"] FC["Restricted<br/>SERVICE · LOG-IN†<br/>ARCHIVE"] FF["Restricted<br/>PEERS · ADMIN<br/>SERVICE"]
   classDef default fill:#f8fafc,stroke:#64748b,color:#1f2937
   classDef boundary fill:#eef2f6,stroke:#64748b,color:#1f2937
   classDef control fill:#e2f3ed,stroke:#397366,color:#173f36
@@ -89,10 +89,10 @@ needs a concrete consumer and listener. The published-request sequence in
 [Networking](README.md#service-reachability-and-publication) shows why replies
 belong to the accepted exchange rather than a blanket reverse-direction allow.
 
-† The current starter log receiver shares management VLAN 10. Permit only its
-authenticated intake listener from approved producers, not hardware access.
-The [dedicated VM-administration split](../../../conventions/network-plan.md#separate-host-and-vm-administration)
-places that receiver in Control when selected. Matrix membership does not perform the migration.
+† The protected log receiver uses [VM administration in Control](../../../conventions/network-plan.md#separate-host-and-vm-administration)
+(`admin`, VLAN 14). Scope log intake to approved producers and the authenticated listener.
+Host management stays on VLAN 10 in Fabric. A log submission needs no hardware access.
+For a site with an older attachment, keep the current destination until the reviewed cutover.
 
 For example, a proxy may reach its backend and designated DNS servers.
 It cannot administer the hypervisor. A workload may authenticate against an
@@ -127,7 +127,7 @@ does not require permission to initiate connections to every DMZ host.
 | `ARCHIVE` | backup/archive writes | named producers to a dedicated receiver; no storage administration or cluster fabric |
 | `MONITOR` | monitoring | named collectors to read-only exporters or health endpoints |
 | `PEERS` | same-zone dependencies | explicit dependencies or replication between selected hosts/subnets; no implicit peer trust |
-| `LOG-IN`† | current management-subnet log intake | approved producers to the protected receiver's authenticated listener; no hardware administration |
+| `LOG-IN`† | log intake on VM administration in Control | approved producers to the protected receiver's authenticated listener; no hardware administration |
 
 Control-zone membership is not an administrative credential. An ordinary
 workload or Tier 1 runner must not gain Tier 0 authority through an `ADMIN` rule.

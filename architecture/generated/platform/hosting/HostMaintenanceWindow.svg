@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1710 884" role="img" aria-labelledby="title" data-view-id="host-maintenance-window">
+<title id="title">Shared Platform | Maintain one host with HA</title>
+<metadata>renderer=skyview-svg-12; source-sha256=3b9a06a3582f7bc8cf9e84ae19985d95c5c018319c087283553e0925705ef8eb; view-sha256=4caf7896b4df545f58417b6615fd92d586182bc814e191fb16d1666e7801468a</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1710" height="884" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-model="HL-UC-HOST-MAINTENANCE" data-parent=""><title>HomelabSystemSpecification::maintainHost</title>
+<g transform="translate(30 34)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 322 166" width="322" height="166"><title>HomelabSystemSpecification::maintainHost</title><rect class="diagram-card-outline" x=".75" y=".75" width="320.5" height="164.5" rx="3" fill="#f3ecd9" stroke="#7d6b4b" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«use case»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">maintainHost</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::SystemUseCase</text></svg><svg width="322" height="166" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="90" font-size="16">Plan one authorized drain.</text><text class="diagram-presentation-label" x="16" y="114" font-size="16">Keep HA throughout the work.</text></svg></g></g>
+<g data-model="HL-REQ-HOST-MAINTENANCE" data-parent=""><title>HomelabRecoveryRequirements::hostMaintenance</title>
+<g transform="translate(465 34)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 322 166" width="322" height="166"><title>HomelabRecoveryRequirements::hostMaintenance</title><rect class="diagram-card-outline" x=".75" y=".75" width="320.5" height="164.5" rx="3" fill="#e8e4f3" stroke="#7a6089" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«requirement»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">hostMaintenance</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::ExtendedRequirement</text></svg><svg width="322" height="166" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="90" font-size="16">At least three eligible hosts</text><text class="diagram-presentation-label" x="16" y="114" font-size="16">must remain after the drain.</text></svg></g></g>
+<g data-model="HL-FN-HOST-MAINTENANCE" data-parent=""><title>PlatformFunctionalArchitecture::maintainHostCapacity</title>
+<g transform="translate(900 34)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 322 166" width="322" height="166"><title>PlatformFunctionalArchitecture::maintainHostCapacity</title><rect class="diagram-card-outline" x=".75" y=".75" width="320.5" height="164.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">maintainHostCapacity</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: MaintainHost</text></svg><svg width="322" height="166" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="90" font-size="16">On loss, suspend work.</text><text class="diagram-presentation-label" x="16" y="114" font-size="16">Recover the failed host first.</text><text class="diagram-presentation-label" x="16" y="138" font-size="16">Recheck HA and authority.</text></svg></g></g>
+<g data-model="HL-VC-HOST-MAINTENANCE" data-parent=""><title>HomelabRecoveryVerificationCases::assessHostMaintenance</title>
+<g transform="translate(1335 34)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 166" width="344" height="166"><title>HomelabRecoveryVerificationCases::assessHostMaintenance</title><rect class="diagram-card-outline" x=".75" y=".75" width="342.5" height="164.5" rx="3" fill="#edf0f3" stroke="#627885" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«verification»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">assessHostMaintenance</text></svg><svg width="344" height="166" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="90" font-size="16">Check quorum and service.</text><text class="diagram-presentation-label" x="16" y="114" font-size="16">Resume at 3 qualified hosts.</text><text class="diagram-presentation-label" x="16" y="138" font-size="16">Require 4 for the next drain.</text></svg></g></g>
+<g data-model="HL-MAINT-CONFIG" data-parent=""><title>FourHostMaintenance::configuration</title>
+<g transform="translate(30 310)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 542" width="310" height="542"><title>FourHostMaintenance::configuration</title><rect class="diagram-card-outline" x=".75" y=".75" width="308.5" height="540.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">configuration</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">PlatformConfiguration::PlatformConfiguration</text></svg><svg width="310" height="542" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="112" font-size="16">Interrupted window</text><text class="diagram-presentation-label" x="16" y="136" font-size="16">4 → 3 → 2 → 3 → 4</text><text class="diagram-presentation-label" x="16" y="184" font-size="16">Three hosts alone</text><text class="diagram-presentation-label" x="16" y="208" font-size="16">3 selected   →   2 eligible</text><text class="diagram-presentation-label" x="16" y="232" font-size="16">Defer the work.</text><text class="diagram-presentation-label" x="16" y="280" font-size="16">Larger pools</text><text class="diagram-presentation-label" x="16" y="304" font-size="16">Use the same minimum.</text><text class="diagram-presentation-label" x="16" y="328" font-size="16">Count existing hosts.</text><text class="diagram-presentation-label" x="16" y="376" font-size="16">Before each window</text><text class="diagram-presentation-label" x="16" y="400" font-size="16">Check actual votes, storage,</text><text class="diagram-presentation-label" x="16" y="424" font-size="16">network and VM placement.</text><text class="diagram-presentation-label" x="16" y="448" font-size="16">Stop if proof is missing.</text></svg></g></g>
+<g data-model="HL-MAINT-RUNTIMES" data-parent=""><title>FourHostMaintenance::runtimes</title>
+<g transform="translate(400 310)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 542" width="550" height="542"><title>FourHostMaintenance::runtimes</title><rect class="diagram-card-paper" x=".75" y=".75" width="548.5" height="540.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H545.5 A3 3 0 0 1 548.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="548.5" height="540.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">runtimes</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: PlatformProductArchitecture::ProxmoxVirtualization</text></svg><svg width="550" height="542" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="83" font-size="16">Any one node may be drained. Here the target is pve04.</text></svg></g></g>
+<g data-model="HL-MAINT-RUNTIME-01" data-parent="HL-MAINT-RUNTIMES"><title>FourHostMaintenance::runtimes::pve01</title>
+<g transform="translate(420 418)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 91" width="510" height="91"><title>FourHostMaintenance::runtimes::pve01</title><rect class="diagram-card-outline" x=".75" y=".75" width="508.5" height="89.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">pve01</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProxmoxHostRuntime</text></svg><svg width="510" height="91" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="76" font-size="16">Remain eligible</text></svg></g></g>
+<g data-model="HL-MAINT-RUNTIME-02" data-parent="HL-MAINT-RUNTIMES"><title>FourHostMaintenance::runtimes::pve02</title>
+<g transform="translate(420 524)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 91" width="510" height="91"><title>FourHostMaintenance::runtimes::pve02</title><rect class="diagram-card-outline" x=".75" y=".75" width="508.5" height="89.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">pve02</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProxmoxHostRuntime</text></svg><svg width="510" height="91" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="76" font-size="16">Remain eligible</text></svg></g></g>
+<g data-model="HL-MAINT-RUNTIME-03" data-parent="HL-MAINT-RUNTIMES"><title>FourHostMaintenance::runtimes::pve03</title>
+<g transform="translate(420 630)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 91" width="510" height="91"><title>FourHostMaintenance::runtimes::pve03</title><rect class="diagram-card-outline" x=".75" y=".75" width="508.5" height="89.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">pve03</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProxmoxHostRuntime</text></svg><svg width="510" height="91" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="76" font-size="16">Remain eligible</text></svg></g></g>
+<g data-model="HL-MAINT-RUNTIME-04" data-parent="HL-MAINT-RUNTIMES"><title>FourHostMaintenance::runtimes::pve04</title>
+<g transform="translate(420 736)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 91" width="510" height="91"><title>FourHostMaintenance::runtimes::pve04</title><rect class="diagram-card-outline" x=".75" y=".75" width="508.5" height="89.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">pve04</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProxmoxHostRuntime</text></svg><svg width="510" height="91" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="76" font-size="16">Drain for this window</text></svg></g></g>
+<g data-model="HL-MAINT-SERVERS" data-parent=""><title>FourHostMaintenance::servers</title>
+<g transform="translate(1129 310)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 542" width="550" height="542"><title>FourHostMaintenance::servers</title><rect class="diagram-card-paper" x=".75" y=".75" width="548.5" height="540.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H545.5 A3 3 0 0 1 548.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="548.5" height="540.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">servers</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: PlatformLogicalArchitecture::ServerEquipmentGroup</text></svg><svg width="550" height="542" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="83" font-size="16">Four independent hosts  ·  Verify the failure domains.</text></svg></g></g>
+<g data-model="HL-MAINT-SERVER-01" data-parent="HL-MAINT-SERVERS"><title>FourHostMaintenance::servers::server01</title>
+<g transform="translate(1149 418)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 91" width="510" height="91"><title>FourHostMaintenance::servers::server01</title><rect class="diagram-card-outline" x=".75" y=".75" width="508.5" height="89.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">server01</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ServerEquipment</text></svg></g></g>
+<g data-model="HL-MAINT-SERVER-02" data-parent="HL-MAINT-SERVERS"><title>FourHostMaintenance::servers::server02</title>
+<g transform="translate(1149 524)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 91" width="510" height="91"><title>FourHostMaintenance::servers::server02</title><rect class="diagram-card-outline" x=".75" y=".75" width="508.5" height="89.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">server02</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ServerEquipment</text></svg></g></g>
+<g data-model="HL-MAINT-SERVER-03" data-parent="HL-MAINT-SERVERS"><title>FourHostMaintenance::servers::server03</title>
+<g transform="translate(1149 630)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 91" width="510" height="91"><title>FourHostMaintenance::servers::server03</title><rect class="diagram-card-outline" x=".75" y=".75" width="508.5" height="89.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">server03</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ServerEquipment</text></svg></g></g>
+<g data-model="HL-MAINT-SERVER-04" data-parent="HL-MAINT-SERVERS"><title>FourHostMaintenance::servers::server04</title>
+<g transform="translate(1149 736)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 91" width="510" height="91"><title>FourHostMaintenance::servers::server04</title><rect class="diagram-card-outline" x=".75" y=".75" width="508.5" height="89.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">server04</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ServerEquipment</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-HOST-MAINTENANCE-ORIGIN" data-kind="dependency" data-from="HL-REQ-HOST-MAINTENANCE" data-to="HL-UC-HOST-MAINTENANCE"><title>HomelabRecoveryRequirements::HL-HOST-MAINTENANCE-ORIGIN</title><polyline class="relationship-line" points="465,118 352,118 "/>
+<text x="0" y="0" class="relationship-label">HL-HOST-MAINTENANCE-ORIGIN</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-FN-HOST-MAINTENANCE-RULE" data-kind="dependency" data-from="HL-FN-HOST-MAINTENANCE" data-to="HL-REQ-HOST-MAINTENANCE"><title>PlatformFunctionalArchitecture::HL-FN-HOST-MAINTENANCE-RULE</title><polyline class="relationship-line" points="900,118 787,118 "/>
+<text x="0" y="0" class="relationship-label">HL-FN-HOST-MAINTENANCE-RULE</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VC-HOST-MAINTENANCE-PATH" data-kind="dependency" data-from="HL-VC-HOST-MAINTENANCE" data-to="HL-FN-HOST-MAINTENANCE"><title>HomelabRecoveryVerificationCases::HL-VC-HOST-MAINTENANCE-PATH</title><polyline class="relationship-line" points="1335,118 1222,118 "/>
+<text x="0" y="0" class="relationship-label">HL-VC-HOST-MAINTENANCE-PATH</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-MAINT-SELECTION-RULE" data-kind="dependency" data-from="HL-MAINT-CONFIG" data-to="HL-REQ-HOST-MAINTENANCE"><title>FourHostMaintenance::HL-MAINT-SELECTION-RULE</title><polyline class="relationship-line" points="185,310 185,252 626,252 626,200 "/>
+<text x="0" y="0" class="relationship-label">HL-MAINT-SELECTION-RULE</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-MAINT-PLACE-01" data-kind="allocation" data-from="HL-MAINT-RUNTIME-01" data-to="HL-MAINT-SERVER-01"><title>FourHostMaintenance::_allocation_0c3a67ea0cdf453f</title><polyline class="relationship-line" points="930,463 1149,463 "/>
+<text x="0" y="0" class="relationship-label">«allocate» HL-MAINT-PLACE-01</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-MAINT-PLACE-02" data-kind="allocation" data-from="HL-MAINT-RUNTIME-02" data-to="HL-MAINT-SERVER-02"><title>FourHostMaintenance::_allocation_4e2083d4bb063e75</title><polyline class="relationship-line" points="930,569 1149,569 "/>
+<text x="0" y="0" class="relationship-label">«allocate» HL-MAINT-PLACE-02</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-MAINT-PLACE-03" data-kind="allocation" data-from="HL-MAINT-RUNTIME-03" data-to="HL-MAINT-SERVER-03"><title>FourHostMaintenance::_allocation_7311558ef407ab56</title><polyline class="relationship-line" points="930,675 1149,675 "/>
+<text x="0" y="0" class="relationship-label">«allocate» HL-MAINT-PLACE-03</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-MAINT-PLACE-04" data-kind="allocation" data-from="HL-MAINT-RUNTIME-04" data-to="HL-MAINT-SERVER-04"><title>FourHostMaintenance::_allocation_a3c59541d83a3a67</title><polyline class="relationship-line" points="930,781 1149,781 "/>
+<text x="0" y="0" class="relationship-label">«allocate» HL-MAINT-PLACE-04</text></g>
+</svg>

@@ -106,8 +106,13 @@ PLATFORM = "docs/deployment/foundation/proxmox/README.md"
 FOUNDATION_OVERVIEW = "skyview:foundation/HomelabFoundationReference.svg"
 BOOTSTRAP_OVERVIEW = "skyview:foundation/HomelabBootstrapExecutionRealization.svg"
 
-# Reviewed successors retain each original section, visibility and order (M056–M058).
+# Reviewed successors retain each original section, visibility and order.
 REPLACEMENTS = {
+    # M014 moves the authenticated log listener from Fabric to VM administration in Control.
+    ("docs/reference/capabilities/05-networking/01-firewall-policy.md",
+     "mermaid:90f5bf35d900dbc77421302bb9817431bd4fd5197d5aa1b03ea0e0debafbd8ab"):
+        "mermaid:9da315c6b6fe2435cc6a0045e41fe116ac2b080700f351c9a909d14586d1fec0",
+    # M056–M058 replace their original deployment figures with native views.
     ("docs/deployment/README.md",
      "mermaid:81d386d68650ddf3e4d578c9c10f8f7a0f473be87676670527a992c3187e6fdd"):
         "skyview:deployment/HomelabDeploymentOrder.svg",

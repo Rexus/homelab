@@ -320,14 +320,13 @@ package HomelabDeliveryReferenceConfigurations {
             part <'HL-IAC-RUNNER-VTPM'> 'Fresh guest vTPM' : VirtualTpm {
                 ref item :>> machine = 'Build execution boundaries'::'Boot boundary for iac-1';
             }
-            ref part <'HL-IAC-RUNNER-MANAGEMENT'> 'Host management network'
+            ref part <'HL-IAC-RUNNER-MANAGEMENT'> 'VM administration'
                 : GuestNetworkSegment =
-                    PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Host management' {
-                port guests : GuestNetworkLink
-                    :>> GuestNetworkSegment::guests;
+                    PlatformNetworkArchitecture::'Platform network plan'.'Control'.'VM administration' {
+                port admin : GuestNetworkLink :>> GuestNetworkSegment::guests;
             }
-            connection <'HL-IAC-RUNNER-MANAGEMENT-ATTACHMENT'> 'Attached to host management'
-                connect 'VirtIO NIC'.attachment to 'Host management network'.guests;
+            connection <'HL-IAC-RUNNER-MANAGEMENT-ATTACHMENT'> 'Uses admin VNet'
+                connect 'VirtIO NIC'.attachment to 'VM administration'.admin;
             doc /* Optional direct trusted CI reference. The Terraform example uses a medium
                 local-storage VM with VMID 611 and the management network input. Tier 0 Ansible
                 installs the EL packages and starts only the separately accepted runner. The

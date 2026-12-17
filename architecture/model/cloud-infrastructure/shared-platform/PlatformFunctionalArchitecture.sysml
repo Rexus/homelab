@@ -121,6 +121,162 @@ package PlatformFunctionalArchitecture {
             observed.placementConfirmed, observed.providersHealthy, observed.safeguardsConfirmed);
     }
 
+    action def <'HL-BEHAVIOR-HOST-MAINTENANCE'> MaintainHost {
+        in attribute selectedCount : Integer;
+        ref part units[selectedCount] : PlatformProductArchitecture::ProxmoxHostRuntime;
+        in attribute maintenanceTarget : String;
+        in item plan : FailureRestorationPlan;
+        in attribute planApproved : Boolean;
+        in attribute changeAuthorized : Boolean;
+        in attribute drainPlanQualified : Boolean;
+        doc /* One named host per change. Qualify the current selection and model the
+            whole drain before moving anything. Require a safe path for every workload,
+            including non-migratable guests. Check service probes, restoration plans,
+            quorum, storage, network and concurrent capacity with that host absent and
+            for each further host loss covered by the retained HA claim. */
+        action preflight : CheckCapacity {
+            in attribute :>> scope = CapacityScope::haHosts;
+            in attribute :>> selected = selectedCount;
+        }
+        action deferWork {
+            doc /* Preserve the current selection. Report the missing authority or evidence. */
+        }
+        action drainHost {
+            doc /* Block new placement on the target. Move workloads only as authorized.
+                Preserve peer separation and active HA supervision throughout. */
+        }
+        action checkDrain : CheckCapacity {
+            in attribute :>> scope = CapacityScope::haHosts;
+            in attribute :>> selected = selectedCount - 1;
+            doc /* Read back the exact remaining hosts and workloads. Confirm the target
+                is evacuated and excluded. Recheck the plan's safety conditions against
+                actual placement without changing any configured voting threshold. */
+        }
+        action serviceHost {
+            in attribute unexpectedHostLoss : Boolean;
+            in attribute protectionMaintained : Boolean;
+            doc /* Monitor the drained selection. An unexpected host loss interrupts
+                planned work immediately, even when other services are still available. */
+        }
+        action <'HL-MAINT-SUSPEND'> suspendWork {
+            in attribute failedHost : String;
+            out attribute remaining : Integer = selectedCount - 2;
+            doc /* Hold the target out of placement. Withdraw the previous qualification,
+                identify the other failed host and record the original SLA event. */
+        }
+        action assessDeadlines : AssessRestoration {
+            in item :>> plan = MaintainHost::plan;
+            in attribute :>> approvedPlanAndSla = planApproved;
+            doc /* For each affected service, keep both milestones running through holds
+                and retries. Preserve earlier misses independently of operational recovery. */
+        }
+        action assessIncident {
+            in attribute survivingPathVerified : Boolean;
+            in attribute recoveryAuthorized : Boolean;
+            in attribute safePathConfirmed : Boolean;
+            out attribute serviceContinues : Boolean =
+                PlatformRequirements::SurvivorPath(suspendWork.remaining, survivingPathVerified);
+            out attribute safe : Boolean = PlatformRequirements::RepairAllowed(
+                HomelabRecoveryRequirements::PlanReady(planApproved, plan),
+                recoveryAuthorized, safePathConfirmed);
+            doc /* Verify survivor quorum and service independently. Escalate an unsafe
+                path. The maintenance approval grants no repair authority. */
+        }
+        action <'HL-MAINT-RESTORE-FAILED'> restoreFailedHost {
+            in attribute returnedHost : String;
+            doc /* Prioritize the unexpectedly failed host. Reconcile fencing, state
+                and membership. If service did not continue, execute the authorized
+                recovery procedure and verify the function independently of rejoin. */
+        }
+        action checkRecoveredPool : CheckCapacity {
+            in attribute :>> scope = CapacityScope::haHosts;
+            in attribute :>> selected = selectedCount - 1;
+            doc /* Require the exact drained selection, current quorum, placement,
+                storage, network and state catch-up including the recovered host. */
+        }
+        action reviewResume {
+            in attribute targetExcluded : Boolean;
+            in attribute servicesConfirmed : Boolean;
+            in attribute renewedAuthority : Boolean;
+            out attribute permitted : Boolean = PlatformRequirements::MaintenanceResumeAllowed(
+                maintenanceTarget, suspendWork.failedHost, restoreFailedHost.returnedHost,
+                targetExcluded, checkRecoveredPool.qualified, servicesConfirmed, renewedAuthority);
+        }
+        action returnTarget {
+            doc /* After completing planned work, verify the original target's health,
+                rejoin and state catch-up before releasing it for placement. */
+        }
+        action requalify : CheckCapacity {
+            in attribute :>> scope = CapacityScope::haHosts;
+            in attribute :>> selected = selectedCount;
+            doc /* Require full membership, current protection and service confirmation
+                after any return moves. A new target requires a fresh preflight. */
+        }
+        action completeWindow;
+        action holdRollout {
+            doc /* Block further maintenance and escalate. Continue any open incident
+                under its approved plan. Reconcile changed scope under fresh authority. */
+        }
+        first start then preflight;
+        first preflight;
+        then decide;
+        if (changeAuthorized and drainPlanQualified and maintenanceTarget != "" and preflight.qualified and
+            HomelabRecoveryRequirements::PlanReady(planApproved, plan) and
+            HomelabRecoveryRequirements::HostMaintenancePopulation(selectedCount)) then drainHost;
+        else deferWork;
+        first drainHost then checkDrain;
+        first checkDrain;
+        then decide;
+        if (checkDrain.qualified) then workAllowed;
+        else blocked;
+        merge workAllowed;
+        then serviceHost;
+        first serviceHost;
+        then decide;
+        if (serviceHost.unexpectedHostLoss) then suspendWork;
+        if (not serviceHost.unexpectedHostLoss and serviceHost.protectionMaintained) then returnTarget;
+        else blocked;
+        first suspendWork then assessDeadlines;
+        first suspendWork then assessIncident;
+        first assessIncident;
+        then decide;
+        if (assessIncident.safe and suspendWork.failedHost != "" and
+            suspendWork.failedHost != maintenanceTarget) then restoreFailedHost;
+        else blocked;
+        first restoreFailedHost then checkRecoveredPool;
+        first checkRecoveredPool then reviewResume;
+        first reviewResume;
+        then decide;
+        if (reviewResume.permitted) then workAllowed;
+        else blocked;
+        first returnTarget then requalify;
+        first requalify;
+        then decide;
+        if (requalify.qualified) then completeWindow;
+        else blocked;
+        merge blocked;
+        then holdRollout;
+    }
+    action <'HL-FN-HOST-MAINTENANCE'> maintainHostCapacity : MaintainHost {
+        in attribute :>> selectedCount = FourHostMaintenance::configuration.hostCount;
+        ref part :>> units = FourHostMaintenance::runtimes.hosts;
+    }
+    allocation <'HL-ALLOC-HOST-MAINTENANCE'> allocate maintainHostCapacity
+        to FourHostMaintenance::runtimes;
+    dependency <'HL-FN-HOST-MAINTENANCE-RULE'> from maintainHostCapacity
+        to HomelabRecoveryRequirements::hostMaintenance;
+    dependency <'HL-FN-HOST-MAINTENANCE-MOVE'> 'When moving a running guest'
+        from MaintainHost::drainHost to PlatformAvailabilityScenarios::'Planned live VM migration';
+    dependency <'HL-FN-HOST-MAINTENANCE-GROUPS'> from MaintainHost::checkDrain to VmGroupProtection;
+    dependency <'HL-FN-HOST-MAINTENANCE-RETURN'> from MaintainHost::requalify
+        to PlatformAvailabilityScenarios::PostRejoinPlacementQualification;
+    dependency <'HL-FN-HOST-MAINTENANCE-INCIDENT'> 'Unexpected host loss'
+        from MaintainHost::suspendWork to CapacityProtection::recordLoss;
+    dependency <'HL-FN-HOST-MAINTENANCE-REPAIR'> from MaintainHost::restoreFailedHost
+        to CapacityProtection::restoreCapacity;
+    dependency <'HL-FN-HOST-MAINTENANCE-SLA'> from MaintainHost::assessDeadlines
+        to HomelabRecoveryRequirements::failureRestoration;
+
     action def <'HL-BEHAVIOR-CAPACITY'> CapacityProtection {
         doc /* Review one selected population and one affected service per failure.
             Apply the same checks to a new selection and after each change. An incident
@@ -278,6 +434,11 @@ package PlatformFunctionalArchitecture {
         attribute platformWriterAuthorized : Boolean;
         attribute :>> changePermitted = PlatformRequirements::GroupChangeAllowed(
             request.permitted, platformWriterAuthorized);
+        doc Placement /* Derive candidates from the requested membership and eligible
+            physical hosts. Apply separation within each function. Multiple functions
+            can share a host. Compare balanced candidates only after meeting the hard
+            constraints. Check concurrent recovery demand across groups for every loss
+            before claiming the missing members can restart on the remaining hosts. */
         doc /* Verify the Tier 0 writer's authority for this exact group, rule and
             operation separately from the consumer's capacity request. Requalification
             needs no writer. Tier 0 enrolls the existing VMIDs and applies the group rule. Verify
@@ -291,7 +452,7 @@ package PlatformFunctionalArchitecture {
         to HomelabLogicalArchitecture::context.homelab.'Shared platform';
     dependency <'HL-FN-PROTECTION-OBLIGATION'> 'Enforce membership'
         from protectVmGroup to PlatformRequirements::protectVmGroup;
-    dependency <'HL-FN-PROTECTION-PLAN'> from protectVmGroup to HomelabChangeFunctionalArchitecture::changeCapacity;
+    dependency <'HL-FN-PROTECTION-PLAN'> 'Group scope' from protectVmGroup to HomelabChangeFunctionalArchitecture::changeCapacity;
     dependency <'HL-FN-PROTECTION-PROVIDER'> from protectVmGroup
         to PlatformProductArchitecture::ProxmoxVirtualization::protectedGroups;
 
@@ -501,6 +662,8 @@ package PlatformFunctionalArchitecture {
     action <'HL-FN-PLATFORM-GUEST'> provisionTemplateGuest : TemplateGuestProvisioning {
         ref action :>> request = HomelabChangeFunctionalArchitecture::changeCapacity;
     }
+    dependency <'HL-FN-GUEST-PLAN'> 'Guest scope' from provisionTemplateGuest
+        to HomelabChangeFunctionalArchitecture::changeCapacity;
     allocation <'HL-ALLOC-PLATFORM-GUEST'> 'Guest creation' allocate provisionTemplateGuest
         to HomelabLogicalArchitecture::context.homelab.'Shared platform';
     allocation <'HL-ALLOC-PLATFORM-SELECTION'> allocate provisionTemplateGuest.checkSelection

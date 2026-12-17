@@ -66,6 +66,11 @@ This operator-selected example uses the existing `idm-1` and `idm-2` directory m
 on separate hosts, with a third eligible host retaining recovery capacity. The local HA inputs
 maintain one negative resource-affinity rule for the pair.
 
+The host names illustrate one eligible placement. When several groups share the cluster,
+[check all affected pairs together](../../../reference/capabilities/04-hosting/05-availability.md#balance-independent-vm-pairs).
+Each simultaneous restart needs its own eligible capacity. A free slot already counted for
+another restart cannot also protect this pair.
+
 The [Identity Reference Deployment view](../../../../architecture/generated/control-services/IdentityReferenceDeployment.svg) shows the selected directory pair
 and connection fallback. The [Three-Host Placement view](../../../../architecture/generated/HomelabThreeHostPlacement.svg) covers physical
 failure domains; the two figures here illustrate example placement before and after a loss.
@@ -148,7 +153,8 @@ idm-1 guest.* The host-failure sequence acts on the same resources in
    both directory endpoints, provided its own dependencies remain available.
 2. The surviving quorate cluster establishes safe fencing of the failed host.
 3. The separation rule excludes the host already running `idm-2`. HA selects `pve03`
-   and boots the **same VMID and disks** for `idm-1`.
+   and boots the **same VMID and disks** for `idm-1`. Use fencing evidence, the HA manager
+   and the surviving hosts' execution records to confirm there is not a second running copy.
 4. `idm-1` performs crash recovery and rejoins directory replication. Verify consistency
    and client access before reporting redundancy restored.
 

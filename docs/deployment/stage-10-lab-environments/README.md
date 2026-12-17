@@ -211,7 +211,7 @@ Choose their inputs and attachment before creating either plan.
 For Linux labs, select the [tier-local application override](../../reference/network-inputs.md#guest-attachment)
 before provisioning untrusted guests. The starter `lab-1`/`util-1` definitions
 otherwise inherit the shared application subnet; their names do not isolate them.
-The Kubernetes example already selects VLAN 420. Record the selected Lab-zone
+The Kubernetes example uses the `lab` VNet, which supplies VLAN 420. Record the selected Lab-zone
 policy and attachment in the [network plan](../../conventions/network-plan.md#services-zone).
 
 An authorized Tier 0 operator creates resources using Tier 2's inputs and state.

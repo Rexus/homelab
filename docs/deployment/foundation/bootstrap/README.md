@@ -102,15 +102,16 @@ a full clone running on this platform is not itself an independent recovery copy
 | OS disk | Guest `scsi0`, independently copied from the template by the full clone, on selected live Proxmox storage |
 | Boot security | Retain the qualified vendor-signed UEFI profile. On this **new clone**, add **Hardware > Add > TPM State**, version **2.0**, on its live VM-image storage; keep the reusable template TPM-free |
 | Workspace capacity | Reference layout: separate attached live-storage disk at `/srv/tier0`, starting at 60 GiB; alternatively expand the existing LVM root disk using storage B below |
-| Guest attachment | Current `management` network, example VLAN 10; follow the approved network plan |
+| Guest attachment | Set **Bridge** to the applied `admin` VNet (VM administration, VLAN 14). Leave **VLAN Tag** blank |
 | Cloud-Init | Clone-specific static IP/CIDR, gateway and independent DNS; set **User** to `automation` and add each approved workstation's public key to **SSH public key**, one OpenSSH key per line [1] |
 | Administration | Verified SSH host key, authorized sudo, working time synchronization and console recovery |
 
 Use the selected [network plan](../../../conventions/network-plan.md) and
-[naming conventions](../../../conventions/proxmox-conventions.md); these are manual
-prerequisite values, not new Terraform defaults. The management attachment can
-share the approved host-management subnet; it must not join the Corosync or Ceph
-transport networks. Sharing a subnet grants no API or SSH permissions.
+[naming conventions](../../../conventions/proxmox-conventions.md). Before first boot,
+verify the clone NIC and reserve an unused VM administration address (reference
+`10.10.14.20/24`, gateway `10.10.14.1`). Confirm approved paths from the workstation
+to the clone and from the clone to the host-management API and SSH endpoints
+(example VLAN 10). Keep the clone off host management, Corosync or Ceph transport.
 
 Add one or several approved public keys **on the clone before first boot**. Each
 workstation retains its own private key. Check login from each intended workstation;
@@ -580,7 +581,7 @@ Edit in **`<prefix>-shared/`**.
 | `proxmox_storage_classes.shared.vm_disk` | Commissioned shared live-disk datastore; its name does not create shared storage |
 | `proxmox_storage_classes.fast.vm_disk` | Actual fast-disk datastore if used |
 | Class `cloud_init_drive` | Actual datastore accepting VM disks, or omit to inherit that class's `vm_disk` |
-| `shared_network_zones.application` | Prepared application bridge/VNet, VLAN and subnet/gateway, or the selected SDN lookup fields |
+| `shared_network_zones.application` | Applied `app` VNet, no guest tag and explicit subnet/gateway or optional subnet lookup |
 
 Replace the used `*-change-me` placeholders and retain only classes that represent
 real prepared storage. **`local` is commonly an Import/ISO datastore, not a VM-disk
@@ -604,7 +605,7 @@ relying on this host. After publication or delegation starts, protect the latest
 **Ready:** operator SSH/console, usable outbound SSH key/agent, tools, artifacts,
 verified API trust, scoped credentials, configured Shared profile and independent recovery.
 Return to [Foundation Step 3f](../README.md#3f-connect-bootstrap-to-proxmox-host-management)
-to register and verify existing-host management, then finish SDN attachment inputs if selected.
+to register and verify existing-host management, then finish SDN attachment inputs.
 Continue at Foundation Step 4 to adopt existing templates or publish new candidates,
 including the Kubernetes node image.
 Do not boot the reusable template or capture this credential-bearing VM back into it.

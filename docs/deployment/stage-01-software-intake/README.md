@@ -152,10 +152,11 @@ Edit in **`<prefix>-tier-2/`**:
 | `terraform/deployments/cache/terraform.tfvars` | One entry per [selected key](#choose-the-cache-population) with a free VMID, creation node, size, storage and OS/data disks. |
 | `ansible/group_vars/all.yml` | `platform_internal_domain` for standalone hosts and stable services; `platform_domain` for directory members/authority; hostname prefix/suffix and the clone's `ansible_user` |
 
-For redundant caches, use the [initial destinations qualified by Tier 0](../foundation/proxmox/step-1b-cluster-ha.md#terraform-against-the-cluster)
-for `proxmox_node_name` in each [VM entry](../../../tier-2/terraform/deployments/cache/terraform.tfvars.example).
-Check the full plan. Multiple entries can otherwise inherit the same default. Give
-Tier 0 the complete group and VMIDs to prepare [enrollment](#cache-host-separation).
+For redundant caches, set `proxmox_node_name` in each [VM entry](../../../tier-2/terraform/deployments/cache/terraform.tfvars.example)
+to a different [destination qualified by Tier 0](../foundation/proxmox/step-1b-cluster-ha.md#terraform-against-the-cluster).
+The example leaves these fields unset. Use the site's node names and check the full plan
+for entries that would inherit the same default. Give Tier 0 the complete group and VMIDs
+to prepare [enrollment](#cache-host-separation).
 Before planning, prepare the [reviewed capacity selection and SLA](../../engineering/protected-capacity.md#select-the-service-and-restoration-plan)
 in `.terraform/protection/cache/prod/selection.json`. Match the selected keys and VMIDs.
 Use the same rule name as Tier 0, such as `tier2-cache-separate` for the pair.
@@ -178,9 +179,9 @@ do not inherit the key used to log into the bootstrap VM.
 
 [![Shared cache VM definition with guest services, boot disk copy and separate cache storage](../../../architecture/generated/software-intake/SoftwareIntakeCacheGuestRealization.svg)](../../../architecture/generated/software-intake/SoftwareIntakeCacheGuestRealization.svg)
 
-**Design view:** Each cache VM has its own VirtIO NIC on External edge. The starter uses
-a tagged bridge. The **SDN only** link shows how a prepared VNet can present the same
-network. Each OS needs its own static address and the network's subnet and resolver settings.
+**Design view:** Each cache VM owns a VirtIO NIC that connects to External edge through
+the shared `edge` VNet. The VNet handles tagging on the fabric trunk. Each OS needs its
+own static address and the network's subnet and resolver settings.
 Linux boots from `scsi0` with the guest agent installed. Enable the Proxmox agent channel
 separately. Ansible configures Squid and keepalived and mounts `scsi1` at `/var/spool/squid`.
 In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml)
@@ -190,28 +191,30 @@ Compare the [Platform attachment choices](../../../architecture/generated/platfo
 and check the [host, storage and network providers](../../../architecture/generated/platform/SharedPlatformProviders.svg)
 for the selected site.
 
-Edit **`<prefix>-tier-2/terraform/common.tfvars`**. Choose one attachment, then continue at Step 6.
+<a id="5a-applied-sdn-vnet"></a>
 
-### 5a. Applied SDN VNet
-
-Replace only `external_edge` inside `network_zones`:
+Check `external_edge` inside `network_zones` in **`<prefix>-tier-2/terraform/common.tfvars`**.
+Confirm [VNet activation](../foundation/proxmox/step-1c-sdn.md#step-3-activate-sdn-on-the-nodes)
+on every eligible destination and substitute the site's subnet and gateway.
 
 ```hcl
 external_edge = {
-  bridge     = "edge"
-  sdn_lookup = true
+  bridge       = "edge"
+  vlan_id      = null
+  cidr_ipv4    = "10.30.30.0/24"
+  gateway_ipv4 = "10.30.30.1"
 }
 ```
 
-Use the applied VNet ID (`edge` here) for the bridge. **External edge** is the readable
-alias and `external_edge` selects the Terraform entry. With lookup enabled, the applied
-subnet supplies the prefix and gateway. Host IPs come from `cache.yml`.
-The token needs scoped `SDN.Use` and `SDN.Audit`; see [API permissions](../foundation/proxmox/api-access.md#2b-existing-sdn-vnet).
+Use the applied VNet ID (`edge`) for the bridge. **External edge** is its readable alias.
+Leave the guest tag unset. Check the token's [scoped VNet permissions](../foundation/proxmox/api-access.md#2b-existing-sdn-vnet).
+Host IPs come from `cache.yml` whether using explicit values or
+[optional subnet lookup](../../reference/network-inputs.md#sdn-subnet-lookup).
 
-### 5b. Regular VLAN-aware bridge
+<a id="5b-regular-vlan-aware-bridge"></a>
 
-Retain the explicit `external_edge` bridge, VLAN,
-subnet and gateway fields and set them to the prepared network. Do not add a VLAN tag to an SDN VNet.
+For an existing direct bridge installation, preserve its [explicit override](../../reference/network-inputs.md#guest-attachment)
+until a reviewed cutover. Continue with Step 6.
 
 ## Step 6: Set addresses and cache policy
 
@@ -230,6 +233,7 @@ cache_proxy_vip_cidr: "10.30.30.22/24"
 cache_keepalived_virtual_router_id: 40
 cache_squid_allowed_cidrs:
   - 10.10.10.0/24
+  - 10.10.14.20/32
   - 10.30.30.0/24
 cache_validation_url: https://dl.fedoraproject.org/pub/epel/
 ```
@@ -247,8 +251,10 @@ The example's `cache_proxy_fqdn` follows that setting and falls back to `platfor
 Keep the service name when a cache host later joins the directory. Machine names such as `cache-1`
 follow that host's enrollment role. See the [service naming convention](../../conventions/service-dns.md).
 
-Include the actual bootstrap and Proxmox management CIDRs. Narrow `cache_squid_allowed_domains`
-to the selected repositories, required tools and redirect destinations; an empty list is rejected.
+Use the approved bootstrap address (`boot-1` as a `/32`) and Proxmox host sources.
+Approve any additional VM administration clients individually. Check their actual source
+addresses when moving them between networks. Narrow `cache_squid_allowed_domains`
+to the selected repositories, required tools and redirect destinations. An empty list is rejected.
 Use exact source hostnames where possible; `.example.com` permits that whole domain and its subdomains.
 The bootstrap's default collection precheck uses approved pinned Git sources. Permit their Git hosts;
 explicit Galaxy acquisition instead needs its API and approved artifact destinations. Use prepared
@@ -360,17 +366,36 @@ Skip this step for a single VM. It retains the VIP without a redundancy or HA cl
 
 [![A single Proxmox Keep Separate rule covers cache-1 and cache-2 on different physical servers](../../../architecture/generated/software-intake/SoftwareIntakeCacheHostPlacement.svg)](../../../architecture/generated/software-intake/SoftwareIntakeCacheHostPlacement.svg)
 
-**Design view:** Each column follows a cache VM through Proxmox to a different physical server.
-A and B show initial placements. Tier 0 enforces the Platform's **Keep Separate** rule
-as VMs move. Keepalived moves the VIP between healthy guests.
+**Design view:** The [three-host example](../foundation/proxmox/README.md#step-1-record-host-values)
+starts `cache-1` on `pve01` (`hostA`) and `cache-2` on `pve02` (`hostB`).
+Tier 0 enforces the Platform's **Keep Separate** rule as VMs move.
+Keepalived moves the VIP between healthy guests.
 In SkyView, open [SoftwareIntakeProductArchitecture.sysml](../../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml)
 and select **Stage 1 | Cache host separation**.
 
 After creation, compare `.terraform/protection/cache/prod/applied.json` with the reviewed plan.
 Confirm the complete group of stable keys and actual VMIDs with Tier 0 using the
 [protected group handoff](../../engineering/protected-capacity.md#hand-off-a-protected-group-to-tier-0).
-Tier 0 follows the [Platform enrollment procedure and cache example](../foundation/proxmox/step-1b-cluster-ha.md#separate-redundant-vms)
+Tier 0 follows the [Platform enrollment procedure](../foundation/proxmox/step-1b-cluster-ha.md#separate-redundant-vms)
 under its own change approval. Tier 2 deployment alone leaves placement unqualified.
+
+The [starter inputs](../../../tier-2/terraform/deployments/cache/terraform.tfvars.example)
+select VMIDs 2411 and 2412. For this pair, Tier 0 merges the following entries into its
+existing `ansible/group_vars/proxmox_ha.yml` maps after confirming the actual VMIDs and
+[all required disks and networks](../foundation/proxmox/step-1b-cluster-ha.md#make-guests-movable).
+Match `tier2-cache-separate` to the Tier 2 receipt. Preserve other services' entries.
+
+```yaml
+proxmox_ha_resources:
+  cache-1: {vmid: 2411, hastate: started}
+  cache-2: {vmid: 2412, hastate: started}
+proxmox_ha_rules:
+  tier2-cache-separate:
+    type: resource-affinity
+    affinity: negative
+    disable: false
+    resources: [cache-1, cache-2]
+```
 
 Verify the [active rule, members and physical locations](../../engineering/software-intake-readback.md#record-current-observations)
 against the same plan and binding. If required storage or another prerequisite is missing,

@@ -15,7 +15,7 @@ variables {
   }
   proxmox_storage_classes = { local = { vm_disk = "local-lvm" } }
   network_zones = {
-    management = { bridge = "vmbr0", vlan_id = 10, cidr_ipv4 = "10.10.10.0/24", gateway_ipv4 = "10.10.10.1" }
+    management = { bridge = "admin", cidr_ipv4 = "10.10.14.0/24", gateway_ipv4 = "10.10.14.1" }
   }
   vm_instances = {
     api-gw-1 = { proxmox_node_name = "pve01", vm_id = 270, disk_size_gb = 20 }
@@ -31,11 +31,27 @@ run "independent_gateway_pair" {
       length(module.vms) == 2 &&
       module.vms["api-gw-1"].node_name == "pve01" &&
       module.vms["api-gw-2"].node_name == "pve02" &&
-      module.environment.vm_instances["api-gw-1"].ipv4_address == "10.10.10.60/24" &&
-      module.environment.vm_instances["api-gw-2"].ipv4_address == "10.10.10.61/24" &&
+      module.environment.vm_instances["api-gw-1"].ipv4_address == "10.10.14.60/24" &&
+      module.environment.vm_instances["api-gw-2"].ipv4_address == "10.10.14.61/24" &&
+      alltrue([for vm in module.environment.vm_instances :
+        vm.bridge == "admin" && vm.vlan_id == null && vm.ipv4_gateway == "10.10.14.1"
+      ]) &&
       module.environment.vm_instances["api-gw-1"].template_node_name == "pve-image"
     )
-    error_message = "The two native VMs must retain independent placement and tier-owned inventory addresses."
+    error_message = "The two native VMs must retain their placement, addresses and untagged admin VNet attachment."
+  }
+}
+
+run "explicit_tagged_bridge_override" {
+  command = plan
+  variables {
+    network_zones = {
+      management = { bridge = "vmbr0", vlan_id = 14, cidr_ipv4 = "10.10.14.0/24", gateway_ipv4 = "10.10.14.1" }
+    }
+  }
+  assert {
+    condition     = alltrue([for vm in module.environment.vm_instances : vm.bridge == "vmbr0" && vm.vlan_id == 14])
+    error_message = "An explicit direct bridge selection must retain its NIC VLAN tag."
   }
 }
 

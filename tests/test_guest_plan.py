@@ -164,17 +164,36 @@ class GuestPlan(unittest.TestCase):
         self.delta["after_unknown"] = {}
         self.assertEqual(self.project()["nic"]["mac"], "02:ca:fe:00:00:01")
 
+    def test_prepared_vnet_with_explicit_subnet_needs_no_lookup(self):
+        for setup, vnet in (("cache", "edge"), ("intake", "build")):
+            with self.subTest(setup=setup):
+                self.select(setup)
+                self.zone.update(bridge=vnet, vlan_id=None)
+                nic = self.values["network_device"][0]
+                nic.update(bridge=vnet, vlan_id=0)
+                projected = self.project()["nic"]
+                self.assertEqual((projected["bridge"], projected["vlanId"]), (vnet, None))
+                for change in ({"bridge": "other"}, {"vlan_id": 321}):
+                    with patch.dict(nic, change), self.assertRaises(Rejected):
+                        self.project()
+
     def test_sdn_uses_only_the_matching_plan_lookup(self):
-        self.zone.update(sdn_lookup=True, cidr_ipv4=None, gateway_ipv4=None)
+        self.zone.update(bridge="edge", vlan_id=None, sdn_lookup=True, cidr_ipv4=None, gateway_ipv4=None)
+        self.values["network_device"][0].update(bridge="edge", vlan_id=0)
         self.variables["shared_network_zones"] = self.variables.pop("network_zones")
         with self.assertRaises(Rejected):
             self.project()
         row = {"mode": "data", "type": "external",
                "address": 'module.environment.data.external.sdn_network["selected"]',
-               "values": {"query": {"vnet": "vmbr0"},
+               "values": {"query": {"vnet": "edge"},
                           "result": {"cidr_ipv4": "192.0.2.0/24", "gateway_ipv4": "192.0.2.1"}}}
         resources = [("module.environment", row)]
         self.assertEqual(self.project(resources=resources)["nic"]["gateway"], "192.0.2.1")
+        for change in ({"vlan_id": 320}, {"cidr_ipv4": "192.0.2.0/24"}, {"gateway_ipv4": "192.0.2.1"},
+                       {"bridge": "invalid-vnet"}):
+            with (self.subTest(change=change), patch.dict(self.zone, change),
+                  self.assertRaisesRegex(Rejected, "invalid-sdn-lookup-input")):
+                self.project(resources=resources)
         row["values"]["query"]["vnet"] = "other"
         with self.assertRaises(Rejected):
             self.project(resources=resources)

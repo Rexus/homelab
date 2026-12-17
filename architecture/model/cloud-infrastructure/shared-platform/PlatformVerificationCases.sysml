@@ -4,7 +4,7 @@ package PlatformVerificationCases {
             HomelabLogicalArchitecture::context.homelab.'Shared platform'.Control;
         objective { verify PlatformRequirements::boundedDelegation; }
         doc Method /* Inspect the protected executor and separately test each writer in
-            authorized isolation. Submit the Tier 2 cache pair and Tier 1 intake worker
+            authorized isolation. Submit a protected group and a standalone guest
             through their own grants and original state. Compare reviewed and applied plans.
             Attempt a cross-tier grant, changed slot or plan, unqualified clone, protected
             setting change, quota breach, competing writer, interrupted apply and replay. */
@@ -13,8 +13,6 @@ package PlatformVerificationCases {
             requester sees only scoped status. Check infrastructure credentials and every
             bypass route separately. Missing observations leave the affected claim open. */
     }
-    dependency <'HL-VC-DELEGATED-CACHE'> from assessDelegation to SoftwareIntakeProductArchitecture::cacheCapacity;
-    dependency <'HL-VC-DELEGATED-INTAKE'> from assessDelegation to SoftwareIntakeProductArchitecture::publicationCapacity;
     dependency <'HL-VC-DELEGATED-AUTHORITY'> from assessDelegation to HomelabChangeVerification::assessChangeAuthority;
     dependency <'HL-VC-DELEGATED-STATE'> from assessDelegation to HomelabChangeVerification::assessChangeStateCustody;
     dependency <'HL-VC-DELEGATED-OUTPUT'> from assessGuestHandoff to assessDelegation;
@@ -57,7 +55,8 @@ package PlatformVerificationCases {
         objective { verify PlatformRequirements::protectVmGroup; }
         doc Setup /* Resolve the full population from the owning plan, its binding
             and the claimed function. Check distinct identities, eligible capacity
-            and one VM per physical host. Inspect quorum, fencing and controller state. */
+            and at most one member of each group per physical host.
+            Inspect quorum, fencing and controller state. */
         doc Authority /* Withhold the HA write for a permitted guest request without
             current Tier 0 authority over the exact rule and resource set. Exercise the
             converse refusal and distinguish read-only inspection from either change. */
@@ -65,12 +64,24 @@ package PlatformVerificationCases {
             planned VMID and one effective negative rule. Reject omitted, duplicate,
             extra, disabled, stale or conflicting entries, shared hosts and unknowns.
             Re-evaluate the entire group after moves, growth, replacement or repair. */
+        doc MultipleGroups /* Use scripts/skyview/check_vm_pairs.py to generate a balanced
+            placement from the independent host population. Exercise three two-member groups
+            on three hosts, a larger population and an invalid placement. Remove each host
+            in turn. Count remaining members per group before attempting any restart.
+            With survivors fixed, require distinct spare slots for all concurrent restarts
+            on eligible hosts away from peers. Reject a shared bottleneck even when the sum
+            of spare slots looks sufficient. Compare two slots per host with three. */
+        doc Limits /* The equal-slot example screens placement. For actual workloads,
+            check demand, storage, network and device access, fencing, service and SLA
+            separately. Balanced load alone establishes none of these. */
         doc Acceptance /* Record initial placement, effective protection, safe restart
             eligibility, surviving service and SLA restoration separately. Revoke
             protection on lost coverage. Leave the verdict open without current evidence. */
     }
-    dependency <'HL-VC-PROTECTION-PATH'> from assessProtectedVmGroup
+    dependency <'HL-VC-PROTECTION-PATH'> 'Verify each loss' from assessProtectedVmGroup
         to PlatformFunctionalArchitecture::protectVmGroup;
+    dependency <'HL-VC-PAIR-SPREAD'> from assessProtectedVmGroup to PlatformConfiguration::BalancedPairLoad;
+    dependency <'HL-VC-PAIR-SEPARATION'> from assessProtectedVmGroup to PlatformConfiguration::SeparateVmPlacement;
     dependency <'HL-VC-PROTECTION-CONTROLLER'> from assessProtectedVmGroup
         to ProxmoxHaBehavior::assessProxmoxHaControlBoundary;
     dependency <'HL-VC-PROTECTION-PLACEMENT'> from assessProtectedVmGroup
@@ -153,8 +164,8 @@ package PlatformVerificationCases {
             spare to one with no separate restart target. Have the service owner probe
             the surviving function while the operator checks the original guest, reports
             degraded capacity and follows the approved repair or escalation path. */
-        doc Examples /* Compare loss of the sole publication worker, either cache
-            member and each physical host. Identify which function can continue before
+        doc Examples /* Compare loss of a standalone guest, a single peer and each
+            physical host. Identify which function can continue before
             repair and what evidence would restore each claim. Repeat with a blocked
             restart and a technically successful return after an SLA miss. */
         doc Decision /* Record whether each participant can identify safe next actions,
@@ -162,10 +173,6 @@ package PlatformVerificationCases {
             unresolved needs separately from the technical results. A walkthrough alone
             leaves operational acceptance open. */
     }
-    dependency <'HL-VAL-CAP-PUBLISHER'> from validateProtectedCapacity
-        to SoftwareIntakeVerificationCases::checkPublisherRestoration;
-    dependency <'HL-VAL-CAP-CACHE'> from validateProtectedCapacity
-        to SoftwareIntakeVerificationCases::assessCacheHostLoss;
     dependency <'HL-VAL-CAP-HOSTS'> from validateProtectedCapacity to ThreeHostBaseline::checkRestoration;
     dependency <'HL-VAL-PROTECTION-CHANGE'> from validateProtectedCapacity
         to PlatformUseCases::maintainProtectedCapacity;

@@ -4,7 +4,7 @@ from pathlib import Path
 
 from check_control_plan import checked_selection, require, sha, valid_id
 from check_restoration import read_json
-from selected_configurations import snapshot
+from selected_configurations import obligations, snapshot
 from workflow import NATIVE_PROBES, normalized
 
 
@@ -32,7 +32,8 @@ def _checked_publication(upstream, manifest):
                             ("InspectConfiguration.java", "inspectionHelperSHA256"),
                             ("check_configurations.py", "entrypointSHA256")):
         require(published_hash("scripts/skyview/" + filename) == selection[field], "native-assessment-tool-stale")
-    for key in ("platformLifecycleAssessment", "platformGuestHandoffAssessment", "proxmoxHaAssessment", "availabilityAssessment", "protectedCapacityAssessment",
+    for key in ("platformLifecycleAssessment", "platformGuestHandoffAssessment", "proxmoxHaAssessment",
+                "availabilityAssessment", "vmPairSpreadAssessment", "hostMaintenanceAssessment", "protectedCapacityAssessment",
                 "restorationMilestoneAssessment"):
         fixture, cases, _ = NATIVE_PROBES[key]
         result = manifest[key]
@@ -42,23 +43,30 @@ def _checked_publication(upstream, manifest):
     return selection
 
 
+def checked_host_population(selection):
+    """Require the selected configuration's own obligations before using its host pool."""
+    parameters = selection["selectedParameters"]
+    fields = {key: {"selected": values is not None} for key, values in parameters.items()}
+    expected, pending = obligations({"parameters": fields}, selection["selectedConfiguration"])
+    outcomes = selection["nativeOutcomes"]
+    require(pending == selection["unselectedFields"] and outcomes.keys() == expected.keys()
+            and all(value is True for value in outcomes.values()), "native-capacity-obligations-not-passed")
+    hosts, = parameters["hostCount"]
+    budget, = parameters["oneHostFailureBudget"]
+    placement = selection["placementConsistency"]
+    sizes = placement["collectionSizes"]
+    require(valid_id(hosts) and valid_id(budget) and budget == 1 and hosts > budget
+            and selection["declaredHostCountBindings"]["status"] == placement["status"] == "passed"
+            and sizes["physical"] == sizes["runtime"] == hosts, "unchecked-host-population")
+    return hosts, budget
+
+
 def published_model(upstream: Path):
     """Refuse an incomplete or stale publication before generating or using a site binding."""
     try:
         manifest = read_json(upstream / "architecture/generated/manifest.json")
         selection = _checked_publication(upstream, manifest)
-        outcomes = selection["nativeOutcomes"]
-        require(all(outcomes[key] is True for key in ("platformCounts", "hostHaPopulation",
-                                                       "cacheDeployment", "cacheHostSeparation")),
-                "native-capacity-obligations-not-passed")
-        parameters = selection["selectedParameters"]
-        hosts, = parameters["hostCount"]
-        budget, = parameters["oneHostFailureBudget"]
-        placement = selection["placementConsistency"]
-        sizes = placement["collectionSizes"]
-        require(valid_id(hosts) and valid_id(budget) and budget == 1 and hosts > budget
-                and selection["declaredHostCountBindings"]["status"] == placement["status"] == "passed"
-                and sizes["physical"] == sizes["runtime"] == hosts, "native-capacity-placement-incomplete")
+        hosts, budget = checked_host_population(selection)
         return {"modelSourcesSHA256": selection["modelSourcesSHA256"],
                 "hostCount": hosts, "oneHostFailureBudget": budget}
     except (OSError, KeyError, TypeError, ValueError, AttributeError) as error:

@@ -48,6 +48,67 @@ package HomelabRecoveryVerificationCases {
             the selected protection and both SLA deadlines. Assess VM loss separately. */
     }
     dependency <'HL-VC-HOST-PLAN'> from assessHostDegradation to assessFailureRestoration;
+    verification def <'HL-VC-HOST-MAINTENANCE'> assessHostMaintenance {
+        subject system : HomelabLogicalArchitecture::Homelab;
+        objective { verify HomelabRecoveryRequirements::hostMaintenance; }
+        doc Population /* Evaluate HostMaintenancePopulation for three (reject), four,
+            five, ten and one hundred independent hosts (pass the population check).
+            Verify that three still meets HighAvailabilityPopulation. */
+        doc Method /* For each candidate in a healthy selection, project all moves
+            together. Check the drained placement and remove each remaining host in
+            turn analytically. Check configured cluster, storage and service quorums
+            independently, fencing, durable writes, replica placement, network and
+            capacity for all concurrent recoveries. Preserve each selected loss budget. */
+        doc Refusal /* Four equal voters requiring three votes retain quorum after a
+            drain but lose it on a further voter loss. Refuse that HA claim. Also refuse
+            a blocked guest move, shared capacity shortfall, disabled HA, stale evidence,
+            a second simultaneous drain or incomplete requalification. */
+        doc Interruption /* For each drained target, consider each distinct failed host.
+            At four, verify the sequence 4 → 3 → 2 → 3 → 4. At two, suspend the work,
+            withdraw HA and verify survivor safety and service independently. Keep the
+            target excluded. Check authority, restore the failed host first and verify
+            identity, state catch-up, quorum, placement, capacity and service on the
+            original drained set. Require fresh authorization to resume this window.
+            Reject a substituted host, stale evidence, unavailable quorum, incomplete
+            service recovery or reuse of the initial approval. Escalate unsafe repair.
+            Repeat at five with 5 → 4 → 3 → 4 → 5. Three cannot release this hold. */
+        doc Acceptance /* Compare the proposed and observed evacuation in a separately
+            authorized window. Confirm the full selection after the maintenance target
+            returns before considering another drain. Verify the service and protection
+            milestones separately for each affected service from its original SLA event,
+            retaining misses across retries. A planned drain supplies no failure
+            observation. Leave missing site evidence open. */
+    }
+    dependency <'HL-VC-HOST-MAINTENANCE-PATH'> from assessHostMaintenance
+        to PlatformFunctionalArchitecture::maintainHostCapacity;
+    dependency <'HL-VC-HOST-MAINTENANCE-GROUPS'> from assessHostMaintenance
+        to PlatformVerificationCases::assessProtectedVmGroup;
+    dependency <'HL-VC-HOST-MAINTENANCE-MOVE'> 'For live moves' from assessHostMaintenance
+        to PlatformAvailabilityScenarios::assessPlannedLiveMigration;
+    dependency <'HL-VC-HOST-MAINTENANCE-LOSS'> from assessHostMaintenance to assessHostDegradation;
+    dependency <'HL-VC-HOST-MAINTENANCE-SLA'> from assessHostMaintenance to assessFailureRestoration;
+    case <'HL-VAL-HOST-MAINTENANCE'> validateHostMaintenance {
+        subject system : HomelabLogicalArchitecture::Homelab;
+        actor operator : HomelabLogicalArchitecture::Administrator =
+            HomelabLogicalArchitecture::context.Administrators;
+        actor owner : HomelabLogicalArchitecture::ServiceOwner =
+            HomelabLogicalArchitecture::context.'Service owners';
+        objective {
+            frame HomelabConcept::operationalNeeds;
+            doc /* Can both roles decide when planned maintenance preserves the
+                services they depend on and when to stop or postpone it? */
+        }
+        doc Scenario /* Compare a qualified window, a three-host refusal and a larger
+            pool with a blocked move. Ask the participants to identify usable services,
+            identify which host to restore after a loss and explain when to escalate.
+            Ask separately when they would resume this window and when they would
+            permit a different host to drain. */
+        doc Decision /* Record each role's judgment, reasons and unresolved needs
+            separately from verification results. A walkthrough leaves site acceptance open. */
+    }
+    dependency <'HL-VAL-HOST-MAINTENANCE-SCENARIO'> from validateHostMaintenance
+        to HomelabSystemSpecification::maintainHost;
+    dependency <'HL-VAL-HOST-MAINTENANCE-EVIDENCE'> from validateHostMaintenance to assessHostMaintenance;
     verification def <'HL-VC-CONFIGURATION'> assessConfigurationResilience {
         subject configuration : PlatformConfiguration::PlatformConfiguration;
         objective {

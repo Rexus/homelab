@@ -35,8 +35,8 @@ Have these ready before running automation:
 
 - access to the current platform, such as Proxmox
 - an automation API token
-- prepared guest network attachment values for `network_zones`, such as bridge
-  or SDN VNet ID, optional VLAN tag, subnet, and gateway
+- prepared `network_zones` inputs with the applied SDN VNet ID, no guest VLAN tag,
+  subnet and gateway
 - a prepared VM template or image source for managed instances
 - an LXC template file if container provisioning will be used
 

@@ -33,11 +33,11 @@ class TierTemplateLifecycle(TierRepositoryTestCase):
         self.assertEqual({entry["family"] for entry in catalog.values()}, {"redhat", "talos", "debian"})
         self.assertEqual({entry["distribution"] for entry in catalog.values()}, {"alma", "rocky", "talos", "debian"})
         self.assertTrue(all("node_name" not in entry for entry in inputs["templates"].values()))
-        self.assertTrue(all(entry["node_name"] == "pve01" and entry["bridge"] == "vmbr0"
+        self.assertTrue(all(entry["node_name"] == "pve01" and entry["bridge"] == "admin" and entry.get("vlan_id") is None
                             for entry in catalog.values()))
         self.assertFalse((tier0 / "templates/proxmox.yml").exists())
         talos = next(entry for entry in catalog.values() if entry["family"] == "talos")
-        self.assertEqual((talos["bios"], talos["machine"], talos["vlan_id"]), ("ovmf", "q35", 10))
+        self.assertEqual((talos["bios"], talos["machine"]), ("ovmf", "q35"))
         self.assertNotIn("scsi_hardware", talos)
         self.assertNotIn("qemu_agent", talos)
         self.assertTrue((tier0 / "terraform/deployments/templates/.terraform.lock.hcl").exists())

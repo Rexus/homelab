@@ -37,8 +37,8 @@ options branch from the relevant decision and return to the main path.
 | **9: Development platform** | Install the dedicated runner and Vault CI policy; hand over original state with explicit CI trust | [Development platform](../../deployment/stage-09-development/README.md) |
 | **10: Lab environments** | Approve bounded infrastructure requests; an automated allocator is not supplied | [Lab environments](../../deployment/stage-10-lab-environments/README.md) |
 
-Select optional [HA](../../deployment/foundation/proxmox/step-1b-cluster-ha.md) and
-[SDN](../../deployment/foundation/proxmox/step-1c-sdn.md) before important guests.
+Decide on [HA](../../deployment/foundation/proxmox/step-1b-cluster-ha.md), then activate
+[guest VNets](../../deployment/foundation/proxmox/step-1c-sdn.md) before the first template.
 Protect access and backups from the first step; the
 [support map](../../reference/implementation-support.md) identifies automation and remaining integration.
 

@@ -137,11 +137,11 @@ class ClusterEndpoint(TierRepositoryTestCase):
     def test_render_is_deterministic_and_endpoints_never_share_backends(self):
         values = inputs()
         first = render_haproxy(values)
-        self.assertIn("bind 10.10.10.62:6443", first)
+        self.assertIn("bind 10.10.14.62:6443", first)
         self.assertEqual(len(re.findall(r"^  server ", first, re.MULTILINE)), 3)
         self.assertNotRegex(first, r"50000|\bssl\b|\bcrt\b|send-proxy|0\.0\.0\.0|\*:")
         values["cluster_endpoint_endpoints"].append({
-            "name": "platform", "tier": 1, "vip_cidr": "10.10.10.63/24", "virtual_router_id": 41,
+            "name": "platform", "tier": 1, "vip_cidr": "10.10.14.63/24", "virtual_router_id": 41,
             "control_planes": {"pctl-1": "10.20.13.10"},
         })
         rendered = render_haproxy(values)
@@ -156,8 +156,8 @@ class ClusterEndpoint(TierRepositoryTestCase):
         two = render_keepalived(values, "api-gw-2")
         self.assertIn("priority 110", one)
         self.assertIn("priority 100", two)
-        self.assertIn("unicast_src_ip 10.10.10.60", one)
-        self.assertIn("unicast_src_ip 10.10.10.61", two)
+        self.assertIn("unicast_src_ip 10.10.14.60", one)
+        self.assertIn("unicast_src_ip 10.10.14.61", two)
         self.assertEqual(one.count("state BACKUP"), 2)
         self.assertEqual(one.count("chk_cluster_api_haproxy"), 3)
 
@@ -194,7 +194,7 @@ class NativeClusterEndpoint(unittest.TestCase):
             for tier in (0, 1, 2):
                 if tier:
                     values["cluster_endpoint_endpoints"].append({
-                        "name": f"tier{tier}", "tier": tier, "vip_cidr": f"10.10.10.{62 + tier}/24",
+                        "name": f"tier{tier}", "tier": tier, "vip_cidr": f"10.10.14.{62 + tier}/24",
                         "virtual_router_id": 40 + tier, "control_planes": {"other-control": f"10.{20 + tier}.13.10"},
                     })
                 result = run_preflight(directory, values)
@@ -207,22 +207,22 @@ class NativeClusterEndpoint(unittest.TestCase):
             {"cluster_endpoint_fault_domains_validated": False},
             {"cluster_endpoint_network_gates_validated": False},
             {"cluster_endpoint_fault_domains": {"api-gw-1": "pve01", "api-gw-2": "pve01"}},
-            {"platform_host_ips": {"api-gw-1": "10.10.10.60", "api-gw-2": "dhcp"}},
+            {"platform_host_ips": {"api-gw-1": "10.10.14.60", "api-gw-2": "dhcp"}},
             {"cluster_endpoint_interface": "eth0\ninterface eth1"},
         ]
         for change in (
             {"vip_cidr": "0.0.0.0/24"}, {"vip_cidr": "8.8.8.8/24"},
-            {"vip_cidr": "10.10.10.60/24"}, {"vip_cidr": "10.11.10.62/24"},
+            {"vip_cidr": "10.10.14.60/24"}, {"vip_cidr": "10.11.10.62/24"},
             {"virtual_router_id": 256}, {"control_planes": {}},
             {"control_planes": {"bad": "api.example.com"}},
             {"control_planes": {"bad": "10.10.13.10:50000"}},
-            {"control_planes": {"bad": "10.10.10.62"}},
+            {"control_planes": {"bad": "10.10.14.62"}},
             {"control_planes": {"bad": "8.8.8.8"}},
             {"track_scripts": []},
         ):
             cases.append({"cluster_endpoint_endpoints": [valid["cluster_endpoint_endpoints"][0] | change]})
-        for change in ({"vip_cidr": "10.10.10.62/25", "virtual_router_id": 41},
-                       {"vip_cidr": "10.10.10.63/24", "virtual_router_id": 40}):
+        for change in ({"vip_cidr": "10.10.14.62/25", "virtual_router_id": 41},
+                       {"vip_cidr": "10.10.14.63/24", "virtual_router_id": 40}):
             other = valid["cluster_endpoint_endpoints"][0] | {"name": "platform", "tier": 1} | change
             cases.append({"cluster_endpoint_endpoints": valid["cluster_endpoint_endpoints"] + [other]})
         with tempfile.TemporaryDirectory(prefix="cluster-endpoint-refusal-") as name:

@@ -73,6 +73,8 @@ REVIEW_READER_FILES = (
     "shared/scripts/proxmox_capacity.py",
     "shared/scripts/check_restoration.py",
     "scripts/skyview/capacity_projection.py",
+    "scripts/skyview/check_vm_pairs.py",
+    "tests/test_vm_pairs.py",
     "tier-0/ansible/roles/proxmox_ha/tasks/validate-protection.yml",
     "tier-0/ansible/roles/proxmox_ha/tasks/verify-placement.yml",
     "tests/capacity_fixture.py",
@@ -151,6 +153,7 @@ NAMES = {"system-context": "HomelabSystemContext.svg", "system-overall": "Homela
          "service-protection-restoration": "resilience/ServiceAndProtectionRestoration.svg",
          "platform-guest-examples": "platform/PlatformGuestExamples.svg",
          "shared-platform-solution": "platform/SharedPlatformSolution.svg",
+         "host-maintenance-window": "platform/hosting/HostMaintenanceWindow.svg",
          "delegated-provisioning": "platform/DelegatedProvisioning.svg",
          "control-write-coverage": "resilience/HomelabControlWriteCoverage.svg",
          "protected-evidence-receipt": "trust-and-evidence/HomelabProtectedEvidenceReceipt.svg",
@@ -327,6 +330,8 @@ VIEW_INPUTS = {"system-context": (RENDER_SOURCE, CONFIG), "system-overall": (REN
                "platform-guest-examples": (INTAKE_SOURCE, INTAKE_CONFIG),
                "shared-platform-solution": (SHARED_PLATFORM_ROOT / "PlatformProductArchitecture.sysml",
                                              HERE / "PlatformProductArchitecture.views.json"),
+               "host-maintenance-window": (MODEL_ROOT / "configurations/FourHostMaintenance.sysml",
+                                           HERE / "FourHostMaintenance.views.json"),
                "delegated-provisioning": (SHARED_PLATFORM_ROOT / "PlatformLogicalArchitecture.sysml",
                                            HERE / "PlatformProviderViews.views.json"),
                "control-write-coverage": (MODEL_ROOT / "resilience/HomelabControlWriteCoverage.sysml",
@@ -475,6 +480,8 @@ VIEW_INPUTS = {"system-context": (RENDER_SOURCE, CONFIG), "system-overall": (REN
 PROJECT_SCOPED_VIEWS = {
     "system-overall",
     "shared-platform-solution",
+    "host-maintenance-window",
+    "platform-reference-attachments",
     "platform-protected-capacity", "platform-degradation", "service-protection-restoration",
     "platform-use-case-coverage", "platform-obligations", "platform-guest-provisioning", "platform-guest-examples",
     "platform-baseline-lifecycle", "managed-linux-template", "controlled-proxy-pair", "cache-full-clones", "cache-guest-realization", "cache-host-placement",
@@ -773,6 +780,14 @@ NATIVE_PROBES = {
         "AvailabilityProbe", 31,
         "VM group separation, independent quorum, cache populations, single-loss margins and synthetic SLA outcomes. Site protection remains unverified.",
     ),
+    "hostMaintenanceAssessment": (
+        "HostMaintenanceProbe", 20,
+        "Four-host minimum, interrupted drain, recovered membership and renewed authority. Site quorum and admission remain open.",
+    ),
+    "vmPairSpreadAssessment": (
+        "VmPairSpreadProbe", 10,
+        "Synthetic equal-slot load and peer separation. Joint restart feasibility requires the placement check.",
+    ),
     "protectedCapacityAssessment": (
         "ProtectedCapacityProbe", 31,
         "Selected loss scopes, admission, safe repair and fresh qualification. No site health inferred.",
@@ -853,12 +868,13 @@ SDN_PROFILE = "HL-PROXMOX-REFERENCE-SDN-GROUPS"
 SDN_ZONES = {f"HL-PROXMOX-REFERENCE-SDN-{name}" for name in ("DMZ", "SERVICES", "CONTROL")}
 GATEWAY = "HL-NET-COMMISSIONING-GATEWAY"
 PART_OWNERS = {NETWORK_PLAN, *NETWORK_ZONES, CACHE_SERVICE, CACHE_PAIR, CACHE_DEFINITION, CACHE_OS,
+               "HL-MAINT-RUNTIMES", "HL-MAINT-SERVERS",
                CACHE_NETWORK, "HL-CACHE-EDGE-VNET",
                "HL-MANAGED-LINUX-TEMPLATE", "HL-MANAGED-LINUX-OS", "HL-MANAGED-LINUX-VM",
                SDN_PROFILE, *SDN_ZONES, GATEWAY}
 
 
-def assess_containment(parts, views):
+def assess_containment(parts, views, placement):
     """Compare native composition with selected nesting before checking the rendered SVG."""
     def require_owner(child, parent):
         fact = parts.get(child, {})
@@ -939,16 +955,39 @@ def assess_containment(parts, views):
             if parent not in nodes or nodes.get(key) != parent:
                 raise RuntimeError(f"{name} must show {key} inside its native owner {parent}")
 
-    # Keep logical providers, virtual runtimes and tangible servers with their
-    # respective owners. The three named slots belong to this selection only.
+    # Read the selected runtime names and physical allocations from the inspected
+    # model. Site names are supplied separately and never inferred from the view.
     solution = "shared-platform-solution"
     check_occurrences(solution, "HL-SYSTEM", "Shared%20platform/Control", "Shared%20platform/Hosting",
                       "Shared%20platform/Guest%20network", "Shared%20platform/Guest%20storage",
                       "Shared%20platform/Guest%20storage/local", "Shared%20platform/Guest%20storage/replicated",
                       "Hardware/Physical%20servers", "Hardware/Storage%20devices", "Hardware/Network%20equipment")
+    hosts = {node.rsplit("::", 1)[-1]: server.rsplit("::", 1)[-1]
+             for node, server in placement["runtimePhysicalHosts"].items()}
     check_occurrences(solution, "HL-PRODUCT-PROXMOX", "protectedGroups", "Guest%20attachment",
-                      "Local%20guest%20disks", "hostA", "hostB", "hostC")
-    check_occurrences(solution, "HL-SYSTEM", *(f"Hardware/Physical%20servers/host{s}" for s in "ABC"))
+                      "Local%20guest%20disks", *hosts)
+    server_path = "Hardware/Physical%20servers/"
+    check_occurrences(solution, "HL-SYSTEM", *(server_path + name for name in hosts.values()))
+    expected = {(f"occurrence:HL-PRODUCT-PROXMOX#{node}", f"occurrence:HL-SYSTEM#{server_path}{server}")
+                for node, server in hosts.items()}
+    shown = {(edge["from"], edge["to"]) for edge in selected[solution]["edges"]
+             if edge["element"].startswith("HL-PLACE-PROXMOX-")}
+    if not expected or shown != expected:
+        raise RuntimeError("Platform solution differs from the native runtime-to-server allocations")
+
+    window = "host-maintenance-window"
+    expected = set()
+    for node, server in placement["maintenanceRuntimePhysicalHosts"].items():
+        source = "HL-MAINT-RUNTIME-" + node.rsplit("::", 1)[-1].removeprefix("pve")
+        target = "HL-MAINT-SERVER-" + server.rsplit("::", 1)[-1].removeprefix("server")
+        require_owner(source, "HL-MAINT-RUNTIMES")
+        require_owner(target, "HL-MAINT-SERVERS")
+        check_view(window, (source, target))
+        expected.add((source, target))
+    shown = {(edge["from"], edge["to"]) for edge in selected[window]["edges"]
+             if edge["element"].startswith("HL-MAINT-PLACE-")}
+    if not expected or shown != expected:
+        raise RuntimeError("Maintenance view differs from the native runtime-to-server allocations")
 
     image = "Approved%20boot%20image"
     content = image + "/Linux%20OS%20contents"
@@ -1016,7 +1055,8 @@ def publish(args):
     views = [view for layout in layouts for view in json.loads(layout.read_text(encoding="utf-8"))["views"]]
     if len(views) != len(NAMES) or {v["id"] for v in views} != set(NAMES) or set(NAMES) != set(VIEW_INPUTS):
         raise RuntimeError("Saved view IDs do not match the publication registry")
-    containment = assess_containment(configuration_assessment.pop("ownedParts", {}), views)
+    containment = assess_containment(configuration_assessment.pop("ownedParts", {}), views,
+                                     configuration_assessment["placementConsistency"])
     outputs = {}
     with tempfile.TemporaryDirectory(prefix="homelab-project-render-") as temporary:
         project = Path(temporary)

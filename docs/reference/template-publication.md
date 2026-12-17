@@ -33,8 +33,8 @@ only when the selected image or site needs a different value.
 | Input | Meaning |
 | --- | --- |
 | `all:` | Common placement, hardware, firmware, agent and additional tags |
-| `bridge` | Template NIC bridge; defaults to `vmbr0`, with a per-build override where needed |
-| `vlan_id` | Common template VLAN in `all:`; starter uses example VLAN 10; set the site's value or `null` for untagged |
+| `bridge` | Applied VNet ID (`admin` in the starter), with a per-build override where needed |
+| `vlan_id` | Leave `null` in `all:` for a prepared VNet. Only a direct bridge override uses a guest tag |
 | `nic_firewall` / `nic_mtu` | Optional overrides; omitted values enable the NIC firewall and select MTU 1500 |
 | `scsi_hardware` | Optional Proxmox SCSI-controller override; defaults to Single, or non-Single for Talos; match drivers in the prepared image |
 | `os_type` | Optional Proxmox guest type; defaults to `l26` for Linux, `win11` for Windows and `other` for other guests |

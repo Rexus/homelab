@@ -48,7 +48,7 @@ Record these actual values before copying commands. Examples must match the sele
 | Target node | `pve01` | Node-read ACL and initial guest placement |
 | Live-disk datastore | `local-zfs` | VM and CloudInit disks |
 | Import datastore | `local` or `cephfs` with Import content | Tier 0 uploaded images, not live VM disks |
-| Guest attachment | `vmbr0` plus VLAN, or `dmz/edge` VNet | Scoped network ACL |
+| Guest attachment | `control/admin` for template NICs, plus each approved guest VNet | Scoped network ACL |
 | Automation identity | `automation@pve!provision` | Token ID without its secret |
 
 <a id="what-this-repo-needs"></a>
@@ -198,37 +198,38 @@ pveum acl modify "/nodes/$PVE_NODE" --groups platform-automation --roles Platfor
 
 ## Step 7: Grant network scope
 
-**Network:** choose **7a or 7b** below for each selected attachment. Local bridge grants
+**Network:** use [7b](#2b-existing-sdn-vnet) for the reference installation. Local bridge grants
 do not authorize an SDN VNet. GUI equivalent: **Datacenter > Permissions > Add > Group Permission**. [1][2]
 
 <a id="2a-direct-bridgevlan-attachment"></a>
 
 ### 7a: Direct bridge/VLAN attachment
 
-Use the narrowest prepared path. This example allows VLAN 10 on `vmbr0`:
+Only for an explicit direct bridge override, grant the exact approved bridge and guest VLAN.
 
 Run on **the selected Proxmox host as an authorized root operator**.
 
 ```bash
-pveum acl modify /sdn/zones/localnetwork/vmbr0/10 --groups platform-automation --roles PlatformAutomationNetwork
+read -r -p "Approved direct bridge ID: " GUEST_BRIDGE
+read -r -p "Approved guest VLAN ID: " GUEST_VLAN
+pveum acl modify "/sdn/zones/localnetwork/${GUEST_BRIDGE:?}/${GUEST_VLAN:?}" --groups platform-automation --roles PlatformAutomationNetwork
 ```
 
-For an intentional bridge-wide grant, use `/sdn/zones/localnetwork/vmbr0`.
-Repeat for the actual selected VLANs, then continue at **Step 8**.
+Repeat only for approved direct attachments, then continue at **Step 8**.
 
 <a id="2b-existing-sdn-vnet"></a>
 
 ### 7b: Existing SDN VNet
 
-For VNet `edge` in zone `dmz`:
+For the template VNet `admin` in zone `control`:
 
 Run on **the selected Proxmox host as an authorized root operator**.
 
 ```bash
-pveum acl modify /sdn/zones/dmz/edge --groups platform-automation --roles PlatformAutomationNetwork
+pveum acl modify /sdn/zones/control/admin --groups platform-automation --roles PlatformAutomationNetwork
 ```
 
-Repeat for every selected VNet, including stopped templates' attachments. Complete
+Repeat only for VNets the identity needs, including stopped template attachments. Complete
 [SDN activation](step-1c-sdn.md#step-3-activate-sdn-on-the-nodes) before use,
 then continue at **Step 8**. Subnet lookup uses the same scoped role's `SDN.Audit`.
 
@@ -315,7 +316,7 @@ For the selected SDN example:
 Run on **the selected Proxmox host as an authorized root operator**.
 
 ```bash
-pveum user permissions 'automation@pve!provision' --path /sdn/zones/dmz/edge
+pveum user permissions 'automation@pve!provision' --path /sdn/zones/control/admin
 ```
 
 For direct bridge/VLAN attachment, substitute its selected path instead.
@@ -325,7 +326,7 @@ For direct bridge/VLAN attachment, substitute its selected path instead.
 | Live disk and CloudInit storage | `Datastore.Audit`, `Datastore.AllocateSpace` |
 | Tier 0 Import datastore | The two storage privileges above plus `Datastore.AllocateTemplate` for uploads |
 | Target/source node | `Sys.Audit` |
-| Selected attachment with subnet lookup | `SDN.Use` and `SDN.Audit` |
+| Selected VNet | `SDN.Use` for attachment and `SDN.Audit` for subnet reads |
 | Guest operations | The scoped VM role, including access to the clone source |
 | Selected USB device mapping | `Mapping.Use` on its exact `/mapping/usb/<mapping-id>` path |
 
@@ -393,7 +394,7 @@ Run on **the selected Proxmox host as an authorized root operator**.
 
 ```bash
 pveum acl modify "/storage/$IMAGE_DATASTORE" --tokens 'automation@pve!provision' --roles PlatformAutomationStorage,PlatformTemplateUpload
-pveum acl modify /sdn/zones/dmz/edge --tokens 'automation@pve!provision' --roles PlatformAutomationNetwork
+pveum acl modify /sdn/zones/control/admin --tokens 'automation@pve!provision' --roles PlatformAutomationNetwork
 ```
 
 Keep base storage read/allocation roles when adding upload rights. Repeat

@@ -12,7 +12,8 @@ software_intake_server_name: intake.services.example.com
 software_intake_tls_cert_src: /absolute/private/intake-fullchain.pem
 software_intake_tls_key_src: /absolute/private/intake.key
 software_intake_tls_ca_src: /absolute/private/platform-ca.pem
-software_intake_allowed_cidrs: [10.10.10.0/24, 10.20.20.0/24, 10.42.20.0/24]
+# Review the host clients and the separate boot-1 guest address against the selected site.
+software_intake_allowed_cidrs: [10.10.10.0/24, 10.10.14.20/32, 10.20.20.0/24, 10.42.20.0/24]
 # A fresh dedicated data disk is formatted once; existing filesystems are never reformatted.
 software_intake_data_device: /dev/disk/by-id/scsi-0QEMU_QEMU_HARDDISK_drive-scsi1
 software_intake_data_fstype: xfs

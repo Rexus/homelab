@@ -4,7 +4,7 @@ package PlatformNetworkArchitecture {
     private import ScalarValues::String;
 
     doc /* Platform network purpose and reference placement from docs/conventions/network-plan.md.
-        Protection zone, tier authority, bridge or VNet attachment, and scoped network admission are
+        Protection zone, tier authority, VNet attachment, and scoped network admission are
         independent. This plan names reference networks and alternatives; no live inventory is inferred. */
 
     enum def NetworkPlanStatus {
@@ -19,7 +19,7 @@ package PlatformNetworkArchitecture {
         attribute classification : NetworkProtectionZone;
         part networks[0..*] : NetworkSegment;
         doc /* One administrative grouping of purpose networks in the reference plan.
-            Router policy and an optional SDN deployment each refer to this same scope.
+            Router policy and the aligned SDN groups each refer to this same scope.
             Tier ownership and permission to initiate a connection remain independent. */
     }
     item def Ipv4Subnet {
@@ -56,7 +56,7 @@ package PlatformNetworkArchitecture {
         attribute referenceVlan[0..1] : Integer;
         attribute vnetName[0..1] : String;
         doc /* VLAN and VNet names are reference selections. A VNet ID is not a VLAN or a firewall grant.
-            A site can choose a prepared VNet or a VLAN-aware bridge where supported. */
+            The selected guests consume prepared VNets by ID. The site owns the effective settings. */
     }
 
     part def GuestNetworkSegment specializes NetworkSegment {
@@ -80,16 +80,16 @@ package PlatformNetworkArchitecture {
                 attribute :>> referenceVlan = 320;
                 attribute :>> vnetName = "edge";
                 attribute :>> inputKey = "external_edge";
-                doc /* Tier 2 cache and public-edge references attach here. The supplied direct-bridge
-                    cache example uses vmbr0 with VLAN 320; a prepared edge VNet is an alternative. */
+                doc /* Tier 2 guests use the prepared edge VNet without a second guest VLAN tag.
+                    The selected guest owns the actual attachment and address request. */
             }
             part <'HL-NET-DELIVERY-EDGE'> 'Delivery edge' : GuestNetworkSegment subsets networks {
                 attribute :>> protectionZone = classification;
-                attribute :>> planStatus = NetworkPlanStatus::optional;
+                attribute :>> planStatus = NetworkPlanStatus::starter;
                 attribute :>> referenceVlan = 321;
                 attribute :>> vnetName = "build";
                 attribute :>> inputKey = "delivery_edge";
-                doc /* Optional external Tier 1 VM runner. This is separate from Tier 2 External edge. */
+                doc /* Tier 1 delivery guests use build, separate from Tier 2 External edge. */
             }
             part <'HL-NET-ORDINARY-CLIENTS'> 'Ordinary clients' : NetworkSegment subsets networks {
                 attribute :>> protectionZone = classification;
@@ -128,9 +128,8 @@ package PlatformNetworkArchitecture {
                 attribute :>> planStatus = NetworkPlanStatus::starter;
                 attribute :>> referenceVlan = 420;
                 attribute :>> vnetName = "lab";
-                doc /* Tier 2 cluster reference uses vmbr0 with VLAN 420 for the starter control planes.
-                    A prepared lab VNet or a separate Lab policy zone can be selected. The Linux guest
-                    attachment override is separate from the Kubernetes node inputs. */
+                doc /* Tier 2 cluster members use the lab VNet. The Linux guest attachment
+                    override is separate from the Kubernetes node inputs. */
             }
         }
 
@@ -151,10 +150,12 @@ package PlatformNetworkArchitecture {
             }
             part <'HL-NET-VM-ADMINISTRATION'> 'VM administration' : GuestNetworkSegment subsets networks {
                 attribute :>> protectionZone = classification;
-                attribute :>> planStatus = NetworkPlanStatus::optional;
+                attribute :>> planStatus = NetworkPlanStatus::starter;
                 attribute :>> referenceVlan = 14;
                 attribute :>> vnetName = "admin";
-                doc /* Dedicated split for guest administration. This option does not move starter guests. */
+                attribute :>> inputKey = "management";
+                doc /* Tier 0 network_zones.management selects admin for guest administration.
+                    The operator retains an independent host path and qualifies each routed flow. */
             }
             part <'HL-NET-CRYPTOGRAPHY'> 'Cryptographic services' : GuestNetworkSegment subsets networks {
                 attribute :>> protectionZone = classification;
@@ -173,15 +174,12 @@ package PlatformNetworkArchitecture {
 
         part <'HL-NET-ZONE-FABRIC'> 'Fabric' : NetworkZone {
             attribute :>> classification = NetworkProtectionZone::fabricManagement;
-            part <'HL-NET-HOST-MANAGEMENT'> 'Host management' : GuestNetworkSegment subsets networks {
+            part <'HL-NET-HOST-MANAGEMENT'> 'Host management' : NetworkSegment subsets networks {
                 attribute :>> protectionZone = classification;
                 attribute :>> planStatus = NetworkPlanStatus::existingOrSiteSelected;
-                attribute :>> inputKey = "management";
-                doc Configuration /* Tier 0 terraform/common.tfvars.example owns network_zones.management.
-                    Its bridge/VNet choice, guest VLAN tag, IPv4 CIDR and gateway are implementation inputs.
-                    A CIDR carries the prefix length. Guest addressing selects an address within the subnet. */
-                doc /* Host underlay shared by the supplied management guest reference. This membership
-                    alone confers neither host administration nor inter-guest authorization. */
+                attribute :>> referenceVlan = 10;
+                doc /* Manually configured host management on the fabric bridge, outside guest SDN.
+                    Keep an independent path to the host UI, API and SSH during guest changes. */
             }
             part <'HL-NET-BMC'> 'Out-of-band management' : NetworkSegment subsets networks {
                 attribute :>> protectionZone = classification;
@@ -211,8 +209,6 @@ package PlatformNetworkArchitecture {
         HomelabLogicalArchitecture::context.homelab.'Shared platform'.'Logical fabric'
         to 'Platform network plan';
 
-    ref part <'HL-NET-REFERENCE-CACHE-PAIR'> 'Software Intake proxy pair' : Parts::Part =
-        SoftwareIntakeProductArchitecture::referenceExample;
     ref part <'HL-NET-REFERENCE-LAB'> 'Lab KaaS node interfaces' : HomelabLogicalArchitecture::KubernetesService =
         HomelabLogicalArchitecture::context.homelab.'Lab KaaS';
     ref part <'HL-NET-REFERENCE-RUNNER'> 'runner-1 / Podman option' : HomelabCapabilityArchitecture::BuildService =
@@ -222,8 +218,6 @@ package PlatformNetworkArchitecture {
     ref part <'HL-NET-REFERENCE-CONTROL'> 'Control KaaS node interfaces' : HomelabLogicalArchitecture::KubernetesService =
         HomelabLogicalArchitecture::context.homelab.'Control KaaS';
 
-    dependency <'HL-NET-REFERENCE-CACHE-ATTACHMENT'> 'Tier 2 proxy pair attachment'
-        from 'Software Intake proxy pair' to 'Platform network plan'::'Edge / DMZ'::'External edge';
     dependency <'HL-NET-REFERENCE-LAB-ATTACHMENT'> 'Tier 2 cluster node attachment'
         from 'Lab KaaS node interfaces' to 'Platform network plan'::'Services'::'Lab environments';
     dependency <'HL-NET-REFERENCE-RUNNER-ATTACHMENT'> 'Tier 1 optional runner attachment'
@@ -237,7 +231,7 @@ package PlatformNetworkArchitecture {
         from 'Platform network plan'::'Edge / DMZ'::'External edge' to PlatformProductArchitecture::virtualization::'Guest attachment';
 
     doc AttachmentEvidence /* Reference deployment relationships reflect the starter and optional inputs
-        in tier-2/terraform/deployments/cache, tier-1/terraform/deployments/podman-runner and
+        in tier-1/terraform/deployments/podman-runner and
         tier-0, tier-1 and tier-2 terraform/deployments/kubernetes. They identify selected network suppliers.
         Detailed NIC connectivity is owned by the selected VM realization. A named attachment is not
         reachability, a security permission, a lease, host cabling, or proof of a commissioned site.

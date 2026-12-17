@@ -111,8 +111,11 @@ when this change only commissions update access.
 ## How are Proxmox updates installed?
 
 1. Follow the [maintenance gate](../01-hosting/maintenance.md#upgrade-gate): current recoverable backups,
-   console access, reviewed release path and enough surviving capacity. Keep the cache available;
-   move affected guests or plan their outage. Update one cluster host at a time.
+   console access, reviewed release path and enough surviving capacity. Keep the cache available.
+   On an HA cluster, complete [one-host maintenance, actions 1–3](../01-hosting/proxmox-ha.md#node-maintenance)
+   before updating. Defer the update if a required check fails. If another host fails
+   during the update, [suspend planned work and recover the failed host](../01-hosting/proxmox-ha.md#interrupted-host-maintenance).
+   For hosts outside HA, move affected guests or arrange their outage with each owner.
 2. On the **selected Proxmox host**, complete action 5 above, then install within the same supported release:
 
    ```bash
@@ -130,7 +133,9 @@ when this change only commissions update access.
    systemctl --failed
    ```
 
-   Confirm guest health and, where present, cluster quorum and Ceph health before the next host.
+   Confirm guest health and, where present, cluster quorum and Ceph health. On an HA cluster,
+   [release maintenance and verify protection, actions 4–5](../01-hosting/proxmox-ha.md#node-maintenance)
+   before starting the next host.
    A major Proxmox or Ceph release change uses its release-specific upgrade guide, not this routine step.
 
 **Expected:** the host runs the accepted packages and guests/storage remain healthy.

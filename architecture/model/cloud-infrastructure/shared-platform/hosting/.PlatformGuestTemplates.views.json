@@ -60,7 +60,7 @@
         {"element": "HL-LINUX-ACTIVE", "x": 50, "y": 329, "width": 320, "height": 122, "labels": [{"text": "Check current authorization", "x": 16, "y": 74, "size": 15}, {"text": "for the selected source", "x": 16, "y": 98, "size": 15}], "parent": "publication"},
         {"element": "HL-LINUX-HISTORY", "x": 990, "y": 329, "width": 320, "height": 122, "labels": [{"text": "Keep the original creation record", "x": 16, "y": 74, "size": 15}, {"text": "even after source retirement", "x": 16, "y": 98, "size": 15}], "parent": "publication"},
         {"element": "HL-LINUX-SELECT", "x": 50, "y": 544, "width": 320, "height": 122, "labels": [{"text": "Create a full copy from the", "x": 16, "y": 74, "size": 15}, {"text": "approved template revision", "x": 16, "y": 98, "size": 15}], "parent": "publication"},
-        {"element": "HL-LINUX-RETAIN", "x": 990, "y": 544, "width": 320, "height": 122, "labels": [{"text": "cache-1 keeps its own scsi0", "x": 16, "y": 74, "size": 15}, {"text": "Guest updates stay separate", "x": 16, "y": 98, "size": 15}], "parent": "publication"}
+        {"element": "HL-LINUX-RETAIN", "x": 990, "y": 544, "width": 320, "height": 122, "labels": [{"text": "Each VM keeps its own scsi0", "x": 16, "y": 74, "size": 15}, {"text": "Guest updates stay separate", "x": 16, "y": 98, "size": 15}], "parent": "publication"}
       ],
       "edges": [
         {"element": "HL-LINUX-TRIAL", "from": "HL-LINUX-QUALIFY", "to": "HL-LINUX-CANDIDATE", "points": [[520, 137], [370, 137]], "label": [445, 123]},

@@ -309,9 +309,10 @@ and host cluster/storage transport. Both occupy the foundational Control layer. 
 an existing UniFi Fabric zone does not require Proxmox SDN Fabrics or a routed gateway.
 
 The [deployment mapping](../../../conventions/network-plan.md#deployment-mapping) shows
-current starter attachments and optional variants. In particular, protected
-management VMs currently share the host-management VLAN; selecting a dedicated
-VM-administration network requires explicit inputs and a planned cutover.
+the reference VNet for each guest. Tier 0 uses `admin` (VLAN 14) for VM administration
+and keeps host management on VLAN 10. For an existing installation, review
+[the cutover checks](../../../conventions/network-plan.md#separate-host-and-vm-administration)
+before moving guests.
 
 A service may have separate client, backend, and administrative interfaces.
 Multi-interface hosts must not bridge zones. Offline custody requires physical
@@ -332,13 +333,13 @@ firewall rules.
 
 Shared holds approved network references; each tier selects or overrides its guest
 attachments and retains host/IP identity. The Linux guest roots select a logical network
-key. Kubernetes roots select their node bridge/VNet and tagging directly.
+key. Kubernetes roots select their node VNet directly.
 
 The [network-input contract](../../network-inputs.md#field-reference)
-owns exact fields and defaults. Select one tagging owner, VNet or guest NIC, and verify
-that the selected bridge, subnet and gateway match the intended network. A shared key
-neither attaches a guest nor creates a route, permission or matching subnet.
-Host management, quorum and storage fabrics stay outside guest inputs unless deliberate.
+owns exact fields and defaults. The selected Proxmox VNet supplies the VLAN tag on
+the fabric trunk. Leave the guest tag unset and verify the applied VNet, subnet and gateway.
+Direct bridge tagging requires an explicit IaC override. A shared key alone grants no
+access. Keep host management, quorum and storage fabrics outside guest inputs.
 
 <a id="deployment-order"></a>
 

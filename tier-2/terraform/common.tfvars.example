@@ -17,8 +17,8 @@
 # Contract: docs/reference/network-inputs.md#sdn-subnet-lookup
 network_zones = {
   external_edge = {
-    bridge       = "vmbr0"
-    vlan_id      = 320
+    bridge       = "edge"
+    vlan_id      = null
     cidr_ipv4    = "10.30.30.0/24"
     gateway_ipv4 = "10.30.30.1"
   }

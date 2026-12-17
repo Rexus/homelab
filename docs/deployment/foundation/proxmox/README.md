@@ -8,18 +8,19 @@ the [limits of their tier](../../../reference/capabilities/04-hosting/02-provisi
 
 [![Shared Platform solution connecting guest workloads to Proxmox and its physical backing](../../../../architecture/generated/platform/SharedPlatformSolution.svg)](../../../../architecture/generated/platform/SharedPlatformSolution.svg)
 
-**Design view:** Figure 1 uses the [Software Intake pair](../../stage-01-software-intake/README.md)
-to show what the platform will provide. Follow the guest requests into Tier 0, then down
-to the three Proxmox runtimes and their physical servers. Record the actual network
-equipment and storage devices in Step 1. A single-host pilot can start with local disks.
-The cache uses local disks in this example. The proposed Ceph service needs separate commissioning.
+**Design view:** Figure 1 shows how Tier 0 provides guest capacity and enforces one rule
+per protected VM group. Follow the shared providers down to the three Proxmox nodes
+of the HA baseline and their hardware. Different groups can share a host. Record the actual
+network equipment and storage devices in Step 1. A single-host pilot can start with local disks.
+The proposed Ceph service needs separate commissioning.
 In SkyView, open [PlatformProductArchitecture.sysml](../../../../architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml)
 and select **Shared Platform | Platform solution**.
 
-**Expected result — Manual:** independently reachable hosts with an accepted `vmbr0` guest trunk,
-recorded live-storage IDs and a working console recovery path. This prepares the host side of
-[Foundation Figure 1](../README.md#figure-foundation-ready). Choose clustering, high availability
-(HA) and software-defined networking (SDN) in [Step 5](#step-5-select-optional-branches-before-adding-guests).
+**Expected result — Manual:** independently reachable hosts with separate fabric (`vmbr0`)
+and storage (`vmbr1`) paths, active guest VNets, recorded storage IDs and console recovery.
+For [Foundation Figure 1](../README.md#figure-foundation-ready), select a single host or
+prepare a cluster for high availability (HA). Both use Proxmox software-defined
+networking (SDN) for guests in [Step 5](#step-5-select-optional-branches-before-adding-guests).
 Then return to Foundation for templates and the execution host.
 
 **Working repository:** `<prefix>-tier-0` after generation (source: `tier-0/`).
@@ -40,6 +41,13 @@ Then return to Foundation for templates and the execution host.
 
 ### Step 1: Record host values
 
+For [one-host maintenance with HA](../../../reference/capabilities/04-hosting/05-availability.md#planned-host-maintenance),
+plan **at least four independent, eligible hosts** before installation. The
+[minimum maintenance configuration](../../../../architecture/model/configurations/FourHostMaintenance.sysml)
+uses `pve01` through `pve04`. Any one can drain while at least three remain. Larger pools
+already meet this count. Qualify voting, storage, placement and recovery capacity separately
+in [Step 1b](step-1b-cluster-ha.md#prepare-and-join-hosts).
+
 Record these in the project platform standards, or a temporary protected record before
 the [bootstrap host](../bootstrap/README.md) generates that worksheet.
 
@@ -50,8 +58,15 @@ the [bootstrap host](../bootstrap/README.md) generates that worksheet.
 | Network | Physical NICs, switch ports, management VLAN and permitted guest VLANs |
 | Recovery | Console/BMC path and verified installation sources |
 
-Use the [Proxmox conventions](../../../conventions/proxmox-conventions.md) and
-[network plan](../../../conventions/network-plan.md); replace example allocations with actual choices.
+In the [three-host baseline](../../../../architecture/model/configurations/ThreeHostBaseline.sysml),
+Proxmox nodes `pve01`, `pve02` and `pve03` run on separate physical servers. The
+[Tier 0 Terraform example](../../../../tier-0/terraform/deployments/kubernetes/terraform.tfvars.example)
+uses those node names in `nodes.<key>.node_name`. Adding a host to the model does not
+join it to the cluster or edit the inventory or Terraform inputs. Select Kubernetes
+voters and storage replicas independently. Map each node to its actual server in the
+private site records. Use the site's node names in Terraform and inventory.
+Follow the [Proxmox conventions](../../../conventions/proxmox-conventions.md) and
+[network plan](../../../conventions/network-plan.md) for the remaining values.
 
 <a id="step-2-install-and-verify-each-host"></a>
 
@@ -76,33 +91,46 @@ before configuring a cluster or changing uplinks.
 ### Step 4: Prepare host networking
 
 Follow [host networking: initial trunk](network.md#step-1-prepare-the-guest-trunk) for the
-`vmbr0`/VLAN path and any selected bond/storage-fabric alternatives. Keep console access during
+manual fabric and storage bridge setup. Keep console access during
 activation. Return here at Step 5; the network guide does not require a guest before the first template.
+
+For four or more hosts, prefer a switched storage fabric. The
+[three-host direct Ceph example](network.md#storage-fabric-ovsrstp) leaves the fourth
+host's storage path unspecified.
 
 <a id="step-3-select-optional-branches-before-adding-guests"></a>
 
-### Step 5: Select optional branches before adding guests
+<a id="step-5-select-optional-branches-before-adding-guests"></a>
+
+### Step 5: Prepare hosts and activate guest VNets
+
+Choose one host path, then complete 1c before creating the first template or VM.
 
 | Branch | Complete now | Return |
 | --- | --- | --- |
-| Single-host pilot | No cluster required; retain the selected host/storage inputs | Step 6 below |
-| 1b: Cluster and HA | [Join empty hosts](step-1b-cluster-ha.md#prepare-and-join-hosts), check mobility prerequisites; enroll/test disposable HA guests later | Step 6 below |
-| 1c: Guest SDN | [Create and activate VNets, Steps 1–3](step-1c-sdn.md); this can accompany either host option | Step 6 below |
+| Single-host pilot | Retain the selected host and storage inputs | Step 1c |
+| 1b: Cluster and HA | [Join empty hosts](step-1b-cluster-ha.md#prepare-and-join-hosts), check mobility prerequisites; enroll/test disposable HA guests later | Step 1c |
+| 1c: Guest SDN | [Create and activate VNets, Steps 1–3](step-1c-sdn.md) on every eligible destination | Step 6 below |
 
-Joining a cluster replaces the joining node's configuration; decide before populating
-it with templates/VMs. HA needs usable shared/replicated storage, fencing, capacity and
-explicit resource enrollment; membership alone is insufficient.
+Joining a cluster replaces the joining node's configuration. Decide before adding templates or VMs.
+A single-host pilot can run guests without host redundancy. Under Homelab's
+[host HA rule](../../../../architecture/model/resilience/HomelabRecoveryRequirements.sysml),
+at least two independent hosts must remain after one fails. With three hosts, losing one
+leaves two and suspends the HA claim until restoration and requalification. Verify quorum,
+usable shared or replicated storage, fencing, capacity and explicit resource enrollment separately.
 
-If a service needs redundancy or HA, plan enough eligible hosts to place every member
-of its protected group on a different physical server. After the VMs exist, Tier 0 must
+For each protected function, allow at most one member per physical server. After any one
+host fails, check which groups still serve and which guests can restart together. See
+[three VM pairs on three hosts](../../../reference/capabilities/04-hosting/05-availability.md#balance-independent-vm-pairs)
+and the [automated placement check](../../../engineering/implementation-binding.md#verify-multiple-protected-pairs).
+After the VMs exist, Tier 0 must
 [enroll the group and verify separation](step-1b-cluster-ha.md#separate-redundant-vms).
 
 <a id="step-4-return-to-the-foundation-path"></a>
 
 ### Step 6: Return to the foundation path
 
-The selected cluster/SDN guide returns here to finish any other selected host option once.
-Then return to [Foundation Step 1](../README.md#step-1-prepare-hosts-and-networks), actions **3–4**,
+After VNet activation, return to [Foundation Step 1](../README.md#step-1-prepare-hosts-and-networks), actions **3–4**,
 for storage and firewall checks. Continue through that README's manual-template, bootstrap and
 managed-publication steps in order; do not skip directly to Stage 1 from host preparation.
 API tokens and Terraform follow creation of the first manual template and bootstrap host.
@@ -114,6 +142,7 @@ verify physical Secure Boot/TPM state from bootstrap before accepting Foundation
 | Task | Guide |
 | --- | --- |
 | Host attachments, bonds and storage fabric | [Host networking](network.md) |
+| Activate guest VNets on the fabric bridge | [SDN setup](step-1c-sdn.md) |
 | Scoped credentials and trust | [API setup](api-access.md) |
 | Finish physical host security and TPM commissioning | [Foundation Step 11](../README.md#step-11-secure-the-foundation) |
 | Initialize local files and manage installed hosts over SSH | [Bootstrap host-management setup](../../../operations/01-hosting/README.md) |

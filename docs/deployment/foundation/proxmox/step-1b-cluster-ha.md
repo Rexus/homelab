@@ -23,7 +23,7 @@ HA playbook manages guest enrollment and affinity. It does not create the host c
 <a id="proxmox-cluster-and-ha"></a>
 
 **Branch from** [Foundation Step 1](../README.md#step-1-prepare-hosts-and-networks).
-Complete actions 1-2 before adding guests, return through the selected host/SDN options,
+Complete actions 1-2 before adding guests, continue with guest SDN activation,
 then resume actions 3-6 from Foundation Step 10 after a disposable clone exists.
 [Host options and return](README.md#step-5-select-optional-branches-before-adding-guests)
 
@@ -63,8 +63,14 @@ pvecm nodes
 ```
 
 **Expected result** is the intended host membership with working quorum.
-Use three votes as the normal HA starting design. A two-host/QDevice design requires its
-own tested failure model and an independent witness. [1]
+Three independent hosts are the ordinary HA minimum. A two-host/QDevice design requires
+its own tested failure model and an independent witness. [1]
+
+For [planned maintenance with HA](../../../reference/capabilities/04-hosting/05-availability.md#planned-host-maintenance),
+record at least four eligible hosts and the actual vote distribution. Check quorum with
+each host offline and after each possible additional loss. Four ordinary votes alone
+leave only two of the required three after both absences. Withhold maintenance approval
+until the selected voting arrangement passes. [1]
 
 <a id="make-guests-movable"></a>
 
@@ -85,11 +91,16 @@ A spare host provides capacity. Shared/replicated storage provides accessible di
 Application replicas provide their native continuity protocol. Select and test the needed
 combination. Replicated local storage can lose writes since its last completed synchronization. [2][3]
 
+For the maintenance option, repeat the checks with each proposed drain excluded. Confirm
+that all displaced guests fit together and the remaining hosts can still handle a failure.
+Recheck the [one-host maintenance conditions](../../../operations/01-hosting/proxmox-ha.md#node-maintenance)
+against live placement before every window.
+
 For the selected shared-storage path, verify the **whole guest**, including additional disks.
 The repository's `shared` storage-class name resolves to a configured datastore. Qualify that
 actual datastore on all destinations. A host-local hardware device can require restricted placement.
 
-**Before guests exist**, return to the host-options page, complete selected SDN activation
+**Before guests exist**, return to the host setup page, complete SDN activation
 and Foundation storage/firewall checks. Resume below from Foundation Step 10.
 [Return to host options](README.md#step-5-select-optional-branches-before-adding-guests)
 
@@ -152,31 +163,20 @@ separate and cannot support a redundancy or HA claim for that service.
    fencing and the active controller. Compare the effective rule and enrolled VMIDs with
    the complete group. Match each controller assignment to the running VM and its physical
    server. Repeat after moves, restarts, replacements and membership changes. Withhold
-   acceptance for missing members, conflicting rules or shared hosts.
+   acceptance for missing members, conflicting rules or peers on the same host.
 
-For the [Tier 2 cache example](../../stage-01-software-intake/README.md#cache-host-separation),
-the [starter inputs](../../../../tier-2/terraform/deployments/cache/terraform.tfvars.example)
-select VMIDs 2411 and 2412. Tier 0 merges the following entries into its existing
-`ansible/group_vars/proxmox_ha.yml` maps after checking the actual VMIDs and
-[all required disks and networks](#make-guests-movable). Preserve other services' entries.
-The supplied maps start empty.
-
-```yaml
-proxmox_ha_resources:
-  cache-1: {vmid: 2411, hastate: started}
-  cache-2: {vmid: 2412, hastate: started}
-proxmox_ha_rules:
-  tier2-cache-separate:
-    type: resource-affinity
-    affinity: negative
-    disable: false
-    resources: [cache-1, cache-2]
-```
-
-These two maps select the desired state. Before running the role, add the
+The two maps start empty. Merge approved groups into the existing maps. Preserve the
+other groups and check [all required disks and networks](#make-guests-movable).
+Before running the role, add the
 [reviewed membership and separate Tier 0 approval](../../../engineering/protected-capacity.md#hand-off-a-protected-group-to-tier-0)
-for every enabled negative rule. Match `tier2-cache-separate` to the Tier 2 receipt above.
+for every enabled negative rule. Each group must match its owner's receipt.
 The role checks actual placement before writing. Verify the effective result afterwards.
+See the [consumer handoff example](../../stage-01-software-intake/README.md#cache-host-separation)
+for the two maps.
+
+Different groups can share a host. A single failure can therefore remove members from
+several groups at once. Check [all affected pairs together](../../../engineering/implementation-binding.md#verify-multiple-protected-pairs)
+before counting the same spare resources toward more than one restart.
 
 Keep the rule active after a loss. If no eligible independent destination remains, leave
 the member pending and follow the [service restoration plan](../../../operations/06-resilience/recovery/README.md#plan-for-every-failure).

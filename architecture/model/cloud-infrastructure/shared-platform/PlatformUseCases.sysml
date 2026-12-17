@@ -52,6 +52,10 @@ package PlatformUseCases {
             the eligible physical hosts. After an authorized change it checks the actual
             membership, supervision and placement. The owner checks the surviving service
             path and the applicable quorum, state and capacity limits. */
+        doc ConcurrentGroups /* For multiple functions, compute eligible placements
+            across the shared host pool. Keep each group's peers apart. Evaluate every
+            permitted host loss against all affected groups together. Check the surviving
+            function before considering how to restore the missing members. */
         doc Alternatives /* Refuse an incomplete plan or an ineligible move. Withhold
             protection on observed drift until the complete group is requalified.
             A standalone guest can use the service endpoint without a group claim. */
@@ -87,8 +91,6 @@ package PlatformUseCases {
             escalate through the restoration plan. Never co-locate members to clear
             the degraded state. Replacement requires separate authorization. */
     }
-    dependency <'HL-PLATFORM-RESTORE-SINGLE'> 'Standalone recovery'
-        from SoftwareIntakeProductArchitecture::recoverPublisher to restoreProtectedCapacity;
     dependency <'HL-PLATFORM-RESTORE-HOSTS'> 'Host population'
         from PlatformProductArchitecture::recoverHostCapacity to restoreProtectedCapacity;
     dependency <'HL-PLATFORM-RESTORE-SCOPE'> from restoreProtectedCapacity

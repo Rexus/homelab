@@ -19,7 +19,7 @@ The model-derived [independent health runtime](../../../../architecture/generate
 
 [![Independent monitor VM and storage on management, separate from the Control cluster network](../../../../architecture/generated/trust-and-evidence/IndependentMonitoringPlacement.svg)](../../../../architecture/generated/trust-and-evidence/IndependentMonitoringPlacement.svg)
 
-**Design view:** *Figure: The managed mon-1 VM uses the management network and keeps Netdata history on its local OS disk. The protected log VM is a separate guest on the same management network. Control KaaS uses the cluster network. An approved existing host remains an alternative, with physical placement and failure domains qualified at the site.*
+**Design view:** *Figure: The managed mon-1 VM uses the `admin` VNet and keeps Netdata history on its local OS disk. The protected log VM is a separate guest on that VNet. Control KaaS uses the cluster network. An approved existing host remains an alternative, with physical placement and failure domains qualified at the site.*
 In SkyView, open [IndependentOperationsProductArchitecture.sysml](../../../../architecture/model/cloud-service-management/operations/IndependentOperationsProductArchitecture.sysml)
 and select **Independent monitoring | Guest and network placement**.
 
@@ -126,7 +126,7 @@ In **`<prefix>-tier-0/`**, enable the commented `mon-1` entries in the existing 
 | --- | --- |
 | `terraform/deployments/foundation/terraform.tfvars` | Add the optional `mon-1` block; verify free VMID `511`, approved RedHat-family image, placement, `management` network and capacity |
 | `ansible/inventory/hosts.yml` | Replace only `infrastructure_monitoring.hosts: {}` with `hosts:` containing `mon-1: {}` |
-| `ansible/group_vars/foundation.yml` | Add its reserved `platform_host_ips.mon-1`, initially `10.10.10.70`; keep every issuer/directory address |
+| `ansible/group_vars/foundation.yml` | Add its reserved `platform_host_ips.mon-1`, initially `10.10.14.70`; keep every issuer/directory address |
 
 Do not pass a monitor-only `platform_host_ips` file to Terraform: its shallow YAML merge would
 replace the complete issuer/directory map. Keep all addresses in the existing foundation input.

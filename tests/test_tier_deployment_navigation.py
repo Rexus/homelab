@@ -346,9 +346,20 @@ class DeploymentNavigation(TierRepositoryTestCase):
                 self.assertNotRegex(commands, r"scripts/init-local-files\.sh\s+--setup\s+intake\b")
             self.assertTrue(routed_from(trust, worker, 15), "Worker is selected after issuer acceptance")
             text = worker.read_text(encoding="utf-8")
-            install = re.search(r"(?m)^bash scripts/deploy\.sh intake\s*$", text)
-            self.assertIsNotNone(install, "Worker path needs the real combined VM/service installer")
-            prerequisite_links = list(links(worker, text[:install.start()]))
+            # The worker must stop for guest verification before it can initialize scsi1.
+            command = r"(?m)^bash scripts/deploy\.sh intake"
+            provision = re.search(command + r" --terraform-only\s*$", text)
+            install = re.search(command + r" --ansible-only\s*$", text)
+            self.assertIsNotNone(provision, "Provision the VM before the guest handoff")
+            self.assertIsNotNone(install, "Install the worker after the guest handoff")
+            self.assertNotRegex(text, command + r"\s*$")
+            before = text[:provision.start()]
+            self.assertIn("`delivery_edge` → `build` VNet, no guest tag", before)
+            self.assertIn("guest-handoff.md#approve-the-request", before)
+            handoff = text[provision.end():install.start()]
+            self.assertIn("guest-handoff.md#record-the-observations", handoff)
+            self.assertIn(".terraform/protection/intake/prod/guests.json", handoff)
+            prerequisite_links = list(links(worker, before))
             prerequisites = text.split('**Before starting:**', 1)[1].split('**Host:**', 1)[0]
             self.assertIn('persistent local journal', prerequisites)
             self.assertNotIn('complete [Stage 3', prerequisites)

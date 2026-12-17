@@ -21,7 +21,7 @@
         },
         {
           "id": "management",
-          "label": "Management attachment · management",
+          "label": "VM administration · admin",
           "kind": "group",
           "x": 347,
           "y": 89,

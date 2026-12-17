@@ -136,11 +136,16 @@ Edit these files in **Tier 0**, preserving existing entries:
 | File | Edit |
 | --- | --- |
 | `.env.local` | Proxmox endpoint/token and approved SSH public keys |
-| `terraform/common.tfvars` | Actual `network_zones.management` attachment or applied SDN lookup |
+| `terraform/common.tfvars` | `network_zones.management` → `admin` VNet, no guest tag, approved subnet and gateway |
 | `terraform/deployments/syslog/terraform.tfvars` | Receiver VMID, placement, size and `scsi1` data-disk capacity |
 | `ansible/inventory/hosts.yml` | Keep `log-1: {}` under `foundation_logging.hosts`; preserve inherited connection settings |
 | `ansible/group_vars/all.yml` | Login, standalone `platform_internal_domain` and accepted package proxy/mirror |
 | `ansible/group_vars/syslog.yml` | Receiver `platform_host_ips`, stable data device and approved package sources |
+
+Reserve `log-1` on `admin` (example `10.10.14.30`). For package access through the
+cache or verified mirror, add its approved source address (`10.10.14.30/32`) to
+`cache_squid_allowed_cidrs` or `software_intake_allowed_cidrs` on the selected service.
+The default admin source is `boot-1` only. Verify access before installing packages.
 
 In **Shared**, confirm `config/platform.tfvars` selects the destination node/VM-image storage and
 `templates/proxmox-catalog.tfvars` selects the approved Linux template.
@@ -176,7 +181,7 @@ a stock EPEL source alone does not establish the required syslog-ng version.
 
 [![log-1 with its guest OS, syslog-ng, management connection and separate originals disk](../../../architecture/generated/trust-and-evidence/ProtectedLoggingReceiverRealization.svg)](../../../architecture/generated/trust-and-evidence/ProtectedLoggingReceiverRealization.svg)
 
-**Design view:** *Figure: The reference uses log-1 for authenticated intake. The VM attaches to the management network. Its OS disk and guarded originals disk have distinct roles and use selected local Proxmox storage. Verify the actual host, datastore, mount and independent access.*
+**Design view:** *Figure: The reference uses log-1 for authenticated intake. The VM uses the `admin` VNet for VM administration. Its OS disk and guarded originals disk have distinct roles and use selected local Proxmox storage. Verify the actual host, datastore, mount and independent access.*
 In SkyView, open [IndependentOperationsProductArchitecture.sysml](../../../architecture/model/cloud-service-management/operations/IndependentOperationsProductArchitecture.sysml)
 and select **Protected logging | Receiver guest realization**.
 

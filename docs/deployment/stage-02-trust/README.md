@@ -152,7 +152,7 @@ Edit in **`<prefix>-tier-0/`**:
 | `terraform/deployments/foundation/terraform.tfvars` | `vm_instances["ca-1"]`: approved Debian `template_vm_id`, unused VMID, placement, live storage and `extra_disks` capacity |
 | `ansible/inventory/hosts.yml` | `ca-1` in `issuing_ca`; keep `root_ca` empty on connected inventory |
 | `ansible/group_vars/foundation.yml` | Reserved `platform_host_ips.ca-1`; preserve the complete existing IP map |
-| `terraform/common.tfvars` | Applied `network_zones.cryptography` attachment or its actual bridge/VLAN/subnet |
+| `terraform/common.tfvars` | `network_zones.cryptography` → `crypto` VNet, no guest tag, approved subnet and gateway |
 | `.env.local` | Real Proxmox credentials and approved SSH public-key paths |
 | `ansible/group_vars/all.yml` | Accepted Stage 1 package proxy/mirror and standalone `platform_internal_domain`; retain the bootstrap login and approved key |
 

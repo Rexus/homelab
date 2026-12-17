@@ -5,6 +5,12 @@ or [publication worker](../deployment/stage-02-trust/step-15b-verified-intake.md
 commissioning, loss and repair. Tier 0 also uses it for the three-host cluster.
 It evaluates supplied evidence offline. It cannot grant permissions, collect site data or start a repair.
 
+The generated Shared capacity input still describes the three-host HA baseline.
+That baseline cannot support [one-host maintenance with HA](../operations/01-hosting/proxmox-ha.md#node-maintenance).
+Use the [separate four-host assessment](implementation-binding.md#screen-a-maintenance-window)
+to review planned drains. It checks hypothetical VM placements and gives no site approval.
+Reconcile the selected deployment, actual voters and physical inventory before any window.
+
 ## Select the service and restoration plan
 
 In the owning tier, prepare a private `.terraform/protection/<setup>/<environment>/selection.json`

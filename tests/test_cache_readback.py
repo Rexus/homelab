@@ -135,7 +135,7 @@ class CacheReadback(unittest.TestCase):
 
     def test_tier_zero_rule_in_guide_covers_the_tier_two_starter(self):
         root = gate.binding.ROOT
-        guide = (root / "docs/deployment/foundation/proxmox/step-1b-cluster-ha.md").read_text()
+        guide = (root / "docs/deployment/stage-01-software-intake/README.md").read_text()
         block, = re.findall(r"^```yaml\n(proxmox_ha_resources:.*?)^```", guide, re.M | re.S)
         desired = yaml.safe_load(block)
         guests = gate.binding.read_hcl(root / "tier-2/terraform/deployments/cache/terraform.tfvars.example")
@@ -176,7 +176,8 @@ class CacheReadback(unittest.TestCase):
                 self.assertEqual(report["binding"]["requireVmRedundancy"], count > 1)
                 self.assertFalse(report["binding"]["referenceExample"])
                 self.assertEqual(report["plan"]["creations"], count)
-                native.assert_called_once_with({"cache": "external_edge"}, gate.binding.cache_selection(keys, mode))
+                native.assert_called_once_with({"cache": "external_edge"}, gate.binding.cache_selection(keys, mode),
+                                               reference_vnets=None)
                 observed.update(planSHA256=report["plan"]["planSHA256"],
                                 bindingSHA256=report["binding"]["bindingSHA256"])
                 readback = root / "observed.json"
@@ -387,13 +388,31 @@ class CacheReadback(unittest.TestCase):
         with self.assertRaisesRegex(gate.Rejected, "provider-planned-mac"):
             self.observe()
 
-    def test_sdn_lookup_must_resolve_the_same_vnet_and_static_subnet(self):
+    def select_prepared_vnet(self):
         for guest in self.expected.values():
-            guest.update(sdn_lookup=True, bridge="edge", vlan_id=None, ipv4_address=None, ipv4_gateway=None)
+            guest.update(bridge="edge", vlan_id=None)
         for module, row, vm in zip(self.modules, self.plan["resource_changes"], self.receipt["proxmox"]):
             for values in (module["resources"][0]["values"], row["change"]["after"]):
-                values["network_device"][0].update(bridge="edge", vlan_id=None)
+                values["network_device"][0].update(bridge="edge", vlan_id=0)
             vm["network"]["net0"] = vm["network"]["net0"].replace("vmbr9", "edge").replace(",tag=320", "")
+
+    def test_prepared_vnet_with_explicit_addresses_needs_no_lookup_or_guest_tag(self):
+        self.select_prepared_vnet()
+        with patch.object(self, "plan", json.loads(self.capture())):
+            self.assertEqual(self.observe()["vipOwners"], 1)
+        nic = self.vm["network"]["net0"]
+        for invalid in (nic + ",tag=320", nic.replace("bridge=edge", "bridge=build")):
+            with self.subTest(nic=invalid), patch.dict(self.vm["network"], net0=invalid), self.assertRaises(gate.Rejected):
+                self.observe()
+        for row in (self.first, self.change["after"]):
+            row["network_device"][0]["vlan_id"] = 320
+        with self.assertRaises(gate.Rejected):
+            self.check()
+
+    def test_sdn_lookup_must_resolve_the_same_vnet_and_static_subnet(self):
+        self.select_prepared_vnet()
+        for guest in self.expected.values():
+            guest.update(sdn_lookup=True, ipv4_address=None, ipv4_gateway=None)
         with self.assertRaisesRegex(gate.Rejected, "missing-sdn-lookup"):
             self.check()
         lookup = {"query": {"vnet": "edge"}, "result": {"cidr_ipv4": "192.0.2.0/24", "gateway_ipv4": "192.0.2.1"}}
@@ -532,7 +551,8 @@ class CacheReadback(unittest.TestCase):
             output = io.StringIO()
             with redirect_stdout(output):
                 self.assertEqual(gate.main(args), 0, output.getvalue())
-            native.assert_called_once_with({"cache": "external_edge"}, gate.binding.cache_selection())
+            native.assert_called_once_with({"cache": "external_edge"}, gate.binding.cache_selection(),
+                                           reference_vnets=None)
             self.change["after_unknown"] = {"initialization": [{"ip_config": [{"ipv4": [{"address": True}]}]}]}
             with self.assertRaisesRegex(gate.Rejected, "unknown-planned"):
                 gate.check_plan(json.loads(self.capture()), self.expected)

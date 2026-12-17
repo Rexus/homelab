@@ -14,7 +14,7 @@ variable "images" {
     image_path              = string
     image_file_name         = optional(string)
     sha256                  = string
-    bridge                  = optional(string, "vmbr0")
+    bridge                  = optional(string, "admin")
     vlan_id                 = optional(number)
     nic_firewall            = optional(bool, true)
     nic_mtu                 = optional(number, 1500)
@@ -33,6 +33,11 @@ variable "images" {
     efi_pre_enrolled_keys = optional(bool, false)
     tpm_version           = optional(string)
   }))
+
+  validation {
+    condition     = alltrue([for image in var.images : image.bridge != "admin" || image.vlan_id == null])
+    error_message = "The admin VNet owns its VLAN tag. To set vlan_id, select a direct VLAN-aware bridge explicitly."
+  }
 
   validation {
     condition = alltrue([

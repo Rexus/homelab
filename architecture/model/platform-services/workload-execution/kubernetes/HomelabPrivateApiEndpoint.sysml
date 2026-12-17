@@ -39,14 +39,13 @@ package HomelabPrivateApiEndpoint {
     }
 
     part <'HL-PRIVATE-CONTROL-API-REFERENCE'> 'Private Control API reference' {
-        ref part <'HL-PRIVATE-API-MGMT-NET'> 'Management guest attachment'
+        ref part <'HL-PRIVATE-API-MGMT-NET'> 'VM administration'
             : PlatformNetworkArchitecture::GuestNetworkSegment =
-                PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Host management' {
-            port guests : PlatformNetworkArchitecture::GuestNetworkLink
-                :>> PlatformNetworkArchitecture::GuestNetworkSegment::guests;
+                PlatformNetworkArchitecture::'Platform network plan'.'Control'.'VM administration' {
+            port admin : PlatformNetworkArchitecture::GuestNetworkLink :>> PlatformNetworkArchitecture::GuestNetworkSegment::guests;
             doc /* This is the management network selected by the gateway Terraform example.
-                Attachment does not grant authorization. Site input owns the actual bridge,
-                VLAN, address and static VIP/peer identities. */
+                Attachment does not grant authorization. Site input owns the VNet ID,
+                address and static VIP/peer identities. */
         }
         ref part <'HL-PRIVATE-API-CONTROL-NET'> 'Control cluster network'
             : PlatformNetworkArchitecture::GuestNetworkSegment =
@@ -106,15 +105,15 @@ package HomelabPrivateApiEndpoint {
             port proxyBackend : PrivateApiEndpoint;
         }
         connection <'HL-PRIVATE-API-GW1-NIC'> 'Gateway 1 management attachment'
-            connect 'api-gw-1 · HAProxy / Keepalived'.'VirtIO NIC'.attachment to 'Management guest attachment'.guests;
+            connect 'api-gw-1 · HAProxy / Keepalived'.'VirtIO NIC'.attachment to 'VM administration'.admin;
         connection <'HL-PRIVATE-API-GW2-NIC'> 'Gateway 2 management attachment'
-            connect 'api-gw-2 · HAProxy / Keepalived'.'VirtIO NIC'.attachment to 'Management guest attachment'.guests;
+            connect 'api-gw-2 · HAProxy / Keepalived'.'VirtIO NIC'.attachment to 'VM administration'.admin;
         dependency <'HL-PRIVATE-API-GW1-DISK'> 'Gateway 1 local OS disk backing'
             from 'api-gw-1 · HAProxy / Keepalived'::'OS disk' to 'Proxmox local gateway storage';
         dependency <'HL-PRIVATE-API-GW2-DISK'> 'Gateway 2 local OS disk backing'
             from 'api-gw-2 · HAProxy / Keepalived'::'OS disk' to 'Proxmox local gateway storage';
         dependency <'HL-PRIVATE-API-VIP-MGMT'> 'Private VIP belongs to the gateway network'
-            from 'Control API VIP' to 'Management guest attachment';
+            from 'Control API VIP' to 'VM administration';
         dependency <'HL-PRIVATE-API-BACKEND-NET'> 'Control plane API uses the separate cluster network'
             from 'Control KaaS control planes' to 'Control cluster network';
         dependency <'HL-PRIVATE-API-GW1-EXEC'> 'Gateway 1 executes on Proxmox'
