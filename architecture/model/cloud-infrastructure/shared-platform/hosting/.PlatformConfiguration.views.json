@@ -16,6 +16,33 @@
         {"element": "HL-CFG-CEPH-TYPE", "x": 1000, "y": 70, "width": 440, "height": 140}
       ],
       "edges": []
+    },
+    {
+      "id": "combined-workload-capacity",
+      "title": "Shared Platform | Select topology and check workload capacity",
+      "owner": ".",
+      "subject": "HL-FN-PLATFORM-COMBINED-CAPACITY",
+      "presentation": true,
+      "width": 1950,
+      "height": 630,
+      "compartments": {"documentation": "hide", "ports": "hide", "attributes": "hide"},
+      "nodes": [
+        {"element": "HL-UC-PLATFORM-TOPOLOGY", "x": 30, "y": 30, "width": 335, "height": 174, "labels": [{"text": "Choose HA or maintenance.", "x": 16, "y": 90, "size": 16}, {"text": "Approve the exact host set.", "x": 16, "y": 114, "size": 16}]},
+        {"element": "HL-REQ-PLATFORM-COMBINED-CAPACITY", "x": 525, "y": 30, "width": 345, "height": 174, "labels": [{"text": "Account for every VM and", "x": 16, "y": 90, "size": 16}, {"text": "all reserved capacity.", "x": 16, "y": 114, "size": 16}]},
+        {"element": "HL-FN-PLATFORM-COMBINED-CAPACITY", "x": 1030, "y": 30, "width": 358, "height": 174, "labels": [{"text": "Try normal placement, each", "x": 16, "y": 90, "size": 16}, {"text": "loss and each selected drain.", "x": 16, "y": 114, "size": 16}]},
+        {"element": "HL-VC-PLATFORM-COMBINED-CAPACITY", "x": 1560, "y": 30, "width": 360, "height": 174, "labels": [{"text": "Retain feasible placements.", "x": 16, "y": 90, "size": 16}, {"text": "Block incomplete evidence.", "x": 16, "y": 114, "size": 16}]},
+        {"element": "HL-CFG-DEPLOYMENT-TOPOLOGY", "x": 425, "y": 377, "width": 570, "height": 198, "labels": [{"text": "Match physical servers to runtime nodes.", "x": 16, "y": 90, "size": 16}, {"text": "Keep voter, VM and storage counts independent.", "x": 16, "y": 114, "size": 16}, {"text": "Check each destination for CPU, RAM, local disk, ", "x": 16, "y": 138, "size": 16}, {"text": "network access and shared storage.", "x": 16, "y": 162, "size": 16}]},
+        {"element": "HL-THREE-HOST-CONFIGURATION", "x": 1065, "y": 377, "width": 375, "height": 198, "labels": [{"text": "At least 3 independent hosts", "x": 16, "y": 90, "size": 16}, {"text": "Verify each single loss.", "x": 16, "y": 114, "size": 16}, {"text": "Keep peers separated. Check", "x": 16, "y": 138, "size": 16}, {"text": "quorum before any restart.", "x": 16, "y": 162, "size": 16}]},
+        {"element": "HL-MAINT-CONFIG", "x": 1515, "y": 377, "width": 405, "height": 198, "labels": [{"text": "At least 4 independent hosts", "x": 16, "y": 90, "size": 16}, {"text": "Try every drain. Use the same", "x": 16, "y": 114, "size": 16}, {"text": "evacuation for each further loss.", "x": 16, "y": 138, "size": 16}, {"text": "Requalify before resuming work.", "x": 16, "y": 162, "size": 16}]}
+      ],
+      "edges": [
+        {"element": "HL-COMBINED-NEED", "from": "HL-REQ-PLATFORM-COMBINED-CAPACITY", "to": "HL-UC-PLATFORM-TOPOLOGY", "points": [[525, 115], [365, 115]]},
+        {"element": "HL-COMBINED-OBLIGATION", "from": "HL-FN-PLATFORM-COMBINED-CAPACITY", "to": "HL-REQ-PLATFORM-COMBINED-CAPACITY", "points": [[1030, 115], [870, 115]]},
+        {"element": "HL-COMBINED-CHECK", "from": "HL-VC-PLATFORM-COMBINED-CAPACITY", "to": "HL-FN-PLATFORM-COMBINED-CAPACITY", "points": [[1560, 115], [1388, 115]]},
+        {"element": "HL-COMBINED-SELECTION", "from": "HL-FN-PLATFORM-COMBINED-CAPACITY", "to": "HL-CFG-DEPLOYMENT-TOPOLOGY", "points": [[1145, 204], [1145, 283], [708, 283], [708, 377]]},
+        {"element": "HL-COMBINED-HA-EXAMPLE", "from": "HL-VC-PLATFORM-COMBINED-CAPACITY", "to": "HL-THREE-HOST-CONFIGURATION", "points": [[1630, 204], [1630, 279], [1250, 279], [1250, 377]]},
+        {"element": "HL-COMBINED-MAINT-EXAMPLE", "from": "HL-VC-PLATFORM-COMBINED-CAPACITY", "to": "HL-MAINT-CONFIG", "points": [[1765, 204], [1765, 377]]}
+      ]
     }
   ]
 }

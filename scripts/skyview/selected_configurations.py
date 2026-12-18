@@ -151,10 +151,15 @@ def obligations(inspection=None, configuration=CONFIGURATION):
               + ".hostCount, " + configuration + ".oneHostFailureBudget)"}
     pending = []
     if configuration == CONFIGURATION:
-        result["hostHaPopulation"] = f"HomelabRecoveryRequirements::HighAvailabilityPopulation({configuration}.hostCount)"
+        result["hostHaPopulation"] = (
+            f"HomelabRecoveryRequirements::HighAvailabilityPopulation({configuration}.hostCount) and "
+            f"PlatformConfiguration::TopologyAllowed(false, {configuration}.hostCount, {configuration}.hostCount) and "
+            f"not HomelabRecoveryRequirements::HighAvailabilityPopulation({configuration}.hostCount - 1)")
         result["maintenanceHostPopulation"] = (
             f"PlatformConfiguration::PlatformCounts({MAINTENANCE}.hostCount, {MAINTENANCE}.oneHostFailureBudget) and "
-            f"HomelabRecoveryRequirements::HostMaintenancePopulation({MAINTENANCE}.hostCount)")
+            f"HomelabRecoveryRequirements::HostMaintenancePopulation({MAINTENANCE}.hostCount) and "
+            f"PlatformConfiguration::TopologyAllowed(true, {MAINTENANCE}.hostCount, {MAINTENANCE}.hostCount) and "
+            f"not HomelabRecoveryRequirements::HostMaintenancePopulation({MAINTENANCE}.hostCount - 1)")
         result["cacheDeployment"] = (
             f"{CACHE_REFERENCE}.requireVmRedundancy and "
             f"HomelabRecoveryRequirements::VmDeploymentAllowed({CACHE_REFERENCE}.memberCount, "

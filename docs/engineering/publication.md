@@ -96,6 +96,7 @@ native view filters.
 | `runtime-service-trust` | `HL-VIEW-RUNTIME-SERVICE-TRUST` | [HomelabRuntimeTrust.svg](../../architecture/generated/service-access/HomelabRuntimeTrust.svg) | How does the client verify the identity presented by the serving endpoint after enrollment? |
 | `shared-platform-providers` | `HL-VIEW-PLATFORM-PROVIDERS` | [Shared platform providers](../../architecture/generated/platform/SharedPlatformProviders.svg) | Which execution, storage, network and physical backing roles serve the tiers? |
 | `shared-platform-solution` | `HL-VIEW-PLATFORM-SOLUTION` | [Shared Platform \| Platform solution](../../architecture/generated/platform/SharedPlatformSolution.svg) | How does Tier 0 provision guests and keep the members of each protected group on independent hosts? |
+| `combined-workload-capacity` | `HL-VIEW-COMBINED-CAPACITY` | [Shared Platform \| Select topology and check workload capacity](../../architecture/generated/platform/hosting/CombinedWorkloadCapacity.svg) | Can the selected hosts carry all workloads together during normal operation, a host loss and planned maintenance? |
 | `host-maintenance-window` | `HL-VIEW-HOST-MAINTENANCE-WINDOW` | [Shared Platform \| Maintain one host with HA](../../architecture/generated/platform/hosting/HostMaintenanceWindow.svg) | Which hosts remain during a planned drain and what must be verified before continuing? |
 | `platform-use-case-coverage` | `HL-VIEW-PLATFORM-USE-CASES` | [Shared Platform \| Use cases](../../architecture/generated/platform/PlatformUseCaseCoverage.svg) | Who requests capacity, checks placement and assesses recovery? |
 | `platform-obligations` | `HL-VIEW-PLATFORM-OBLIGATIONS` | [Shared Platform \| Obligations](../../architecture/generated/platform/PlatformObligations.svg) | Which checks apply to every guest and which apply to a protected group? |
@@ -326,6 +327,9 @@ Configuration design uses
 subject `HL-CFG-PLATFORM-TYPE`, as its rendering input. It shows reusable contracts, while
 [ThreeHostBaseline.sysml](../../architecture/model/configurations/ThreeHostBaseline.sysml) selects
 concrete values and named subsets. It is not another host inventory or a picture of runtime state.
+The [combined workload view](../reference/capabilities/04-hosting/05-availability.md#check-the-whole-workload)
+uses the same rendering file and the action `HL-FN-PLATFORM-COMBINED-CAPACITY` as its subject.
+It connects the ordinary HA and maintenance selections to the same verification case.
 
 The real SkyView renderer resolves the saved
 selectors and relationships, rejects invalid routes/selections and writes the registered SVGs. `--check`
@@ -343,8 +347,9 @@ SkyView reads the adjacent JSON files for presentation. Native evaluation fixtur
 These exports are the publication baseline. The pinned Linux check verifies native SysML, screens
 the three-host HA baseline and [four-host maintenance selection](../../architecture/model/configurations/FourHostMaintenance.sysml),
 and compares regenerated SVGs and the manifest byte for byte.
-The guide check verifies published embeds and their exact native captions. It also checks that
-the original reader figures remain visible in order unless covered by a recorded replacement.
+The 77 saved layout files select 151 views. The guide check verifies published embeds
+and their exact native captions. It also checks that the original reader figures remain
+visible in order unless covered by a recorded replacement.
 
 The publisher evaluates the registered native fixtures in one load of the validated source set.
 Each fixture keeps its own `Prove()` calculation. Only an exact match for every case bit
@@ -354,6 +359,10 @@ case count and scope. `intakeContinuityAssessment` covers 16 synthetic cases for
 dependencies and retained software. `availabilityAssessment` checks VM populations, host
 loss margins and synthetic SLA outcomes. `foundationHandoffAssessment` checks connected
 and offline admission, the tested template and both recovery results.
+`combinedCapacityAssessment` runs [CombinedCapacityProbe](../../tests/fixtures/CombinedCapacityProbe.sysml)
+with 20 synthetic cases for topology, reserved capacity, quorum and admission. Its expected
+result is `1048575` with all 20 bits set. The [site workload check](workload-capacity.md)
+requires the complete inventory and planned resources separately.
 `platformGuestHandoffAssessment` checks [creation, evidence scope and guest release](verification.md#platform-guest-handoff)
 in 21 synthetic cases. `platformLifecycleAssessment` checks [template approval, retained provenance
 and delegated writes](verification.md#baseline-publication-and-delegated-capacity) in 24 cases.

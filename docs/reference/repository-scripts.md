@@ -90,6 +90,8 @@ It never configures a Talos guest through Ansible.
 Each tier's independent Kubernetes cluster currently uses the [Talos implementation](../deployment/stage-04-kubernetes/procedures/talos-terraform.md)
 and `bash scripts/kubernetes-cluster.sh init` from its own root. It owns a separate state
 root, uses tier-local inventory, and does not use the Linux setup/environment wrapper.
+Both wrappers support [combined pool checks](../engineering/workload-capacity.md).
+Keep the Kubernetes binary and its `.context` together. Replan older binaries without a context.
 `export-plan` writes the existing saved plan as sensitive JSON under `secrets/talos/`
 using that same backend and working-data context. It does not apply the plan. The
 [Kubernetes SSO procedure](../deployment/stage-05-identity/procedures/kubernetes-sso.md)

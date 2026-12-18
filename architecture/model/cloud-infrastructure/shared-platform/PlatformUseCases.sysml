@@ -5,6 +5,28 @@ package PlatformUseCases {
         baselines and enforces the resource and privilege limits. The same provider
         can support an individual guest or a protected group. */
 
+    use case <'HL-UC-PLATFORM-TOPOLOGY'> selectTopology : SYSMOD::SystemUseCase {
+        subject platform : HomelabLogicalArchitecture::SharedPlatformService;
+        actor operator : HomelabLogicalArchitecture::Administrator =
+            HomelabLogicalArchitecture::context.Administrators;
+        actor owner : HomelabLogicalArchitecture::ServiceOwner =
+            HomelabLogicalArchitecture::context.'Service owners';
+        objective { doc /* Select the host pool and determine whether all workloads can
+            share it under the requested operating and failure conditions. */ }
+        ref action assessment : PlatformFunctionalArchitecture::AssessCombinedCapacity =
+            PlatformFunctionalArchitecture::assessCombinedCapacity;
+        doc Scenario /* The operator selects ordinary HA or HA during maintenance and
+            the approved host population. Service owners identify affected workloads,
+            demand and protection obligations. Check the planned deployment and all
+            required outages together. Recheck observed placement after any change. */
+        doc Refusal /* Defer the change or withhold the protection claim if a selection
+            differs, any scenario fails or evidence is incomplete. A larger inventory
+            requires an approved selection before it can count toward this deployment. */
+    }
+    dependency <'HL-TOPOLOGY-CHANGE'> from selectTopology to HomelabChangeUseCases::changeDesiredCapacity;
+    dependency <'HL-TOPOLOGY-MAINTENANCE'> 'For a planned drain' from selectTopology
+        to HomelabSystemSpecification::maintainHost;
+
     use case <'HL-UC-PLATFORM-GUEST'> provisionTemplateGuest : SYSMOD::SystemUseCase {
         subject platform : HomelabLogicalArchitecture::SharedPlatformService =
             HomelabLogicalArchitecture::context.homelab.'Shared platform';

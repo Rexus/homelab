@@ -12,6 +12,8 @@ Available setups are listed in the current tier's .deployment-setups file.
 Each setup owns a Terraform root, inventory inputs and Ansible recipe in that tier.
 For cache and intake, plan and apply require the reviewed selection in
 .terraform/protection/<setup>/<environment>/selection.json (default environment prod).
+For any guest setup, pool.json in that directory enables combined workload review.
+It is required when the guest selection declares a topology.
 Deployment also requires independent provider and guest evidence in guests.json
 beside the applied receipt. Resume with --ansible-only after direct provisioning
 or repeat the same --plan-file invocation to resume its configuration.
@@ -261,6 +263,7 @@ fi
 source "$(dirname "${BASH_SOURCE[0]}")/lib/deployment-context.sh"
 source "$automation_root/scripts/lib/deployment-record.sh"
 source "$automation_root/scripts/lib/provider-environment.sh"
+source "$automation_root/scripts/lib/workload-pool.sh"
 require_owned_setup "$setup_name"
 require_current_terraform_layout "$setup_name"
 
@@ -300,7 +303,8 @@ if [[ -n "$saved_plan" ]]; then
     exit 1
   fi
   if [[ "$plan_only" == true ]]; then
-    rm -f -- "$saved_plan" "$saved_plan.context" "$saved_plan.applied.context" "$saved_plan.capacity.json"
+    rm -f -- "$saved_plan" "$saved_plan.context" "$saved_plan.applied.context" \
+      "$saved_plan.capacity.json" "$saved_plan.pool.json"
     mkdir -p -- "$(dirname "$saved_plan")"
   elif [[ ! -f "$saved_plan" && ! -f "$saved_plan.applied.context" ]]; then
     echo "No saved plan. Plan and review this exact deployment first." >&2
@@ -533,6 +537,7 @@ retire_guest_handoff() {
 
 retire_capacity_receipt() {
   # A failed apply/destroy can still change resources. Keep the prior receipt as history only.
+  retire_workload_receipt "$repo_root/.terraform/protection/$setup_name/$deployment_env"
   if [[ -n "$protection_dir" ]]; then
     retire_guest_handoff
     if [[ -f "$protection_dir/applied.json" ]]; then
@@ -543,6 +548,8 @@ retire_capacity_receipt() {
 
 apply_checked_plan() {
   local plan="$1" report="$2"
+  # Verify before the delegated writer consumes a one-use authorization.
+  check_workload_plan verify "$plan"
   if [[ "${plan##*/}" == delegated-* || -n "${HOMELAB_DELEGATED_REQUEST:-}" ]]; then
     # Reserved plans can be consumed only through the Tier 0 runner, under both locks.
     [[ -n "${HOMELAB_DELEGATED_REQUEST:-}" && "$terraform_only" == true ]] || return 1
@@ -556,6 +563,7 @@ apply_checked_plan() {
     mv -- "$saved_plan.context" "$saved_plan.applied.context"
     rm -f -- "$saved_plan"
   fi
+  record_workload_receipt "$plan"
   if [[ -n "$selection_file" ]]; then
     python3 "$automation_root/scripts/check_capacity.py" applied \
       --report "$report" --output "$protection_dir/applied.json"
@@ -570,6 +578,11 @@ apply_reviewed_plan() {
   if [[ -n "$selection_file" && ( ! -f "$context_path" || -L "$context_path" \
       || ! -f "$saved_plan.capacity.json" || -L "$saved_plan.capacity.json" ) ]]; then
     echo "A local saved plan context and capacity review are required. Review a new plan." >&2
+    exit 1
+  fi
+  if [[ -n "$workload_pool" && ( ! -f "$context_path" || -L "$context_path" \
+      || ! -f "$saved_plan.pool.json" || -L "$saved_plan.pool.json" ) ]]; then
+    echo "Missing or unsafe saved workload context. Review a new plan." >&2
     exit 1
   fi
   if ! saved_plan_context | cmp -s - "$context_path"; then
@@ -605,9 +618,13 @@ prepare_reviewed_plan() {
     rm -f -- "$plan" "$plan.capacity.json"
     exit 1
   fi
+  if ! check_workload_plan plan "$plan"; then
+    rm -f -- "$plan" "$plan.capacity.json" "$plan.pool.json"
+    exit 1
+  fi
   if [[ -n "$saved_plan" ]]; then
     if ! saved_plan_context > "$saved_plan.context"; then
-      rm -f -- "$saved_plan" "$saved_plan.context" "$saved_plan.capacity.json"
+      rm -f -- "$saved_plan" "$saved_plan.context" "$saved_plan.capacity.json" "$saved_plan.pool.json"
       exit 1
     fi
     return
@@ -618,7 +635,17 @@ prepare_reviewed_plan() {
 
   # Terraform applies a saved binary without prompting. Confirm the checked temporary one here.
   if [[ "$auto_approve" != true ]]; then
-    sha256sum -- "$plan" "$selection_file" "$plan.capacity.json" > "$review_dir/review.sha256"
+    local -a reviewed=("$plan")
+    if [[ -n "$selection_file" ]]; then
+      reviewed+=("$selection_file" "$plan.capacity.json")
+    fi
+    if [[ -n "$workload_pool" ]]; then
+      reviewed+=("$workload_pool" "$plan.pool.json")
+      if [[ -n "$workload_selection" && -z "$selection_file" ]]; then
+        reviewed+=("$workload_selection")
+      fi
+    fi
+    sha256sum -- "${reviewed[@]}" > "$review_dir/review.sha256"
     printf 'Apply the checked %s plan for %s? Type yes to proceed: ' "$setup_name" "$deployment_env"
     if ! IFS= read -r approval || [[ "$approval" != yes ]]; then
       echo "Apply cancelled." >&2
@@ -654,8 +681,8 @@ run_terraform() {
       [[ "$workspace" == default ]] || exit 1
     fi
 
-    if [[ -n "$selection_file" ]]; then
-      review_dir="$(mktemp -d "$protection_dir/.review.XXXXXXXX")"
+    if [[ -n "$selection_file" || -n "$workload_pool" ]]; then
+      review_dir="$(mktemp -d "$repo_root/.terraform/protection/$setup_name/$deployment_env/.review.XXXXXXXX")"
       trap 'rm -rf -- "$review_dir"' EXIT
     fi
 
@@ -720,7 +747,7 @@ run_terraform() {
       exit 0
     fi
 
-    if [[ -n "$saved_plan" || -n "$selection_file" ]]; then
+    if [[ -n "$saved_plan" || -n "$selection_file" || -n "$workload_pool" ]]; then
       prepare_reviewed_plan "${terraform_args[@]}"
       exit 0
     fi
@@ -728,10 +755,13 @@ run_terraform() {
     # Other setups retain Terraform's own planning and approval.
     if [[ "$plan_only" == true ]]; then
       terraform plan "${terraform_args[@]}"
-    elif [[ "$auto_approve" == true ]]; then
-      terraform apply -input=false -auto-approve "${terraform_args[@]}"
     else
-      terraform apply "${terraform_args[@]}"
+      retire_workload_receipt "$repo_root/.terraform/protection/$setup_name/$deployment_env"
+      if [[ "$auto_approve" == true ]]; then
+        terraform apply -input=false -auto-approve "${terraform_args[@]}"
+      else
+        terraform apply "${terraform_args[@]}"
+      fi
     fi
   )
 }
@@ -741,6 +771,12 @@ saved_plan_context() {
   if [[ -n "$selection_file" ]]; then
     # The report includes the binary plan digest and survives deletion of a consumed plan.
     inputs+=("$selection_file" "$saved_plan.capacity.json")
+  fi
+  if [[ -n "$workload_pool" ]]; then
+    inputs+=("$workload_pool" "$saved_plan.pool.json")
+    if [[ -n "$workload_selection" && -z "$selection_file" ]]; then
+      inputs+=("$workload_selection")
+    fi
   fi
   python3 "$automation_root/scripts/saved-plan-context.py" \
     --repo "$repo_root" --shared "$automation_root" --setup "$setup_name" \
@@ -794,6 +830,7 @@ check_required_files
 readonly saved_plan
 load_env_file
 selection_file=""
+workload_pool=""
 if [[ -n "$protection_dir" ]]; then
   if [[ "$plan_only" == false && "$terraform_only" == false && "$destroy" == false ]]; then
     retire_guest_handoff
@@ -817,6 +854,9 @@ if [[ -n "$protection_dir" ]]; then
   fi
 fi
 if [[ "$ansible_only" == false ]]; then
+  if [[ "$destroy" == false ]]; then
+    configure_workload_pool "$repo_root" "$automation_root" "$setup_name" "$deployment_env"
+  fi
   # Keep this small guard aligned with Kubernetes and standalone template publication.
   for tls_option in PROXMOX_VE_INSECURE PM_VE_INSECURE; do
     case "${!tls_option:-}" in

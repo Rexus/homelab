@@ -106,6 +106,7 @@ Open the **Diagrams** branch of these sources for the additional saved views.
 | [Trust \| Infrastructure issuer roles and obligations](../../architecture/generated/trust/HomelabIssuerObligations.svg) | `HomelabLogicalArchitecture.sysml` |
 | [Shared Platform \| Proxmox switched host networking](../../architecture/generated/platform/networking/ProxmoxSwitchedHostNetworking.svg) | `cloud-infrastructure/hardware/networking/ProxmoxHostNetworkRealization.sysml` |
 | [Shared Platform \| Platform solution](../../architecture/generated/platform/SharedPlatformSolution.svg) | `cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml` |
+| [Shared Platform \| Select topology and check workload capacity](../../architecture/generated/platform/hosting/CombinedWorkloadCapacity.svg) | `cloud-infrastructure/shared-platform/hosting/PlatformConfiguration.sysml` |
 | [Shared Platform \| Maintain one host with HA](../../architecture/generated/platform/hosting/HostMaintenanceWindow.svg) | `configurations/FourHostMaintenance.sysml` |
 | [Shared Platform \| Use cases](../../architecture/generated/platform/PlatformUseCaseCoverage.svg) | `cloud-infrastructure/shared-platform/PlatformUseCases.sysml` |
 | [Shared Platform \| Obligations](../../architecture/generated/platform/PlatformObligations.svg) | `cloud-infrastructure/shared-platform/PlatformRequirements.sysml` |
@@ -230,7 +231,10 @@ Keep SkyView's default colours.
 `configurations/ThreeHostBaseline.sysml` selects the accepted counts and A/B/C slots.
 `configurations/FourHostMaintenance.sysml` selects four independent hosts for
 [one-at-a-time maintenance](../operations/01-hosting/proxmox-ha.md#node-maintenance).
-Review the four runtime allocations alongside the three-host HA reference.
+Review the four runtime allocations alongside the three-host HA reference. Open
+**Shared Platform | Select topology and check workload capacity** in
+`cloud-infrastructure/shared-platform/hosting/PlatformConfiguration.sysml` to trace
+both selections to the [whole workload check](../reference/capabilities/04-hosting/05-availability.md#check-the-whole-workload).
 Generic definitions use count-driven collections and placement predicates; worker and per-host OSD
 values remain unknown. Illustrative twenty-host eligibility and two-host rejection are analytical
 screens, not deployed configurations or runtime resilience results.

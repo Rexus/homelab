@@ -37,13 +37,13 @@ class CapacityProjection(unittest.TestCase):
     def test_published_selection_projects_only_the_checked_scalars_and_digest(self):
         self.assertEqual(published_model(self.kit), {
             "modelSourcesSHA256": self.assessment["modelSourcesSHA256"],
-            "hostCount": 3, "oneHostFailureBudget": 1,
+            "hostCount": 3, "oneHostFailureBudget": 1, "topologyMinimums": {"ha": 3, "maintenance": 4},
         })
 
     def test_actual_native_inputs_and_pins_must_match(self):
         for name in ("architecture/model/configurations/ThreeHostBaseline.sysml",
                      "architecture/model/configurations/FourHostMaintenance.sysml",
-                     "tests/fixtures/HostMaintenanceProbe.sysml",
+                     "tests/fixtures/HostMaintenanceProbe.sysml", "tests/fixtures/CombinedCapacityProbe.sysml",
                      "scripts/skyview/toolchain.lock.json", "scripts/skyview/InspectConfiguration.java",
                      "tests/fixtures/ProtectedCapacityProbe.sysml", "tests/fixtures/RestorationMilestoneProbe.sysml"):
             with self.subTest(path=name):
@@ -57,7 +57,7 @@ class CapacityProjection(unittest.TestCase):
 
     def test_stale_or_partial_publication_refused(self):
         for field in ("platformLifecycleAssessment", "nativeValidation", "configurationAssessment", "proxmoxHaAssessment",
-                      "hostMaintenanceAssessment",
+                      "hostMaintenanceAssessment", "combinedCapacityAssessment",
                       "availabilityAssessment", "vmPairSpreadAssessment", "protectedCapacityAssessment", "restorationMilestoneAssessment"):
             with self.subTest(field=field):
                 result = self.receipt[field]
@@ -86,6 +86,9 @@ class CapacityProjection(unittest.TestCase):
             (selection["declaredHostCountBindings"], "status", "skipped"),
             (selection["placementConsistency"]["collectionSizes"], "runtime", 2),
             (selection["selectedParameters"], "hostCount", [4]),
+            (selection["selectedParameters"], "maintenance.hostCount", [3]),
+            (selection["placementConsistency"], "maintenanceRuntimePhysicalHosts", {}),
+            (selection["placementConsistency"], "runtimePhysicalHosts", {"a": "x", "b": "x", "c": "y"}),
             (selection["selectedParameters"], "oneHostFailureBudget", [True]),
             (selection["selectedParameters"], "oneHostFailureBudget", [2]),
         ):

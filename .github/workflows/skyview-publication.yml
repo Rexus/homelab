@@ -69,6 +69,7 @@ jobs:
           command -v jq
           "$binding_python" -m unittest discover -s tests -p test_cache_readback.py
           PYTHONPATH=tests "$binding_python" -m unittest test_capacity test_capacity_projection test_restoration test_proxmox_separation test_vm_pairs
+          PYTHONPATH=tests "$binding_python" -m unittest test_topology test_workload_plan test_workload_capacity test_workload_pool test_workload_wrappers
           PYTHONPATH=tests "$binding_python" -m unittest test_guest_handoff test_guest_plan test_guest_targets test_delegated_capacity test_delegated_capacity_handoff test_tier_template_baseline
           "$binding_python" scripts/skyview/check_control_database_counts.py --selection architecture/generated/manifest.json --check-defaults
           "$binding_python" -m unittest discover -s tests -p 'test_control_*.py'

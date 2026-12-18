@@ -99,6 +99,79 @@ package PlatformFunctionalArchitecture {
     dependency <'HL-FN-TEMPLATE-TRIAL-OBLIGATION'> from QualifyTemplate
         to HomelabSystemSpecification::reusableGuestTemplates;
 
+    item def DestinationBudget {
+        attribute capacity : Integer;
+        attribute reserved : Integer;
+        attribute demand : Integer[0..*] ordered nonunique;
+        attribute fits : Boolean = PlatformConfiguration::ResourceBudgetFits(capacity, reserved, demand);
+        doc /* One resource at one destination in consistent units. Include all retained
+            and concurrently assigned demand exactly once. Preserve protected reserves. */
+    }
+    item def VotingEvidence {
+        attribute configuredVotes : Integer;
+        attribute requiredVotes : Integer;
+        attribute availableVotes : Integer;
+        attribute retained : Boolean = PlatformConfiguration::QuorumRetained(
+            configuredVotes, requiredVotes, availableVotes);
+        doc /* One actual voting domain. Preserve its configured denominator and any
+            stricter threshold. Credit only votes reachable in this scenario, including
+            a witness only where its authority and reachability are qualified. */
+    }
+    item def PlacementEvidence {
+        item resources[1..*] : DestinationBudget;
+        item votingDomains[1..*] : VotingEvidence;
+        attribute completeScope : Boolean;
+        attribute eligibleAssignments : Boolean;
+        attribute peersSeparated : Boolean;
+        attribute storageQualified : Boolean;
+        attribute networkQualified : Boolean;
+        attribute accepted : Boolean = PlatformConfiguration::CombinedPlacementAllowed(
+            completeScope, eligibleAssignments, peersSeparated,
+            resources->ControlFunctions::forAll { in budget : DestinationBudget; budget.fits },
+            votingDomains->ControlFunctions::forAll { in votes : VotingEvidence; votes.retained },
+            storageQualified, networkQualified);
+        doc /* One common assignment of all affected guests for this case. Keep surviving
+            guests in place. Check each eligible destination, resource and voting domain
+            on the same assignment. Verify disk access, replica and I/O floors, required
+            devices, guest attachments and permitted service paths. */
+    }
+    action def AssessCombinedCapacity {
+        in part topology : PlatformConfiguration::DeploymentTopology;
+        in item scenarios[1..*] : PlacementEvidence;
+        in attribute exactMembership : Boolean;
+        in attribute allCasesCovered : Boolean;
+        out attribute admissible : Boolean = exactMembership and allCasesCovered and
+            PlatformConfiguration::TopologyAllowed(topology.maintenance,
+                topology.approvedHosts, topology.configuration.hostCount) and
+            scenarios->ControlFunctions::forAll { in scenario : PlacementEvidence; scenario.accepted };
+        doc Coverage /* Reconcile the approved physical hosts, runtimes, assignments and
+            complete workload inventory to one revision. Include healthy placement and
+            every host loss. For maintenance, choose a safe evacuation per target and
+            use that same drained placement for every further loss. Check the surviving
+            function before crediting any required restart. Refuse missing cases, mixed
+            revisions and unknown inputs. Re-evaluate observed changes independently. */
+    }
+    action <'HL-FN-PLATFORM-COMBINED-CAPACITY'> assessCombinedCapacity : AssessCombinedCapacity;
+    allocation <'HL-ALLOC-COMBINED-CAPACITY'> allocate assessCombinedCapacity
+        to HomelabLogicalArchitecture::Homelab::'Shared platform'::Control;
+    dependency <'HL-COMBINED-OBLIGATION'> 'Admission criteria' from assessCombinedCapacity
+        to PlatformRequirements::combinedCapacity;
+    dependency <'HL-COMBINED-SELECTION'> 'Selected topology' from assessCombinedCapacity
+        to PlatformConfiguration::DeploymentTopology;
+    dependency <'HL-COMBINED-SCREEN'> 'Joint placement' from assessCombinedCapacity
+        to PlatformConfiguration::CombinedPlacementAllowed;
+    dependency <'HL-COMBINED-BUDGET'> 'Per destination' from assessCombinedCapacity
+        to PlatformConfiguration::ResourceBudgetFits;
+    dependency <'HL-COMBINED-VOTES'> 'Per voting domain' from assessCombinedCapacity
+        to PlatformConfiguration::QuorumRetained;
+    dependency <'HL-COMBINED-ADMISSION'> 'Protected pool admission' from DelegateTemplateCapacity
+        to assessCombinedCapacity;
+    dependency <'HL-COMBINED-DRAIN'> 'Drain plan' from MaintainHost::preflight to assessCombinedCapacity;
+    dependency <'HL-COMBINED-RETURN'> 'Reassess observed placement' from MaintainHost::reviewResume
+        to assessCombinedCapacity;
+    dependency <'HL-COMBINED-RECHECK'> 'Protected groups sharing a pool' from VmGroupProtection::requalify
+        to assessCombinedCapacity;
+
     item def CapacityReadback {
         attribute ready : Integer;
         attribute eligibleHosts : Integer;

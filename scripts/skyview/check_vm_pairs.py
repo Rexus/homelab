@@ -14,9 +14,9 @@ import json
 from math import comb
 from pathlib import Path
 
-from capacity_projection import checked_host_population
+from capacity_projection import checked_host_topologies
 from check_control_plan import HERE, checked_selection, current_model_sources, read_json
-from proxmox_capacity import Rejected, host_slots, name, require, unique_fields, valid_id
+from proxmox_capacity import Rejected, name, require, unique_fields, valid_id
 
 MAX_EVACUATION_ASSIGNMENTS = 1024
 
@@ -26,20 +26,8 @@ def selected_hosts(path, *, maintenance=False):
     manifest = json.loads(path.read_bytes(), object_pairs_hook=unique_fields)
     require("configurationAssessment" in manifest, "expected-publication-manifest")
     selection = checked_selection(manifest, current_model_sources(), read_json(HERE / "toolchain.lock.json"))
-    count, _ = checked_host_population(selection)
-    placement = selection["placementConsistency"]
-    if maintenance:
-        sizes = placement["collectionSizes"]
-        count, = selection["selectedParameters"]["maintenance.hostCount"]
-        require(selection["nativeOutcomes"].get("maintenanceHostPopulation") is True
-                and valid_id(count) and count == sizes["maintenancePhysical"] == sizes["maintenanceRuntime"],
-                "unchecked-maintenance-population")
-        mapping = placement["maintenanceRuntimePhysicalHosts"]
-    else:
-        mapping = placement["runtimePhysicalHosts"]
-    hosts = [{"nodeName": runtime.rsplit("::", 1)[-1], "physicalHostId": server.rsplit("::", 1)[-1]}
-             for runtime, server in sorted(mapping.items())]
-    return host_slots({"hosts": hosts}, count)
+    sites, _ = checked_host_topologies(selection)
+    return sites["maintenance" if maintenance else "ha"]
 
 
 def balanced_pairs(hosts, count):

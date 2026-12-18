@@ -320,7 +320,9 @@ at the site.
 ### Screen a maintenance window
 
 Add `--maintenance` to use the published [four-host selection](../../architecture/model/configurations/FourHostMaintenance.sysml).
-The ordinary check and the existing deployment projection still use the three-host baseline.
+The ordinary pair screen uses the three-host baseline. For a selected deployment, use
+[topology and whole-pool admission](workload-capacity.md) to check the actual host map
+and complete Terraform demand across roots.
 Changing the selection does not add a Proxmox host to a site or change a Terraform input.
 
 ```bash
@@ -524,6 +526,9 @@ python3 scripts/skyview/check_control_plan.py \
   --host-slots path/to/control-host-slots.json
 ```
 
+For a [larger pool](workload-capacity.md), keep the three selected voter slots here.
+Map them to the same three physical identities used by those voters in the full pool.
+The combined check covers all eligible hosts, including worker-only and spare nodes.
 The private host mapping contains `hosts`, an array in native slot order. Each row has the verified
 Proxmox `nodeName` and independently established `physicalHostId`. The checker joins the full
 planned Proxmox and Talos populations by resource key, validates each required identity and role,

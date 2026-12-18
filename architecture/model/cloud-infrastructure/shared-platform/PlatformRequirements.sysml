@@ -182,6 +182,26 @@ package PlatformRequirements {
             disksMatch and attachmentMatches and profileMatches
     }
 
+    requirement <'HL-REQ-PLATFORM-COMBINED-CAPACITY'> combinedCapacity : SYSMOD::ExtendedRequirement {
+        subject control : PlatformLogicalArchitecture::InfrastructureControl;
+        frame HomelabConcept::operationalNeeds;
+        require constraint {
+            doc /* Infrastructure Control shall admit a deployment only for the approved
+                host population and operating mode. Verify a simultaneous placement for
+                all affected workloads within each destination's available resources.
+                Check every single host loss and, for maintenance, each drain followed
+                by the loss of any remaining host. Preserve required service, peer
+                separation, voting, storage and network guarantees in each case. */
+        }
+        doc Scope /* Reassess the complete pool before change, against fresh inventory
+            after change and before renewing a protection claim. Keep current service,
+            required recovery capacity and SLA restoration decisions separate. */
+    }
+    dependency <'HL-COMBINED-NEED'> 'Selected operating mode' from combinedCapacity to PlatformUseCases::selectTopology;
+    dependency <'HL-COMBINED-HA'> from combinedCapacity to HomelabRecoveryRequirements::hostHighAvailability;
+    dependency <'HL-COMBINED-MAINTENANCE'> 'If selected' from combinedCapacity to HomelabRecoveryRequirements::hostMaintenance;
+    dependency <'HL-COMBINED-PEERS'> from combinedCapacity to protectVmGroup;
+
     requirement <'HL-REQ-PLATFORM-VM-PROTECTION'> protectVmGroup : SYSMOD::ExtendedRequirement {
         subject group : ProxmoxHaBehavior::KeepSeparateRule;
         require constraint {

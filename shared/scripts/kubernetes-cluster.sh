@@ -34,7 +34,7 @@ export TF_DATA_DIR="$repo_root/.terraform/data/talos"
 
 if [[ "$action" == plan ]]; then
   # Never allow a failed re-plan, including a layout check, to leave an older apply target.
-  rm -f "$plan" "$plan_json"
+  rm -f "$plan" "$plan_json" "$plan.pool.json" "$plan.context"
 fi
 if [[ "$action" == plan || "$action" == apply ]]; then
   for tls_option in PROXMOX_VE_INSECURE PM_VE_INSECURE; do
@@ -49,6 +49,11 @@ if [[ "$action" == plan || "$action" == apply ]]; then
   done
 fi
 bash "$repo_root/scripts/check-shared.sh"
+if [[ "$action" == plan || "$action" == apply ]]; then
+  # This root has one production state. Talos names the backend, Kubernetes owns the plan.
+  source "$shared/scripts/lib/workload-pool.sh"
+  configure_workload_pool "$repo_root" "$shared" kubernetes prod
+fi
 for legacy in terraform/talos terraform/deployments/talos; do
   for file in "$repo_root/$legacy/"*.tf "$repo_root/$legacy/"*.tfvars \
     "$repo_root/$legacy/"*.tf.json "$repo_root/$legacy/"*.tfvars.json; do
@@ -94,6 +99,17 @@ fi
 mkdir -p "$TF_DATA_DIR" "$(dirname "$state")" "$(dirname "$plan")"
 terraform -chdir="$root" init -input=false -lockfile=readonly -reconfigure -backend-config="path=$state"
 
+kubernetes_plan_context() {
+  # Record both choices so deleting the pool and its receipt cannot undo enrollment.
+  local -a inputs=("$plan")
+  if [[ -n "$workload_pool" ]]; then
+    inputs+=("$workload_pool" "$plan.pool.json")
+  fi
+  python3 "$shared/scripts/saved-plan-context.py" \
+    --repo "$repo_root" --shared "$shared" --setup kubernetes --environment prod --state "$state" \
+    "${inputs[@]}"
+}
+
 verify_boot_security() (
   # Private exports are temporary: the verifier never logs cluster credentials or source JSON.
   security_export="$(mktemp -d "$TF_DATA_DIR/.boot-security.XXXXXX")"
@@ -116,12 +132,26 @@ case "$action" in
       rm -f "$plan"
       exit 1
     fi
+    if ! check_workload_plan plan "$plan" -chdir="$root" || ! kubernetes_plan_context > "$plan.context"; then
+      rm -f "$plan" "$plan.pool.json" "$plan.context"
+      exit 1
+    fi
     echo "Review the saved cluster plan. Updates retain the original state and cluster identities."
     ;;
   apply)
     terraform -chdir="$root" show -json "$plan" | python3 "$shared/scripts/talos-boot-security.py" plan-guard --require-talosctl
+    if [[ -L "$plan" || ! -f "$plan.context" || -L "$plan.context" \
+        || ( -n "$workload_pool" && ( ! -f "$plan.pool.json" || -L "$plan.pool.json" ) ) ]] || \
+        ! kubernetes_plan_context | cmp -s - "$plan.context"; then
+      echo "Missing or changed Kubernetes plan context. Run scripts/kubernetes-cluster.sh plan and review it again." >&2
+      exit 1
+    fi
+    check_workload_plan verify "$plan" -chdir="$root"
+    retire_workload_receipt "$repo_root/.terraform/protection/kubernetes/prod"
     terraform -chdir="$root" apply -input=false -lock-timeout=60s "$plan"
-    rm -f "$plan" "$plan_json"
+    rm -f "$plan" "$plan_json" "$plan.context"
+    record_workload_receipt "$plan"
+    rm -f "$plan.pool.json"
     verify_boot_security
     echo "Export protected client files with: bash scripts/kubernetes-cluster.sh credentials"
     source "$shared/scripts/lib/deployment-record.sh"

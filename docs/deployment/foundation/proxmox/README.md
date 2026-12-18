@@ -65,6 +65,8 @@ uses those node names in `nodes.<key>.node_name`. Adding a host to the model doe
 join it to the cluster or edit the inventory or Terraform inputs. Select Kubernetes
 voters and storage replicas independently. Map each node to its actual server in the
 private site records. Use the site's node names in Terraform and inventory.
+For an enrolled pool, [evaluate that host mapping](../../../engineering/workload-capacity.md#choose-a-topology-once)
+before assigning guests. Keep the approved count and identities with the change record.
 Follow the [Proxmox conventions](../../../conventions/proxmox-conventions.md) and
 [network plan](../../../conventions/network-plan.md) for the remaining values.
 

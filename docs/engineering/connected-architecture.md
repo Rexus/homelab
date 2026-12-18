@@ -440,8 +440,12 @@ explains which resources to prepare for the chosen site.
 For the behavior behind that solution, start with the [platform use cases](../reference/capabilities/04-hosting/README.md#shared-platform-use-cases)
 and [obligations](../reference/capabilities/04-hosting/README.md#design-constraints). Apply the
 [guest acceptance decision](../reference/capabilities/04-hosting/02-provisioning.md#guest-provisioning-and-acceptance)
-to every guest. Assess each protected group separately and check the
-[shared recovery capacity](implementation-binding.md#verify-multiple-protected-pairs) across groups.
+to every guest. Use the [pair screen](implementation-binding.md#verify-multiple-protected-pairs)
+to reason about independent groups. For the selected site follow `selectTopology` through
+`combinedCapacity` to [assessCombinedCapacity](../../architecture/model/cloud-infrastructure/shared-platform/PlatformFunctionalArchitecture.sysml).
+Reconcile the approved host identities with [all participating plans](workload-capacity.md).
+Check simultaneous destinations and follow the [verification case](../../architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml)
+back to the changed providers and consumers before accepting placement.
 
 1. **Request capacity.** Follow the [service owner's request](../../architecture/model/cloud-infrastructure/shared-platform/PlatformUseCases.sysml)
    through [creation or refusal](../../architecture/model/cloud-infrastructure/shared-platform/PlatformFunctionalArchitecture.sysml).

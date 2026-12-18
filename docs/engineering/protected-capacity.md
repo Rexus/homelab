@@ -2,14 +2,14 @@
 
 Use this check before provisioning the [cache](../deployment/stage-01-software-intake/README.md)
 or [publication worker](../deployment/stage-02-trust/step-15b-verified-intake.md), then after
-commissioning, loss and repair. Tier 0 also uses it for the three-host cluster.
+commissioning, loss and repair. Tier 0 also uses it for the selected host cluster.
 It evaluates supplied evidence offline. It cannot grant permissions, collect site data or start a repair.
 
-The generated Shared capacity input still describes the three-host HA baseline.
-That baseline cannot support [one-host maintenance with HA](../operations/01-hosting/proxmox-ha.md#node-maintenance).
-Use the [separate four-host assessment](implementation-binding.md#screen-a-maintenance-window)
-to review planned drains. It checks hypothetical VM placements and gives no site approval.
-Reconcile the selected deployment, actual voters and physical inventory before any window.
+The [explicit site selection](workload-capacity.md) adds selectable HA and maintenance profiles
+to the generated Shared input. Without it, the three-host HA baseline stays in force for hosts.
+It cannot support [one-host maintenance with HA](../operations/01-hosting/proxmox-ha.md#node-maintenance).
+Use the [pair assessment](implementation-binding.md#screen-a-maintenance-window) for design examples
+and the complete pool check for enrolled deployments. Verify actual voters and inventory before work.
 
 ## Select the service and restoration plan
 
@@ -64,7 +64,7 @@ Tier 0. Check capacity, disks, networks and actual physical independence before 
 | --- | --- | --- |
 | `cache`, Tier 2 | For `redundant`, list every member and the one Keep Separate rule. Each VM needs a different eligible host. For `standalone`, list one VM and omit `rule`. | A verified survivor can serve the same VIP while the pair has lost protection. A lone cache must recover before serving. |
 | `intake`, Tier 1 | Use `standalone`, one `intake-1` key with its selected VMID and no rule. | Check a newly accepted version and independent recovery of the worker. Retained packages cannot demonstrate publication. |
-| `hosts`, Tier 0 | Use `ha`, `host-loss`, all three selected physical hosts and no `members` or `rule`. Use the inventory path below without a Terraform receipt. | Two survivors may retain quorum. Withdraw HA until all three rejoin safely. Check each affected service separately. |
+| `hosts`, Tier 0 | Use `ha`, `host-loss`, no `members` or `rule` and either the original three hosts or an [explicit topology](workload-capacity.md). Use the inventory path below without a Terraform receipt. | Reassess survivor quorum and affected services. Requalify the complete selection after repair. For a planned drain also check combined demand. |
 
 The admitted design supports a larger cache group if site eligibility, membership, probes and
 the deployment inputs support it. Record the change from the reference pair explicitly.

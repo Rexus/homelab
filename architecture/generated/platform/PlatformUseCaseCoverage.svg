@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1350 700" role="img" aria-labelledby="title" data-view-id="platform-use-case-coverage">
 <title id="title">Shared Platform | Use cases</title>
-<metadata>renderer=skyview-svg-12; source-sha256=c55d54729ec3307f4928fdd00942e842245de9431748e1144b0868124795ab76; view-sha256=f86743121f3ca9529e638f3dd4bdbc89a4645cb1706f7883da8c8b5e3d448ba1</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=05be58f03ee9ebe5be74bc8e417c8524bdc8da233c67988bb39d2ebb17c55d4c; view-sha256=f86743121f3ca9529e638f3dd4bdbc89a4645cb1706f7883da8c8b5e3d448ba1</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

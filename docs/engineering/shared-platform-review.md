@@ -59,6 +59,8 @@ before configuration. Then check each service independently.
    `HL-VC-INDEPENDENT-CLONE` until retained guests have restarted without their original source
    and a new clone has used the successor. A guest rollout needs its own change.
 2. **Delegate a request.** Follow `HL-REQ-PLATFORM-DELEGATION` to `HL-VC-PLATFORM-DELEGATION`.
+   [Select the topology and assess combined demand](workload-capacity.md) before committing
+   resources shared by multiple roots. Verify each consumer against that same approved pool.
    The [delegated capacity path](delegated-capacity.md) limits each tier to approved slots,
    CPU, memory and disk growth. Tier 0 must authenticate the requester, recheck the resolved
    plan before writing and protect credentials, code and the tier's original state. Refuse

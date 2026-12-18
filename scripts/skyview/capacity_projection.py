@@ -1,9 +1,10 @@
-"""Project only the published host population, loss budget and native source identity."""
+"""Project verified topology floors, default host count, loss budget and native source identity."""
 
 from pathlib import Path
 
 from check_control_plan import checked_selection, require, sha, valid_id
 from check_restoration import read_json
+from proxmox_capacity import host_slots
 from selected_configurations import obligations, snapshot
 from workflow import NATIVE_PROBES, normalized
 
@@ -33,7 +34,8 @@ def _checked_publication(upstream, manifest):
                             ("check_configurations.py", "entrypointSHA256")):
         require(published_hash("scripts/skyview/" + filename) == selection[field], "native-assessment-tool-stale")
     for key in ("platformLifecycleAssessment", "platformGuestHandoffAssessment", "proxmoxHaAssessment",
-                "availabilityAssessment", "vmPairSpreadAssessment", "hostMaintenanceAssessment", "protectedCapacityAssessment",
+                "availabilityAssessment", "vmPairSpreadAssessment", "hostMaintenanceAssessment",
+                "combinedCapacityAssessment", "protectedCapacityAssessment",
                 "restorationMilestoneAssessment"):
         fixture, cases, _ = NATIVE_PROBES[key]
         result = manifest[key]
@@ -43,8 +45,8 @@ def _checked_publication(upstream, manifest):
     return selection
 
 
-def checked_host_population(selection):
-    """Require the selected configuration's own obligations before using its host pool."""
+def checked_host_topologies(selection):
+    """Resolve both published host maps after checking the selected native obligations."""
     parameters = selection["selectedParameters"]
     fields = {key: {"selected": values is not None} for key, values in parameters.items()}
     expected, pending = obligations({"parameters": fields}, selection["selectedConfiguration"])
@@ -58,7 +60,18 @@ def checked_host_population(selection):
     require(valid_id(hosts) and valid_id(budget) and budget == 1 and hosts > budget
             and selection["declaredHostCountBindings"]["status"] == placement["status"] == "passed"
             and sizes["physical"] == sizes["runtime"] == hosts, "unchecked-host-population")
-    return hosts, budget
+    maintenance, = parameters["maintenance.hostCount"]
+    require(valid_id(maintenance) and maintenance == hosts + budget
+            and sizes["maintenancePhysical"] == sizes["maintenanceRuntime"] == maintenance,
+            "unchecked-maintenance-population")
+
+    def slots(field, count):
+        rows = [{"nodeName": runtime.rsplit("::", 1)[-1], "physicalHostId": server.rsplit("::", 1)[-1]}
+                for runtime, server in sorted(placement[field].items())]
+        return host_slots({"hosts": rows}, count)
+
+    return {"ha": slots("runtimePhysicalHosts", hosts),
+            "maintenance": slots("maintenanceRuntimePhysicalHosts", maintenance)}, budget
 
 
 def published_model(upstream: Path):
@@ -66,8 +79,9 @@ def published_model(upstream: Path):
     try:
         manifest = read_json(upstream / "architecture/generated/manifest.json")
         selection = _checked_publication(upstream, manifest)
-        hosts, budget = checked_host_population(selection)
+        sites, budget = checked_host_topologies(selection)
         return {"modelSourcesSHA256": selection["modelSourcesSHA256"],
-                "hostCount": hosts, "oneHostFailureBudget": budget}
+                "hostCount": len(sites["ha"]), "oneHostFailureBudget": budget,
+                "topologyMinimums": {profile: len(slots) for profile, slots in sites.items()}}
     except (OSError, KeyError, TypeError, ValueError, AttributeError) as error:
         raise ValueError(f"Republish the native model before using shared capacity checks ({error})") from None

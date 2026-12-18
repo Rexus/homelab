@@ -452,7 +452,8 @@ and select **Shared Platform | Maintain one host with HA**.
 1. Confirm the approved host and window, independent console access, backups and the
    [owner and SLA for recovery](../06-resilience/recovery/README.md#plan-for-every-failure).
    Review [quorum and fencing](#read-status) and the actual guest placements and rules.
-   Model the proposed drain and each possible additional host loss. Check cluster, storage
+   Use the [combined workload check](../../engineering/workload-capacity.md) to test
+   every further host loss from the same evacuation plan. Check cluster, storage
    and service quorum, safe writes, network paths, peer separation and capacity for all
    required restarts together. **Stop** on a failed check, missing or stale evidence,
    an active drain or a blocked move.

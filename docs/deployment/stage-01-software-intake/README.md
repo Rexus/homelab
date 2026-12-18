@@ -321,6 +321,9 @@ even when the collection is already installed: OS-packaged Ansible uses `python3
 an active venv receives its own `netaddr` dependency. Offline `check` mode verifies prepared
 dependencies without installing them.
 
+For a selected shared topology, [prepare the pool and peer reviews](../../engineering/workload-capacity.md#record-the-complete-pool)
+alongside the cache selection first. Review the resulting `review.tfplan.pool.json` for combined capacity.
+
 From **`<prefix>-tier-2/`**, save a private plan for review.
 
 ```bash

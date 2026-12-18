@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1500 300" role="img" aria-labelledby="title" data-view-id="configuration-design">
 <title id="title">Homelab | Reusable configuration design</title>
-<metadata>renderer=skyview-svg-12; source-sha256=e808505ba37b82235ec8fe73e2dc9c608c92ed1514b4ae87d718d7cea294a9f4; view-sha256=d66f958e34549f3390ba31ba6cc8b20c7a4e12aeda8b691ada3bec0d43fe30b5</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=bd3e6042a190627299647d13b5f770dffac33cba68b6609f0beb84c0ccff56cf; view-sha256=d66f958e34549f3390ba31ba6cc8b20c7a4e12aeda8b691ada3bec0d43fe30b5</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

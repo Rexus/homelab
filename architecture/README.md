@@ -117,6 +117,8 @@ For planned host work, follow [maintainHost](model/HomelabSystemSpecification.sy
 [maintenance decision](../docs/operations/01-hosting/proxmox-ha.md#node-maintenance).
 Three hosts meet the normal HA population rule. At least four are needed to keep three
 eligible during a drain. Check all affected providers and services before admitting work.
+For another site count, follow the [topology and workload decision](../docs/reference/capabilities/04-hosting/05-availability.md#check-the-whole-workload)
+to the [private selection and IaC checks](../docs/engineering/workload-capacity.md).
 
 | Follow one question | Foundation | Bootstrap | Platform |
 | --- | --- | --- | --- |

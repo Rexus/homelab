@@ -167,7 +167,9 @@ the independent physical servers `hostA`, `hostB` and `hostC`, respectively. Reu
 in the [Platform solution](../deployment/foundation/proxmox/README.md#figure-platform-solution)
 and consumer placement views.
 Keep [site name mappings](../deployment/foundation/proxmox/README.md#step-1-record-host-values)
-private. Select a different topology for another host count.
+private. Select a different topology for another host count. Use the
+[native selection and shared capacity check](workload-capacity.md) for a site-specific
+population. Keep named baseline allocations stable and approve each new mapping explicitly.
 
 [FourHostMaintenance](../../architecture/model/configurations/FourHostMaintenance.sysml)
 selects the same runtime and server types for a different question. Can any one host

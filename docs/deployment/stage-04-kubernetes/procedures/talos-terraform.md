@@ -237,6 +237,11 @@ a registry, resolver, time service or firewall policy.
 
 ### 7. Save and review the plan
 
+If this cluster shares an enrolled pool, prepare the
+[complete pool and reviewed peer plans](../../../engineering/workload-capacity.md#record-the-complete-pool)
+under `.terraform/protection/kubernetes/prod/` before planning. Retain the saved plan context.
+Review the adjacent `.pool.json` decision with the cluster-specific checks below.
+
 Run from the selected cluster owner: **`<prefix>-tier-0/`**, `<prefix>-tier-1/` or `<prefix>-tier-2/`.
 
 ```bash

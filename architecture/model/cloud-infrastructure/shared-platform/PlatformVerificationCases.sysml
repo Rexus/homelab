@@ -1,4 +1,51 @@
 package PlatformVerificationCases {
+    verification def <'HL-VC-PLATFORM-COMBINED-CAPACITY'> assessCombinedCapacity {
+        subject control : PlatformLogicalArchitecture::InfrastructureControl;
+        objective { verify PlatformRequirements::combinedCapacity; }
+        doc Selection /* Check ordinary HA at three and maintenance at four. Reject
+            maintenance at three. Compare a larger approved population with a mismatched
+            plan, extra host and missing host. Resolve distinct runtime and physical
+            identities. Vary workload counts, voter placement, storage and reserves
+            independently of the host count. */
+        doc Method /* Reconcile the complete plan, then fresh inventory. Enumerate
+            every loss from healthy placement. For maintenance, enumerate each drain
+            and every remaining loss from that same evacuation. Record all simultaneous
+            destinations. Check CPU and memory separately, conflicting assignments,
+            peer separation, actual votes, disk access, replication and network paths. */
+        doc Refusal /* Exercise individually feasible moves that compete for the same
+            headroom, a failed voter after a drain, inaccessible backing, a missing
+            attachment and stale or partial inventory. Refuse each affected claim.
+            Repeat after migration, repair and rejoin. Keep predictions separate from
+            observed service continuity and timed recovery. */
+    }
+    dependency <'HL-COMBINED-CHECK'> 'Evaluate every case' from assessCombinedCapacity
+        to PlatformFunctionalArchitecture::assessCombinedCapacity;
+    dependency <'HL-COMBINED-HA-EXAMPLE'> 'Ordinary HA' from assessCombinedCapacity
+        to ThreeHostBaseline::configuration;
+    dependency <'HL-COMBINED-MAINT-EXAMPLE'> 'Planned maintenance' from assessCombinedCapacity
+        to FourHostMaintenance::configuration;
+    dependency <'HL-COMBINED-GROUP-CHECK'> from assessCombinedCapacity to assessProtectedVmGroup;
+    dependency <'HL-COMBINED-MAINT-CHECK'> 'For a planned drain' from assessCombinedCapacity
+        to HomelabRecoveryVerificationCases::assessHostMaintenance;
+    case <'HL-VAL-PLATFORM-TOPOLOGY'> validateTopology {
+        subject platform : HomelabLogicalArchitecture::SharedPlatformService;
+        actor operator : HomelabLogicalArchitecture::Administrator =
+            HomelabLogicalArchitecture::context.Administrators;
+        actor owner : HomelabLogicalArchitecture::ServiceOwner =
+            HomelabLogicalArchitecture::context.'Service owners';
+        objective {
+            frame HomelabConcept::operationalNeeds;
+            doc /* Can both roles choose a suitable operating mode and decide which
+                services a proposed pool can sustain during change and recovery? */
+        }
+        doc Decision /* Compare a qualified pool, a shared bottleneck and changed
+            inventory. Ask both roles to explain which change to defer and what would
+            allow a retry. Record their decisions, reasons and unresolved needs apart
+            from technical verdicts. */
+    }
+    dependency <'HL-COMBINED-VALIDATION'> 'Review findings' from validateTopology to assessCombinedCapacity;
+    dependency <'HL-COMBINED-INTENT'> from validateTopology to PlatformUseCases::selectTopology;
+
     verification <'HL-VC-PLATFORM-DELEGATION'> assessDelegation {
         subject control : PlatformLogicalArchitecture::InfrastructureControl =
             HomelabLogicalArchitecture::context.homelab.'Shared platform'.Control;

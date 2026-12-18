@@ -316,6 +316,21 @@ package HomelabViews {
         expose SoftwareIntakeProductArchitecture::provisionSecondCache;
         expose SoftwareIntakeProductArchitecture::provisionPublisher;
     }
+    viewpoint def <'HL-VP-COMBINED-CAPACITY'> CombinedCapacityViewpoint {
+        doc /* Can this exact topology carry all selected workloads together during
+            normal service, each host loss and the selected maintenance windows? */
+    }
+    viewpoint combinedCapacityViewpoint : CombinedCapacityViewpoint;
+    view <'HL-VIEW-COMBINED-CAPACITY'> combinedWorkloadCapacity {
+        satisfy combinedCapacityViewpoint;
+        expose PlatformUseCases::selectTopology;
+        expose PlatformRequirements::combinedCapacity;
+        expose PlatformFunctionalArchitecture::assessCombinedCapacity;
+        expose PlatformVerificationCases::assessCombinedCapacity;
+        expose PlatformConfiguration::DeploymentTopology;
+        expose ThreeHostBaseline::configuration;
+        expose FourHostMaintenance::configuration;
+    }
     viewpoint def <'HL-VP-HOST-MAINTENANCE'> HostMaintenanceViewpoint {
         doc /* Why do we need at least four independent hosts to maintain any one
             while retaining HA, and what else must the operator verify? */

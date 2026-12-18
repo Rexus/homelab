@@ -584,6 +584,11 @@ cannot lose another and still meet that threshold. Five votes leave four after a
 and can lose one further vote if the surviving paths are qualified. These cases are
 independent of the published population result.
 
+For [`HL-VC-PLATFORM-COMBINED-CAPACITY`](../../architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml),
+use the [complete selection, plan and observation checks](workload-capacity.md). Retain the
+joint placement for each case. Record the owner's decision under `HL-VAL-PLATFORM-TOPOLOGY`
+separately from the evaluator result and observed placement.
+
 For [`HL-VC-HOST-MAINTENANCE`](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml),
 review each target from a fully qualified pool. Check all moves together and each covered
 loss with the target still absent. The [pair calculation](implementation-binding.md#screen-a-maintenance-window)

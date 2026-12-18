@@ -96,6 +96,55 @@ package PlatformConfiguration {
         in oneHostFailureBudget : Integer;
         hostCount >= 1 and oneHostFailureBudget == 1
     }
+    constraint def <'HL-CFG-TOPOLOGY-ALLOWED'> TopologyAllowed {
+        in maintenance : Boolean;
+        in approvedHosts : Integer;
+        in selectedHosts : Integer;
+        approvedHosts == selectedHosts and
+            (if maintenance ? HomelabRecoveryRequirements::HostMaintenancePopulation(selectedHosts)
+             else HomelabRecoveryRequirements::HighAvailabilityPopulation(selectedHosts))
+    }
+    part def <'HL-CFG-DEPLOYMENT-TOPOLOGY'> DeploymentTopology {
+        attribute maintenance : Boolean;
+        attribute approvedHosts : Integer;
+        ref part configuration : PlatformConfiguration;
+        ref part servers : PlatformLogicalArchitecture::ServerEquipmentGroup;
+        ref part runtimes : PlatformProductArchitecture::ProxmoxVirtualization;
+        bind servers.configuration = configuration;
+        bind runtimes.configuration = configuration;
+        assert constraint { TopologyAllowed(maintenance, approvedHosts, configuration.hostCount) }
+        doc /* Select either HA alone or HA during one planned drain. The approved
+            population is exact for this deployment. Both host collections use the
+            same configured count. Reconcile distinct identities and their allocations
+            separately. Each cluster, storage service and workload retains its own counts. */
+    }
+    dependency <'HL-COMBINED-COUNT'> 'Exact approved population' from DeploymentTopology to TopologyAllowed;
+
+    constraint def <'HL-CFG-RESOURCE-BUDGET'> ResourceBudgetFits {
+        in capacity : Integer;
+        in reserved : Integer;
+        in demand : Integer[0..*] ordered nonunique;
+        capacity >= 0 and reserved >= 0 and reserved <= capacity and
+            demand->forAll { in amount : Integer; amount >= 0 } and
+            NumericalFunctions::sum(demand) <= capacity - reserved
+    }
+    constraint def <'HL-CFG-QUORUM-RETAINED'> QuorumRetained {
+        in configuredVotes : Integer;
+        in requiredVotes : Integer;
+        in availableVotes : Integer;
+        configuredVotes > 0 and 2 * requiredVotes > configuredVotes and
+            requiredVotes <= availableVotes and availableVotes <= configuredVotes
+    }
+    constraint def <'HL-CFG-COMBINED-PLACEMENT'> CombinedPlacementAllowed {
+        in completeScope : Boolean;
+        in eligible : Boolean;
+        in separated : Boolean;
+        in budgets : Boolean;
+        in quorum : Boolean;
+        in storage : Boolean;
+        in network : Boolean;
+        completeScope and eligible and separated and budgets and quorum and storage and network
+    }
     constraint def KaasCounts {
         in hostCount : Integer;
         in controlPlaneMemberCount : Integer;

@@ -40,7 +40,33 @@ def approved_hosts(record):
     return {node: row["physicalHostId"] for node, row in zip(nodes, record["hosts"])}
 
 
-def check_selection(selected, baseline):
+def topology_digest(selected):
+    """Bind the evaluator result to the approved population and physical identities."""
+    topology = selected["topology"]
+    fields = {k: selected[k] for k in ("environment", "modelSourcesSHA256")}
+    fields.update(profile=topology["profile"], hostCount=topology["hostCount"],
+                  hosts=sorted(selected["hosts"], key=lambda host: host["nodeName"]))
+    return sha256(json.dumps(fields, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def check_topology(selected, baseline, *, require_native=True):
+    topology = selected["topology"]
+    count, profile = topology["hostCount"], topology["profile"]
+    require(profile in ("ha", "maintenance") and valid_id(count)
+            and topology.keys() <= {"profile", "hostCount", "native"}, "invalid-topology")
+    if not require_native:  # Input to the upstream native evaluator, never a deployment check.
+        return
+    floor = baseline["topologyMinimums"][profile]
+    evidence = topology.get("native", {})
+    require(valid_id(floor) and count == len(selected["hosts"]) >= floor
+            and baseline["oneHostFailureBudget"] == 1
+            and evidence.get("predicate") == "PlatformConfiguration::TopologyAllowed"
+            and evidence.get("passed") is True
+            and evidence.get("inputSHA256") == topology_digest(selected),
+            "unverified-or-stale-topology")
+
+
+def check_selection(selected, baseline, *, require_native=True):
     setup, claim = selected["setup"], selected["claim"]
     require(name(selected["environment"]) and digest(selected["modelSourcesSHA256"])
             and selected["modelSourcesSHA256"] == baseline["modelSourcesSHA256"],
@@ -50,13 +76,16 @@ def check_selection(selected, baseline):
                           and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.-]*", row["nodeName"])
                           for row in selected["hosts"]),
             "invalid-eligible-hosts")
+    if "topology" in selected:
+        check_topology(selected, baseline, require_native=require_native)
     plan = selected["restorationPlan"]
     require(plan_ready(plan) and plan["affectedService"] == setup
             and plan["scenario"] == ("host-loss" if setup == "hosts" else "vm-loss"),
             "missing-or-mismatched-restoration-plan")
     if setup == "hosts":
         require(claim == "ha" and "members" not in selected and "rule" not in selected
-                and len(hosts) == baseline["hostCount"] >= 3 and baseline["oneHostFailureBudget"] == 1,
+                and ("topology" in selected or len(hosts) == baseline["hostCount"] >= 3)
+                and baseline["oneHostFailureBudget"] == 1,
                 "unexpected-host-baseline")
         return
     request = selected.get("guestRequest", {})

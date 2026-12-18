@@ -57,6 +57,7 @@ and select **Availability | Running-member failover**.
 - [What happens during a failure](#what-happens-during-a-failure)
 - [How scaling changes the failure budget](#how-scaling-changes-the-failure-budget)
   - [Balance independent VM pairs](#balance-independent-vm-pairs)
+  - [Check the whole workload](#check-the-whole-workload)
 - [Two scheduling layers](#two-scheduling-layers)
 - [Choose protection for the service](#choose-protection-for-the-service)
 - [Deployment and operation](#deployment-and-operation)
@@ -125,8 +126,8 @@ For the [three independent VM pairs](#balance-independent-vm-pairs), two equal V
 of four hosts suffice to evacuate one host onto the other three. A further host loss
 leaves only four slots for six VMs. Restoring all six while keeping peers apart requires
 three slots on each survivor. The [placement check](../../../engineering/implementation-binding.md#screen-a-maintenance-window)
-uses equal slots. Check actual resource demands and possible destinations together for
-every target and subsequent loss.
+uses equal slots. [Check the whole workload](#check-the-whole-workload) against actual
+resource demands and possible destinations for every target and subsequent loss.
 
 **An unexpected loss interrupts maintenance.** For the minimum pool, **4 → 3 → 2 → 3 → 4**
 means drain one host, lose a different host, recover the failed host first, then return
@@ -232,6 +233,47 @@ Withhold restart until fencing and safe ownership are confirmed.
 its HA status. Restore the host population, recheck quorum, placement and capacity, and
 verify each service again. Record [service return and restored protection](../../../operations/06-resilience/recovery/README.md#plan-for-every-failure)
 against their separate SLA deadlines.
+
+### Check the whole workload
+
+Suppose two VMs each need 6 GiB of memory after a host fails. Their only eligible
+destination has 8 GiB free. Each VM fits alone, but restarting both needs 12 GiB.
+Evaluate all groups and standalone guests together on the exact physical servers
+selected for the site.
+
+[![The topology decision connects the selected hosts to placement and recovery checks](../../../../architecture/generated/platform/hosting/CombinedWorkloadCapacity.svg)](../../../../architecture/generated/platform/hosting/CombinedWorkloadCapacity.svg)
+
+*Figure. Follow the operating choice across the top to the verification case. Below,
+the same topology definition supports the three-host HA minimum and the four-host
+maintenance minimum. Larger pools use their actual membership.*
+In SkyView, open [PlatformConfiguration.sysml](../../../../architecture/model/cloud-infrastructure/shared-platform/hosting/PlatformConfiguration.sysml)
+and select **Shared Platform | Select topology and check workload capacity**.
+
+Start with a trusted, complete inventory and a refreshed Terraform plan. Include
+unchanged VMs and workloads managed by other deployments. Subtract protected reserves
+before allocating CPU, memory and disk space. Charge each disk to its backing store
+and count shared capacity once. Every destination needs the guest's networks and
+access to all required storage, including any EFI, TPM and initialization volumes.
+
+| Scenario | What must fit together |
+| --- | --- |
+| Healthy pool | All VMs fit on their selected hosts with peer separation and reserves intact. |
+| Any one host fails | Surviving members meet service and voting thresholds before restart. All required restarts fit together on eligible survivors. |
+| Maintenance with HA | For each target, find one evacuation that works for every possible subsequent single-host loss. Restart destinations may vary with the loss. |
+
+For example, after draining `pve04`, test the loss of `pve01`, `pve02` and `pve03`
+separately from **the same evacuated placement**. The operator must choose where to
+move guests before knowing which host might fail.
+
+The [combined workload check](../../../engineering/workload-capacity.md) automatically
+checks that Talos control-plane voters occupy separate physical hosts. Workers consume
+capacity independently of the voter count. Verify Proxmox, storage and application
+quorum separately. Even four hosts can fail the [maintenance checks](#planned-host-maintenance)
+because of voting, placement or storage constraints.
+
+Withhold approval on incomplete evidence or an inconclusive search. A feasible placement
+still requires [live checks](../../../operations/01-hosting/proxmox-ha.md#node-maintenance)
+of actual moves, provider health and service continuity.
 
 ## Two scheduling layers
 

@@ -75,6 +75,9 @@ or in the owning element's native documentation. Do not rely on chat history.
   The selected [three-host configuration](architecture/model/configurations/ThreeHostBaseline.sysml)
   refines the reusable [platform contracts](architecture/model/cloud-infrastructure/shared-platform/hosting/PlatformConfiguration.sysml);
   a different topology gets its own selection rather than edits to the three-host baseline slots.
+  For private pools use the [native topology selection and combined workload check](docs/engineering/workload-capacity.md).
+  Bind every reviewed root to the same physical mapping. Keep one evacuation fixed across all
+  subsequent losses for each drain. A passing pair or isolated root cannot qualify a shared pool.
   For planned host maintenance, use the [four-host selection](architecture/model/configurations/FourHostMaintenance.sysml)
   and `HostMaintenancePopulation`. Exclude one target from the existing healthy pool and
   retain the HA minimum. Four is the floor for this use case. Count larger pools as they are.
