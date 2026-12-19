@@ -375,6 +375,35 @@ source address and server-owned stream name. File streams receive a TLS ingestio
 application event to qualify their file capture. No directory or file questions are asked.
 External heartbeat coverage is reported separately. A port-open check alone is not acceptance.
 
+### Check one producer
+
+For the infrastructure issuer path, follow one [selected source](procedures/sources.md)
+through the [enrollment and handoff](../../../architecture/model/platform-services/trust/HomelabCertificateEnrollment.sysml).
+The optional `ca-1-os` example sends the issuer host's OS journal to `log-1`.
+OpenXPKI application audit files require their own selected streams.
+
+1. Reconcile the [early local records](../stage-02-trust/README.md#first-issuer-evidence)
+   with the first retained event. Record where earlier records remain accessible and
+   any coverage gap. Forwarding a new event does not establish historical coverage.
+2. Match the retained generation, public request digest and workflow to the independent
+   approval. A retry resumes that workflow. A [renewal](procedures/producer-trust.md)
+   uses a new generation and workflow under the approved scope. Keep the existing
+   identity on a refusal, incomplete return or failed check.
+3. Compare the issued client certificate with the installed leaf and the certificate
+   the receiver actually saw. Check the server identity, approved source address and
+   receiver-assigned stream. Find the exact event in the protected original on `log-1`.
+4. Record the [handoff finding](../../../architecture/model/security-and-privacy/trust-and-evidence/HomelabTrustAndEvidenceVerification.sysml)
+   under `HL-VC-TRUST-LOGGING`. Separately ask the operator and owner to explain
+   what can be recovered, what must wait and how to resume under `HL-VAL-TRUST-LOGGING`.
+
+Retain the workflow and marker manifest for the [offline comparison](../../engineering/operations-evidence.md#logging).
+Complete the restore comparison when the protected copy is available.
+
+**Keep pending outcomes separate.** A request awaiting approval has no authorized
+issuance yet. A committed issuance awaiting a required receipt must be reconciled
+under its original operation and event identities without signing again. Neither
+this ingestion check nor the asynchronous checkpoint in Step 7 supplies that receipt.
+
 
 <a id="step-14-select-the-receiver-topology"></a>
 

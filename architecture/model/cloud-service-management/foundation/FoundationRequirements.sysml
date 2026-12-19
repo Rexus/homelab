@@ -11,8 +11,10 @@ package FoundationRequirements {
                 records host security and exceptions, and proves bootstrap and recovery access
                 using the selected acquisition route. The tested clone must use the approved
                 Linux template selected in Shared and its revision must still be approved
-                for new clones. Require separate successful results for
-                guest restoration and recovery of the original state and writer bindings. */
+            for new clones. Require guest restoration and a separate state custody result
+            for each in-scope root. An existing root requires the recovered original state,
+            resource bindings and authorized writer. Only an independently confirmed new root
+            may use a disposable state restore rehearsal before its first write. */
         }
     }
     dependency <'HL-FOUNDATION-HANDOFF-ORIGIN'> from qualifiedFoundationHandoff
@@ -22,6 +24,19 @@ package FoundationRequirements {
 
     dependency <'HL-FOUNDATION-BOOTSTRAP-CRITERIA'> from qualifiedFoundationHandoff
         to BootstrapRequirements::qualifiedBootstrapAccess;
+    dependency <'HL-FOUNDATION-STATE-CRITERIA'> from qualifiedFoundationHandoff
+        to StateCustodyReady;
+
+    constraint def <'HL-FOUNDATION-STATE-READY'> StateCustodyReady {
+        in attribute freshRoot : Boolean;
+        in attribute absenceVerified : Boolean;
+        in attribute rehearsalVerified : Boolean;
+        in attribute originalStateRecoveryVerified : Boolean;
+        in attribute writerVerified : Boolean;
+        writerVerified and
+            ((freshRoot and absenceVerified and rehearsalVerified and not originalStateRecoveryVerified) or
+             (not freshRoot and not absenceVerified and originalStateRecoveryVerified))
+    }
 
     doc HandoffSource /* The Foundation ready checklist in docs/deployment/foundation/README.md
         governs the handoff to Stage 1. Assess one installation and one acquisition path
@@ -42,12 +57,12 @@ package FoundationRequirements {
         in attribute selectedRevision : String;
         in attribute approvalActive : Boolean;
         in attribute guestRestoreVerified : Boolean;
-        in attribute originalStateRecoveryVerified : Boolean;
+        in attribute stateCustodyVerified : Boolean;
         protectedAccessVerified and hostSecurityRecorded and
             BootstrapRequirements::BootstrapAccessAllowed(
                 bootstrapVerified, offline, connectedSourceVerified, offlineBundleVerified) and
             cloneQualified and testedTemplateId > 0 and testedTemplateId == sharedTemplateId and
             PlatformRequirements::TemplateSourceAllowed(true, selectedRevision, testedRevision, approvalActive) and
-            guestRestoreVerified and originalStateRecoveryVerified
+            guestRestoreVerified and stateCustodyVerified
     }
 }

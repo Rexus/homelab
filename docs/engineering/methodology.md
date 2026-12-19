@@ -100,8 +100,10 @@ Follow the same decision from the system need to the actual cache input and back
 | Results → decision | The [Foundation cases](../../architecture/model/cloud-service-management/foundation/FoundationVerificationCases.sysml) separate verification of the handoff from the owner's judgment about recovering control. A [fixture](../../tests/fixtures/FoundationHandoffProbe.sysml) can test a refusal. Only installation evidence can close the [site checks](verification.md#foundation-handoff). |
 
 If a cache member selects another template, trace the plan back through its override before
-changing the shared default. Recheck the affected consumers. A successful guest restore
-still leaves the original state and writer to verify. Record the owner's recovery decision
+changing the shared default. Recheck the affected consumers. After a successful guest
+restore, [check state custody](foundation-handoff.md#verify-state-custody) for the receiving
+root. Recover existing state or verify absence and rehearse recovery before the first
+write. Confirm the sole writer in both cases. Record the owner's recovery decision
 separately, including any unresolved dependency on the failed host or hosted sources.
 
 ### Migration order

@@ -135,25 +135,43 @@ package HomelabDeploymentLifecycle {
     dependency <'HL-DEPLOY-TRACE-LOGGING'>
         from CommissionReferenceInstallation::'3. Protected logging'
         to IndependentOperationsProductArchitecture::'Protected logging reference path';
+    dependency <'HL-DEPLOY-LOG-ENROLLMENT'> 'When the infrastructure issuer is selected'
+        from CommissionReferenceInstallation::'3. Protected logging'
+        to HomelabTrustAndEvidenceVerification::assessTrustLoggingHandoff;
     dependency <'HL-DEPLOY-TRACE-KUBERNETES'>
         from CommissionReferenceInstallation::'4. Kubernetes'
         to HomelabLogicalArchitecture::Homelab::'Control KaaS';
     dependency <'HL-DEPLOY-TRACE-IDENTITY'>
         from CommissionReferenceInstallation::'5. Identity'
         to IdentityProductArchitecture::'Identity deployment reference';
+    dependency <'HL-DEPLOY-IDENTITY-ACCESS'> from CommissionReferenceInstallation::'5. Identity'
+        to IdentityVerificationCases::assessIdentityAccess;
+    dependency <'HL-DEPLOY-IDENTITY-RECOVERY'> from CommissionReferenceInstallation::'5. Identity'
+        to IdentityVerificationCases::assessIdentityRecovery;
     dependency <'HL-DEPLOY-TRACE-SECRETS'>
         from CommissionReferenceInstallation::'6. Secrets'
         to ControlApplicationsReference::'Control application reference placement'::Vault;
+    dependency <'HL-DEPLOY-SECRET-USE'> from CommissionReferenceInstallation::'6. Secrets'
+        to HomelabSecretAccess::assessSecretLifecycle;
     dependency <'HL-DEPLOY-TRACE-DELIVERY'>
         from CommissionReferenceInstallation::'7. Delivery'
         to HomelabLogicalArchitecture::Homelab::'Software Delivery';
     dependency <'HL-DEPLOY-TRACE-OBSERVABILITY'>
         from CommissionReferenceInstallation::'8. Observability'
         to ObservabilityProductArchitecture::'Approved observability signal paths';
+    dependency <'HL-DEPLOY-OBS-RESPONSE'> 'Check Tier 0 without shared services'
+        from CommissionReferenceInstallation::'8. Observability'
+        to OperationsVisibilityVerificationCases::assessIndependentResponse;
+    dependency <'HL-DEPLOY-OBS-SCOPE'> 'Check each selected workload path'
+        from CommissionReferenceInstallation::'8. Observability'
+        to OperationsVisibilityVerificationCases::assessWorkloadVisibility;
     dependency <'HL-DEPLOY-TRACE-DEVELOPMENT'>
         from CommissionReferenceInstallation::'9. Development platform'
         to HomelabDeliveryReferenceConfigurations::'GitLab reference placement';
     dependency <'HL-DEPLOY-TRACE-LAB'>
         from CommissionReferenceInstallation::'10. Lab environments'
         to HomelabLabEnvironmentSpecification::useIsolatedLab;
+    dependency <'HL-DEPLOY-LAB-RELEASE'> 'When the private application is selected'
+        from CommissionReferenceInstallation::'10. Lab environments'
+        to DeliveryVerificationCases::assessApplicationHandoff;
 }

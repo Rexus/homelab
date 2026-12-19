@@ -14,7 +14,9 @@ class DeploymentPaths(TierRepositoryTestCase):
         # than forcing all capabilities into the former three-phase outline.
         required = {
             2: {2: 'init-local-files.sh --setup foundation', 3: 'terraform/deployments/foundation/terraform.tfvars',
-                6: 'openxpki-bundle.yml', 7: 'deploy.sh foundation --terraform-only',
+                4: 'deploy.sh foundation --terraform-only', 5: 'step-1a-software-hsm.md',
+                6: 'issuer-policy.yml.example', 7: 'openxpki-bundle.yml',
+                8: 'openxpki_repository_key_sha256',
                 9: 'deployment/openxpki.yml', 10: 'deployment/openxpki-key.yml',
                 11: 'offline', 12: 'deployment/openxpki-certificates.yml', 14: 'recovery'},
             4: {2: 'init-local-files.sh --setup cluster-endpoint', 3: 'deploy.sh cluster-endpoint',

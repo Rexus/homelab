@@ -61,6 +61,58 @@ package HomelabTrustAndEvidenceVerification {
     dependency <'HL-VC-EVIDENCE-AUTHORITY-CONTRACT'> 'Assesses evidence authority contract'
         from assessEvidenceAuthority to HomelabTrustAndEvidenceContracts::ProtectedEvidenceArchive;
 
+    verification def <'HL-VC-TRUST-LOGGING'> assessTrustLoggingHandoff {
+        subject issuer : HomelabCapabilityArchitecture::CertificateIssuance =
+            HomelabLogicalArchitecture::context.homelab.Trust.'Certificate issuance';
+        objective { verify HomelabCertificateEnrollment::certificateEnrollmentBoundary; }
+        doc Setup /* Planned infrastructure-issuer example. Start with retained local
+            journal and audit records and the public trust path. Identify the owner
+            classification for each persistent operation before allowing success.
+            No first-install exemption follows from the absence of the receiver. */
+        doc Method /* Follow one producer's public CSR through separate approval.
+            Refuse an altered request, another workflow or unauthorized scope.
+            After an uncertain response resume the same generation without repeating
+            a committed issuance. A renewal has a distinct generation and workflow.
+            Keep the previous installed identity until the entire replacement qualifies.
+            Evaluate completion and retain a pending outcome when required audit evidence
+            is absent. Exercise protected intake and receipt correlation separately. */
+        doc Acceptance /* Compare the returned leaf, installed producer identity and
+            receiver observation. Verify both peers, authorized source and receiver-derived
+            scope. Locate the exact test event on protected storage. Reconcile the early
+            records and any uncovered interval. An asynchronous checkpoint supplies
+            neither a durable per-operation receipt nor a verdict about issuer recovery. */
+    }
+    dependency <'HL-VC-TRUST-LOGGING-FUNCTION'> from assessTrustLoggingHandoff
+        to HomelabCertificateEnrollment::loggingHandoff;
+    dependency <'HL-VC-TRUST-LOGGING-ISSUER'> from assessTrustLoggingHandoff
+        to HomelabCertificateEnrollment::assessCertificateEnrollment;
+    dependency <'HL-VC-TRUST-LOGGING-CHAIN'> from assessTrustLoggingHandoff
+        to HomelabInfrastructureTrustChain::assessInfrastructureTrustPath;
+    dependency <'HL-VC-TRUST-LOGGING-ORIGINAL'> from assessTrustLoggingHandoff to assessEvidenceAuthority;
+    dependency <'HL-VC-TRUST-LOGGING-RECEIPT'> from assessTrustLoggingHandoff
+        to HomelabRecoveryVerificationCases::assessAuditRequiredControlWrites;
+
+    case <'HL-VAL-TRUST-LOGGING'> validateTrustLoggingHandoff {
+        subject archive : HomelabTrustAndEvidenceContracts::ProtectedEvidenceArchive =
+            HomelabLogicalArchitecture::context.homelab.'Operations and recovery'.'Protected logging';
+        actor operator : HomelabLogicalArchitecture::Administrator = HomelabLogicalArchitecture::context.Administrators;
+        actor owner : HomelabLogicalArchitecture::ServiceOwner = HomelabLogicalArchitecture::context.'Service owners';
+        objective {
+            frame HomelabConcept::operationalNeeds;
+            doc /* Can both roles commission and renew one producer, explain the preserved
+                evidence and recover the same request without reporting a false success? */
+        }
+        doc Decision /* Walk the approved, refused and interrupted cases without routine
+            SSO, Vault or search. Ask the operator to identify who may approve the request,
+            what must wait, and how to find the original. Ask the service owner which
+            evidence loss is acceptable and which writes must remain blocked. Record the
+            decision and limitations separately from the technical findings. */
+    }
+    dependency <'HL-VAL-TRUST-LOGGING-INTENT'> from validateTrustLoggingHandoff
+        to HomelabCertificateEnrollment::enrollCertificate;
+    dependency <'HL-VAL-TRUST-LOGGING-FINDINGS'> from validateTrustLoggingHandoff to assessTrustLoggingHandoff;
+    dependency <'HL-VAL-TRUST-LOGGING-CHECKPOINT'> from validateTrustLoggingHandoff to assessOfflineEvidenceCheckpoint;
+
     verification def <'HL-VC-EVIDENCE-CHECKPOINT'> assessOfflineEvidenceCheckpoint {
         subject archive : HomelabTrustAndEvidenceContracts::ProtectedEvidenceArchive =
             HomelabLogicalArchitecture::context.homelab.'Operations and recovery'.'Protected logging';

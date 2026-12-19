@@ -108,6 +108,11 @@ policy additions at that guide's policy review, before its Ansible run. Rejoin a
 
 ## Step 3: Select Shared storage and template references
 
+Check the [Foundation handoff](../../engineering/foundation-handoff.md) for this cache
+root and environment. Compare the effective VMID and approved revision for each guest
+with the tested template. If an override selects a different source, qualify that
+selection before cloning.
+
 ### Cache full-clone deployment
 
 [![One approved Linux template supplies full clones for cache-1 and cache-2](../../../architecture/generated/software-intake/SoftwareIntakeCacheFullClones.svg)](../../../architecture/generated/software-intake/SoftwareIntakeCacheFullClones.svg)

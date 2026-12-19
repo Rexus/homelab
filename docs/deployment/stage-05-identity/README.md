@@ -470,6 +470,17 @@ human kubeconfig; its explicit `sso_human_action=apply` converges them. Test act
 identities, allowed namespace reads, denied writes/Secrets and denied other namespaces.
 This does not install Headlamp or another realm.
 
+For the [human access check](../../../architecture/model/platform-services/identity/IdentityVerificationCases.sysml)
+(`HL-VC-IDENTITY-ACCESS`), retain the tested principal, effective group and binding,
+cluster, namespace, operation and observed decision. Keep tokens out of the record.
+An authenticated refusal demonstrates a different boundary from a failed login.
+Repeat the check under each consuming service's own policy when it is commissioned.
+
+Use a disposable grant to [verify withdrawal](../../operations/04-identity.md#revoke-access)
+within the owner's approved delay. Check fresh access, prior sessions and any retained
+credentials. Verify that unrelated approved access still works. Removing a namespace
+from the inputs leaves any existing `oidc-cli-viewers` binding to review at the API.
+
 ## Step 23: Accept API outage and independent recovery
 
 Complete [API issuer/directory outage and recovery checks](procedures/kubernetes-sso.md#outage-and-recovery-acceptance)
@@ -477,6 +488,15 @@ using the commissioned human client and retained X509 identity. Record the cold-
 private endpoint access and protected audit evidence. Preserve independent credentials before restricting
 bootstrap access. The [service SSO gate](procedures/service-sso.md) is reused when later consumers install;
 those services are not deployed in this stage.
+
+For `HL-VC-IDENTITY-RECOVERY`, verify the authorized operation directly and through
+the normal private endpoint while federation is unavailable. After restoration, retest
+both the approved and withdrawn grants. Record service return and restored protection
+against the same [recovery plan](../../../architecture/model/resilience/HomelabRecoveryRequirements.sysml).
+For `HL-VAL-IDENTITY-ACCESS`, ask the service owner to judge whether the scope and
+withdrawal delay meet the need. Ask the administrator to confirm that the recovery
+route can be used without the failed sign-in service. Keep these decisions separate
+from the technical results.
 
 ## Step 24: Secure the identity deployment
 

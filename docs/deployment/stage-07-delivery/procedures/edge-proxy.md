@@ -231,14 +231,16 @@ Add `--plan-only` for a preview without installation; approved unattended jobs u
 
 For **Stage 7 Step 12b**, finish checks 1–2 below and return to the Delivery README.
 Keep public DNS/NAT closed; the backend and private TLS must already exist.
-For **Stage 10 Step 4b**, complete the [public HTTPS procedure](../../stage-10-lab-environments/step-4b-public-https.md)
-for certificates/renewal before check 3. The generic edge recipe does not obtain them.
+For **Stage 10 Step 4b**, the [public HTTPS procedure](../../stage-10-lab-environments/step-4b-public-https.md)
+owns public DNS, challenge reachability, certificates and renewal. Follow its order.
+Use check 3 below for the final exposure review. The generic edge recipe does not
+obtain public certificates.
 
 1. Test the selected VIP/listener from an approved internal client, backend health,
    TLS/service hostname and denied access from an unauthorized subnet.
 2. Verify VIP failover on disposable traffic; check remaining capacity and endpoint
    continuity before relying on the HA pattern.
-3. Publish only the selected application DNS/NAT/firewall path. Keep administrative
+3. Confirm only the selected application DNS/NAT/firewall path is published. Keep administrative
    APIs private, and test the actual WAN/VPN path and IPv6 policy separately.
 
 Never open the whole edge host or backend subnet merely because one app works.

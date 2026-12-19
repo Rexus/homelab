@@ -53,6 +53,18 @@ package KubernetesWorkloadArchitecture {
             Use observed owner UIDs and Pod nodeName for runtime claims. */
     }
 
+    part def DeploymentRevision specializes KubernetesReplicaSet {
+        ref part owningDeployment[1] : KubernetesDeployment;
+        item revisionTemplate : KubernetesPodTemplate :>> KubernetesWorkloadObject::podTemplate {
+            doc /* Retained ReplicaSets may carry a different template than the current Deployment. */
+        }
+    }
+
+    part def DeploymentPod specializes KubernetesPod {
+        ref part owningReplicaSet[1] : DeploymentRevision;
+        ref item :>> sourceTemplate = owningReplicaSet.revisionTemplate;
+    }
+
     part def KubernetesServiceObject {
         doc /* Kubernetes access resource. Its selector or explicitly managed endpoint informs
             routing; selected Pods retain their own actual workload owners. */

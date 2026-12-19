@@ -6,6 +6,9 @@ resources that support it. Use [the SkyView project-tree guide](../development/s
 the corresponding model file and saved view. Software Intake and Trust have curated double-click
 destinations from System Overall. The map also names focused views in other files under their owners.
 
+For a review across owners, follow [service continuity across tiers](service-continuity.md).
+This brings the operating, change and independent recovery cases together for one baseline.
+
 ## From System Overall
 
 The first column identifies the selected native element. Start with the engineering basis,
@@ -165,6 +168,21 @@ scope. Protected logs alone leave the privacy assessment open.
 
 ### Public edge and applications
 
+Follow [one service route](../../architecture/model/security-and-privacy/service-access/ServiceRouteVerificationCases.sysml)
+from the consumer's DNS view through the actual policy enforcers and listener to a backend.
+Use [the private Lab check](../deployment/stage-10-lab-environments/README.md#verify-the-private-route)
+before considering a separate public exposure. For Control, follow the
+[application operations](../../architecture/model/application-services/applications/ControlApplicationsUseCases.sysml)
+through [their selected bindings](../../architecture/model/application-services/applications/ControlApplicationsProductArchitecture.sysml)
+to the [application checks](../deployment/stage-06-secrets/procedures/control-applications.md#verify-the-selected-application).
+
+- Follow the [private Lab workload](../../architecture/model/application-services/lab-environments/LabWorkloadProductArchitecture.sysml)
+  from `lab-demo` to `lab-app`. The [human reader](#identity) uses a namespace RoleBinding.
+  The Pods use a separate ServiceAccount with token automount disabled. The Ingress consumes
+  the [TLS Secret](#boot-cryptography-and-service-trust). Its supplier is a site choice.
+  Trace [the approved release](#software-delivery) to the [serving Pods](#the-three-kubernetes-roles)
+  before testing the private HTTPS result.
+
 - [Resource authorization boundaries](../../architecture/generated/service-access/ResourceAccessBoundaries.svg)
   connects the general requester and protected operation to identity verification, independent network
   admission and applicable evidence. The following views show selected service and guest realizations.
@@ -198,6 +216,13 @@ Each operator retains the combined VM and Talos state in that tier. Compare
 [the selected topology](implementation-binding.md#verify-the-selected-control-kaas-topology)
 and [authority checks](../../architecture/model/platform-services/workload-execution/kubernetes/KubernetesVerificationCases.sysml)
 before accepting a cluster. Then check each workload separately.
+
+Use `KubernetesVerificationCases::assessWorkloadExecution` for one selected namespace.
+Follow the [workload execution check](workload-execution.md) from Deployment through
+ReplicaSet to ready Pod identities and registered nodes. Compare the Service's ready
+endpoint targets with that same Pod set. The [Lab selection](../../architecture/model/application-services/lab-environments/LabWorkloadProductArchitecture.sysml)
+binds `checkLabApplication` to the Tier 2 workload. A previous revision still receiving
+traffic keeps that handoff open even if the cluster is healthy.
 
 - [Control | NetBox cache workload](../../architecture/generated/control-services/kubernetes/ControlNetBoxCacheWorkload.svg)
   How do the NetBox namespace, headless Service and StatefulSet relate to the cache Pods?
@@ -275,6 +300,13 @@ before accepting a cluster. Then check each workload separately.
 
 ### Software Delivery
 
+- For the [private Lab release](../deployment/stage-10-lab-environments/step-3a-application.md#verify-the-application-release),
+  follow [`DeliveryVerificationCases::assessApplicationHandoff`](../../architecture/model/platform-services/software-supply/software-delivery/DeliveryVerificationCases.sysml)
+  from the approved digest, target and writer to `LabWorkloadProductArchitecture::checkLabApplication`.
+  The Tier 2 recipe owns this deployment. A Tier 1 promotion alone grants no write to Lab.
+  Confirm the expected application response and refusal outside the approved scope.
+  Reverting to a retained digest requires fresh authorization against the current base.
+
 - [Independent reconciliation and release scope](../../architecture/generated/software-delivery/CrossTierDeliveryAuthority.svg)
   distinguishes Control reconciliation, Tier 1 promotion authority and Services reconciliation.
   [Promotion credential boundary](../../architecture/generated/software-delivery/TierOnePromotionBoundary.svg) follows the
@@ -310,6 +342,12 @@ before accepting a cluster. Then check each workload separately.
 
 ### Identity
 
+- [Stage 5 human access](../deployment/stage-05-identity/README.md#step-22-commission-human-cli-login-and-namespace-access)
+  connects directory and provider evidence to the consuming API's own role decision.
+  Follow [`assessIdentityAccess` and `assessIdentityRecovery`](../../architecture/model/platform-services/identity/IdentityVerificationCases.sysml)
+  through an allowed read, an authenticated refusal, withdrawal and independent administrator access.
+  The Control CLI binding and the [Lab application reader](#public-edge-and-applications) are separate grants.
+
 - [Identity reference deployment](../../architecture/generated/control-services/IdentityReferenceDeployment.svg)
   locates the directory pair and federation role. Continue to
   [Control application placement](../../architecture/generated/control-services/ControlApplicationReference.svg)
@@ -327,6 +365,12 @@ before accepting a cluster. Then check each workload separately.
   keeps the operating and recovery boundaries with the chosen scope.
 
 ### Boot, cryptography and service trust
+
+Follow [`HomelabSecretAccess::assessSecretLifecycle`](../../architecture/model/platform-services/trust/HomelabSecretAccess.sysml)
+from the issuer through each approved consumer to the target that accepts the credential.
+[Stage 6](../deployment/stage-06-secrets/README.md#qualify-one-consumer) checks a scoped
+read separately from replacement and retirement. Verify the replacement works at the target
+and the previous credential remains unusable after recovery. Keep only opaque evidence references.
 
 The [optional native PKCS#11 seal profile](../../architecture/model/platform-services/trust/VaultServerDeploymentProfiles.sysml)
 identifies the Enterprise runtime, approved seal provider and separate provider and Vault-data recovery
@@ -621,6 +665,19 @@ storage purposes to the unselected OVS/RSTP design; commissioning requires indep
   cover both decisions.
 
 ### Independent operations and recovery
+
+For a stateful service, follow [the recovery point](../operations/06-resilience/backups/recovery-set.md#control-database-point)
+through the [Keycloak and NetBox cases](../../architecture/model/resilience/PersistenceRecoveryVerificationCases.sysml).
+Start with the exact source database and provider. End with a clean target, verified application
+records, restored service and independent evidence of renewed protection.
+
+Follow the [issuer workflow](../../architecture/model/platform-services/trust/HomelabCertificateEnrollment.sysml)
+to the optional [`ca-1-os` journal](../../architecture/model/security-and-privacy/trust-and-evidence/ProtectedLogProducerRealization.sysml).
+Keep early issuer evidence under custody until the operator can reconcile it.
+At `log-1` check the authenticated stream, original and isolated restore. Then follow
+the [independent response view](../operations/06-resilience/protected-logging.md#how-is-fault-survival-demonstrated)
+to the operator. [Check source silence, detector silence and workload visibility](operations-evidence.md)
+separately. A workload dashboard cannot establish delivery during a Tier 1 outage.
 
 The [Control write coverage](../../architecture/model/resilience/HomelabControlWriteCoverage.sysml)
 identifies where the live NetBox media path, original Tier 0 IaC state and protected logging

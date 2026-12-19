@@ -87,7 +87,8 @@ begin. Neither needs the future cache, publication worker or delegated writer to
 | Recover control | [Recover the original writer and state](../operations/06-resilience/recovery/bootstrap.md) without the failed host. Keep guest restore and state recovery as distinct checks. Reassess after changing the host, acquisition route, selected source or recovery set. |
 
 The [Foundation fixture](verification.md#foundation-handoff) checks the readiness decision
-with supplied findings. Site access, actual disk independence, both restores and the
+with supplied findings. Site access, actual disk independence, guest restore,
+[state custody for the selected root](foundation-handoff.md#verify-state-custody) and the
 owner's [recovery assessment](../../architecture/model/cloud-service-management/foundation/FoundationVerificationCases.sysml)
 remain open.
 

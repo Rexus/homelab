@@ -12,6 +12,7 @@ owners, versions, backup IDs/times and integrity records. Record unused capabili
 
 - [What must be retained?](#required-material)
 - [When is the set updated?](#capture-and-update)
+- [Which Control database point can I use?](#control-database-point)
 - [How is independence proved?](#verify-independence)
 
 <a id="required-material"></a>
@@ -99,6 +100,39 @@ and the [product procedures](../recovery/README.md) for exact capture contracts.
    it does not replace the independent bootstrap backup or schedule etcd capture.
 4. Record guest, state/input and application recovery-point IDs together. Check that they meet the
    selected consistency and data-age contract; retain the previous accepted set until the new one passes.
+
+<a id="control-database-point"></a>
+
+## Which Control database point can I use?
+
+Check `keycloak-db` and `netbox-db` separately. Use the
+[persistence recovery cases](../../../../architecture/model/resilience/PersistenceRecoveryVerificationCases.sysml)
+to record the candidate, the recovered data and the owner's decision in the private incident record.
+An accepted backup covers a different failure from losing one database host.
+
+1. Match the retained source cluster, namespace, database, PostgreSQL system identifier and archive
+   location to the approved set. Verify the base, matching image, extensions, credentials and keys
+   independently of the failed service. Stop if the target or source differs from the authorization.
+2. Select a point covered by the commissioned method. A [completed NAS set](../recovery/cnpg-files.md)
+   gives only its verified endpoint. An [object archive](../recovery/cnpg.md) requires a suitable base
+   and uninterrupted write-ahead logs through the requested time. A gap rules out later points
+   that depend on the missing logs.
+3. Use one UTC clock. Subtract the selected data point from the incident time and compare the
+   difference with the service's agreed maximum data loss in seconds. A point at the limit qualifies
+   for that check. Reject a future point or an older point outside the limit. A missing objective or
+   unverified timestamp leaves the decision open. If the last safe point predates corruption and
+   exceeds the limit, escalate the loss to the owner and preserve the original deadline.
+4. On an authorized isolated target, trace every new member claim through the bound volume and CSI
+   handle to the actual storage provider and physical failure domains. Compare with the retained
+   [source mappings](../../../../architecture/model/application-services/applications/ControlServicesProductArchitecture.sysml).
+   Verify clean capacity for staging and recovery. A class name or the VM datastore alone cannot
+   identify the database disks.
+5. Confirm the actual restored point and known application records. Verify
+   [Keycloak grants](../recovery/keycloak.md) or [NetBox inventory](../recovery/netbox.md) and
+   [paired media](control-applications.md#figure-netbox-paired-recovery) where commissioned.
+   Record missing data and obtain the owner's decision before cutover. Measure return of service
+   and renewed protection separately against the incident SLA. Keep the original set until the
+   recovered writer has supplied a new independently verified restore.
 
 <a id="verify-independence"></a>
 

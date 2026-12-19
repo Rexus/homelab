@@ -155,6 +155,24 @@ package IndependentOperationsProductArchitecture {
             to 'Authorized operator'.operatorHealthNoticeIn.payload;
     }
 
+    allocation <'HL-OPS-WATCHDOG-ROLE'> allocate
+        HomelabLogicalArchitecture::context.homelab.'Operations and recovery'.'Independent health'.'Heartbeat observer'
+        to 'Independent monitoring runtime'.'External heartbeat observer';
+    allocation <'HL-OPS-SOURCE-WATCH'> allocate
+        OperationsVisibilityFunctionalArchitecture::checkIndependentResponse.sourceProgress
+        to 'Independent monitoring runtime'.'Netdata parent';
+    allocation <'HL-OPS-DETECTOR-WATCH'> allocate
+        OperationsVisibilityFunctionalArchitecture::checkIndependentResponse.detectorLiveness
+        to 'Independent monitoring runtime'.'External heartbeat observer';
+    dependency <'HL-OPS-RESPONSE-RECIPIENT'> 'Verify receipt by the authorized responder'
+        from OperationsVisibilityFunctionalArchitecture::checkIndependentResponse
+        to 'Independent monitoring runtime'::'Authorized operator';
+    doc Coverage /* Source freshness requires an approved health input at the detector.
+        For the enrolled journal example use a receiver-side progress indicator for
+        the expected stream without granting access to originals. The repository's
+        disk-pressure rule and local heartbeat timer cannot supply that input.
+        The independent observer, deadlines and delivery route require commissioning. */
+
     part def NetdataMonitoringProcess;
 
     part def InfrastructureHeartbeatTimer;

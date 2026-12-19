@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1510 1000" role="img" aria-labelledby="title" data-view-id="public-edge-guest-realization">
 <title id="title">Public Edge | Load-balancer guest and platform backing</title>
-<metadata>renderer=skyview-svg-12; source-sha256=872e5a073171a6d88af08c1e9e6c9e71af59b63a6118adfae67cd35cd2027a3d; view-sha256=1c43ba8b22dcef36b47add92dd49cbbe39c5479f7976dcd6634375ff8f8af1a6</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=d9d4110c2562bdc0821208a7546cddd3bb9723b42a9d344c6227d0f3ddcb97d2; view-sha256=1c43ba8b22dcef36b47add92dd49cbbe39c5479f7976dcd6634375ff8f8af1a6</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

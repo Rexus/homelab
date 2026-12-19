@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1420 1200" role="img" aria-labelledby="title" data-view-id="service-continuity-review">
+<title id="title">Homelab | Service continuity across tiers</title>
+<metadata>renderer=skyview-svg-12; source-sha256=0f3b475ab7e42d1ed1c49c6af63233928d51edddb223e9964d619c81858c7f9f; view-sha256=c7e2c57c630daa4eef84549562d59533389c7f9c1f2bb43d56d5d88601cb7e39</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1420" height="1200" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-model="HL-VC-SERVICE-LIFECYCLE" data-parent=""><title>HomelabVerificationCases::reviewServiceLifecycle</title>
+<g transform="translate(23 514)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 337 172" width="337" height="172"><title>HomelabVerificationCases::reviewServiceLifecycle</title><rect class="diagram-card-outline" x=".75" y=".75" width="335.5" height="170.5" rx="3" fill="#edf0f3" stroke="#627885" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«verification»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">reviewServiceLifecycle</text></svg><svg width="337" height="172" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="15" y="104" font-size="17">Follow one service and revision.</text><text class="diagram-presentation-label" x="15" y="127" font-size="17">Check all required paths before</text><text class="diagram-presentation-label" x="15" y="150" font-size="17">accepting restored protection.</text></svg></g></g>
+<g data-model="HL-VC-REVIEW-USE" data-parent=""><title>HomelabVerificationCases::reviewOperations</title>
+<g transform="translate(495 90)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 359 156" width="359" height="156"><title>HomelabVerificationCases::reviewOperations</title><rect class="diagram-card-outline" x=".75" y=".75" width="357.5" height="154.5" rx="3" fill="#edf0f3" stroke="#627885" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«verification»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">reviewOperations</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: assessLowerTierOperation</text></svg><svg width="359" height="156" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="15" y="111" font-size="17">Test routine use, startup and</text><text class="diagram-presentation-label" x="15" y="134" font-size="17">access without higher tiers.</text></svg></g></g>
+<g data-model="HL-VC-SERVICE-ROUTE" data-parent=""><title>ServiceRouteVerificationCases::assessServiceRoute</title>
+<g transform="translate(994 33)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 126" width="404" height="126"><title>ServiceRouteVerificationCases::assessServiceRoute</title><rect class="diagram-card-outline" x=".75" y=".75" width="402.5" height="124.5" rx="3" fill="#edf0f3" stroke="#627885" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«verification»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">assessServiceRoute</text></svg><svg width="404" height="126" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="15" y="81" font-size="17">Resolve the name. Check policy,</text><text class="diagram-presentation-label" x="15" y="104" font-size="17">trust and the intended backend.</text></svg></g></g>
+<g data-model="HL-VC-CONTROL-APPLICATION-SERVICE" data-parent=""><title>ControlApplicationsVerificationCases::assessApplicationService</title>
+<g transform="translate(994 177)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 126" width="404" height="126"><title>ControlApplicationsVerificationCases::assessApplicationService</title><rect class="diagram-card-outline" x=".75" y=".75" width="402.5" height="124.5" rx="3" fill="#edf0f3" stroke="#627885" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«verification»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">assessApplicationService</text></svg><svg width="404" height="126" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="15" y="81" font-size="17">Verify each selected function</text><text class="diagram-presentation-label" x="15" y="104" font-size="17">and an authenticated refusal.</text></svg></g></g>
+<g data-model="HL-VC-REVIEW-CHANGE" data-parent=""><title>HomelabVerificationCases::reviewAuthority</title>
+<g transform="translate(495 378)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 359 156" width="359" height="156"><title>HomelabVerificationCases::reviewAuthority</title><rect class="diagram-card-outline" x=".75" y=".75" width="357.5" height="154.5" rx="3" fill="#edf0f3" stroke="#627885" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«verification»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">reviewAuthority</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: assessChangeAuthority</text></svg><svg width="359" height="156" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="15" y="111" font-size="17">Check the writer, target,</text><text class="diagram-presentation-label" x="15" y="134" font-size="17">accepted base and revision.</text></svg></g></g>
+<g data-model="HL-VC-CHANGE-STATE" data-parent=""><title>HomelabChangeVerification::assessChangeStateCustody</title>
+<g transform="translate(994 321)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 126" width="404" height="126"><title>HomelabChangeVerification::assessChangeStateCustody</title><rect class="diagram-card-outline" x=".75" y=".75" width="402.5" height="124.5" rx="3" fill="#edf0f3" stroke="#627885" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«verification»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">assessChangeStateCustody</text></svg><svg width="404" height="126" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="15" y="81" font-size="17">Retain the original state and</text><text class="diagram-presentation-label" x="15" y="104" font-size="17">reconcile an interrupted write.</text></svg></g></g>
+<g data-model="HL-VC-APPLICATION-HANDOFF" data-parent=""><title>DeliveryVerificationCases::assessApplicationHandoff</title>
+<g transform="translate(994 465)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 126" width="404" height="126"><title>DeliveryVerificationCases::assessApplicationHandoff</title><rect class="diagram-card-outline" x=".75" y=".75" width="402.5" height="124.5" rx="3" fill="#edf0f3" stroke="#627885" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«verification»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">assessApplicationHandoff</text></svg><svg width="404" height="126" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="15" y="81" font-size="17">Confirm the Lab release through</text><text class="diagram-presentation-label" x="15" y="104" font-size="17">its own authorized writer.</text></svg></g></g>
+<g data-model="HL-VC-REVIEW-CONTROL" data-parent=""><title>HomelabVerificationCases::reviewControlRestore</title>
+<g transform="translate(495 666)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 359 156" width="359" height="156"><title>HomelabVerificationCases::reviewControlRestore</title><rect class="diagram-card-outline" x=".75" y=".75" width="357.5" height="154.5" rx="3" fill="#edf0f3" stroke="#627885" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«verification»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">reviewControlRestore</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: assessTier0Recovery</text></svg><svg width="359" height="156" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="15" y="111" font-size="17">Recover Control without</text><text class="diagram-presentation-label" x="15" y="134" font-size="17">Services or Lab inputs.</text></svg></g></g>
+<g data-model="HL-VC-KEYCLOAK-PERSISTENCE" data-parent=""><title>PersistenceRecoveryVerificationCases::checkKeycloakRecovery</title>
+<g transform="translate(994 609)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 126" width="404" height="126"><title>PersistenceRecoveryVerificationCases::checkKeycloakRecovery</title><rect class="diagram-card-outline" x=".75" y=".75" width="402.5" height="124.5" rx="3" fill="#edf0f3" stroke="#627885" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«verification»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">checkKeycloakRecovery</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: assessPersistenceRecovery</text></svg><svg width="404" height="126" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="15" y="81" font-size="17">Match the database, provider</text><text class="diagram-presentation-label" x="15" y="104" font-size="17">configuration and directory.</text></svg></g></g>
+<g data-model="HL-VC-NETBOX-PERSISTENCE" data-parent=""><title>PersistenceRecoveryVerificationCases::checkNetBoxRecovery</title>
+<g transform="translate(994 753)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 126" width="404" height="126"><title>PersistenceRecoveryVerificationCases::checkNetBoxRecovery</title><rect class="diagram-card-outline" x=".75" y=".75" width="402.5" height="124.5" rx="3" fill="#edf0f3" stroke="#627885" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«verification»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">checkNetBoxRecovery</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: assessPersistenceRecovery</text></svg><svg width="404" height="126" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="15" y="81" font-size="17">Match inventory data and media</text><text class="diagram-presentation-label" x="15" y="104" font-size="17">to one accepted recovery point.</text></svg></g></g>
+<g data-model="HL-VC-REVIEW-SHARED" data-parent=""><title>HomelabVerificationCases::reviewSharedRestore</title>
+<g transform="translate(495 954)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 359 156" width="359" height="156"><title>HomelabVerificationCases::reviewSharedRestore</title><rect class="diagram-card-outline" x=".75" y=".75" width="357.5" height="154.5" rx="3" fill="#edf0f3" stroke="#627885" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«verification»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">reviewSharedRestore</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: assessTier1Recovery</text></svg><svg width="359" height="156" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="15" y="111" font-size="17">Restore Services with Tier 0</text><text class="diagram-presentation-label" x="15" y="134" font-size="17">available and Lab isolated.</text></svg></g></g>
+<g data-model="HL-VC-GITLAB-DATA-BACKUP" data-parent=""><title>GitLabDataBackupRealization::assessGitLabComponentCopy</title>
+<g transform="translate(994 897)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 126" width="404" height="126"><title>GitLabDataBackupRealization::assessGitLabComponentCopy</title><rect class="diagram-card-outline" x=".75" y=".75" width="402.5" height="124.5" rx="3" fill="#edf0f3" stroke="#627885" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«verification»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">assessGitLabComponentCopy</text></svg><svg width="404" height="126" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="15" y="81" font-size="17">Follow each GitLab component</text><text class="diagram-presentation-label" x="15" y="104" font-size="17">to its independent copy.</text></svg></g></g>
+<g data-model="HL-VC-COMPATIBLE-RECOVERY" data-parent=""><title>HomelabTrustAndEvidenceVerification::assessCompatibleRecoverySets</title>
+<g transform="translate(994 1041)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 126" width="404" height="126"><title>HomelabTrustAndEvidenceVerification::assessCompatibleRecoverySets</title><rect class="diagram-card-outline" x=".75" y=".75" width="402.5" height="124.5" rx="3" fill="#edf0f3" stroke="#627885" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«verification»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">assessCompatibleRecoverySets</text></svg><svg width="404" height="126" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="15" y="81" font-size="17">Confirm compatible state, keys</text><text class="diagram-presentation-label" x="15" y="104" font-size="17">and retained recovery tools.</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-REVIEW-USE" data-kind="dependency" data-from="HL-VC-SERVICE-LIFECYCLE" data-to="HL-VC-REVIEW-USE"><title>HomelabVerificationCases::Operation</title><polyline class="relationship-line" points="360,545 401,545 401,168 495,168 "/>
+<text x="448" y="155" class="relationship-label">Operation</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-REVIEW-ROUTE" data-kind="dependency" data-from="HL-VC-REVIEW-USE" data-to="HL-VC-SERVICE-ROUTE"><title>HomelabVerificationCases::Route</title><polyline class="relationship-line" points="854,134 898,134 898,96 994,96 "/>
+<text x="946" y="85" class="relationship-label">Route</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-REVIEW-APP" data-kind="dependency" data-from="HL-VC-REVIEW-USE" data-to="HL-VC-CONTROL-APPLICATION-SERVICE"><title>HomelabVerificationCases::Service</title><polyline class="relationship-line" points="854,202 898,202 898,240 994,240 "/>
+<text x="946" y="229" class="relationship-label">Service</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-REVIEW-CHANGE" data-kind="dependency" data-from="HL-VC-SERVICE-LIFECYCLE" data-to="HL-VC-REVIEW-CHANGE"><title>HomelabVerificationCases::Change</title><polyline class="relationship-line" points="360,582 428,582 428,456 495,456 "/>
+<text x="461.5" y="443" class="relationship-label">Change</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-REVIEW-STATE" data-kind="dependency" data-from="HL-VC-REVIEW-CHANGE" data-to="HL-VC-CHANGE-STATE"><title>HomelabVerificationCases::State</title><polyline class="relationship-line" points="854,422 898,422 898,384 994,384 "/>
+<text x="946" y="373" class="relationship-label">State</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-REVIEW-RELEASE" data-kind="dependency" data-from="HL-VC-REVIEW-CHANGE" data-to="HL-VC-APPLICATION-HANDOFF"><title>HomelabVerificationCases::Release</title><polyline class="relationship-line" points="854,490 898,490 898,528 994,528 "/>
+<text x="946" y="517" class="relationship-label">Release</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-REVIEW-CONTROL" data-kind="dependency" data-from="HL-VC-SERVICE-LIFECYCLE" data-to="HL-VC-REVIEW-CONTROL"><title>HomelabVerificationCases::Tier 0</title><polyline class="relationship-line" points="360,618 428,618 428,744 495,744 "/>
+<text x="461.5" y="731" class="relationship-label">Tier 0</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-REVIEW-ID" data-kind="dependency" data-from="HL-VC-REVIEW-CONTROL" data-to="HL-VC-KEYCLOAK-PERSISTENCE"><title>HomelabVerificationCases::Identity</title><polyline class="relationship-line" points="854,710 898,710 898,672 994,672 "/>
+<text x="946" y="661" class="relationship-label">Identity</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-REVIEW-INVENTORY" data-kind="dependency" data-from="HL-VC-REVIEW-CONTROL" data-to="HL-VC-NETBOX-PERSISTENCE"><title>HomelabVerificationCases::Inventory</title><polyline class="relationship-line" points="854,778 898,778 898,816 994,816 "/>
+<text x="946" y="805" class="relationship-label">Inventory</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-REVIEW-SHARED" data-kind="dependency" data-from="HL-VC-SERVICE-LIFECYCLE" data-to="HL-VC-REVIEW-SHARED"><title>HomelabVerificationCases::Tier 1</title><polyline class="relationship-line" points="360,655 401,655 401,1032 495,1032 "/>
+<text x="448" y="1019" class="relationship-label">Tier 1</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-REVIEW-COPY" data-kind="dependency" data-from="HL-VC-REVIEW-SHARED" data-to="HL-VC-GITLAB-DATA-BACKUP"><title>HomelabVerificationCases::Data</title><polyline class="relationship-line" points="854,998 898,998 898,960 994,960 "/>
+<text x="946" y="949" class="relationship-label">Data</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-REVIEW-SET" data-kind="dependency" data-from="HL-VC-REVIEW-SHARED" data-to="HL-VC-COMPATIBLE-RECOVERY"><title>HomelabVerificationCases::Inputs</title><polyline class="relationship-line" points="854,1066 898,1066 898,1104 994,1104 "/>
+<text x="946" y="1093" class="relationship-label">Inputs</text></g>
+</svg>

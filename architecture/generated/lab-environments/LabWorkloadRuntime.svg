@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1380 795" role="img" aria-labelledby="title" data-view-id="lab-workload-runtime">
+<title id="title">Lab KaaS | Private application execution</title>
+<metadata>renderer=skyview-svg-12; source-sha256=978e55c7903eeb61b50e17146cf597409f17be1c624f9ead65000e6ae01ef374; view-sha256=09cd2a06a8fc57205bf2e2240b6fa4b4bd07f422d49a0465895888eeb249093c</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1380" height="795" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-model="HL-LAB-WORKLOAD-CLUSTER" data-parent=""><title>LabWorkloadProductArchitecture::lab</title>
+<g transform="translate(24 32)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1332 738" width="1332" height="738"><title>LabWorkloadProductArchitecture::lab</title><rect class="diagram-card-paper" x=".75" y=".75" width="1330.5" height="736.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H1327.5 A3 3 0 0 1 1330.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="1330.5" height="736.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">lab</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: KubernetesClusterScope</text></svg></g></g>
+<g data-model="HL-LAB-WORKLOAD-NAMESPACE" data-parent="HL-LAB-WORKLOAD-CLUSTER"><title>LabWorkloadProductArchitecture::lab::lab-demo</title>
+<g transform="translate(52 103)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1276 641" width="1276" height="641"><title>LabWorkloadProductArchitecture::lab::lab-demo</title><rect class="diagram-card-paper" x=".75" y=".75" width="1274.5" height="639.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H1271.5 A3 3 0 0 1 1274.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="1274.5" height="639.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">lab-demo</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: KubernetesNamespaceScope</text></svg></g></g>
+<g data-model="HL-LAB-WORKLOAD-TLS" data-parent="HL-LAB-WORKLOAD-NAMESPACE"><title>LabWorkloadProductArchitecture::lab::lab-demo::Ingress TLS Secret</title>
+<g transform="translate(88 182)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 144" width="360" height="144"><title>LabWorkloadProductArchitecture::lab::lab-demo::Ingress TLS Secret</title><rect class="diagram-card-outline" x=".75" y=".75" width="358.5" height="142.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Ingress TLS Secret</text></svg><svg width="360" height="144" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="17" y="80" font-size="17">Existing certificate and key</text><text class="diagram-presentation-label" x="17" y="104" font-size="17">for the private hostname.</text></svg></g></g>
+<g data-model="HL-LAB-WORKLOAD-READER" data-parent="HL-LAB-WORKLOAD-NAMESPACE"><title>LabWorkloadProductArchitecture::lab::lab-demo::application-reader RoleBinding</title>
+<g transform="translate(510 182)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 144" width="360" height="144"><title>LabWorkloadProductArchitecture::lab::lab-demo::application-reader RoleBinding</title><rect class="diagram-card-outline" x=".75" y=".75" width="358.5" height="142.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">application-reader RoleBinding</text></svg><svg width="360" height="144" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="17" y="80" font-size="17">Bind the approved group</text><text class="diagram-presentation-label" x="17" y="104" font-size="17">within this namespace.</text></svg></g></g>
+<g data-model="HL-LAB-WORKLOAD-ROLE" data-parent="HL-LAB-WORKLOAD-NAMESPACE"><title>LabWorkloadProductArchitecture::lab::lab-demo::application-reader Role</title>
+<g transform="translate(932 182)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 144" width="360" height="144"><title>LabWorkloadProductArchitecture::lab::lab-demo::application-reader Role</title><rect class="diagram-card-outline" x=".75" y=".75" width="358.5" height="142.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">application-reader Role</text></svg><svg width="360" height="144" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="17" y="80" font-size="17">Read selected resources.</text><text class="diagram-presentation-label" x="17" y="104" font-size="17">No Secrets or write access.</text></svg></g></g>
+<g data-model="HL-LAB-WORKLOAD-INGRESS" data-parent="HL-LAB-WORKLOAD-NAMESPACE"><title>LabWorkloadProductArchitecture::lab::lab-demo::lab-app Ingress</title>
+<g transform="translate(88 377)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 144" width="360" height="144"><title>LabWorkloadProductArchitecture::lab::lab-demo::lab-app Ingress</title><rect class="diagram-card-outline" x=".75" y=".75" width="358.5" height="142.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">lab-app Ingress</text></svg><svg width="360" height="144" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="17" y="80" font-size="17">Terminate private HTTPS.</text><text class="diagram-presentation-label" x="17" y="104" font-size="17">Use the approved host and path.</text></svg></g></g>
+<g data-model="HL-LAB-WORKLOAD-SERVICE" data-parent="HL-LAB-WORKLOAD-NAMESPACE"><title>LabWorkloadProductArchitecture::lab::lab-demo::lab-app Service</title>
+<g transform="translate(510 377)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 144" width="360" height="144"><title>LabWorkloadProductArchitecture::lab::lab-demo::lab-app Service</title><rect class="diagram-card-outline" x=".75" y=".75" width="358.5" height="142.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">lab-app Service</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: KubernetesServiceObject</text></svg><svg width="360" height="144" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="17" y="80" font-size="17">Select by label. Match ready</text><text class="diagram-presentation-label" x="17" y="104" font-size="17">endpoints to actual Pod UIDs.</text></svg></g></g>
+<g data-model="HL-LAB-WORKLOAD-PODS" data-parent="HL-LAB-WORKLOAD-NAMESPACE"><title>LabWorkloadProductArchitecture::lab::lab-demo::lab-app Pods</title>
+<g transform="translate(932 377)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 144" width="360" height="144"><title>LabWorkloadProductArchitecture::lab::lab-demo::lab-app Pods</title><rect class="diagram-card-outline" x=".75" y=".75" width="358.5" height="142.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">lab-app Pods</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: DeploymentPod[0..*]</text></svg><svg width="360" height="144" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="17" y="80" font-size="17">Check each image and node.</text><text class="diagram-presentation-label" x="17" y="104" font-size="17">Count only ready backends.</text></svg></g></g>
+<g data-model="HL-LAB-WORKLOAD-DEPLOYMENT" data-parent="HL-LAB-WORKLOAD-NAMESPACE"><title>LabWorkloadProductArchitecture::lab::lab-demo::lab-app Deployment</title>
+<g transform="translate(88 572)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 144" width="360" height="144"><title>LabWorkloadProductArchitecture::lab::lab-demo::lab-app Deployment</title><rect class="diagram-card-outline" x=".75" y=".75" width="358.5" height="142.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">lab-app Deployment</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: KubernetesDeployment</text></svg><svg width="360" height="144" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="17" y="80" font-size="17">Select the approved digest</text><text class="diagram-presentation-label" x="17" y="104" font-size="17">and count. Starter uses two.</text></svg></g></g>
+<g data-model="HL-LAB-WORKLOAD-REVISIONS" data-parent="HL-LAB-WORKLOAD-NAMESPACE"><title>LabWorkloadProductArchitecture::lab::lab-demo::lab-app ReplicaSets</title>
+<g transform="translate(510 572)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 144" width="360" height="144"><title>LabWorkloadProductArchitecture::lab::lab-demo::lab-app ReplicaSets</title><rect class="diagram-card-outline" x=".75" y=".75" width="358.5" height="142.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">lab-app ReplicaSets</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: DeploymentRevision[0..*]</text></svg><svg width="360" height="144" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="17" y="80" font-size="17">Match controller UIDs and</text><text class="diagram-presentation-label" x="17" y="104" font-size="17">the selected Pod template.</text></svg></g></g>
+<g data-model="HL-LAB-WORKLOAD-ACCOUNT" data-parent="HL-LAB-WORKLOAD-NAMESPACE"><title>LabWorkloadProductArchitecture::lab::lab-demo::lab-app ServiceAccount</title>
+<g transform="translate(932 572)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 144" width="360" height="144"><title>LabWorkloadProductArchitecture::lab::lab-demo::lab-app ServiceAccount</title><rect class="diagram-card-outline" x=".75" y=".75" width="358.5" height="142.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">lab-app ServiceAccount</text></svg><svg width="360" height="144" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="17" y="80" font-size="17">Run the application without</text><text class="diagram-presentation-label" x="17" y="104" font-size="17">an automatic API token.</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-LAB-WORKLOAD-GRANT" data-kind="dependency" data-from="HL-LAB-WORKLOAD-READER" data-to="HL-LAB-WORKLOAD-ROLE"><title>LabWorkloadProductArchitecture::lab::lab-demo::Role</title><polyline class="relationship-line" points="870,254 932,254 "/>
+<text x="901" y="244" class="relationship-label">Role</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-LAB-WORKLOAD-HTTPS" data-kind="dependency" data-from="HL-LAB-WORKLOAD-INGRESS" data-to="HL-LAB-WORKLOAD-TLS"><title>LabWorkloadProductArchitecture::lab::lab-demo::TLS</title><polyline class="relationship-line" points="268,377 268,326 "/>
+<text x="299" y="359" class="relationship-label">TLS</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-LAB-WORKLOAD-BACKEND" data-kind="dependency" data-from="HL-LAB-WORKLOAD-INGRESS" data-to="HL-LAB-WORKLOAD-SERVICE"><title>LabWorkloadProductArchitecture::lab::lab-demo::Route</title><polyline class="relationship-line" points="448,449 510,449 "/>
+<text x="479" y="438" class="relationship-label">Route</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-LAB-WORKLOAD-SELECT" data-kind="dependency" data-from="HL-LAB-WORKLOAD-SERVICE" data-to="HL-LAB-WORKLOAD-PODS"><title>LabWorkloadProductArchitecture::lab::lab-demo::Select</title><polyline class="relationship-line" points="870,449 932,449 "/>
+<text x="901" y="438" class="relationship-label">Select</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-LAB-WORKLOAD-CREDENTIAL" data-kind="dependency" data-from="HL-LAB-WORKLOAD-PODS" data-to="HL-LAB-WORKLOAD-ACCOUNT"><title>LabWorkloadProductArchitecture::lab::lab-demo::Run as</title><polyline class="relationship-line" points="1200,521 1200,572 "/>
+<text x="1243" y="553" class="relationship-label">Run as</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-LAB-WORKLOAD-OWNER" data-kind="dependency" data-from="HL-LAB-WORKLOAD-PODS" data-to="HL-LAB-WORKLOAD-REVISIONS"><title>LabWorkloadProductArchitecture::lab::lab-demo::Pod owner</title><polyline class="relationship-line" points="1012,521 1012,546 690,546 690,572 "/>
+<text x="849" y="538" class="relationship-label">Pod owner</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-LAB-WORKLOAD-CONTROLLER" data-kind="dependency" data-from="HL-LAB-WORKLOAD-REVISIONS" data-to="HL-LAB-WORKLOAD-DEPLOYMENT"><title>LabWorkloadProductArchitecture::lab::lab-demo::Owner</title><polyline class="relationship-line" points="510,644 448,644 "/>
+<text x="479" y="633" class="relationship-label">Owner</text></g>
+</svg>

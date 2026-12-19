@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1340 550" role="img" aria-labelledby="title" data-view-id="protected-log-producer-scope">
 <title id="title">Protected logging | Authenticated producers and readers</title>
-<metadata>renderer=skyview-svg-12; source-sha256=3b39af6f8084c69939fcdae350a4f4028be38df9ef2ec8ff73e202e775cf5188; view-sha256=24ebd4e17623c776e328a1d1e004bd11cf5d121e63ee261b203abb68a2bea82b</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=d1cf2008acb53c4a36ab27e404b2d7196932d6cc3a289938f4f6f021a7c04dde; view-sha256=24ebd4e17623c776e328a1d1e004bd11cf5d121e63ee261b203abb68a2bea82b</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

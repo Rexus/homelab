@@ -226,6 +226,30 @@ For **1b**, use the VM option's `vault-configure.yml` accept pass with its origi
 bounds checked. Record real allowed/denied login, group removal, IdP outage, one-server loss and independent
 restore evidence. The accept pass does not inject destructive failures or perform a live restore.
 
+### Qualify one consumer
+
+The [shared Vault check](../../../tier-0/ansible/roles/control_applications/tasks/vault-api.yml)
+checks configured human access for both placements. Qualify each selected workload
+integration separately before moving its credential. Keep bootstrap and recovery access independent.
+
+1. Record the owner, credential issuer, approved consumers, scope, path and operation.
+   Verify the service identity and test permitted and forbidden reads. Match protected audit
+   events to the requests using opaque references. Keep credentials out of the evidence.
+2. In an authorized isolated exercise, follow the [rotation procedure](../../operations/03-cryptography/secret-handling.md#secret-platform-operating-target).
+   Match every intended consumer to observed use of the replacement. Verify both denial of
+   the old read and rejection of the old credential at the target. Account for sessions,
+   leases and retained copies. For [suspected exposure](../../operations/03-cryptography/secret-handling.md#what-happens-after-a-leak-or-lost-credential),
+   contain the old authority first. The recipe does not rotate application accounts.
+3. During [isolated recovery](../../operations/06-resilience/recovery/vault.md#validate-before-cutover),
+   reconcile the restored bindings with the issuer before reconnecting clients. Verify
+   that a withdrawn grant stays unusable. Keep any [audit-required write](../../reference/logging-pipeline.md#commit-and-failure-boundaries)
+   pending until its matching independent receipt is verified.
+
+Record the [read and lifecycle results](../../../architecture/model/platform-services/trust/HomelabSecretAccess.sysml)
+under `HL-VC-SCOPED-SECRET-ACCESS` and `HL-VC-SECRET-LIFECYCLE`. For `HL-VAL-SECRET-LIFECYCLE`,
+ask the owner and operator to choose a safe recovery path after an interrupted rotation.
+Record their decision separately.
+
 ## Step 11: Select an independent signing service
 
 **11a: skip** if the accepted secret service is sufficient. **11b: add the independent

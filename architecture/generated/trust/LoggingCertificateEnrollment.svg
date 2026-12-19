@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 2252 700" role="img" aria-labelledby="title" data-view-id="logging-certificate-enrollment">
 <title id="title">Trust | Logging certificate enrollment</title>
-<metadata>renderer=skyview-svg-12; source-sha256=7d42adac44f63c3c8cf90ee8849baa354e36229cdf75eb97280ea1a1cb4b8b19; view-sha256=a5177d8180fa4aa58a16b7e4329529d160b808ff5573a59592c2e1127a4621f3</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=d27aae68ac68a9bf1c3288c6bcedce73a097dc5f2d97a361471d5f6f5c9a74a3; view-sha256=a5177d8180fa4aa58a16b7e4329529d160b808ff5573a59592c2e1127a4621f3</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

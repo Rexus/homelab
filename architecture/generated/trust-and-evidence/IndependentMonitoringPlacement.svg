@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1440 832" role="img" aria-labelledby="title" data-view-id="independent-monitoring-placement">
 <title id="title">Independent monitoring | Guest and network placement</title>
-<metadata>renderer=skyview-svg-12; source-sha256=5ae2ee29a04d1ed24725c1f7b8e856e2ee0606e09072e2458bb751f6fd5daa85; view-sha256=064f249a5fb3390fb4b2e140da868ebf0abd3927d4c8a88e9754492846d52057</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=f8cbb3424bcdd34d040ed8d0843837f827ddd093f49735d772209aa602d80e31; view-sha256=064f249a5fb3390fb4b2e140da868ebf0abd3927d4c8a88e9754492846d52057</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

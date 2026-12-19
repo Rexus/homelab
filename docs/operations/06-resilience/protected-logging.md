@@ -182,6 +182,17 @@ Use the [fault and restore drill](logging-drill.md) for numbered test batches,
 controlled failures, independent restoration and the project-owned acceptance record.
 Record reconciliation alone does not prove fault survival or archive protection.
 
+[![Follow a protected source from enrollment through independent alerting](../../../architecture/generated/trust-and-evidence/ProtectedSourceResponse.svg)](../../../architecture/generated/trust-and-evidence/ProtectedSourceResponse.svg)
+
+**Design view:** Follow the enrolled source to its retained original and the operator
+who needs to hear about a loss of progress. The links show what each check depends on.
+An audit-required write needs a separate durable receipt. If the detector stops
+reporting, investigate the detector before attributing silence to the source.
+Use the [offline evidence check](../../engineering/operations-evidence.md) to compare
+the enrollment and restore records, then assess independent notification separately.
+In SkyView, open [OperationsVisibilityVerificationCases.sysml](../../../architecture/model/cloud-service-management/operations/OperationsVisibilityVerificationCases.sysml)
+and select **Protected logging | From producer trust to an independent alert**.
+
 <a id="offline-investigation"></a>
 
 ## Can evidence be read with the platform shut down?

@@ -49,6 +49,22 @@ ACME adapter qualification remains separate. See
 [coverage](../../reference/implementation-support.md#stage-coverage).
 **Design:** [certificate authority](../../reference/capabilities/08-cryptography/01-certificate-authority.md).
 
+### First issuer evidence
+
+Before the first request, record where the issuer journal and application audit records
+will survive a restart and who can recover them. Keep these records through the
+[first producer check](../stage-03-logging/README.md#check-one-producer).
+Stage 2 must work with its own accepted access, name resolution, time and recovery inputs.
+Later SSO, Vault, centralized search and network log intake may all be unavailable.
+
+For each persistent Control operation identify the owner's audit policy and the point
+where success may be reported. If classification is unknown, withhold acceptance.
+If the operation requires an [independent durable receipt](../../../architecture/model/resilience/HomelabRecoveryRequirements.sysml),
+confirm that an already qualified route exists before relying on it. If that first
+certificate would depend on the very receiver it enables, stop and resolve the
+dependency with the owner. Initial commissioning grants no exception. Local records
+preserve the early history but cannot supply that receipt.
+
 > [!TIP]
 > **Recovery and maintenance:** [Restore the original issuer](../../operations/03-cryptography/issuer-recovery.md),
 > [renew/revoke certificates](../../operations/03-cryptography/certificate-authority.md), or
@@ -649,5 +665,6 @@ Record the accepted security controls and any explicitly deferred boot-protectio
 ## Capability available
 
 **Result:** offline-root trust and accepted online issuance are available independently of the future cluster.
+Keep any operation lacking its required [completion evidence](#first-issuer-evidence) on hold.
 Record the selected custody path, optional integrations and recovery evidence in
 **`<prefix>-architecture/deployments.md`**, then continue with [Stage 3: Protected logging](../stage-03-logging/README.md).

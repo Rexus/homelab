@@ -2,7 +2,17 @@ package BootstrapFunctionalArchitecture {
     private import ScalarValues::Boolean;
 
     action <'HL-BOOTSTRAP-ASSESS-ACCESS'> assessExecutionAccess {
-        in attribute bootstrapVerified : Boolean;
+        in attribute manualVM : Boolean;
+        in attribute hostIdentityVerified : Boolean;
+        in attribute fullCloneVerified : Boolean;
+        in attribute toolsVerified : Boolean;
+        in attribute sshVerified : Boolean;
+        in attribute apiTrustVerified : Boolean;
+        in attribute workspaceVerified : Boolean;
+        in attribute independentAccessVerified : Boolean;
+        out attribute bootstrapVerified : Boolean = BootstrapRequirements::BootstrapHostReady(
+            manualVM, hostIdentityVerified, fullCloneVerified, toolsVerified,
+            sshVerified, apiTrustVerified, workspaceVerified, independentAccessVerified);
         in attribute offline : Boolean;
         in attribute connectedSourceVerified : Boolean;
         in attribute offlineBundleVerified : Boolean;
@@ -19,4 +29,6 @@ package BootstrapFunctionalArchitecture {
         to BootstrapRequirements::qualifiedBootstrapAccess;
     dependency <'HL-BOOTSTRAP-ACCESS-SUBJECT'> from assessExecutionAccess
         to BootstrapLogicalArchitecture::execution::host;
+    dependency <'HL-BOOTSTRAP-ACCESS-INPUTS'> from assessExecutionAccess::independentAccessVerified
+        to BootstrapLogicalArchitecture::execution::recoveryInputs;
 }

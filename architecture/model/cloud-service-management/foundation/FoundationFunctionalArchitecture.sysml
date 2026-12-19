@@ -20,13 +20,19 @@ package FoundationFunctionalArchitecture {
         in attribute selectedRevision : String;
         in attribute approvalActive : Boolean;
         in attribute guestRestoreVerified : Boolean;
+        in attribute freshRoot : Boolean;
+        in attribute absenceVerified : Boolean;
+        in attribute rehearsalVerified : Boolean;
         in attribute originalStateRecoveryVerified : Boolean;
+        in attribute writerVerified : Boolean;
+        out attribute stateCustodyVerified : Boolean = FoundationRequirements::StateCustodyReady(
+            freshRoot, absenceVerified, rehearsalVerified, originalStateRecoveryVerified, writerVerified);
         out attribute ready : Boolean = FoundationHandoffAllowed(
             protectedAccessVerified, hostSecurityRecorded, bootstrapVerified,
             offline, connectedSourceVerified, offlineBundleVerified,
             cloneQualified, testedTemplateId, sharedTemplateId,
             testedRevision, selectedRevision, approvalActive,
-            guestRestoreVerified, originalStateRecoveryVerified);
+            guestRestoreVerified, stateCustodyVerified);
 
         doc Access /* Check the protected host and network paths, record actual host security,
             Secure Boot, TPM state and hardware exceptions. Use Bootstrap's findings for the
@@ -40,8 +46,11 @@ package FoundationFunctionalArchitecture {
             VMID only. An image checksum or a successful apply cannot substitute for approval.
             The manual template used to create boot-1 is a separate, earlier selection.
             A protected existing host can supply the same execution role. */
-        doc Recovery /* Require separate recorded results for restoring a disposable guest
-            and recovering the original state with its resource bindings and writer custody.
+        doc Recovery /* Always restore a disposable guest. For each existing root recover
+            original state, resource bindings and the sole approved writer. For a new root
+            verify no prior resources or state exist and rehearse independent state recovery.
+            Unknown history blocks both routes. After the first write preserve the resulting
+            state and always use the existing-root branch for that root.
             On refusal, keep the prior accepted state and withhold the handoff. This decision
             neither performs the restore nor grants permission to apply a deployment. */
     }
@@ -65,5 +74,7 @@ package FoundationFunctionalArchitecture {
     dependency <'HL-FOUNDATION-REVISION-STATUS'> from AssessFoundationHandoff::approvalActive
         to PlatformGuestTemplates::'Publish approved revision';
     dependency <'HL-FOUNDATION-HANDOFF-STATE'> from AssessFoundationHandoff::originalStateRecoveryVerified
+        to HomelabSystemSpecification::changeStateCustody;
+    dependency <'HL-FOUNDATION-HANDOFF-WRITER'> from AssessFoundationHandoff::writerVerified
         to HomelabSystemSpecification::changeStateCustody;
 }

@@ -36,6 +36,23 @@ package KubernetesVerificationCases {
     dependency <'HL-K8S-VC-UPDATE'> from assessClusterAuthority to HomelabChangeVerification::assessProtectedGuestMaintenance;
     dependency <'HL-K8S-VC-LOSS'> from HomelabRecoveryVerificationCases::assessKaasHostLoss to assessClusterAuthority;
 
+    verification def <'HL-VC-K8S-WORKLOAD-EXECUTION'> assessWorkloadExecution {
+        subject cluster : HomelabLogicalArchitecture::KubernetesService;
+        objective { verify KubernetesRequirements::scopedExecution; }
+        doc Method /* For one approved namespace compare the current generation, the serving
+            template and observed image identity. Match controller UIDs through the Deployment,
+            ReplicaSet and each ready Pod. Match ready endpoint target UIDs to that exact set.
+            Confirm registered node identities against the selected cluster. Repeat for a changed
+            population. Withhold on a wrong scope, old owner, missing Pod or mixed revision. */
+        doc Limits /* The application owner checks protocol, access, data and recovery. Confirm
+            physical placement and failure protection separately. No cluster administrator grant
+            follows from the reader role. Record unavailable evidence as open. */
+    }
+    dependency <'HL-K8S-VC-WORKLOAD-PREREQ'> from assessWorkloadExecution to assessClusterAuthority;
+    dependency <'HL-K8S-VC-WORKLOAD-RESULT'> from assessWorkloadExecution
+        to KubernetesFunctionalArchitecture::ConfirmServingRevision;
+    dependency <'HL-K8S-VAL-WORKLOAD'> from validateClusterHandoff to assessWorkloadExecution;
+
     case <'HL-VAL-K8S'> validateClusterHandoff {
         subject system : HomelabLogicalArchitecture::Homelab = HomelabLogicalArchitecture::context.homelab;
         actor operator : HomelabLogicalArchitecture::Administrator =
@@ -49,7 +66,8 @@ package KubernetesVerificationCases {
         }
         doc Decision /* Have each owner identify their target and scoped access, follow a refused
             change through correction and use the accepted API. Include a Control recovery
-            walkthrough with Lab unavailable. Record usability and recovery decisions separately
+            walkthrough with Lab unavailable. Ask the owner to distinguish a ready cluster from
+            a release still routing to a previous Pod. Record usability and recovery decisions separately
             from test verdicts. Site and owner acceptance remain open. */
     }
     dependency <'HL-K8S-VAL-SCENARIO'> from validateClusterHandoff to KubernetesUseCases::provisionCluster;

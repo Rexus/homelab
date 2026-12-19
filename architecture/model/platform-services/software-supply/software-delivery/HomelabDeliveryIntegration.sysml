@@ -86,6 +86,25 @@ package HomelabDeliveryIntegration {
             Source: tier-1/scripts/promotion_flux.py, exact revision and target-health observation;
             retained delivery contract additionally requires applicable service acceptance. */
     }
+    constraint def <'HL-DELIVERY-OBSERVED-IDENTITY'> ReleaseIdentityMatches {
+        in expectedScope : ScalarValues::String;
+        in observedScope : ScalarValues::String;
+        in expectedTarget : ScalarValues::String;
+        in observedTarget : ScalarValues::String;
+        in expectedArtifact : ScalarValues::String;
+        in observedArtifact : ScalarValues::String;
+        in expectedWriter : ScalarValues::String;
+        in observedWriter : ScalarValues::String;
+        in expectedRevision : ScalarValues::String;
+        in sourceRevision : ScalarValues::String;
+        in appliedRevision : ScalarValues::String;
+        expectedScope != "" and expectedScope == observedScope and
+            expectedTarget != "" and expectedTarget == observedTarget and
+            expectedArtifact != "" and expectedArtifact == observedArtifact and
+            expectedWriter != "" and expectedWriter == observedWriter and
+            expectedRevision != "" and expectedRevision == sourceRevision and expectedRevision == appliedRevision
+    }
+
     action def AssessReleaseOutcome {
         in item expectedState : HomelabChangeFunctionalArchitecture::AcceptedState;
         in item sources : DeliverySourceBoundaries;
@@ -97,12 +116,11 @@ package HomelabDeliveryIntegration {
             sources.applications.repositoryIdentity != sources.bootstrap.repositoryIdentity and
             sources.applications.repositoryIdentity != sources.platform.repositoryIdentity and
             observation.repositoryIdentity == sources.applications.repositoryIdentity and
-            observation.scopeIdentity == expectedState.scopeIdentity and
-            observation.targetIdentity == expectedState.acceptedChange.targetIdentity and
-            observation.artifactIdentity == expectedState.acceptedChange.artifactIdentity and
-            observation.writerIdentity == expectedState.resourceWriterIdentity and
-            observation.sourceRevision == expectedState.revision and
-            observation.appliedRevision == expectedState.revision and
+            ReleaseIdentityMatches(expectedState.scopeIdentity, observation.scopeIdentity,
+                expectedState.acceptedChange.targetIdentity, observation.targetIdentity,
+                expectedState.acceptedChange.artifactIdentity, observation.artifactIdentity,
+                expectedState.resourceWriterIdentity, observation.writerIdentity,
+                expectedState.revision, observation.sourceRevision, observation.appliedRevision) and
             observation.sourceReady and observation.reconciliationReady and observation.targetReady and
             observation.serviceChecksPassed and observation.stillCurrent;
         doc /* Trusted observationsVerified and sourceAuthorityVerified findings come from
@@ -130,6 +148,63 @@ package HomelabDeliveryIntegration {
         to HomelabLogicalArchitecture::context.homelab.'Software Delivery'.Release;
     dependency <'HL-DELIVERY-PUBLISHED-OUTCOME'> 'Assesses the published target outcome'
         from assessAcceptedRelease to HomelabChangeFunctionalArchitecture::releaseChange;
+
+    constraint def <'HL-DELIVERY-HANDOFF-ALLOWED'> ApplicationHandoffAllowed {
+        in exactChangeCommitted : ScalarValues::Boolean;
+        in artifactRetrieved : ScalarValues::Boolean;
+        in prerequisitesReady : ScalarValues::Boolean;
+        in identityMatches : ScalarValues::Boolean;
+        in observedReady : ScalarValues::Boolean;
+        in serviceAccepted : ScalarValues::Boolean;
+        in stillCurrent : ScalarValues::Boolean;
+        exactChangeCommitted and artifactRetrieved and prerequisitesReady and
+            identityMatches and observedReady and serviceAccepted and stillCurrent
+    }
+
+    action def AssessApplicationHandoff {
+        doc /* One newly committed application release, including a deliberate rollback.
+            Use the owning scope's change decision, pull grant and runtime writer. A
+            failed proposal cannot pass by observing an older healthy deployment. */
+        action publishIntent : HomelabChangeFunctionalArchitecture::ArtifactRelease;
+        action retrieve : HomelabArtifactSupply::PullAcceptedArtifact;
+        action reconcile : HomelabChangeFunctionalArchitecture::ReconcileAcceptedState;
+        action readBack : ObserveReleaseOutcome;
+        bind publishIntent.proposal.artifact = retrieve.retainedArtifact;
+        bind retrieve.acceptedState = reconcile.acceptedState;
+        bind readBack.expectedState = reconcile.acceptedState;
+        in attribute observationsVerified : ScalarValues::Boolean;
+        attribute exactChangeCommitted : ScalarValues::Boolean =
+            if publishIntent.newlyCommittedState === null ? false else (
+                publishIntent.newlyCommittedState === reconcile.acceptedState and
+                reconcile.acceptedState.revision != publishIntent.currentState.revision);
+        out attribute accepted : ScalarValues::Boolean =
+            if not exactChangeCommitted ? false else ApplicationHandoffAllowed(
+                exactChangeCommitted, retrieve.permitted, reconcile.readyToApply,
+                ReleaseIdentityMatches(reconcile.acceptedState.scopeIdentity, readBack.observation.scopeIdentity,
+                    publishIntent.proposal.proposalDetails.targetIdentity, readBack.observation.targetIdentity,
+                    publishIntent.proposal.proposalDetails.artifactIdentity, readBack.observation.artifactIdentity,
+                    reconcile.acceptedState.resourceWriterIdentity, readBack.observation.writerIdentity,
+                    reconcile.acceptedState.revision, readBack.observation.sourceRevision,
+                    readBack.observation.appliedRevision),
+                observationsVerified and readBack.observation.sourceReady and
+                    readBack.observation.reconciliationReady and readBack.observation.targetReady,
+                readBack.observation.serviceChecksPassed, readBack.observation.stillCurrent);
+        doc Evidence /* For a recipe, identify the applied reviewed configuration and
+            observed target independently. Check actual controller ownership, each
+            running image against its approved manifest, and the still-current source.
+            The service owner specifies a functional probe and any data checks. */
+    }
+    action <'HL-FN-LAB-APPLICATION-HANDOFF'> checkLabRelease : AssessApplicationHandoff {
+        assert constraint { reconcile.acceptedState.owningTier == HomelabLogicalArchitecture::TierKind::tier2 }
+        doc /* Stage 10 uses the Tier 2 operator recipe. This occurrence does not
+            grant the Tier 1 promotion service write access or select a Lab reconciler. */
+    }
+    dependency <'HL-DELIVERY-LAB-INPUT'> from checkLabRelease::publishIntent
+        to HomelabChangeFunctionalArchitecture::publishCandidate;
+    dependency <'HL-DELIVERY-LAB-OBSERVATION'> from checkLabRelease::readBack
+        to HomelabAccessProductArchitecture::'Private lab application reference'::'lab-app Deployment';
+    dependency <'HL-DELIVERY-LAB-PRIVATE-PROBE'> from checkLabRelease::readBack
+        to HomelabAccessProductArchitecture::'Private lab application reference'::'Private Ingress / ClusterIP';
 
     part def InfrastructureCiAuthorization;
     part def IndependentRequestAuthorization specializes InfrastructureCiAuthorization {

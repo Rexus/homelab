@@ -247,6 +247,28 @@ Apply the [SSO acceptance gate](../../stage-05-identity/procedures/service-sso.m
 including denied access and IdP outage. Record source enrollment, retention,
 loss detection, restore and media recovery evidence before routine use.
 
+### Verify the selected application
+
+After installation, an approved change or recovery, check each selected service
+against its own accepted cluster, namespace, release and configuration. The
+[installer checks](../../../../tier-0/ansible/roles/control_applications/tasks/health.yml)
+establish endpoint or process status. Use an authorized test identity to check the
+[operation and its enforcer](../../../../architecture/model/application-services/applications/ControlApplicationsProductArchitecture.sysml).
+
+| Selection | Confirm the intended result | Confirm a refusal |
+| --- | --- | --- |
+| Keycloak | Sign in through the intended realm and directory. Check the client, issuer and approved groups. | Confirm the realm rejects a disallowed client request. Check the consuming service's grants separately. |
+| NetBox | Read a known inventory object. Check an authorized worker result and the expected media. | Confirm NetBox denies an out-of-scope object change and the object remains unchanged. |
+| Vault | After the custody ceremony, verify an approved operation on a dedicated test path. Retain only the audit reference. | Check denial on another path and confirm no protected value was disclosed. |
+| Headlamp | View an allowed namespace with the user's token. Confirm the Kubernetes API records that principal. | Confirm the API denies access outside the grant and refuses writes for the viewer. |
+
+Match the events to protected records. An unreachable endpoint cannot demonstrate
+authorization refusal. Keep the handoff open after database-only preparation, a sealed
+Vault install, a stale observation or an uncertain change. Reconcile the original state
+before retrying. Record the selected recovery evidence and SLA results, including the
+return of protection. Use the [service case](../../../../architecture/model/application-services/applications/ControlApplicationsVerificationCases.sysml)
+to record the owner's decision separately from the technical findings.
+
 ## References
 
 Guidance checked 2026-10-26.

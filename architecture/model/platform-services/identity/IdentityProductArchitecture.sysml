@@ -195,6 +195,34 @@ package IdentityProductArchitecture {
             tier-0/terraform/deployments/foundation/terraform.tfvars.example and
             tier-0/ansible/roles/control_applications/templates/{ingress,keycloak-values}.yml.j2. */
     }
+    part <'HL-IDENTITY-CONTROL-HUMAN-ACCESS'> controlHumanAccess : IdentityLogicalArchitecture::FederatedAccess {
+        ref part :>> directoryAuthority = 'Identity deployment reference'.'Directory authority';
+        ref part :>> federation = 'Identity deployment reference'.Keycloak;
+        ref part :>> clients = 'Identity deployment reference'.'Authorized sign-in clients';
+        ref part :>> operator = HomelabLogicalArchitecture::context.Administrators;
+        ref part apiScope : KubernetesWorkloadArchitecture::KubernetesClusterScope =
+            ControlWorkloadArchitecture::'Control Kubernetes cluster';
+        ref part approvedNamespaces[1..*] : KubernetesWorkloadArchitecture::KubernetesNamespaceScope {
+            part <'HL-IDENTITY-CLI-VIEW'> 'oidc-cli-viewers RoleBinding' {
+                doc /* Bind the selected group to the view ClusterRole within this
+                    namespace. Review other grants and retired bindings independently. */
+            }
+        }
+        dependency <'HL-IDENTITY-API-FEDERATION'> from apiScope to federation;
+        dependency <'HL-IDENTITY-API-SCOPE'> from approvedNamespaces to apiScope;
+        doc /* Scoped Stage 5 CLI selection under Control. Resolve each existing namespace
+            against this cluster and its owning API inventory. No namespace is provisioned
+            by this path. The API validates the issuer and claims and applies local RBAC.
+            Retain independent X509 access. Removing a namespace from the desired list does
+            not prune its existing binding. Sources at 0d56d44 under tier-0/ansible/roles/
+            control_applications include tasks/keycloak.yml, tasks/sso-human-apply.yml and
+            templates/sso-human-rbac.yml.j2. The effective site selection remains open. */
+    }
+    dependency <'HL-IDENTITY-API-NORMAL'> from controlHumanAccess
+        to HomelabPrivateApiEndpoint::'Private Control API reference';
+    dependency <'HL-IDENTITY-API-ASSESS'> from controlHumanAccess to IdentityFunctionalArchitecture::checkIdentityAccess;
+    dependency <'HL-IDENTITY-API-RECOVER'> from controlHumanAccess to IdentityFunctionalArchitecture::checkIdentityRecovery;
+
     allocation <'HL-IDENTITY-REFERENCE-PRIMARY-AUTHORITY'> 'Primary authority role' allocate
         'Identity deployment reference'.'idm-1 · FreeIPA primary'
         to 'Identity deployment reference'.'Directory authority';

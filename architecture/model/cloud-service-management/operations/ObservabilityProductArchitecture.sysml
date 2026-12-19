@@ -1,4 +1,5 @@
 package ObservabilityProductArchitecture {
+    private import KubernetesWorkloadArchitecture::KubernetesDeployment;
     doc /* Repository reference profile for Tier 1 operational telemetry and a scoped Lab producer.
         This product elaboration realizes central ingestion and analysis responsibilities.
         Deployment inputs, commissioned sources and successful fault checks remain site evidence. */
@@ -200,7 +201,7 @@ package ObservabilityProductArchitecture {
         part <'HL-OBS-LAB-NAMESPACE'> 'lab-demo' {
             doc /* Existing application namespace in the selected Stage 10 example. The
                 workload_telemetry recipe adds a collector, policies and selected references. */
-            ref part <'HL-OBS-LAB-APP'> 'lab-app' : Parts::Part =
+            ref part <'HL-OBS-LAB-APP'> 'lab-app' : KubernetesDeployment =
                 HomelabAccessProductArchitecture::'Private lab application reference'.'lab-app Deployment' {
                 doc /* SDK instrumentation prerequisite. The application owns instrumentation and
                     emits only enrolled operational signals. */
@@ -395,4 +396,16 @@ package ObservabilityProductArchitecture {
             from 'Allowlisted metric bridge'.metricSamplesOut.payload
             to 'otel-gateway'.metricSamplesIn.payload;
     }
+    dependency <'HL-OPS-WORKLOAD-INGEST'> 'Check accepted Lab signal'
+        from OperationsVisibilityFunctionalArchitecture::checkWorkloadVisibility
+        to 'Approved observability signal paths'::'otel-gateway';
+    dependency <'HL-OPS-WORKLOAD-READERS'> 'Compare permitted and denied queries'
+        from OperationsVisibilityFunctionalArchitecture::checkWorkloadVisibility
+        to 'Observability reader authorization';
+    dependency <'HL-OPS-PROJECTION-CHECK'> 'Separately enrolled copy only'
+        from OperationsVisibilityVerificationCases::assessWorkloadVisibility
+        to 'Approved Tier 0 telemetry exports'::'operations projection';
+    doc NotificationScope /* The Tier 1 Grafana templates disable unified alerting.
+        A selected application alert requires its own rule, delivery route, owner and
+        recovery evidence. No installed notifier is inferred from query access. */
 }

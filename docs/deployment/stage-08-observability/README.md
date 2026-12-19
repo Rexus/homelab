@@ -644,7 +644,34 @@ The UIs and their routing are already installed. Test their configured access no
 5. Restore selected history and data on a clean target using the [product recovery contracts](procedures/observability-platform.md#storage-and-recovery).
    Only Grafana database backups are scheduled by this installer; metrics backups, search snapshots
    and retained Netdata history need their selected product integration or a recorded rebuild policy.
-6. Power off Tier 1 and prove independent Tier 0 alerts still work without its UIs or normal SSO.
+6. In an authorized isolated exercise, verify the [independent Tier 0 alert paths](../stage-06-secrets/procedures/independent-monitoring.md#step-3-enable-and-verify-independent-alerts)
+   with Tier 1 and normal SSO unavailable. Distinguish missing source progress from loss of the detector.
+
+#### Verify one workload from emission to query
+
+Use an enrolled source now. Repeat the [workload visibility case](../../../architecture/model/cloud-service-management/operations/OperationsVisibilityVerificationCases.sysml)
+for the [Lab example](../stage-10-lab-environments/step-5b-telemetry.md) when Stage 10 commissions it.
+Keep that later example outside the startup dependencies of Tier 1.
+
+1. Select the reader, signal, expected scope, queue budget and recovery deadline.
+   Correlate a unique emission through the selected Collector and gateway with its actual
+   query result. Confirm that a reader outside the scope cannot retrieve it.
+2. During an approved gateway interruption, track the replica holding the queue.
+   After service returns, reconcile replay, lag and losses against the agreed limits.
+   A gateway response alone cannot confirm a stored result.
+3. If application alerts are selected, identify the rule, recipient and delivery route.
+   Verify delivery, operator acknowledgment and clearance against the same event.
+   The [Kubernetes](../../../tier-1/ansible/roles/observability_platform/templates/grafana-values.yml.j2)
+   and [dedicated VM](../../../tier-1/ansible/roles/observability_vm/templates/grafana.ini.j2)
+   templates disable Grafana alerting. A selected notification path needs separate commissioning.
+   Otherwise record query and replay coverage only.
+4. For a separately approved [protected copy](step-14b-protected-log-search.md), compare only the
+   permitted fields in the restricted index. Tier 0 retains original custody. Ask the owner
+   which result supports diagnosis and which requires escalation. Record usability separately
+   from the technical findings.
+
+Use the [workload visibility check](../../engineering/operations-evidence.md#workload-visibility)
+to compare each observation with its approved signal, scope and notification choice.
 
 **Result:** scoped operational visibility with tested source coverage and recovery limits.
 Record the completed paths in **`<prefix>-architecture/deployments.md`**, retain acceptance evidence

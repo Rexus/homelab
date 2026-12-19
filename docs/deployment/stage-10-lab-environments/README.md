@@ -442,11 +442,41 @@ self-service dispatchers remain separately accepted integrations; no second clus
 
 ## Step 4: Select website exposure
 
-Choose **4a: retain private access** and continue at 5, or **4b: public website**.
+Choose **4a: retain private access** or **4b: public website**. Retain the private
+route check for both choices. A private application needs no public DNS or NAT.
+
+For **4a**, verify the private route below and continue at Step 5.
 For 4b, complete [public HTTPS](step-4b-public-https.md), starting with its
 [certificate-deployment figure](step-4b-public-https.md#figure-public-https). Use the existing edge
 pool or complete its explicit provisioning branch once. Accept public TLS, renewal and denied-origin
-checks before rejoining Step 5. A private application needs no public DNS/NAT.
+checks before rejoining Step 5. The public origin needs its own approval. Selecting
+4b does not automatically publish the sample application.
+
+### Verify the private route
+
+Use the [service route case](../../../architecture/model/security-and-privacy/service-access/ServiceRouteVerificationCases.sysml)
+with one approved client and application revision. Keep the observations private.
+
+1. Resolve the name through the client's actual resolver, including on first startup.
+   Compare the complete A and AAAA answers with the approved private addresses.
+   Follow each answer through any gateway to the intended listener. Verify the
+   [effective policy](../foundation/network/firewall.md#step-5-verify-accepted-paths)
+   wherever each connection is enforced, including paths that stay on one subnet.
+2. Verify the hostname and TLS peer, then request the intended operation. For the
+   Kubernetes sample, follow the Ingress host and path to the `lab-app` Service
+   and [its ready backends](../../engineering/workload-execution.md). Verify the
+   ingress namespace and TCP port against the effective workload policy. The template
+   allows that namespace, so check which workloads can run there. The application
+   reader role controls API access independently of the website.
+3. Confirm an excluded source and a direct backend request are refused at the
+   intended boundaries. For a protected operation also check an authenticated caller
+   without permission. A timeout alone leaves the result open. Record the expected
+   response, refusals and current revision together.
+
+Repeat after an authorized route change or restore. Check retired answers and listeners
+after the agreed transition. Retain independent gateway access, DNS and policy inputs,
+certificates and backend configuration with the recovery owner. Record service return
+and restored protection separately against the SLA in Steps 6 and 7.
 
 ## Step 5: Connect the selected signals
 

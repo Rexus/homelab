@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1210 605" role="img" aria-labelledby="title" data-view-id="public-edge-template-contents">
 <title id="title">Public Edge | Approved Linux template contents</title>
-<metadata>renderer=skyview-svg-12; source-sha256=872e5a073171a6d88af08c1e9e6c9e71af59b63a6118adfae67cd35cd2027a3d; view-sha256=65db021b091c76163e09a68bd113793679c042a4473a12833f708ceff7f16fca</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=d9d4110c2562bdc0821208a7546cddd3bb9723b42a9d344c6227d0f3ddcb97d2; view-sha256=65db021b091c76163e09a68bd113793679c042a4473a12833f708ceff7f16fca</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

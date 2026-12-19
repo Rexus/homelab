@@ -3,7 +3,8 @@ package ServicesWorkloadArchitecture {
     private import KubernetesWorkloadArchitecture::KubernetesNamespaceScope;
     private import KubernetesWorkloadArchitecture::KubernetesWorkloadObject;
     private import KubernetesWorkloadArchitecture::KubernetesDeployment;
-    private import KubernetesWorkloadArchitecture::KubernetesReplicaSet;
+    private import KubernetesWorkloadArchitecture::DeploymentRevision;
+    private import KubernetesWorkloadArchitecture::DeploymentPod;
     private import KubernetesWorkloadArchitecture::KubernetesJob;
     private import KubernetesWorkloadArchitecture::KubernetesPod;
     private import KubernetesWorkloadArchitecture::KubernetesPodTemplate;
@@ -14,17 +15,9 @@ package ServicesWorkloadArchitecture {
         workload and runtime ownership boundaries. IaC owns effective configuration. No
         installed Pod, generated name, live replica count or node placement is asserted. */
 
-    part def PromotionReplicaSetRecord specializes KubernetesReplicaSet {
-        ref part owningDeployment[1] : KubernetesDeployment;
-        item revisionTemplate : KubernetesPodTemplate :>> KubernetesWorkloadObject::podTemplate {
-            doc /* Template revision recorded by this ReplicaSet. Older sets may retain an
-                earlier revision than the owning Deployment's current desired template. */
-        }
-    }
-
-    part def PromotionReplicaSetPod specializes KubernetesPod {
-        ref part owningReplicaSet[1] : PromotionReplicaSetRecord;
-        ref item :>> sourceTemplate = owningReplicaSet.revisionTemplate;
+    part def PromotionReplicaSetRecord specializes DeploymentRevision;
+    part def PromotionReplicaSetPod specializes DeploymentPod {
+        ref part owningReplicaSet[1] : PromotionReplicaSetRecord :>> DeploymentPod::owningReplicaSet;
     }
 
     part def PromotionPipelineJob specializes KubernetesJob {

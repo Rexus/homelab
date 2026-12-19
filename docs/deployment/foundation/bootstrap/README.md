@@ -606,6 +606,10 @@ relying on this host. After publication or delegation starts, protect the latest
 
 **Ready:** operator SSH/console, usable outbound SSH key/agent, tools, artifacts,
 verified API trust, scoped credentials, configured Shared profile and independent recovery.
+Retain the [Bootstrap findings](../../../engineering/foundation-handoff.md#record-the-findings)
+for this host, workspace and acquisition route. Include the manual full-copy record only
+for the VM path. The earlier creation approval for `boot-1` remains distinct from the
+managed Linux revision tested later for Stage 1.
 Return to [Foundation Step 3f](../README.md#3f-connect-bootstrap-to-proxmox-host-management)
 to register and verify existing-host management, then finish SDN attachment inputs.
 Continue at Foundation Step 4 to adopt existing templates or publish new candidates,

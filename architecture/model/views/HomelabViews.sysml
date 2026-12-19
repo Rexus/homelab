@@ -1396,6 +1396,68 @@ package HomelabViews {
         expose ProtectedLoggingJobHealth::assessLoggingJobCheckIns;
     }
 
+    viewpoint def <'HL-VP-LAB-RUNTIME'> LabRuntimeViewpoint {
+        doc /* How does an approved private request reach the selected revision, and
+            which subjects consume the TLS material, reader grant and workload identity? */
+    }
+    viewpoint labRuntimeViewpoint : LabRuntimeViewpoint;
+    view <'HL-VIEW-LAB-RUNTIME'> labRuntime {
+        satisfy labRuntimeViewpoint;
+        expose LabWorkloadProductArchitecture::lab;
+        expose LabWorkloadProductArchitecture::lab::'lab-demo';
+        expose LabWorkloadProductArchitecture::lab::'lab-demo'::*;
+    }
+    viewpoint def <'HL-VP-LAB-HANDOFF'> LabHandoffViewpoint {
+        doc /* What evidence must the operator reconcile before accepting the selected release? */
+    }
+    viewpoint labHandoffViewpoint : LabHandoffViewpoint;
+    view <'HL-VIEW-LAB-HANDOFF'> labHandoff {
+        satisfy labHandoffViewpoint;
+        expose DeliveryVerificationCases::assessApplicationHandoff;
+        expose LabWorkloadProductArchitecture::checkLabApplication;
+        expose KubernetesVerificationCases::checkLab;
+        expose IdentityVerificationCases::assessIdentityAccess;
+        expose HomelabSecretAccess::assessSecretLifecycle;
+        expose HomelabLabEnvironmentSpecification::assessLabEnvironmentIsolation;
+    }
+
+    viewpoint def <'HL-VP-SERVICE-CONTINUITY'> ServiceContinuityViewpoint {
+        doc /* How do operation, authorized change and independent recovery contribute
+            to a service review, and where must the operator look for separate results? */
+    }
+    viewpoint serviceContinuityViewpoint : ServiceContinuityViewpoint;
+    view <'HL-VIEW-SERVICE-CONTINUITY'> serviceContinuityReview {
+        satisfy serviceContinuityViewpoint;
+        expose HomelabVerificationCases::reviewServiceLifecycle;
+        expose HomelabVerificationCases::reviewOperations;
+        expose ServiceRouteVerificationCases::assessServiceRoute;
+        expose ControlApplicationsVerificationCases::assessApplicationService;
+        expose HomelabVerificationCases::reviewAuthority;
+        expose HomelabChangeVerification::assessChangeStateCustody;
+        expose DeliveryVerificationCases::assessApplicationHandoff;
+        expose HomelabVerificationCases::reviewControlRestore;
+        expose PersistenceRecoveryVerificationCases::checkKeycloakRecovery;
+        expose PersistenceRecoveryVerificationCases::checkNetBoxRecovery;
+        expose HomelabVerificationCases::reviewSharedRestore;
+        expose GitLabDataBackupRealization::assessGitLabComponentCopy;
+        expose HomelabTrustAndEvidenceVerification::assessCompatibleRecoverySets;
+    }
+
+    viewpoint def <'HL-VP-PROTECTED-SOURCE-RESPONSE'> ProtectedSourceResponseViewpoint {
+        doc /* How can the operator verify a trusted producer and respond to loss of
+            visibility without relying on search, normal sign-on or a live detector? */
+    }
+    viewpoint protectedSourceResponseViewpoint : ProtectedSourceResponseViewpoint;
+    view <'HL-VIEW-PROTECTED-SOURCE-RESPONSE'> protectedSourceResponse {
+        satisfy protectedSourceResponseViewpoint;
+        expose OperationsVisibilityVerificationCases::assessIndependentResponse;
+        expose HomelabTrustAndEvidenceVerification::assessIndependentHealthNotification;
+        expose HomelabTrustAndEvidenceVerification::assessTrustLoggingHandoff;
+        expose HomelabCertificateEnrollment::assessCertificateEnrollment;
+        expose HomelabTrustAndEvidenceVerification::assessEvidenceAuthority;
+        expose HomelabRecoveryVerificationCases::assessAuditRequiredControlWrites;
+    }
+
     viewpoint def <'HL-VP-KAAS-DIAGNOSTIC-EXPORT'> KubernetesDiagnosticExportViewpoint {
         doc /* How do Kubernetes diagnostics travel from Tier 1 agents to the stream parents,
             optional approved export, existing gateway and two independent metric stores? */

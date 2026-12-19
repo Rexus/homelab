@@ -24,4 +24,17 @@ package KubernetesUseCases {
     dependency <'HL-K8S-CAPACITY-SCENARIO'> from provisionCluster to HomelabChangeUseCases::changeDesiredCapacity;
     dependency <'HL-K8S-MAINTENANCE-SCENARIO'> from provisionCluster to HomelabChangeUseCases::maintainConsumerNodes;
     dependency <'HL-K8S-LOSS-SCENARIO'> from provisionCluster to HomelabSystemSpecification::continueAfterHostLoss;
+
+    use case <'HL-UC-K8S-WORKLOAD-EXECUTION'> confirmWorkload : SYSMOD::SystemUseCase {
+        subject system : HomelabLogicalArchitecture::Homelab = HomelabLogicalArchitecture::context.homelab;
+        actor owner : HomelabLogicalArchitecture::ServiceOwner =
+            HomelabLogicalArchitecture::context.'Service owners';
+        objective { doc /* Establish which accepted workload actually serves the intended clients. */ }
+        doc Scenario /* The owner identifies the authorized writer and desired revision. Inspect the
+            namespace, Deployment and its current ReplicaSet, trace each running Pod to a registered
+            node and compare the Service backends. Retain the application probe separately. */
+        doc Alternatives /* During rollout, after rollback or on a stale read, withhold handoff
+            until the selected revision and its endpoints converge. Keep earlier observations. */
+    }
+    dependency <'HL-K8S-WORKLOAD-CAPACITY'> from confirmWorkload to provisionCluster;
 }

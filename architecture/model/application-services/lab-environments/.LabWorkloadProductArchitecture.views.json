@@ -1,0 +1,703 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "lab-workload-runtime",
+      "title": "Lab KaaS | Private application execution",
+      "owner": ".",
+      "presentation": true,
+      "width": 1380,
+      "compartments": {
+        "documentation": "hide",
+        "ports": "hide",
+        "attributes": "hide"
+      },
+      "subject": "HL-LAB-WORKLOAD-CLUSTER",
+      "height": 795,
+      "nodes": [
+        {
+          "element": "HL-LAB-WORKLOAD-CLUSTER",
+          "x": 24,
+          "y": 32,
+          "width": 1332,
+          "height": 738
+        },
+        {
+          "element": "HL-LAB-WORKLOAD-NAMESPACE",
+          "parent": "HL-LAB-WORKLOAD-CLUSTER",
+          "x": 52,
+          "y": 103,
+          "width": 1276,
+          "height": 641
+        },
+        {
+          "element": "HL-LAB-WORKLOAD-TLS",
+          "x": 88,
+          "y": 182,
+          "width": 360,
+          "height": 144,
+          "parent": "HL-LAB-WORKLOAD-NAMESPACE",
+          "labels": [
+            {
+              "text": "Existing certificate and key",
+              "x": 17,
+              "y": 80,
+              "size": 17
+            },
+            {
+              "text": "for the private hostname.",
+              "x": 17,
+              "y": 104,
+              "size": 17
+            }
+          ]
+        },
+        {
+          "element": "HL-LAB-WORKLOAD-READER",
+          "x": 510,
+          "y": 182,
+          "width": 360,
+          "height": 144,
+          "parent": "HL-LAB-WORKLOAD-NAMESPACE",
+          "labels": [
+            {
+              "text": "Bind the approved group",
+              "x": 17,
+              "y": 80,
+              "size": 17
+            },
+            {
+              "text": "within this namespace.",
+              "x": 17,
+              "y": 104,
+              "size": 17
+            }
+          ]
+        },
+        {
+          "element": "HL-LAB-WORKLOAD-ROLE",
+          "x": 932,
+          "y": 182,
+          "width": 360,
+          "height": 144,
+          "parent": "HL-LAB-WORKLOAD-NAMESPACE",
+          "labels": [
+            {
+              "text": "Read selected resources.",
+              "x": 17,
+              "y": 80,
+              "size": 17
+            },
+            {
+              "text": "No Secrets or write access.",
+              "x": 17,
+              "y": 104,
+              "size": 17
+            }
+          ]
+        },
+        {
+          "element": "HL-LAB-WORKLOAD-INGRESS",
+          "x": 88,
+          "y": 377,
+          "width": 360,
+          "height": 144,
+          "parent": "HL-LAB-WORKLOAD-NAMESPACE",
+          "labels": [
+            {
+              "text": "Terminate private HTTPS.",
+              "x": 17,
+              "y": 80,
+              "size": 17
+            },
+            {
+              "text": "Use the approved host and path.",
+              "x": 17,
+              "y": 104,
+              "size": 17
+            }
+          ]
+        },
+        {
+          "element": "HL-LAB-WORKLOAD-SERVICE",
+          "x": 510,
+          "y": 377,
+          "width": 360,
+          "height": 144,
+          "parent": "HL-LAB-WORKLOAD-NAMESPACE",
+          "labels": [
+            {
+              "text": "Select by label. Match ready",
+              "x": 17,
+              "y": 80,
+              "size": 17
+            },
+            {
+              "text": "endpoints to actual Pod UIDs.",
+              "x": 17,
+              "y": 104,
+              "size": 17
+            }
+          ]
+        },
+        {
+          "element": "HL-LAB-WORKLOAD-PODS",
+          "x": 932,
+          "y": 377,
+          "width": 360,
+          "height": 144,
+          "parent": "HL-LAB-WORKLOAD-NAMESPACE",
+          "labels": [
+            {
+              "text": "Check each image and node.",
+              "x": 17,
+              "y": 80,
+              "size": 17
+            },
+            {
+              "text": "Count only ready backends.",
+              "x": 17,
+              "y": 104,
+              "size": 17
+            }
+          ]
+        },
+        {
+          "element": "HL-LAB-WORKLOAD-DEPLOYMENT",
+          "x": 88,
+          "y": 572,
+          "width": 360,
+          "height": 144,
+          "parent": "HL-LAB-WORKLOAD-NAMESPACE",
+          "labels": [
+            {
+              "text": "Select the approved digest",
+              "x": 17,
+              "y": 80,
+              "size": 17
+            },
+            {
+              "text": "and count. Starter uses two.",
+              "x": 17,
+              "y": 104,
+              "size": 17
+            }
+          ]
+        },
+        {
+          "element": "HL-LAB-WORKLOAD-REVISIONS",
+          "x": 510,
+          "y": 572,
+          "width": 360,
+          "height": 144,
+          "parent": "HL-LAB-WORKLOAD-NAMESPACE",
+          "labels": [
+            {
+              "text": "Match controller UIDs and",
+              "x": 17,
+              "y": 80,
+              "size": 17
+            },
+            {
+              "text": "the selected Pod template.",
+              "x": 17,
+              "y": 104,
+              "size": 17
+            }
+          ]
+        },
+        {
+          "element": "HL-LAB-WORKLOAD-ACCOUNT",
+          "x": 932,
+          "y": 572,
+          "width": 360,
+          "height": 144,
+          "parent": "HL-LAB-WORKLOAD-NAMESPACE",
+          "labels": [
+            {
+              "text": "Run the application without",
+              "x": 17,
+              "y": 80,
+              "size": 17
+            },
+            {
+              "text": "an automatic API token.",
+              "x": 17,
+              "y": 104,
+              "size": 17
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-LAB-WORKLOAD-GRANT",
+          "from": "HL-LAB-WORKLOAD-READER",
+          "to": "HL-LAB-WORKLOAD-ROLE",
+          "points": [
+            [
+              870,
+              254
+            ],
+            [
+              932,
+              254
+            ]
+          ],
+          "label": [
+            901,
+            244
+          ]
+        },
+        {
+          "element": "HL-LAB-WORKLOAD-HTTPS",
+          "from": "HL-LAB-WORKLOAD-INGRESS",
+          "to": "HL-LAB-WORKLOAD-TLS",
+          "points": [
+            [
+              268,
+              377
+            ],
+            [
+              268,
+              326
+            ]
+          ],
+          "label": [
+            299,
+            359
+          ]
+        },
+        {
+          "element": "HL-LAB-WORKLOAD-BACKEND",
+          "from": "HL-LAB-WORKLOAD-INGRESS",
+          "to": "HL-LAB-WORKLOAD-SERVICE",
+          "points": [
+            [
+              448,
+              449
+            ],
+            [
+              510,
+              449
+            ]
+          ],
+          "label": [
+            479,
+            438
+          ]
+        },
+        {
+          "element": "HL-LAB-WORKLOAD-SELECT",
+          "from": "HL-LAB-WORKLOAD-SERVICE",
+          "to": "HL-LAB-WORKLOAD-PODS",
+          "points": [
+            [
+              870,
+              449
+            ],
+            [
+              932,
+              449
+            ]
+          ],
+          "label": [
+            901,
+            438
+          ]
+        },
+        {
+          "element": "HL-LAB-WORKLOAD-CREDENTIAL",
+          "from": "HL-LAB-WORKLOAD-PODS",
+          "to": "HL-LAB-WORKLOAD-ACCOUNT",
+          "points": [
+            [
+              1200,
+              521
+            ],
+            [
+              1200,
+              572
+            ]
+          ],
+          "label": [
+            1243,
+            553
+          ]
+        },
+        {
+          "element": "HL-LAB-WORKLOAD-OWNER",
+          "from": "HL-LAB-WORKLOAD-PODS",
+          "to": "HL-LAB-WORKLOAD-REVISIONS",
+          "points": [
+            [
+              1012,
+              521
+            ],
+            [
+              1012,
+              546
+            ],
+            [
+              690,
+              546
+            ],
+            [
+              690,
+              572
+            ]
+          ],
+          "label": [
+            849,
+            538
+          ]
+        },
+        {
+          "element": "HL-LAB-WORKLOAD-CONTROLLER",
+          "from": "HL-LAB-WORKLOAD-REVISIONS",
+          "to": "HL-LAB-WORKLOAD-DEPLOYMENT",
+          "points": [
+            [
+              510,
+              644
+            ],
+            [
+              448,
+              644
+            ]
+          ],
+          "label": [
+            479,
+            633
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-workload-handoff",
+      "title": "Lab KaaS | Application handoff checks",
+      "owner": ".",
+      "presentation": true,
+      "width": 1380,
+      "compartments": {
+        "documentation": "hide",
+        "ports": "hide",
+        "attributes": "hide"
+      },
+      "subject": "HL-VC-APPLICATION-HANDOFF",
+      "height": 698,
+      "nodes": [
+        {
+          "element": "HL-VC-APPLICATION-HANDOFF",
+          "x": 32,
+          "y": 115,
+          "width": 362,
+          "height": 168,
+          "labels": [
+            {
+              "text": "Match the accepted revision,",
+              "x": 17,
+              "y": 80,
+              "size": 17
+            },
+            {
+              "text": "writer and private request.",
+              "x": 17,
+              "y": 104,
+              "size": 17
+            },
+            {
+              "text": "Keep a recovery path.",
+              "x": 17,
+              "y": 128,
+              "size": 17
+            }
+          ]
+        },
+        {
+          "element": "HL-VC-LAB-CHECK-SERVING",
+          "x": 506,
+          "y": 115,
+          "width": 362,
+          "height": 168,
+          "labels": [
+            {
+              "text": "Identify the serving Pods,",
+              "x": 17,
+              "y": 90,
+              "size": 17
+            },
+            {
+              "text": "their controller, endpoints",
+              "x": 17,
+              "y": 114,
+              "size": 17
+            },
+            {
+              "text": "and registered nodes.",
+              "x": 17,
+              "y": 138,
+              "size": 17
+            }
+          ]
+        },
+        {
+          "element": "HL-VC-K8S-LAB",
+          "x": 976,
+          "y": 38,
+          "width": 372,
+          "height": 168,
+          "labels": [
+            {
+              "text": "Use Lab credentials and",
+              "x": 17,
+              "y": 80,
+              "size": 17
+            },
+            {
+              "text": "the approved cluster state.",
+              "x": 17,
+              "y": 104,
+              "size": 17
+            },
+            {
+              "text": "Check API authority.",
+              "x": 17,
+              "y": 128,
+              "size": 17
+            }
+          ]
+        },
+        {
+          "element": "HL-VC-IDENTITY-ACCESS",
+          "x": 976,
+          "y": 259,
+          "width": 372,
+          "height": 168,
+          "labels": [
+            {
+              "text": "Verify reader scope and",
+              "x": 17,
+              "y": 80,
+              "size": 17
+            },
+            {
+              "text": "withdrawal at the target.",
+              "x": 17,
+              "y": 104,
+              "size": 17
+            },
+            {
+              "text": "Check existing sessions.",
+              "x": 17,
+              "y": 128,
+              "size": 17
+            }
+          ]
+        },
+        {
+          "element": "HL-VC-SECRET-LIFECYCLE",
+          "x": 976,
+          "y": 480,
+          "width": 372,
+          "height": 168,
+          "labels": [
+            {
+              "text": "Check the Ingress credential.",
+              "x": 17,
+              "y": 80,
+              "size": 17
+            },
+            {
+              "text": "Verify replacement and",
+              "x": 17,
+              "y": 104,
+              "size": 17
+            },
+            {
+              "text": "retirement of old access.",
+              "x": 17,
+              "y": 128,
+              "size": 17
+            }
+          ]
+        },
+        {
+          "element": "HL-VC-LAB-ENVIRONMENT-ISOLATION",
+          "x": 506,
+          "y": 480,
+          "width": 362,
+          "height": 168,
+          "labels": [
+            {
+              "text": "Exercise the approved route.",
+              "x": 17,
+              "y": 80,
+              "size": 17
+            },
+            {
+              "text": "Verify isolation and refuse",
+              "x": 17,
+              "y": 104,
+              "size": 17
+            },
+            {
+              "text": "out-of-scope access.",
+              "x": 17,
+              "y": 128,
+              "size": 17
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-VC-APPLICATION-EXECUTION",
+          "from": "HL-VC-APPLICATION-HANDOFF",
+          "to": "HL-VC-LAB-CHECK-SERVING",
+          "points": [
+            [
+              394,
+              199
+            ],
+            [
+              506,
+              199
+            ]
+          ],
+          "label": [
+            450,
+            188
+          ]
+        },
+        {
+          "element": "HL-LAB-WORKLOAD-KAAS",
+          "from": "HL-VC-LAB-CHECK-SERVING",
+          "to": "HL-VC-K8S-LAB",
+          "points": [
+            [
+              868,
+              161
+            ],
+            [
+              922,
+              161
+            ],
+            [
+              922,
+              122
+            ],
+            [
+              976,
+              122
+            ]
+          ],
+          "label": [
+            949,
+            110
+          ]
+        },
+        {
+          "element": "HL-LAB-WORKLOAD-READER-SCOPE",
+          "from": "HL-VC-LAB-CHECK-SERVING",
+          "to": "HL-VC-IDENTITY-ACCESS",
+          "points": [
+            [
+              868,
+              220
+            ],
+            [
+              904,
+              220
+            ],
+            [
+              904,
+              343
+            ],
+            [
+              976,
+              343
+            ]
+          ],
+          "label": [
+            940,
+            331
+          ]
+        },
+        {
+          "element": "HL-LAB-WORKLOAD-SECRET-SCOPE",
+          "from": "HL-VC-LAB-CHECK-SERVING",
+          "to": "HL-VC-SECRET-LIFECYCLE",
+          "points": [
+            [
+              804,
+              283
+            ],
+            [
+              804,
+              390
+            ],
+            [
+              904,
+              390
+            ],
+            [
+              904,
+              564
+            ],
+            [
+              976,
+              564
+            ]
+          ],
+          "label": [
+            941,
+            553
+          ]
+        },
+        {
+          "element": "HL-LAB-WORKLOAD-SCOPE",
+          "from": "HL-VC-LAB-CHECK-SERVING",
+          "to": "HL-VC-LAB-ENVIRONMENT-ISOLATION",
+          "points": [
+            [
+              687,
+              283
+            ],
+            [
+              687,
+              480
+            ]
+          ],
+          "label": [
+            743,
+            445
+          ]
+        },
+        {
+          "element": "HL-VC-APPLICATION-ISOLATION",
+          "from": "HL-VC-APPLICATION-HANDOFF",
+          "to": "HL-VC-LAB-ENVIRONMENT-ISOLATION",
+          "points": [
+            [
+              213,
+              283
+            ],
+            [
+              213,
+              564
+            ],
+            [
+              506,
+              564
+            ]
+          ],
+          "label": [
+            360,
+            552
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -11,6 +11,8 @@ cutover. No second backup scheduler or `pg_dump` path is introduced. [1]
 the original PostgreSQL image/major version and extensions, new storage capacity, independently held
 object-store CA and read-only recovery credentials, original application DB credential, TLS secrets
 and a known-good recovery time covered by base backup plus WAL. Preserve the original bucket/prefix.
+Check the [approved point and data loss limit](../backups/recovery-set.md#control-database-point)
+before creating the target.
 
 <a id="contents"></a>
 

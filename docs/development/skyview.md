@@ -174,6 +174,7 @@ Open the **Diagrams** branch of these sources for the additional saved views.
 | [Operations \| Evidence, telemetry and recovery](../../architecture/generated/trust-and-evidence/HomelabLoggingAndTelemetry.svg) | `HomelabCapabilityArchitecture.sysml` |
 | [Observability \| Kubernetes diagnostic metric export](../../architecture/generated/trust-and-evidence/KubernetesDiagnosticRealization.svg) | `cloud-service-management/operations/KubernetesDiagnosticRealization.sysml` |
 | [Protected logging \| Checkpoint and backup health](../../architecture/generated/trust-and-evidence/ProtectedLoggingJobHealth.svg) | `cloud-service-management/operations/ProtectedLoggingJobHealth.sysml` |
+| [Protected logging \| From producer trust to an independent alert](../../architecture/generated/trust-and-evidence/ProtectedSourceResponse.svg) | `cloud-service-management/operations/OperationsVisibilityVerificationCases.sysml` |
 | [Public edge \| Qualify both TLS hops and signature paths](../../architecture/generated/service-access/PublishedTlsQualification.svg) | `security-and-privacy/service-access/PublishedTlsQualification.sysml` |
 | [Identity \| Optional Windows compatibility](../../architecture/generated/control-services/WindowsIdentityCompatibilityReference.svg) | `platform-services/identity/WindowsIdentityCompatibilityReference.sysml` |
 | [Stage 2 \| Verified software publication](../../architecture/generated/software-intake/VerifiedSoftwarePublication.svg) | `platform-services/software-supply/software-intake/SoftwareIntakeProductArchitecture.sysml` |
@@ -183,7 +184,10 @@ Open the **Diagrams** branch of these sources for the additional saved views.
 | [Identity Reference Deployment](../../architecture/generated/control-services/IdentityReferenceDeployment.svg) | `platform-services/identity/IdentityProductArchitecture.sysml` |
 | [Private Control Kubernetes API Endpoint](../../architecture/generated/platform/kubernetes/HomelabPrivateApiEndpoint.svg) | `platform-services/workload-execution/kubernetes/HomelabPrivateApiEndpoint.sysml` |
 | [Public Edge Reference Deployment](../../architecture/generated/service-access/PublicEdgeReference.svg) | `application-services/public-edge/HomelabAccessProductArchitecture.sysml` |
+| [Homelab \| Service continuity across tiers](../../architecture/generated/resilience/ServiceContinuityReview.svg) | `resilience/HomelabVerificationCases.sysml` |
 | [Private Lab Application](../../architecture/generated/service-access/PrivateLabApplication.svg) | `application-services/public-edge/HomelabAccessProductArchitecture.sysml` |
+| [Lab KaaS \| Private application execution](../../architecture/generated/lab-environments/LabWorkloadRuntime.svg) | `application-services/lab-environments/LabWorkloadProductArchitecture.sysml` |
+| [Lab KaaS \| Application handoff checks](../../architecture/generated/lab-environments/LabWorkloadHandoff.svg) | `application-services/lab-environments/LabWorkloadProductArchitecture.sysml` |
 | [Optional Public Certificate Distribution](../../architecture/generated/service-access/PublicCertificateDistribution.svg) | `application-services/public-edge/HomelabAccessProductArchitecture.sysml` |
 | [Tier 1 Delivery \| Flux and Spinnaker authority](../../architecture/generated/software-delivery/TierOneDeliveryAuthority.svg) | `platform-services/software-supply/software-delivery/HomelabDeliveryReferenceConfigurations.sysml` |
 | [Development \| GitLab and external data services](../../architecture/generated/software-delivery/GitLabReferencePlacement.svg) | `platform-services/software-supply/software-delivery/HomelabDeliveryReferenceConfigurations.sysml` |

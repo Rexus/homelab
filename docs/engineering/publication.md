@@ -120,6 +120,7 @@ native view filters.
 | `logging-and-telemetry` | `HL-VIEW-LOGGING-AND-TELEMETRY` | [Logging and telemetry](../../architecture/generated/trust-and-evidence/HomelabLoggingAndTelemetry.svg) | Who owns protected originals, derived queries and compatible recovery copies? |
 | `observability-kubernetes-diagnostic-export` | `HL-VIEW-KAAS-DIAGNOSTIC-EXPORT` | [Observability \| Kubernetes diagnostic metric export](../../architecture/generated/trust-and-evidence/KubernetesDiagnosticRealization.svg) | How does the Kubernetes diagnostic export reach both metric stores? |
 | `protected-logging-job-health` | `HL-VIEW-PROTECTED-LOGGING-JOB-HEALTH` | [Protected logging \| Checkpoint and backup health](../../architecture/generated/trust-and-evidence/ProtectedLoggingJobHealth.svg) | Which checkpoints and backup checks can report success and who observes missed deadlines? |
+| `protected-source-response` | `HL-VIEW-PROTECTED-SOURCE-RESPONSE` | [Protected logging \| From producer trust to an independent alert](../../architecture/generated/trust-and-evidence/ProtectedSourceResponse.svg) | What connects a reviewed producer identity to retained evidence and an independent response? |
 | `published-tls-qualification` | `HL-VIEW-PUBLISHED-TLS-QUALIFICATION` | [Public edge \| Qualify both TLS hops and signature paths](../../architecture/generated/service-access/PublishedTlsQualification.svg) | How are negotiation and signatures qualified independently on each hop? |
 | `windows-identity-compatibility-options` | `HL-VIEW-WINDOWS-IDENTITY-COMPATIBILITY` | [Identity \| Optional Windows compatibility](../../architecture/generated/control-services/WindowsIdentityCompatibilityReference.svg) | When is Windows service interoperability enough and what needs a domain extension? |
 | `verified-software-publication` | `HL-VIEW-VERIFIED-SOFTWARE-PUBLICATION` | [Verified software publication](../../architecture/generated/software-intake/VerifiedSoftwarePublication.svg) | Where does Tier 1 qualify and publish content, and who verifies it independently? |
@@ -130,7 +131,10 @@ native view filters.
 | `private-kubernetes-api-endpoint` | `HL-VIEW-PRIVATE-KUBERNETES-API-ENDPOINT` | [Private Control Kubernetes API Endpoint](../../architecture/generated/platform/kubernetes/HomelabPrivateApiEndpoint.svg) | How does the private Control API VIP reach Control KaaS through independent gateways? |
 | `private-api-gateway-backing` | `HL-VIEW-PRIVATE-API-GATEWAY-BACKING` | [Private Control API \| Gateway placement and VIP recovery](../../architecture/generated/platform/kubernetes/PrivateApiGatewayBacking.svg) | Which hosts run the two gateway examples and how does the private VIP recover after one gateway fails? |
 | `published-service-reference` | `HL-VIEW-PUBLISHED-SERVICE-REFERENCE` | [Public Edge Reference Deployment](../../architecture/generated/service-access/PublicEdgeReference.svg) | How do a configured VIP and the Tier 2 edge pool publish one approved application origin? |
+| `service-continuity-review` | `HL-VIEW-SERVICE-CONTINUITY` | [Homelab \| Service continuity across tiers](../../architecture/generated/resilience/ServiceContinuityReview.svg) | Which operation, change and tier recovery checks apply to one selected service baseline? |
 | `lab-application-access` | `HL-VIEW-LAB-APPLICATION-ACCESS` | [Private Lab Application](../../architecture/generated/service-access/PrivateLabApplication.svg) | Which ingress, release and isolation boundaries apply to the reference Lab application? |
+| `lab-workload-runtime` | `HL-VIEW-LAB-RUNTIME` | [Lab KaaS \| Private application execution](../../architecture/generated/lab-environments/LabWorkloadRuntime.svg) | How does a private request reach the selected revision, and who uses the TLS Secret, reader grant and workload identity? |
+| `lab-workload-handoff` | `HL-VIEW-LAB-HANDOFF` | [Lab KaaS \| Application handoff checks](../../architecture/generated/lab-environments/LabWorkloadHandoff.svg) | What evidence must the operator reconcile before accepting the selected release? |
 | `public-certificate-distribution` | `HL-VIEW-PUBLIC-CERTIFICATE-DISTRIBUTION` | [Optional Public Certificate Distribution](../../architecture/generated/service-access/PublicCertificateDistribution.svg) | Where does the Tier 2 controller order and deploy the public leaf, and where does the public challenge arrive? |
 | `delivery-flux-authority` | `HL-VIEW-DELIVERY-FLUX-AUTHORITY` | [Tier 1 delivery authority](../../architecture/generated/software-delivery/TierOneDeliveryAuthority.svg) | Which Tier 1 actor can advance each source and reconcile the accepted revision? |
 | `delivery-promotion-boundary` | `HL-VIEW-DELIVERY-PROMOTION-BOUNDARY` | [Tier 1 Delivery \| Promotion credential boundary](../../architecture/generated/software-delivery/TierOnePromotionBoundary.svg) | Which Job reaches the isolated promotion authority and who owns the application Git write? |
@@ -353,7 +357,7 @@ The deployment and maintenance figures use the same four runtime-to-server alloc
 The Ceph view expands real host-owned parts. The publication check resolves each column
 to the selected runtime, checks native ownership and matches the daemon counts and
 manager visibility against the selected host vectors.
-The 78 saved layout files select 153 views. The guide check verifies published embeds
+The 80 saved layout files select 156 views. The guide check verifies published embeds
 and their exact native captions. It also checks that the original reader figures remain
 visible in order unless covered by a recorded replacement.
 
@@ -363,8 +367,28 @@ sets its suite bit in `.tmp/skyview/PublicationProbes.json`. A missing suite, di
 invalid result or source change blocks publication. The manifest retains each fixture hash,
 case count and scope. `intakeContinuityAssessment` covers 16 synthetic cases for lower-tier
 dependencies and retained software. `availabilityAssessment` checks VM populations, host
-loss margins and synthetic SLA outcomes. `foundationHandoffAssessment` checks connected
-and offline admission, the tested template and both recovery results.
+loss margins and synthetic SLA outcomes. `foundationHandoffAssessment` checks 31 cases for
+execution access, connected and offline acquisition, template selection and state custody.
+`trustLoggingAssessment` checks 16 producer enrollment, approval and retention decisions.
+`operationsVisibilityAssessment` checks 16 silence, response, query and notification decisions.
+The [private checks](operations-evidence.md) use separate observations for each exercise.
+
+The [Stage 10 application handoff](../deployment/stage-10-lab-environments/step-3a-application.md#verify-the-application-release)
+and [cross-tier review](service-continuity.md) use the following synthetic assessments.
+
+| Manifest assessment | Native fixture | Cases | What it checks |
+| --- | --- | ---: | --- |
+| `identityAccessAssessment` | [IdentityAccessProbe](../../tests/fixtures/IdentityAccessProbe.sysml) | 16 | Scoped human access, withdrawal and independent recovery |
+| `secretLifecycleAssessment` | [SecretLifecycleProbe](../../tests/fixtures/SecretLifecycleProbe.sysml) | 16 | Consumer scope, replacement, retirement and recovery |
+| `workloadExecutionAssessment` | [WorkloadExecutionProbe](../../tests/fixtures/WorkloadExecutionProbe.sysml) | 12 | Deployment revision, controller ownership, scheduled nodes and Service targets |
+| `deliveryHandoffAssessment` | [DeliveryHandoffProbe](../../tests/fixtures/DeliveryHandoffProbe.sysml) | 16 | Current revision, target, artifact, writer and application readiness |
+| `serviceRouteAssessment` | [ServiceRouteProbe](../../tests/fixtures/ServiceRouteProbe.sysml) | 16 | Resolver, policy, listener, backend and refusal findings for private and public paths |
+| `persistenceRecoveryAssessment` | [PersistenceRecoveryProbe](../../tests/fixtures/PersistenceRecoveryProbe.sysml) | 16 | Recovery point identity, independent access, data age and file endpoint or continuous WAL coverage |
+| `applicationServiceAssessment` | [ApplicationServiceProbe](../../tests/fixtures/ApplicationServiceProbe.sysml) | 16 | Each selected Control operation, its result and its authorization boundary |
+| `serviceLifecycleAssessment` | [ServiceLifecycleProbe](../../tests/fixtures/ServiceLifecycleProbe.sysml) | 16 | Tier independence, service and revision match, original state, return and requalification |
+
+Verify actual grants, secret use, serving Pods and the application response at the site.
+
 `combinedCapacityAssessment` runs [CombinedCapacityProbe](../../tests/fixtures/CombinedCapacityProbe.sysml)
 with 26 synthetic cases for topology, planned drains, loss budgets, reserved capacity,
 quorum and admission. Its expected result is `67108863` with all 26 bits set.

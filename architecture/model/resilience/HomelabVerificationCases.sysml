@@ -1,4 +1,8 @@
 package HomelabVerificationCases {
+    private import HomelabChangeVerification::assessChangeAuthority;
+    private import HomelabRecoveryVerificationCases::assessTier0Recovery;
+    private import HomelabRecoveryVerificationCases::assessTier1Recovery;
+
     verification def <'HL-VC-TIER-INDEPENDENCE'> assessLowerTierOperation {
         subject system : HomelabLogicalArchitecture::Homelab;
         objective { verify HomelabSystemSpecification::lowerTierOperation; }
@@ -51,8 +55,9 @@ package HomelabVerificationCases {
         records coverage, not a native verify relationship to a use case and not validation evidence. */
 
     item <'HL-VALIDATION-PLAN'> 'Stakeholder validation plan' {
-        doc /* The owner reviews the usefulness of shared updates, guest provisioning and
-            independent recovery. Record residual risks and the decision per scenario.
+        doc /* The owner reviews commissioning, shared updates, guest provisioning,
+            trust, evidence, incident response and independent recovery with the people
+            performing each task. Record residual risks and the decision per scenario.
             Verification results inform this review without making the stakeholder decision.
             See docs/engineering/verification.md#stakeholder-validation. */
     }
@@ -64,6 +69,106 @@ package HomelabVerificationCases {
         to PlatformVerificationCases::validateGuestProvisioning;
     dependency <'HL-VALIDATION-FOUNDATION'> from 'Stakeholder validation plan'
         to FoundationVerificationCases::validateFoundationRecovery;
+    dependency <'HL-VALIDATION-TRUST-LOGGING'> from 'Stakeholder validation plan'
+        to HomelabTrustAndEvidenceVerification::validateTrustLoggingHandoff;
+    dependency <'HL-VALIDATION-OPERATIONS'> from 'Stakeholder validation plan'
+        to OperationsVisibilityVerificationCases::validateOperationsVisibility;
+    dependency <'HL-VALIDATION-CLUSTERS'> from 'Stakeholder validation plan'
+        to KubernetesVerificationCases::validateClusterHandoff;
+    dependency <'HL-VALIDATION-IDENTITY'> from 'Stakeholder validation plan'
+        to IdentityVerificationCases::validateIdentityAccess;
+    dependency <'HL-VALIDATION-SECRETS'> from 'Stakeholder validation plan'
+        to HomelabSecretAccess::validateSecretLifecycle;
+    dependency <'HL-VALIDATION-APPLICATION'> from 'Stakeholder validation plan'
+        to DeliveryVerificationCases::validateApplicationHandoff;
     dependency <'HL-VALIDATION-INDEPENDENCE'> 'Review evidence'
         from 'Stakeholder validation plan' to assessTier0Independence;
+
+    constraint def <'HL-SERVICE-LIFECYCLE-CRITERION'> ServiceLifecycleCovered {
+        in tier : HomelabLogicalArchitecture::TierKind;
+        in service : ScalarValues::String;
+        in observedService : ScalarValues::String;
+        in baseline : ScalarValues::String;
+        in observedBaseline : ScalarValues::String;
+        in complete : ScalarValues::Boolean;
+        in needsTier1 : ScalarValues::Boolean;
+        in needsTier2 : ScalarValues::Boolean;
+        in operating : ScalarValues::Boolean;
+        in started : ScalarValues::Boolean;
+        in controlledChange : ScalarValues::Boolean;
+        in originalState : ScalarValues::Boolean;
+        in restored : ScalarValues::Boolean;
+        in requalified : ScalarValues::Boolean;
+        doc /* One commissioned lower-tier service and selected baseline. Take the union
+            of mandatory providers across the four paths, including indirect providers.
+            Optional acquisitions may wait. A working endpoint cannot qualify a cold
+            start, change, independent recovery or restoration of protection. */
+        service != "" and service == observedService and baseline != "" and baseline == observedBaseline and
+            HomelabSystemSpecification::IndependentLowerTierInputs(tier, complete, needsTier1, needsTier2)
+            and operating and started and controlledChange and originalState and restored and requalified
+    }
+
+    verification <'HL-VC-SERVICE-LIFECYCLE'> reviewServiceLifecycle {
+        subject system : HomelabLogicalArchitecture::Homelab = HomelabLogicalArchitecture::context.homelab;
+        objective { verify HomelabSystemSpecification::lowerTierOperation; }
+        doc Method /* Start with the commissioned service population for each selected tier.
+            Resolve required providers for use, cold start, authorized administration and
+            independent recovery. Reconcile all attempts with one approved baseline per
+            service. Check the newest attempt even after a failure or interrupted change.
+            Record unavailable evidence as open. Review a higher-tier release separately
+            to check its effect on shared providers. Do not treat it as a required input. */
+        doc Acceptance /* Keep each requirement verdict. Withhold coverage for missing
+            services, changed scope, failed probes, forbidden dependencies or missed SLA
+            milestones. Recovery must return service and requalify protection. Site
+            exercises require separate authorization. Owner validation remains separate. */
+    }
+    dependency <'HL-LIFECYCLE-DECISION'> from reviewServiceLifecycle to ServiceLifecycleCovered;
+    dependency <'HL-LIFECYCLE-SCENARIO'> from reviewServiceLifecycle to HomelabSystemSpecification::rebuildHigherTier;
+    dependency <'HL-LIFECYCLE-DEADLINES'> from reviewServiceLifecycle to HomelabRecoveryVerificationCases::assessFailureRestoration;
+    dependency <'HL-LIFECYCLE-CUSTODY'> from reviewServiceLifecycle to HomelabChangeVerification::assessAcceptedChangeRecovery;
+    dependency <'HL-LIFECYCLE-OBSERVE'> from reviewServiceLifecycle to OperationsVisibilityVerificationCases::assessIndependentResponse;
+
+    verification <'HL-VC-REVIEW-USE'> reviewOperations : assessLowerTierOperation {
+        subject system : HomelabLogicalArchitecture::Homelab = HomelabLogicalArchitecture::context.homelab;
+    }
+    dependency <'HL-REVIEW-USE'> 'Operation' from reviewServiceLifecycle to reviewOperations;
+    dependency <'HL-REVIEW-ROUTE'> 'Route' from reviewOperations
+        to ServiceRouteVerificationCases::assessServiceRoute;
+    dependency <'HL-REVIEW-APP'> 'Service' from reviewOperations
+        to ControlApplicationsVerificationCases::assessApplicationService;
+
+    verification <'HL-VC-REVIEW-CHANGE'> reviewAuthority : assessChangeAuthority {
+        subject system : HomelabLogicalArchitecture::Homelab = HomelabLogicalArchitecture::context.homelab;
+    }
+    dependency <'HL-REVIEW-CHANGE'> 'Change' from reviewServiceLifecycle to reviewAuthority;
+    dependency <'HL-REVIEW-STATE'> 'State' from reviewAuthority
+        to HomelabChangeVerification::assessChangeStateCustody;
+    dependency <'HL-REVIEW-RELEASE'> 'Release' from reviewAuthority
+        to DeliveryVerificationCases::assessApplicationHandoff;
+
+    verification <'HL-VC-REVIEW-CONTROL'> reviewControlRestore : assessTier0Recovery {
+        subject system : HomelabLogicalArchitecture::Homelab = HomelabLogicalArchitecture::context.homelab;
+    }
+    dependency <'HL-REVIEW-CONTROL'> 'Tier 0' from reviewServiceLifecycle to reviewControlRestore;
+    dependency <'HL-REVIEW-ID'> 'Identity' from reviewControlRestore
+        to PersistenceRecoveryVerificationCases::checkKeycloakRecovery;
+    dependency <'HL-REVIEW-INVENTORY'> 'Inventory' from reviewControlRestore
+        to PersistenceRecoveryVerificationCases::checkNetBoxRecovery;
+
+    verification <'HL-VC-REVIEW-SHARED'> reviewSharedRestore : assessTier1Recovery {
+        subject system : HomelabLogicalArchitecture::Homelab = HomelabLogicalArchitecture::context.homelab;
+    }
+    dependency <'HL-REVIEW-SHARED'> 'Tier 1' from reviewServiceLifecycle to reviewSharedRestore;
+    dependency <'HL-REVIEW-COPY'> 'Data' from reviewSharedRestore
+        to GitLabDataBackupRealization::assessGitLabComponentCopy;
+    dependency <'HL-REVIEW-SET'> 'Inputs' from reviewSharedRestore
+        to HomelabTrustAndEvidenceVerification::assessCompatibleRecoverySets;
+
+    dependency <'HL-VALIDATION-LIFECYCLE'> from 'Stakeholder validation plan' to reviewServiceLifecycle;
+    dependency <'HL-VALIDATION-ROUTE'> from 'Stakeholder validation plan'
+        to ServiceRouteVerificationCases::validateServiceRoute;
+    dependency <'HL-VALIDATION-PERSISTENCE'> from 'Stakeholder validation plan'
+        to PersistenceRecoveryVerificationCases::validatePersistenceRecovery;
+    dependency <'HL-VALIDATION-CONTROL-APPLICATIONS'> from 'Stakeholder validation plan'
+        to ControlApplicationsVerificationCases::validateApplicationService;
 }

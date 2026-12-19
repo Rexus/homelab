@@ -1,4 +1,5 @@
 package HomelabAccessProductArchitecture {
+    private import KubernetesWorkloadArchitecture::KubernetesDeployment;
     private import HomelabLogicalArchitecture::ExternalClients;
     private import HomelabLogicalArchitecture::ApplicationService;
     private import HomelabLogicalArchitecture::DeliveryService;
@@ -290,12 +291,15 @@ package HomelabAccessProductArchitecture {
         ref part <'HL-LAB-APP-SOURCE'> 'Allowed release origin'
             : DeliveryService = HomelabLogicalArchitecture::context.homelab.'Software Delivery';
         part <'HL-LAB-APP-INGRESS'> 'Private Ingress / ClusterIP' {
+            ref part ingress : Parts::Part = LabWorkloadProductArchitecture::lab.'lab-demo'.'lab-app Ingress';
+            ref part route : KubernetesWorkloadArchitecture::KubernetesServiceObject =
+                LabWorkloadProductArchitecture::lab.'lab-demo'.'lab-app Service';
             port https : ServiceEndpoint;
             port backend : ServiceEndpoint;
         }
-        part <'HL-LAB-APP-DEPLOYMENT'> 'lab-app Deployment' {
+        ref part <'HL-LAB-APP-DEPLOYMENT'> 'lab-app Deployment' : KubernetesDeployment =
+            LabWorkloadProductArchitecture::lab.'lab-demo'.'lab-app Deployment' {
             port service : ServiceEndpoint;
-            attribute referenceReplicas : ScalarValues::Integer = 2;
         }
         part <'HL-LAB-APP-CONTROLS'> 'Namespace controls' {
             doc /* Quota/budget, default deny network policy, Pod Security and scoped reader RBAC.

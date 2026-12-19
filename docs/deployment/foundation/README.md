@@ -142,7 +142,10 @@ Finish repository generation, SSH key preparation and API trust before **3f**.
 Proxmox cannot be the only means of recovering Proxmox. Keep approved package/artifact
 access independent of the cache deployed in Stage 1.
 Verify recovery of inputs, tools and credentials on the independent execution path before provisioning.
-For existing roots, retain and recover their original state too; a fresh root has no state yet.
+For existing roots, retain and recover their original state too. Before classifying a root
+as fresh, verify absence in both the authoritative backend and the resource inventory.
+An empty workspace alone cannot establish this. Use an isolated disposable state to
+rehearse backup and recovery before the first write. Keep one authorized writer per root.
 Protect new state after each operation. Guest backup/restore is tested on a disposable clone in Step 8.
 
 <a id="2a-connect-bootstrap-to-proxmox-host-management"></a>
@@ -399,7 +402,14 @@ withhold the [Stage 1 handoff](../../engineering/verification.md#foundation-hand
 - [ ] Bootstrap tools, verified API access, SSH and independent recovery copies work.
 - [ ] Template clones boot and the selected Linux VMID is recorded in Shared. The tested
       revision still matches Tier 0's active approval for new clones.
-- [ ] Guest backup/restore and original-state recovery have recorded results.
+- [ ] Restore the disposable guest and verify boot. Separately verify state custody and
+      one writer for the receiving root. Recover original state and bindings for existing
+      resources. For a confirmed fresh root retain both absence checks and the rehearsal.
+
+Record the [Foundation handoff](../../engineering/foundation-handoff.md) for this installation,
+attempt and receiving root. The optional offline check compares the findings with the Shared
+catalog and the managed Tier 0 approval. Keep the handoff closed on a mismatch. Preserve
+the evidence privately with the accepted revision and recheck after any change.
 
 Before provisioning the cache pair, follow the
 [cache template selection](../../../tier-2/terraform/modules/environment_guests/template-catalog.tf).

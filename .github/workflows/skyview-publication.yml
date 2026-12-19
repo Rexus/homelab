@@ -64,6 +64,7 @@ jobs:
           binding_python="$RUNNER_TEMP/homelab-model-binding/bin/python"
           "$binding_python" -m pip install 'python-hcl2==8.2.0' 'PyYAML==6.0.2' 'Jinja2==3.1.6'
           "$binding_python" scripts/skyview/check_edge_disk_binding.py --profile all --native
+          PYTHONPATH=tests "$binding_python" -m unittest test_foundation_handoff test_operations_evidence test_workload_execution test_service_continuity
           PYTHONPATH=tests "$binding_python" -m unittest test_tier_platform_inputs.PlatformInputs.test_guest_disk_datastores_match_linux_and_talos_starters
           "$binding_python" -m unittest discover -s tests -p test_guest_iac_bindings.py
           PYTHONPATH=tests "$binding_python" -m unittest test_tier_vm_contracts test_tier_bootstrap_guide test_tier_talos test_tier_deployment_views

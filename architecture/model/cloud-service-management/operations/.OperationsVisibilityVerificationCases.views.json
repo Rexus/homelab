@@ -1,0 +1,280 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "protected-source-response",
+      "title": "Protected logging | From producer trust to an independent alert",
+      "owner": ".",
+      "subject": "HL-VC-OPS-INDEPENDENT-RESPONSE",
+      "presentation": true,
+      "width": 1380,
+      "height": 662,
+      "compartments": {
+        "documentation": "hide",
+        "ports": "hide",
+        "attributes": "hide"
+      },
+      "nodes": [
+        {
+          "element": "HL-VC-OPS-INDEPENDENT-RESPONSE",
+          "x": 32,
+          "y": 118,
+          "width": 354,
+          "height": 172,
+          "labels": [
+            {
+              "text": "Trace an enrolled source.",
+              "x": 16,
+              "y": 83,
+              "size": 17
+            },
+            {
+              "text": "Test silence while Tier 1",
+              "x": 16,
+              "y": 108,
+              "size": 17
+            },
+            {
+              "text": "and SSO are unavailable.",
+              "x": 16,
+              "y": 133,
+              "size": 17
+            }
+          ]
+        },
+        {
+          "element": "HL-VC-INDEPENDENT-HEALTH-NOTIFICATION",
+          "x": 32,
+          "y": 413,
+          "width": 354,
+          "height": 172,
+          "labels": [
+            {
+              "text": "Lose the detector separately.",
+              "x": 16,
+              "y": 83,
+              "size": 17
+            },
+            {
+              "text": "Verify external notice, operator",
+              "x": 16,
+              "y": 108,
+              "size": 17
+            },
+            {
+              "text": "acknowledgment and recovery.",
+              "x": 16,
+              "y": 133,
+              "size": 17
+            }
+          ]
+        },
+        {
+          "element": "HL-VC-TRUST-LOGGING",
+          "x": 484,
+          "y": 118,
+          "width": 365,
+          "height": 172,
+          "labels": [
+            {
+              "text": "Match the installed identity",
+              "x": 16,
+              "y": 83,
+              "size": 17
+            },
+            {
+              "text": "to the authenticated stream.",
+              "x": 16,
+              "y": 108,
+              "size": 17
+            },
+            {
+              "text": "Keep early evidence available.",
+              "x": 16,
+              "y": 133,
+              "size": 17
+            }
+          ]
+        },
+        {
+          "element": "HL-VC-CERTIFICATE-ENROLLMENT",
+          "x": 952,
+          "y": 25,
+          "width": 398,
+          "height": 172,
+          "labels": [
+            {
+              "text": "Check the approved request,",
+              "x": 16,
+              "y": 83,
+              "size": 17
+            },
+            {
+              "text": "resumed workflow and renewal.",
+              "x": 16,
+              "y": 108,
+              "size": 17
+            },
+            {
+              "text": "Reject a different identity.",
+              "x": 16,
+              "y": 133,
+              "size": 17
+            }
+          ]
+        },
+        {
+          "element": "HL-VC-PROTECTED-EVIDENCE",
+          "x": 952,
+          "y": 245,
+          "width": 398,
+          "height": 172,
+          "labels": [
+            {
+              "text": "Verify the Tier 0 original.",
+              "x": 16,
+              "y": 83,
+              "size": 17
+            },
+            {
+              "text": "Limit searches to approved copies.",
+              "x": 16,
+              "y": 108,
+              "size": 17
+            },
+            {
+              "text": "Test a restored checkpoint.",
+              "x": 16,
+              "y": 133,
+              "size": 17
+            }
+          ]
+        },
+        {
+          "element": "HL-VC-CONTROL-AUDIT-RECEIPT",
+          "x": 952,
+          "y": 465,
+          "width": 398,
+          "height": 172,
+          "labels": [
+            {
+              "text": "For audit-required writes, wait",
+              "x": 16,
+              "y": 83,
+              "size": 17
+            },
+            {
+              "text": "for the exact durable receipt.",
+              "x": 16,
+              "y": 108,
+              "size": 17
+            },
+            {
+              "text": "A checkpoint cannot replace it.",
+              "x": 16,
+              "y": 133,
+              "size": 17
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-OPS-RESPONSE-NOTICE",
+          "from": "HL-VC-OPS-INDEPENDENT-RESPONSE",
+          "to": "HL-VC-INDEPENDENT-HEALTH-NOTIFICATION",
+          "points": [
+            [
+              209,
+              290
+            ],
+            [
+              209,
+              413
+            ]
+          ]
+        },
+        {
+          "element": "HL-OPS-RESPONSE-ENROLLMENT",
+          "from": "HL-VC-OPS-INDEPENDENT-RESPONSE",
+          "to": "HL-VC-TRUST-LOGGING",
+          "points": [
+            [
+              386,
+              204
+            ],
+            [
+              484,
+              204
+            ]
+          ]
+        },
+        {
+          "element": "HL-VC-TRUST-LOGGING-ISSUER",
+          "from": "HL-VC-TRUST-LOGGING",
+          "to": "HL-VC-CERTIFICATE-ENROLLMENT",
+          "points": [
+            [
+              849,
+              152
+            ],
+            [
+              901,
+              152
+            ],
+            [
+              901,
+              111
+            ],
+            [
+              952,
+              111
+            ]
+          ]
+        },
+        {
+          "element": "HL-VC-TRUST-LOGGING-ORIGINAL",
+          "from": "HL-VC-TRUST-LOGGING",
+          "to": "HL-VC-PROTECTED-EVIDENCE",
+          "points": [
+            [
+              849,
+              236
+            ],
+            [
+              901,
+              236
+            ],
+            [
+              901,
+              331
+            ],
+            [
+              952,
+              331
+            ]
+          ]
+        },
+        {
+          "element": "HL-VC-TRUST-LOGGING-RECEIPT",
+          "from": "HL-VC-TRUST-LOGGING",
+          "to": "HL-VC-CONTROL-AUDIT-RECEIPT",
+          "points": [
+            [
+              664,
+              290
+            ],
+            [
+              664,
+              551
+            ],
+            [
+              952,
+              551
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

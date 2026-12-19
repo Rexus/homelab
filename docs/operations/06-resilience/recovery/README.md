@@ -87,3 +87,22 @@ separate plan coverage, VM loss and host loss. Test disruptive paths only under 
 Install scheduled snapshot/copy transport through
 [control application backups](../backups/control-applications.md). An empty application installer,
 database readiness, replica count, successful snapshot command or restic check is not a product restore.
+
+## Check the restored service
+
+[![Operating, change and recovery checks for Control and Services](../../../../architecture/generated/resilience/ServiceContinuityReview.svg)](../../../../architecture/generated/resilience/ServiceContinuityReview.svg)
+
+**Service continuity.** Follow the service from the left to its normal use and cold start,
+the authorized writer and the recovery branch for its tier. The checks on the right are
+examples. Prove Control can recover without Services or Lab. Recover Services with its
+required Control providers available and Lab isolated. The separate Lab release check
+only applies to the selected application handoff.
+In SkyView, open [HomelabVerificationCases.sysml](../../../../architecture/model/resilience/HomelabVerificationCases.sysml)
+and select **Homelab | Service continuity across tiers**.
+
+Before reopening access, reconcile the accepted revision and original state. Repeat the
+permitted operation and an out-of-scope request at the enforcing service. Record which
+inputs each probe used and keep missing evidence open. Use the
+[offline continuity check](../../../engineering/service-continuity.md#screen-the-required-paths)
+to compare those paths against the approved scope and both restoration milestones.
+Keep the service owner's decision with the incident record.

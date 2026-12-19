@@ -90,6 +90,18 @@ REVIEW_READER_FILES = (
     "shared/scripts/hardware_sizing.py",
     "shared/scripts/quorum.py",
     "scripts/skyview/check_sizing.py",
+    "scripts/skyview/check_foundation.py",
+    "scripts/skyview/check_operations.py",
+    "scripts/skyview/check_workload_execution.py",
+    "tests/test_workload_execution.py",
+    "docs/engineering/workload-execution.md",
+    "scripts/skyview/check_service_continuity.py",
+    "tests/test_service_continuity.py",
+    "docs/engineering/service-continuity.md",
+    "tests/test_foundation_handoff.py",
+    "tests/test_operations_evidence.py",
+    "docs/engineering/foundation-handoff.md",
+    "docs/engineering/operations-evidence.md",
     "scripts/skyview/topology_comparison.py",
     "tests/test_topology_comparison.py",
     "tests/test_ceph_capacity.py",
@@ -265,6 +277,10 @@ NAMES = {"system-context": "HomelabSystemContext.svg", "system-overall": "Homela
          "windows-identity-compatibility-options": "control-services/WindowsIdentityCompatibilityReference.svg",
          "published-tls-qualification": "service-access/PublishedTlsQualification.svg",
          "protected-logging-job-health": "trust-and-evidence/ProtectedLoggingJobHealth.svg",
+         "protected-source-response": "trust-and-evidence/ProtectedSourceResponse.svg",
+         "lab-workload-runtime": "lab-environments/LabWorkloadRuntime.svg",
+         "lab-workload-handoff": "lab-environments/LabWorkloadHandoff.svg",
+         "service-continuity-review": "resilience/ServiceContinuityReview.svg",
          "observability-kubernetes-diagnostic-export": "trust-and-evidence/KubernetesDiagnosticRealization.svg",
          "vmid-allocation-convention": "change-management/HomelabVmidAllocationReference.svg",
          "software-issuer-key-custody": "trust/SoftwareIssuerKeyRealization.svg",
@@ -504,6 +520,13 @@ VIEW_INPUTS = {"system-context": (RENDER_SOURCE, CONFIG), "system-overall": (REN
                "windows-identity-compatibility-options": (IDENTITY_ROOT / "WindowsIdentityCompatibilityReference.sysml", HERE / "WindowsIdentityCompatibilityReference.views.json"),
                "published-tls-qualification": (SERVICE_ACCESS_ROOT / "PublishedTlsQualification.sysml", HERE / "PublishedTlsQualification.views.json"),
                "protected-logging-job-health": (OPERATIONS_ROOT / "ProtectedLoggingJobHealth.sysml", HERE / "ProtectedLoggingJobHealth.views.json"),
+               **{name: (APPLICATION_SERVICES_ROOT / "lab-environments/LabWorkloadProductArchitecture.sysml",
+                         HERE / "LabWorkloadProductArchitecture.views.json")
+                  for name in ("lab-workload-runtime", "lab-workload-handoff")},
+               "service-continuity-review": (MODEL_ROOT / "resilience/HomelabVerificationCases.sysml",
+                                             HERE / "HomelabVerificationCases.views.json"),
+               "protected-source-response": (OPERATIONS_ROOT / "OperationsVisibilityVerificationCases.sysml",
+                                             HERE / "OperationsVisibilityVerificationCases.views.json"),
                "observability-kubernetes-diagnostic-export": (OPERATIONS_ROOT / "KubernetesDiagnosticRealization.sysml", HERE / "KubernetesDiagnosticRealization.views.json"),
                "vmid-allocation-convention": (CHANGE_MANAGEMENT_ROOT / "HomelabVmidAllocationReference.sysml", HERE / "HomelabVmidAllocationReference.views.json"),
                "software-issuer-key-custody": (TRUST_ROOT / "SoftwareIssuerKeyRealization.sysml", HERE / "SoftwareIssuerKeyRealization.views.json"),
@@ -562,6 +585,10 @@ PROJECT_SCOPED_VIEWS = {
     "windows-identity-compatibility-options",
     "published-tls-qualification",
     "protected-logging-job-health",
+    "protected-source-response",
+    "lab-workload-runtime",
+    "lab-workload-handoff",
+    "service-continuity-review",
     "observability-kubernetes-diagnostic-export",
     "network-hsm-issuer-alternative",
     "cnpg-claim-storage-and-backing",
@@ -857,8 +884,48 @@ NATIVE_PROBES = {
         "Independent synthetic deadlines, incomplete evidence and retained misses. Site SLA targets remain open.",
     ),
     "foundationHandoffAssessment": (
-        "FoundationHandoffProbe", 15,
-        "Synthetic connected and offline handoffs, VMID and active revision checks and recovery refusals. Site findings remain open.",
+        "FoundationHandoffProbe", 31,
+        "Both execution hosts and routes, current approval, guest restore and new or retained state custody. No site verdict.",
+    ),
+    "trustLoggingAssessment": (
+        "TrustLoggingProbe", 16,
+        "Enrollment, renewal, classified completion and protected producer identity. No certificates issued or site evidence.",
+    ),
+    "operationsVisibilityAssessment": (
+        "OperationsVisibilityProbe", 16,
+        "Source and detector silence, independent notification and scoped workload visibility. No site verdict.",
+    ),
+    "identityAccessAssessment": (
+        "IdentityAccessProbe", 16,
+        "Scoped human access, withdrawal and independent recovery. No site entitlement observed.",
+    ),
+    "secretLifecycleAssessment": (
+        "SecretLifecycleProbe", 16,
+        "Consumer scope, replacement, retirement and recovery decisions. No secret values or live changes.",
+    ),
+    "workloadExecutionAssessment": (
+        "WorkloadExecutionProbe", 12,
+        "Converged Deployment, owner chain, node and Service target evidence. No live cluster inspected.",
+    ),
+    "deliveryHandoffAssessment": (
+        "DeliveryHandoffProbe", 16,
+        "Selected revision, writer, target, private application and recovery. No site release authorized.",
+    ),
+    "serviceRouteAssessment": (
+        "ServiceRouteProbe", 16,
+        "Client resolution, policy, peer and backend outcomes. Actual routes remain unverified.",
+    ),
+    "persistenceRecoveryAssessment": (
+        "PersistenceRecoveryProbe", 16,
+        "File endpoint or WAL coverage, data age, identity, compatibility and independent access. No restore executed.",
+    ),
+    "applicationServiceAssessment": (
+        "ApplicationServiceProbe", 16,
+        "Service-specific behavior and refusal. No installed application qualified.",
+    ),
+    "serviceLifecycleAssessment": (
+        "ServiceLifecycleProbe", 16,
+        "Lower-tier dependency and continuity review. No installation or SLA acceptance.",
     ),
     "platformLifecycleAssessment": (
         "PlatformLifecycleProbe", 24,
@@ -927,7 +994,9 @@ CACHE_VIP = "HL-PRODUCT-CACHE-LISTENER"
 SDN_PROFILE = "HL-PROXMOX-REFERENCE-SDN-GROUPS"
 SDN_ZONES = {f"HL-PROXMOX-REFERENCE-SDN-{name}" for name in ("DMZ", "SERVICES", "CONTROL")}
 GATEWAY = "HL-NET-COMMISSIONING-GATEWAY"
-PART_OWNERS = {NETWORK_PLAN, *NETWORK_ZONES, CACHE_SERVICE, CACHE_PAIR, CACHE_DEFINITION, CACHE_OS,
+LAB_CLUSTER = "HL-LAB-WORKLOAD-CLUSTER"
+LAB_NAMESPACE = "HL-LAB-WORKLOAD-NAMESPACE"
+PART_OWNERS = {LAB_CLUSTER, LAB_NAMESPACE, NETWORK_PLAN, *NETWORK_ZONES, CACHE_SERVICE, CACHE_PAIR, CACHE_DEFINITION, CACHE_OS,
                "HL-MAINT-RUNTIMES", "HL-MAINT-SERVERS", "HL-MAINT-STORAGE",
                "HL-PROXMOX-RUNTIME-TYPE", "HL-CEPH-HOST-SERVICES-TYPE",
                CACHE_NETWORK, "HL-CACHE-EDGE-VNET",
@@ -950,6 +1019,13 @@ def assess_containment(parts, views, placement):
             parent = parts[child]["owner"]
             if parent not in nodes or nodes.get(child) != parent:
                 raise RuntimeError(f"{name} must show {child} inside its native owner {parent}")
+
+    require_owner(LAB_NAMESPACE, LAB_CLUSTER)
+    lab_objects = {f"HL-LAB-WORKLOAD-{role}" for role in (
+        "ACCOUNT", "READER", "ROLE", "TLS", "INGRESS", "SERVICE", "DEPLOYMENT", "REVISIONS", "PODS")}
+    for child in lab_objects:
+        require_owner(child, LAB_NAMESPACE)
+    check_view("lab-workload-runtime", lab_objects | {LAB_NAMESPACE})
 
     if {key for key, fact in parts.items() if fact["owner"] == NETWORK_PLAN} != NETWORK_ZONES:
         raise RuntimeError("Expected the four native zones directly under the platform network plan")

@@ -13,7 +13,9 @@ package BootstrapVerificationCases {
             access and the authorized writer. A pre-existing host needs no clone result. */
         doc Refusal /* Exercise connected and offline acquisition separately. Withhold the
             selected route's source or manifest evidence while supplying the other result.
-            Repeat with a missing host check. Each must block access qualification.
+            Run both routes on each host. Change the workspace, remove API trust,
+            withhold independent access and substitute a linked disk on the VM path.
+            Each must block that attempt. A prior host's evidence cannot qualify a replacement.
             Record observations separately from the Boolean decision. Site exercise planned. */
     }
     dependency <'HL-BOOTSTRAP-VERIFY-DECISION'> from assessBootstrapAccess

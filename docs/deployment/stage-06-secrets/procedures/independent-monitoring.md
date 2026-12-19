@@ -390,6 +390,28 @@ sources, stalled evidence writes, capacity thresholds and monitoring-host loss. 
 hosted source control, normal SSO or secret services. Record alert delivery, acknowledgement authority,
 recovery and blind spots. The independent heartbeat must detect loss of the local detector.
 
+Use the [independent response case](../../../../architecture/model/cloud-service-management/operations/OperationsVisibilityVerificationCases.sysml)
+for an authorized isolated exercise. For example, when the
+[issuer journal stream](../../stage-03-logging/procedures/sources.md) is enrolled,
+confirm that a known `ca-1-os` marker reaches `log-1`. Agree the expected marker interval,
+the independent heartbeat deadline, the recipient and the recovery plan before the run.
+The [starter rule](../../../../tier-0/ansible/group_vars/infrastructure_monitoring.yml.example)
+checks disk pressure. A separate receiver progress signal and freshness rule are needed
+for this test. Never grant the monitor access to protected originals to obtain that signal.
+
+| Observation without Tier 1 or normal SSO | Expected response | Evidence to close the incident |
+| --- | --- | --- |
+| Expected marker overdue, detector heartbeat current | The detector alerts on the source path. | A new matching marker reaches the receiver and the freshness check clears. |
+| Detector heartbeat overdue | The external observer reports lost visibility. The detector and delivery path both need investigation. | The observer receives a new heartbeat and the detector verifies a target again. |
+| Delivery or acknowledgment missing | Escalate under the approved plan. Keep the response open. | Retain the original gap and record recipient delivery, acknowledgment and recovery separately. |
+
+Silence from an idle journal alone proves nothing. Verify the approved windows against
+the [response criteria](../../../../architecture/model/cloud-service-management/operations/OperationsVisibilityFunctionalArchitecture.sysml).
+Record the first service return and restored coverage under the same incident clock.
+Ask the operator to identify the blind spot and escalation owner before accepting the procedure.
+Keep [separate response records](../../../engineering/operations-evidence.md#independent-response)
+for source silence and loss of the detector.
+
 For **1b: existing host**, append `-e "@ansible/inventory/host_vars/$MONITOR_HOST.yml"` to both render/apply
 commands so its connection settings override the common inputs. For named environments, load the
 approved `all.<env>.yml` and complete `foundation.<env>.yml` after their base files.

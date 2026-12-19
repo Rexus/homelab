@@ -32,6 +32,9 @@ this is an API compatibility baseline, not a claim that those old pins are curre
 In SkyView, open [ControlApplicationsReference.sysml](../../../../architecture/model/application-services/applications/ControlApplicationsReference.sysml)
 and select **Control | Keycloak database file recovery**.
 
+For Keycloak or NetBox, compare the [selected endpoint with the data loss limit](../backups/recovery-set.md#control-database-point)
+before creating the target.
+
 1. Keep applications, ingress and GitOps/Helm reconciliation absent. Select an independent recovery
 context and create the original product namespace **as a new namespace** there. Do not use a production
 context or attach a live CNPG claim. Retain the source set and logs after every failed attempt.

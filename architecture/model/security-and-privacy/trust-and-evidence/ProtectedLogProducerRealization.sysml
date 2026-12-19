@@ -27,6 +27,11 @@ package ProtectedLogProducerRealization {
         item enrollment : EnrolledSourceBinding;
         port submitted : EnrolledEvidenceOutput;
     }
+    part def IssuerJournalProducer specializes AuthenticatedRawLogProducer {
+        ref part origin : HomelabIssuerProductArchitecture::IssuerGuestOperatingSystem;
+        doc /* The producer reads the selected OS journal. Application audit files have
+            their own stream enrollment. This role has no signing or approval authority. */
+    }
     part def ProxmoxJournalProducer specializes AuthenticatedRawLogProducer {
         ref part hostPool : PlatformProductArchitecture::ProxmoxVirtualization;
         doc /* Selected Proxmox OS/security journal or allowed added file stream. The Shared
@@ -55,6 +60,13 @@ package ProtectedLogProducerRealization {
                 HomelabLogicalArchitecture::context.homelab.Hardware.'Network equipment';
         }
         part <'HL-LOG-PRODUCER-OTHER'> 'Other approved tier producers'[0..*] : AuthenticatedRawLogProducer;
+        part <'HL-LOG-ISSUER-JOURNAL'> 'ca-1-os'[0..1] : IssuerJournalProducer subsets 'Other approved tier producers' {
+            ref part :>> origin =
+                HomelabIssuerProductArchitecture::'Infrastructure issuer reference'.'ca-1'.'Debian guest OS';
+            item :>> enrollment { attribute :>> streamName = "ca-1-os"; }
+            doc /* Optional Stage 3 producer in tier-0/ansible/group_vars/logging_producers.yml.example.
+                Inherits the approved tier submission to log-1 through the selected collection. */
+        }
         part <'HL-LOG-PRODUCER-READER'> 'Authorized security reader' : AuthorizedOriginalEvidenceReader;
         ref part <'HL-LOG-PRODUCER-INTAKE'> 'log-1 · syslog-ng TLS' : SyslogNgReceiver =
             IndependentOperationsProductArchitecture::'Protected logging reference path'.'log-1 (syslog-ng)' {

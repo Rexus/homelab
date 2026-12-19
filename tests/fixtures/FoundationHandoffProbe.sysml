@@ -1,5 +1,7 @@
 package FoundationHandoffProbe {
     private import FoundationRequirements::FoundationHandoffAllowed;
+    private import FoundationRequirements::StateCustodyReady;
+    private import BootstrapRequirements::BootstrapHostReady;
 
     doc /* Synthetic commissioning findings. The two IDs compare the tested catalog
         candidate with the Shared selection. Compare the tested and current approvals
@@ -20,6 +22,34 @@ package FoundationHandoffProbe {
             (if not FoundationHandoffAllowed(true, true, true, false, true, false, true, 9101, 9101, "r1", "r1", true, true, false) ? 2048 else 0) +
             (if not FoundationHandoffAllowed(true, true, true, false, true, false, true, 9101, 9101, "r1", "r2", true, true, true) ? 4096 else 0) +
             (if not FoundationHandoffAllowed(true, true, true, false, true, false, true, 9101, 9101, "", "", true, true, true) ? 8192 else 0) +
-            (if not FoundationHandoffAllowed(true, true, true, false, true, false, true, 9101, 9101, "r1", "r1", false, true, true) ? 16384 else 0);
+            (if not FoundationHandoffAllowed(true, true, true, false, true, false, true, 9101, 9101, "r1", "r1", false, true, true) ? 16384 else 0) +
+            (if FoundationHandoffAllowed(true, true,
+                BootstrapHostReady(true, true, true, true, true, true, true, true), false, true, false,
+                true, 9101, 9101, "r1", "r1", true, true,
+                StateCustodyReady(false, false, false, true, true)) ? 32768 else 0) +
+            (if FoundationHandoffAllowed(true, true,
+                BootstrapHostReady(true, true, true, true, true, true, true, true), true, false, true,
+                true, 9101, 9101, "r1", "r1", true, true,
+                StateCustodyReady(true, true, true, false, true)) ? 65536 else 0) +
+            (if FoundationHandoffAllowed(true, true,
+                BootstrapHostReady(false, true, false, true, true, true, true, true), false, true, false,
+                true, 9101, 9101, "r1", "r1", true, true,
+                StateCustodyReady(false, false, false, true, true)) ? 131072 else 0) +
+            (if FoundationHandoffAllowed(true, true,
+                BootstrapHostReady(false, true, false, true, true, true, true, true), true, false, true,
+                true, 9101, 9101, "r1", "r1", true, true,
+                StateCustodyReady(true, true, true, false, true)) ? 262144 else 0) +
+            (if not BootstrapHostReady(true, false, true, true, true, true, true, true) ? 524288 else 0) +
+            (if not BootstrapHostReady(true, true, false, true, true, true, true, true) ? 1048576 else 0) +
+            (if not BootstrapHostReady(true, true, true, false, true, true, true, true) ? 2097152 else 0) +
+            (if not BootstrapHostReady(true, true, true, true, false, true, true, true) ? 4194304 else 0) +
+            (if not BootstrapHostReady(true, true, true, true, true, false, true, true) ? 8388608 else 0) +
+            (if not BootstrapHostReady(true, true, true, true, true, true, false, true) ? 16777216 else 0) +
+            (if not BootstrapHostReady(true, true, true, true, true, true, true, false) ? 33554432 else 0) +
+            (if not StateCustodyReady(true, false, true, false, true) ? 67108864 else 0) +
+            (if not StateCustodyReady(true, true, false, false, true) ? 134217728 else 0) +
+            (if not StateCustodyReady(false, false, true, false, true) ? 268435456 else 0) +
+            (if not StateCustodyReady(true, true, true, true, true) ? 536870912 else 0) +
+            (if not StateCustodyReady(false, false, false, true, false) ? 1073741824 else 0);
     }
 }

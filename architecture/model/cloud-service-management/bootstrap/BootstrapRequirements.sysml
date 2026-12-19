@@ -16,6 +16,22 @@ package BootstrapRequirements {
         to BootstrapUseCases::prepareBootstrap;
     dependency <'HL-BOOTSTRAP-ACCESS-CRITERIA'> from qualifiedBootstrapAccess
         to BootstrapAccessAllowed;
+    dependency <'HL-BOOTSTRAP-HOST-CRITERIA'> from qualifiedBootstrapAccess
+        to BootstrapHostReady;
+
+    constraint def <'HL-BOOTSTRAP-HOST-READY'> BootstrapHostReady {
+        in attribute manualVM : Boolean;
+        in attribute hostIdentityVerified : Boolean;
+        in attribute fullCloneVerified : Boolean;
+        in attribute toolsVerified : Boolean;
+        in attribute sshVerified : Boolean;
+        in attribute apiTrustVerified : Boolean;
+        in attribute workspaceVerified : Boolean;
+        in attribute independentAccessVerified : Boolean;
+        hostIdentityVerified and (not manualVM or fullCloneVerified) and
+            toolsVerified and sshVerified and apiTrustVerified and
+            workspaceVerified and independentAccessVerified
+    }
 
     constraint def <'HL-BOOTSTRAP-ACCESS-ALLOWED'> BootstrapAccessAllowed {
         in attribute bootstrapVerified : Boolean;

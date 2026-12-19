@@ -262,6 +262,14 @@ delivery system; test notifications while the controller is unavailable.
 
 ## Step 8: Accept and operate
 
+Use the [public route case](../../../architecture/model/security-and-privacy/service-access/ServiceRouteVerificationCases.sysml)
+for each approved hostname. From the intended client network, compare all A and AAAA
+answers with the approved set. Trace each address through any translation to the
+current VIP owner. Match the accepted hostname and selected backend to the same
+revision. Verify each eligible owner's separate connection to the approved origin,
+including the permitted destination and TLS identity. Keep the application result
+and direct-origin denial with these findings. A successful challenge proves neither.
+
 | Test | Required result |
 | --- | --- |
 | Public browser/OpenSSL check | Trusted public chain, exact hostname, supported TLS; no insecure verification flags |

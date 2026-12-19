@@ -466,4 +466,104 @@ package HomelabCertificateEnrollment {
         to certificateEnrollment;
     dependency <'HL-LOG-ENROLL-VERIFICATION'> 'Uses enrollment verification criteria'
         from 'Logging certificate deployment through the infrastructure issuer' to assessCertificateEnrollment;
+
+    constraint def <'HL-LOG-WORKFLOW-MATCH'> LoggingWorkflowMatches {
+        in generation : ScalarValues::String;
+        in retainedGeneration : ScalarValues::String;
+        in requestDigest : ScalarValues::String;
+        in retainedDigest : ScalarValues::String;
+        in workflowId : ScalarValues::String;
+        in reviewedWorkflowId : ScalarValues::String;
+        in priorGeneration : ScalarValues::String;
+        in priorWorkflowId : ScalarValues::String;
+        in independentlyApproved : ScalarValues::Boolean;
+        independentlyApproved and generation != "" and generation == retainedGeneration and
+            requestDigest != "" and requestDigest == retainedDigest and
+            workflowId != "" and workflowId == reviewedWorkflowId and
+            ((priorGeneration == "" and priorWorkflowId == "") or
+             (priorGeneration != "" and priorWorkflowId != "" and
+              generation != priorGeneration and workflowId != priorWorkflowId))
+    }
+    constraint def <'HL-LOG-ISSUANCE-READY'> LoggingIssuanceReady {
+        in workflowMatches : ScalarValues::Boolean;
+        in classificationKnown : ScalarValues::Boolean;
+        in completionPermitted : ScalarValues::Boolean;
+        in issued : ScalarValues::Boolean;
+        workflowMatches and classificationKnown and completionPermitted and issued
+    }
+    constraint def <'HL-LOG-PRODUCER-ACCEPTED'> LoggingProducerAccepted {
+        in issuedLeaf : ScalarValues::String;
+        in installedLeaf : ScalarValues::String;
+        in observedLeaf : ScalarValues::String;
+        in expectedStream : ScalarValues::String;
+        in receivedStream : ScalarValues::String;
+        in localEvidenceRetained : ScalarValues::Boolean;
+        in installationPermitted : ScalarValues::Boolean;
+        in peerAndScopeVerified : ScalarValues::Boolean;
+        in originalRetained : ScalarValues::Boolean;
+        issuedLeaf != "" and issuedLeaf == installedLeaf and installedLeaf == observedLeaf and
+            expectedStream != "" and expectedStream == receivedStream and localEvidenceRetained and
+            installationPermitted and peerAndScopeVerified and originalRetained
+    }
+
+    action def AssessLoggingProducerHandoff {
+        doc /* Assess one infrastructure-issuer enrollment through protected intake.
+            In a retry compare the retained workflow to the resumed request. For renewal
+            supply both prior identities from the last accepted generation. Both empty
+            denotes first enrollment. The issuer enforces authorization and renewal scope.
+            Keep the early journal until its disposition has been accounted for. A retained
+            producer event establishes ordinary intake only. */
+        in item retained : LoggingNativeWorkflowIdentity;
+        in item review[0..1] : LoggingRaReview;
+        in attribute generation : ScalarValues::String;
+        in attribute retainedGeneration : ScalarValues::String;
+        in attribute priorGeneration : ScalarValues::String;
+        in attribute priorWorkflowId : ScalarValues::String;
+        in attribute requestDigest : ScalarValues::String;
+        in attribute independentlyApproved : ScalarValues::Boolean;
+        in attribute classificationKnown : ScalarValues::Boolean;
+        in item result : CertificateEnrollmentOutcome;
+        in item completion[0..1] : IssuanceCompletion;
+        in item installation : LoggingInstallationFinding;
+        in item sourceBinding[0..1] : ProtectedLogProducerRealization::EnrolledSourceBinding;
+        in item observedClient[0..1] : HomelabInfrastructureTrustChain::ObservedInfrastructureTrustPath;
+        in attribute receivedStream : ScalarValues::String;
+        in attribute localEvidenceRetained : ScalarValues::Boolean;
+        in attribute peerAndScopeVerified : ScalarValues::Boolean;
+        in attribute originalRetained : ScalarValues::Boolean;
+        out attribute workflowMatches : ScalarValues::Boolean =
+            if review === null ? false else (
+                review.workflow === retained and retained.request === result.request and
+                LoggingWorkflowMatches(generation, retainedGeneration, requestDigest, retained.requestDigest,
+                    retained.workflowId, review.workflow.workflowId, priorGeneration, priorWorkflowId,
+                    independentlyApproved));
+        out attribute issuanceReady : ScalarValues::Boolean =
+            if completion === null or result.certificate === null ? false else (
+                completion.record === result.terminalRecord and completion.record.certificate === result.certificate and
+                LoggingIssuanceReady(workflowMatches, classificationKnown, completion.permitted,
+                    result.disposition == EnrollmentDisposition::issued));
+        out attribute accepted : ScalarValues::Boolean =
+            if not issuanceReady or sourceBinding === null or observedClient === null
+            ? false else LoggingProducerAccepted(
+                result.certificate.certificateIdentity, sourceBinding.clientLeaf.certificateIdentity,
+                observedClient.observedLeaf.certificateIdentity, sourceBinding.streamName, receivedStream,
+                localEvidenceRetained, installation.installationPermitted,
+                peerAndScopeVerified and observedClient.observedPeer.accepted, originalRetained);
+    }
+    action <'HL-FN-LOG-ENROLL-HANDOFF'> loggingHandoff : AssessLoggingProducerHandoff {
+        bind retained = 'Logging certificate deployment through the infrastructure issuer'
+            .'Logging deployment controller'.workflowStatus.workflow;
+        bind review = 'Logging certificate deployment through the infrastructure issuer'
+            .'Separate RA Operator'.review.authorization;
+        bind installation = 'Logging certificate deployment through the infrastructure issuer'
+            .'Logging deployment controller'.installationFinding;
+        bind sourceBinding =
+            ProtectedLogProducerRealization::'Authenticated producer and reader paths'.'ca-1-os'.enrollment;
+        bind result = certificateEnrollment.outcome;
+        bind completion = certificateEnrollment.complete.completion;
+    }
+    dependency <'HL-LOG-HANDOFF-RECEIPT'> from loggingHandoff
+        to HomelabTrustAndEvidenceContracts::'Qualified audit receipt exchange';
+    dependency <'HL-LOG-HANDOFF-RECEIVER'> from loggingHandoff
+        to ProtectedLogProducerRealization::'Authenticated producer and reader paths'::'log-1 · syslog-ng TLS';
 }

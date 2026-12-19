@@ -598,6 +598,11 @@ real traffic/DNS/image access, persistent claim recovery, intended private ingre
 Flux commit/decryption, native node/pod/API logging and independent failure/recovery behavior.
 No new bootstrap or logging installation is required during this final check.
 
+Hand over the approved cluster identity and registered node identities to each workload
+owner. When a Deployment is later exposed through a Service, [verify the serving
+revision](../../engineering/workload-execution.md) against that cluster. A ready cluster
+alone cannot tell the owner which Pods receive requests.
+
 Retain original state, Talos secrets/configs, etcd and persistent-data backups, Git source/credentials and
 age keys independently of directory/IdP, Vault or hosted delivery. A fresh bootstrap is not recovery.
 Record results and selections in **`<prefix>-architecture/deployments.md`**.

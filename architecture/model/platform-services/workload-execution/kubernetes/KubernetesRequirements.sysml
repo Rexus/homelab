@@ -17,4 +17,20 @@ package KubernetesRequirements {
     dependency <'HL-K8S-AUTHORITY-BASELINE'> from independentAuthority to HomelabSystemSpecification::protectedGuestBaseline;
     dependency <'HL-K8S-AUTHORITY-ISOLATION'> from HomelabRecoveryRequirements::controlLabIndependence to independentAuthority;
     dependency <'HL-K8S-AUTHORITY-LOSS'> from HomelabRecoveryRequirements::kaasHostLoss to independentAuthority;
+
+    requirement <'HL-REQ-K8S-WORKLOAD-EXECUTION'> scopedExecution : SYSMOD::ExtendedRequirement {
+        subject cluster : HomelabLogicalArchitecture::KubernetesService;
+        frame HomelabConcept::operationalNeeds;
+        require constraint {
+            doc /* For an accepted Deployment behind a selector-based Service, the owner shall
+                be able to confirm the intended scope, controller ancestry, ready population,
+                approved image, node membership and routed backends before release. */
+        }
+        doc Scope /* Applies to the selected serving workload after convergence. Jobs, external
+            endpoints and other controllers need their own evidence. This grants no API write. */
+    }
+    dependency <'HL-K8S-EXECUTION-ORIGIN'> from scopedExecution to KubernetesUseCases::confirmWorkload;
+    dependency <'HL-K8S-EXECUTION-AUTHORITY'> from scopedExecution to independentAuthority;
+    dependency <'HL-K8S-EXECUTION-CRITERIA'> from scopedExecution
+        to KubernetesFunctionalArchitecture::WorkloadServing;
 }

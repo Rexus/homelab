@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 750 200" role="img" aria-labelledby="title" data-view-id="log-and-trace-queries">
 <title id="title">Observability | Log and trace queries</title>
-<metadata>renderer=skyview-svg-12; source-sha256=34a26bafd6e2710ecac2d61007ab0536bc65ca7adb605ef0d3d7a0f406cd9fe8; view-sha256=4cef126509a9242e2a58b26c463df5c42878b24b509af3df5a3dcbe617556a52</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=0c461aaed45a8291bce1ef05d07716c39a50b64b20a8c7e5cdf6be897fbcacd6; view-sha256=4cef126509a9242e2a58b26c463df5c42878b24b509af3df5a3dcbe617556a52</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;
