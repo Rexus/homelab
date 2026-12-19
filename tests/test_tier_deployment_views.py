@@ -174,10 +174,51 @@ class DeploymentViews(unittest.TestCase):
             self.assertEqual(node.get("data-parent"), "HL-NET-ZONE-" + zone)
             self.assertIn(label, visible_label(node))
         underlay = ET.parse(platform / "networking/ProxmoxSwitchedHostNetworking.svg")
-        targets = {e.get("data-relation"): e.get("data-to") for e in underlay.iter()}
-        self.assertEqual(targets["HL-UNDERLAY-GUEST-BRIDGE"], "HL-UNDERLAY-BRIDGE0")
-        for path in ("PUBLIC", "CLUSTER"):
-            self.assertEqual(targets[f"HL-UNDERLAY-CEPH-{path}-BRIDGE"], "HL-UNDERLAY-BRIDGE1")
+        nodes = {e.get("data-model"): e for e in underlay.iter() if e.get("data-model")}
+        edges = {e.get("data-relation"): (e.get("data-from"), e.get("data-to"))
+                 for e in underlay.iter() if e.get("data-relation")}
+
+        def link(edge, start, end):
+            self.assertEqual(edges["HL-UNDERLAY-" + edge], ("HL-UNDERLAY-" + start, "HL-UNDERLAY-" + end))
+
+        def inside(child, owner, text):
+            node = nodes["HL-UNDERLAY-" + child]
+            self.assertEqual(node.get("data-parent"), "HL-UNDERLAY-" + owner)
+            self.assertIn(text, visible_label(node))
+
+        for i, path in enumerate(("FABRIC", "STORAGE")):
+            bond, bridge = f"BOND{i}", f"BRIDGE{i}"
+            inside(path + "-NICS", bond, "BondMember[memberCount]")
+            inside(bond + "-SETTINGS", bond, "BondSettings")
+            inside(bridge + "-SETTINGS", bridge, "BridgeSettings")
+            link(path + "-CABLE", path + "-PORT-CHOICE", path + "-NICS")
+            link(bond + "-BRIDGE", bond, bridge)
+        link("GUEST-BRIDGE", "GUEST-TRUNK", "BRIDGE0")
+        link("GUEST-SERVICES", "GUEST-TRUNK", "GATEWAY")
+        link("HOST-GATEWAY", "MGMT-VLAN", "GATEWAY")
+        manifest = json.loads((platform.parent / "manifest.json").read_bytes())
+        vlans = manifest["configurationAssessment"]["switchedHostVlans"]
+        guide = (DOCS / "deployment/foundation/proxmox/network.md").read_text(encoding="utf-8")
+        for role, parent, edge, target in (
+            ("MGMT-VLAN", "BRIDGE0", "MGMT", "HOST-MANAGEMENT"),
+            ("QUORUM-VLAN", "BRIDGE0", "COROSYNC1", "COROSYNC-PRIMARY"),
+            ("COROSYNC-SECONDARY", "BRIDGE1", "COROSYNC2", "STANDBY-NETWORK"),
+            ("CEPH-PUBLIC-VLAN", "BRIDGE1", "CEPH-PUBLIC", "CEPH-PUBLIC"),
+            ("CEPH-CLUSTER-VLAN", "BRIDGE1", "CEPH-CLUSTER", "CEPH-CLUSTER"),
+        ):
+            device = vlans["HL-UNDERLAY-" + role]
+            inside(role, parent, device["name"])
+            link(edge + "-BRIDGE", role, target)
+            self.assertIn(f"VLAN {device['tag'][0]}", visible_label(nodes["HL-UNDERLAY-" + target]))
+            self.assertIn(f"`{device['name']}`", guide)
+            if edge.startswith("COROSYNC"):
+                inside(role, parent, "HostVlan[1]")
+                inside(role, parent, "standard MTU")
+                segment = segments[device["network"]]
+                self.assertEqual(segment.get("data-parent"), "HL-NET-ZONE-FABRIC")
+                self.assertIn(f"Corosync {edge[-1]} · VLAN {device['tag'][0]}", visible_label(segment))
+                self.assertIn("via " + device["bond"].split("-")[-1].lower(),
+                              visible_label(nodes["HL-UNDERLAY-" + target]))
 
     def test_platform_examples_share_behavior_but_keep_tier_requests_and_guest_results_separate(self):
         svg = ET.parse(UPSTREAM / "architecture/generated/platform/PlatformGuestExamples.svg")

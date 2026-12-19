@@ -32,6 +32,10 @@ public class InspectConfiguration {
         return matches.getFirst();
     }
 
+    static boolean exactlyOne(Feature role) {
+        return role.getMultiplicity() instanceof MultiplicityRange range && range.hasBounds(1, 1);
+    }
+
     static List<Map<String,Object>> ownerChain(SysMLInteractive engine, String selector) {
         // These are bounded technical QName selectors, not tokens read from model source.
         var result = new ArrayList<Map<String,Object>>();
@@ -336,6 +340,8 @@ public class InspectConfiguration {
         result.put("multiplicities", multiplicities);
         var allocations = new ArrayList<Map<String,Object>>();
         var bindings = new ArrayList<Map<String,Object>>();
+        var hostVlans = new TreeMap<String,Object>();
+        var networkRole = request.has("hostVlanNetwork") ? engine.resolve(request.get("hostVlanNetwork").getAsString()) : null;
         var owners = new HashSet<String>();
         if (request.has("partOwners"))
             request.getAsJsonArray("partOwners").forEach(id -> owners.add(id.getAsString()));
@@ -366,8 +372,38 @@ public class InspectConfiguration {
                 && binding.getTargetFeature().size() == 1) {
                 bindings.add(Map.of("source", chain(binding.getSourceFeature()),
                                     "target", chain(binding.getTargetFeature().getFirst())));
+                // Follow both ends of each host VLAN, from the bridge's selected bond
+                // through the local network reference to the shared Fabric segment.
+                var source = binding.getSourceFeature().getChainingFeature();
+                if (networkRole != null && source.size() == 2 && source.getLast() == networkRole) {
+                    var vlan = source.getFirst();
+                    var target = binding.getTargetFeature().getFirst();
+                    var selected = values(target, new HashSet<>());
+                    if (!(target instanceof PartUsage networkRef) || !networkRef.isReference()
+                        || selected == null || selected.size() != 1 || !(selected.getFirst() instanceof Feature segment))
+                        throw new IllegalArgumentException("Expected one network for " + vlan.getQualifiedName());
+                    var links = segment.getChainingFeature();
+                    var network = links.isEmpty() ? segment : links.getLast();
+                    if (!(vlan.getOwningType() instanceof PartUsage bridge))
+                        throw new IllegalArgumentException("Expected a bridge owning " + vlan.getQualifiedName());
+                    var port = feature(bridge, "bridgePort");
+                    var upstream = values(port, new HashSet<>());
+                    if (!(port instanceof PartUsage ref) || !ref.isReference() || upstream == null || upstream.size() != 1
+                        || !(upstream.getFirst() instanceof PartUsage bond) || bond.getOwningType() != bridge.getOwningType())
+                        throw new IllegalArgumentException("Expected a bond on this host for " + vlan.getQualifiedName());
+                    var row = new TreeMap<String,Object>();
+                    row.put("bond", bond.getDeclaredShortName());
+                    row.put("explicitUnitMultiplicity", exactlyOne(vlan) && exactlyOne(target) && exactlyOne(network));
+                    row.put("bridge", vlan.getOwningType().getDeclaredName());
+                    row.put("name", vlan.getDeclaredName());
+                    row.put("network", network.getDeclaredShortName());
+                    row.put("tag", scalar(feature(network, "referenceVlan")).get("values"));
+                    if (hostVlans.putIfAbsent(vlan.getDeclaredShortName(), row) != null)
+                        throw new IllegalArgumentException("Multiple networks bound to " + vlan.getQualifiedName());
+                }
             }
         });
+        if (networkRole != null) result.put("hostVlans", hostVlans);
         if (!owners.isEmpty()) result.put("ownedParts", parts);
         if (ruleType != null) result.put("protectedGroups", groups);
         result.put("allocations", allocations);

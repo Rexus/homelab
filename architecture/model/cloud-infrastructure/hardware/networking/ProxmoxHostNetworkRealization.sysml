@@ -6,6 +6,7 @@ package ProxmoxHostNetworkRealization {
     private import PlatformLogicalArchitecture::PhysicalAttachment;
     private import PlatformNetworkArchitecture::NetworkSegment;
     private import PlatformProductArchitecture::SdnGuestAccess;
+    private import FoundationNetworkCommissioning::IndependentGatewayControl;
 
     port def HostLayerTwoLink;
     part def SwitchPortChoice {
@@ -16,34 +17,80 @@ package ProxmoxHostNetworkRealization {
             native or drop policy and MTU at both ends. Ordinary LACP terminates on one logical
             switch. A split pair needs supported and verified multi-chassis aggregation. */
     }
-    part def PhysicalNicAttachments {
-        port cable : PhysicalAttachment;
-        port hostLink : HostLayerTwoLink;
-        attribute hostInterfaceNames[0..*] : String;
-        doc /* Role for selected physical NICs on one eligible Proxmox host. Each actual
-            port and cable must be identified before accepting the host. A bond alone does not
-            establish independent switches, host links or failover. */
+    part def LinkSettings {
+        attribute autoStart : Boolean;
+        attribute mtu : Integer;
+        attribute description[0..1] : String;
+    }
+    port def LinuxLink specializes HostLayerTwoLink {
+        ref part configuration : LinkSettings;
+        doc /* Each end exposes its owner's existing settings. The connection
+            carries traffic and does not transfer configuration to the peer. */
+    }
+    part def BondSettings specializes LinkSettings {
+        attribute bondingMode : String;
+        attribute transmitHashPolicy[0..1] : String;
+        attribute primaryInterface[0..1] : String;
+        doc /* Select mode with the upstream switch. Qualify the hash policy or primary
+            only when applicable to that mode. Member identity belongs to the NIC role. */
+    }
+    part def BridgeSettings specializes LinkSettings {
+        attribute vlanAware : Boolean = true;
+        attribute allowedTags[0..*] : Integer;
+        doc /* Read back the permitted tags including every selected host VLAN and
+            guest VNet. An unspecified list gives no permission to carry traffic. */
+    }
+    part def BondMember {
+        ref part nic : PlatformLogicalArchitecture::HostNetworkInterface;
+        ref port cable : PhysicalAttachment = nic.attachment;
+        attribute alternativeNames[0..*] : String;
+        part settings : LinkSettings;
+        doc /* Membership of one existing hardware port in this host configuration.
+            Resolve each member to its own port and cable on the eligible physical server.
+            A bond alone does not establish independent switches, links or failover. */
     }
     part def LinuxBond {
-        port uplink : HostLayerTwoLink;
-        port bridgeSide : HostLayerTwoLink;
-        attribute mtu : Integer;
-        attribute bondingMode[0..1] : String;
+        attribute memberCount : Integer;
+        part settings : BondSettings;
+        part members[memberCount] : BondMember {
+            part :>> settings { attribute :>> mtu = LinuxBond::settings.mtu; }
+        }
+        port bridgeSide : LinuxLink {
+            ref part :>> configuration = LinuxBond::settings;
+        }
+        assert constraint { memberCount >= 1 }
+    }
+    part def HostVlan {
+        ref part network : NetworkSegment;
+        attribute tag[0..1] : Integer = network.referenceVlan;
+        attribute ipv4Cidr[0..1] : String;
+        attribute ipv6Cidr[0..1] : String;
+        part settings : LinkSettings;
+        doc /* The owning bridge is the raw device. Name each selected Linux VLAN
+            <bridge>.<tag> using the referenced segment's tag. The site assigns
+            the host address. Only ManagementVlan adds a default gateway. */
+    }
+    part def ManagementVlan specializes HostVlan {
+        ref part defaultGateway : IndependentGatewayControl;
+        doc /* Sole host default route in the tagged switched profile. Verify the
+            next hop on this management subnet and the DNS endpoint separately. */
     }
     part def VlanAwareBridge {
-        port uplink : HostLayerTwoLink;
-        attribute mtu : Integer;
-        attribute vlanAware : Boolean = true;
-        doc /* A Linux bridge carries only selected VLANs. Membership is independent
-            of deployment tier and does not grant routing or firewall permission. */
+        port uplink : LinuxLink {
+            ref part :>> configuration = VlanAwareBridge::settings;
+        }
+        part settings : BridgeSettings;
+        part hostVlans[0..*] : HostVlan {
+            part :>> settings { attribute :>> mtu default VlanAwareBridge::settings.mtu; }
+        }
+        doc /* The bridge carries the selected tags. Guest VNets use the bridge
+            without creating a host IP interface per guest network. */
     }
-    part def SecondaryQuorumPath {
-        ref part quorumPurpose : NetworkSegment;
-        attribute selectedVlan[0..1] : Integer;
-        attribute referenceMtu : Integer;
-        doc /* Optional separate Corosync link, distinct from the first host interface selection.
-            Site chooses its VLAN or a dedicated physical path. 1500 is the conventional
-            starting MTU for this reference even when the underlying storage bridge uses 9000. */
+    part def BondedBridge specializes VlanAwareBridge {
+        ref part bridgePort : LinuxBond;
+        part :>> settings { attribute :>> mtu = bridgePort.bridgeSide.configuration.mtu; }
+        doc /* The selected Linux bond already exists when the operator adds it as
+            a bridge port. The bridge references that bond and owns its host VLANs. */
     }
     part def MigrationPathSelection {
         attribute selectedNetwork[0..1] : String;
@@ -154,49 +201,79 @@ package ProxmoxHostNetworkRealization {
     }
 
     part def <'HL-UNDERLAY-SWITCHED-DUAL-TYPE'> SwitchedDualHostPaths specializes HostStorageFabric {
-        doc /* Manual optional switched Proxmox host reference, per eligible host. The site
+        doc /* Switched Proxmox cluster configuration on every participating host. The site
             may reuse one logical switch or independent reviewed switch roles. The two paths
             identify separate transport purposes and do not establish physical independence. */
+        attribute standardMtu : Integer = 1500;
+        attribute storageMtu : Integer = 9000;
         ref part <'HL-UNDERLAY-MANAGED-SWITCH'> 'Managed switching equipment' : NetworkEquipment =
             HomelabLogicalArchitecture::context.homelab.Hardware.'Network equipment';
         ref part 'Eligible server equipment' : PlatformLogicalArchitecture::ServerEquipmentGroup =
             HomelabLogicalArchitecture::context.homelab.Hardware.'Physical servers';
-        part <'HL-UNDERLAY-FABRIC-PORT-CHOICE'> 'Fabric switch port choice' : SwitchPortChoice {
-            port cable : PhysicalAttachment :>> SwitchPortChoice::cable;
-        }
-        part <'HL-UNDERLAY-STORAGE-PORT-CHOICE'> 'Storage switch port choice' : SwitchPortChoice {
-            port cable : PhysicalAttachment :>> SwitchPortChoice::cable;
-        }
-        part <'HL-UNDERLAY-FABRIC-NICS'> 'Fabric NIC attachments' : PhysicalNicAttachments {
-            port cable : PhysicalAttachment :>> PhysicalNicAttachments::cable;
-            port hostLink : HostLayerTwoLink :>> PhysicalNicAttachments::hostLink;
-        }
-        part <'HL-UNDERLAY-STORAGE-NICS'> 'Storage NIC attachments' : PhysicalNicAttachments {
-            port cable : PhysicalAttachment :>> PhysicalNicAttachments::cable;
-            port hostLink : HostLayerTwoLink :>> PhysicalNicAttachments::hostLink;
-        }
+        part fabricPort : SwitchPortChoice;
+        part storagePort : SwitchPortChoice;
         part <'HL-UNDERLAY-BOND0'> bond0 : LinuxBond {
-            port uplink : HostLayerTwoLink :>> LinuxBond::uplink;
-            port bridgeSide : HostLayerTwoLink :>> LinuxBond::bridgeSide;
-            attribute :>> mtu = 1500;
-        }
-        part <'HL-UNDERLAY-BRIDGE0'> vmbr0 : VlanAwareBridge :>> HostPathTopology::fabricBridge {
-            port uplink : HostLayerTwoLink :>> VlanAwareBridge::uplink;
-            attribute :>> mtu = 1500;
+            ref part <'HL-UNDERLAY-FABRIC-PORT-CHOICE'> 'Fabric switch port choice' : SwitchPortChoice = fabricPort {
+                port cable : PhysicalAttachment :>> SwitchPortChoice::cable;
+            }
+            part <'HL-UNDERLAY-FABRIC-NICS'> 'Fabric interfaces'[memberCount] : BondMember :>> LinuxBond::members {
+                ref port cable : PhysicalAttachment :>> BondMember::cable;
+            }
+            part <'HL-UNDERLAY-BOND0-SETTINGS'> 'Fabric bond settings' : BondSettings :>> LinuxBond::settings {
+                attribute :>> mtu = standardMtu;
+            }
+            port bridgeSide : LinuxLink :>> LinuxBond::bridgeSide;
+            connection <'HL-UNDERLAY-FABRIC-CABLE'> 'Fabric cables'
+                connect 'Fabric switch port choice'.cable to 'Fabric interfaces'.cable;
         }
         part <'HL-UNDERLAY-BOND1'> bond1 : LinuxBond {
-            port uplink : HostLayerTwoLink :>> LinuxBond::uplink;
-            port bridgeSide : HostLayerTwoLink :>> LinuxBond::bridgeSide;
-            attribute :>> mtu = 9000;
+            ref part <'HL-UNDERLAY-STORAGE-PORT-CHOICE'> 'Storage switch port choice' : SwitchPortChoice = storagePort {
+                port cable : PhysicalAttachment :>> SwitchPortChoice::cable;
+            }
+            part <'HL-UNDERLAY-STORAGE-NICS'> 'Storage interfaces'[memberCount] : BondMember :>> LinuxBond::members {
+                ref port cable : PhysicalAttachment :>> BondMember::cable;
+            }
+            part <'HL-UNDERLAY-BOND1-SETTINGS'> 'Storage bond settings' : BondSettings :>> LinuxBond::settings {
+                attribute :>> mtu = storageMtu;
+            }
+            port bridgeSide : LinuxLink :>> LinuxBond::bridgeSide;
+            connection <'HL-UNDERLAY-STORAGE-CABLE'> 'Storage cables'
+                connect 'Storage switch port choice'.cable to 'Storage interfaces'.cable;
         }
-        part <'HL-UNDERLAY-BRIDGE1'> vmbr1 : VlanAwareBridge {
-            port uplink : HostLayerTwoLink :>> VlanAwareBridge::uplink;
-            attribute :>> mtu = 9000;
-            doc /* Reference switched storage trunk, with selected Ceph VLANs and the standby
-                Corosync path if configured. Jumbo frames require end-to-end qualification. */
+        part <'HL-UNDERLAY-BRIDGE0'> vmbr0 : BondedBridge :>> HostPathTopology::fabricBridge {
+            port uplink : LinuxLink :>> VlanAwareBridge::uplink;
+            ref part :>> bridgePort = bond0;
+            ref part <'HL-UNDERLAY-GATEWAY'> 'Gateway · DHCP and DNS' : IndependentGatewayControl =
+                FoundationNetworkCommissioning::'Foundation network commissioning'.'Gateway and independent controller';
+            ref part <'HL-UNDERLAY-HOST-MANAGEMENT'> 'Host management · UI, API, SSH' : NetworkSegment =
+                PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Host management';
+            ref part <'HL-UNDERLAY-COROSYNC-PRIMARY'> 'Corosync 1'[1] : NetworkSegment =
+                PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Cluster quorum';
+            part <'HL-UNDERLAY-BRIDGE0-SETTINGS'> 'Fabric bridge settings' : BridgeSettings :>> BondedBridge::settings;
+            part <'HL-UNDERLAY-MGMT-VLAN'> 'vmbr0.10' : ManagementVlan subsets hostVlans;
+            part <'HL-UNDERLAY-QUORUM-VLAN'> 'vmbr0.20'[1] : HostVlan subsets hostVlans;
+            binding <'HL-UNDERLAY-MGMT-BRIDGE'> 'Management' bind 'vmbr0.10'.network = 'Host management · UI, API, SSH';
+            binding <'HL-UNDERLAY-HOST-GATEWAY'> 'Host default route'
+                bind 'vmbr0.10'.defaultGateway = 'Gateway · DHCP and DNS';
+            binding <'HL-UNDERLAY-COROSYNC1-BRIDGE'> 'Primary quorum' bind 'vmbr0.20'.network = 'Corosync 1';
         }
-        ref part <'HL-UNDERLAY-HOST-MANAGEMENT'> 'Host management · UI, API, SSH' : NetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Host management';
+        part <'HL-UNDERLAY-BRIDGE1'> vmbr1 : BondedBridge {
+            port uplink : LinuxLink :>> VlanAwareBridge::uplink;
+            ref part :>> bridgePort = bond1;
+            ref part <'HL-UNDERLAY-STANDBY-NETWORK'> 'Corosync 2'[1] : NetworkSegment =
+                PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Cluster quorum 2';
+            ref part <'HL-UNDERLAY-CEPH-PUBLIC'> ceph_public : NetworkSegment = storageClients;
+            ref part <'HL-UNDERLAY-CEPH-CLUSTER'> ceph_cluster : NetworkSegment = storageReplication;
+            part <'HL-UNDERLAY-BRIDGE1-SETTINGS'> 'Storage bridge settings' : BridgeSettings :>> BondedBridge::settings;
+            part <'HL-UNDERLAY-COROSYNC-SECONDARY'> 'vmbr1.23'[1] : HostVlan subsets hostVlans {
+                part :>> settings { attribute :>> mtu = standardMtu; }
+            }
+            part <'HL-UNDERLAY-CEPH-PUBLIC-VLAN'> 'vmbr1.21' : HostVlan subsets hostVlans;
+            part <'HL-UNDERLAY-CEPH-CLUSTER-VLAN'> 'vmbr1.22' : HostVlan subsets hostVlans;
+            binding <'HL-UNDERLAY-COROSYNC2-BRIDGE'> 'Secondary quorum' bind 'vmbr1.23'.network = 'Corosync 2';
+            binding <'HL-UNDERLAY-CEPH-PUBLIC-BRIDGE'> 'Ceph clients' bind 'vmbr1.21'.network = ceph_public;
+            binding <'HL-UNDERLAY-CEPH-CLUSTER-BRIDGE'> 'OSD replication' bind 'vmbr1.22'.network = ceph_cluster;
+        }
         ref part <'HL-UNDERLAY-GUEST-TRUNK'> 'Guest VLAN trunk' : SdnGuestAccess =
             PlatformProductArchitecture::virtualization.'Guest attachment' {
             doc /* The operator prepares vmbr0 for the VLAN-backed SDN zones and vmbr1 for
@@ -209,55 +286,79 @@ package ProxmoxHostNetworkRealization {
             PlatformNetworkArchitecture::'Platform network plan'.'Edge / DMZ'.'External edge',
             PlatformNetworkArchitecture::'Platform network plan'.'Control'.'Cryptographic services'
         );
-        ref part <'HL-UNDERLAY-COROSYNC-PRIMARY'> 'Corosync 1' : NetworkSegment =
-            PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Cluster quorum';
-        part <'HL-UNDERLAY-COROSYNC-SECONDARY'> 'Corosync 2'[0..1] : SecondaryQuorumPath {
-            ref part :>> quorumPurpose = PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Cluster quorum';
-            attribute :>> referenceMtu = 1500;
-        }
-        ref part <'HL-UNDERLAY-CEPH-PUBLIC'> ceph_public : NetworkSegment :>> HostStorageFabric::storageClients;
-        ref part <'HL-UNDERLAY-CEPH-CLUSTER'> ceph_cluster : NetworkSegment :>> HostStorageFabric::storageReplication;
         part <'HL-UNDERLAY-MIGRATION'> 'Migration · site path selection' : MigrationPathSelection;
 
         dependency <'HL-UNDERLAY-SWITCH-FABRIC'> 'Site-selected fabric port'
-            from 'Fabric switch port choice' to 'Managed switching equipment';
+            from bond0::'Fabric switch port choice' to 'Managed switching equipment';
         dependency <'HL-UNDERLAY-SWITCH-STORAGE'> 'Site-selected storage port'
-            from 'Storage switch port choice' to 'Managed switching equipment';
-        connection <'HL-UNDERLAY-FABRIC-CABLE'> 'Fabric cables'
-            connect 'Fabric switch port choice'.cable to 'Fabric NIC attachments'.cable;
-        connection <'HL-UNDERLAY-STORAGE-CABLE'> 'Storage cables'
-            connect 'Storage switch port choice'.cable to 'Storage NIC attachments'.cable;
-        connection <'HL-UNDERLAY-NIC-BOND0'> 'Fabric bond members'
-            connect 'Fabric NIC attachments'.hostLink to bond0.uplink;
-        connection <'HL-UNDERLAY-NIC-BOND1'> 'Storage bond members'
-            connect 'Storage NIC attachments'.hostLink to bond1.uplink;
-        connection <'HL-UNDERLAY-BOND0-BRIDGE'> 'Fabric bridge port' connect bond0.bridgeSide to vmbr0.uplink;
-        connection <'HL-UNDERLAY-BOND1-BRIDGE'> 'Storage bridge port' connect bond1.bridgeSide to vmbr1.uplink;
+            from bond1::'Storage switch port choice' to 'Managed switching equipment';
+        connection <'HL-UNDERLAY-BOND0-BRIDGE'> 'Fabric port' connect bond0.bridgeSide to vmbr0.uplink;
+        connection <'HL-UNDERLAY-BOND1-BRIDGE'> 'Storage port' connect bond1.bridgeSide to vmbr1.uplink;
         dependency <'HL-UNDERLAY-PHYSICAL-FABRIC-NICS'> 'Selected host fabric adapters'
-            from 'Fabric NIC attachments' to 'Eligible server equipment';
+            from bond0::'Fabric interfaces' to 'Eligible server equipment';
         dependency <'HL-UNDERLAY-PHYSICAL-STORAGE-NICS'> 'Selected host storage adapters'
-            from 'Storage NIC attachments' to 'Eligible server equipment';
-        dependency <'HL-UNDERLAY-MGMT-BRIDGE'> 'Fabric management attachment'
-            from 'Host management · UI, API, SSH' to vmbr0;
-        dependency <'HL-UNDERLAY-GUEST-BRIDGE'> 'Prepared guest uplink' from 'Guest VLAN trunk' to vmbr0;
-        dependency <'HL-UNDERLAY-COROSYNC1-BRIDGE'> 'Fabric link when no dedicated NIC'
-            from 'Corosync 1' to vmbr0;
-        dependency <'HL-UNDERLAY-COROSYNC2-BRIDGE'> 'Optional standby when attached here'
-            from 'Corosync 2' to vmbr1;
-        dependency <'HL-UNDERLAY-CEPH-PUBLIC-BRIDGE'> 'Storage client transport' from ceph_public to vmbr1;
-        dependency <'HL-UNDERLAY-CEPH-CLUSTER-BRIDGE'> 'OSD replication transport' from ceph_cluster to vmbr1;
-        doc Qualification /* Prefer dedicated physical Corosync interfaces where available.
-            Keep the quorum, storage, and migration paths qualified for interference and failure.
-            Only the selected storage nets belong to the host storage bridge, outside guest SDN.
-            Neither port choice binds an installed switch or cabled NIC identity. */
+            from bond1::'Storage interfaces' to 'Eligible server equipment';
+        dependency <'HL-UNDERLAY-GUEST-BRIDGE'> 'Guest uplink' from 'Guest VLAN trunk' to vmbr0;
+        dependency <'HL-UNDERLAY-GUEST-SERVICES'> 'Per guest network'
+            from 'Guest VLAN trunk' to vmbr0::'Gateway · DHCP and DNS';
+        doc Commissioning /* Select the switch ports and identify distinct member NICs,
+            configure each bond, add that bond as the bridge port, then add the host VLANs.
+            Only management selects a host default gateway. The commissioned gateway answers
+            DNS and serves DHCP on enabled client networks. Guest requests cross the fabric
+            on their own VLAN. No Proxmox relay or guest route via host management is implied. */
+        doc Qualification /* Both Corosync links are configured. Losing either whole bond
+            leaves the other path to the same peers. Verify disjoint NIC sets and qualify
+            the second link under Ceph load. Shared switching can still affect both paths.
+            Neither Corosync nor Ceph belongs to guest SDN. */
     }
 
-    variation part <'HL-UNDERLAY-PROFILES'> underlayProfile[0..1] : HostPathTopology {
-        variant part initialGuestTrunk : InitialGuestTrunk;
-        variant part switchedDualFabric : SwitchedDualHostPaths;
-        variant part directMeshStorage : DirectMeshStorageTopology;
-        doc /* Profiles describe available Foundation designs. No commissioned profile is selected. */
+    constraint def <'HL-SWITCHED-LINK-SETTINGS'> SwitchedLinkMatches {
+        in selectedMembers : Integer;
+        in actualMembers : Integer;
+        in linkMtu : Integer;
+        in memberMtu : Integer;
+        in bondMtu : Integer;
+        in bridgeMtu : Integer;
+        in selectedVlanMtu : Integer;
+        in actualVlanMtu : Integer;
+        in management : Boolean;
+        in setsHostDefault : Boolean;
+        selectedMembers >= 1 and actualMembers == selectedMembers and
+            memberMtu == linkMtu and bondMtu == linkMtu and bridgeMtu == linkMtu and
+            selectedVlanMtu > 0 and selectedVlanMtu <= linkMtu and actualVlanMtu == selectedVlanMtu and
+            management == setsHostDefault
     }
+    constraint def <'HL-COROSYNC-BOND-SURVIVAL'> CorosyncBondRedundancy {
+        in attribute independentBonds : Integer;
+        in attribute bothLinksConfigured : Boolean;
+        in attribute quorumWithoutFabricBond : Boolean;
+        in attribute quorumWithoutStorageBond : Boolean;
+        bothLinksConfigured and HomelabRecoveryRequirements::CanLoseOneUnit(
+            independentBonds, 1, quorumWithoutFabricBond and quorumWithoutStorageBond)
+    }
+    verification def <'HL-VC-SWITCHED-HOST'> assessSwitchedHost {
+        subject hostPaths : SwitchedDualHostPaths;
+        objective { verify PlatformRequirements::redundantCorosync; }
+        doc Method /* Follow each switch port to the recorded member, bond, bridge and VLAN.
+            Compare member counts, mode, startup, tag admission, MTU and effective interfaces
+            with the site record. Apply SwitchedLinkMatches per member and host VLAN using
+            the selected bond count, path MTU and per-VLAN target. Check the full set of routes.
+            Confirm both configured Corosync links on every member with distinct tags,
+            non-overlapping subnets, disjoint bond members and standard MTU on both.
+            Reject a reused NIC, wrong bridge port, missing tag, second default route or a
+            default route on a transport interface. Check each enabled address family.
+            Verify the actual resolver, and DHCP offers where enabled, from each applicable
+            network. Check static guest settings separately. Retain console access and the
+            last working configuration for recovery. See docs/deployment/foundation/proxmox/network.md. */
+        doc BondLoss /* Under an approved SLA restoration plan in an authorized isolated
+            cluster, qualify each bond loss separately on each host. Without bond0 verify
+            peer traffic on bond1. Without bond1 verify it on bond0. Require unchanged
+            membership and quorum in each case. Restore and requalify both paths before
+            the next case. Record service and protection times separately. This covers
+            Corosync transport only. Reassess storage and management independently. */
+    }
+    dependency <'HL-VC-SWITCHED-LINK'> from assessSwitchedHost to SwitchedLinkMatches;
+    dependency <'HL-VC-QUORUM-BONDS'> from assessSwitchedHost to CorosyncBondRedundancy;
     verification def <'HL-VC-DIRECT-CEPH-FABRIC'> assessDirectCephFabric {
         subject storageFabric : DirectMeshStorageTopology;
         objective { doc /* Qualify independently the selected direct storage transport and
@@ -275,6 +376,13 @@ package ProxmoxHostNetworkRealization {
     }
     dependency <'HL-DIRECT-CEPH-FABRIC-QUALIFICATION'> 'Qualifies the optional storage topology'
         from assessDirectCephFabric to DirectMeshStorageTopology;
+
+    variation part <'HL-UNDERLAY-PROFILES'> underlayProfile[0..1] : HostPathTopology {
+        variant part initialGuestTrunk : InitialGuestTrunk;
+        variant part switchedDualFabric : SwitchedDualHostPaths;
+        variant part directMeshStorage : DirectMeshStorageTopology;
+        doc /* Profiles describe available Foundation designs. No commissioned profile is selected. */
+    }
 
     dependency <'HL-UNDERLAY-FOUNDATION'> 'Reference wiring of prepared guest attachment'
         from PlatformProductArchitecture::virtualization::'Guest attachment' to underlayProfile;

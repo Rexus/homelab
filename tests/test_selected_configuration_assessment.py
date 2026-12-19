@@ -315,7 +315,7 @@ class SelectedConfigurationAssessment(unittest.TestCase):
             assess_containment(parts, views, {**placement, "vmDiskBacking": {
                 **placement["vmDiskBacking"], "datastoreId": "wrong-store"}})
         self.assertEqual(observed["status"], "passed")
-        self.assertEqual((observed["networks"], observed["vnets"]), (17, 10))
+        self.assertEqual((observed["networks"], observed["vnets"]), (18, 10))
         product = placement["productCephHosts"]
         self.assertEqual(list(product), ["pve01", "pve02", "pve03", "pve04"])
         self.assertEqual([x["managerEnabled"] for x in product.values()], [True, True, False, False])
@@ -380,6 +380,70 @@ class SelectedConfigurationAssessment(unittest.TestCase):
         self.assertEqual(changed["status"], "passed")
         with self.assertRaisesRegex(RuntimeError, "Expected native composite part HL-CACHE-SQUID"):
             assess_containment(changed["ownedParts"], views, changed["placementConsistency"])
+
+    def test_host_vlan_name_follows_the_bound_segment_and_parent(self):
+        models = self.project("host-vlan")
+        plan = models / "cloud-infrastructure/shared-platform/networking/PlatformNetworkArchitecture.sysml"
+        host = models / VIEW_INPUTS["proxmox-dual-network-underlay"][0].relative_to(MODEL_ROOT)
+        self.replace_one(plan, "referenceVlan = 21;", "referenceVlan = 24;")
+        stale = self.assess(models, "stale-vlan", part_owners=PART_OWNERS)
+        self.assertEqual(stale["status"], "failed")
+        report = json.loads((self.evidence / "stale-vlan.json").read_bytes())
+        self.assertIn("HL-UNDERLAY-CEPH-PUBLIC-VLAN must be named vmbr1.24", report["error"])
+
+        # Rename the usage and its binding in the isolated model, leaving the other bridge untouched.
+        host.write_text(host.read_text().replace("'vmbr1.21'", "'vmbr1.24'"))
+        changed = self.assess(models, "aligned-vlan", part_owners=PART_OWNERS)
+        self.assertEqual(changed["status"], "passed")
+        names = {row["name"] for row in changed["switchedHostVlans"].values()}
+        self.assertEqual(names, {"vmbr0.10", "vmbr0.20", "vmbr1.23", "vmbr1.24", "vmbr1.22"})
+
+    def test_corosync_rejects_an_optional_link_or_shared_bond(self):
+        source = VIEW_INPUTS["proxmox-dual-network-underlay"][0].relative_to(MODEL_ROOT)
+        for case, before, after, reason in (
+            ("optional-link", "'vmbr1.23'[1]", "'vmbr1.23'[0..1]", "must be required [1]"),
+            ("same-bond", "bridgePort = bond1;", "bridgePort = bond0;", "distinct bridges"),
+        ):
+            with self.subTest(case=case):
+                models = self.project(case)
+                self.replace_one(models / source, before, after)
+                result = self.assess(models, case, part_owners=PART_OWNERS)
+                self.assertEqual(result["status"], "failed")
+                report = json.loads((self.evidence / (case + ".json")).read_bytes())
+                self.assertIn(reason, report["error"])
+
+    def test_switched_interfaces_resolve_shared_features(self):
+        package = "ProxmoxHostNetworkRealization::"
+        scope = package + "SwitchedDualHostPaths::"
+        queries, expected = {}, {}
+
+        def shared(owner, field, definition):
+            key = owner + "::" + field
+            queries[key] = {"owner": scope + owner, "feature": field}
+            expected[key] = package + definition + "::" + field
+
+        for i, members in enumerate(("Fabric interfaces", "Storage interfaces")):
+            bond, bridge = f"bond{i}", f"vmbr{i}"
+            queries[bond] = {"owner": scope + bond, "feature": members}
+            shared(f"{bond}::'{members}'", "nic", "BondMember")
+            shared(f"{bond}::'{members}'", "settings", "LinuxBond::members")
+            shared(bond + "::bridgeSide", "configuration", "LinuxBond::bridgeSide")
+            shared(bridge + "::uplink", "configuration", "VlanAwareBridge::uplink")
+        for vlan in ("vmbr0.10", "vmbr0.20", "vmbr1.21", "vmbr1.22", "vmbr1.23"):
+            owner = f"{vlan.split('.')[0]}::'{vlan}'"
+            shared(owner, "tag", "HostVlan")
+            shared(owner, "network", "HostVlan")
+            # Only Corosync 2 overrides the storage bridge MTU.
+            settings = "SwitchedDualHostPaths::" + owner if vlan == "vmbr1.23" else "VlanAwareBridge::hostVlans"
+            shared(owner, "settings", settings)
+        shared("vmbr0::'vmbr0.10'", "defaultGateway", "ManagementVlan")
+        summary = self.assess(self.project("host-links"), "host-links", multiplicity_queries=queries)
+        self.assertEqual(summary["status"], "passed")
+        resolved = summary["declaredMultiplicityBindings"]
+        for key, name in expected.items():
+            self.assertEqual(resolved[key]["feature"]["name"], name, key)
+        for bond in ("bond0", "bond1"):
+            self.assertEqual(resolved[bond]["upperBoundReferences"], [package + "LinuxBond::memberCount"])
 
     def test_10_shared_guest_change_reaches_both_keys_and_refuses_local_copies(self):
         models = self.project("shared-cache-guest")

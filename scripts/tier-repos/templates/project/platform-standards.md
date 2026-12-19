@@ -74,8 +74,7 @@ Service labels identify interfaces; numbered VM names identify individual machin
 ## Networks and VLANs
 
 Manually prepare `vmbr0` for fabric and `vmbr1` for storage. Use the VNet ID as each guest NIC’s `bridge` without a VLAN tag.
-VNet IDs use 2–8 lowercase letters or digits, starting with a letter, with no hyphens or underscores.
-Keep the readable network alias separate from the VNet ID and VM names.
+Keep network aliases distinct from VM names and VNet IDs. VNet IDs start with a letter and use 2–8 lowercase letters or digits, with no hyphens or underscores.
 
 ### Zone mapping
 
@@ -120,9 +119,10 @@ Keep the readable network alias separate from the VNet ID and VM names.
 | --- | --- | --- | --- | --- | --- |
 | `10` | — | Host management | `10.10.10.0/24` | `10.10.10.1` | Host UI, API and SSH outside guest SDN. |
 | Set locally | — | Out-of-band management | Set locally | Set locally or none | BMC/IPMI. |
-| `20` | — | Cluster quorum | Set locally | None | Corosync. |
+| `20` | — | Cluster quorum | Set locally | None | Every switched member requires Corosync 1 on `bond0` via `vmbr0.20`, MTU 1500. |
 | `21` | — | Storage clients | Set locally | None | Ceph client transport. |
 | `22` | — | Storage replication | Set locally | None | Ceph replication. |
+| `23` | — | Cluster quorum 2 | Set locally, separate from VLAN 20 | None | Every switched member requires Corosync 2 on `bond1` via `vmbr1.23`, MTU 1500. |
 
 ### Offline custody
 

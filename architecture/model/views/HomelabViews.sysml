@@ -845,13 +845,16 @@ package HomelabViews {
 
 
     viewpoint def <'HL-VP-PROXMOX-HOST-UNDERLAY'> ProxmoxHostUnderlayViewpoint {
-        doc /* How do site-selected switch attachments, physical NICs, bonds and bridges carry
-            management, guest networks, Corosync and Ceph on the optional dual-fabric reference? */
+        doc /* Which interfaces and settings belong to each bond, which bond feeds each bridge,
+            and which host VLAN owns the default route? Trace the two Corosync paths to
+            distinct bonds. Follow guest DHCP and DNS separately. */
     }
     viewpoint proxmoxHostUnderlayViewpoint : ProxmoxHostUnderlayViewpoint;
     view <'HL-VIEW-PROXMOX-HOST-UNDERLAY'> proxmoxHostUnderlay {
         satisfy proxmoxHostUnderlayViewpoint;
         expose ProxmoxHostNetworkRealization::SwitchedDualHostPaths;
+        expose PlatformRequirements::redundantCorosync;
+        expose ProxmoxHostNetworkRealization::assessSwitchedHost;
     }
 
     viewpoint def <'HL-VP-VAULT-PERSISTENCE-AND-PLACEMENT'> VaultPersistenceAndPlacementViewpoint {

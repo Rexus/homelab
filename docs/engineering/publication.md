@@ -175,7 +175,7 @@ native view filters.
 | `keycloak-files-recovery` | `HL-VIEW-KEYCLOAK-FILES-RECOVERY` | [Control \| Keycloak database file recovery](../../architecture/generated/control-services/KeycloakFilesRecovery.svg) | How is one selected Keycloak set restored, checked and handed over through an isolated target? |
 | `netbox-paired-recovery` | `HL-VIEW-NETBOX-PAIRED-RECOVERY` | [Control \| NetBox database and media recovery](../../architecture/generated/control-services/NetBoxPairedRecovery.svg) | Which separately retained NetBox recovery points are selected and checked together before application cutover? |
 | `infrastructure-issuer-obligations` | `HL-VIEW-INFRASTRUCTURE-ISSUER-OBLIGATIONS` | [Infrastructure issuer roles and obligations](../../architecture/generated/trust/HomelabIssuerObligations.svg) | How does OpenXPKI realize the issuing authority and where does acceptance depend on separate signing and protected logging? |
-| `proxmox-dual-network-underlay` | `HL-VIEW-PROXMOX-HOST-UNDERLAY` | [Proxmox switched host networking](../../architecture/generated/platform/networking/ProxmoxSwitchedHostNetworking.svg) | How do switch ports, physical NICs, bonds and bridges carry management, guest, quorum and Ceph traffic in the dual-fabric reference? |
+| `proxmox-dual-network-underlay` | `HL-VIEW-PROXMOX-HOST-UNDERLAY` | [Proxmox switched host networking](../../architecture/generated/platform/networking/ProxmoxSwitchedHostNetworking.svg) | How do member NICs, bonds and bridges carry two separate Corosync paths, and which host VLAN owns the default route? |
 | `proxmox-direct-ceph-fabric` | `HL-VIEW-DIRECT-CEPH-FABRIC` | [Shared Platform \| Optional direct Ceph storage fabric](../../architecture/generated/platform/networking/ProxmoxDirectCephFabric.svg) | Which peer NICs and cables form the direct storage mesh, and which two Ceph paths require separate qualification? |
 | `vault-persistence-and-placement` | `HL-VIEW-VAULT-PERSISTENCE-AND-PLACEMENT` | [Vault claims, CSI and proposed physical placement](../../architecture/generated/control-services/VaultPersistenceAndPlacement.svg) | How do Vault's separate claims use the selected block class, and how would the proposed Raft backing reach physical hosts? |
 | `vault-audit-delivery-and-acceptance` | `HL-VIEW-VAULT-AUDIT-DELIVERY-AND-ACCEPTANCE` | [Vault audit delivery and independent acceptance](../../architecture/generated/control-services/VaultAuditDeliveryAndAcceptance.svg) | Which audit evidence is retained locally or forwarded, and what must an audit-required Vault write wait for before success? |
@@ -394,8 +394,21 @@ with 26 synthetic cases for topology, planned drains, loss budgets, reserved cap
 quorum and admission. Its expected result is `67108863` with all 26 bits set.
 The [site workload check](workload-capacity.md)
 requires the complete inventory and planned resources separately.
-`hardwareInventoryAssessment` checks [six per-host cases](../../tests/fixtures/HardwareInventoryProbe.sysml)
-for physical core counts and usable memory. The native tests use synthetic values.
+`hardwareInventoryAssessment` checks [23 synthetic cases](../../tests/fixtures/HardwareInventoryProbe.sysml).
+Six cover physical cores and usable memory. Twelve cover bond member counts, MTU along
+the switched path and the management default route. Five cover Corosync redundancy,
+including an incomplete pair, a common bond and loss of quorum in either direction.
+The separate containment check
+compares both bonds, both bridges and their displayed children with the native owners.
+For each named host VLAN, `configurationAssessment.switchedHostVlans` records the
+owning bridge, selected bond, device name, bound network ID and tag from the selected segment.
+Publication rejects a missing or misbound reference or a name that disagrees with
+`<bridge>.<tag>`. Both Corosync paths require explicit unit multiplicity on the
+interface, network reference and segment. The two paths must use distinct bonds.
+The [native regression](../../tests/test_selected_configuration_assessment.py)
+rejects an optional second link and a shared bond in isolated copies. It also
+changes the Ceph client tag from 21 to 24 and requires the stale `vmbr1.21`
+to fail and the updated `vmbr1.24` binding to pass.
 `storageQualificationAssessment` checks [27 native cases](../../tests/fixtures/StorageQualificationProbe.sysml)
 for allocations, replica I/O, manager survival and rebuild space at the required
 milestone. Compare the selected pair with three manager hosts. The four-, five- and

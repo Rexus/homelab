@@ -147,15 +147,25 @@
         {
           "element": "HL-NET-BMC",
           "x": 963,
-          "y": 203,
+          "y": 188,
           "width": 246,
           "height": 78,
           "parent": "HL-NET-ZONE-FABRIC"
         },
         {
           "element": "HL-NET-COROSYNC",
+          "labels": [{"text": "Corosync 1 · VLAN 20", "x": 13, "y": 68, "size": 14}],
           "x": 963,
-          "y": 303,
+          "y": 273,
+          "width": 246,
+          "height": 78,
+          "parent": "HL-NET-ZONE-FABRIC"
+        },
+        {
+          "element": "HL-NET-COROSYNC-SECONDARY",
+          "labels": [{"text": "Corosync 2 · VLAN 23", "x": 13, "y": 68, "size": 14}],
+          "x": 963,
+          "y": 358,
           "width": 246,
           "height": 78,
           "parent": "HL-NET-ZONE-FABRIC"
@@ -163,7 +173,7 @@
         {
           "element": "HL-NET-CEPH-CLIENT",
           "x": 963,
-          "y": 403,
+          "y": 443,
           "width": 246,
           "height": 78,
           "parent": "HL-NET-ZONE-FABRIC"
@@ -171,7 +181,7 @@
         {
           "element": "HL-NET-CEPH-REPLICATION",
           "x": 963,
-          "y": 503,
+          "y": 528,
           "width": 246,
           "height": 78,
           "parent": "HL-NET-ZONE-FABRIC"

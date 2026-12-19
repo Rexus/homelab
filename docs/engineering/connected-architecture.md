@@ -612,9 +612,23 @@ storage purposes to the unselected OVS/RSTP design; commissioning requires indep
 ### Physical backing
 
 - [Proxmox switched host networking](../../architecture/generated/platform/networking/ProxmoxSwitchedHostNetworking.svg)
-  follows the optional dual-fabric reference from switch port choices and physical NICs to Linux bonds,
-  the guest bridge and the Ceph host links. [Foundation networking](../deployment/foundation/proxmox/network.md)
-  distinguishes the initial trunk, switched and direct-mesh storage choices, and site qualification.
+  follows each switch attachment to a bond member that references a server NIC. In the
+  [switched profile](../../architecture/model/cloud-infrastructure/hardware/networking/ProxmoxHostNetworkRealization.sysml),
+  each bond owns its member roles and settings. The bridge references that bond as
+  its port and owns its bridge settings and host VLANs. Each `LinuxLink` port references
+  its owner's settings. A bridge reads the bond MTU through that port. Its VLANs
+  inherit the bridge MTU by default. `standardMtu` and `storageMtu` select the two
+  path sizes once. Each switched cluster member requires Corosync 1 on `bond0`
+  and Corosync 2 on `bond1`. Both use `HostVlan`. The second selects `standardMtu`
+  on the storage bridge. [Qualify each single bond loss](../deployment/foundation/proxmox/step-1b-cluster-ha.md#make-guests-movable)
+  against [the platform requirement](../../architecture/model/cloud-infrastructure/shared-platform/PlatformRequirements.sysml)
+  `HL-REQ-PLATFORM-COROSYNC`. Shared switching and loss of Ceph or management
+  connectivity need separate assessments.
+  Only the management VLAN selects the host default gateway. Each VLAN references
+  its network for the tag. [Publication](publication.md) checks the selected
+  interface name against the owning bridge and that tag.
+  Follow [Foundation networking](../deployment/foundation/proxmox/network.md#host-side-vlans)
+  to distinguish host routes from guest gateway, DHCP and DNS settings.
 - [Platform product architecture](../../architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml)
   connects Proxmox compute and storage services to physical equipment.
   [Three-host placement](../../architecture/generated/HomelabThreeHostPlacement.svg) identifies the

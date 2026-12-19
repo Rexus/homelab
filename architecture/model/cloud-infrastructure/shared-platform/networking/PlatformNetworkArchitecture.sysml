@@ -189,10 +189,17 @@ package PlatformNetworkArchitecture {
                 attribute :>> protectionZone = classification;
                 attribute :>> planStatus = NetworkPlanStatus::existingOrSiteSelected;
             }
-            part <'HL-NET-COROSYNC'> 'Cluster quorum' : NetworkSegment subsets networks {
+            part <'HL-NET-COROSYNC'> 'Cluster quorum'[1] : NetworkSegment subsets networks {
                 attribute :>> protectionZone = classification;
                 attribute :>> planStatus = NetworkPlanStatus::existingOrSiteSelected;
                 attribute :>> referenceVlan = 20;
+            }
+            part <'HL-NET-COROSYNC-SECONDARY'> 'Cluster quorum 2'[1] : NetworkSegment subsets networks {
+                attribute :>> protectionZone = classification;
+                attribute :>> planStatus = NetworkPlanStatus::existingOrSiteSelected;
+                attribute :>> referenceVlan = 23;
+                doc /* Second transport for the same cluster membership. The switched
+                    profile requires both networks on distinct bonds and subnets. */
             }
             part <'HL-NET-CEPH-CLIENT'> 'Storage clients' : StorageSegment subsets networks {
                 attribute :>> protectionZone = classification;

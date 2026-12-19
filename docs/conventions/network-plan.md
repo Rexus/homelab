@@ -119,12 +119,24 @@ Aliases are suggested labels.
 | --- | --- | --- | --- | --- | --- |
 | `10` | `—` | Host management | `10.10.10.0/24` | `10.10.10.1` | Proxmox host UI, SSH and API underlay. |
 | Site-defined | `—` | Out-of-band management | Site-defined | Site-defined or none | IPMI/BMC/controllers; only the approved administrative path. |
-| `20` | `—` | Cluster quorum | Site-defined | None | Corosync host interfaces; outside guest SDN. |
+| `20` | `—` | Cluster quorum | Site-defined | None | Corosync 1 on the fabric bond. |
 | `21` | `—` | Storage clients | Site-defined | None | Ceph client transport; “public” in Ceph does not mean Internet-facing. |
 | `22` | `—` | Storage replication | Site-defined | None | Ceph replication transport; outside guest SDN. |
+| `23` | `—` | Cluster quorum 2 | Site-defined | None | Corosync 2 on the storage bond. |
 
-Restrict host/BMC management to approved administrative paths. Keep Corosync/Ceph
-transport non-routed where supported by the selected host topology.
+The switched cluster requires both Corosync networks on every member. Assign
+non-overlapping subnets to VLANs 20 and 23 and keep both links at MTU 1500. Separate
+bonds let either link carry quorum traffic after the other bond fails.
+Only host management sets the Proxmox host's IPv4 default gateway. Corosync
+and Ceph use their directly attached networks in the
+[switched design](../deployment/foundation/proxmox/network.md#host-side-vlans).
+The BMC has its own network settings. Restrict host and BMC management to
+approved administrative paths.
+
+The [gateway](../deployment/foundation/network/unifi.md) serves DNS and any
+enabled DHCP scopes on the selected client networks. Each guest network keeps
+its own gateway. See [guest DNS and DHCP](../deployment/foundation/proxmox/step-1c-sdn.md#dns-with-an-existing-gateway).
+
 Membership is enforced by host interfaces, trunks and switching. A UniFi firewall
 zone applies only to traffic traversing its enforcement point; it does not inspect
 host-local or non-routed switch traffic. Do not add gateway addresses merely to

@@ -341,6 +341,7 @@ class RepositoryDocumentation(TierRepositoryTestCase):
             self.assertIn(f"| `{abbreviation}` |", content)
         for example in ("critical", "restricted", "10.20.20.0/24", "10.30.30.0/24",
                         "`vmbr0` for fabric", "`vmbr1` for storage",
+                        "Corosync 1 on `bond0` via `vmbr0.20`", "Corosync 2 on `bond1` via `vmbr1.23`",
                         "| `10` | — | Host management | `10.10.10.0/24`",
                         "| `14` | `admin` | VM administration | `10.10.14.0/24`"):
             self.assertIn(example, content)

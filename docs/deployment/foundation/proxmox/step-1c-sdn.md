@@ -119,7 +119,8 @@ A UniFi Fabric zone does not enable Proxmox SDN Fabrics.
 
 The SDN zone ID, VNet ID, VLAN number, logical IaC key and firewall zone are
 different fields. Keep their mapping in the project network record. Host-management
-VLAN 10 stays on its existing underlay attachment.
+VLAN 10 keeps the [host's only default gateway](network.md#host-side-vlans).
+Leave host IP addresses and default routes off the guest VNets.
 Gateway rules govern routed traffic between VLANs. Peer traffic within one VNet
 needs its own approved guest-firewall or isolation policy.
 
@@ -230,6 +231,13 @@ See [network input ownership and overrides](../../../reference/network-inputs.md
 
 ## DNS with an existing gateway
 
+In the reference design, the [commissioned gateway](../network/unifi.md) serves
+DNS and the enabled DHCP scopes. Guest requests cross the VNet, `vmbr0` and the
+switch trunk on the guest's VLAN. The Proxmox host bridges these frames without
+acting as a DHCP relay or DNS proxy. For example, an `admin` guest on VLAN 14
+can use `10.10.14.1` for both its default gateway and DNS while the host uses
+`10.10.10.1` on VLAN 10. Verify the resolver separately in each case.
+
 The zone's DNS fields let Proxmox create/remove hostname and reverse-DNS records
 through a supported DNS API integration. They are useful when IPAM and DNS record
 lifecycles are deliberately automated together. A gateway listening on port 53 is
@@ -252,6 +260,11 @@ For the UniFi reference path:
 Keep bootstrap DNS independent of later services. When adding directory DNS, follow
 the [identity DNS prerequisites](../../stage-05-identity/procedures/freeipa.md)
 so the selected resolver can resolve that domain as well.
+
+On the first disposable clone for each selected network, check the guest's
+address, default route and effective resolver. For DHCP, match the lease and
+options to the gateway's scope for that VLAN. Resolve a required name from the
+guest and compare the answer with the approved record.
 
 ## Return to the main path
 

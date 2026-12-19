@@ -856,8 +856,8 @@ NATIVE_PROBES = {
         "Space, immediate replica floors, manager placement and rebuild at first return or while down. No site verdict.",
     ),
     "hardwareInventoryAssessment": (
-        "HardwareInventoryProbe", 6,
-        "Physical core count and usable RAM per host. Device identity and site observations require independent checks.",
+        "HardwareInventoryProbe", 23,
+        "Host CPU, RAM, bond members, MTU, management route and Corosync single-bond loss criteria. Site evidence remains open.",
     ),
     "hardwareSizingAssessment": (
         "HardwareSizingProbe", 30,
@@ -994,6 +994,13 @@ CACHE_VIP = "HL-PRODUCT-CACHE-LISTENER"
 SDN_PROFILE = "HL-PROXMOX-REFERENCE-SDN-GROUPS"
 SDN_ZONES = {f"HL-PROXMOX-REFERENCE-SDN-{name}" for name in ("DMZ", "SERVICES", "CONTROL")}
 GATEWAY = "HL-NET-COMMISSIONING-GATEWAY"
+SWITCHED_HOST = "HL-UNDERLAY-SWITCHED-DUAL-TYPE"
+HOST_LINKS = {
+    "BOND0": ("FABRIC-NICS", "BOND0-SETTINGS"),
+    "BOND1": ("STORAGE-NICS", "BOND1-SETTINGS"),
+    "BRIDGE0": ("BRIDGE0-SETTINGS", "MGMT-VLAN", "QUORUM-VLAN"),
+    "BRIDGE1": ("BRIDGE1-SETTINGS", "COROSYNC-SECONDARY", "CEPH-PUBLIC-VLAN", "CEPH-CLUSTER-VLAN"),
+}
 LAB_CLUSTER = "HL-LAB-WORKLOAD-CLUSTER"
 LAB_NAMESPACE = "HL-LAB-WORKLOAD-NAMESPACE"
 PART_OWNERS = {LAB_CLUSTER, LAB_NAMESPACE, NETWORK_PLAN, *NETWORK_ZONES, CACHE_SERVICE, CACHE_PAIR, CACHE_DEFINITION, CACHE_OS,
@@ -1001,7 +1008,7 @@ PART_OWNERS = {LAB_CLUSTER, LAB_NAMESPACE, NETWORK_PLAN, *NETWORK_ZONES, CACHE_S
                "HL-PROXMOX-RUNTIME-TYPE", "HL-CEPH-HOST-SERVICES-TYPE",
                CACHE_NETWORK, "HL-CACHE-EDGE-VNET",
                "HL-MANAGED-LINUX-TEMPLATE", "HL-MANAGED-LINUX-OS", "HL-MANAGED-LINUX-VM",
-               SDN_PROFILE, *SDN_ZONES, GATEWAY}
+               SDN_PROFILE, *SDN_ZONES, GATEWAY, SWITCHED_HOST, *("HL-UNDERLAY-" + k for k in HOST_LINKS)}
 
 
 def assess_containment(parts, views, placement):
@@ -1019,6 +1026,14 @@ def assess_containment(parts, views, placement):
             parent = parts[child]["owner"]
             if parent not in nodes or nodes.get(child) != parent:
                 raise RuntimeError(f"{name} must show {child} inside its native owner {parent}")
+
+    for link, children in HOST_LINKS.items():
+        parent = "HL-UNDERLAY-" + link
+        require_owner(parent, SWITCHED_HOST)
+        nested = {"HL-UNDERLAY-" + child for child in children}
+        for child in nested:
+            require_owner(child, parent)
+        check_view("proxmox-dual-network-underlay", nested)
 
     require_owner(LAB_NAMESPACE, LAB_CLUSTER)
     lab_objects = {f"HL-LAB-WORKLOAD-{role}" for role in (
@@ -1163,7 +1178,7 @@ def assess_containment(parts, views, placement):
                           "CloudInit%20drive", "Fresh%20vTPM%202.0", "vTPM%20state")
     return {"status": "passed", "cacheGuests": len(CACHE_GUESTS), "networkZones": len(NETWORK_ZONES),
             "networks": len(networks), "sdnZones": len(SDN_ZONES), "vnets": len(vnets),
-            "scope": "Template, guest, gateway, network and SDN composition, plus selected platform and guest view nesting"}
+            "scope": "Template, guest, gateway, network, SDN, switched bonds and bridges, plus selected platform and guest view nesting"}
 
 
 def publish(args):

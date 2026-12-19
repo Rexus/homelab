@@ -49,8 +49,10 @@ automatic rebalancing and arm/disarm controls.
 Use installed hosts with their final names, working DNS/time and independent consoles.
 An accepted existing cluster proceeds directly to the membership checks. [1]
 
-1. Select compatible Proxmox releases and the Corosync links. Keep quorum traffic
-   independent of congested storage/migration paths.
+1. Select compatible Proxmox releases. On every switched cluster member, prepare
+   [both Corosync interfaces](network.md#host-side-vlans) on distinct subnets.
+   Configure Corosync 1 on `vmbr0.20` through `bond0` and Corosync 2 on `vmbr1.23`
+   through `bond1`. Use both addresses when creating or joining the cluster.
 2. On the first host, use **Datacenter > Cluster > Create Cluster**.
 3. Use its **Join Information** and **Join Cluster** on each empty joining host.
    Joining replaces that host's cluster configuration. Preserve existing guests before joining.
@@ -63,6 +65,12 @@ pvecm nodes
 ```
 
 **Expected result** is the intended host membership with working quorum.
+On new and existing switched clusters, also compare each member's configured
+Corosync addresses and link status with the host record. Confirm peer reachability
+over both paths under the expected storage and migration load. Both links must
+be available even if only one carries traffic. Record any missing link as
+degraded protection and withhold the redundancy claim.
+
 Three independent hosts are the ordinary HA minimum. A two-host/QDevice design requires
 its own tested failure model and an independent witness. [1]
 
@@ -90,6 +98,23 @@ Check **every eligible destination host** before enrolling a guest.
 | CPU and hardware | Compatible guest CPU model, qualified passthrough/devices and accessible media |
 | Cluster ownership | Quorum and tested watchdog/fencing |
 | Remaining capacity | Required guests fit after the selected host loss, including host/Ceph reservations |
+
+**Corosync redundancy qualification plan.** Reserve the following cases for a
+separately authorized isolated exercise with independent consoles and an
+approved SLA restoration plan. Plan one whole bond loss at a time for each
+host. Record membership, votes and peer traffic on the surviving path before,
+during and after each case.
+
+| Unavailable bond | Required surviving path | Acceptance |
+| --- | --- | --- |
+| `bond0` | Corosync 2 on `vmbr1.23` through `bond1` | All members remain connected with quorum |
+| `bond1` | Corosync 1 on `vmbr0.20` through `bond0` | All members remain connected with quorum |
+
+After each case, Tier 0 must restore both links within the agreed SLA and
+recheck peer reachability, membership and quorum before proceeding. Record
+service continuity and time to restore redundant protection separately. These checks
+cover a single bond loss. Qualify shared switches, management, guest networks
+and Ceph availability separately.
 
 A spare host provides capacity. Shared/replicated storage provides accessible disk state.
 Application replicas provide their native continuity protocol. Select and test the needed

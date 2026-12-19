@@ -236,6 +236,33 @@ def path(features):
     return tuple(item.get("id") or item["name"] for item in features)
 
 
+def check_host_vlans(inspection):
+    """Compare selected Linux device names with the native bridges and bound Fabric segments."""
+    rows = inspection["hostVlans"]
+    for role, segment in (("MGMT-VLAN", "HOST-MANAGEMENT"), ("QUORUM-VLAN", "COROSYNC"),
+                          ("COROSYNC-SECONDARY", "COROSYNC-SECONDARY"),
+                          ("CEPH-PUBLIC-VLAN", "CEPH-CLIENT"), ("CEPH-CLUSTER-VLAN", "CEPH-REPLICATION")):
+        key = "HL-UNDERLAY-" + role
+        require(key in rows and rows[key].get("network") == "HL-NET-" + segment,
+                f"{key} must reference its shared network segment")
+    for key, row in rows.items():
+        tags = row.get("tag", [])
+        require(len(tags) == 1 and type(tags[0]) is int and 1 <= tags[0] <= 4094,
+                f"{key} requires one usable network tag")
+        expected = f"{row['bridge']}.{tags[0]}"
+        require(row.get("name") == expected, f"{key} must be named {expected} for its bridge and network")
+    primary = rows["HL-UNDERLAY-QUORUM-VLAN"]
+    secondary = rows["HL-UNDERLAY-COROSYNC-SECONDARY"]
+    require(primary["explicitUnitMultiplicity"] and secondary["explicitUnitMultiplicity"],
+            "Both Corosync VLANs and their network selections must be required [1]")
+    require(primary["bridge"] != secondary["bridge"] and primary["bond"] == "HL-UNDERLAY-BOND0"
+            and secondary["bond"] == "HL-UNDERLAY-BOND1",
+            "Corosync requires distinct bridges on the fabric and storage bonds")
+    require(len({row["tag"][0] for row in rows.values()}) == len(rows),
+            "Switched host networks must use distinct Fabric VLAN tags")
+    return rows
+
+
 def check_protected_groups(inspection):
     """Follow each rule back to Platform and each population to the owning consumer."""
     groups = inspection["protectedGroups"]
@@ -581,6 +608,8 @@ def assess_selected(args, *, part_owners=()):
                 "owner": "ProxmoxHaBehavior::KeepSeparateRule", "feature": "resources"}
         if part_owners:
             request["partOwners"] = sorted(part_owners)
+        if "HL-UNDERLAY-SWITCHED-DUAL-TYPE" in part_owners:
+            request["hostVlanNetwork"] = "ProxmoxHostNetworkRealization::HostVlan::network"
         (work / "request.json").write_text(json.dumps(request, indent=2) + "\n")
         # Compile the untouched pinned adapter beside this read-only AST projection; never edit the app.
         with tempfile.TemporaryDirectory(prefix="homelab-selected-native-") as compiled:
@@ -594,6 +623,8 @@ def assess_selected(args, *, part_owners=()):
         (work / "inspection.json").write_text(json.dumps(inspection, indent=2) + "\n")
         if part_owners:
             summary["ownedParts"] = inspection["ownedParts"]
+        if "hostVlanNetwork" in request:
+            summary["switchedHostVlans"] = check_host_vlans(inspection)
         expressions, pending = obligations(inspection, configuration)
         expressions.update(extra_checks)
         require(list(expressions) == inspection["activeObligations"], "Native assessment skipped or reordered an obligation")

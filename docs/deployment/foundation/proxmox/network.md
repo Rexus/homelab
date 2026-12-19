@@ -1,8 +1,8 @@
 # Proxmox host networking
 
-Manually prepare the fabric bridge (`vmbr0`) and storage bridge (`vmbr1`) on each host.
-Keep host-management access working while bringing up the fabric trunk. Guest SDN
-later uses `vmbr0` to present the approved VLANs as VNets.
+Prepare the fabric bridge (`vmbr0`) on each host and verify management access.
+The switched storage design adds a second bridge (`vmbr1`). Guest SDN later
+uses `vmbr0` to present the approved VLANs as VNets.
 
 <a id="figure-1-separated-fabric-and-storage-paths"></a>
 
@@ -53,10 +53,10 @@ flowchart LR
   class Fabric network
 ```
 
-**Manual:** **Figure 1: Separated fabric and storage paths.** Normal platform VLANs use a fabric
-bond/bridge; Ceph and a second Corosync path use a separate storage bond/bridge on existing Tier 0 hosts.
-This is the selected dual-fabric reference, not the minimum initial trunk: `bond0`, `bond1`, `vmbr1`,
-Ceph and the second Corosync path are optional selections, not prerequisites for a single-host pilot.
+**Manual:** **Figure 1. Separated fabric and storage paths.** Every switched cluster member
+requires two Corosync links at MTU 1500. Corosync 1 shares the fabric bond with
+management and guest traffic. Corosync 2 shares the storage bond with Ceph.
+A single-host pilot without clustering can start with one guest trunk and local disks.
 The [shared platform profile](../../../../shared/config/platform.tfvars) and
 [Tier 0 network inputs](../../../../tier-0/terraform/common.tfvars.example)
 reference prepared VNets. Guest Terraform leaves the underlying bridges and bonds to the operator.
@@ -80,7 +80,7 @@ and select **Shared Platform | Guest providers and physical equipment**.
 ## Table of contents
 
 - [Step 1: Prepare the guest trunk](#step-1-prepare-the-guest-trunk)
-- [Step 2: Select optional network branches](#step-2-select-optional-network-branches)
+- [Step 2: Complete the selected host paths](#step-2-complete-the-selected-host-paths)
 - [Purpose](#purpose)
 - [Shared network reference](#shared-network-reference)
 - [What to implement on Proxmox](#what-to-implement-on-proxmox)
@@ -95,20 +95,22 @@ and select **Shared Platform | Guest providers and physical equipment**.
 - [Host-side notes](#host-side-notes)
 - [Validation checklist](#validation-checklist)
 
-[![Physical switch ports through Proxmox NICs and bonds to the guest and storage bridges](../../../../architecture/generated/platform/networking/ProxmoxSwitchedHostNetworking.svg)](../../../../architecture/generated/platform/networking/ProxmoxSwitchedHostNetworking.svg)
-
-**Design view:** *Figure: The switched reference layout uses the 1500-MTU `bond0` and `vmbr0` fabric for management, guest VLANs and the first Corosync link. The 9000-MTU `bond1` and `vmbr1` fabric carries Ceph client and replication traffic, with a second Corosync link when selected. The site qualifies actual ports, MTU and migration transport.*
-In SkyView, open [ProxmoxHostNetworkRealization.sysml](../../../../architecture/model/cloud-infrastructure/hardware/networking/ProxmoxHostNetworkRealization.sysml)
-and select **Shared Platform | Proxmox switched host networking**.
-
 ## Step 1: Prepare the guest trunk
 
 **Run in:** the Proxmox GUI, with a tested independent host console open.
 Use the existing switch/gateway VLANs from the [network plan](../../../conventions/network-plan.md).
-The initial path needs one VLAN-aware bridge, not every optional fabric below.
+The initial path needs one VLAN-aware bridge. A local-storage pilot can defer the storage branch.
 
-1. Open **Node > System > Network**. Identify the current management bridge and
-   its physical uplink; inspect rather than replace the installer-created `vmbr0`.
+[![Physical switch ports through Proxmox NICs and bonds to the bridges and their host VLAN interfaces](../../../../architecture/generated/platform/networking/ProxmoxSwitchedHostNetworking.svg)](../../../../architecture/generated/platform/networking/ProxmoxSwitchedHostNetworking.svg)
+
+**Design view:** *Each bond supplies a port to its Linux bridge. Only management on `vmbr0.10` sets the host default gateway. The two Corosync links use separate bonds through `vmbr0.20` and `vmbr1.23`. Both use MTU 1500 even though Ceph uses MTU 9000 on `vmbr1`.*
+In SkyView, open [ProxmoxHostNetworkRealization.sysml](../../../../architecture/model/cloud-infrastructure/hardware/networking/ProxmoxHostNetworkRealization.sysml)
+and select **Shared Platform | Proxmox switched host networking**.
+
+1. Open **Node > System > Network**. Match the physical NICs to their switch ports.
+   Inspect the installer-created `vmbr0` and preserve the working management route.
+   For a bonded trunk, prepare the switch aggregation and [Linux bond](#bonds-and-bridges)
+   before selecting it as a bridge port. A single NIC can supply the initial trunk.
 2. Edit that bridge, or create the planned **Linux Bridge** if absent:
 
    | Field | Set to |
@@ -117,28 +119,33 @@ The initial path needs one VLAN-aware bridge, not every optional fabric below.
    | Bridge ports | Actual prepared uplink NIC or previously configured bond; no guessed NIC names |
    | VLAN aware | Enabled for the selected VNet VLANs |
    | VLAN IDs | Only approved VLANs carried by the upstream trunk |
-   | IPv4/CIDR and gateway | Preserve the verified host-management placement; guest VLAN gateways stay on the router |
+   | IPv4/CIDR and gateway | Leave blank on the bridge for tagged management. Preserve an existing native management address and gateway here until an approved cutover. |
    | MTU | `1500` for the initial path, matching the prepared underlay |
 
-3. Confirm the switch port's tagged/native behavior matches the host configuration.
-   A management VLAN change needs a reviewed cutover; do not remove the only working route.
-4. Review pending network changes, then **Apply Configuration**. Verify GUI/console access
-   and the switch-side trunk before repeating on other hosts. Qualify guest connectivity
-   on the first disposable clone later; no guest exists yet on a fresh host.
+3. For tagged management, create or inspect the **Linux VLAN** `vmbr0.10` on
+   `vmbr0` with tag `10`. Assign the host's reserved address and prefix from
+   [Fabric](../../../conventions/network-plan.md#fabric-zone) and set the only host
+   IPv4 default gateway here (`10.10.10.1` in the example). Configure the host
+   resolver separately. The reference uses the gateway's DNS service.
+4. Confirm the switch and host agree on tagged and native traffic. Review pending
+   changes, then **Apply Configuration**. Verify GUI, API, SSH and name resolution
+   before repeating on other hosts. Qualify guest connectivity on the first
+   disposable clone later.
 
 Host IPs belong on the selected bridge/VLAN interface, not its slave NIC. Do not
 attach offline custody to connected trunks. Use the [validation checklist](#validation-checklist)
 before declaring the path ready.
 
-## Step 2: Select optional network branches
+<a id="step-2-select-optional-network-branches"></a>
+
+## Step 2: Complete the selected host paths
 
 | Selection | Continue with | Return after |
 | --- | --- | --- |
-| Reference storage path | [Prepare `vmbr1`](#bonds-and-bridges) manually with the selected storage uplink and approved VLANs | Storage path and end-to-end MTU verified |
-| Additional NIC capacity/resilience | [Bonds and bridges](#bonds-and-bridges) | Switch-side aggregation and host path are verified |
+| Switched cluster | Prepare [both bonds and bridges](#bonds-and-bridges), then [both Corosync interfaces and Ceph VLANs](#host-side-vlans) on every host | Each Corosync subnet reaches all peers over its own bond and storage MTU is verified end to end |
+| Single-host pilot without clustering | Verify management and the guest trunk from Step 1 | Management access and trunk settings are verified |
 | Direct full-mesh Ceph fabric | [OVS/RSTP alternative](#storage-fabric-ovsrstp) | Separate storage path, MTU and loop recovery are qualified |
 
-A pilot using local storage can defer the storage bridge until it needs storage networking.
 After validating the selected host paths, return to [Proxmox host setup, Step 5](README.md#step-5-select-optional-branches-before-adding-guests)
 to decide on clustering, then activate guest VNets before Foundation storage/firewall acceptance.
 
@@ -201,7 +208,18 @@ do not attach those assets to these connected trunks.
 
 ## Bonds and bridges
 
-Use stable host-side components such as these:
+In **Node > System > Network**, build the fabric path first. Verify management
+access before repeating the sequence for the switched storage path.
+
+1. Match the site's fabric and storage NICs to their actual switch ports.
+   Record the two sets separately and verify the switch aggregation settings.
+2. On each **Linux Bond**, select its physical member interfaces. Set its
+   bonding mode, MTU and startup behavior to the approved values for that link.
+3. On each **Linux Bridge**, set **Bridge ports** to the corresponding bond
+   (`bond0` for `vmbr0`, `bond1` for `vmbr1`). Set VLAN awareness, allowed
+   tags, MTU and startup behavior on the bridge.
+4. Create the [host-side VLANs](#host-side-vlans) under their respective
+   bridge and verify the parent, tag, address and route on each host.
 
 | Component | Typical use | MTU | Notes |
 | --- | --- | --- | --- |
@@ -209,7 +227,7 @@ Use stable host-side components such as these:
 | `vmbr0` | fabric bridge | `1500` | keep it VLAN-aware; document any intentional native management VLAN on both switch and host, and prevent accidental untagged guest access |
 | `bond1` | storage bond | `9000` | use for storage-heavy traffic when Ceph benefits from jumbo frames |
 | `vmbr1` | storage bridge | `9000` | use OVS with RSTP for direct/full-mesh storage fabric; otherwise keep it VLAN-aware and limited to storage VLANs plus the second Corosync VLAN |
-| extra copper ports | optional dedicated Corosync paths | `1500` | prefer using them for `corosync 1` and `corosync 2` for extra cluster stability and separation instead of sharing those paths on `vmbr0` and `vmbr1` |
+| extra copper ports | dedicated Corosync alternative | `1500` | qualify both paths separately if the site uses dedicated NICs |
 
 Bonding and bridge notes:
 
@@ -221,10 +239,12 @@ Bonding and bridge notes:
   do not provide that automatically. [1][2]
 - on other switch platforms, the same setup is often presented more explicitly
   as dynamic `LACP` on the member ports or a port-channel
-- keep `vmbr1` VLAN-aware and allow only the needed storage VLANs and the
-  second Corosync VLAN on it, for example `20-22`
-- keep `vmbr0` VLAN-aware and carry the remaining allowed VLAN IDs there, for
-  example `10-14 120 130 220 320-321 420`
+- allow only the selected VLANs on each bridge and its switch trunk. A tagged
+  `vmbr0` with management, primary quorum and the example guest VNets could carry
+  `10-14 20 120 130 220 320-321 420`. Omit unused guest tags and omit `20` if
+  primary quorum uses a dedicated NIC
+- on the switched cluster, carry `21-23` on `vmbr1` and its switch trunk.
+  VLANs 21 and 22 serve Ceph. VLAN 23 carries Corosync 2
 
 ## Storage fabric OVS/RSTP
 
@@ -304,16 +324,25 @@ this underlay is ready; this reference is not another required visit to that wor
 
 ## Host-side VLANs
 
-In this Proxmox pattern, focus the host-side VLAN plan on the VLANs that the
-hosts themselves use.
+For the switched design, add a **Linux VLAN** for each selected host network.
+Use the bridge as the raw device and take the tag from the
+[Fabric allocations](../../../conventions/network-plan.md#fabric-zone).
+For example, the Ceph client network on `vmbr1` with tag `21` gives the
+interface name `vmbr1.21`. Assign the site's reserved address and prefix on
+that interface. Use the bridge MTU unless the network calls for a smaller one.
 
-| VLAN or path | Recommended bridge or port | MTU | Notes |
+| Purpose | Linux VLAN | MTU | IPv4 default gateway |
 | --- | --- | --- | --- |
-| `management` | `vmbr0` | `1500` | keep the web UI, API, and SSH reachable before automation starts; do not move this into SDN |
-| `corosync 1` | dedicated `eth` port if possible, else `vmbr0` | `1500` | keep the first Corosync path on the fabric side |
-| `corosync 2` | dedicated `eth` port if possible, else `vmbr1` | `1500` | keep the second Corosync path away from the first one |
-| `ceph_public` | `vmbr1` | `9000` | separate from guest traffic when possible; do not move this into SDN |
-| `ceph_cluster` | `vmbr1` | `9000` | keep distinct from `ceph_public` for Ceph replication and recovery; do not move this into SDN |
+| Host management (UI, API, SSH) | `vmbr0.10` | `1500` | `10.10.10.1` |
+| Corosync 1 | `vmbr0.20` | `1500` | None |
+| Corosync 2 | `vmbr1.23` | `1500` | None |
+| Ceph clients (`ceph_public`) | `vmbr1.21` | `9000` | None |
+| Ceph replication and recovery (`ceph_cluster`) | `vmbr1.22` | `9000` | None |
+
+Give every member an address on each of the two non-overlapping Corosync subnets.
+Trace `vmbr0.20` to `bond0` and `vmbr1.23` to `bond1`. Verify that the bonds
+share no physical NICs. A common upstream switch can still affect both links.
+Keep quorum and Ceph traffic outside guest SDN.
 
 Guest networks use [VNet IDs](../../../conventions/network-plan.md#network-allocations)
 on the fabric trunk. The VNet owns its VLAN tag.
@@ -333,8 +362,7 @@ Recommended practice:
 - keep host-only platform VLANs in the Proxmox host/network documentation
 - decide the reserved VLAN ID ranges early because later changes are harder
   across bridges, guests, switches, and firewalls
-- group related VLAN IDs so bridge expressions stay easier to read, for
-  example `10-14 120 130 220 320-321 420` on `vmbr0` instead of one long ad hoc list
+- group consecutive approved tags as in the [bridge examples](#bonds-and-bridges)
 
 ## MTU planning
 
@@ -350,8 +378,7 @@ Recommended practice:
 - set MTU explicitly on the bonds, bridges, and VLAN-backed paths that need it
 - if a bridge carries any `9000` MTU VLANs, the bridge itself cannot stay below
   that requirement
-- a second Corosync VLAN can still stay at `1500` even when the storage bridge
-  itself is `9000`
+- set `vmbr1.23` to `1500` while keeping the storage bridge at `9000`
 - keep VM MTU decisions aligned with the Proxmox-side network design; this
   repository does not carry MTU in the tier-local Terraform guest network inputs
 
@@ -375,6 +402,8 @@ When using the single-trunk fallback:
 
 - set the bridge MTU high enough for the Ceph networks if they need `9000`
 - keep explicit MTU settings on the Proxmox host paths
+- two Corosync VLANs sharing a single trunk cannot meet the switched cluster's
+  requirement to survive loss of either bond
 
 ## Host-side notes
 
@@ -388,8 +417,8 @@ When using the single-trunk fallback:
 
 Before running automation, confirm:
 
-- every node has the expected bond and bridge layout
-- host-management access is working on every node
+- each node has the expected NIC members, bond, bridge port and parent for every host VLAN
+- every host has a single IPv4 default route via management and can reach its configured resolver
 - VLAN tags exist end-to-end on the underlay where needed
 - after the host setup's SDN step, every selected VNet is active on each eligible host
   before the first template or guest attaches
@@ -398,8 +427,9 @@ Before running automation, confirm:
   Corosync, or Ceph transport networks
 - any intentional native/untagged management path matches both ends; no bridge or trunk accidentally exposes another network
 - no host IPs are left on bond slaves or physical NICs by mistake
-- both Corosync networks are present and placed on the intended paths if
-  clustering is in use
+- on each switched cluster member, both Corosync interfaces reach their peers
+  on separate bonds without a default gateway. Verify the configured cluster
+  links in [Step 1b](step-1b-cluster-ha.md#prepare-and-join-hosts)
 - `ceph_public` and `ceph_cluster` are separated when Ceph is in use
 - the storage bridge and Ceph paths use the expected `9000` MTU when that is
   part of the design

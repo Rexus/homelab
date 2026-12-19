@@ -24,8 +24,14 @@ package FoundationNetworkCommissioning {
             interfaces, subnets, policy and actual enforcement points separately.
             Local switching and isolated host transports need their own controls. */
     }
+    part def DhcpService {
+        doc /* Supply leases and the approved options on each enabled client network.
+            Confirm the responding server independently from DNS and routing. */
+    }
     part def IndependentGatewayControl {
         ref part enforcement : NetworkPolicyEnforcement;
+        part <'HL-GATEWAY-DHCP'> 'DHCP service'[0..1] : DhcpService;
+        part <'HL-GATEWAY-DNS'> 'DNS resolver'[0..1] : PlatformLogicalArchitecture::NameResolutionService;
         variation part profile[0..1] : GatewayCommissioningProfile {
             variant part unifi : UniFiGatewayProfile;
             variant part equivalent : EquivalentGatewayProfile;
@@ -175,6 +181,8 @@ package FoundationNetworkCommissioning {
         from assessNetworkCommissioning to HomelabNetworkPolicy::assessNetworkAdmission;
     dependency <'HL-NET-COMMISSIONING-ATTACHMENT'> 'Check the selected attachment on every destination'
         from assessNetworkCommissioning to PlatformProductArchitecture::'Aligned guest SDN';
+    dependency <'HL-NET-COMMISSIONING-SWITCHED'> 'Check each switched host when selected'
+        from assessNetworkCommissioning to ProxmoxHostNetworkRealization::assessSwitchedHost;
     dependency <'HL-NET-COMMISSIONING-UNDERLAY'> 'Continues to the accepted Proxmox underlay'
         from 'Foundation network commissioning'::'Proxmox uplink profile'
         to ProxmoxHostNetworkRealization::underlayProfile;

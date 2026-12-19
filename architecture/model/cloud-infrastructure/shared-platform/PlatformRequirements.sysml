@@ -219,6 +219,20 @@ package PlatformRequirements {
     dependency <'HL-COMBINED-MAINTENANCE'> 'If selected' from combinedCapacity to HomelabRecoveryRequirements::hostMaintenance;
     dependency <'HL-COMBINED-PEERS'> from combinedCapacity to protectVmGroup;
 
+    requirement <'HL-REQ-PLATFORM-COROSYNC'> redundantCorosync : SYSMOD::ExtendedRequirement {
+        subject paths : ProxmoxHostNetworkRealization::SwitchedDualHostPaths;
+        require constraint {
+            doc /* Each switched cluster member shall run two configured Corosync links
+                over distinct fabric and storage bonds with disjoint member NICs.
+                Loss of either bond alone shall preserve peer reachability, cluster
+                membership and quorum. Restore both links within the approved SLA. */
+            paths.vmbr0.bridgePort != paths.vmbr1.bridgePort
+        }
+    }
+    dependency <'HL-QUORUM-TOPOLOGY'> from redundantCorosync to PlatformUseCases::selectTopology;
+    dependency <'HL-QUORUM-REDUNDANCY'> from redundantCorosync to HomelabRecoveryRequirements::redundantService;
+    dependency <'HL-QUORUM-RESTORE'> from redundantCorosync to HomelabRecoveryRequirements::failureRestoration;
+
     requirement <'HL-REQ-PLATFORM-VM-PROTECTION'> protectVmGroup : SYSMOD::ExtendedRequirement {
         subject group : ProxmoxHaBehavior::KeepSeparateRule;
         require constraint {
