@@ -32,6 +32,8 @@ package ThreeHostBaseline {
             attribute :>> monitorCount = 3;
             attribute :>> monitorQuorum = 2;
             attribute :>> monitorsByHost = (1, 1, 1);
+            attribute :>> managerCount = 2;
+            attribute :>> managersByHost = (1, 1, 0);
             attribute :>> poolReplicaCount = 3;
             attribute :>> minimumReplicasForIO = 2;
             attribute :>> replicaCopiesByHost = (1, 1, 1);
@@ -134,23 +136,20 @@ package ThreeHostBaseline {
     }
     part def CephTopology specializes PlatformProductArchitecture::CephReplicatedBlockService {
         ref part :>> configuration = ThreeHostBaseline::configuration.ceph;
-        part <'HL-CEPH-HOST-A'> hostA : PlatformProductArchitecture::CephHostServices subsets storageHosts {
-            attribute :>> osdCount = CephTopology::configuration.osdCountsByHost#(1);
-            ref part :>> monitors = CephTopology::monitorA;
-        }
-        part monitorA : PlatformProductArchitecture::CephMonitor subsets monitors;
-        part <'HL-CEPH-HOST-B'> hostB : PlatformProductArchitecture::CephHostServices subsets storageHosts {
-            attribute :>> osdCount = CephTopology::configuration.osdCountsByHost#(2);
-            ref part :>> monitors = CephTopology::monitorB;
-        }
-        part monitorB : PlatformProductArchitecture::CephMonitor subsets monitors;
-        part <'HL-CEPH-HOST-C'> hostC : PlatformProductArchitecture::CephHostServices subsets storageHosts {
-            attribute :>> osdCount = CephTopology::configuration.osdCountsByHost#(3);
-            ref part :>> monitors = CephTopology::monitorC;
-        }
-        part monitorC : PlatformProductArchitecture::CephMonitor subsets monitors;
-        part :>> storageHosts = (hostA, hostB, hostC);
-        part :>> monitors = (monitorA, monitorB, monitorC);
+        ref part <'HL-CEPH-HOST-A'> hostA : PlatformProductArchitecture::CephHostServices subsets storageHosts;
+        ref part monitorA : PlatformProductArchitecture::CephMonitor subsets monitors;
+        bind hostA = PlatformProductArchitecture::virtualization.pve01.ceph;
+        bind monitorA = hostA.monitors;
+        ref part <'HL-CEPH-HOST-B'> hostB : PlatformProductArchitecture::CephHostServices subsets storageHosts;
+        ref part monitorB : PlatformProductArchitecture::CephMonitor subsets monitors;
+        bind hostB = PlatformProductArchitecture::virtualization.pve02.ceph;
+        bind monitorB = hostB.monitors;
+        ref part <'HL-CEPH-HOST-C'> hostC : PlatformProductArchitecture::CephHostServices subsets storageHosts;
+        ref part monitorC : PlatformProductArchitecture::CephMonitor subsets monitors;
+        bind hostC = PlatformProductArchitecture::virtualization.pve03.ceph;
+        bind monitorC = hostC.monitors;
+        ref part :>> storageHosts = (hostA, hostB, hostC);
+        ref part :>> monitors = (monitorA, monitorB, monitorC);
         doc /* The three-storage-host baseline has a monitor on each host. OSD counts stay
             symbolic until the owner selects disks; the per-host collections use those actual
             parameters. The reusable Ceph type permits other host and monitor populations. */

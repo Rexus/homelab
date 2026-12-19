@@ -21,6 +21,7 @@
         { "element": "HL-MANAGED-LINUX-GUEST-OS", "x": 57, "y": 406, "width": 384, "height": 105, "parent": "HL-MANAGED-LINUX-VM" },
         { "element": "HL-MANAGED-LINUX-CHANNEL", "x": 57, "y": 602, "width": 384, "height": 106, "parent": "HL-MANAGED-LINUX-VM" },
         { "element": "HL-MANAGED-LINUX-TEMPLATE", "x": 876, "y": 28, "width": 516, "height": 538 },
+        { "element": "HL-TEMPLATE-IMAGE-STORE", "x": 502, "y": 28, "width": 243, "height": 128, "labels": [{"text": "cephfs:import/<file>", "x": 12, "y": 85, "size": 14}, {"text": "Fallback · local", "x": 12, "y": 108, "size": 14}] },
         { "element": "HL-MANAGED-LINUX-IMAGE", "x": 903, "y": 87, "width": 461, "height": 195, "parent": "HL-MANAGED-LINUX-TEMPLATE" },
         { "element": "HL-MANAGED-LINUX-CONTENTS", "x": 922, "y": 128, "width": 423, "height": 136, "parent": "HL-MANAGED-LINUX-IMAGE" },
         { "element": "HL-MANAGED-LINUX-PACKAGE", "x": 944, "y": 166, "width": 379, "height": 81, "parent": "HL-MANAGED-LINUX-CONTENTS" },
@@ -34,6 +35,7 @@
         { "element": "HL-MANAGED-LINUX-INSTALL", "from": "HL-MANAGED-LINUX-AGENT", "to": "HL-MANAGED-LINUX-PACKAGE", "points": [[441,203],[944,203]], "label": [685,187] },
         { "element": "HL-MANAGED-LINUX-CHANNEL-USE", "from": "HL-MANAGED-LINUX-GUEST-OS", "to": "HL-MANAGED-LINUX-CHANNEL", "points": [[249,511],[249,602]], "label": [341,557] },
         { "element": "HL-MANAGED-LINUX-IMPORT", "from": "HL-MANAGED-LINUX-SOURCE-DISK", "to": "HL-MANAGED-LINUX-IMAGE", "points": [[1134,363],[1134,282]], "label": [1204,323] },
+        { "element": "HL-TEMPLATE-IMPORT-STORE", "from": "HL-MANAGED-LINUX-IMAGE", "to": "HL-TEMPLATE-IMAGE-STORE", "points": [[903,108],[745,108]], "label": [816,91] },
         { "element": "HL-MANAGED-LINUX-REUSE", "from": "HL-MANAGED-LINUX-TEMPLATE", "to": "HL-REQ-REUSABLE-TEMPLATES", "points": [[876,416],[745,416]], "label": [810,399] },
         { "element": "HL-MANAGED-LINUX-PROVISION", "from": "HL-MANAGED-LINUX-VM", "to": "HL-PLATFORM-MANAGED-LINUX", "points": [[471,655],[615,655]], "label": [544,639] },
         { "element": "HL-MANAGED-LINUX-PUBLICATION", "from": "HL-PLATFORM-MANAGED-LINUX", "to": "HL-FN-BASELINE", "points": [[918,655],[1100,655]], "label": [1009,638] }

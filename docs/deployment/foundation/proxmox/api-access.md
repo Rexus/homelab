@@ -46,8 +46,8 @@ Record these actual values before copying commands. Examples must match the sele
 | Selection | Example | Used for |
 | --- | --- | --- |
 | Target node | `pve01` | Node-read ACL and initial guest placement |
-| Live-disk datastore | `local-zfs` | VM and CloudInit disks |
-| Import datastore | `local` or `cephfs` with Import content | Tier 0 uploaded images, not live VM disks |
+| Live-disk datastore | `vm-data` for shared disks or `local-zfs` for local disks | VM and CloudInit disks |
+| Import datastore | `cephfs` or the explicit `local` fallback | Tier 0 image uploads on the publishing node |
 | Guest attachment | `control/admin` for template NICs, plus each approved guest VNet | Scoped network ACL |
 | Automation identity | `automation@pve!provision` | Token ID without its secret |
 
@@ -155,20 +155,21 @@ Cloning still needs access to the source template. [1]
 Run on **the selected Proxmox host as an authorized root operator**.
 
 ```bash
-read -r -p "Live VM datastore ID (for example local-zfs): " VM_DATASTORE
+read -r -p "Live VM datastore ID (for example vm-data or local-zfs): " VM_DATASTORE
 pveum acl modify "/storage/$VM_DATASTORE" --groups platform-automation --roles PlatformAutomationStorage
 ```
 
 ## Step 5: Grant image-publishing scope
 
-**Tier 0 images:** enter the actual Import datastore selected by
-`all.image_datastore_id` in Tier 0's `templates/proxmox.yml`, such as `local` or `cephfs`.
+For Tier 0 images, enter the [verified Import datastore](../storage/README.md#choose-the-native-interface)
+selected by `image_datastore_id` in Tier 0's `templates/proxmox.yml`.
+Use `cephfs` unless the publishing node needs the explicit `local` fallback.
 Grant both storage roles there to publishing automation. [6][7]
 
 Run on **the selected Proxmox host as an authorized root operator**.
 
 ```bash
-read -r -p "Import datastore ID (for example local or cephfs): " IMAGE_DATASTORE
+read -r -p "Import datastore ID (for example cephfs or local): " IMAGE_DATASTORE
 pveum acl modify "/storage/$IMAGE_DATASTORE" --groups platform-automation --roles PlatformAutomationStorage,PlatformTemplateUpload
 ```
 

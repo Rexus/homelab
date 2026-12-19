@@ -577,20 +577,22 @@ Edit in **`<prefix>-shared/`**.
 | Field | Enter |
 | --- | --- |
 | `default_platform_node_name` | Actual initial destination node, for example `"pve01"`, replacing `null` |
-| `proxmox_storage_classes.local.vm_disk` | Real datastore accepting VM disks, for example `"local-zfs"` |
-| `proxmox_storage_classes.shared.vm_disk` | Commissioned shared live-disk datastore; its name does not create shared storage |
+| `proxmox_storage_classes.local.vm_disk` | `"local-zfs"` for disks on the selected host |
+| `proxmox_storage_classes.shared.vm_disk` | `"vm-data"` after verifying the [shared VM datastore](../storage/README.md#choose-the-native-interface) |
 | `proxmox_storage_classes.fast.vm_disk` | Actual fast-disk datastore if used |
 | Class `cloud_init_drive` | Actual datastore accepting VM disks, or omit to inherit that class's `vm_disk` |
 | `shared_network_zones.application` | Applied `app` VNet, no guest tag and explicit subnet/gateway or optional subnet lookup |
 
-Replace the used `*-change-me` placeholders and retain only classes that represent
-real prepared storage. **`local` is commonly an Import/ISO datastore, not a VM-disk
-datastore.** It is distinct from the logical `local` class, which can map to `local-zfs`.
-Keep template `image_datastore_id` separate. The template source node also does not
-select guest placement. See [platform fields and precedence](../../../reference/platform-inputs.md).
-On a local-storage pilot, select the configured `local` class in each consuming
-setup, including Tier 0's template `all.storage_class`; the starter's `shared`
-selection is valid only after that shared datastore exists.
+Replace the used `*-change-me` placeholders and retain only classes with prepared storage.
+Linux VM boot disks default to `shared`. Check [disk selection and overrides](../../../reference/platform-inputs.md#vm-disk-storage)
+against each recorded datastore ID. Tier 0 selects `cephfs` separately for template
+imports. The template source node does not select guest placement.
+
+On a local-storage pilot, set `storage_class = "local"` on each Linux VM and
+`storage_class: local` under `all` in Tier 0's template catalog. If the pilot lacks
+CephFS, select `image_datastore_id: local` after checking **Import** on that node.
+For Talos nodes enter the actual local VM datastore ID directly. For an existing collection,
+[check disks that inherited the previous default](../../../reference/platform-inputs.md#existing-collections).
 
 ## Step 19: Protect the recovery set
 

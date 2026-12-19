@@ -75,8 +75,9 @@ and select **Control KaaS | Signed Talos VM realization**.
 
 The starter maps `k8ctl-1`, `k8ctl-2`, and `k8ctl-3` to `pve01`, `pve02`, and `pve03` respectively.
 The [three-host placement view](../../../architecture/generated/HomelabThreeHostPlacement.svg) shows
-the corresponding design slots A, B, and C. The sample `shared` datastore selects a Proxmox ID.
-Its physical backing and the observed placements are site acceptance inputs.
+the corresponding design slots A, B, and C. Each Talos VM selects the Proxmox datastore
+`vm-data` directly. Confirm the [actual backing and eligible hosts](../foundation/storage/README.md#choose-the-native-interface)
+and verify the observed placements. Kubernetes persistent volume storage is a separate choice.
 
 **Related:** [Architecture](../../reference/capabilities/04-hosting/03-kubernetes.md) Ã‚Â· [Operations](../../operations/01-hosting/kubernetes-and-labs.md)
 

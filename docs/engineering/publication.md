@@ -96,6 +96,8 @@ native view filters.
 | `runtime-service-trust` | `HL-VIEW-RUNTIME-SERVICE-TRUST` | [HomelabRuntimeTrust.svg](../../architecture/generated/service-access/HomelabRuntimeTrust.svg) | How does the client verify the identity presented by the serving endpoint after enrollment? |
 | `shared-platform-providers` | `HL-VIEW-PLATFORM-PROVIDERS` | [Shared platform providers](../../architecture/generated/platform/SharedPlatformProviders.svg) | Which execution, storage, network and physical backing roles serve the tiers? |
 | `shared-platform-solution` | `HL-VIEW-PLATFORM-SOLUTION` | [Shared Platform \| Platform solution](../../architecture/generated/platform/SharedPlatformSolution.svg) | How does Tier 0 provision guests and keep the members of each protected group on independent hosts? |
+| `surviving-hardware` | `HL-VIEW-SURVIVING-HARDWARE` | [Shared Platform \| Size the surviving hardware](../../architecture/generated/platform/hosting/SurvivingHardware.svg) | Can the surviving hardware carry the selected guest and storage demand with growth? |
+| `ceph-host-deployment` | `HL-VIEW-CEPH-DEPLOYMENT` | [Shared Platform \| Ceph deployment by host](../../architecture/generated/platform/hosting/CephHostDeployment.svg) | Which hosts own the monitors, manager pair and OSDs, and which host networks connect them? |
 | `combined-workload-capacity` | `HL-VIEW-COMBINED-CAPACITY` | [Shared Platform \| Select topology and check workload capacity](../../architecture/generated/platform/hosting/CombinedWorkloadCapacity.svg) | Can the selected hosts carry all workloads together during normal operation, a host loss and planned maintenance? |
 | `host-maintenance-window` | `HL-VIEW-HOST-MAINTENANCE-WINDOW` | [Shared Platform \| Maintain one host with HA](../../architecture/generated/platform/hosting/HostMaintenanceWindow.svg) | Which hosts remain during a planned drain and what must be verified before continuing? |
 | `platform-use-case-coverage` | `HL-VIEW-PLATFORM-USE-CASES` | [Shared Platform \| Use cases](../../architecture/generated/platform/PlatformUseCaseCoverage.svg) | Who requests capacity, checks placement and assesses recovery? |
@@ -345,9 +347,13 @@ SkyView reads the adjacent JSON files for presentation. Native evaluation fixtur
 `tests/` remain available in the checkout for the tests that own them.
 
 These exports are the publication baseline. The pinned Linux check verifies native SysML, screens
-the three-host HA baseline and [four-host maintenance selection](../../architecture/model/configurations/FourHostMaintenance.sysml),
+the three-host HA analysis and [four-host product selection](../../architecture/model/configurations/FourHostMaintenance.sysml),
 and compares regenerated SVGs and the manifest byte for byte.
-The 77 saved layout files select 151 views. The guide check verifies published embeds
+The deployment and maintenance figures use the same four runtime-to-server allocations.
+The Ceph view expands real host-owned parts. The publication check resolves each column
+to the selected runtime, checks native ownership and matches the daemon counts and
+manager visibility against the selected host vectors.
+The 78 saved layout files select 153 views. The guide check verifies published embeds
 and their exact native captions. It also checks that the original reader figures remain
 visible in order unless covered by a recorded replacement.
 
@@ -360,9 +366,22 @@ dependencies and retained software. `availabilityAssessment` checks VM populatio
 loss margins and synthetic SLA outcomes. `foundationHandoffAssessment` checks connected
 and offline admission, the tested template and both recovery results.
 `combinedCapacityAssessment` runs [CombinedCapacityProbe](../../tests/fixtures/CombinedCapacityProbe.sysml)
-with 20 synthetic cases for topology, reserved capacity, quorum and admission. Its expected
-result is `1048575` with all 20 bits set. The [site workload check](workload-capacity.md)
+with 26 synthetic cases for topology, planned drains, loss budgets, reserved capacity,
+quorum and admission. Its expected result is `67108863` with all 26 bits set.
+The [site workload check](workload-capacity.md)
 requires the complete inventory and planned resources separately.
+`hardwareInventoryAssessment` checks [six per-host cases](../../tests/fixtures/HardwareInventoryProbe.sysml)
+for physical core counts and usable memory. The native tests use synthetic values.
+`storageQualificationAssessment` checks [27 native cases](../../tests/fixtures/StorageQualificationProbe.sysml)
+for allocations, replica I/O, manager survival and rebuild space at the required
+milestone. Compare the selected pair with three manager hosts. The four-, five- and
+six-host cases use the [maintenance comparison](workload-capacity.md#compare-maintenance-topologies).
+The private sizing check also evaluates
+each observed storage budget when [storage qualification](workload-capacity.md#qualify-observed-storage) is selected.
+`hardwareSizingAssessment` runs [30 native cases](../../tests/fixtures/HardwareSizingProbe.sysml)
+for host availability, whole-population totals, growth, dedicated RAM, both CPU limits,
+replicated storage, manager separation and protection renewal. The [private design check](workload-capacity.md#check-a-private-design)
+evaluates the selected VM quantities, survivor budgets and eligible Ceph pools separately.
 `platformGuestHandoffAssessment` checks [creation, evidence scope and guest release](verification.md#platform-guest-handoff)
 in 21 synthetic cases. `platformLifecycleAssessment` checks [template approval, retained provenance
 and delegated writes](verification.md#baseline-publication-and-delegated-capacity) in 24 cases.

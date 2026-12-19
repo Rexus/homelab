@@ -18,7 +18,23 @@ package PlatformUseCases {
         doc Scenario /* The operator selects ordinary HA or HA during maintenance and
             the approved host population. Service owners identify affected workloads,
             demand and protection obligations. Check the planned deployment and all
-            required outages together. Recheck observed placement after any change. */
+            required outages together. Compare each fixed evacuation with every
+            subsequent loss. On interruption keep the target excluded and trace the
+            failed members to the approved restoration plan. Keep storage management
+            available throughout. Recheck full rebuild capacity at first safe host
+            return before resuming the interrupted window. Recheck observed placement
+            after any change. */
+        doc Comparison /* Before choosing a maintenance topology, hold the workload,
+            failure budget, restoration targets and replication obligations fixed.
+            Compare distinct physical populations. Evaluate a different replica count
+            as a separate alternative. Identify the smallest passing population tested
+            for each policy or report that none passed. Keep the approved selection
+            until a separate change is authorized. */
+        doc Inventory /* The operator records hardware once per approved server, reviews
+            inventory changes and collects independent read-only observations before and
+            after a change. A replacement needs review even when the node name is reused.
+            Trace each disk class through the selected datastore to the physical media.
+            Reassess current free space and the required capacity to recover lost copies. */
         doc Refusal /* Defer the change or withhold the protection claim if a selection
             differs, any scenario fails or evidence is incomplete. A larger inventory
             requires an approved selection before it can count toward this deployment. */

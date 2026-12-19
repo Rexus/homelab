@@ -10,13 +10,15 @@ replacing it. Tier ownership remains separate from physical placement.
 [![Shared Platform guest providers and physical equipment](../../../../architecture/generated/platform/SharedPlatformProviders.svg)](../../../../architecture/generated/platform/SharedPlatformProviders.svg)
 
 **Logical view.** The Tier 0 hosting, storage and network providers support separately owned guests.
-The equipment row shows the reference server-to-network attachment. See the [provider model](../../../../architecture/model/cloud-infrastructure/shared-platform/PlatformLogicalArchitecture.sysml),
-[System Overall](../../../../architecture/generated/HomelabSystemOverall.svg) for consumer-to-provider
-and equipment-backing dependencies, and [Three-host placement](../../../../architecture/generated/HomelabThreeHostPlacement.svg)
-for the proposed Proxmox, Ceph and KaaS placement. The reference realization below describes the
-additional VM-to-Kubernetes nesting and workload ownership.
+The equipment row shows the reference server-to-network attachment. Follow the [provider model](../../../../architecture/model/cloud-infrastructure/shared-platform/PlatformLogicalArchitecture.sysml)
+and [System Overall](../../../../architecture/generated/HomelabSystemOverall.svg) to trace consumers
+through their providers to the equipment.
 In SkyView, open [PlatformLogicalArchitecture.sysml](../../../../architecture/model/cloud-infrastructure/shared-platform/PlatformLogicalArchitecture.sysml)
 and select **Shared Platform | Guest providers and physical equipment**.
+
+The [Ceph deployment by host](../../../deployment/foundation/proxmox/README.md#ceph-deployment-by-host)
+shows the selected four Proxmox hosts. The [three-host placement](../../../../architecture/generated/HomelabThreeHostPlacement.svg)
+shows the smaller HA example and Kubernetes voter placement.
 
 **Reference realization:** Proxmox supplies connected VM execution across the tiers. A service can run in a
 dedicated VM or in a Kubernetes cluster whose nodes are VMs. The hosting layer

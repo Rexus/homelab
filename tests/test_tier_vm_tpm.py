@@ -78,7 +78,7 @@ class VmTpm(TierRepositoryTestCase):
             'ansible_group_vars_paths': [str(group_vars)],
             'proxmox_api_url': 'https://127.0.0.1:9/',
             'proxmox_api_token_id': 'fixture@pve!plan', 'proxmox_api_token_secret': 'fixture-only',
-            'proxmox_storage_classes': {'local': {'vm_disk': 'disk-store'}},
+            'proxmox_storage_classes': {'shared': {'vm_disk': 'disk-store'}},
             'default_platform_node_name': 'node-a', 'default_linux_vm_template_id': 9101,
             'default_vm_network_zone_key': 'application',
             'network_zones': {'application': {'bridge': 'services', 'cidr_ipv4': '192.0.2.0/24'}},
@@ -133,6 +133,8 @@ class VmTpm(TierRepositoryTestCase):
                     absent = self.plan(fixture)
                     self.assertEqual(absent['actions'], ['create'])
                     self.assertEqual(absent['after']['tpm_state'], [])
+                    self.assertEqual({disk['interface']: disk['datastore_id'] for disk in absent['after']['disk']},
+                                     {'scsi0': 'disk-store'})
                     guest = inputs['vm_instances']['guest-1']
                     guest['tpm'] = {'datastore_id': 'tpm-store'}
                     self.write(fixture, configuration)

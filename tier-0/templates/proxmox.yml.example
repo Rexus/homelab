@@ -20,8 +20,9 @@ all:
   # Shared config/platform.tfvars: proxmox_storage_classes.shared.vm_disk.
   # Explicit datastore_id here or in one build overrides storage_class.
   storage_class: shared
-  # Tier 0-local image staging with Import content; not the live VM disk class.
-  image_datastore_id: local
+  # If CephFS is unavailable, set image_datastore_id: local before publication.
+  # Enable Import on the selected node's staging datastore. Keep the disk class above.
+  image_datastore_id: cephfs
   # The prepared VM administration VNet owns tagging. Clones select their own networks.
   # Reference: docs/deployment/foundation/proxmox/step-1c-sdn.md
   bridge: admin

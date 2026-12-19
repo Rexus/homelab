@@ -45,9 +45,12 @@ class CertificateAuthorityCompute(TierRepositoryTestCase):
         self.assertIsNone(raw_inputs['old-guest']['extra_disks'])
         guests = json.loads(self.terraform('output', '-json', 'guests').stdout)
         self.assertEqual(guests['old-guest']['extra_disks'], [])
+        self.assertEqual(guests['old-guest']['storage_class'], 'shared')
         self.assertEqual(guests['ca-1']['template_vm_id'], 9103)
+        self.assertEqual(guests['ca-1']['storage_class'], 'shared')
         disk = guests['ca-1']['extra_disks'][0]
         self.assertEqual(disk['interface'], 'scsi1')
+        self.assertEqual(disk['storage_class'], 'local')
         self.assertEqual(disk['size_gb'], 40)
         self.assertTrue(disk['iothread'])
 

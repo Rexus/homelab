@@ -60,6 +60,8 @@ class ProxmoxGuides(TierRepositoryTestCase):
         for term in ("AlmaLinux", "Rocky Linux", "Cloud server", "NoCloud", "amd64",
                      "siderolabs/qemu-guest-agent", "UEFI only", "Pre-Enroll keys unchecked",
                      "Ballooning unchecked", "`.raw` only", "not the compressed archive",
+                     "Node > cephfs > Import", "Node > local > Import", "image_datastore_id",
+                     "`vm-data` for shared disks", "`local-zfs` for local disks",
                      "VirtIO SCSI", "virtio-scsi-pci", "Convert to template", "unbooted",
                      "CloudInit Drive", "static IPv4/CIDR", "leave **User, Password, SSH public keys, DNS"):
             self.assertIn(term, guide)

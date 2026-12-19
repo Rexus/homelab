@@ -218,8 +218,12 @@ class WorkloadWrappers(unittest.TestCase):
 
         baseline, data, reviews, plans = fixture()
         for script in ("check_workload.py", "workload_plan.py", "workload_capacity.py", "check_capacity.py",
-                       "check_restoration.py", "guest_plan.py", "proxmox_capacity.py"):
+                       "check_restoration.py", "guest_plan.py", "proxmox_capacity.py", "guest_sizes.py",
+                       "quorum.py", "hardware_sizing.py", "ceph_capacity.py", "outage_analysis.py",
+                       "check_inventory.py", "host_inventory.py", "cluster_inventory.py",
+                       "storage_qualification.py", "ceph_placement.py", "pve_storage.py", "osd_media.py"):
             shutil.copyfile(SCRIPTS / script, self.scripts / script)
+        shutil.copyfile(SCRIPTS.parent / "config/guest-sizes.json", self.scripts.parent / "config/guest-sizes.json")
         (self.scripts / "capacity-model.json").write_text(json.dumps(baseline))
         pool = self.enroll(setup)
         current, other = (K8S, APP) if setup == "kubernetes" else (APP, K8S)

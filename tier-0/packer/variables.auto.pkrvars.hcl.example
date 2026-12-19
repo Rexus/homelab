@@ -5,4 +5,5 @@
 platform = "proxmox"
 image_name = "debian-12-cis-base-change-me"
 node_name = "pve01-change-me"
-storage_pool = "local-lvm-change-me"
+# Host-local VM disk on the selected build node.
+storage_pool = "local-zfs"

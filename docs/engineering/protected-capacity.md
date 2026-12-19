@@ -26,7 +26,7 @@ A changed digest requires review against the new model. Preserve the old inputs 
 
 The following **test fixture** illustrates the fields. Replace the illustrative host identities,
 procedure, probes and times with the approved site record. The example grants no approval.
-The SLA owner defines both deadlines in seconds from one event. The repository supplies no time targets.
+The SLA owner defines all deadlines in seconds from one event. The repository supplies no time targets.
 
 ```json
 {
@@ -53,7 +53,8 @@ The SLA owner defines both deadlines in seconds from one event. The repository s
 ```
 
 For `cache` and `intake`, also [add the guest request and reusable profiles](guest-handoff.md#approve-the-request)
-to this same JSON object before planning. The host inventory path uses the capacity fields alone.
+to this same JSON object before planning. Explicit host pools also require the
+[topology, sizing and loss budget](workload-capacity.md#choose-a-topology-once).
 
 Record `approvedPlanAndSla: true` only after the owner accepts the
 [restoration plan](../operations/06-resilience/recovery/README.md#plan-for-every-failure).
@@ -64,7 +65,7 @@ Tier 0. Check capacity, disks, networks and actual physical independence before 
 | --- | --- | --- |
 | `cache`, Tier 2 | For `redundant`, list every member and the one Keep Separate rule. Each VM needs a different eligible host. For `standalone`, list one VM and omit `rule`. | A verified survivor can serve the same VIP while the pair has lost protection. A lone cache must recover before serving. |
 | `intake`, Tier 1 | Use `standalone`, one `intake-1` key with its selected VMID and no rule. | Check a newly accepted version and independent recovery of the worker. Retained packages cannot demonstrate publication. |
-| `hosts`, Tier 0 | Use `ha`, `host-loss`, no `members` or `rule` and either the original three hosts or an [explicit topology](workload-capacity.md). Use the inventory path below without a Terraform receipt. | Reassess survivor quorum and affected services. Requalify the complete selection after repair. For a planned drain also check combined demand. |
+| `hosts`, Tier 0 | Use `ha`, `host-loss`, no `members` or `rule` and either the original three hosts or an [explicit topology](workload-capacity.md). | Reassess voter quorum and affected services. For an explicit pool, retain its applied review and fresh provider inventory for full requalification. |
 
 The admitted design supports a larger cache group if site eligibility, membership, probes and
 the deployment inputs support it. Record the change from the reference pair explicitly.
@@ -137,9 +138,32 @@ python3 "$SHARED/scripts/check_capacity.py" observe \
   --observation "$EVIDENCE/current.json" --max-observation-age "$AGE"
 ```
 
-For `hosts`, use the Tier 0 selection and omit `--receipt`. A successful check requires a fresh
-observation, verified service and all selected capacity. Each result identifies the binding and
-sample. Compare `selectedCount` with `remaining`. The claim is the target.
+For the original three-host selection, use the Tier 0 selection and omit `--receipt`.
+For an explicit topology, set `scope` to the directory containing the reviewed
+[pool and post-apply observation](workload-capacity.md#verify-the-resulting-placement).
+Retain the pinned peer files there. Run the host check with the complete pool as its selection.
+For a pool using [hardware discovery](workload-capacity.md#capture-the-physical-inventory),
+include fresh host and cluster samples in the post-apply observation before hashing it.
+During recovery, collect them after the incident starts. No sample may postdate the observation.
+Keep the original pool and its pre-change samples with the applied receipt.
+
+```bash
+python3 "$SHARED/scripts/check_capacity.py" observe \
+  --selection "$scope/pool.json" --observation "$EVIDENCE/current.json" \
+  --pool-receipt "$scope/applied.pool.json" --pool-observation "$scope/observed.json" \
+  --max-observation-age "$AGE"
+```
+
+For renewal, bind `bindingSHA256`, `poolReceiptSHA256` and `poolObservationSHA256` in the
+host sample to the exact bytes of `pool.json`, `applied.pool.json` and raw `observed.json`
+respectively. The compact `placement.json` cannot replace the provider record. Capture that
+record after apply, at or after incident start and no later than the host sample. It must
+meet both age limits. The checker repeats the pool review. Missing, stale or mismatched
+evidence withholds protection even when service remains verified.
+
+A successful check requires a fresh observation, verified service and all selected capacity.
+Each result identifies the binding and sample. Compare `selectedCount` with `remaining`.
+The claim is the target.
 A degraded or unconfirmed result withholds that claim. A nonzero exit leaves acceptance withheld.
 Inspect `remaining`, `serviceQualified` and
 `protectionQualified` separately. For a standalone guest, protection means the selected
@@ -165,9 +189,14 @@ for `repairPrerequisitesMet`. Never use that result as a command to perform reco
 - **Publication** requires `workspaceMounted`, `authorizedWriter`, `freshPublication`,
   `readerVerified`, `invalidRefused` and a separate `independentRecovery` check.
 - **Hosts** require an `online` and `caughtUp` flag on each selected host, including lost members.
-  Check majority, `quorate`, `writerSafe`, `storageAvailable`, `networkAvailable` and
+  Check `quorate`, `writerSafe`, `storageAvailable`, `networkAvailable` and
   `affectedServicesVerified`. Full protection also needs every host online and caught up,
   `fencingConfirmed`, `placementVerified`, `storageHealthy` and `capacityVerified`.
+  The original selection assumes one vote per host. For an explicit pool, report `externalVotes`
+  in both samples as a map from voting domain to observed Boolean reachability. Count only live
+  voters and each domain's own qualified witness against its configured quorum. To renew
+  protection, each domain must also retain quorum after `requiredHostLosses` further losses
+  plus one planned absence for the maintenance profile.
 
 ## Assess an incident
 
@@ -175,19 +204,69 @@ Add `--incident "$EVIDENCE/incident.json"` to the observation command. Supply
 `--service-observation` and `--protection-observation` with the original retained JSON files
 when the first confirmed times differ from the current sample. Keep the original incident start.
 Record `scenario`, `affectedService`, `startEvent`, `startEventIdentity`, `startedAt` and
-the current sample's `observedAt`. Include two objects named `service` and `protection`.
+the current sample's `observedAt`. Include `service` and `protection` objects.
 
-For each, repeat the event identity and affected service. Match `slaRevision` and `probe` to
-the approved plan. Record `verified`, `stillOutstanding`, `priorMiss` and `evidenceRef`.
+For a sized host pool, list the distinct commissioned nodes that failed in `failedHosts`.
+During [interrupted host maintenance](../operations/01-hosting/proxmox-ha.md#interrupted-host-maintenance),
+also record `maintenanceTarget` as a distinct approved node on the maintenance profile.
+Omit that field for an ordinary failure. The first-return observation must explicitly
+show `releasedForPlacement: false` on the target. Exclude its vote even if it is online.
+At full requalification any explicitly withheld release still blocks protection.
+Restoring the first host cannot authorize resuming work.
+Add a `firstHost` milestone with `nodeName` from that list and `probe: "first-host-return"`.
+Supply `--first-host-observation` for the retained sample at return. The host must be `online`,
+`caughtUp` and `releasedForPlacement` with current quorum, safe writer, fencing, storage and
+network confirmed. Other repairs may still be open. The SLA's `firstHostDeadlineSeconds`
+governs this return independently of service. Full protection cannot predate first return.
+
+If the first protection sample used a different provider record, pass the matching
+`--protection-pool-receipt` and `--protection-pool-observation` with `--protection-observation`.
+Otherwise the current pair must also match the retained sample. A later healthy result
+cannot establish an earlier return.
+
+### Ceph management and first return
+
+For a sized Ceph pool, record **continuous management** as a separate `management`
+milestone using probe `ceph-management-continuity`. Use the same event, service,
+SLA revision and common evidence fields as the other milestones. Set `continuous: true`
+and `verifiedAt` equal to `startedAt` only with evidence for the entire interval.
+The digest references the interval observation collected at the current `observedAt`.
+Use `--management-observation` for a separate host observation at that same instant
+or include the interval in the current host observation.
+
+For every selected domain record `cephManagement[domain]`. Identify an online
+`activeHost` outside the failed and drained set. Match `since` to `startedAt` and
+`through` to the current `observedAt`. The probe must establish `available: true`,
+`probePassed: true`, `uninterrupted: true` and `missedSamples: 0`. Keep the underlying
+monitoring records for owner review. A gap leaves the result open. A confirmed
+interruption remains a miss even after a successful takeover.
+
+At first safe return, pin the approved `poolReceiptSHA256` in that host observation.
+For each Ceph datastore, record `cephRebuild[datastore]` with the sorted
+`survivingHosts` running eligible OSDs, measured `rebuildLogicalGiB` after reserves
+and `headroomVerified: true` backed by the [raw space check](workload-capacity.md#read-the-storage-budgets).
+Include the first failed host only if it has returned to the storage population.
+Keep the maintenance target and any other failed members out. Verify capacity
+for every copy against the reviewed demand. Full protection still requires
+independent evidence of clean placement, complete membership and renewal.
+
+### Assess the incident
+
+For each milestone, repeat the event identity and affected service. Match `slaRevision` to
+the approved plan and use its service and protection probes for those milestones.
+Record `verified`, `stillOutstanding`, `priorMiss` and `evidenceRef`.
 For a completed milestone, use the SHA-256 of that exact observation as the reference and its
-timestamp as `verifiedAt`. Record `continuous: true` only for demonstrated uninterrupted service
+timestamp as `verifiedAt`, except for the management interval above. Record `continuous: true` only for demonstrated uninterrupted service
 at the start event. This requires a verified survivor in the loss sample. The sole worker has no peer.
 For an outstanding milestone retain the evidence reference, omit `verifiedAt`
 and record the confirmed outstanding state. Carry earlier misses forward.
 
 The [SLA check](../../shared/scripts/check_restoration.py) reports `met`, `missed` or `open`
-for each milestone. Both must pass for the incident to meet its SLA. Late technical recovery
+for service and protection. For a sized host pool also inspect `sla.firstHostVerdict`.
+With Ceph, inspect `sla.managementVerdict` and the [management recovery cases](../../tests/test_manager_recovery.py).
+All applicable milestones must pass for the incident to meet its SLA. Late technical recovery
 cannot erase a miss. Without an incident, the current result reports `not-assessed` for timing.
 A standalone SLA check can identify a miss but cannot establish timely return without the technical
 observations. Operator review must establish the provenance, completeness and integrity of the
-private records and the owner's acceptance. No site observation or outage is part of these tests.
+private records and the owner's acceptance. The [renewal fixtures](../../tests/test_requalification.py)
+exercise these distinctions using synthetic observations. They provide no site evidence.

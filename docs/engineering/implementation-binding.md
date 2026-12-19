@@ -95,9 +95,10 @@ Generic logical/product populations consume native parameters rather than A/B/C 
 [ThreeHostBaseline](../../architecture/model/configurations/ThreeHostBaseline.sysml) owns the
 selected counts, named subsets and baseline stateful placements; product allocations preserve their
 existing identities. Ceph host selection uses ascending `storageHostIndices`, with aligned OSD/copy
-vectors and per-host OSD collections. The selected OSD and worker counts remain unknown. Illustrative
-twenty-host eligibility and two-host rejection are analytical screens, not commissioned alternatives
-or evidence that existing Terraform/Ansible inputs implement the full configuration contract.
+vectors and per-host OSD collections. The three-host example leaves its OSD and worker counts
+open. The [four-host configuration](../../architecture/model/configurations/FourHostMaintenance.sysml)
+selects two OSDs per host. The twenty-host eligibility and two-host rejection examples test
+the selection rules. Site commissioning and Terraform or Ansible coverage require separate evidence.
 
 For [`HL-REQ-INTAKE-REUSE`](../../architecture/model/platform-services/software-supply/software-intake/SoftwareIntakeRequirements.sysml),
 `HL-VC-INTAKE-HIT` names the policy proxy as subject. In the [proxy policy tests](../../tests/test_tier_cache_policy.py),
@@ -323,7 +324,45 @@ Add `--maintenance` to use the published [four-host selection](../../architectur
 The ordinary pair screen uses the three-host baseline. For a selected deployment, use
 [topology and whole-pool admission](workload-capacity.md) to check the actual host map
 and complete Terraform demand across roots.
+For `HL-REQ-PLATFORM-COMBINED-CAPACITY`, reconcile each selected `HL-PROXMOX-VM`
+with its [profile and overrides](../../shared/scripts/guest_sizes.py) and provider devices.
+The [VM catalog](../../shared/config/guest-sizes.json) owns `vm.<size>.cores` and
+`vm.<size>.memory`. Export the resolved values with [workload_plan.py](../../shared/scripts/workload_plan.py).
+Bind `HL-HOST-CAPACITY` to the approved physical ID in `limits` and `HL-HOST-LOSS-SLA`
+to `restorationPlan.sla`. Check the declared [OSD, device and Fabric map](workload-capacity.md#qualify-ceph-backing)
+against each replicated datastore. The [private assessment](../../scripts/skyview/check_sizing.py)
+evaluates the native sums and floors before a site decision. Apply-time admission uses the
+reviewed pool and [full placement check](../../shared/scripts/check_workload.py).
 Changing the selection does not add a Proxmox host to a site or change a Terraform input.
+
+For [hardware discovery](workload-capacity.md#capture-the-physical-inventory), follow
+[`ServerEquipment`](../../architecture/model/cloud-infrastructure/shared-platform/PlatformLogicalArchitecture.sysml)
+through `physicalHostId` to the private `hardware` record. Its `HL-SERVER-DISK` and
+`HL-SERVER-NIC` occurrences correspond to `disks` and `nics` on that asset.
+[Host readings](../../shared/scripts/host_inventory.py) supply the online core count and
+usable MiB for [`HL-HOST-CAPACITY-MATCH`](../../architecture/model/cloud-infrastructure/shared-platform/hosting/PlatformConfiguration.sysml).
+[Cluster readings](../../shared/scripts/cluster_inventory.py) check the selected datastore,
+pool and daemon hosts. [Bind](workload-capacity.md#bind-the-observations) both to the
+same topology and repeat the comparison with fresh observations after apply.
+
+`HL-MAINTENANCE-DRAIN-ASSESSMENT` ties the maintenance decision to
+`HL-FN-PLATFORM-COMBINED-CAPACITY`. For the [outage report](workload-capacity.md#read-the-outage-report)
+the [placement search](../../shared/scripts/workload_capacity.py) fixes the evacuation.
+The [outage analysis](../../shared/scripts/outage_analysis.py) removes those exact node identities
+from each provider. [Private sizing](../../scripts/skyview/check_sizing.py) evaluates
+`HL-OUTAGE-POPULATION` for every distinct count combination and `HL-CFG-QUORUM-RETAINED`
+at the lowest observed vote count per configured denominator and floor. These share
+the native `survivors` result. The private report preserves each individual domain.
+`HL-CEPH-MANAGER-RETAINED` checks the smallest surviving manager population in
+`survivors`. For each store, `HL-REBUILD-MILESTONE` and `HL-SIZE-REBUILD` check
+the host count and lowest logical capacity at each applicable recovery point.
+Require space at first failed-host return with the drain still excluded, or earlier
+if `requireRebuildWhileDown` is set. `replicatedStorage` also retains the independent
+immediate I/O and observed space checks. Verify [continuity and return evidence](protected-capacity.md#ceph-management-and-first-return) separately.
+The [comparison](../../scripts/skyview/topology_comparison.py) checks matching assumptions
+and reports the [smallest passing candidate per copy count](workload-capacity.md#compare-maintenance-topologies).
+The [incident check](../../shared/scripts/check_capacity.py) evaluates the actual first
+host return separately from the projected population and the decision to resume work.
 
 ```bash
 python3 scripts/skyview/check_vm_pairs.py --selection architecture/generated/manifest.json --maintenance --pairs 3 --slots-per-host 3
@@ -620,14 +659,38 @@ the private client HTTPS ingress have separate acceptance paths.
 
 ## Ceph device backing and protected execution
 
+Follow [VM disk storage](../reference/platform-inputs.md#vm-disk-storage) through the
+[four-host selection](../../architecture/model/configurations/FourHostMaintenance.sysml).
+The selected configuration assessment records the resolved identifiers in
+`placementConsistency.vmDiskBacking`. Compare each planned disk with the effective
+site inputs, then check its volume on the node. An ID alone cannot establish the storage type.
+
+| Model identity | IaC selection | Check |
+| --- | --- | --- |
+| `HL-VM-DISK-DEFAULT` → `HL-PROXMOX-SHARED-STORE` → `HL-MAINT-STORAGE` | [Linux class map](../../shared/config/platform.tfvars) → [VM disk](../../tier-1/terraform/modules/vm/main.tf). Default `shared` resolves to `vm-data`. | Check [class and disk overrides](../../shared/scripts/guest_plan.py) and [all planned workloads](../../shared/scripts/workload_plan.py). Compare the [approved site pool](workload-capacity.md#qualify-ceph-backing) with the actual Ceph registration and readback. |
+| `HL-TALOS-REFERENCE-SHARED-STORE` | [Talos node inputs](../../tier-0/terraform/deployments/kubernetes/terraform.tfvars.example) select `vm-data` directly. | Match OS, EFI, TPM and seed disks where present. Check ISO media separately. |
+| `HL-VM-DISK-LOCAL-ID` | Explicit `local` selects `local-zfs`, including [cache](../../tier-2/terraform/deployments/cache/terraform.tfvars.example) and [intake](../../tier-1/terraform/deployments/intake/terraform.tfvars.example). | Check the hosting node and the actual volume. Another node with the same storage ID cannot establish accessibility. |
+| `HL-TEMPLATE-IMAGE-STORE` → `HL-PROXMOX-CEPHFS-IMPORT` | [Template catalog](../../tier-0/templates/proxmox.yml.example) or [immutable publication](../../tier-0/ansible/group_vars/immutable_template.yml.example) selects `cephfs` for `image_datastore_id`. | Verify Import content and the authorized image on the publishing node. The explicit `local` fallback changes staging only. Check the target template disk independently. |
+
 - The [Ceph product model](../../architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml)
-  owns the OSD extent and media roles. The checked-in
+  defines an optional `ceph` part (`HL-PROXMOX-CEPH`) of type `CephHostServices` on `ProxmoxHostRuntime`.
+  The four-host configuration selects that part on every host. Its `managersByHost` vector
+  makes `managerEnabled` true only on `pve01` and `pve02`. Compare those
+  assignments with the [private manager placement](workload-capacity.md#qualify-ceph-backing)
+  and observed daemon hosts. Check the active role separately because either manager can take it.
+  The checked-in
   [RBD CSI profile](../../shared/ansible/roles/cluster_platform/templates/ceph-rbd.yml.j2)
   consumes an existing pool. Use selected site inventory, OSD-to-device mappings, CRUSH rule and
   [failure capacity qualification](../deployment/foundation/proxmox/step-1b-cluster-ha.md#make-guests-movable)
   as independent evidence for the host, device and remaining-capacity assignments.
   The native publication gate exercises multi-device extents, shared media, and refusal of a
   foreign backing device using the model’s own host-membership rule.
+  For [observed storage](workload-capacity.md#qualify-observed-storage), follow
+  `HL-CEPH-OSD-DATA-EXTENT` and the optional DB/WAL roles to `HL-CEPH-EXTENT-PHYSICAL-BACKING`.
+  [Storage qualification](../../shared/scripts/storage_qualification.py) joins the selected
+  per-host disk IDs, pool and OSD UUIDs with the physical samples and current placement.
+  The plan supplies pending VM disk demand. [Private sizing](../../scripts/skyview/check_sizing.py)
+  passes each free-space budget to `HL-STORAGE-HEADROOM` under the combined capacity case.
 - The [protected runner model](../../architecture/model/platform-services/software-supply/software-delivery/HomelabDeliveryReferenceConfigurations.sysml)
   binds the runner's storage, management network, original workspace and scoped secret interface.
   The [Tier 0 runner starter](../../tier-0/terraform/deployments/infrastructure-runner/terraform.tfvars.example)

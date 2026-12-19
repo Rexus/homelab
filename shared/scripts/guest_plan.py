@@ -122,13 +122,12 @@ def _disk(datastore, size):
     return {"datastore": datastore, "sizeGiB": size}
 
 
-def _storage(vm, variables, values, init):
-    classes = variables["proxmox_storage_classes"]
-    defaults = variables.get("cache_vm_defaults", {})
+def expected_linux_storage(vm, classes, defaults):
+    """Resolve the same per-disk choices for guest handoff and combined workload plans."""
     storage = vm.get("storage_class")
     if storage is None:
         storage = defaults.get("storage_class")
-    selected = classes[storage or "local"]
+    selected = classes[storage or "shared"]
     boot = selected["vm_disk"]
     expected = {"scsi0": _disk(boot, vm["disk_size_gb"])}
     extras = vm.get("extra_disks")
@@ -141,10 +140,15 @@ def _storage(vm, variables, values, init):
         if not store:
             store = classes[disk["storage_class"]]["vm_disk"] if disk.get("storage_class") else boot
         expected[interface] = _disk(store, disk["size_gb"])
+    return expected, vm.get("initialization_datastore_id") or selected.get("cloud_init_drive") or boot
+
+
+def _storage(vm, variables, values, init):
+    expected, initialization = expected_linux_storage(
+        vm, variables["proxmox_storage_classes"], variables.get("cache_vm_defaults", {}))
     disks = unique_fields((row["interface"], _disk(row["datastore_id"], row["size"])) for row in values["disk"])
     require(disks == expected, "planned-disk-backing-mismatch")
-    require(init["datastore_id"] == (vm.get("initialization_datastore_id") or selected.get("cloud_init_drive")
-                                     or boot), "planned-initialization-backing-mismatch")
+    require(init["datastore_id"] == initialization, "planned-initialization-backing-mismatch")
     return disks
 
 

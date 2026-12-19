@@ -28,14 +28,16 @@ shared_network_zones = {
 
 proxmox_storage_classes = {
   local = {
-    vm_disk = "local-lvm-change-me"
+    # Host-local VM disks. The "local" import fallback is a separate datastore.
+    vm_disk = "local-zfs"
   }
   shared = {
-    vm_disk = "shared-change-me"
+    # Proxmox datastore ID. Verify the Ceph backend and pool separately.
+    vm_disk = "vm-data"
   }
   fast = {
     vm_disk = "nvme-change-me"
     # Omit cloud_init_drive to use vm_disk for the cloud-init disk as well.
-    cloud_init_drive = "local-lvm-change-me"
+    cloud_init_drive = "local-zfs"
   }
 }

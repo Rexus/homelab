@@ -25,7 +25,33 @@ package PlatformProductArchitecture {
     dependency <'HL-DELEGATED-CLI-EXECUTION'> from 'Protected provisioning CLI'
         to PlatformFunctionalArchitecture::DelegateTemplateCapacity;
 
-    part def LocalGuestDiskService {
+    part def <'HL-PROXMOX-DATASTORE-TYPE'> ProxmoxDatastore {
+        attribute datastoreId : ScalarValues::String;
+        doc /* A Proxmox storage ID identifies a storage registration. It is independent
+            of a Terraform class, Ceph pool, filesystem name and individual VM volume. */
+    }
+    part def ProxmoxGuestDatastore specializes ProxmoxDatastore;
+    part def CephFsImportStore specializes ProxmoxDatastore {
+        ref part <'HL-CEPHFS-HOSTS'> storageHosts : CephHostServices[1..*] ordered;
+        doc /* Import content on CephFS uses the same Ceph hosts as the block service.
+            Confirm the filesystem, metadata servers, data and metadata pools and access
+            on the publishing node independently of the VM disk pool. */
+    }
+    item def VmDiskStorageClass {
+        attribute className : ScalarValues::String;
+        ref part datastore : ProxmoxGuestDatastore;
+    }
+    item <'HL-VM-DISK-DEFAULT'> defaultVmDisks : VmDiskStorageClass {
+        attribute :>> className = "shared";
+        doc /* Linux guests without an explicit class select the shared class in the
+            Terraform VM path. An extra disk inherits the boot datastore unless it selects
+            its own class or datastore ID. Explicit local selections stay on their host.
+            Talos uses the datastore ID directly. Template publication and LXC have
+            independent inputs. This default never authorizes moving an existing disk. */
+    }
+    bind defaultVmDisks.datastore = FourHostMaintenance::sharedVmDisks;
+
+    part def LocalGuestDiskService specializes ProxmoxGuestDatastore {
         doc /* Local guest disks require access to the selected host's storage.
             The Terraform module also permits explicitly selected datastore classes; this
             observation does not forbid other qualified storage or select them for every guest. */
@@ -182,6 +208,7 @@ package PlatformProductArchitecture {
             the in-image package when the profile enables the Proxmox QEMU channel. */
     }
     part def <'HL-PROXMOX-VM'> ProxmoxVm {
+        item commitment[0..1] : PlatformConfiguration::GuestCommitment;
         doc /* One QEMU VM eligible for platform-managed placement. Its operating
             system, devices and service belong to the selected guest design. */
     }
@@ -257,7 +284,10 @@ package PlatformProductArchitecture {
         = virtualization.guestSdn {
         doc /* Reuse the selected zones and VNets without creating a second inventory. */
     }
-    part def ProxmoxHostRuntime {
+    part def <'HL-PROXMOX-RUNTIME-TYPE'> ProxmoxHostRuntime {
+        part <'HL-PROXMOX-CEPH'> ceph[0..1] : CephHostServices;
+        doc Storage /* Selecting the host's Ceph role binds that owned part to one storage
+            membership. A compute-only runtime can omit the role. */
         doc /* Proxmox execution on one tangible host, not another equipment instance.
             Logical control-plane member allocations designate distinct VMs on this runtime.
             Capacity, placement enforcement, quorum and fencing remain unverified. */
@@ -287,14 +317,42 @@ package PlatformProductArchitecture {
     allocation <'HL-PLACE-CONTROL-C'> allocate
         HomelabLogicalArchitecture::context.homelab.'Control KaaS'.memberC to virtualization.pve03;
 
-    part def CephMonitor;
+    part def <'HL-CEPH-MONITOR-TYPE'> CephMonitor {
+        doc /* One vote in the storage monitor map, independent of host cluster voting. */
+    }
+    part def <'HL-CEPH-MANAGER-TYPE'> CephManager {
+        doc /* One host-owned daemon. Monitors select one active manager. The others
+            are standbys on distinct hosts. Managers have no monitor votes. Surviving
+            placement alone cannot prove uninterrupted management during takeover. */
+    }
+    part def <'HL-PRODUCT-HARDWARE-REVIEW'> ProxmoxCapacityReview {
+        ref part selection : PlatformConfiguration::DeploymentTopology;
+        ref item readings[0..*] : PlatformConfiguration::HostReading;
+        doc Discovery /* Read online cores, kernel memory, physical disks and adapters
+            on each selected server. Resolve the integrated Ceph pool through its Proxmox
+            datastore. Compare the voter and manager hosts, OSD placement and replication
+            settings to the approved pool. Keep disk extent qualification independent. */
+        ref part workloads[1..*] : ProxmoxVm;
+        ref part storage[0..*] : CephReplicatedBlockService;
+        doc /* Resolve each selected VM once by VMID across all roots. Project its effective
+            size and disks from the complete planned state. Compare to the approved physical
+            server map and each required surviving placement. Reconcile deployed inventory,
+            votes and storage eligibility before renewing any protection claim. */
+    }
+    dependency <'HL-SIZE-HOSTS'> 'Compute' from ProxmoxCapacityReview to PlatformLogicalArchitecture::ServerEquipment;
+    dependency <'HL-SIZE-GUESTS'> 'VM demand' from ProxmoxCapacityReview to ProxmoxVm;
+    dependency <'HL-SIZE-STORES'> 'RBD' from ProxmoxCapacityReview to CephReplicatedBlockService;
+    dependency <'HL-SIZE-SLA'> from ProxmoxCapacityReview to PlatformConfiguration::HardwarePolicy;
+    dependency <'HL-SIZE-ACTION'> 'Assesses' from ProxmoxCapacityReview to PlatformFunctionalArchitecture::assessCombinedCapacity;
 
     part def <'HL-CEPH-PHYSICAL-STORAGE-DEVICE-TYPE'> CephPhysicalStorageDevice
-        specializes PlatformLogicalArchitecture::StorageEquipment {
+        specializes PlatformLogicalArchitecture::HostDisk {
         doc /* A tangible backing role. Actual media identifiers and common infrastructure
             come from accepted site records. A CRUSH device class does not identify this hardware. */
     }
     part def <'HL-CEPH-BLOCK-EXTENT-TYPE'> CephBlockExtent {
+        attribute extentBytes : ScalarValues::Integer;
+        assert constraint { extentBytes > 0 }
         ref part <'HL-CEPH-EXTENT-PHYSICAL-BACKING'> physicalBacking[1..*] : CephPhysicalStorageDevice;
         doc /* A host-local block device, partition or managed volume used as an OSD extent.
             Extents can share physical backing. An extent reference alone cannot establish
@@ -319,6 +377,7 @@ package PlatformProductArchitecture {
             from the number of OSDs or use media names as a host-failure-domain proof. */
     }
     part def <'HL-CEPH-OSD-TYPE'> CephObjectStorageService {
+        attribute osdUuid : ScalarValues::String;
         ref part hostDataTier : CephHostDataTier;
         ref part <'HL-CEPH-OSD-DATA-EXTENT'> dataExtent[1] : CephBlockExtent
             subsets hostDataTier.configuredExtents;
@@ -334,26 +393,55 @@ package PlatformProductArchitecture {
             assigned to a fixed OSD. Source: Ceph Squid BlueStore and CRUSH references. */
     }
     part def <'HL-CEPH-HOST-SERVICES-TYPE'> CephHostServices {
-        ref part monitors[0..*] : CephMonitor;
+        attribute monitorCount : ScalarValues::Integer;
+        attribute managerCount : ScalarValues::Integer;
+        attribute managerEnabled : ScalarValues::Boolean = managerCount == 1;
+        part <'HL-CEPH-HOST-MON'> monitors[monitorCount] : CephMonitor;
+        part <'HL-CEPH-HOST-MGR'> managers[managerCount] : CephManager;
+        assert constraint { monitorCount >= 0 and (managerCount == 0 or managerCount == 1) }
+        ref part publicNetwork : PlatformNetworkArchitecture::StorageSegment =
+            PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Storage clients';
+        ref part clusterNetwork : PlatformNetworkArchitecture::StorageSegment =
+            PlatformNetworkArchitecture::'Platform network plan'.'Fabric'.'Storage replication';
+        port publicLink : PlatformNetworkArchitecture::StorageLink;
+        port clusterLink : PlatformNetworkArchitecture::StorageLink;
+        connection <'HL-CEPH-HOST-PUBLIC'> connect publicLink to publicNetwork.hosts;
+        connection <'HL-CEPH-HOST-CLUSTER'> connect clusterLink to clusterNetwork.hosts;
+        doc Fabric /* The selected Proxmox host fabric carries Ceph public client and monitor
+            traffic separately from OSD replication, heartbeat and recovery. No guest VNet. */
         attribute osdCount : ScalarValues::Integer;
         part <'HL-CEPH-HOST-DATA-TIER'> dataTier : CephHostDataTier;
         part <'HL-CEPH-HOST-OSD-COLLECTION'> objectStorageDaemons[osdCount] : CephObjectStorageService;
         bind objectStorageDaemons.hostDataTier = dataTier;
         assert constraint { osdCount >= 1 }
-        doc /* Storage-host role with a configurable OSD population. Monitor references
+        doc /* Storage-host role with a configurable OSD population. Monitor and manager counts
             are separate from daemon/disk counts. A configuration may select heterogeneous
             per-host OSD counts; actual device/capacity assignments remain site inputs. */
     }
-    part def CephReplicatedBlockService {
+    part def <'HL-CEPH-CLUSTER-TYPE'> CephReplicatedBlockService {
+        attribute poolName : ScalarValues::String;
+        attribute clusterFsid : ScalarValues::String;
+        attribute crushRuleName : ScalarValues::String;
+        doc Qualification /* Compare the selected RBD pool, cluster and host-separating
+            placement rule with the current maps. Resolve both intended and acting
+            members of every placement group through OSD UUIDs to host-owned extents.
+            Use remaining space after reserves for the separate free-space assessment. */
         ref part configuration : PlatformConfiguration::CephConfiguration;
         attribute storageHostCount : ScalarValues::Integer = configuration.storageHostCount;
         attribute monitorCount : ScalarValues::Integer = configuration.monitorCount;
-        part storageHosts : CephHostServices[storageHostCount] ordered;
-        part monitors[monitorCount] : CephMonitor;
+        ref part storageHosts : CephHostServices[storageHostCount] ordered;
+        ref part monitors[monitorCount] : CephMonitor;
+        attribute managerCount : ScalarValues::Integer = configuration.managerCount;
+        ref part managers[managerCount] : CephManager = storageHosts.managers;
+        doc Membership /* A pool references the host-owned services. The same ordered
+            storage membership selects per-host OSD counts, physical slots and daemon
+            roles. A change of active manager leaves the daemon ownership unchanged. */
         assert constraint {
             (1..storageHostCount)->ControlFunctions::forAll {
                 in i : ScalarValues::Integer;
-                storageHosts#(i).osdCount == configuration.osdCountsByHost#(i)
+                storageHosts#(i).osdCount == configuration.osdCountsByHost#(i) and
+                storageHosts#(i).monitorCount == configuration.monitorsByHost#(configuration.storageHostIndices#(i)) and
+                storageHosts#(i).managerCount == configuration.managersByHost#(configuration.storageHostIndices#(i))
             }
         }
         attribute replicas : ScalarValues::Integer = configuration.poolReplicaCount;
@@ -377,6 +465,10 @@ package PlatformProductArchitecture {
             Existing shared/ansible/roles/cluster_platform consumes a commissioned Ceph pool
             through RBD CSI; it does not establish these pool or physical placement settings. */
     }
+    ref part <'HL-PRODUCT-CEPH-DEPLOYMENT'> deployedStorage : CephReplicatedBlockService =
+        FourHostMaintenance::storage;
+    doc ProductSelection /* The four-host deployment owns the selected storage membership.
+        The smaller HA analysis below remains bound to its own host and workload placements. */
     part <'HL-PRODUCT-CEPH'> replicatedBlock : ThreeHostBaseline::CephTopology;
     allocation <'HL-PLACE-CEPH-A'> allocate replicatedBlock.hostA to virtualization.pve01;
     allocation <'HL-PLACE-CEPH-B'> allocate replicatedBlock.hostB to virtualization.pve02;
@@ -387,16 +479,16 @@ package PlatformProductArchitecture {
 
     allocation <'HL-ALLOC-HOSTING-PRODUCT'> 'VM execution' allocate
         HomelabLogicalArchitecture::context.homelab.'Shared platform'.Hosting
-        to virtualization;
+        to FourHostMaintenance::runtimes;
     allocation <'HL-ALLOC-STORAGE-PRODUCT'> 'Local disks' allocate
         HomelabLogicalArchitecture::context.homelab.'Shared platform'.'Guest storage'.local
-        to virtualization.'Local guest disks';
-    allocation <'HL-ALLOC-REPLICATED-STORAGE'> 'Replicated block' allocate
+        to FourHostMaintenance::runtimes.'Local guest disks';
+    allocation <'HL-ALLOC-REPLICATED-STORAGE'> 'Shared VM disks' allocate
         HomelabLogicalArchitecture::context.homelab.'Shared platform'.'Guest storage'.replicated
-        to replicatedBlock;
+        to FourHostMaintenance::sharedVmDisks;
     allocation <'HL-ALLOC-NETWORK-PRODUCT'> 'NIC attachment' allocate
         HomelabLogicalArchitecture::context.homelab.'Shared platform'.'Guest network'
-        to virtualization.'Guest attachment';
+        to FourHostMaintenance::runtimes.'Guest attachment';
 
     dependency <'HL-HOSTING-EQUIPMENT'> 'Requires physical server capacity'
         from virtualization

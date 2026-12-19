@@ -1,5 +1,6 @@
 package ControlKaasTalosReference {
     private import ScalarValues::String;
+    private import PlatformProductArchitecture::ProxmoxGuestDatastore;
     private import PlatformProductArchitecture::ProxmoxVirtualNic;
     private import PlatformProductArchitecture::QemuGuestAgent;
     private import PlatformProductArchitecture::VirtualGuestDisk;
@@ -13,18 +14,13 @@ package ControlKaasTalosReference {
 
     doc /* Selected signed Talos reference branch in tier-0/terraform/deployments/kubernetes.
         This models the configured VM equipment and inputs. It does not record an installed site,
-        an image digest, storage technology, exact host devices, a running cluster, or recovery. */
+        an image digest, exact host devices, a running cluster, or recovery. */
 
     item def SignedTalosNoCloudInputs specializes SignedBootComponents {
         attribute mediaDatastore : String;
         doc /* Approved signed NoCloud ISO and matching signed installer for the same selected
             Talos release and schematic with the QEMU agent. The repository reference leaves
             exact version and SHA-256 to acceptance. Retained template adoption is another branch. */
-    }
-    part def ProxmoxControlDatastore {
-        attribute datastoreId : String;
-        doc /* Named infrastructure reference supplied to the VM resource. A datastore ID
-            does not specify a storage backend, independent disks, replication or recovery. */
     }
     part def TalosSystemVolume;
     part def TalosControlSystemDisk specializes VirtualGuestDisk {
@@ -86,7 +82,7 @@ package ControlKaasTalosReference {
         ref part <'HL-TALOS-VM-NETWORK'> 'Control cluster network' : GuestNetworkSegment {
             port guests : GuestNetworkLink :>> GuestNetworkSegment::guests;
         }
-        ref part <'HL-TALOS-VM-DATASTORE'> 'Live datastore · shared' : ProxmoxControlDatastore;
+        ref part <'HL-TALOS-VM-DATASTORE'> 'Live datastore · vm-data' : ProxmoxGuestDatastore;
         ref item <'HL-TALOS-VM-MEDIA'> 'Approved Talos ISO and installer' : SignedTalosNoCloudInputs;
 
         connection <'HL-TALOS-VM-NETWORK-ATTACHMENT'> 'Control network attachment'
@@ -108,23 +104,23 @@ package ControlKaasTalosReference {
         dependency <'HL-TALOS-VM-SEED'> 'Static networking only'
             from 'VirtIO NIC' to 'ide2 · NoCloud seed';
         dependency <'HL-TALOS-VM-DISK-STORE'> 'System disk backing'
-            from 'scsi0 · system disk' to 'Live datastore · shared';
+            from 'scsi0 · system disk' to 'Live datastore · vm-data';
         dependency <'HL-TALOS-VM-TPM-STORE'> 'TPM state backing'
-            from 'vTPM state disk' to 'Live datastore · shared';
+            from 'vTPM state disk' to 'Live datastore · vm-data';
         dependency <'HL-TALOS-VM-EFI-STORE'> 'EFI disk backing'
-            from 'EFI variables disk · 4 MiB' to 'Live datastore · shared';
+            from 'EFI variables disk · 4 MiB' to 'Live datastore · vm-data';
         dependency <'HL-TALOS-VM-SEED-STORE'> 'NoCloud drive backing'
-            from 'ide2 · NoCloud seed' to 'Live datastore · shared';
+            from 'ide2 · NoCloud seed' to 'Live datastore · vm-data';
     }
 
     item <'HL-TALOS-SIGNED-BOOT-INPUTS'> signedInstallInputs : SignedTalosNoCloudInputs {
         attribute :>> mediaDatastore = "local";
     }
-    part <'HL-TALOS-REFERENCE-SHARED-STORE'> 'Starter Proxmox datastore' : ProxmoxControlDatastore {
-        attribute :>> datastoreId = "shared";
-        doc /* Explicit starter value passed as datastore_id, independent of the Shared
-            repository's Linux storage class map and the proposed Ceph CSI/RBD service. */
+    ref part <'HL-TALOS-REFERENCE-SHARED-STORE'> 'Starter Proxmox datastore' : ProxmoxGuestDatastore {
+        doc /* nodes.*.datastore_id names the same Proxmox registration directly.
+            Check each node separately from the Linux class map and the ISO source. */
     }
+    bind 'Starter Proxmox datastore' = FourHostMaintenance::sharedVmDisks;
     dependency <'HL-TALOS-DATASTORE-PHYSICAL-BACKING'> 'Requires qualified storage backing'
         from 'Starter Proxmox datastore'
         to HomelabLogicalArchitecture::context::homelab::Hardware::'Storage devices';
@@ -135,7 +131,7 @@ package ControlKaasTalosReference {
     part def StarterSignedTalosVm specializes SignedTalosControlPlaneVm {
         attribute exampleProxmoxNodeName : String;
         ref part :>> 'Control cluster network' = PlatformNetworkArchitecture::'Platform network plan'.'Control'.'Control cluster';
-        ref part :>> 'Live datastore · shared' = 'Starter Proxmox datastore';
+        ref part :>> 'Live datastore · vm-data' = 'Starter Proxmox datastore';
         ref item :>> 'Approved Talos ISO and installer' = signedInstallInputs;
     }
     part <'HL-TALOS-CONTROL-STARTER'> 'Signed Control starter example' {

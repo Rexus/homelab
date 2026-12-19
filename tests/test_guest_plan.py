@@ -90,6 +90,35 @@ class GuestPlan(unittest.TestCase):
         with self.assertRaises(Rejected):
             self.project()
 
+    def test_default_shared_boot_and_explicit_local_data_follow_the_class_map(self):
+        del self.vm["storage_class"]
+        classes = self.variables["proxmox_storage_classes"]["value"]
+        with self.assertRaises(Rejected):
+            self.project()  # A local class alone cannot satisfy an omitted boot class.
+        classes["shared"] = {"vm_disk": "site-rbd"}
+        with self.assertRaisesRegex(Rejected, "planned-disk-backing-mismatch"):
+            self.project()
+        for field in ("disk", "initialization", "efi_disk", "tpm_state"):
+            self.values[field][0]["datastore_id"] = "site-rbd"
+        guest = self.project()
+        self.assertEqual(guest["disks"]["scsi0"]["datastore"], "site-rbd")
+        self.assertEqual(guest["disks"]["scsi1"]["datastore"], "local")
+        self.assertEqual(guest["initializationDatastore"], "site-rbd")
+        del self.vm["extra_disks"][0]["storage_class"]
+        self.values["disk"][1]["datastore_id"] = "site-rbd"
+        self.assertEqual(self.project()["disks"]["scsi1"]["datastore"], "site-rbd")
+
+    def test_cache_default_precedes_shared_and_member_precedes_cache_default(self):
+        self.variables["proxmox_storage_classes"]["value"]["shared"] = {"vm_disk": "site-rbd"}
+        defaults = {"storage_class": "shared"}
+        self.variables["cache_vm_defaults"] = {"value": defaults}
+        self.assertEqual(self.project()["disks"]["scsi0"]["datastore"], "local")
+        self.vm["storage_class"] = None
+        with self.assertRaisesRegex(Rejected, "planned-disk-backing-mismatch"):
+            self.project()
+        defaults["storage_class"] = "local"
+        self.assertEqual(self.project()["disks"]["scsi0"]["datastore"], "local")
+
     def test_extra_storage_precedence_and_initialization(self):
         self.variables["proxmox_storage_classes"]["value"].update(
             archive={"vm_disk": "bulk"}, local={"vm_disk": "local", "cloud_init_drive": "cfg"})

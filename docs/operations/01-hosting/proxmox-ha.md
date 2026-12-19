@@ -453,10 +453,29 @@ and select **Shared Platform | Maintain one host with HA**.
    [owner and SLA for recovery](../06-resilience/recovery/README.md#plan-for-every-failure).
    Review [quorum and fencing](#read-status) and the actual guest placements and rules.
    Use the [combined workload check](../../engineering/workload-capacity.md) to test
-   every further host loss from the same evacuation plan. Check cluster, storage
+   every combination of further losses up to the SLA budget from the same evacuation.
+   In the [outage report](../../engineering/workload-capacity.md#read-the-outage-report),
+   inspect the target's complete `drains` entry. A passing `drainStatus` covers the
+   evacuation alone. Require the entire window and the full selection to pass.
+   If the pool uses discovery, [collect current host and cluster evidence](../../engineering/workload-capacity.md#capture-the-physical-inventory)
+   before the drain. Resolve any changed server, disk, adapter or daemon placement first.
+   Verify [surviving CPU, RAM and disk space](../../reference/capabilities/04-hosting/05-availability.md#size-the-surviving-hardware)
+   with growth and protected reserves. Check cluster, storage
    and service quorum, safe writes, network paths, peer separation and capacity for all
    required restarts together. **Stop** on a failed check, missing or stale evidence,
    an active drain or a blocked move.
+
+   **Keep the four-host Ceph example on hold.** A drain plus a failure leaves only
+   two of the three required MON votes and can leave one replica where two are required.
+   Check [storage eligibility](../../engineering/workload-capacity.md#qualify-ceph-backing)
+   and [compare maintenance topologies](../../engineering/workload-capacity.md#compare-maintenance-topologies)
+   before proceeding. Either order of losing the manager pair breaks the continuous
+   management requirement, even in a larger pool. Start recording availability
+   before the drain and retain coverage through recovery.
+   Verify the Ceph manager pair separately from Proxmox HA managers.
+   On `pve01` and `pve02`, confirm one active Ceph manager and one ready standby.
+   Either host can hold the active role.
+
 2. From **an authorized Proxmox shell on a host that will stay online**, enter the
    approved node name from `pvecm nodes` (for example, `pve04`). [1][8]
 
@@ -493,9 +512,14 @@ and select **Shared Platform | Maintain one host with HA**.
 
 ### What if another host fails during maintenance?
 
-Suppose `pve04` is drained and `pve02` fails. The minimum pool follows **4 → 3 → 2 → 3 → 4**.
+Assume the site's voting and storage design passed preflight. Suppose `pve04` is drained
+and `pve02` fails. The minimum pool follows **4 → 3 → 2 → 3 → 4**.
 The first return to three can qualify the interrupted work on `pve04`. Only the return
 to four can qualify a new drain.
+
+Record `maintenanceTarget` as `pve04` and `failedHosts` as `["pve02"]` in the host incident.
+The [first-return sample](../../engineering/protected-capacity.md) must show `pve04`
+excluded from placement. Do not count its vote toward the repaired selection.
 
 1. **Suspend planned work.** Leave `pve04` in a safe state and open an incident under
    each affected service's [restoration plan and SLA](../06-resilience/recovery/README.md#plan-for-every-failure).
@@ -505,8 +529,15 @@ to four can qualify a new drain.
 2. **Prioritize restoring `pve02`.** Follow the approved recovery path to repair and
    rejoin the failed host. Verify its identity and data catch-up. If recovery changes
    the selected identity, keep the window on hold and reassess the changed selection.
-   Record service return and restored protection separately against the original SLA
-   event. Retain any missed deadline.
+   Record the first failed host to return, even if only one host failed. It must
+   be online, caught up and released for placement with quorum, safe writes, fencing
+   and working network and storage. Measure that first return, usable service and full
+   protection against their own deadlines from the original SLA start event. A first
+   repair can meet its deadline while protection remains degraded. Retain each first
+   observation and any missed deadline.
+   Check [management and rebuild evidence](../../engineering/protected-capacity.md#ceph-management-and-first-return).
+   Verify space to rebuild every copy at first safe return with the maintenance
+   host still excluded. A healthy snapshot cannot establish uninterrupted service.
 3. **Decide whether to resume the same window.** With `pve04` still excluded, verify
    the full set of `N − 1` eligible hosts for a pool that started with `N`. Require
    armed HA, cluster, storage and service quorum, safe writes, separated peers, usable
@@ -515,7 +546,10 @@ to four can qualify a new drain.
    work suspended and escalate under the recovery plan.
 4. **Complete the original task.** Once cleared, resume work on `pve04` only. Follow
    [actions 4–5](#node-maintenance) to return it and verify all `N` hosts and full
-   protection before considering another drain. Each new target requires a fresh decision.
+   protection before considering another drain. Reconcile the complete pool against
+   [fresh inventory and the applied receipt](../../engineering/workload-capacity.md#verify-the-resulting-placement)
+   before renewing protection. For discovery, collect again after all hosts return.
+   Each new target requires a fresh decision.
 
 <a id="cluster-maintenance"></a>
 

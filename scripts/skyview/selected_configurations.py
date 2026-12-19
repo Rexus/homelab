@@ -77,12 +77,19 @@ def queries(configuration=CONFIGURATION, placements=True):
         fields.extend(role + "." + field for field in
                       ("hostCount", "controlPlaneMemberCount", "workerCount", "quorum", "controlPlaneMembersByHost"))
     fields.extend("ceph." + field for field in ("hostCount", "storageHostCount", "storageHostIndices", "osdCountsByHost",
-                  "monitorCount", "monitorQuorum", "monitorsByHost", "poolReplicaCount",
+                  "monitorCount", "monitorQuorum", "monitorsByHost", "managerCount", "managersByHost", "poolReplicaCount",
                   "minimumReplicasForIO", "replicaCopiesByHost"))
     values = {field: configuration + "::" + field.replace(".", "::") for field in fields}
     collections = {}
     if placements:
         values["maintenance.hostCount"] = MAINTENANCE + "::hostCount"
+        values["vmDisk.className"] = "PlatformProductArchitecture::defaultVmDisks::className"
+        values["vmDisk.datastoreId"] = "FourHostMaintenance::sharedVmDisks::datastoreId"
+        values["vmDisk.localDatastoreId"] = "FourHostMaintenance::localDatastoreId"
+        values["vmDisk.importDatastoreId"] = "FourHostMaintenance::templateImports::datastoreId"
+        for field in fields:
+            if field.startswith("ceph."):
+                values["maintenance." + field] = MAINTENANCE + "::" + field.replace(".", "::")
         collections = {
             "maintenancePhysical": {"owner": "FourHostMaintenance::servers", "feature": "hosts",
                                     "sharedDefinition": "PlatformLogicalArchitecture::ServerEquipment"},
@@ -90,8 +97,8 @@ def queries(configuration=CONFIGURATION, placements=True):
                                    "sharedDefinition": "PlatformProductArchitecture::ProxmoxHostRuntime"},
             "physical": {"owner": SYSTEM + "::Hardware::'Physical servers'", "feature": "hosts"},
             "runtime": {"owner": "PlatformProductArchitecture::virtualization", "feature": "hosts"},
-            "storage": {"owner": "PlatformProductArchitecture::replicatedBlock", "feature": "storageHosts",
-                        "memberReferences": ["monitors"]},
+            "storage": {"owner": "PlatformProductArchitecture::replicatedBlock", "feature": "storageHosts"},
+            "productStorage": {"owner": "FourHostMaintenance::storage", "feature": "storageHosts"},
             "monitors": {"owner": "PlatformProductArchitecture::replicatedBlock", "feature": "monitors"},
         }
         for role, name in (("lab", "Lab KaaS"), ("services", "Services KaaS"), ("control", "Control KaaS")):
@@ -160,6 +167,16 @@ def obligations(inspection=None, configuration=CONFIGURATION):
             f"HomelabRecoveryRequirements::HostMaintenancePopulation({MAINTENANCE}.hostCount) and "
             f"PlatformConfiguration::TopologyAllowed(true, {MAINTENANCE}.hostCount, {MAINTENANCE}.hostCount) and "
             f"not HomelabRecoveryRequirements::HostMaintenancePopulation({MAINTENANCE}.hostCount - 1)")
+        # Group related checks within the pinned evaluator's integer result mask.
+        product = MAINTENANCE + ".ceph"
+        result["maintenanceHostPopulation"] += (
+            f" and PlatformConfiguration::EvaluateOsdCounts({product}.storageHostCount, {product}.osdCountsByHost)"
+            f" and PlatformConfiguration::ManagerPair({MAINTENANCE}.hostCount, {product}.managerCount, {product}.managersByHost)"
+            f" and PlatformConfiguration::EvaluateQuorumPlacement({MAINTENANCE}.hostCount, {product}.monitorCount,"
+            f" {product}.monitorQuorum, {product}.monitorsByHost)"
+            f" and PlatformConfiguration::EvaluateReplicaPlacement({MAINTENANCE}.hostCount, {product}.storageHostCount,"
+            f" {product}.storageHostIndices, {product}.poolReplicaCount, {product}.minimumReplicasForIO,"
+            f" {product}.replicaCopiesByHost)")
         result["cacheDeployment"] = (
             f"{CACHE_REFERENCE}.requireVmRedundancy and "
             f"HomelabRecoveryRequirements::VmDeploymentAllowed({CACHE_REFERENCE}.memberCount, "
@@ -202,6 +219,9 @@ def obligations(inspection=None, configuration=CONFIGURATION):
     ceph = configuration + ".ceph"
     result["cephMonitorPlacement"] = "PlatformConfiguration::EvaluateQuorumPlacement(" + ", ".join(
         (configuration + ".hostCount", ceph + ".monitorCount", ceph + ".monitorQuorum", ceph + ".monitorsByHost")) + ")"
+    manager_rule = "ManagerPair" if configuration == CONFIGURATION else "ManagerPlacement"
+    result["cephMonitorPlacement"] += (
+        f" and PlatformConfiguration::{manager_rule}({configuration}.hostCount, {ceph}.managerCount, {ceph}.managersByHost)")
     result["cephReplicaPlacement"] = "PlatformConfiguration::EvaluateReplicaPlacement(" + ", ".join(
         (configuration + ".hostCount", ceph + ".storageHostCount", ceph + ".storageHostIndices",
          ceph + ".poolReplicaCount", ceph + ".minimumReplicasForIO", ceph + ".replicaCopiesByHost")) + ")"
@@ -276,6 +296,73 @@ def check_cache_bindings(bindings, keyed):
                 "Missing, duplicate or wrong cache network binding for " + name)
 
 
+def vm_disk_backing(inspection):
+    """Resolve the Linux class, Talos direct ID and RBD supplier through the selected occurrences."""
+    datastore = ("HL-PROXMOX-SHARED-STORE",)
+    linux = ("HL-VM-DISK-DEFAULT", "PlatformProductArchitecture::VmDiskStorageClass::datastore")
+    for source, target in ((linux, datastore), (("HL-GITLAB-VM-DISK-PROVIDER",), linux),
+                           (("HL-TALOS-REFERENCE-SHARED-STORE",), datastore),
+                           (("HL-TEMPLATE-IMAGE-STORE",), ("HL-PROXMOX-CEPHFS-IMPORT",)),
+                           (("HL-MAINT-RUNTIMES", "HL-PRODUCT-GUEST-DISK",
+                             "PlatformProductArchitecture::ProxmoxDatastore::datastoreId"), ("HL-VM-DISK-LOCAL-ID",)),
+                           (("HL-PROXMOX-CEPHFS-IMPORT", "HL-CEPHFS-HOSTS"),
+                            ("HL-MAINT-STORAGE", "FourHostMaintenance::storage::storageHosts")),
+                           ((*datastore, "HL-VM-DISK-POOL"), ("HL-MAINT-STORAGE",))):
+        matches = [path(b["target"]) for b in inspection["bindings"] if path(b["source"]) == source]
+        require(matches == [target], "Wrong VM datastore binding for " + str(source))
+    selected = {}
+    for field in ("className", "datastoreId", "localDatastoreId", "importDatastoreId"):
+        values = inspection["parameters"]["vmDisk." + field].get("values", [])
+        require(len(values) == 1 and isinstance(values[0], str) and values[0].strip(),
+                "Missing VM storage selection: " + field)
+        selected[field] = values[0]
+    require(len({selected[k] for k in ("datastoreId", "localDatastoreId", "importDatastoreId")}) == 3,
+            "VM, local and template Import datastores must be distinct in the selected product")
+    return selected
+
+
+def ceph_deployment(inspection, members, maintenance):
+    """Follow cluster aliases through native bindings to each host's single owned service."""
+    def bound(source):
+        targets = [path(b["target"]) for b in inspection["bindings"] if path(b["source"]) == source]
+        require(len(targets) == 1, "Missing or ambiguous Ceph binding: " + str(source))
+        return targets[0]
+
+    require(bound(("HL-MAINT-STORAGE", "PlatformProductArchitecture::CephReplicatedBlockService::configuration"))
+            == ("HL-MAINT-CONFIG", "FourHostMaintenance::configuration::ceph"),
+            "Four-host storage uses a different configuration")
+    storage = inspection["collections"]["productStorage"]
+    require(storage["ordered"], "Product storage must preserve the selected host order")
+    hosts = inspection["collections"]["maintenanceRuntime"]["members"]
+    runtimes = {host["id"]: host["name"] for host in hosts}
+    physical = members["maintenancePhysical"]
+    slots = parameter(inspection, "maintenance.ceph.storageHostIndices", True)
+    osds = parameter(inspection, "maintenance.ceph.osdCountsByHost", True)
+    monitors = parameter(inspection, "maintenance.ceph.monitorsByHost", True)
+    managers = parameter(inspection, "maintenance.ceph.managersByHost", True)
+    count = len(physical)
+    require(len(storage["members"]) == parameter(inspection, "maintenance.ceph.storageHostCount")
+            == len(slots) == len(osds) == len(monitors) == len(managers) == count,
+            "The selected Ceph product must cover the entire host set")
+    result = {}
+    for member, slot, disks in zip(storage["members"], slots, osds):
+        target = bound(("HL-MAINT-STORAGE", member["id"]))
+        require(len(target) == 3 and target[0] == "HL-MAINT-RUNTIMES" and target[1] in runtimes
+                and target[2] == "HL-PROXMOX-CEPH", "Ceph must be owned by the selected runtime")
+        host = runtimes[target[1]]
+        node = host.rsplit("::", 1)[-1]
+        require(node not in result and 1 <= slot <= count and maintenance[host] == physical[slot - 1],
+                "Ceph storage role has the wrong physical host")
+        anchor = "VIEW-CEPH-" + chr(ord("A") + len(result))
+        require(bound((anchor,)) == target[:2], "Ceph deployment column references a different runtime")
+        result[node] = {"anchor": anchor, "server": maintenance[host], "osds": disks,
+                        "monitors": monitors[slot - 1], "managerEnabled": managers[slot - 1] == 1}
+    require(sum(row["managerEnabled"] for row in result.values()) == parameter(inspection, "maintenance.ceph.managerCount")
+            and sum(row["monitors"] for row in result.values()) == parameter(inspection, "maintenance.ceph.monitorCount"),
+            "Product placement and Ceph daemon population disagree")
+    return result
+
+
 def placement_consistency(inspection):
     """Compare graph membership/bindings with selected vectors; failure policy stays native."""
     collections = inspection["collections"]
@@ -311,6 +398,7 @@ def placement_consistency(inspection):
                       "maintenancePhysical": "ServerEquipmentGroup::hostCount",
                       "maintenanceRuntime": "ProxmoxVirtualization::hostCount",
                       "cache": "CacheService::memberCount",
+                      "productStorage": "CephReplicatedBlockService::storageHostCount",
                       "storage": "CephReplicatedBlockService::storageHostCount", "monitors": "CephReplicatedBlockService::monitorCount",
                       **{role: "KubernetesService::controlPlaneMemberCount" for role in ("lab", "services", "control")}}
     for role in CONTROL_DATABASES:
@@ -373,11 +461,18 @@ def placement_consistency(inspection):
     indices = [physical.index(storage[member]) + 1 for member in members["storage"]]
     require(indices == parameter(inspection, "ceph.storageHostIndices", True), "Storage host indices/allocation mismatch")
     monitor_hosts = {}
-    for host, reference in collections["storage"]["memberReferences"].items():
-        for monitor in reference["monitors"]:
-            name = monitor["name"]
-            require(name in members["monitors"] and name not in monitor_hosts, "Missing/duplicate monitor placement")
-            monitor_hosts[name] = storage[host]
+    for host in collections["storage"]["members"]:
+        service = (host["id"],)
+        runtime_host = destination(host["name"], "storage", "runtime")
+        runtime_id = next(item["id"] for item in collections["runtime"]["members"] if item["name"] == runtime_host)
+        targets = [path(b["target"]) for b in inspection["bindings"] if path(b["source"]) == service]
+        require(targets == [("HL-PRODUCT-PROXMOX", runtime_id, "HL-PROXMOX-CEPH")],
+                "Storage allocation disagrees with host ownership")
+        monitors = [path(b["source"]) for b in inspection["bindings"]
+                    if path(b["target"]) == service + ("HL-CEPH-HOST-MON",)]
+        require(len(monitors) == 1 and len(monitors[0]) == 1 and monitors[0][0] not in monitor_hosts,
+                "Missing/duplicate monitor placement")
+        monitor_hosts[monitors[0][0]] = storage[host["name"]]
     require(set(monitor_hosts) == set(members["monitors"]), "Unplaced monitor membership")
     require(len(monitor_hosts) == parameter(inspection, "ceph.monitorCount"), "Monitor membership/count mismatch")
     count = Counter(monitor_hosts.values())
@@ -396,8 +491,10 @@ def placement_consistency(inspection):
             mapping[member] = member_hosts[target[-1]["name"]]
         require(len(set(mapping.values())) == len(mapping), "Selected stateful members share a physical host: " + role)
         stateful[role] = len(mapping)
-    return {"status": "passed", "scope": "ThreeHostBaseline allocations, cache membership and initial host separation, manual and managed Linux reuse, FourHostMaintenance host allocations",
+    return {"status": "passed", "scope": "ThreeHostBaseline allocations, cache membership and initial host separation, manual and managed Linux reuse, FourHostMaintenance host and Ceph deployment bindings",
             "maintenanceRuntimePhysicalHosts": maintenance,
+            "productCephHosts": ceph_deployment(inspection, members, maintenance),
+            "vmDiskBacking": vm_disk_backing(inspection),
             "maintenanceAdmission": "not assessed",
             "manualLinuxClone": inspection["manualClone"],
             "serviceCloneExamples": inspection["serviceClones"],

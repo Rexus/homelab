@@ -27,4 +27,4 @@ template_refresh_replacements:
     staged_vm_id: 9190
     target_vm_id: 9100
     # Optional: set when the final clone should land on another datastore.
-    # storage: local-lvm
+    # storage: local-zfs

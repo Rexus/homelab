@@ -59,7 +59,8 @@ public class InspectConfiguration {
         if (evaluated == null) throw new IllegalArgumentException("Native value unavailable: " + feature.getQualifiedName());
         var result = new ArrayList<Element>();
         for (var item : evaluated) {
-            if (item instanceof LiteralInteger || item instanceof LiteralBoolean || item instanceof LiteralRational)
+            if (item instanceof LiteralInteger || item instanceof LiteralBoolean || item instanceof LiteralRational
+                || item instanceof LiteralString)
                 result.add(item);
             else if (item instanceof Feature ref && FeatureUtil.getValueExpressionFor(ref) != null) {
                 var nested = values(ref, new HashSet<>(visiting));
@@ -80,6 +81,7 @@ public class InspectConfiguration {
         for (var value : evaluated) {
             if (value instanceof LiteralInteger number) items.add(number.getValue());
             else if (value instanceof LiteralBoolean bool) items.add(bool.isValue());
+            else if (value instanceof LiteralString text) items.add(text.getValue());
             else throw new IllegalArgumentException("Nonliteral selected parameter: " + feature.getQualifiedName());
         }
         result.put("values", items);

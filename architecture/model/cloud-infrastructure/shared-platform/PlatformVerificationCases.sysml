@@ -12,9 +12,62 @@ package PlatformVerificationCases {
             and every remaining loss from that same evacuation. Record all simultaneous
             destinations. Check CPU and memory separately, conflicting assignments,
             peer separation, actual votes, disk access, replication and network paths. */
+        doc OutageEvidence /* Hold the drained runtime separate from failed members.
+            Use that same absent set for every provider and the surviving workload.
+            Record all independent refusals, even when the first lost quorum blocks
+            admission. At four hosts check four ordinary losses, four drains and twelve
+            ordered drain and failure pairs. At five check twenty pairs. A safe drain
+            alone cannot authorize maintenance. Trace each failure to its approved SLA.
+            Exercise the distinct service, first host return and protection milestones
+            using observed evidence. Never start the failure clock for a planned drain. */
+        doc TopologyComparison /* Compare four, five and six equal hosts with the same
+            protected groups, SLA and reserves. Keep the two-copy I/O floor before
+            recovery. Compare the selected pair with three independent managers.
+            Reject both orders of losing the pair even on six hosts. With four
+            copies and three managers check five hosts at first safe return and
+            six for the stricter rebuild while down. Verify both logical space and
+            physical headroom. Reject counting the drained member as repaired.
+            Missing interval evidence leaves continuity open. A confirmed management
+            break remains a miss after recovery. Validate usable management and the
+            recovery procedure with the operator separately from placement checks. */
+        doc Inventory /* Capture each host and the integrated storage cluster without
+            changing either. Compare the approved node map, host UUIDs, distinct physical
+            cores, usable memory, media and physical interfaces. Vary hardware per host.
+            Reject a reused identity, moved OSD, changed pool, double-counted medium,
+            stale sample or an omitted host. Repeat with new evidence after application.
+            Verify cabling and actual recovery separately. */
+        doc StorageQualification /* Resolve every local dataset and shared image store
+            on each host. Trace OSD UUIDs and data, DB and WAL extents to approved disks.
+            Reject a reused local medium, changed backing or overallocated device.
+            Check the replicated rule and every clean placement group's up and acting
+            hosts. Compare free space at and below the reserve boundary. Vary disk
+            capacities and remove the largest free budgets for a required rebuild.
+            Record remaining free space separately from full workload commitments.
+            Recheck after change and before renewal. Measure actual recovery separately. */
+        doc DiskSelection /* Compare omitted and explicit Linux classes, extra disk inheritance,
+            direct overrides and the Talos node datastore with the planned and observed disks.
+            Establish the actual Ceph pool from the approved storage registration and
+            compare it with observations. Reject a local fallback, generic shared backing,
+            unknown pool or changed pool for the selected RBD datastore. Confirm
+            explicit local disks stay local and remain accessible wherever recovery requires. */
+        doc TemplateImport /* Verify Import content and the approved image on the publishing
+            node, then check the template disk and cloned disk independently. Exercise the
+            explicit node-local Import option without changing either disk selection. */
+        doc CephDeployment /* Follow each approved Proxmox runtime to its own Ceph part.
+            Compare per-host MON, MGR and OSD counts with the selected vectors, physical
+            media, the MON map and manager status. Verify exactly one active manager and
+            standby eligibility on each other selected host. Refuse a missing, extra or
+            colocated manager. Reassess monitor majority, replica availability and
+            management independently after loss. Four monitors require three votes, so
+            a drain plus a further host loss cannot be admitted for this selection. */
         doc Refusal /* Exercise individually feasible moves that compete for the same
             headroom, a failed voter after a drain, inaccessible backing, a missing
             attachment and stale or partial inventory. Refuse each affected claim.
+            Add a second simultaneous loss and a distinct nonvoting host. Verify catalog
+            overrides, counted VMIDs, no template demand, memory floor, CPU sharing limit,
+            MON votes, OSD media and the minimum I/O and full rebuild budgets separately.
+            Withhold renewal for an absent, stale or mismatched pool comparison, even if a
+            summary flag is true. Time first host return separately from service and protection.
             Repeat after migration, repair and rejoin. Keep predictions separate from
             observed service continuity and timed recovery. */
     }
@@ -24,6 +77,8 @@ package PlatformVerificationCases {
         to ThreeHostBaseline::configuration;
     dependency <'HL-COMBINED-MAINT-EXAMPLE'> 'Planned maintenance' from assessCombinedCapacity
         to FourHostMaintenance::configuration;
+    dependency <'HL-COMBINED-CEPH-CHECK'> from assessCombinedCapacity to FourHostMaintenance::storage;
+    dependency <'HL-COMBINED-VM-DISK-CHECK'> from assessCombinedCapacity to PlatformProductArchitecture::defaultVmDisks;
     dependency <'HL-COMBINED-GROUP-CHECK'> from assessCombinedCapacity to assessProtectedVmGroup;
     dependency <'HL-COMBINED-MAINT-CHECK'> 'For a planned drain' from assessCombinedCapacity
         to HomelabRecoveryVerificationCases::assessHostMaintenance;

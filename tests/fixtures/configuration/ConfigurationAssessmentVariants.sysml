@@ -30,6 +30,8 @@ package ConfigurationAssessmentVariants {
             attribute :>> osdCountsByHost = (2, 4, 1);
             attribute :>> monitorCount = 3;
             attribute :>> monitorQuorum = 2;
+            attribute :>> managerCount = 3;
+            attribute :>> managersByHost = (1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
             attribute :>> monitorsByHost = (1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
             attribute :>> poolReplicaCount = 3;
             attribute :>> minimumReplicasForIO = 2;
@@ -60,6 +62,8 @@ package ConfigurationAssessmentVariants {
             attribute :>> monitorCount = 3;
             attribute :>> monitorQuorum = 2;
             attribute :>> monitorsByHost = (2, 1);
+            attribute :>> managerCount = 2;
+            attribute :>> managersByHost = (2, 0);
             attribute :>> poolReplicaCount = 2;
             attribute :>> minimumReplicasForIO = 2;
             attribute :>> replicaCopiesByHost = (1, 1);

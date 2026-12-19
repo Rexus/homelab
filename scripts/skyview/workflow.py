@@ -71,7 +71,36 @@ REVIEW_READER_FILES = (
     "tests/test_guest_targets.py",
     "shared/scripts/check_capacity.py",
     "shared/scripts/check_workload.py",
+    "shared/scripts/check_inventory.py",
+    "shared/scripts/host_inventory.py",
+    "shared/scripts/cluster_inventory.py",
+    "shared/scripts/storage_qualification.py",
+    "shared/scripts/ceph_placement.py",
+    "shared/scripts/pve_storage.py",
+    "shared/scripts/osd_media.py",
+    "tests/test_storage_qualification.py",
+    "tests/test_ceph_placement.py",
+    "tests/test_pve_storage.py",
+    "tests/test_osd_media.py",
+    "tests/test_check_inventory.py",
+    "tests/test_host_inventory.py",
+    "tests/test_cluster_inventory.py",
+    "shared/scripts/ceph_capacity.py",
+    "shared/scripts/guest_sizes.py",
+    "shared/scripts/hardware_sizing.py",
+    "shared/scripts/quorum.py",
+    "scripts/skyview/check_sizing.py",
+    "scripts/skyview/topology_comparison.py",
+    "tests/test_topology_comparison.py",
+    "tests/test_ceph_capacity.py",
+    "tests/test_guest_sizes.py",
+    "tests/test_hardware_sizing.py",
+    "tests/test_requalification.py",
+    "tests/test_manager_recovery.py",
     "shared/scripts/workload_capacity.py",
+    "shared/scripts/outage_analysis.py",
+    "tests/test_outage_analysis.py",
+    "tests/test_protected_topology.py",
     "shared/scripts/workload_plan.py",
     "tests/test_workload_plan.py",
     "tests/test_workload_capacity.py",
@@ -159,6 +188,8 @@ NAMES = {"system-context": "HomelabSystemContext.svg", "system-overall": "Homela
          "service-protection-restoration": "resilience/ServiceAndProtectionRestoration.svg",
          "platform-guest-examples": "platform/PlatformGuestExamples.svg",
          "shared-platform-solution": "platform/SharedPlatformSolution.svg",
+         "surviving-hardware": "platform/hosting/SurvivingHardware.svg",
+         "ceph-host-deployment": "platform/hosting/CephHostDeployment.svg",
          "combined-workload-capacity": "platform/hosting/CombinedWorkloadCapacity.svg",
          "host-maintenance-window": "platform/hosting/HostMaintenanceWindow.svg",
          "delegated-provisioning": "platform/DelegatedProvisioning.svg",
@@ -289,6 +320,8 @@ VIEW_INPUTS = {"system-context": (RENDER_SOURCE, CONFIG), "system-overall": (REN
                "platform-reference-attachments": (SHARED_PLATFORM_ROOT / "networking/PlatformNetworkArchitecture.sysml", HERE / "PlatformNetworkArchitecture.views.json"),
                "platform-reference-network-plan": (SHARED_PLATFORM_ROOT / "networking/PlatformNetworkArchitecture.sysml", HERE / "PlatformNetworkArchitecture.views.json"),
                "configuration-design": (CONFIGURATION_SOURCE, CONFIGURATION_CONFIG),
+               "surviving-hardware": (CONFIGURATION_SOURCE, CONFIGURATION_CONFIG),
+               "ceph-host-deployment": (MODEL_ROOT / "views/CephPlacementViews.sysml", HERE / "CephPlacementViews.views.json"),
                "combined-workload-capacity": (CONFIGURATION_SOURCE, CONFIGURATION_CONFIG),
                "deployment-reference-order": (MODEL_ROOT / "deployment/HomelabDeploymentLifecycle.sysml",
                                               HERE / "HomelabDeploymentLifecycle.views.json"),
@@ -490,6 +523,8 @@ PROJECT_SCOPED_VIEWS = {
     "shared-platform-solution",
     "host-maintenance-window",
     "combined-workload-capacity",
+    "surviving-hardware",
+    "ceph-host-deployment",
     "platform-reference-attachments",
     "platform-protected-capacity", "platform-degradation", "service-protection-restoration",
     "platform-use-case-coverage", "platform-obligations", "platform-guest-provisioning", "platform-guest-examples",
@@ -789,9 +824,21 @@ NATIVE_PROBES = {
         "AvailabilityProbe", 31,
         "VM group separation, independent quorum, cache populations, single-loss margins and synthetic SLA outcomes. Site protection remains unverified.",
     ),
+    "storageQualificationAssessment": (
+        "StorageQualificationProbe", 27,
+        "Space, immediate replica floors, manager placement and rebuild at first return or while down. No site verdict.",
+    ),
+    "hardwareInventoryAssessment": (
+        "HardwareInventoryProbe", 6,
+        "Physical core count and usable RAM per host. Device identity and site observations require independent checks.",
+    ),
+    "hardwareSizingAssessment": (
+        "HardwareSizingProbe", 30,
+        "VM totals, surviving hosts, RAM floor, peak and capped CPU sharing, Ceph copies, manager placement and renewal evidence. No site verdict.",
+    ),
     "combinedCapacityAssessment": (
-        "CombinedCapacityProbe", 20,
-        "Topology selection, net resource budgets, independent voting thresholds and combined admission. Site capacity requires complete plan and inventory evidence.",
+        "CombinedCapacityProbe", 26,
+        "Topology, per-case drain and loss counts, net budgets, voting and admission. Site capacity requires complete plan and inventory evidence.",
     ),
     "hostMaintenanceAssessment": (
         "HostMaintenanceProbe", 20,
@@ -881,7 +928,8 @@ SDN_PROFILE = "HL-PROXMOX-REFERENCE-SDN-GROUPS"
 SDN_ZONES = {f"HL-PROXMOX-REFERENCE-SDN-{name}" for name in ("DMZ", "SERVICES", "CONTROL")}
 GATEWAY = "HL-NET-COMMISSIONING-GATEWAY"
 PART_OWNERS = {NETWORK_PLAN, *NETWORK_ZONES, CACHE_SERVICE, CACHE_PAIR, CACHE_DEFINITION, CACHE_OS,
-               "HL-MAINT-RUNTIMES", "HL-MAINT-SERVERS",
+               "HL-MAINT-RUNTIMES", "HL-MAINT-SERVERS", "HL-MAINT-STORAGE",
+               "HL-PROXMOX-RUNTIME-TYPE", "HL-CEPH-HOST-SERVICES-TYPE",
                CACHE_NETWORK, "HL-CACHE-EDGE-VNET",
                "HL-MANAGED-LINUX-TEMPLATE", "HL-MANAGED-LINUX-OS", "HL-MANAGED-LINUX-VM",
                SDN_PROFILE, *SDN_ZONES, GATEWAY}
@@ -974,33 +1022,52 @@ def assess_containment(parts, views, placement):
     check_occurrences(solution, "HL-SYSTEM", "Shared%20platform/Control", "Shared%20platform/Hosting",
                       "Shared%20platform/Guest%20network", "Shared%20platform/Guest%20storage",
                       "Shared%20platform/Guest%20storage/local", "Shared%20platform/Guest%20storage/replicated",
-                      "Hardware/Physical%20servers", "Hardware/Storage%20devices", "Hardware/Network%20equipment")
-    hosts = {node.rsplit("::", 1)[-1]: server.rsplit("::", 1)[-1]
-             for node, server in placement["runtimePhysicalHosts"].items()}
-    check_occurrences(solution, "HL-PRODUCT-PROXMOX", "protectedGroups", "Guest%20attachment",
-                      "Local%20guest%20disks", *hosts)
-    server_path = "Hardware/Physical%20servers/"
-    check_occurrences(solution, "HL-SYSTEM", *(server_path + name for name in hosts.values()))
-    expected = {(f"occurrence:HL-PRODUCT-PROXMOX#{node}", f"occurrence:HL-SYSTEM#{server_path}{server}")
-                for node, server in hosts.items()}
-    shown = {(edge["from"], edge["to"]) for edge in selected[solution]["edges"]
-             if edge["element"].startswith("HL-PLACE-PROXMOX-")}
-    if not expected or shown != expected:
-        raise RuntimeError("Platform solution differs from the native runtime-to-server allocations")
+                      "Hardware/Storage%20devices", "Hardware/Network%20equipment")
+    check_occurrences(solution, "HL-MAINT-RUNTIMES", "protectedGroups", "Guest%20attachment",
+                      "Local%20guest%20disks")
+    storage = placement["vmDiskBacking"]
+    for view, key, label in (
+            (solution, "HL-PROXMOX-SHARED-STORE", f'Default VM class · {storage["className"]}'),
+            (solution, "HL-PROXMOX-SHARED-STORE", f'Proxmox ID · {storage["datastoreId"]}'),
+            (solution, "occurrence:HL-MAINT-RUNTIMES#Local%20guest%20disks", f'Local ID · {storage["localDatastoreId"]}'),
+            ("control-talos-vm-realization", "HL-TALOS-VM-DATASTORE", f'Proxmox ID · {storage["datastoreId"]}'),
+            ("managed-linux-template", "HL-TEMPLATE-IMAGE-STORE", f'{storage["importDatastoreId"]}:import/<file>')):
+        if not any(row["text"] == label for node in selected[view]["nodes"]
+                   if node["element"] == key for row in node.get("labels", ())):
+            raise RuntimeError(f"{view} differs from the selected VM disk backing")
+    require_owner("HL-PROXMOX-CEPH", "HL-PROXMOX-RUNTIME-TYPE")
+    for role in ("MON", "MGR", "OSD-COLLECTION", "DATA-TIER"):
+        require_owner("HL-CEPH-HOST-" + role, "HL-CEPH-HOST-SERVICES-TYPE")
 
-    window = "host-maintenance-window"
+    deployment = "ceph-host-deployment"
+    diagram = {node["element"]: node for node in selected[deployment]["nodes"]}
     expected = set()
     for node, server in placement["maintenanceRuntimePhysicalHosts"].items():
-        source = "HL-MAINT-RUNTIME-" + node.rsplit("::", 1)[-1].removeprefix("pve")
+        name = node.rsplit("::", 1)[-1]
+        source = "HL-MAINT-RUNTIME-" + name.removeprefix("pve")
         target = "HL-MAINT-SERVER-" + server.rsplit("::", 1)[-1].removeprefix("server")
         require_owner(source, "HL-MAINT-RUNTIMES")
         require_owner(target, "HL-MAINT-SERVERS")
-        check_view(window, (source, target))
+        for view in (solution, "host-maintenance-window"):
+            check_view(view, (source, target))
         expected.add((source, target))
-    shown = {(edge["from"], edge["to"]) for edge in selected[window]["edges"]
-             if edge["element"].startswith("HL-MAINT-PLACE-")}
-    if not expected or shown != expected:
-        raise RuntimeError("Maintenance view differs from the native runtime-to-server allocations")
+        role = placement["productCephHosts"][name]
+        anchor = role["anchor"]
+        check_occurrences(deployment, anchor, "ceph", "ceph/monitors", "ceph/objectStorageDaemons",
+                          "ceph/dataTier", *(["ceph/managers"] if role["managerEnabled"] else []))
+        key = f"occurrence:{anchor}#ceph"
+        if (key + "/managers" in diagram) != role["managerEnabled"]:
+            raise RuntimeError(f"Incorrect Ceph manager selection on {name}")
+        for suffix, label in (("", "managerEnabled = " + str(role["managerEnabled"]).lower()),
+                              ("/monitors", f'{role["monitors"]} MON'),
+                              ("/objectStorageDaemons", f'{role["osds"]} OSDs')):
+            if not any(label in row["text"] for row in diagram[key + suffix].get("labels", ())):
+                raise RuntimeError(f"Stale Ceph deployment count or manager state on {name}")
+    for view in (solution, "host-maintenance-window"):
+        shown = {(edge["from"], edge["to"]) for edge in selected[view]["edges"]
+                 if edge["element"].startswith("HL-MAINT-PLACE-")}
+        if not expected or shown != expected:
+            raise RuntimeError(f"{view} differs from the native runtime-to-server allocations")
 
     image = "Approved%20boot%20image"
     content = image + "/Linux%20OS%20contents"

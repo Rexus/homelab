@@ -118,8 +118,15 @@ package PlatformFunctionalArchitecture {
             a witness only where its authority and reachability are qualified. */
     }
     item def PlacementEvidence {
+        ref part drained[0..1] : PlatformProductArchitecture::ProxmoxHostRuntime;
+        ref part failed[0..*] : PlatformProductArchitecture::ProxmoxHostRuntime;
+        ref part surviving[0..*] : PlatformProductArchitecture::ProxmoxHostRuntime;
+        doc Scope /* Partition the selection by runtime identity. An evacuated host is
+            excluded for every subsequent failure in this window. A recovery destination
+            must survive this case. Measure service before crediting any restart. */
         item resources[1..*] : DestinationBudget;
         item votingDomains[1..*] : VotingEvidence;
+        item replicatedPools[0..*] : PlatformConfiguration::ReplicaEvidence;
         attribute completeScope : Boolean;
         attribute eligibleAssignments : Boolean;
         attribute peersSeparated : Boolean;
@@ -129,25 +136,60 @@ package PlatformFunctionalArchitecture {
             completeScope, eligibleAssignments, peersSeparated,
             resources->ControlFunctions::forAll { in budget : DestinationBudget; budget.fits },
             votingDomains->ControlFunctions::forAll { in votes : VotingEvidence; votes.retained },
-            storageQualified, networkQualified);
+            storageQualified and replicatedPools->ControlFunctions::forAll {
+                in pool : PlatformConfiguration::ReplicaEvidence; pool.fits
+            }, networkQualified);
         doc /* One common assignment of all affected guests for this case. Keep surviving
             guests in place. Check each eligible destination, resource and voting domain
             on the same assignment. Verify disk access, replica and I/O floors, required
-            devices, guest attachments and permitted service paths. */
+            devices, guest attachments and permitted service paths. For completeScope
+            include every replicated backing once, with its own surviving host set.
+            Keep the original absent set for manager coverage, votes and I/O. For
+            the rebuild check consider each possible first failed member to return.
+            Keep every other missing host out. Measure management continuity over
+            the whole incident independently of surviving daemon placement. */
     }
     action def AssessCombinedCapacity {
         in part topology : PlatformConfiguration::DeploymentTopology;
+        in item restoration : FailureRestorationPlan;
+        in attribute restorationApproved : Boolean;
+        bind restoration.sla = topology.policy.agreement;
+        in item observations[0..*] : PlatformConfiguration::HostReading;
+        in item storageReadings[0..*] : PlatformConfiguration::StorageReading;
+        doc Discovery /* For an instrumented inventory, compare one fresh observation per
+            selected physical host with its approved hardware and storage assignments.
+            Withhold exactMembership on missing or conflicting observations. Resolve
+            every contributing capacity before evaluating placement. When storage
+            qualification is selected, include every local budget, shared free space
+            and any required rebuild budget in the coverage check. */
         in item scenarios[1..*] : PlacementEvidence;
         in attribute exactMembership : Boolean;
         in attribute allCasesCovered : Boolean;
         out attribute admissible : Boolean = exactMembership and allCasesCovered and
+            HomelabRecoveryRequirements::PlanReady(restorationApproved, restoration) and
+            storageReadings->ControlFunctions::forAll {
+                in reading : PlatformConfiguration::StorageReading; reading.fits
+            } and
             PlatformConfiguration::TopologyAllowed(topology.maintenance,
                 topology.approvedHosts, topology.configuration.hostCount) and
-            scenarios->ControlFunctions::forAll { in scenario : PlacementEvidence; scenario.accepted };
+            scenarios->ControlFunctions::forAll {
+                in scenario : PlacementEvidence;
+                scenario.accepted and PlatformConfiguration::OutagePopulation(
+                    topology.approvedHosts, topology.maintenance,
+                    SequenceFunctions::size(scenario.drained), SequenceFunctions::size(scenario.failed),
+                    topology.policy.agreement.requiredHostLosses, SequenceFunctions::size(scenario.surviving),
+                    topology.policy.minimumOnlineHosts) and
+                topology.runtimes.hosts->ControlFunctions::forAll {
+                    in runtimeMember : PlatformProductArchitecture::ProxmoxHostRuntime;
+                    (SequenceFunctions::includes(scenario.drained, runtimeMember) or
+                     SequenceFunctions::includes(scenario.failed, runtimeMember) or
+                     SequenceFunctions::includes(scenario.surviving, runtimeMember))
+                }
+            };
         doc Coverage /* Reconcile the approved physical hosts, runtimes, assignments and
             complete workload inventory to one revision. Include healthy placement and
-            every host loss. For maintenance, choose a safe evacuation per target and
-            use that same drained placement for every further loss. Check the surviving
+            every combination through the SLA host-loss budget. For maintenance, choose a safe
+            evacuation per target and use that same placement for all remaining loss sets. Check the surviving
             function before crediting any required restart. Refuse missing cases, mixed
             revisions and unknown inputs. Re-evaluate observed changes independently. */
     }
@@ -164,6 +206,15 @@ package PlatformFunctionalArchitecture {
         to PlatformConfiguration::ResourceBudgetFits;
     dependency <'HL-COMBINED-VOTES'> 'Per voting domain' from assessCombinedCapacity
         to PlatformConfiguration::QuorumRetained;
+    dependency <'HL-ADMISSION-INVENTORY'> from assessCombinedCapacity to PlatformConfiguration::HostCapacityMatches;
+    dependency <'HL-ADMISSION-TOTAL'> from assessCombinedCapacity to PlatformConfiguration::TotalCommitment;
+    dependency <'HL-ADMISSION-RAM'> from assessCombinedCapacity to PlatformConfiguration::UnsharedCapacity;
+    dependency <'HL-ADMISSION-CPU'> from assessCombinedCapacity to PlatformConfiguration::CpuCapacity;
+    dependency <'HL-ADMISSION-CEPH'> from assessCombinedCapacity to PlatformConfiguration::ReplicatedCapacity;
+    dependency <'HL-ADMISSION-REBUILD'> from assessCombinedCapacity to PlatformConfiguration::RebuildCapacity;
+    dependency <'HL-ADMISSION-RETURN'> from assessCombinedCapacity to PlatformConfiguration::RebuildAtMilestone;
+    dependency <'HL-ADMISSION-MANAGERS'> from assessCombinedCapacity to PlatformConfiguration::ManagerRetained;
+    dependency <'HL-ADMISSION-RENEWAL'> from assessCombinedCapacity to PlatformConfiguration::ProtectionRenewed;
     dependency <'HL-COMBINED-ADMISSION'> 'Protected pool admission' from DelegateTemplateCapacity
         to assessCombinedCapacity;
     dependency <'HL-COMBINED-DRAIN'> 'Drain plan' from MaintainHost::preflight to assessCombinedCapacity;
@@ -334,10 +385,12 @@ package PlatformFunctionalArchitecture {
         in attribute :>> selectedCount = FourHostMaintenance::configuration.hostCount;
         ref part :>> units = FourHostMaintenance::runtimes.hosts;
     }
-    allocation <'HL-ALLOC-HOST-MAINTENANCE'> allocate maintainHostCapacity
+    allocation <'HL-ALLOC-HOST-MAINTENANCE'> 'Drain' allocate maintainHostCapacity
         to FourHostMaintenance::runtimes;
-    dependency <'HL-FN-HOST-MAINTENANCE-RULE'> from maintainHostCapacity
+    dependency <'HL-FN-HOST-MAINTENANCE-RULE'> 'Maintain HA' from maintainHostCapacity
         to HomelabRecoveryRequirements::hostMaintenance;
+    dependency <'HL-MAINTENANCE-DRAIN-ASSESSMENT'> 'Check the same evacuation across all losses'
+        from maintainHostCapacity to assessCombinedCapacity;
     dependency <'HL-FN-HOST-MAINTENANCE-MOVE'> 'When moving a running guest'
         from MaintainHost::drainHost to PlatformAvailabilityScenarios::'Planned live VM migration';
     dependency <'HL-FN-HOST-MAINTENANCE-GROUPS'> from MaintainHost::checkDrain to VmGroupProtection;

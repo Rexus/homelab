@@ -24,25 +24,31 @@ variables {
   nodes = {
     k8ctl-1 = {
       vm_id        = 101, node_name = "pve01", mac_address = "02:00:00:00:03:00"
-      datastore_id = "shared", bridge = "control"
+      datastore_id = "vm-data", bridge = "control"
     }
     k8ctl-2 = {
       vm_id        = 102, node_name = "pve02", mac_address = "02:00:00:00:03:01"
-      datastore_id = "shared", bridge = "control"
+      datastore_id = "vm-data", bridge = "control"
     }
     k8ctl-3 = {
       vm_id        = 103, node_name = "pve03", mac_address = "02:00:00:00:03:02"
-      datastore_id = "shared", bridge = "control"
+      datastore_id = "vm-data", bridge = "control"
     }
     k8node-1 = {
       vm_id        = 201, node_name = "pve01", mac_address = "02:00:00:00:03:10"
-      datastore_id = "shared", bridge = "control", size = "large", pool = "compute"
+      datastore_id = "worker-store", bridge = "control", size = "large", pool = "compute"
     }
   }
 }
 
 run "clone_and_bootstrap_contract" {
   command = plan
+  assert {
+    condition = alltrue([for name, vm in proxmox_virtual_environment_vm.node :
+      vm.disk[0].interface == "scsi0" && vm.disk[0].datastore_id == var.nodes[name].datastore_id
+    ])
+    error_message = "Each Talos boot disk must use its node's direct Proxmox datastore ID."
+  }
   assert {
     condition     = alltrue([for vm in proxmox_virtual_environment_vm.node : vm.network_device[0].firewall])
     error_message = "Control-plane and worker NICs must explicitly enable firewall participation."
@@ -153,15 +159,15 @@ run "compact_control_planes" {
     nodes = {
       k8ctl-1 = {
         vm_id        = 101, node_name = "pve01", mac_address = "02:00:00:00:03:00"
-        datastore_id = "shared", bridge = "control"
+        datastore_id = "vm-data", bridge = "control"
       }
       k8ctl-2 = {
         vm_id        = 102, node_name = "pve02", mac_address = "02:00:00:00:03:01"
-        datastore_id = "shared", bridge = "control"
+        datastore_id = "vm-data", bridge = "control"
       }
       k8ctl-3 = {
         vm_id        = 103, node_name = "pve03", mac_address = "02:00:00:00:03:02"
-        datastore_id = "shared", bridge = "control"
+        datastore_id = "vm-data", bridge = "control"
       }
     }
   }
@@ -180,15 +186,15 @@ run "reject_unschedulable_compact_cluster" {
     nodes = {
       k8ctl-1 = {
         vm_id        = 101, node_name = "pve01", mac_address = "02:00:00:00:03:00"
-        datastore_id = "shared", bridge = "control"
+        datastore_id = "vm-data", bridge = "control"
       }
       k8ctl-2 = {
         vm_id        = 102, node_name = "pve02", mac_address = "02:00:00:00:03:01"
-        datastore_id = "shared", bridge = "control"
+        datastore_id = "vm-data", bridge = "control"
       }
       k8ctl-3 = {
         vm_id        = 103, node_name = "pve03", mac_address = "02:00:00:00:03:02"
-        datastore_id = "shared", bridge = "control"
+        datastore_id = "vm-data", bridge = "control"
       }
     }
   }

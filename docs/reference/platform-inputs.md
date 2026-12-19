@@ -76,6 +76,7 @@ Set these per guest in **the owning tier's `terraform/deployments/<setup>/terraf
 | `size`, `cores`, `memory` | Shared VM profile, with optional per-field CPU/RAM overrides; memory is MiB. See [scaling and host capacity](capabilities/04-hosting/01-runtime.md#scaling-and-host-capacity) |
 | `full_clone` | Omit or set to `true`. Every tier's VM module rejects linked copies. Changing an input cannot convert an existing linked disk. Preserve the source until [full-clone migration](../operations/01-hosting/templates/linked-clones.md) is verified. |
 | `firmware` | Creation-only BIOS/machine/SCSI/EFI profile from the selected Shared template; optional complete creation override. Existing/imported boot hardware is preserved; see the [catalog contract](template-catalog.md#how-consumers-use-it) |
+| `storage_class` | Selects [VM disk storage](#vm-disk-storage) for `scsi0`. Defaults to `shared` unless the deployment supplies another choice. |
 | `tpm` | New service starters select `{}`: unique TPM 2.0, inherited VM-image storage; optional `datastore_id` override. Requires the actual source catalog's `tpm_state_present = false`. Null/omitted retains the legacy request; existing TPM state stays preserved. [Creation and maintenance](../operations/01-hosting/guest-hardening.md#guest-tpm) |
 | `initialization_datastore_id` | Optional Cloud-Init media datastore override; omission uses the selected storage-class mapping |
 | `nic_firewall` | `true` by default; the NIC flag is separate from installed host/cluster firewall policy |
@@ -91,25 +92,38 @@ or change its boot firmware; a boot-hardware migration requires a separate revie
 
 ## VM disk storage
 
-The logical class `local` is not the Proxmox datastore ID `local`. In Shared's
-`config/platform.tfvars`, map each class to a datastore that accepts **Disk image**
-(`images`) content on the eligible node. For a ZFS installation, the existing
-`proxmox_storage_classes` map can contain this `local` entry:
+Linux VMs default to the `shared` boot-disk class. In **`<prefix>-shared/`**, edit
+[`config/platform.tfvars`](../../shared/config/platform.tfvars) to match the
+[commissioned datastores](../deployment/foundation/storage/README.md#choose-the-native-interface).
+Each live VM disk target must accept **Disk image** (`images`) content on the eligible nodes.
 
-Edit in **`<prefix>-shared/`**.
+| Selection | Proxmox ID | Where to verify |
+| --- | --- | --- |
+| `shared` class, default Linux VM boot disk | `vm-data` | `proxmox_storage_classes.shared.vm_disk` and `datastore_id` on the planned `scsi0` disk |
+| `local` class, host-local disks | `local-zfs` | `proxmox_storage_classes.local.vm_disk` and the selected host's storage |
+| Template import files | `cephfs` or explicit fallback `local` | Tier 0 `templates/proxmox.yml`, `all.image_datastore_id` and **Import** content on the publishing node |
 
-- `config/platform.tfvars`: `proxmox_storage_classes`: actual VM-disk datastore per class
+For the four-host design, verify the Ceph backend of `vm-data` and record the actual
+[RBD pool name](../engineering/workload-capacity.md#qualify-ceph-backing) separately.
+[Talos nodes](../deployment/stage-04-kubernetes/procedures/talos-terraform.md#configure)
+select `nodes.<key>.datastore_id = "vm-data"` directly. Their ISO datastore is independent.
+If the site uses different IDs, update the class map, direct selections and import target as applicable.
 
-```hcl
-local = {
-  vm_disk = "local-zfs"
-}
-```
+An explicit class wins. For example, the cache setup uses `cache_vm_defaults.storage_class = "local"`
+unless a member overrides it. LXC retains its `local` default. Tier 0 selects the
+[template disk and uploaded source](template-publication.md) separately.
 
-Preserve the other classes. Use the actual datastore ID; LVM or Ceph installations
-can use different names. An omitted `cloud_init_drive` inherits `vm_disk`; an explicit
-value must also accept VM disks. Tier 0's `image_datastore_id` is separate: uploaded
-raw/qcow2 artifacts can stay on `local` with **Import** content enabled.
+Check each disk in the [VM module](../../tier-1/terraform/modules/vm/main.tf) and the plan.
+
+| Disk | First applicable selection |
+| --- | --- |
+| Boot and new EFI disk | Explicit module `datastore_id` where exposed, then the selected class's `vm_disk` |
+| Extra disk | Its `datastore_id`, then its own `storage_class`, then the boot datastore |
+| Cloud-Init | `initialization_datastore_id`, then class `cloud_init_drive`, then the boot datastore |
+| New TPM state | `tpm.datastore_id`, then the boot datastore |
+
+An explicit local data disk stays local even when the boot disk uses Ceph.
+For an existing guest, [review the current placement](#existing-collections) before applying a change.
 
 For an attached data disk, match the service's device input to Terraform's `extra_disks[].interface`.
 The reference `scsi1` disk uses `/dev/disk/by-id/scsi-0QEMU_QEMU_HARDDISK_drive-scsi1`;
@@ -408,6 +422,13 @@ supported operating systems; the current CA installer still targets Debian 12.
 Retain existing guest VMIDs and their state when reviewing refreshed examples. Follow the
 [existing-installation guidance](../conventions/vmid-convention.md#allocation-and-existing-installations)
 for deliberate renumbering.
+
+**Before adopting the shared boot default**, find VMs that relied on an omitted class for
+local storage. Set `storage_class = "local"` explicitly to preserve those disks and check
+the effective local mapping. Verify both disk mappings and the template import target
+against the site's storage before adopting the starter. Compare each planned disk with current placement,
+including inherited extra disks. Stop on an unexpected move, replacement or deletion.
+Review an intentional migration separately with a verified recovery copy.
 
 Refresh preserves local `common.tfvars`, environment files, and state. Their
 explicit values continue to override the new profile. Move common storage and

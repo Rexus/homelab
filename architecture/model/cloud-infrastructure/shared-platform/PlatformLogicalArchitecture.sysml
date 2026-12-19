@@ -134,7 +134,28 @@ package PlatformLogicalArchitecture {
     }
 
     port def PhysicalAttachment;
-    part def ServerEquipment { port attachment : PhysicalAttachment; }
+    part def <'HL-SERVER-DISK'> HostDisk specializes StorageEquipment {
+        attribute mediaId : ScalarValues::String;
+        attribute rawBytes : ScalarValues::Integer;
+        doc /* One physical medium. Partitions, volume mappings and replicas do not
+            increase its bytes. Match local and storage-service allocations by identity. */
+    }
+    part def <'HL-SERVER-NIC'> HostNetworkInterface {
+        attribute interfaceName : ScalarValues::String;
+        attribute macAddress : ScalarValues::String;
+        port attachment : PhysicalAttachment;
+        doc /* Physical adapter port, independent of bridges, guest NICs and SDN. */
+    }
+    part def <'HL-PHYSICAL-HOST-TYPE'> ServerEquipment {
+        attribute systemId[0..1] : ScalarValues::String;
+        part disks[0..*] : HostDisk;
+        part nics[0..*] : HostNetworkInterface;
+        port attachment : PhysicalAttachment;
+        item installed[0..1] : PlatformConfiguration::InstalledCapacity;
+        doc Inventory /* The private selection maps the approved physical host to its
+            system UUID, disk set and adapters. An unpopulated design is not an
+            observation. Each member can have different hardware and reserves. */
+    }
     part def ServerEquipmentGroup {
         ref part configuration : PlatformConfiguration::PlatformConfiguration;
         attribute hostCount : ScalarValues::Integer = configuration.hostCount;

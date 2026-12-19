@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1330 855" role="img" aria-labelledby="title" data-view-id="platform-obligations">
 <title id="title">Shared Platform | Obligations</title>
-<metadata>renderer=skyview-svg-12; source-sha256=5a1d34fcb66c11c40d6324704576dbe87315c683569674e52140e898a2c359cb; view-sha256=10025fb8879965d965666f9b56376c2081775f4b69ddd405f976794f382cc974</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=241d2cc275c5e266449a8ae8fc1abc2de10e8ba9e9c710bb947ebcf01fb9db4c; view-sha256=10025fb8879965d965666f9b56376c2081775f4b69ddd405f976794f382cc974</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

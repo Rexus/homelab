@@ -35,7 +35,9 @@ def _checked_publication(upstream, manifest):
         require(published_hash("scripts/skyview/" + filename) == selection[field], "native-assessment-tool-stale")
     for key in ("platformLifecycleAssessment", "platformGuestHandoffAssessment", "proxmoxHaAssessment",
                 "availabilityAssessment", "vmPairSpreadAssessment", "hostMaintenanceAssessment",
-                "combinedCapacityAssessment", "protectedCapacityAssessment",
+                "storageQualificationAssessment", "hardwareInventoryAssessment",
+                "hardwareSizingAssessment", "combinedCapacityAssessment",
+                "protectedCapacityAssessment",
                 "restorationMilestoneAssessment"):
         fixture, cases, _ = NATIVE_PROBES[key]
         result = manifest[key]
@@ -80,7 +82,13 @@ def published_model(upstream: Path):
         manifest = read_json(upstream / "architecture/generated/manifest.json")
         selection = _checked_publication(upstream, manifest)
         sites, budget = checked_host_topologies(selection)
+        storage = selection["placementConsistency"]["vmDiskBacking"]
+        for field in ("className", "datastoreId", "localDatastoreId", "importDatastoreId"):
+            require(isinstance(storage[field], str) and storage[field].strip()
+                    and selection["selectedParameters"]["vmDisk." + field] == [storage[field]],
+                    "unchecked-vm-storage-selection")
         return {"modelSourcesSHA256": selection["modelSourcesSHA256"],
+                "cephGuestDatastore": {"datastoreId": storage["datastoreId"]},
                 "hostCount": len(sites["ha"]), "oneHostFailureBudget": budget,
                 "topologyMinimums": {profile: len(slots) for profile, slots in sites.items()}}
     except (OSError, KeyError, TypeError, ValueError, AttributeError) as error:

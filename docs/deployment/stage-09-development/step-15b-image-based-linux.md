@@ -267,6 +267,8 @@ Edit **`<prefix>-tier-0/ansible/group_vars/immutable_template.test.yml`** using 
 | `immutable_template_image_config` | Native builder JSON configuration mapping; default `{}` uses the accepted source's configuration |
 | `immutable_template_image_artifact_dir` | Optional private absolute POSIX path on the controller; default `secrets/bootc-images/` in Tier 0 |
 | `immutable_template_image_publication_key`, `immutable_template_image_publication` | New versioned key/VMID and existing publisher metadata, including UEFI `ovmf`, `q35`, agent/cloud-init support and adequate `disk_size_gb`; path/hash are generated |
+| `immutable_template_image_publication.image_datastore_id` | Stage the source in `cephfs`. If unavailable, explicitly select `local` with [Import enabled on the publishing node](../foundation/storage/README.md#choose-the-native-interface). |
+| `immutable_template_image_publication.storage_class` | `shared` selects `vm-data` for the [template disk](../../reference/template-publication.md). |
 
 Source-image authoring is an accepted application artifact: it must already contain a bootable
 kernel/bootloader, `bootc`, enabled cloud-init and QEMU guest-agent services, and the intended

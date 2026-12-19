@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1310 1214" role="img" aria-labelledby="title" data-view-id="guest-attachment-variants">
 <title id="title">Shared Platform | Tagged bridge and SDN VNet</title>
-<metadata>renderer=skyview-svg-12; source-sha256=a390637dd09e925a9f5ef917858cf3d5431cee45286646059c765ada8facae47; view-sha256=bb30062c3ef25337f205c40cc671f79536e8f967843ba15c09b29fb7176c2d8d</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=42f22c98e8677274024afbfcba345920b6564c211a816fbf90cecf257acfae2c; view-sha256=bb30062c3ef25337f205c40cc671f79536e8f967843ba15c09b29fb7176c2d8d</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

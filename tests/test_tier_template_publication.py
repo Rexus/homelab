@@ -31,7 +31,12 @@ class TemplatePublication(TierRepositoryTestCase):
 
     def test_catalog_common_fields_and_implementation_are_not_duplicated(self):
         catalog = yaml.safe_load((UPSTREAM / 'tier-0/templates/proxmox.yml.example').read_text())
-        self.assertEqual(catalog['all']['storage_class'], 'shared')
+        immutable = yaml.safe_load(
+            (UPSTREAM / 'tier-0/ansible/group_vars/immutable_template.yml.example').read_text()
+        )['immutable_template_image_publication']
+        for defaults in (catalog['all'], immutable):
+            self.assertEqual(defaults['storage_class'], 'shared')
+            self.assertEqual(defaults['image_datastore_id'], 'cephfs')
         self.assertEqual(catalog['all']['bridge'], 'admin')
         self.assertIsNone(catalog['all']['vlan_id'])
         self.assertFalse(catalog['all'].get('efi_pre_enrolled_keys', False))
@@ -94,18 +99,19 @@ output "test_memory_floating" {
         raw_fixture = module / 'tests/fixtures/template-image.raw'
         raw_digest = hashlib.sha256(raw_fixture.read_bytes()).hexdigest()
         catalog = {
-            'all': dict(node_name='pve01', storage_class='shared', image_datastore_id='local',
+            'all': dict(node_name='pve01', storage_class='shared', image_datastore_id='cephfs',
                         bridge='vmbr0', vlan_id=10, family='redhat', bios='ovmf',
                         tags=['approved'], cloud_init_drive=True, memory_mb=4096, disk_size_gb=32),
             'templates': {
                 'alma': dict(distribution='alma', release='10.0', vm_id=9100, name='alma-template',
                              image_path=str(fixture), sha256=digest, image_file_name='manual.qcow2'),
                 'rocky': dict(distribution='rocky', release='10.0', vm_id=9101, name='rocky-template',
-                              image_path=str(fixture), sha256=digest, datastore_id='override',
+                              image_path=str(fixture), sha256=digest,
+                              node_name='pve02', image_datastore_id='local', image_file_name='manual.qcow2',
                               qemu_agent=False, vlan_id=20),
                 'windows': dict(family='windows', distribution='windows-server', release='2025.1',
                                 vm_id=9130, name='windows-template', image_path=str(raw_fixture),
-                                sha256=raw_digest, disk_size_gb=80),
+                                node_name='pve02', sha256=raw_digest, datastore_id='override', disk_size_gb=80),
             },
         }
         path = tests / 'catalog.yml'
@@ -123,14 +129,19 @@ output "test_memory_floating" {
             def do_GET(self):
                 requests.append(self.path)
                 api_path = self.path.split('?', 1)[0]
-                if api_path.startswith('/api2/json/nodes/pve01/storage/local/content'):
+                if api_path.startswith(('/api2/json/nodes/pve01/storage/cephfs/content',
+                                        '/api2/json/nodes/pve02/storage/cephfs/content')):
+                    data = [dict(volid='cephfs:import/manual.qcow2', format='qcow2', content='import', size=12)]
+                elif api_path.startswith('/api2/json/nodes/pve02/storage/local/content'):
                     data = [dict(volid='local:import/manual.qcow2', format='qcow2', content='import', size=12)]
                 elif api_path == '/api2/json/version':
                     data = dict(version='9.2', release='9.2')
                 elif api_path == '/api2/json/cluster/resources':
                     data = [dict(vmid=9100, node='pve01', name='alma-template', template=1, status='stopped', type='qemu')]
                 elif api_path == '/api2/json/nodes':
-                    data = [dict(node='pve01', status='online')]
+                    data = [dict(node=node, status='online') for node in ('pve01', 'pve02')]
+                elif api_path == '/api2/json/nodes/pve02/qemu':
+                    data = []
                 elif api_path == '/api2/json/nodes/pve01/qemu':
                     data = [dict(vmid=9100, name='alma-template', template=1, status='stopped')]
                 elif api_path == '/api2/json/nodes/pve01/qemu/9100/config':
@@ -138,20 +149,20 @@ output "test_memory_floating" {
                                 sockets=1, cpu='x86-64-v3', memory=4096, balloon=0,
                                 agent='enabled=1', scsihw='virtio-scsi-single', ostype='l26',
                                 boot='order=scsi0', serial0='socket', onboot=0,
-                                ide2='ceph-vm:vm-9100-cloudinit,media=cdrom', ipconfig0='ip=dhcp',
+                                ide2='vm-data:vm-9100-cloudinit,media=cdrom', ipconfig0='ip=dhcp',
                                 tags='alma;approved;template;tier-0',
                                 description=f'redhat 10.0; sha256={digest}',
-                                scsi0='ceph-vm:base-9100-disk-0,discard=on,iothread=1,size=32G',
-                                efidisk0='ceph-vm:base-9100-disk-1,efitype=4m,pre-enrolled-keys=0,size=4M',
+                                scsi0='vm-data:base-9100-disk-0,discard=on,iothread=1,size=32G',
+                                efidisk0='vm-data:base-9100-disk-1,efitype=4m,pre-enrolled-keys=0,size=4M',
                                 net0='virtio=02:00:00:00:00:01,bridge=vmbr0,tag=10,firewall=1,mtu=1500',
-                                unused0='ceph-vm:base-9100-disk-9')
+                                unused0='vm-data:base-9100-disk-9')
                     if cloud_init_type is not None:
                         data['citype'] = cloud_init_type
                     if balloon is None:
                         data.pop('balloon')
                 elif api_path == '/api2/json/nodes/pve01/qemu/9100/status/current':
                     data = dict(status='stopped', qmpstatus='stopped')
-                elif api_path.startswith('/api2/json/nodes/pve01/storage/ceph-vm/content/'):
+                elif api_path.startswith('/api2/json/nodes/pve01/storage/vm-data/content/'):
                     data = dict(format='raw', size=(4 * 1024**2 if 'disk-1' in api_path else 32 * 1024**3),
                                 content='images', volid=api_path.rsplit('/', 1)[-1])
                 elif api_path == '/api2/json/pools':
@@ -189,12 +200,12 @@ output "test_memory_floating" {
         test = '''mock_provider "proxmox" {}
 variables {
   catalog_file = CATALOG_PATH
-  proxmox_storage_classes = { shared = { vm_disk = "ceph-vm" } }
+  proxmox_storage_classes = { shared = { vm_disk = "vm-data" } }
 }
 run "resolve_common_and_build_overrides" {
   command = plan
   assert {
-    condition = local.images.alma.datastore_id == "ceph-vm" && local.images.rocky.datastore_id == "override"
+    condition = local.images.alma.datastore_id == "vm-data" && local.images.windows.datastore_id == "override"
     error_message = "A build datastore must override the shared class."
   }
   assert {
@@ -221,8 +232,11 @@ run "discover_matching_template_and_file" {
     ] }
   }
   assert {
-    condition = length(local.vm_imports) == 1 && try(local.vm_imports.alma, "") == "pve01/9100" && length(local.file_imports) == 1 && try(local.file_imports.alma, "") == "pve01/local:import/manual.qcow2"
-    error_message = "Adoption must select only the exact catalog VMID and image basename."
+    condition = tomap(local.vm_imports) == tomap({ alma = "pve01/9100" }) && tomap(local.file_imports) == tomap({
+      alma  = "pve01/cephfs:import/manual.qcow2"
+      rocky = "pve02/local:import/manual.qcow2"
+    })
+    error_message = "Adoption must select the exact catalog VMID, node, import datastore and filename."
   }
 }
 '''.replace('CATALOG_PATH', json.dumps(str(path)))
@@ -255,7 +269,7 @@ run "invalid_operator_inputs" {
   command = plan
   variables {
     catalog_file = CATALOG_PATH
-    proxmox_storage_classes = { shared = { vm_disk = "ceph-vm" } }
+    proxmox_storage_classes = { shared = { vm_disk = "vm-data" } }
   }
 }
 '''.replace('CATALOG_PATH', json.dumps(str(invalid_path))))
@@ -274,12 +288,24 @@ run "invalid_operator_inputs" {
   providers = { proxmox = proxmox.files }
   variables {
     catalog_file = CATALOG_PATH
-    proxmox_storage_classes = { shared = { vm_disk = "ceph-vm" } }
+    proxmox_storage_classes = { shared = { vm_disk = "vm-data" } }
     adopt_existing = true
   }
   assert {
-    condition = length(local.file_imports) == 1 && local.file_imports.alma == "pve01/local:import/manual.qcow2" && length(local.vm_imports) == 1
+    condition = length(local.vm_imports) == 1 && tomap(local.file_imports) == tomap({
+      alma  = "pve01/cephfs:import/manual.qcow2"
+      rocky = "pve02/local:import/manual.qcow2"
+    })
     error_message = "The actual provider must accept the discovered file and VM identities for native import."
+  }
+  assert {
+    condition = (
+      module.templates.disk_sources.alma.image_volume_id == "cephfs:import/manual.qcow2" &&
+      module.templates.disk_sources.rocky.image_volume_id == "local:import/manual.qcow2" &&
+      module.templates.disk_sources.alma.datastore_id == "vm-data" &&
+      module.templates.disk_sources.rocky.datastore_id == "vm-data"
+    )
+    error_message = "Template disk maintenance must retain each import source separately from the target disk datastore."
   }
   assert {
     condition = length(module.templates.test_disk_interfaces.alma) == 1 && module.templates.test_disk_interfaces.alma[0] == "scsi0"
@@ -307,6 +333,9 @@ run "invalid_operator_inputs" {
                                     env=env, capture_output=True, text=True)
             self.assertEqual(result.returncode, 0,
                              f'citype={cloud_init_type!r}\n' + result.stdout + result.stderr + str(requests))
+        for node, storage in (('pve01', 'cephfs'), ('pve02', 'cephfs'), ('pve02', 'local')):
+            self.assertTrue(any(f'/nodes/{node}/storage/{storage}/content' in path for path in requests))
+        self.assertFalse(any('/nodes/pve01/storage/local/content' in path for path in requests))
 
 
 if __name__ == '__main__':

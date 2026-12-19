@@ -189,10 +189,27 @@ package PlatformRequirements {
             doc /* Infrastructure Control shall admit a deployment only for the approved
                 host population and operating mode. Verify a simultaneous placement for
                 all affected workloads within each destination's available resources.
-                Check every single host loss and, for maintenance, each drain followed
-                by the loss of any remaining host. Preserve required service, peer
+                Reserve host overhead and agreed growth. Never overcommit RAM. Limit CPU
+                sharing by the approved peak load and ratio ceiling. Check every loss set
+                through the SLA budget, including every single host, and, for maintenance,
+                each drain followed by each such set. Preserve required service, peer
                 separation, voting, storage and network guarantees in each case. */
         }
+        require constraint {
+            doc /* For managed replicated storage, Infrastructure Control shall keep
+                management available throughout each covered outage. Preserve the
+                I/O floor and quorum before any repair. At the first safe return of a
+                failed host within the SLA, require capacity to restore every copy
+                with the maintenance target still excluded. A stricter selection may
+                require this capacity before any host returns. */
+        }
+        doc Inventory /* When hardware discovery is selected, require an exact identity
+            and device match for every approved server, its online physical core count
+            and sufficient usable memory. Reconcile the deployed storage membership
+            and backing independently. Reject stale or incomplete observations.
+            For observed storage qualification, require the approved physical backing,
+            complete replica placement on distinct hosts and free capacity for additional
+            allocations and any required rebuild after retaining agreed headroom. */
         doc Scope /* Reassess the complete pool before change, against fresh inventory
             after change and before renewing a protection claim. Keep current service,
             required recovery capacity and SLA restoration decisions separate. */

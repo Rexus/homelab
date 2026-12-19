@@ -5,8 +5,8 @@ package PlatformConfiguration {
     doc /* Reusable design parameters and constraints, not discovered inventory or an installer.
         Counts of physical hosts, each KaaS's control-plane/worker members, Ceph storage hosts,
         monitors and per-host OSDs are independent. Named configurations select values elsewhere.
-        This contract supports exactly one failed physical host; it does not approximate several
-        simultaneous host failures by multiplying a worst-host count. Capacity, flush durability,
+        The reference configurations prove one host loss. A deployment can request stronger
+        coverage through the host SLA and must check each simultaneous loss set. Capacity, flush durability,
         fencing, endpoints and recovery performance still require their own qualification. */
 
     doc EvaluationCompatibility /* Use the canonical NumericalFunctions::sum on Integer sequences.
@@ -35,6 +35,25 @@ package PlatformConfiguration {
             their nonnegative count is independent and has no invented baseline default. */
     }
 
+    constraint def <'HL-CFG-CEPH-MANAGER-PLACEMENT'> ManagerPlacement {
+        in hosts : Integer;
+        in managers : Integer;
+        in byHost : Integer[0..*] ordered nonunique;
+        hosts >= 2 and managers >= 2 and SequenceFunctions::size(byHost) == hosts and
+            byHost->forAll { in count : Integer; count == 0 or count == 1 } and
+            NumericalFunctions::sum(byHost) == managers
+    }
+    constraint def <'HL-CFG-CEPH-MANAGER-PAIR'> ManagerPair {
+        in hosts : Integer;
+        in managers : Integer;
+        in byHost : Integer[0..*] ordered nonunique;
+        managers == 2 and ManagerPlacement(hosts, managers, byHost)
+    }
+    constraint def <'HL-CEPH-MANAGER-RETAINED'> ManagerRetained {
+        in configured : Integer;
+        in available : Integer;
+        configured >= 2 and available >= 1 and available <= configured
+    }
     part def <'HL-CFG-CEPH-TYPE'> CephConfiguration {
         attribute hostCount : Integer;
         attribute storageHostCount : Integer;
@@ -43,6 +62,9 @@ package PlatformConfiguration {
         attribute monitorCount : Integer;
         attribute monitorQuorum : Integer;
         attribute monitorsByHost : Integer[hostCount] ordered nonunique;
+        attribute managerCount : Integer;
+        attribute managersByHost : Integer[hostCount] ordered nonunique;
+        assert constraint { ManagerPlacement(hostCount, managerCount, managersByHost) }
         attribute poolReplicaCount : Integer;
         attribute minimumReplicasForIO : Integer;
         attribute replicaCopiesByHost : Integer[storageHostCount] ordered nonunique;
@@ -104,7 +126,202 @@ package PlatformConfiguration {
             (if maintenance ? HomelabRecoveryRequirements::HostMaintenancePopulation(selectedHosts)
              else HomelabRecoveryRequirements::HighAvailabilityPopulation(selectedHosts))
     }
+    item def <'HL-VM-SIZE'> GuestSize {
+        attribute key : String;
+        attribute cores : Integer;
+        attribute memoryMiB : Integer;
+        doc /* One entry from shared/config/guest-sizes.json, vm map. The binding resolves
+            a profile and explicit overrides before comparing the actual Terraform devices. */
+    }
+    item def <'HL-VM-COMMITMENT'> GuestCommitment {
+        ref item profile[0..1] : GuestSize;
+        attribute coresPerSocket : Integer;
+        attribute sockets : Integer;
+        attribute vcpu : Integer = coresPerSocket * sockets;
+        attribute memoryMiB : Integer;
+        attribute bootGiB : Integer;
+        attribute dataGiB : Integer[0..*] ordered nonunique;
+        assert constraint { coresPerSocket > 0 and sockets > 0 and memoryMiB > 0 and bootGiB > 0 }
+        doc /* One deployed VMID. A direct sizing selection can omit the profile.
+            Reserve template images and infrastructure overhead outside guest demand. */
+    }
+    item def <'HL-HOST-CAPACITY'> InstalledCapacity {
+        attribute physicalCores : Integer;
+        attribute memoryMiB : Integer;
+        attribute localGiB : Integer;
+        attribute reservedCores : Integer;
+        attribute reservedMiB : Integer;
+        attribute reservedGiB : Integer;
+        doc /* Host and storage services consume protected reserves before VM admission.
+            Count physical cores separately from virtual processors and SMT siblings. */
+    }
+    item def <'HL-HOST-INVENTORY-READING'> HostReading {
+        ref part server : PlatformLogicalArchitecture::ServerEquipment;
+        attribute onlinePhysicalCores : Integer;
+        attribute usableMemoryMiB : Integer;
+        attribute observedAt : String;
+        doc /* A dated observation of one approved server. Firmware and kernel reservations
+            can make usable memory smaller than the installed DIMM total. Check system,
+            disk and adapter identities independently of the numerical capacity floor. */
+    }
+    constraint def <'HL-HOST-CAPACITY-MATCH'> HostCapacityMatches {
+        in selectedCores : Integer;
+        in onlineCores : Integer;
+        in selectedMiB : Integer;
+        in usableMiB : Integer;
+        selectedCores > 0 and selectedCores == onlineCores and
+            selectedMiB > 0 and selectedMiB <= usableMiB
+    }
+    item def <'HL-HOST-LOSS-SLA'> HostRestorationSla specializes HomelabRecoveryRequirements::RestorationSla {
+        attribute requiredHostLosses : Integer;
+        attribute firstHostDeadlineSeconds : Integer;
+        assert constraint { requiredHostLosses >= 1 and firstHostDeadlineSeconds > 0 and
+            firstHostDeadlineSeconds <= protectionDeadlineSeconds }
+        doc /* The owner sets the simultaneous loss budget independently of the elapsed
+            targets. First safe return, usable service and restored protection are distinct. */
+    }
+    item def <'HL-SIZING-POLICY'> HardwarePolicy {
+        ref item agreement : HostRestorationSla;
+        attribute minimumOnlineHosts : Integer;
+        attribute growthPercent : Integer;
+        attribute cpuTargetPercent : Integer;
+        attribute cpuPeakPercent : Integer;
+        attribute cpuRatioCapPercent : Integer;
+        doc /* Reserve growth across the commissioned VM population. Bound CPU sharing
+            by both the approved ceiling and a justified simultaneous load. Without load
+            evidence use full demand. Never apply the vCPU allowance to guest memory. */
+    }
+    constraint def <'HL-SIZE-SURVIVORS'> SurvivingPopulation {
+        in hosts : Integer;
+        in maintenance : Boolean;
+        in failures : Integer;
+        in minimumOnline : Integer;
+        TopologyAllowed(maintenance, hosts, hosts) and failures >= 1 and minimumOnline >= 2 and
+            hosts - failures - (if maintenance ? 1 else 0) >= minimumOnline
+    }
+    constraint def <'HL-OUTAGE-POPULATION'> OutagePopulation {
+        in hosts : Integer;
+        in maintenance : Boolean;
+        in drained : Integer;
+        in failed : Integer;
+        in lossBudget : Integer;
+        in remaining : Integer;
+        in minimumOnline : Integer;
+        SurvivingPopulation(hosts, maintenance, lossBudget, minimumOnline) and
+            (drained == 0 or (maintenance and drained == 1)) and
+            failed >= 0 and failed <= lossBudget and
+            remaining == hosts - drained - failed and remaining >= minimumOnline
+    }
+    constraint def <'HL-SIZE-DEMAND'> TotalCommitment {
+        in members : Integer;
+        in quantities : Integer[0..*] ordered nonunique;
+        in total : Integer;
+        members > 0 and SequenceFunctions::size(quantities) == members and
+            quantities->forAll { in amount : Integer; amount >= 0 } and
+            NumericalFunctions::sum(quantities) == total
+    }
+    constraint def <'HL-SIZE-RAM'> UnsharedCapacity {
+        in total : Integer;
+        in growth : Integer;
+        in available : Integer;
+        total >= 0 and growth >= 0 and available >= 0 and
+            total * (100 + growth) <= 100 * available
+    }
+    constraint def <'HL-SIZE-CPU'> CpuCapacity {
+        in vcpu : Integer;
+        in growth : Integer;
+        in physical : Integer;
+        in peak : Integer;
+        in target : Integer;
+        in cap : Integer;
+        physical > 0 and vcpu > 0 and growth >= 0 and peak >= 1 and peak <= 100 and
+            target >= 1 and target <= 100 and cap >= 100 and
+            vcpu * (100 + growth) <= physical * cap and
+            vcpu * (100 + growth) * peak <= 100 * physical * target
+    }
+    constraint def <'HL-SIZE-CEPH'> ReplicatedCapacity {
+        in copies : Integer;
+        in minimumForIO : Integer;
+        in domains : Integer;
+        in unavailable : Integer;
+        in requiredGiB : Integer;
+        in effectiveGiB : Integer;
+        minimumForIO >= 2 and domains >= copies and unavailable >= 0 and
+            copies - unavailable >= minimumForIO and requiredGiB >= 0 and requiredGiB <= effectiveGiB
+    }
+    constraint def <'HL-SIZE-REBUILD'> RebuildCapacity {
+        in copies : Integer;
+        in survivingDomains : Integer;
+        in requiredGiB : Integer;
+        in rebuildGiB : Integer;
+        copies >= 2 and survivingDomains >= copies and
+            requiredGiB >= 0 and rebuildGiB >= requiredGiB
+    }
+    constraint def <'HL-REBUILD-MILESTONE'> RebuildAtMilestone {
+        in copies : Integer;
+        in survivingDomains : Integer;
+        in returnedDomains : Integer;
+        in whileDown : Boolean;
+        in requiredGiB : Integer;
+        in rebuildGiB : Integer;
+        survivingDomains >= 0 and returnedDomains >= 0 and returnedDomains <= 1 and
+            (not whileDown or returnedDomains == 0) and
+            RebuildCapacity(copies, survivingDomains + returnedDomains, requiredGiB, rebuildGiB)
+    }
+    item def <'HL-REPLICA-EVIDENCE'> ReplicaEvidence {
+        attribute copies : Integer;
+        attribute minimumForIO : Integer;
+        attribute storageHosts : Integer;
+        attribute absentStorageHosts : Integer;
+        attribute requiredGiB : Integer;
+        attribute effectiveGiB : Integer;
+        attribute rebuildGiB : Integer;
+        attribute requireRebuildWhileDown : Boolean;
+        attribute returnedStorageHosts : Integer;
+        attribute configuredManagers : Integer;
+        attribute survivingManagers : Integer;
+        attribute canRebuild : Boolean = returnedStorageHosts <= absentStorageHosts and
+            RebuildAtMilestone(copies, storageHosts - absentStorageHosts, returnedStorageHosts,
+                requireRebuildWhileDown, requiredGiB, rebuildGiB);
+        attribute fits : Boolean = ReplicatedCapacity(copies, minimumForIO, storageHosts,
+            absentStorageHosts, requiredGiB, effectiveGiB) and
+            ManagerRetained(configuredManagers, survivingManagers) and canRebuild;
+        doc /* One host-separated replicated pool in one outage. Count absent storage
+            hosts once, regardless of OSD count. Evaluate immediate I/O before repair.
+            Preserve a manager throughout. For each possible first safe return under the
+            SLA credit only that failed storage host, never the maintenance target.
+            A stricter while-down policy credits no return. Measure logical rebuild GiB
+            at the chosen milestone. Check raw free space, continuous management and
+            actual restoration separately. */
+    }
+    constraint def <'HL-STORAGE-HEADROOM'> StorageHeadroom {
+        in availableGiB : Integer;
+        in additionalGiB : Integer;
+        in recoveryGiB : Integer;
+        additionalGiB >= 0 and recoveryGiB >= 0 and availableGiB >= additionalGiB + recoveryGiB
+    }
+    item def <'HL-STORAGE-READING'> StorageReading {
+        attribute availableGiB : Integer;
+        attribute additionalGiB : Integer;
+        attribute recoveryGiB : Integer;
+        attribute fits : Boolean = StorageHeadroom(availableGiB, additionalGiB, recoveryGiB);
+        doc /* One dated inventory supplies each budget. Round usable free space after
+            reserves down and recovery demand up. Compare like units within each budget.
+            Use logical GiB for client allocations and raw GiB for replica recovery.
+            Check actual backing and placement separately before crediting these values. */
+    }
+    constraint def <'HL-RENEW-PROTECTION'> ProtectionRenewed {
+        in allReturned : Boolean;
+        in safeProviders : Boolean;
+        in votes : Boolean;
+        in observedPlacement : Boolean;
+        in currentEvidence : Boolean;
+        allReturned and safeProviders and votes and observedPlacement and currentEvidence
+    }
     part def <'HL-CFG-DEPLOYMENT-TOPOLOGY'> DeploymentTopology {
+        item policy : HardwarePolicy;
+        assert constraint { SurvivingPopulation(approvedHosts, maintenance,
+            policy.agreement.requiredHostLosses, policy.minimumOnlineHosts) }
         attribute maintenance : Boolean;
         attribute approvedHosts : Integer;
         ref part configuration : PlatformConfiguration;

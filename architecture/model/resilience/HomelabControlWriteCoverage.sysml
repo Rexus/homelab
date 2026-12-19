@@ -1,6 +1,6 @@
 package <'HL-CONTROL-WRITE-COVERAGE-PACKAGE'> HomelabControlWriteCoverage {
     private import ControlKaasTalosReference::EtcdMemberRuntime;
-    private import ControlKaasTalosReference::ProxmoxControlDatastore;
+    private import PlatformProductArchitecture::ProxmoxGuestDatastore;
     private import IdentityProductArchitecture::FreeIpaDirectoryRuntime;
     private import PlatformProductArchitecture::VirtualGuestDisk;
     private import HomelabIssuerProductArchitecture::OpenXPKIIssuer;
@@ -107,12 +107,12 @@ package <'HL-CONTROL-WRITE-COVERAGE-PACKAGE'> HomelabControlWriteCoverage {
             subsets DatasetWriteCoverage::referenceWriteRuntime =
                 ControlKaasTalosReference::'Signed Control starter example'.
                 'k8ctl-3'.'Talos OS'.'etcd voting member';
-        ref part <'HL-WRITES-BACKING-ETCD-STORE'> 'Starter datastore · shared' : ProxmoxControlDatastore
+        ref part <'HL-WRITES-BACKING-ETCD-STORE'> 'Starter datastore · vm-data' : ProxmoxGuestDatastore
             subsets DatasetWriteCoverage::referenceStateBacking =
                 ControlKaasTalosReference::'Starter Proxmox datastore';
         attribute :>> designStatus = DesignStatus::proposedDurability;
         doc Backing /* Inspect each voter's persistent state on its own system disk's
-            EPHEMERAL volume. The checked-in starter refers to datastore alias "shared".
+            EPHEMERAL volume. The checked-in starter names the vm-data Proxmox datastore directly.
             Read the effective backing and failure domains for each selected member. */
         doc Success /* Observe a successful durable Kubernetes API state mutation backed by the
             Control cluster's own etcd quorum. An accepted API object and its workload's readiness
@@ -230,7 +230,7 @@ package <'HL-CONTROL-WRITE-COVERAGE-PACKAGE'> HomelabControlWriteCoverage {
     dependency <'HL-WRITES-CHECK-ETCD-3'> 'Observe third voter'
         from 'Control KaaS API state' to 'Control KaaS API state'::'k8ctl-3 etcd voter';
     dependency <'HL-WRITES-CHECK-ETCD-STORE'> 'Check starter datastore'
-        from 'Control KaaS API state' to 'Control KaaS API state'::'Starter datastore · shared';
+        from 'Control KaaS API state' to 'Control KaaS API state'::'Starter datastore · vm-data';
     dependency <'HL-WRITES-CHECK-LDAP-1'> 'Observe primary writes'
         from 'FreeIPA directory and DNS' to 'FreeIPA directory and DNS'::'idm-1 FreeIPA runtime';
     dependency <'HL-WRITES-CHECK-LDAP-2'> 'Observe replica service'

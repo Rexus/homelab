@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1710 884" role="img" aria-labelledby="title" data-view-id="host-maintenance-window">
 <title id="title">Shared Platform | Maintain one host with HA</title>
-<metadata>renderer=skyview-svg-12; source-sha256=3b9a06a3582f7bc8cf9e84ae19985d95c5c018319c087283553e0925705ef8eb; view-sha256=4caf7896b4df545f58417b6615fd92d586182bc814e191fb16d1666e7801468a</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=8464e29638449d8053ef1cd5a0ebaa802c9a38d527bc97403aad957dbf97e7e1; view-sha256=4caf7896b4df545f58417b6615fd92d586182bc814e191fb16d1666e7801468a</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;
@@ -126,8 +126,8 @@
 <g transform="translate(1149 736)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 91" width="510" height="91"><title>FourHostMaintenance::servers::server04</title><rect class="diagram-card-outline" x=".75" y=".75" width="508.5" height="89.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">server04</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ServerEquipment</text></svg></g></g>
 <g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-HOST-MAINTENANCE-ORIGIN" data-kind="dependency" data-from="HL-REQ-HOST-MAINTENANCE" data-to="HL-UC-HOST-MAINTENANCE"><title>HomelabRecoveryRequirements::HL-HOST-MAINTENANCE-ORIGIN</title><polyline class="relationship-line" points="465,118 352,118 "/>
 <text x="0" y="0" class="relationship-label">HL-HOST-MAINTENANCE-ORIGIN</text></g>
-<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-FN-HOST-MAINTENANCE-RULE" data-kind="dependency" data-from="HL-FN-HOST-MAINTENANCE" data-to="HL-REQ-HOST-MAINTENANCE"><title>PlatformFunctionalArchitecture::HL-FN-HOST-MAINTENANCE-RULE</title><polyline class="relationship-line" points="900,118 787,118 "/>
-<text x="0" y="0" class="relationship-label">HL-FN-HOST-MAINTENANCE-RULE</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-FN-HOST-MAINTENANCE-RULE" data-kind="dependency" data-from="HL-FN-HOST-MAINTENANCE" data-to="HL-REQ-HOST-MAINTENANCE"><title>PlatformFunctionalArchitecture::Maintain HA</title><polyline class="relationship-line" points="900,118 787,118 "/>
+<text x="0" y="0" class="relationship-label">Maintain HA</text></g>
 <g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VC-HOST-MAINTENANCE-PATH" data-kind="dependency" data-from="HL-VC-HOST-MAINTENANCE" data-to="HL-FN-HOST-MAINTENANCE"><title>HomelabRecoveryVerificationCases::HL-VC-HOST-MAINTENANCE-PATH</title><polyline class="relationship-line" points="1335,118 1222,118 "/>
 <text x="0" y="0" class="relationship-label">HL-VC-HOST-MAINTENANCE-PATH</text></g>
 <g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-MAINT-SELECTION-RULE" data-kind="dependency" data-from="HL-MAINT-CONFIG" data-to="HL-REQ-HOST-MAINTENANCE"><title>FourHostMaintenance::HL-MAINT-SELECTION-RULE</title><polyline class="relationship-line" points="185,310 185,252 626,252 626,200 "/>

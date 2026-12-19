@@ -4,7 +4,7 @@ package GitLabStandaloneVmRealization {
     private import HomelabCapabilityArchitecture::SourceReview;
     private import HomelabDeliveryReferenceConfigurations::SourceClient;
     private import PlatformBootIntegrity::VirtualTpm;
-    private import PlatformLogicalArchitecture::GuestStorageProvider;
+    private import PlatformProductArchitecture::ProxmoxGuestDatastore;
     private import PlatformNetworkArchitecture::GuestNetworkLink;
     private import PlatformNetworkArchitecture::GuestNetworkSegment;
     private import PlatformProductArchitecture::LinuxScsiTemplate;
@@ -95,13 +95,11 @@ package GitLabStandaloneVmRealization {
             PlatformProductArchitecture::'Aligned guest SDN'.Services.'Application VNet';
         ref part <'HL-GITLAB-VM-HOSTING'> 'Proxmox virtual execution' : ProxmoxVirtualization =
             PlatformProductArchitecture::virtualization;
-        ref part <'HL-GITLAB-VM-DISK-PROVIDER'> 'Proxmox guest block storage' : GuestStorageProvider =
-            HomelabLogicalArchitecture::context.homelab.'Shared platform'.'Guest storage' {
-            doc /* TF selects the shared storage alias for the starter boot disk and the
-                optional example disk. Resolve the effective datastore through the owned
-                map and approved site overlay. The alias alone selects neither the physical
-                backing nor Ceph and establishes no availability or live migration. */
+        ref part <'HL-GITLAB-VM-DISK-PROVIDER'> 'Proxmox guest block storage' : ProxmoxGuestDatastore {
+            doc /* The starter selects the shared class for the boot disk and optional
+                example data disk. Reconcile each effective datastore with the site plan. */
         }
+        bind 'Proxmox guest block storage' = PlatformProductArchitecture::defaultVmDisks.datastore;
         item <'HL-GITLAB-VM-TEMPLATE'> 'Approved Red Hat-family clone source' : LinuxScsiTemplate;
         item <'HL-GITLAB-VM-IMAGE'> 'Approved GitLab CE container image' : QualifiedGitLabImage;
         ref part <'HL-GITLAB-VM-BACKUP-CUSTODY'> 'Independent recovery copy' : BackupRecovery =

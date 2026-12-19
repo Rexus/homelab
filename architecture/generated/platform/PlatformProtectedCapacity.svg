@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1590 1016" role="img" aria-labelledby="title" data-view-id="platform-protected-capacity">
 <title id="title">Shared Platform | Protected capacity lifecycle</title>
-<metadata>renderer=skyview-svg-12; source-sha256=caeb69c260def76a9265ab02be74bed93523cf5afd5e4f8f88e5eb47cee41022; view-sha256=d5bf957fb330469a5dd3841673ffc2a040c21edfeac7f4c47211f34bc1f82f82</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=1576b277e8b7dce90f580f1fd7658eb641e3e2d8bb844ceebe3a5c74e8e07e31; view-sha256=d5bf957fb330469a5dd3841673ffc2a040c21edfeac7f4c47211f34bc1f82f82</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

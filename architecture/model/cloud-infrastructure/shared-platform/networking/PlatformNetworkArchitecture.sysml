@@ -59,6 +59,10 @@ package PlatformNetworkArchitecture {
             The selected guests consume prepared VNets by ID. The site owns the effective settings. */
     }
 
+    port def StorageLink;
+    part def StorageSegment specializes NetworkSegment {
+        port hosts : StorageLink;
+    }
     part def GuestNetworkSegment specializes NetworkSegment {
         item staticAddresses[0..*] : StaticGuestIpv4;
         part serviceEndpoints[0..*] : FloatingIpv4Endpoint;
@@ -190,12 +194,12 @@ package PlatformNetworkArchitecture {
                 attribute :>> planStatus = NetworkPlanStatus::existingOrSiteSelected;
                 attribute :>> referenceVlan = 20;
             }
-            part <'HL-NET-CEPH-CLIENT'> 'Storage clients' : NetworkSegment subsets networks {
+            part <'HL-NET-CEPH-CLIENT'> 'Storage clients' : StorageSegment subsets networks {
                 attribute :>> protectionZone = classification;
                 attribute :>> planStatus = NetworkPlanStatus::existingOrSiteSelected;
                 attribute :>> referenceVlan = 21;
             }
-            part <'HL-NET-CEPH-REPLICATION'> 'Storage replication' : NetworkSegment subsets networks {
+            part <'HL-NET-CEPH-REPLICATION'> 'Storage replication' : StorageSegment subsets networks {
                 attribute :>> protectionZone = classification;
                 attribute :>> planStatus = NetworkPlanStatus::existingOrSiteSelected;
                 attribute :>> referenceVlan = 22;

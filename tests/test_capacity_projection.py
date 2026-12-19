@@ -37,13 +37,20 @@ class CapacityProjection(unittest.TestCase):
     def test_published_selection_projects_only_the_checked_scalars_and_digest(self):
         self.assertEqual(published_model(self.kit), {
             "modelSourcesSHA256": self.assessment["modelSourcesSHA256"],
+            "cephGuestDatastore": {"datastoreId": "vm-data"},
             "hostCount": 3, "oneHostFailureBudget": 1, "topologyMinimums": {"ha": 3, "maintenance": 4},
         })
+
+    def test_wrong_id_cannot_replace_the_native_vm_datastore_backing(self):
+        self.assessment["placementConsistency"]["vmDiskBacking"]["datastoreId"] = "other"
+        self.reject()
 
     def test_actual_native_inputs_and_pins_must_match(self):
         for name in ("architecture/model/configurations/ThreeHostBaseline.sysml",
                      "architecture/model/configurations/FourHostMaintenance.sysml",
                      "tests/fixtures/HostMaintenanceProbe.sysml", "tests/fixtures/CombinedCapacityProbe.sysml",
+                     "tests/fixtures/HardwareSizingProbe.sysml", "tests/fixtures/HardwareInventoryProbe.sysml",
+                     "tests/fixtures/StorageQualificationProbe.sysml",
                      "scripts/skyview/toolchain.lock.json", "scripts/skyview/InspectConfiguration.java",
                      "tests/fixtures/ProtectedCapacityProbe.sysml", "tests/fixtures/RestorationMilestoneProbe.sysml"):
             with self.subTest(path=name):
@@ -57,7 +64,8 @@ class CapacityProjection(unittest.TestCase):
 
     def test_stale_or_partial_publication_refused(self):
         for field in ("platformLifecycleAssessment", "nativeValidation", "configurationAssessment", "proxmoxHaAssessment",
-                      "hostMaintenanceAssessment", "combinedCapacityAssessment",
+                      "hostMaintenanceAssessment", "combinedCapacityAssessment", "hardwareSizingAssessment",
+                      "hardwareInventoryAssessment", "storageQualificationAssessment",
                       "availabilityAssessment", "vmPairSpreadAssessment", "protectedCapacityAssessment", "restorationMilestoneAssessment"):
             with self.subTest(field=field):
                 result = self.receipt[field]

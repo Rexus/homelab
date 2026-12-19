@@ -1,0 +1,51 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "ceph-host-deployment",
+      "title": "Shared Platform | Ceph deployment by host",
+      "owner": ".",
+      "subject": "VIEW-CEPH-DEPLOYMENT",
+      "presentation": true,
+      "width": 1792,
+      "height": 1130,
+      "compartments": {"documentation": "hide", "ports": "hide", "attributes": "hide"},
+      "nodes": [
+        {"element": "VIEW-CEPH-PUBLIC", "x": 24, "y": 20, "width": 1744, "height": 118, "labels": [{"text": "Ceph public network   /   clients, monitors and OSDs   /   host Fabric   /   reference VLAN 21", "x": 16, "y": 90, "size": 16}]},
+        {"element": "VIEW-CEPH-CLUSTER", "x": 24, "y": 992, "width": 1744, "height": 118, "labels": [{"text": "Ceph cluster network   /   OSD replication, heartbeat and recovery   /   host Fabric   /   reference VLAN 22", "x": 16, "y": 90, "size": 16}]},
+        {"element": "VIEW-CEPH-A", "x": 24, "y": 208, "width": 418, "height": 712, "labels": []},
+        {"element": "occurrence:VIEW-CEPH-A#ceph", "x": 38, "y": 280, "width": 390, "height": 624, "parent": "VIEW-CEPH-A", "labels": [{"text": "1 selected   /   managerEnabled = true", "x": 16, "y": 80, "size": 16}]},
+        {"element": "occurrence:VIEW-CEPH-A#ceph/monitors", "x": 51, "y": 387, "width": 364, "height": 112, "parent": "occurrence:VIEW-CEPH-A#ceph", "labels": [{"text": "1 MON   /   3 of 4 votes required", "x": 16, "y": 87, "size": 16}]},
+        {"element": "occurrence:VIEW-CEPH-A#ceph/managers", "x": 51, "y": 513, "width": 364, "height": 112, "parent": "occurrence:VIEW-CEPH-A#ceph", "labels": [{"text": "1 MGR   /   active or standby", "x": 16, "y": 87, "size": 16}]},
+        {"element": "occurrence:VIEW-CEPH-A#ceph/objectStorageDaemons", "x": 51, "y": 639, "width": 364, "height": 112, "parent": "occurrence:VIEW-CEPH-A#ceph", "labels": [{"text": "2 OSDs   /   one host failure domain", "x": 16, "y": 87, "size": 16}]},
+        {"element": "occurrence:VIEW-CEPH-A#ceph/dataTier", "x": 51, "y": 765, "width": 364, "height": 121, "parent": "occurrence:VIEW-CEPH-A#ceph", "labels": [{"text": "Local data extents and devices", "x": 16, "y": 87, "size": 16}]},
+        {"element": "VIEW-CEPH-B", "x": 466, "y": 208, "width": 418, "height": 712, "labels": []},
+        {"element": "occurrence:VIEW-CEPH-B#ceph", "x": 480, "y": 280, "width": 390, "height": 624, "parent": "VIEW-CEPH-B", "labels": [{"text": "1 selected   /   managerEnabled = true", "x": 16, "y": 80, "size": 16}]},
+        {"element": "occurrence:VIEW-CEPH-B#ceph/monitors", "x": 493, "y": 387, "width": 364, "height": 112, "parent": "occurrence:VIEW-CEPH-B#ceph", "labels": [{"text": "1 MON   /   3 of 4 votes required", "x": 16, "y": 87, "size": 16}]},
+        {"element": "occurrence:VIEW-CEPH-B#ceph/managers", "x": 493, "y": 513, "width": 364, "height": 112, "parent": "occurrence:VIEW-CEPH-B#ceph", "labels": [{"text": "1 MGR   /   active or standby", "x": 16, "y": 87, "size": 16}]},
+        {"element": "occurrence:VIEW-CEPH-B#ceph/objectStorageDaemons", "x": 493, "y": 639, "width": 364, "height": 112, "parent": "occurrence:VIEW-CEPH-B#ceph", "labels": [{"text": "2 OSDs   /   one host failure domain", "x": 16, "y": 87, "size": 16}]},
+        {"element": "occurrence:VIEW-CEPH-B#ceph/dataTier", "x": 493, "y": 765, "width": 364, "height": 121, "parent": "occurrence:VIEW-CEPH-B#ceph", "labels": [{"text": "Local data extents and devices", "x": 16, "y": 87, "size": 16}]},
+        {"element": "VIEW-CEPH-C", "x": 908, "y": 208, "width": 418, "height": 712, "labels": []},
+        {"element": "occurrence:VIEW-CEPH-C#ceph", "x": 922, "y": 280, "width": 390, "height": 624, "parent": "VIEW-CEPH-C", "labels": [{"text": "1 selected   /   managerEnabled = false", "x": 16, "y": 80, "size": 16}]},
+        {"element": "occurrence:VIEW-CEPH-C#ceph/monitors", "x": 935, "y": 387, "width": 364, "height": 112, "parent": "occurrence:VIEW-CEPH-C#ceph", "labels": [{"text": "1 MON   /   3 of 4 votes required", "x": 16, "y": 87, "size": 16}]},
+        {"element": "occurrence:VIEW-CEPH-C#ceph/objectStorageDaemons", "x": 935, "y": 639, "width": 364, "height": 112, "parent": "occurrence:VIEW-CEPH-C#ceph", "labels": [{"text": "2 OSDs   /   one host failure domain", "x": 16, "y": 87, "size": 16}]},
+        {"element": "occurrence:VIEW-CEPH-C#ceph/dataTier", "x": 935, "y": 765, "width": 364, "height": 121, "parent": "occurrence:VIEW-CEPH-C#ceph", "labels": [{"text": "Local data extents and devices", "x": 16, "y": 87, "size": 16}]},
+        {"element": "VIEW-CEPH-D", "x": 1350, "y": 208, "width": 418, "height": 712, "labels": []},
+        {"element": "occurrence:VIEW-CEPH-D#ceph", "x": 1364, "y": 280, "width": 390, "height": 624, "parent": "VIEW-CEPH-D", "labels": [{"text": "1 selected   /   managerEnabled = false", "x": 16, "y": 80, "size": 16}]},
+        {"element": "occurrence:VIEW-CEPH-D#ceph/monitors", "x": 1377, "y": 387, "width": 364, "height": 112, "parent": "occurrence:VIEW-CEPH-D#ceph", "labels": [{"text": "1 MON   /   3 of 4 votes required", "x": 16, "y": 87, "size": 16}]},
+        {"element": "occurrence:VIEW-CEPH-D#ceph/objectStorageDaemons", "x": 1377, "y": 639, "width": 364, "height": 112, "parent": "occurrence:VIEW-CEPH-D#ceph", "labels": [{"text": "2 OSDs   /   one host failure domain", "x": 16, "y": 87, "size": 16}]},
+        {"element": "occurrence:VIEW-CEPH-D#ceph/dataTier", "x": 1377, "y": 765, "width": 364, "height": 121, "parent": "occurrence:VIEW-CEPH-D#ceph", "labels": [{"text": "Local data extents and devices", "x": 16, "y": 87, "size": 16}]}
+      ],
+      "edges": [
+        {"element": "HL-CEPH-PUBLIC-A", "from": "VIEW-CEPH-A", "to": "VIEW-CEPH-PUBLIC", "points": [[233, 208], [233, 138]], "label": [233, 172]},
+        {"element": "HL-CEPH-CLUSTER-A", "from": "VIEW-CEPH-A", "to": "VIEW-CEPH-CLUSTER", "points": [[233, 920], [233, 992]], "label": [233, 956]},
+        {"element": "HL-CEPH-PUBLIC-B", "from": "VIEW-CEPH-B", "to": "VIEW-CEPH-PUBLIC", "points": [[675, 208], [675, 138]], "label": [675, 172]},
+        {"element": "HL-CEPH-CLUSTER-B", "from": "VIEW-CEPH-B", "to": "VIEW-CEPH-CLUSTER", "points": [[675, 920], [675, 992]], "label": [675, 956]},
+        {"element": "HL-CEPH-PUBLIC-C", "from": "VIEW-CEPH-C", "to": "VIEW-CEPH-PUBLIC", "points": [[1117, 208], [1117, 138]], "label": [1117, 172]},
+        {"element": "HL-CEPH-CLUSTER-C", "from": "VIEW-CEPH-C", "to": "VIEW-CEPH-CLUSTER", "points": [[1117, 920], [1117, 992]], "label": [1117, 956]},
+        {"element": "HL-CEPH-PUBLIC-D", "from": "VIEW-CEPH-D", "to": "VIEW-CEPH-PUBLIC", "points": [[1559, 208], [1559, 138]], "label": [1559, 172]},
+        {"element": "HL-CEPH-CLUSTER-D", "from": "VIEW-CEPH-D", "to": "VIEW-CEPH-CLUSTER", "points": [[1559, 920], [1559, 992]], "label": [1559, 956]}
+      ]
+    }
+  ]
+}

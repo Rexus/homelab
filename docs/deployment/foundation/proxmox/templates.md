@@ -283,11 +283,16 @@ Retain the accepted output and verification record before retiring a disposable 
 **When reusing only the artifact preparation for IaC:** return after Steps 2–3 and stage its local
 file/checksum in the catalog. Do not perform the GUI upload/VM creation for an additional managed build.
 
-In **Proxmox > Node > image storage > Import**, upload the verified `.qcow2`; for Talos, use the
-resulting **`.raw` only**, not the compressed archive. Alternatively use the GUI URL transfer
-with its matching digest where offered. Do not upload the compressed `.raw.xz`.
-Check the upload task result before continuing. [3]
-An existing first manual upload is adopted later, not reuploaded.
+On the publishing node, open **Proxmox > Node > cephfs > Import**.
+If CephFS cannot be used, first [check Import support](../storage/README.md#choose-the-native-interface)
+on that node's `local` datastore, then select **Node > local > Import** instead.
+Record this choice for `image_datastore_id`. The `local-zfs` VM disk target is separate.
+
+Upload the verified `.qcow2` for Linux. For Talos, upload the unpacked **`.raw` only**,
+not the compressed archive (`.raw.xz`). If you use the GUI URL transfer, verify the
+digest of the file you transfer.
+Check the upload task result and verify the approved file in **Import** on this node. [3]
+Retain its exact filename for later adoption.
 
 <a id="step-2-create-the-vm-shell-and-import-the-disk"></a>
 
@@ -306,7 +311,7 @@ The following values are a starting profile; clones receive their actual sizing/
 | System: controller | **VirtIO SCSI single** for Alma/Rocky/Debian | **VirtIO SCSI** (`virtio-scsi-pci`), not Single, per current Talos guidance [2] |
 | System: QEMU Agent | Enable only if the image contains the agent | Enable: the selected schematic includes `siderolabs/qemu-guest-agent` |
 | Disks | Remove the default disk; click **Import**, choose the uploaded image, attach as **SCSI / scsi0** | Select the unpacked `.raw`; do not add another empty boot disk |
-| Disks: target | Approved Proxmox live storage; discard when supported; cache **None** for the clustered path | Same; leave IO thread off with the non-Single controller |
+| Disks: target | `vm-data` for shared disks or `local-zfs` for local disks. Use discard when supported and cache **None** for the clustered path. | Same. Leave IO thread off with the non-Single controller. |
 | CPU | 2 cores initially; a common cluster CPU baseline, normally **x86-64-v3** on compatible hosts | Do not use `kvm64`; validate against the selected Talos release |
 | Memory | 2048 MiB template default; **Ballooning unchecked** for all server templates; size each clone for its actual role | Same; Talos does not support memory hotplug [2] |
 | Network | VirtIO NIC, **Bridge** `admin`, **VLAN Tag** blank, NIC firewall enabled, MTU 1500 | Same; each clone receives its own static NoCloud IP |

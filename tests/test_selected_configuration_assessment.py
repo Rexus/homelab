@@ -75,6 +75,9 @@ class SelectedConfigurationAssessment(unittest.TestCase):
             f"FourHostMaintenance::runtimes::pve{i:02}": f"FourHostMaintenance::servers::server{i:02}"
             for i in range(1, 5)})
         self.assertEqual(summary["placementConsistency"]["maintenanceAdmission"], "not assessed")
+        self.assertEqual(summary["placementConsistency"]["vmDiskBacking"],
+                         {"className": "shared", "datastoreId": "vm-data", "localDatastoreId": "local-zfs",
+                          "importDatastoreId": "cephfs"})
         self.assertEqual(summary["selectedParameters"]["hostCount"], [3])
         self.assertTrue(summary["nativeOutcomes"]["cacheHostSeparation"])
         cache_count = "SoftwareIntakeProductArchitecture::CacheService::memberCount"
@@ -279,6 +282,26 @@ class SelectedConfigurationAssessment(unittest.TestCase):
         report = json.loads((self.evidence / "wrong-postgres-count.json").read_bytes())
         self.assertIn("Database membership/count mismatch", report["error"])
 
+    def test_import_store_cannot_replace_the_vm_disk_datastore(self):
+        models = self.project("misdirected-storage")
+        self.replace_one(models / "configurations/FourHostMaintenance.sysml",
+                         'attribute :>> datastoreId = "vm-data";',
+                         'attribute :>> datastoreId = "cephfs";')
+        summary = self.assess(models, "misdirected-storage")
+        self.assertEqual(summary["status"], "failed")
+        report = json.loads((self.evidence / "misdirected-storage.json").read_bytes())
+        self.assertIn("datastores must be distinct", report["error"])
+
+    def test_ceph_membership_cannot_point_to_another_runtimes_owned_role(self):
+        models = self.project("ceph-owner")
+        self.replace_one(models / "configurations/FourHostMaintenance.sysml",
+                         "bind storage.host02 = runtimes.pve02.ceph;",
+                         "bind storage.host02 = runtimes.pve01.ceph;")
+        summary = self.assess(models, "ceph-owner")
+        self.assertEqual(summary["status"], "failed")
+        report = json.loads((self.evidence / "ceph-owner.json").read_bytes())
+        self.assertIn("Ceph storage role has the wrong physical host", report["error"])
+
     def test_09_native_ownership_and_selection_are_independent(self):
         layouts = {layout for _, layout in VIEW_INPUTS.values()}
         models = self.project("containment")
@@ -288,10 +311,23 @@ class SelectedConfigurationAssessment(unittest.TestCase):
         views = [view for path in layouts for view in json.loads(path.read_bytes())["views"]]
         placement = summary["placementConsistency"]
         observed = assess_containment(parts, views, placement)
+        with self.assertRaisesRegex(RuntimeError, "selected VM disk backing"):
+            assess_containment(parts, views, {**placement, "vmDiskBacking": {
+                **placement["vmDiskBacking"], "datastoreId": "wrong-store"}})
         self.assertEqual(observed["status"], "passed")
         self.assertEqual((observed["networks"], observed["vnets"]), (17, 10))
+        product = placement["productCephHosts"]
+        self.assertEqual(list(product), ["pve01", "pve02", "pve03", "pve04"])
+        self.assertEqual([x["managerEnabled"] for x in product.values()], [True, True, False, False])
+        self.assertEqual([(x["monitors"], x["osds"]) for x in product.values()], [(1, 2)] * 4)
+        deployment = next(v for v in views if v["id"] == "ceph-host-deployment")
+        deployment["nodes"].append({"element": "occurrence:VIEW-CEPH-C#ceph/managers",
+                                    "parent": "occurrence:VIEW-CEPH-C#ceph"})
+        with self.assertRaisesRegex(RuntimeError, "manager selection"):
+            assess_containment(parts, views, placement)
+        deployment["nodes"].pop()
         # Keep every selected member present and correctly nested, but transpose two endpoints.
-        for key, prefix in (("shared-platform-solution", "HL-PLACE-PROXMOX-"),
+        for key, prefix in (("shared-platform-solution", "HL-MAINT-PLACE-"),
                             ("host-maintenance-window", "HL-MAINT-PLACE-")):
             solution = next(v for v in views if v["id"] == key)
             first, second = [edge for edge in solution["edges"] if edge["element"].startswith(prefix)][:2]
@@ -313,8 +349,10 @@ class SelectedConfigurationAssessment(unittest.TestCase):
                                           "HL-VERIFIED-PUBLICATION-GUEST"),
                                          ("cache-guest-realization", "HL-CACHE-NIC", "HL-CACHE-OS"),
                                          ("host-maintenance-window", "HL-MAINT-RUNTIME-04", "HL-MAINT-SERVERS"),
-                                         ("shared-platform-solution", "occurrence:HL-PRODUCT-PROXMOX#pve01",
-                                          "occurrence:HL-SYSTEM#Hardware/Physical%20servers"),
+                                         ("shared-platform-solution", "HL-MAINT-RUNTIME-01", "HL-MAINT-SERVERS"),
+                                         ("ceph-host-deployment", "occurrence:VIEW-CEPH-A#ceph", "VIEW-CEPH-B"),
+                                         ("ceph-host-deployment", "occurrence:VIEW-CEPH-A#ceph/managers",
+                                          "occurrence:VIEW-CEPH-C#ceph"),
                                          ("shared-platform-solution", "occurrence:HL-SYSTEM#Hardware/Storage%20devices",
                                           "HL-PRODUCT-PROXMOX"),
                                          ("guest-attachment-variants", "HL-SDN-EDGE-VNET", "HL-PROXMOX-REFERENCE-SDN-CONTROL"),

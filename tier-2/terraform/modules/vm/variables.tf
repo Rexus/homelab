@@ -82,7 +82,7 @@ variable "template_tpm_state_present" {
 variable "storage_class" {
   description = "Logical storage class such as local, shared, or fast."
   type        = string
-  default     = "local"
+  default     = "shared"
 
   validation {
     condition     = contains(["local", "shared", "fast"], var.storage_class)
@@ -130,10 +130,10 @@ variable "storage_class_datastores" {
   }))
   default = {
     local = {
-      vm_disk = "local-lvm"
+      vm_disk = "local-zfs"
     }
     shared = {
-      vm_disk = "shared"
+      vm_disk = "vm-data"
     }
     fast = {
       vm_disk = "nvme"

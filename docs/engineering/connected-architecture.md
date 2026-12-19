@@ -444,8 +444,28 @@ to every guest. Use the [pair screen](implementation-binding.md#verify-multiple-
 to reason about independent groups. For the selected site follow `selectTopology` through
 `combinedCapacity` to [assessCombinedCapacity](../../architecture/model/cloud-infrastructure/shared-platform/PlatformFunctionalArchitecture.sysml).
 Reconcile the approved host identities with [all participating plans](workload-capacity.md).
+Trace `ProxmoxCapacityReview` through the [surviving hardware view](../reference/capabilities/04-hosting/05-availability.md#size-the-surviving-hardware).
+Each VM contributes one commitment. Each physical server contributes installed capacity less
+its own reserves. For the [four-host Ceph deployment](../deployment/foundation/proxmox/README.md#ceph-deployment-by-host),
+follow [`FourHostMaintenance::runtimes`](../../architecture/model/configurations/FourHostMaintenance.sysml)
+to each `ProxmoxHostRuntime`. Its `ceph` part owns the monitor, OSDs, data tier and any enabled manager.
+For example, `storage.host01` references the same part as `runtimes.pve01.ceph`.
+Trace the host's public and replication ports to the two shared Fabric segments.
+Follow [the VM datastore](implementation-binding.md#ceph-device-backing-and-protected-execution)
+from a guest's boot disk through the Linux class or direct Talos ID to `sharedVmDisks`.
+Its `backing` reference resolves to the same four-host block service. `templateImports`
+references the same Ceph hosts for file staging. The imported image, the template disk
+and each clone's disk have separate identities and lifecycles.
+Follow the same path back from a lost server to its distinct votes, replicas and affected guests.
 Check simultaneous destinations and follow the [verification case](../../architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml)
 back to the changed providers and consumers before accepting placement.
+
+Keep the two configurations separate during this review. The Shared Platform product uses
+four hosts. [System Overall's context](../../architecture/model/HomelabLogicalArchitecture.sysml)
+still uses [ThreeHostBaseline::System](../../architecture/model/configurations/ThreeHostBaseline.sysml)
+for the smaller hardware, guest placement and recovery analysis. Matching node names across
+the two selections do not transfer the guest allocations or their recovery results. Resolve
+each consumer against the selected site's host mapping and repeat the capacity and loss checks.
 
 1. **Request capacity.** Follow the [service owner's request](../../architecture/model/cloud-infrastructure/shared-platform/PlatformUseCases.sysml)
    through [creation or refusal](../../architecture/model/cloud-infrastructure/shared-platform/PlatformFunctionalArchitecture.sysml).
@@ -556,6 +576,10 @@ storage purposes to the unselected OVS/RSTP design; commissioning requires indep
   [Three-host placement](../../architecture/generated/HomelabThreeHostPlacement.svg) identifies the
   selected cluster slots and physical failure domains. For a guest without a selected physical
   assignment, trace to the provider and equipment role and keep the site assignment open.
+- Each [physical server](../../architecture/model/cloud-infrastructure/shared-platform/PlatformLogicalArchitecture.sysml)
+  owns its disks, physical network ports and selected capacity. Follow the
+  [private hardware inventory](workload-capacity.md#capture-the-physical-inventory) from the approved
+  asset through its current readings to the combined workload check. Recheck after replacement.
 - [Ceph OSD backing and physical media](../../architecture/generated/platform/CephOsdPhysicalBacking.svg)
   follows each OSD role to its host's data tier, required data extent, optional separate DB and WAL,
   and physical storage roles. The selected site's OSD-to-device assignments, grouped failures,

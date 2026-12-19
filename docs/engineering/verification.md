@@ -281,6 +281,52 @@ missing evidence and missing SLA. The example seconds apply only to these tests.
 
 #### Protected capacity lifecycle
 
+For the [physical inventory](workload-capacity.md#capture-the-physical-inventory), compare
+the [native host checks](../../tests/fixtures/HardwareInventoryProbe.sysml) with the
+[offline capture and comparison cases](../../tests/test_check_inventory.py).
+Check a heterogeneous pool and refuse substituted servers, changed adapters, reused media,
+insufficient usable RAM, stale inputs and mismatched storage membership. Bind fresh samples
+after a change. Record the site's evidence for the OSD-to-device mapping, reserved space,
+usable paths, fencing and service recovery separately. A matching inventory cannot close those checks.
+
+For [observed storage](workload-capacity.md#qualify-observed-storage), run the
+[native boundaries](../../tests/fixtures/StorageQualificationProbe.sysml) and
+[combined storage checks](../../tests/test_storage_qualification.py). Match each host's
+local dataset and shared pool, stable OSD UUIDs, optional metadata devices and replica
+hosts. Refuse a changed pool ID under the same name or free space one byte below the
+allocation floor. Check reserve exhaustion independently on a single disk and across
+the surviving pool. Keep the arithmetic verdict separate from a timed backfill exercise.
+
+For `HL-VC-PLATFORM-COMBINED-CAPACITY`, run the [private sizing check](workload-capacity.md#check-a-private-design)
+on all exported VM commitments and the approved physical inventory. The [native fixture](../../tests/fixtures/HardwareSizingProbe.sysml)
+checks equal quantities, wrong totals, minimum survivors, RAM at and below the floor, independent
+CPU limits and replica loss. Compare the [outage cases](../../tests/test_outage_analysis.py)
+with [native population constraints](../../tests/fixtures/CombinedCapacityProbe.sysml).
+At four hosts with the selected storage policy expect twelve interrupted refusals.
+At five with four copies, three manager hosts and three required votes, expect the
+twenty interruptions to pass for the fixture's workload at first failed-host return.
+Three copies block those interruptions independently of quorum. A pair of managers
+fails in both orders of losing their hosts, regardless of pool size.
+Run the [fixed-workload comparison](../../tests/test_protected_topology.py)
+and [private comparison tests](../../tests/test_topology_comparison.py). Check all 21, 31 and
+43 cases per copy policy against the [expected results](workload-capacity.md#compare-maintenance-topologies).
+Require the native four-copy storage verdict to refuse four and accept five hosts
+at first return. Requiring space before any return raises that minimum to six.
+Withhold the minimum on incomplete coverage or a changed comparison input.
+Use the [recovery tests](../../tests/test_manager_recovery.py) to distinguish a
+surviving manager from verified continuity and test return evidence independently.
+The [integrated cases](../../tests/test_workload_pool.py)
+include six guests totalling 24 vCPUs, 40,960 MiB and 760 GiB. With five hosts and one
+drain plus one outage, a three-copy pool requiring two copies must fail. Four copies and five
+monitor voters meet those two floors in the fixture. Verify actual placement, safe peering,
+remaining space, replica restoration and elapsed time independently at the site.
+
+For renewed host protection, [replay the affected pool](protected-capacity.md) with the
+receipt and observed inventory. The [renewal cases](../../tests/test_requalification.py)
+separate usable service, the first safely returned host and the complete protection claim.
+Keep the configured voter denominator through degradation. Missing placement evidence
+leaves protection open even when service has returned.
+
 Use the [private capacity and incident checks](protected-capacity.md) for all three examples.
 The [plan and readback tests](../../tests/test_capacity.py) exercise a standalone guest, the
 pair and an expanded cache group. They reject shared hosts, unknown placement and stale evidence.
@@ -389,7 +435,7 @@ three-host stateful placements. The physical-host tuple is ordered; a vector alo
 actual placement. Publication invokes this selected gate and refuses failed/unavailable assessment
 before writing exports. It records the bounded result in the generated manifest.
 
-Worker/OSD inputs still unselected are reported explicitly. A passing specified-input/placement
+The three-host example reports its unselected worker and OSD counts explicitly. A passing specified-input/placement
 screen is partial qualification, not acceptance of those unknown fields, capacity, real Ceph copies,
 arbitrary configured deployments or runtime resilience. Materially different parameter configurations
 are analytical unless their actual populations and assignments have also been assessed.
@@ -577,6 +623,23 @@ The selection gate
 also checks the actual count bindings, membership and runtime allocations in
 [FourHostMaintenance](../../architecture/model/configurations/FourHostMaintenance.sysml).
 
+For the [Ceph deployment](../deployment/foundation/proxmox/README.md#ceph-deployment-by-host),
+check that each runtime owns one Ceph service with one monitor and two OSDs. Expect a
+manager only on `pve01` and `pve02`. The [storage cases](../../tests/test_ceph_capacity.py)
+check the two-host manager selection, missing or duplicate hosts and independent loss limits.
+One absent host leaves at least three monitors, one manager and two copies. For a drain
+plus another loss, check both refusals independently. Two monitors cannot form the
+required quorum of three, and losing two replica hosts can leave only one copy.
+
+For [VM disk storage](implementation-binding.md#ceph-device-backing-and-protected-execution),
+verify the paired [Linux and Talos starters](../../tests/test_tier_platform_inputs.py)
+against the selected datastore. The [combined workload test](../../tests/test_workload_pool.py)
+charges a default 30 GiB Linux disk and four 40 GiB Talos disks to `vm-data` and
+keeps 30 GiB local. Use a distinct synthetic pool name. Refuse generic shared backing,
+a missing pool identity and a changed pool on readback. The [template tests](../../tests/test_tier_template_publication.py)
+exercise both Import locations with the same target disk datastore. These checks leave
+site pool identity, CephFS readiness, disk accessibility and data recovery open.
+
 The [native selection tests](../../tests/test_selected_configuration_assessment.py)
 also apply `CanLoseOneUnit` to equal votes with the original majority threshold.
 Four votes can lose one and keep three. With one already offline, the remaining three
@@ -601,6 +664,8 @@ Use the [interrupted window](../operations/01-hosting/proxmox-ha.md#interrupted-
 to distinguish the two decisions. For a selected population of `N`, assume a planned
 drain and one unexpected failure on a different host. Keep each SLA's original clock
 and preserve any missed deadline across retries.
+The following exercise assumes a separately qualified storage and voting design.
+The four-host Ceph selection above fails preflight for this window.
 
 | Observed state | Four-host example | Decision |
 | --- | --- | --- |

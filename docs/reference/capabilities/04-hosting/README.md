@@ -11,8 +11,9 @@ controls the hosts and privileged lifecycle operations.
 
 The [Shared Platform providers](../../../../architecture/generated/platform/SharedPlatformProviders.svg)
 show these roles. Open the [Platform solution](../../../deployment/foundation/proxmox/README.md#figure-platform-solution)
-to see which resources Tier 0 prepares for guests. [Three-host placement](../../../../architecture/generated/HomelabThreeHostPlacement.svg)
-locates the selected Proxmox and Kubernetes members. The diagram below adds orchestration context.
+to see which resources Tier 0 prepares for guests on the four Proxmox hosts.
+[Three-host placement](../../../../architecture/generated/HomelabThreeHostPlacement.svg)
+shows the smaller HA example and its Kubernetes voters. The diagram below adds orchestration context.
 
 
 <a id="reference-hosting-and-orchestration"></a>

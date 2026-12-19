@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1540 680" role="img" aria-labelledby="title" data-view-id="surviving-hardware">
+<title id="title">Shared Platform | Size the surviving hardware</title>
+<metadata>renderer=skyview-svg-12; source-sha256=668146443be0c82acdb9cb384fb4dcd787ba7a286c20cf8c75a6875ad5cdb156; view-sha256=4d8c2dc57e4fe350a030e55380bef816572f78982f45a2a3bd73f2c91225eac5</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1540" height="680" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-model="HL-PROXMOX-VM" data-parent=""><title>PlatformProductArchitecture::ProxmoxVm</title>
+<g transform="translate(30 260)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 220" width="390" height="220"><title>PlatformProductArchitecture::ProxmoxVm</title><rect class="diagram-card-outline" x=".75" y=".75" width="388.5" height="218.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part def»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">ProxmoxVm</text></svg><svg width="390" height="220" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="90" font-size="16">All selected VMIDs across roots</text><text class="diagram-presentation-label" x="16" y="114" font-size="16">Size and overrides, sockets, RAM</text><text class="diagram-presentation-label" x="16" y="138" font-size="16">Boot and data disks</text><text class="diagram-presentation-label" x="16" y="162" font-size="16">Exclude template images.</text></svg></g></g>
+<g data-model="HL-PRODUCT-HARDWARE-REVIEW" data-parent=""><title>PlatformProductArchitecture::ProxmoxCapacityReview</title>
+<g transform="translate(545 260)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 428 220" width="428" height="220"><title>PlatformProductArchitecture::ProxmoxCapacityReview</title><rect class="diagram-card-outline" x=".75" y=".75" width="426.5" height="218.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part def»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">ProxmoxCapacityReview</text></svg><svg width="428" height="220" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="90" font-size="16">Reserve for growth and host services.</text><text class="diagram-presentation-label" x="16" y="114" font-size="16">Test each required loss set and drain.</text><text class="diagram-presentation-label" x="16" y="138" font-size="16">Retain a feasible placement.</text><text class="diagram-presentation-label" x="16" y="162" font-size="16">Recheck against live inventory.</text></svg></g></g>
+<g data-model="HL-FN-PLATFORM-COMBINED-CAPACITY" data-parent=""><title>PlatformFunctionalArchitecture::assessCombinedCapacity</title>
+<g transform="translate(545 24)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 428 164" width="428" height="164"><title>PlatformFunctionalArchitecture::assessCombinedCapacity</title><rect class="diagram-card-outline" x=".75" y=".75" width="426.5" height="162.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">assessCombinedCapacity</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: AssessCombinedCapacity</text></svg><svg width="428" height="164" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="90" font-size="16">SLA loss budget and minimum online</text><text class="diagram-presentation-label" x="16" y="114" font-size="16">First safe return and full protection</text></svg></g></g>
+<g data-model="HL-PHYSICAL-HOST-TYPE" data-parent=""><title>PlatformLogicalArchitecture::ServerEquipment</title>
+<g transform="translate(1100 88)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 202" width="410" height="202"><title>PlatformLogicalArchitecture::ServerEquipment</title><rect class="diagram-card-outline" x=".75" y=".75" width="408.5" height="200.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part def»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">ServerEquipment</text></svg><svg width="410" height="202" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="90" font-size="16">Physical cores and measured CPU load</text><text class="diagram-presentation-label" x="16" y="114" font-size="16">Dedicated RAM after reserves</text><text class="diagram-presentation-label" x="16" y="138" font-size="16">Local disk and eligible paths</text><text class="diagram-presentation-label" x="16" y="162" font-size="16">System UUID, disks and physical NICs</text></svg></g></g>
+<g data-model="HL-CEPH-CLUSTER-TYPE" data-parent=""><title>PlatformProductArchitecture::CephReplicatedBlockService</title>
+<g transform="translate(1100 444)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 202" width="410" height="202"><title>PlatformProductArchitecture::CephReplicatedBlockService</title><rect class="diagram-card-outline" x=".75" y=".75" width="408.5" height="200.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part def»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">CephReplicatedBlockService</text></svg><svg width="410" height="202" style="overflow:hidden" pointer-events="none"><text class="diagram-presentation-label" x="16" y="90" font-size="16">OSD media and free space per host</text><text class="diagram-presentation-label" x="16" y="114" font-size="16">Host-separated copies and I/O floor</text><text class="diagram-presentation-label" x="16" y="138" font-size="16">MON quorum and continuous management</text><text class="diagram-presentation-label" x="16" y="162" font-size="16">Full rebuild space at first safe return</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-SIZE-GUESTS" data-kind="dependency" data-from="HL-PRODUCT-HARDWARE-REVIEW" data-to="HL-PROXMOX-VM"><title>PlatformProductArchitecture::VM demand</title><polyline class="relationship-line" points="545,370 420,370 "/>
+<text x="482" y="370" class="relationship-label">VM demand</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-SIZE-ACTION" data-kind="dependency" data-from="HL-PRODUCT-HARDWARE-REVIEW" data-to="HL-FN-PLATFORM-COMBINED-CAPACITY"><title>PlatformProductArchitecture::Assesses</title><polyline class="relationship-line" points="759,260 759,188 "/>
+<text x="759" y="224" class="relationship-label">Assesses</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-SIZE-HOSTS" data-kind="dependency" data-from="HL-PRODUCT-HARDWARE-REVIEW" data-to="HL-PHYSICAL-HOST-TYPE"><title>PlatformProductArchitecture::Compute</title><polyline class="relationship-line" points="973,320 1035,320 1035,189 1100,189 "/>
+<text x="1035" y="253" class="relationship-label">Compute</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-SIZE-STORES" data-kind="dependency" data-from="HL-PRODUCT-HARDWARE-REVIEW" data-to="HL-CEPH-CLUSTER-TYPE"><title>PlatformProductArchitecture::RBD</title><polyline class="relationship-line" points="973,420 1035,420 1035,545 1100,545 "/>
+<text x="1035" y="487" class="relationship-label">RBD</text></g>
+</svg>

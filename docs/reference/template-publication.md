@@ -42,15 +42,25 @@ only when the selected image or site needs a different value.
 | `qemu_agent` / `cpu_type` | Optional overrides; defaults are `true` / `x86-64-v3` |
 | `memory_mb` | Fixed template RAM; defaults to 2048 MiB with ballooning disabled for every OS; actual service sizing is applied to clones |
 | `disk_size_gb` | Template capacity; defaults to 10 GiB, never below the source image's virtual size; cloned service disks are sized separately |
-| `storage_class` | Class in Shared `config/platform.tfvars`, selecting its `vm_disk` datastore |
+| `storage_class` | Class in Shared `config/platform.tfvars`. The [`shared` class](platform-inputs.md#vm-disk-storage) selects `vm-data` for live disks. |
 | `datastore_id` | Explicit live disk/EFI storage override; wins over `storage_class` |
-| `image_datastore_id` | Tier 0 staging datastore with Import content; independent of live storage |
+| `image_datastore_id` | `cephfs` for the import file. If CephFS cannot be used, select `local` explicitly before publication. |
 | `cloud_init_drive` / `cloud_init_datastore_id` | Initialization media at `ide2` with IPv4 DHCP / override of class `cloud_init_drive` or live disk storage; Linux uses NoCloud, Windows uses ConfigDrive2 |
 | `family` / `distribution` | Broad OS group / open-ended distribution identifier; see [family choices](#os-families-and-windows) |
 | `tags` | Extra image/variant tags, such as `[test]`; standard [image tags](../conventions/proxmox-conventions.md#template-tags) are generated automatically |
 | `image_path` / `sha256` | Absolute local unpacked artifact path / approved hash of those bytes |
 | `image_file_name` | Optional existing Import basename; defaults to `<vm_id>-<sha256>.raw` or `.qcow2` |
 | `release` / `schematic_id` | Exact build version, optional `v` prefix / mandatory Talos Factory schematic |
+
+Check [Import content on the publishing node](../deployment/foundation/storage/README.md#choose-the-native-interface).
+Use only the datastore ID in `image_datastore_id`. For an immutable image, set the same
+field in `immutable_template_image_publication` before generating the build entry.
+The [publisher](../../tier-0/terraform/modules/proxmox_templates/main.tf) checks the source
+hash and uploads new artifacts to the selected node. It does not retry on another datastore.
+The [disk source record](../../tier-0/terraform/modules/proxmox_templates/outputs.tf)
+identifies the file as `cephfs:import/<file>` or `local:import/<file>`.
+For adoption, verify the approved file on the original node and retain its ID and filename.
+Changing the ID does not copy an existing upload.
 
 Fresh vendor Linux examples explicitly select `efi_pre_enrolled_keys: true` for a qualified
 signed UEFI chain. Keep reusable templates TPM-free; the service VM creates its own TPM through

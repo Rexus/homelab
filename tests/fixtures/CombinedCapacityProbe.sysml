@@ -1,5 +1,6 @@
 package CombinedCapacityProbe {
     private import PlatformConfiguration::TopologyAllowed;
+    private import PlatformConfiguration::OutagePopulation;
     private import PlatformConfiguration::ResourceBudgetFits;
     private import PlatformConfiguration::QuorumRetained;
     private import PlatformConfiguration::CombinedPlacementAllowed;
@@ -27,6 +28,12 @@ package CombinedCapacityProbe {
             (if not CombinedPlacementAllowed(true, true, true, false, true, true, true) and
                 not CombinedPlacementAllowed(true, true, true, true, false, true, true) ? 262144 else 0) +
             (if not CombinedPlacementAllowed(true, true, true, true, true, false, true) and
-                not CombinedPlacementAllowed(true, true, true, true, true, true, false) ? 524288 else 0);
+                not CombinedPlacementAllowed(true, true, true, true, true, true, false) ? 524288 else 0) +
+            (if OutagePopulation(4, true, 1, 1, 1, 2, 2) ? 1048576 else 0) +
+            (if OutagePopulation(7, true, 1, 2, 2, 4, 3) ? 2097152 else 0) +
+            (if not OutagePopulation(5, true, 2, 0, 1, 3, 2) ? 4194304 else 0) +
+            (if not OutagePopulation(4, true, 1, 1, 1, 3, 2) ? 8388608 else 0) +
+            (if not OutagePopulation(5, false, 1, 1, 1, 3, 2) ? 16777216 else 0) +
+            (if not OutagePopulation(6, true, 1, 2, 1, 3, 2) ? 33554432 else 0);
     }
 }

@@ -107,6 +107,10 @@ and keep the Stage 1 handoff decision in
 [Foundation](model/cloud-service-management/foundation/FoundationFunctionalArchitecture.sysml).
 
 For **Shared platform** in System Overall, open the [Platform solution](generated/platform/SharedPlatformSolution.svg).
+The [four-host product](model/configurations/FourHostMaintenance.sysml) selects the
+[Ceph deployment](../docs/deployment/foundation/proxmox/README.md#ceph-deployment-by-host).
+Each runtime owns its Ceph services. The [three-host HA analysis](model/configurations/ThreeHostBaseline.sysml)
+retains the smaller workload placement and loss scenarios.
 Follow [a service owner's request](../docs/engineering/connected-architecture.md#shared-platform-and-network-attachment)
 from approved capacity to a guest ready for configuration. For installation, start with the
 [Proxmox foundation](../docs/deployment/foundation/proxmox/README.md#figure-platform-solution).
@@ -223,7 +227,7 @@ their Git baseline before republishing. Follow [AGENTS.md](../AGENTS.md) for the
 | Decision | Model and current limit |
 | --- | --- |
 | Operating authority | [Service access](model/security-and-privacy/service-access/HomelabServiceAccess.sysml) separates network admission from permission at the resource. [Protected changes](model/cloud-service-management/change-management/HomelabChangeVerification.sysml) require a scoped writer. Deployed enforcement remains open. |
-| Capacity and placement | [Configuration design](generated/HomelabConfigurationDesign.svg) → [three-host selection](model/configurations/ThreeHostBaseline.sysml) → [placement](generated/HomelabThreeHostPlacement.svg). Lab, Services and Control have separate cluster authorities on shared hosts. Worker and OSD counts remain open. |
+| Capacity and placement | The [four-host product](model/configurations/FourHostMaintenance.sysml) selects [two OSDs per host](generated/platform/hosting/CephHostDeployment.svg). The [configuration design](generated/HomelabConfigurationDesign.svg) also covers a [three-host analysis](model/configurations/ThreeHostBaseline.sysml) of [Lab, Services and Control placement](generated/HomelabThreeHostPlacement.svg). Worker and OSD counts remain open in that smaller analysis. |
 | Persistent state | [Control products](model/application-services/applications/ControlServicesProductArchitecture.sysml) show selected databases and Vault with proposed Ceph backing. [Write coverage](model/resilience/HomelabControlWriteCoverage.sysml) and [loss assessments](model/resilience/HomelabRecoveryVerificationCases.sysml) still need site evidence. |
 | Acceptance | [Readiness review](../docs/engineering/readiness-review.md) separates language validation, implementation checks and commissioning. Host-loss timing remains an owner decision. |
 

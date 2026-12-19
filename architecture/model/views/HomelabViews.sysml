@@ -105,6 +105,8 @@ package HomelabViews {
     viewpoint managedLinuxViewpoint : ManagedLinuxViewpoint;
     view <'HL-VIEW-MANAGED-LINUX'> managedLinuxTemplate {
         satisfy managedLinuxViewpoint;
+        expose PlatformGuestTemplates::'Template imports';
+        expose FourHostMaintenance::templateImports;
         expose HomelabSystemSpecification::reusableGuestTemplates;
         expose PlatformGuestTemplates::ManagedLinuxTemplate;
         expose PlatformGuestTemplates::'Approved managed Linux template';
@@ -316,6 +318,34 @@ package HomelabViews {
         expose SoftwareIntakeProductArchitecture::provisionSecondCache;
         expose SoftwareIntakeProductArchitecture::provisionPublisher;
     }
+    viewpoint def <'HL-VP-CEPH-DEPLOYMENT'> CephDeploymentViewpoint {
+        doc /* Which Proxmox runtime hosts each monitor and OSD population, which media
+            back those OSDs and which host networks must be ready? */
+    }
+    viewpoint cephDeploymentViewpoint : CephDeploymentViewpoint;
+    view <'HL-VIEW-CEPH-DEPLOYMENT'> cephHostDeployment {
+        satisfy cephDeploymentViewpoint;
+        expose PlatformProductArchitecture::virtualization;
+        expose FourHostMaintenance::runtimes;
+        expose FourHostMaintenance::storage;
+        expose PlatformProductArchitecture::deployedStorage;
+        expose CephPlacementViews::deployment;
+        expose PlatformNetworkArchitecture::'Platform network plan'::'Fabric';
+    }
+    viewpoint def <'HL-VP-SURVIVING-HARDWARE'> HardwareSizingViewpoint {
+        doc /* Can the physical servers left after the selected outage carry every guest
+            and its replicated disks with the required growth margin? */
+    }
+    viewpoint hardwareSizingViewpoint : HardwareSizingViewpoint;
+    view <'HL-VIEW-SURVIVING-HARDWARE'> survivingHardware {
+        satisfy hardwareSizingViewpoint;
+        expose PlatformProductArchitecture::ProxmoxCapacityReview;
+        expose PlatformProductArchitecture::ProxmoxVm;
+        expose PlatformProductArchitecture::CephReplicatedBlockService;
+        expose PlatformLogicalArchitecture::ServerEquipment;
+        expose PlatformFunctionalArchitecture::assessCombinedCapacity;
+        expose PlatformConfiguration::HardwarePolicy;
+    }
     viewpoint def <'HL-VP-COMBINED-CAPACITY'> CombinedCapacityViewpoint {
         doc /* Can this exact topology carry all selected workloads together during
             normal service, each host loss and the selected maintenance windows? */
@@ -348,13 +378,13 @@ package HomelabViews {
     }
     viewpoint def <'HL-VP-PLATFORM-SOLUTION'> SharedPlatformSolutionViewpoint {
         doc /* How does Tier 0 provide guests and spread independently protected VM groups?
-            Which nodes run on independent servers and why does host HA require three? */
+            Which four hosts supply execution and replicated storage, and what limits maintenance? */
     }
     viewpoint sharedPlatformSolutionViewpoint : SharedPlatformSolutionViewpoint;
     view <'HL-VIEW-PLATFORM-SOLUTION'> sharedPlatformSolution {
         satisfy sharedPlatformSolutionViewpoint;
-        expose HomelabRecoveryRequirements::hostHighAvailability;
-        expose PlatformProductArchitecture::recoverHostCapacity;
+        expose HomelabRecoveryRequirements::hostMaintenance;
+        expose PlatformFunctionalArchitecture::maintainHostCapacity;
         expose HomelabChangeFunctionalArchitecture::changeCapacity;
         expose PlatformVerificationCases::assessProtectedVmGroup;
         expose HomelabLogicalArchitecture::context::homelab::'Shared platform';
@@ -362,8 +392,11 @@ package HomelabViews {
         expose PlatformFunctionalArchitecture::protectVmGroup;
         expose HomelabChangeFunctionalArchitecture::publishPlatformBaseline;
         expose PlatformGuestTemplates::'Approved managed Linux template';
-        expose PlatformProductArchitecture::virtualization;
-        expose PlatformProductArchitecture::replicatedBlock;
+        expose FourHostMaintenance::runtimes;
+        expose FourHostMaintenance::servers;
+        expose FourHostMaintenance::sharedVmDisks;
+        expose PlatformProductArchitecture::defaultVmDisks;
+        expose FourHostMaintenance::storage;
         expose HomelabLogicalArchitecture::context::homelab::Hardware;
     }
     viewpoint def <'HL-VP-DELEGATED-PROVISIONING'> DelegatedProvisioningViewpoint {
@@ -951,7 +984,7 @@ package HomelabViews {
     viewpoint cephOsdPhysicalBackingViewpoint : CephOsdPhysicalBackingViewpoint;
     view <'HL-VIEW-CEPH-OSD-PHYSICAL-BACKING'> cephOsdPhysicalBacking {
         satisfy cephOsdPhysicalBackingViewpoint;
-        expose PlatformProductArchitecture::replicatedBlock;
+        expose PlatformProductArchitecture::deployedStorage;
         expose PlatformProductArchitecture::CephHostServices;
         expose PlatformProductArchitecture::CephObjectStorageService;
         expose PlatformProductArchitecture::CephHostDataTier;
@@ -1528,7 +1561,7 @@ package HomelabViews {
         expose HomelabControlWriteCoverage::'Control KaaS API state'::'k8ctl-1 etcd voter';
         expose HomelabControlWriteCoverage::'Control KaaS API state'::'k8ctl-2 etcd voter';
         expose HomelabControlWriteCoverage::'Control KaaS API state'::'k8ctl-3 etcd voter';
-        expose HomelabControlWriteCoverage::'Control KaaS API state'::'Starter datastore · shared';
+        expose HomelabControlWriteCoverage::'Control KaaS API state'::'Starter datastore · vm-data';
         expose HomelabControlWriteCoverage::'FreeIPA directory and DNS';
         expose HomelabControlWriteCoverage::'FreeIPA directory and DNS'::'idm-1 FreeIPA runtime';
         expose HomelabControlWriteCoverage::'FreeIPA directory and DNS'::'idm-2 FreeIPA runtime';

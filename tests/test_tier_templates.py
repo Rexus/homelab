@@ -90,7 +90,7 @@ class TierTemplateLifecycle(TierRepositoryTestCase):
             "verify-tier-1/.deployment-setups": "edge\ntemplate-refresh\nimmutable-template\n",
             "verify-tier-1/.terraform/state/template-refresh/prod/terraform.tfstate": '{"serial": 7}\n',
             "verify-tier-1/terraform/deployments/template-refresh/main.tf": "# Existing owner\n",
-            "verify-tier-0/templates/proxmox.yml": "templates: {local: {vm_id: 9500}}\n",
+            "verify-tier-0/templates/proxmox.yml": "all: {image_datastore_id: local}\ntemplates: {local: {vm_id: 9500}}\n",
             "verify-tier-0/.gitlab-ci.yml": "# Owned CI jobs\n",
         }
         for path, content in preserved.items():
@@ -168,6 +168,7 @@ if pathlib.Path(sys.argv[0]).name == 'ansible-playbook' and os.getenv('FAIL_POLI
         (self.root / "verify-shared").rename(self.root / "unavailable-shared")
         self.assertEqual(run("init").returncode, 0)
         catalog = repo / "templates/proxmox.yml"
+        self.assertEqual(yaml.safe_load(catalog.read_text())["all"]["image_datastore_id"], "cephfs")
         catalog.write_text("# Owned catalog\n")
         state = repo / ".terraform/state/proxmox-templates/terraform.tfstate"
         env.update(TEST_TEMPLATE_CATALOG=str(catalog), TEST_TEMPLATE_STATE=str(state))

@@ -66,6 +66,10 @@ pvecm nodes
 Three independent hosts are the ordinary HA minimum. A two-host/QDevice design requires
 its own tested failure model and an independent witness. [1]
 
+For the four-host Ceph design, have Tier 0 commission Ceph after the hosts join.
+[Verify the commissioned Ceph cluster](README.md#verify-the-commissioned-ceph-cluster)
+before counting its pool as shared storage. Proxmox and Ceph have separate quorums.
+
 For [planned maintenance with HA](../../../reference/capabilities/04-hosting/05-availability.md#planned-host-maintenance),
 record at least four eligible hosts and the actual vote distribution. Check quorum with
 each host offline and after each possible additional loss. Four ordinary votes alone
@@ -97,8 +101,9 @@ Recheck the [one-host maintenance conditions](../../../operations/01-hosting/pro
 against live placement before every window.
 
 For the selected shared-storage path, verify the **whole guest**, including additional disks.
-The repository's `shared` storage-class name resolves to a configured datastore. Qualify that
-actual datastore on all destinations. A host-local hardware device can require restricted placement.
+Use the [effective datastore for each disk](../../../reference/platform-inputs.md#vm-disk-storage).
+Even with `scsi0` on `vm-data`, a local `scsi1` or host device can restrict recovery destinations.
+Qualify each path on every eligible host.
 
 **Before guests exist**, return to the host setup page, complete SDN activation
 and Foundation storage/firewall checks. Resume below from Foundation Step 10.

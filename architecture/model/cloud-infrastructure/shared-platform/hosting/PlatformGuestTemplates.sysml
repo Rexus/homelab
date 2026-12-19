@@ -5,6 +5,7 @@ package PlatformGuestTemplates {
     private import PlatformProductArchitecture::ApprovedLinuxOsImageContent;
     private import PlatformProductArchitecture::LinuxCloneDeviceDefaults;
     private import PlatformProductArchitecture::VirtualGuestDisk;
+    private import PlatformProductArchitecture::CephFsImportStore;
     private import PlatformProductArchitecture::ProxmoxLinuxGuestOperatingSystem;
     private import PlatformProductArchitecture::QemuGuestAgent;
     private import PlatformProductArchitecture::QemuGuestAgentPackage;
@@ -45,6 +46,16 @@ package PlatformGuestTemplates {
     }
 
     item <'HL-PLATFORM-MANAGED-LINUX'> 'Approved managed Linux template' : ManagedLinuxTemplate;
+    ref part <'HL-TEMPLATE-IMAGE-STORE'> 'Template imports' : CephFsImportStore;
+    bind 'Template imports' = FourHostMaintenance::templateImports;
+    dependency <'HL-TEMPLATE-IMPORT-STORE'> 'Stage image' from
+        ManagedLinuxTemplate::'Approved boot image' to 'Template imports';
+    dependency <'HL-TEMPLATE-DISK-STORE'> 'Template disk class' from
+        ManagedLinuxTemplate::'Template scsi0' to PlatformProductArchitecture::defaultVmDisks;
+    doc TemplateStorage /* Tier 0 stages the approved image as Import content before building
+        scsi0. The starter selects the shared class for the template disk. Review explicit
+        build overrides separately. A full clone has its own disk and does not read the
+        staging file during operation. The local Import fallback is a publication choice. */
     dependency <'HL-MANAGED-LINUX-PUBLICATION'> 'Published by Tier 0'
         from 'Approved managed Linux template' to HomelabChangeFunctionalArchitecture::publishPlatformBaseline;
     dependency <'HL-MANAGED-LINUX-REUSE'> 'Selected profile'

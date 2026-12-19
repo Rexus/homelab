@@ -220,8 +220,8 @@ Edit in **`<prefix>-tier-0/`**.
 | Field | Set to |
 | --- | --- |
 | `all.node_name` | Actual node holding the templates |
-| `all.storage_class` | A live-disk class configured in Shared; an explicit `datastore_id` overrides it |
-| `all.image_datastore_id` | Existing datastore accepting **Import** files, often `local` |
+| `all.storage_class` | `shared` selects `vm-data` for the template disk. An explicit `datastore_id` overrides it. |
+| `all.image_datastore_id` | `cephfs` for the approved source. If unavailable, explicitly select `local` with [Import enabled on the publishing node](storage/README.md#choose-the-native-interface). |
 | `all.bridge`, `all.vlan_id` | Activated VNet ID (`admin`) with `vlan_id: null` |
 | Each selected build | Actual `vm_id`, `name`, OS family/distribution, exact release, local `image_path` and unpacked `sha256` |
 | Existing uploaded files | `image_file_name`: exact Import basename, even if its prefix uses an older VMID |

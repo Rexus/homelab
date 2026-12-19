@@ -137,7 +137,13 @@
           "x": 1256,
           "y": 321,
           "width": 351,
-          "height": 371
+          "height": 371,
+          "labels": [
+            {"text": "Proxmox ID · vm-data", "x": 16, "y": 106, "size": 16},
+            {"text": "Ceph RBD · verify site pool", "x": 16, "y": 130, "size": 16},
+            {"text": "Each node supplies the ID directly.", "x": 16, "y": 180, "size": 16},
+            {"text": "Verify all four devices per VM.", "x": 16, "y": 204, "size": 16}
+          ]
         },
         {
           "element": "HL-TALOS-VM-NETWORK",

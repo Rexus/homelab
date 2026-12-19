@@ -133,6 +133,12 @@ Edit **`terraform/deployments/kubernetes/terraform.tfvars`**:
 | `bootstrap_network` | Actual prefix/gateway, or `sdn_vnet` for applied lookup; add `dns_servers` only for an independent bootstrap resolver override |
 | `machine_config_patches` | Ordered image-access, CNI and logging patches prepared in Step 2; retain every required patch |
 
+Set each `nodes.<key>.datastore_id` to the Proxmox ID, `"vm-data"` for the shared
+VM disks in this design. Talos uses this input directly, independently of the
+[Linux `shared` class](../../../reference/platform-inputs.md#vm-disk-storage).
+Check the target for each node's system disk, EFI variables, TPM state and NoCloud drive
+as applicable. Select ISO storage separately for a fresh installation.
+
 Choose the boot contract before first provisioning.
 
 | Choice | Exact inputs |

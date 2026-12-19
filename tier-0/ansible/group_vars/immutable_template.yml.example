@@ -31,7 +31,9 @@ immutable_template_image_publication:
   vm_id: REPLACE_WITH_NEW_TEMPLATE_VMID
   name: REPLACE_WITH_VERSIONED_TEMPLATE_NAME
   storage_class: shared
-  image_datastore_id: local
+  # If CephFS is unavailable, set image_datastore_id: local before publication.
+  # Enable Import on the selected node's staging datastore. Keep the disk class above.
+  image_datastore_id: cephfs
   disk_size_gb: 40
   bios: ovmf
   machine: q35

@@ -9,10 +9,11 @@ the [limits of their tier](../../../reference/capabilities/04-hosting/02-provisi
 [![Shared Platform solution connecting guest workloads to Proxmox and its physical backing](../../../../architecture/generated/platform/SharedPlatformSolution.svg)](../../../../architecture/generated/platform/SharedPlatformSolution.svg)
 
 **Design view:** Figure 1 shows how Tier 0 provides guest capacity and enforces one rule
-per protected VM group. Follow the shared providers down to the three Proxmox nodes
-of the HA baseline and their hardware. Different groups can share a host. Record the actual
-network equipment and storage devices in Step 1. A single-host pilot can start with local disks.
-The proposed Ceph service needs separate commissioning.
+per protected VM group. The selected product runs on four independent Proxmox hosts.
+Proxmox supplies shared VM disks through `vm-data` and local disks through `local-zfs`.
+Different VM groups can share a host. Record the actual network equipment and storage
+devices in Step 1. Check the [Ceph roles on each host](#ceph-deployment-by-host) before
+commissioning storage. A single-host pilot can start with local disks.
 In SkyView, open [PlatformProductArchitecture.sysml](../../../../architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml)
 and select **Shared Platform | Platform solution**.
 
@@ -44,8 +45,9 @@ Then return to Foundation for templates and the execution host.
 For [one-host maintenance with HA](../../../reference/capabilities/04-hosting/05-availability.md#planned-host-maintenance),
 plan **at least four independent, eligible hosts** before installation. The
 [minimum maintenance configuration](../../../../architecture/model/configurations/FourHostMaintenance.sysml)
-uses `pve01` through `pve04`. Any one can drain while at least three remain. Larger pools
-already meet this count. Qualify voting, storage, placement and recovery capacity separately
+uses `pve01` through `pve04`. Removing one leaves three. Larger pools already meet this
+count. **Keep the drain on hold** if the SLA requires survival of another loss. Four
+Ceph monitors need three votes. Qualify voting, storage, placement and recovery capacity separately
 in [Step 1b](step-1b-cluster-ha.md#prepare-and-join-hosts).
 
 Record these in the project platform standards, or a temporary protected record before
@@ -58,7 +60,7 @@ the [bootstrap host](../bootstrap/README.md) generates that worksheet.
 | Network | Physical NICs, switch ports, management VLAN and permitted guest VLANs |
 | Recovery | Console/BMC path and verified installation sources |
 
-In the [three-host baseline](../../../../architecture/model/configurations/ThreeHostBaseline.sysml),
+In the [three-host HA analysis](../../../../architecture/model/configurations/ThreeHostBaseline.sysml),
 Proxmox nodes `pve01`, `pve02` and `pve03` run on separate physical servers. The
 [Tier 0 Terraform example](../../../../tier-0/terraform/deployments/kubernetes/terraform.tfvars.example)
 uses those node names in `nodes.<key>.node_name`. Adding a host to the model does not
@@ -90,6 +92,10 @@ the checks below, not another installation.
 Check console/UI access, DNS and time on every host. Stop on failed access or incorrect host identity
 before configuring a cluster or changing uplinks.
 
+For a pool using hardware discovery, [capture each installed server](../../../engineering/workload-capacity.md#capture-the-physical-inventory)
+and verify its identity, cores, usable memory, disks and physical ports against the site records.
+Collect fresh samples for the actual capacity review if these expire.
+
 ### Step 4: Prepare host networking
 
 Follow [host networking: initial trunk](network.md#step-1-prepare-the-guest-trunk) for the
@@ -99,6 +105,58 @@ activation. Return here at Step 5; the network guide does not require a guest be
 For four or more hosts, prefer a switched storage fabric. The
 [three-host direct Ceph example](network.md#storage-fabric-ovsrstp) leaves the fourth
 host's storage path unspecified.
+
+#### Ceph deployment by host
+
+Plan both storage networks for all four hosts before assigning disks. The selected
+cluster calls for **four monitors, eight OSDs and two managers**.
+
+**Keep maintenance with a further failure on hold.** The selected four hosts
+can lose MON quorum, both managers and enough replicas to stop writes.
+Review the [maintenance comparison](../../../engineering/workload-capacity.md#compare-maintenance-topologies)
+before committing to a storage layout.
+
+[![Four Proxmox hosts each own one MON and two OSDs. Only pve01 and pve02 own a manager.](../../../../architecture/generated/platform/hosting/CephHostDeployment.svg)](../../../../architecture/generated/platform/hosting/CephHostDeployment.svg)
+
+**Design view:** [Ceph deployment by host](../../../../architecture/generated/platform/hosting/CephHostDeployment.svg).
+Each [Proxmox runtime](../../../../architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml)
+owns its `ceph` part. All four use one `CephHostServices` definition. The
+[product selection](../../../../architecture/model/configurations/FourHostMaintenance.sysml)
+binds one such part per host to the cluster. The optional multiplicity on the reusable
+host also allows a compute-only configuration.
+In SkyView, open [CephPlacementViews.sysml](../../../../architecture/model/views/CephPlacementViews.sysml)
+and select **Shared Platform | Ceph deployment by host**.
+
+Match `pve01` through `pve04` to distinct servers. Check the
+[public and cluster networks](https://docs.ceph.com/en/squid/rados/configuration/network-config-ref/)
+on each manually prepared storage bridge. VLANs 21 and 22 are examples. Neither is a guest VNet.
+For a new installation, continue to [Step 5](#step-5-select-optional-branches-before-adding-guests)
+and join the empty hosts in Step 1b.
+
+#### Verify the commissioned Ceph cluster
+
+After all four hosts have joined Proxmox and Tier 0 has commissioned Ceph, check
+the running cluster before accepting shared VM disks.
+
+1. Verify one monitor (MON) and two object storage daemons (OSDs) on each server.
+   Record each OSD's data device and any separate database or write-ahead log. Two
+   OSDs on one host still share a failure domain.
+2. Verify [manager daemons](https://docs.ceph.com/en/squid/mgr/administrator/) only on
+   `pve01` and `pve02`. One must be active and the other on standby. Either can be active.
+   The managers contribute no MON votes.
+3. Verify [monitor quorum](https://docs.ceph.com/en/squid/rados/operations/add-or-rm-mons/)
+   and [replicated pool settings](https://docs.ceph.com/en/squid/rados/operations/pools/).
+   One host loss leaves three of four votes. With host-level CRUSH placement, `size=3`
+   and `min_size=2`, two copies can remain available after safe peering. A drain followed
+   by another loss leaves only two votes and can leave just one copy. Refuse that
+   protection claim even when the surviving servers have enough CPU and RAM.
+
+Check actual MON membership, OSD health, placement groups and recovery space.
+Confirm the [backend and pool for Proxmox datastore `vm-data`](../storage/README.md#choose-the-native-interface).
+If using discovery, [capture the commissioned cluster](../../../engineering/workload-capacity.md#collect-on-the-hosts)
+and reconcile the OSD hosts with the device records from step 1 above.
+Record the [capacity and quorum check](../../../engineering/workload-capacity.md#qualify-ceph-backing)
+before using it.
 
 <a id="step-3-select-optional-branches-before-adding-guests"></a>
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1360 720" role="img" aria-labelledby="title" data-view-id="platform-baseline-lifecycle">
 <title id="title">Shared Platform | Managed Linux baseline lifecycle</title>
-<metadata>renderer=skyview-svg-12; source-sha256=43932ca4096ff63a7b0df706022b16370cf16840575769e9c31b795abbcf8b62; view-sha256=f39bb8893016909f6eeb51170daf39114e0a255c5fc2cdd70804314381957116</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=debfaa94e922d475f8258937ce56624e9d5fde230cb72866930a5dff3fbb6e7b; view-sha256=f39bb8893016909f6eeb51170daf39114e0a255c5fc2cdd70804314381957116</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

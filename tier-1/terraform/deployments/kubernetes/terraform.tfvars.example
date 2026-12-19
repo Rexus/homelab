@@ -52,18 +52,19 @@ cluster = {
 # Reserve each inventory IP outside DHCP and set its static NoCloud network. The endpoint needs an external
 # TCP load balancer for these control planes; it cannot use in-cluster ingress.
 # Keep host placement, storage, bridges, and image source in the same Proxmox cluster.
+# Each node selects its Proxmox guest datastore ID directly. ISO storage is separate.
 nodes = {
   pctl-1 = {
     vm_id = 1101, node_name = "pve01", mac_address = "02:00:00:00:13:00"
-    datastore_id = "shared", bridge = "app", size = "medium"
+    datastore_id = "vm-data", bridge = "app", size = "medium"
   }
   pctl-2 = {
     vm_id = 1102, node_name = "pve02", mac_address = "02:00:00:00:13:01"
-    datastore_id = "shared", bridge = "app", size = "medium"
+    datastore_id = "vm-data", bridge = "app", size = "medium"
   }
   pctl-3 = {
     vm_id = 1103, node_name = "pve03", mac_address = "02:00:00:00:13:02"
-    datastore_id = "shared", bridge = "app", size = "medium"
+    datastore_id = "vm-data", bridge = "app", size = "medium"
   }
 }
 

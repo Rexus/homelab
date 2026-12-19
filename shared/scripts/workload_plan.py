@@ -3,6 +3,8 @@
 import json
 import re
 
+from guest_plan import expected_linux_storage
+from guest_sizes import checked_sizing, vm_sizes
 from proxmox_capacity import (Rejected, check_nic, known, name, planned_resources, require,
                               unique_fields, valid_id)
 
@@ -120,6 +122,21 @@ def _talos_roles(plan, keys):
     return output
 
 
+def _check_storage(request, variables, defaults, hardware, talos):
+    """A datastore substitution can change protection even when disk sizes still match."""
+    if talos:
+        # Talos nodes select the Proxmox ID directly, independently of Linux storage classes.
+        expected = {"scsi0": request["datastore_id"]}
+        initialization = request["datastore_id"]
+    else:
+        disks, initialization = expected_linux_storage(request, variables["proxmox_storage_classes"]["value"], defaults)
+        expected = {port: disk["datastore"] for port, disk in disks.items()}
+    require({port: store for port, (store, _) in hardware["disks"].items()} == expected,
+            "planned-disk-backing-mismatch")
+    if "initialization" in hardware["auxiliary"]:
+        require(hardware["auxiliary"]["initialization"] == initialization, "planned-initialization-backing-mismatch")
+
+
 def _project(address, hardware):
     sizes = {}
     for store, size in hardware["disks"].values():
@@ -135,7 +152,7 @@ def _project(address, hardware):
     return row
 
 
-def _read(plan):
+def _read(plan, storage_actions):
     require(re.fullmatch(r"1\.\d+", plan["format_version"]) and plan["complete"] is True
             and plan["errored"] is False and not plan.get("deferred_changes"), "unsupported-or-incomplete-plan")
     variables = plan["variables"]
@@ -150,6 +167,8 @@ def _read(plan):
     changes = unique_fields(_machines(plan["resource_changes"], talos))
     require(resources.keys() == changes.keys() and len(resources) == len(inputs), "incomplete-workload-resources")
     output = _talos_roles(plan, inputs.keys()) if talos else None
+    sizes = vm_sizes()
+    defaults = variables.get("cache_vm_defaults", {"value": {}})["value"]
     tiers = set()
     result = []
     for key, request in inputs.items():
@@ -183,16 +202,22 @@ def _read(plan):
                     and hardware["node"] == node["node_name"]
                     and (hardware["role"] != "controlplane" or hardware["node"] == request["node_name"]),
                     "talos-workload-identity-mismatch")
-        result.append(_project(address, hardware))
+        require(request.get("template") is None or request["template"] is False, "unexpected-vm-template")
+        _check_storage(request, variables, defaults, hardware, talos)
+        row = _project(address, hardware)
+        row["sizing"] = checked_sizing(request, defaults, hardware, sizes, talos=talos)
+        if storage_actions:
+            row["sizing"]["storageAction"] = delta["actions"][0]
+        result.append(row)
     require(len({vm["vmid"] for vm in result}) == len({vm["name"].casefold() for vm in result}) == len(result),
             "duplicate-workload-identity")
     return sorted(result, key=lambda row: row["address"])
 
 
-def planned_workloads(plan):
+def planned_workloads(plan, *, storage_actions=False):
     """Return sanitized final VM demand, including no-ops. Reject partial or ambiguous evidence."""
     try:
-        return _read(plan)
+        return _read(plan, storage_actions)
     except Rejected:
         raise
     except (ValueError, KeyError, TypeError, IndexError, AttributeError, RecursionError):

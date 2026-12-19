@@ -106,6 +106,8 @@ Open the **Diagrams** branch of these sources for the additional saved views.
 | [Trust \| Infrastructure issuer roles and obligations](../../architecture/generated/trust/HomelabIssuerObligations.svg) | `HomelabLogicalArchitecture.sysml` |
 | [Shared Platform \| Proxmox switched host networking](../../architecture/generated/platform/networking/ProxmoxSwitchedHostNetworking.svg) | `cloud-infrastructure/hardware/networking/ProxmoxHostNetworkRealization.sysml` |
 | [Shared Platform \| Platform solution](../../architecture/generated/platform/SharedPlatformSolution.svg) | `cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml` |
+| [Shared Platform \| Size the surviving hardware](../../architecture/generated/platform/hosting/SurvivingHardware.svg) | `cloud-infrastructure/shared-platform/hosting/PlatformConfiguration.sysml` |
+| [Shared Platform \| Ceph deployment by host](../../architecture/generated/platform/hosting/CephHostDeployment.svg) | `views/CephPlacementViews.sysml` |
 | [Shared Platform \| Select topology and check workload capacity](../../architecture/generated/platform/hosting/CombinedWorkloadCapacity.svg) | `cloud-infrastructure/shared-platform/hosting/PlatformConfiguration.sysml` |
 | [Shared Platform \| Maintain one host with HA](../../architecture/generated/platform/hosting/HostMaintenanceWindow.svg) | `configurations/FourHostMaintenance.sysml` |
 | [Shared Platform \| Use cases](../../architecture/generated/platform/PlatformUseCaseCoverage.svg) | `cloud-infrastructure/shared-platform/PlatformUseCases.sysml` |

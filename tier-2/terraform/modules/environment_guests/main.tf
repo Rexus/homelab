@@ -102,7 +102,7 @@ locals {
       size                        = coalesce(try(vm.size, null), "small")
       cores                       = try(vm.cores, null)
       memory                      = try(vm.memory, null)
-      storage_class               = coalesce(try(vm.storage_class, null), "local")
+      storage_class               = coalesce(try(vm.storage_class, null), "shared")
       disk_size_gb                = vm.disk_size_gb
       extra_disks                 = coalesce(try(vm.extra_disks, null), [])
       network_zone_key = coalesce(

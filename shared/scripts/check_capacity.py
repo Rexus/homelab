@@ -15,6 +15,7 @@ from guest_plan import check_receipt_profile, planned_guest
 from check_restoration import assess_restoration, parse_json, plan_ready, read_json
 from proxmox_capacity import (Rejected, check_freshness, check_observation, check_plan, host_slots,
                               known, name, planned_resources, require, timestamp, unique_fields, valid_id)
+from quorum import quorum_retained, voting_retained
 
 
 VM = "proxmox_virtual_environment_vm"
@@ -220,17 +221,153 @@ def confirmed(data, *fields):
     return all(data.get(field) is True for field in fields)
 
 
-def host_state(sample, hosts):
+def host_state(sample, hosts, voting=None):
     rows = unique_fields((row["nodeName"], row) for row in sample["hosts"])
     require(rows.keys() == hosts.keys() and all(type(row.get("online")) is bool for row in rows.values()),
             "incomplete-host-inventory")
-    remaining = sum(row["online"] for row in rows.values())
-    service = remaining > len(hosts) // 2 and confirmed(
+    online = {key for key, row in rows.items() if row["online"]}
+    remaining = len(online)
+    if voting is None:
+        # The original host-only selection assumes one vote per approved host.
+        quorate = quorum_retained(len(hosts), len(hosts) // 2 + 1, remaining)
+    else:
+        quorate = voting_retained(voting, hosts, online=online, external_reachable=sample.get("externalVotes", {}))
+    service = quorate and confirmed(
         sample, "quorate", "writerSafe", "storageAvailable", "networkAvailable", "affectedServicesVerified")
     qualified = (service and remaining == len(hosts) and confirmed(
         sample, "fencingConfirmed", "placementVerified", "storageHealthy", "capacityVerified")
-        and all(confirmed(row, "caughtUp") for row in rows.values()))
+        and all(confirmed(row, "caughtUp") and row.get("releasedForPlacement", True) is True
+                for row in rows.values()))
     return remaining, service, qualified
+
+
+def pool_requalified(sample, selected, binding, age, as_of, *, selection_path, baseline,
+                     receipt, observation, incident_start):
+    """Re-evaluate the exact reviewed deployment and its provider evidence at the sample boundary."""
+    if not receipt or not observation:
+        return False
+    from check_workload import verify_readback
+    from hardware_sizing import policy
+    try:
+        if not voting_retained(
+                selected["voting"], approved_hosts(selected), losses=policy(selected)["unavailable"],
+                online={host["nodeName"] for host in sample["hosts"] if host["online"]},
+                external_reachable=sample.get("externalVotes", {})):
+            return False
+        saved, observed = receipt.read_bytes(), observation.read_bytes()
+        if (sample.get("poolReceiptSHA256") != sha256(saved).hexdigest()
+                or sample.get("poolObservationSHA256") != sha256(observed).hexdigest()):
+            return False
+        proof = verify_readback(selection_path, saved, observed, baseline, as_of=as_of)
+        check_freshness(proof, timestamp(proof["appliedAt"]), min(age, selected["maxAgeSeconds"]), as_of=as_of)
+        instant = timestamp(proof["observedAt"])
+        if "hardware" in selected:
+            # A new outer record cannot refresh older per-host or Ceph observations.
+            earliest = timestamp(incident_start) if incident_start is not None else timestamp(proof["appliedAt"])
+            check_freshness({"observedAt": proof["inventoryObservedFrom"]}, earliest,
+                            min(age, selected["maxAgeSeconds"]), as_of=as_of)
+        return (proof["status"] == "matched" and proof["poolSHA256"] == binding
+                and proof["modelSourcesSHA256"] == selected["modelSourcesSHA256"]
+                and proof["topologySHA256"] == topology_digest(selected)
+                and proof["receiptSHA256"] == sample["poolReceiptSHA256"]
+                and proof["observationSHA256"] == sample["poolObservationSHA256"]
+                and instant <= timestamp(sample["observedAt"])
+                and (incident_start is None or instant >= timestamp(incident_start)))
+    except (OSError, KeyError, TypeError, ValueError, IndexError, AttributeError, OverflowError, RecursionError):
+        # An absent, stale or conflicting pool proof cannot erase independent survivor evidence.
+        return False
+
+
+def has_ceph(selected):
+    return any(store.get("kind") == "ceph" for store in selected.get("storage", {}).values())
+
+
+def first_host_returned(sample, selected, incident, pool=None):
+    """The failed host must be usable again. Other hosts or services may still be recovering."""
+    hosts = approved_hosts(selected)
+    failed = incident["failedHosts"]
+    returned = incident["firstHost"]["nodeName"]
+    if (not isinstance(failed, list) or not all(name(node) for node in failed)
+            or len(failed) != len(set(failed)) or not set(failed) <= hosts.keys() or returned not in failed):
+        return False
+    rows = {host["nodeName"]: host for host in sample["hosts"]}
+    online = {key for key, row in rows.items() if row["online"] and row.get("releasedForPlacement", True) is True}
+    # Keep every other failed host out of the vote and storage sets at the first return.
+    online.difference_update(set(failed) - {returned})
+    if "maintenanceTarget" in incident:
+        # A planned absence is neither a failed host nor a source of restored quorum.
+        target = incident["maintenanceTarget"]
+        if (selected["topology"]["profile"] != "maintenance" or not name(target)
+                or target not in hosts or target in failed or rows[target].get("releasedForPlacement") is not False):
+            return False
+        online.discard(target)
+    if not (confirmed(rows[returned], "online", "caughtUp", "releasedForPlacement")
+            and confirmed(sample, "quorate", "writerSafe", "fencingConfirmed", "networkAvailable", "storageAvailable")
+            and voting_retained(selected["voting"], hosts, online=online,
+                                external_reachable=sample.get("externalVotes", {}))):
+        return False
+    if has_ceph(selected):
+        from check_workload import verify_receipt
+        from outage_analysis import verify_return_capacity
+        if not pool or not pool["receipt"]:
+            return False
+        raw = pool["receipt"].read_bytes()
+        if sample.get("poolReceiptSHA256") != sha256(raw).hexdigest():
+            return False
+        _, review = verify_receipt(pool["selection_path"], raw, pool["baseline"], as_of=timestamp(sample["observedAt"]))
+        return verify_return_capacity(selected, sample, incident, online, review)
+    return True
+
+
+def first_host_verdict(plan, incident, qualified):
+    """Apply the shared SLA clock, scope and prior-miss rules to a separate repair milestone."""
+    deadline = plan["sla"].get("firstHostDeadlineSeconds")
+    if not valid_id(deadline) or deadline > plan["sla"]["protectionDeadlineSeconds"]:
+        return "open"
+    # Reuse the non-service milestone evaluator without changing the full protection verdict.
+    target = dict(plan, protectionProbe="first-host-return",
+                  sla=dict(plan["sla"], protectionDeadlineSeconds=deadline))
+    record = dict(incident, protection=incident.get("firstHost"))
+    return assess_restoration(target, record, protection_qualified=qualified)["protectionVerdict"]
+
+
+def management_continuity(sample, selected, incident):
+    """True for a covered interval, False for a confirmed break, None for incomplete evidence."""
+    from ceph_capacity import manager_hosts
+    managers = manager_hosts(selected, approved_hosts(selected))
+    readings = sample["cephManagement"]
+    start, end = incident["startedAt"], incident["observedAt"]
+    if timestamp(start) >= timestamp(end):
+        return None
+    # A recovered daemon or one still held for maintenance cannot witness the outage.
+    online = {h["nodeName"] for h in sample["hosts"] if h["online"] and h.get("releasedForPlacement", True) is True}
+    online.difference_update(incident["failedHosts"])
+    online.discard(incident.get("maintenanceTarget"))
+    covered = readings.keys() == managers.keys()
+    for domain, hosts in managers.items():
+        row = readings.get(domain)
+        if not isinstance(row, dict) or row.get("since") != start or row.get("through") != end:
+            covered = False
+            continue
+        if any(row.get(key) is False for key in ("available", "probePassed", "uninterrupted")):
+            return False
+        if not (row.get("activeHost") in hosts and row["activeHost"] in online
+                and confirmed(row, "available", "probePassed", "uninterrupted")
+                and type(row.get("missedSamples")) is int and row["missedSamples"] == 0):
+            covered = False
+    return True if covered else None
+
+
+def management_verdict(plan, incident, continuity):
+    """Use the incident's SLA scope with zero permitted management interruption."""
+    target = dict(plan, serviceProbe="ceph-management-continuity", sla=dict(plan["sla"], serviceDeadlineSeconds=0))
+    milestone = incident.get("management")
+    if not isinstance(milestone, dict):
+        return "open"
+    if continuity is False or milestone.get("continuous") is False:
+        milestone = dict(milestone, priorMiss=True)
+    return assess_restoration(target, dict(incident, service=milestone),
+                              service_qualified=continuity is True)["serviceVerdict"]
 
 
 def guest_state(sample, selected, report, since, age, as_of):
@@ -272,7 +409,7 @@ def guest_state(sample, selected, report, since, age, as_of):
     return len(running), service, qualified
 
 
-def assess_sample(raw, selected, binding, report, age, *, as_of=None):
+def assess_sample(raw, selected, binding, report, age, *, as_of=None, pool=None):
     sample = parse_json(raw)
     since = timestamp(report["appliedAt"]) if report else datetime.min.replace(tzinfo=timezone.utc)
     check_freshness(sample, since, age, as_of=as_of)
@@ -281,11 +418,19 @@ def assess_sample(raw, selected, binding, report, age, *, as_of=None):
     if report:
         require(sample["planSHA256"] == report["planSHA256"], "wrong-plan-observation")
         remaining, service, protection = guest_state(sample, selected, report, since, age, as_of)
+    elif "topology" in selected:
+        remaining, service, protection = host_state(sample, approved_hosts(selected), selected.get("voting") or {})
+        protection = protection and pool is not None and pool_requalified(
+            sample, selected, binding, age, as_of, **pool)
     else:
         remaining, service, protection = host_state(sample, approved_hosts(selected))
-    return {"remaining": remaining, "serviceQualified": service, "protectionQualified": protection,
-            "repairPrerequisitesMet": confirmed(sample, "recoveryAuthorized", "safePathConfirmed"),
-            "observationSHA256": sha256(raw).hexdigest(), "observedAt": sample["observedAt"]}
+    result = {"remaining": remaining, "serviceQualified": service, "protectionQualified": protection,
+              "repairPrerequisitesMet": confirmed(sample, "recoveryAuthorized", "safePathConfirmed"),
+              "observationSHA256": sha256(raw).hexdigest(), "observedAt": sample["observedAt"]}
+    if not report and "topology" in selected and protection:
+        result.update(poolReceiptSHA256=sample["poolReceiptSHA256"],
+                      poolObservationSHA256=sample["poolObservationSHA256"])
+    return result
 
 
 def check_applied(selected, binding, report):
@@ -297,7 +442,7 @@ def check_applied(selected, binding, report):
         check_receipt_profile(member["guest"], selected["guestProfiles"][profile])
 
 
-def observe(args, selected, binding):
+def observe(args, selected, binding, baseline):
     require(valid_id(args.max_observation_age), "missing-observation-lifetime")
     report = None
     if selected["setup"] in GUESTS:
@@ -306,8 +451,26 @@ def observe(args, selected, binding):
         check_applied(selected, binding, report)
     else:
         require(not args.receipt, "unexpected-guest-receipt")
+    incident = read_json(args.incident) if args.incident else None
+    current_pool = first_pool = None
+    current = (getattr(args, "pool_receipt", None), getattr(args, "pool_observation", None))
+    first = (getattr(args, "protection_pool_receipt", None), getattr(args, "protection_pool_observation", None))
+    first_host = getattr(args, "first_host_observation", None)
+    management = getattr(args, "management_observation", None)
+    sized = selected["setup"] == "hosts" and "topology" in selected and "sizing" in selected
+    ceph = sized and has_ceph(selected)
+    require(not management or (ceph and args.incident), "unexpected-management-evidence")
+    require(not first_host or (sized and args.incident), "unexpected-first-host-evidence")
+    if selected["setup"] == "hosts" and "topology" in selected:
+        require(not any(first) or args.incident, "missing-incident")
+        current_pool = dict(selection_path=args.selection, baseline=baseline,
+                            receipt=current[0], observation=current[1],
+                            incident_start=incident.get("startedAt") if incident else None)
+        first_pool = dict(current_pool, receipt=first[0], observation=first[1]) if any(first) else current_pool
+    else:
+        require(not any(current + first), "unexpected-pool-evidence")
     raw = args.observation.read_bytes()
-    result = assess_sample(raw, selected, binding, report, args.max_observation_age)
+    result = assess_sample(raw, selected, binding, report, args.max_observation_age, pool=current_pool)
     result["accepted"] = result["serviceQualified"] and result["protectionQualified"]
     count = len(selected["members"] if report else selected["hosts"])
     result.update(selectedClaim=selected["claim"], selectedCount=count, bindingSHA256=binding,
@@ -317,7 +480,6 @@ def observe(args, selected, binding):
     if report:
         result["planSHA256"] = report["planSHA256"]
     if args.incident:
-        incident = read_json(args.incident)
         current_event = parse_json(raw).get("startEventIdentity")
 
         def qualifies(kind, path):
@@ -326,6 +488,8 @@ def observe(args, selected, binding):
                 evidence = path.read_bytes() if path else raw
                 sample = parse_json(evidence)
                 milestone = incident[kind]
+                # Continuity starts at the fault. The interval probe is read at the current observation.
+                captured = incident["observedAt"] if kind == "management" else milestone["verifiedAt"]
                 if kind == "service" and milestone.get("continuous") is True:
                     # A lost sole guest has no surviving path. A full, repaired set proves no continuity.
                     if (selected["claim"] == "standalone"
@@ -334,22 +498,45 @@ def observe(args, selected, binding):
                 if (current_event != incident["startEventIdentity"]
                         or incident["observedAt"] != result["observedAt"]
                         or sample["startEventIdentity"] != incident["startEventIdentity"]
-                        or sample["observedAt"] != milestone["verifiedAt"]
+                        or sample["observedAt"] != captured
                         or milestone["evidenceRef"] != sha256(evidence).hexdigest()):
-                    return False
+                    return None
                 # Check the retained sample at its own capture time. The current sample must be fresh.
                 checked = assess_sample(evidence, selected, binding, report, args.max_observation_age,
-                                        as_of=timestamp(milestone["verifiedAt"]))
+                                        as_of=timestamp(captured),
+                                        pool=first_pool if kind == "protection" else None)
+                if kind == "firstHost":
+                    return first_host_returned(sample, selected, incident, first_pool)
+                if kind == "management":
+                    check_freshness(sample, timestamp(incident["startedAt"]), selected["maxAgeSeconds"])
+                    return management_continuity(sample, selected, incident)
                 if kind == "service" and milestone.get("continuous") is True and checked["remaining"] >= count:
                     return False
                 return checked[kind + "Qualified"]
             except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError, OverflowError):
-                return False
+                return None
 
         result["sla"] = assess_restoration(
             selected["restorationPlan"], incident,
             service_qualified=qualifies("service", args.service_observation),
             protection_qualified=qualifies("protection", args.protection_observation))
+        if sized:
+            sla = result["sla"]
+            first_result = first_host_verdict(selected["restorationPlan"], incident, qualifies("firstHost", first_host))
+            sla["firstHostVerdict"] = first_result
+            if first_result == "missed":
+                sla["verdict"] = "missed"
+            elif sla["verdict"] == "met" and (first_result != "met" or
+                    timestamp(incident["firstHost"]["verifiedAt"]) > timestamp(incident["protection"]["verifiedAt"])):
+                sla["verdict"] = "open"
+            if ceph:
+                status = management_verdict(selected["restorationPlan"], incident, qualifies("management", management))
+                sla["managementVerdict"] = status
+                if status == "missed" or sla["verdict"] == "met":
+                    sla["verdict"] = status
+        elif selected["setup"] == "hosts" and "maintenanceTarget" in incident and result["sla"]["verdict"] == "met":
+            # The original host-only selection has no interrupted-maintenance scope.
+            result["sla"]["verdict"] = "open"
         result["accepted"] &= result["sla"]["verdict"] == "met"
     else:
         require(not (args.service_observation or args.protection_observation), "missing-incident")
@@ -361,7 +548,8 @@ def run(args):
         return applied(args)
     raw = args.selection.read_bytes()
     selected, binding = parse_json(raw), sha256(raw).hexdigest()
-    check_selection(selected, model())
+    baseline = model()
+    check_selection(selected, baseline)
     if args.command == "plan":
         require(selected["setup"] == args.setup and selected["environment"] == args.environment,
                 "wrong-setup-or-environment")
@@ -373,7 +561,7 @@ def run(args):
         write_private(args.output, result, args.selection, args.plan_file)
         return {"plan": "passed", "claim": selected["claim"], "memberCount": len(members),
                 "planSHA256": plan_sha, "bindingSHA256": binding}
-    return observe(args, selected, binding)
+    return observe(args, selected, binding, baseline)
 
 
 def main(argv=None):
@@ -393,9 +581,15 @@ def main(argv=None):
     evidence = commands.add_parser("observe", help="Check fresh provider and service evidence")
     evidence.add_argument("--selection", required=True, type=Path)
     evidence.add_argument("--receipt", type=Path, help="Applied guest receipt, omitted for hosts")
+    evidence.add_argument("--pool-receipt", type=Path, help="Applied pool review for the explicit host topology")
+    evidence.add_argument("--pool-observation", type=Path, help="Post-apply provider evidence for that review")
+    evidence.add_argument("--protection-pool-receipt", type=Path, help="Retained review at first protection return")
+    evidence.add_argument("--protection-pool-observation", type=Path, help="Readback at first protection return")
+    evidence.add_argument("--first-host-observation", type=Path, help="Retained sample at first failed host return")
+    evidence.add_argument("--management-observation", type=Path, help="Ceph continuity through the current sample")
     evidence.add_argument("--observation", required=True, type=Path)
     evidence.add_argument("--max-observation-age", required=True, type=int, help="Approved lifetime in seconds")
-    evidence.add_argument("--incident", type=Path, help="Optional two-milestone incident record")
+    evidence.add_argument("--incident", type=Path, help="Service and protection milestones plus first return for a sized host pool")
     for milestone in ("service", "protection"):
         evidence.add_argument(f"--{milestone}-observation", type=Path, help="Retained first verified sample")
     try:

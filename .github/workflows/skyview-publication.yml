@@ -64,12 +64,16 @@ jobs:
           binding_python="$RUNNER_TEMP/homelab-model-binding/bin/python"
           "$binding_python" -m pip install 'python-hcl2==8.2.0' 'PyYAML==6.0.2' 'Jinja2==3.1.6'
           "$binding_python" scripts/skyview/check_edge_disk_binding.py --profile all --native
+          PYTHONPATH=tests "$binding_python" -m unittest test_tier_platform_inputs.PlatformInputs.test_guest_disk_datastores_match_linux_and_talos_starters
           "$binding_python" -m unittest discover -s tests -p test_guest_iac_bindings.py
           PYTHONPATH=tests "$binding_python" -m unittest test_tier_vm_contracts test_tier_bootstrap_guide test_tier_talos test_tier_deployment_views
           command -v jq
           "$binding_python" -m unittest discover -s tests -p test_cache_readback.py
           PYTHONPATH=tests "$binding_python" -m unittest test_capacity test_capacity_projection test_restoration test_proxmox_separation test_vm_pairs
-          PYTHONPATH=tests "$binding_python" -m unittest test_topology test_workload_plan test_workload_capacity test_workload_pool test_workload_wrappers
+          PYTHONPATH=tests "$binding_python" -m unittest test_guest_sizes test_ceph_capacity test_requalification test_hardware_sizing
+          PYTHONPATH=tests "$binding_python" -m unittest test_host_inventory test_cluster_inventory test_check_inventory
+          PYTHONPATH=tests "$binding_python" -m unittest test_storage_qualification test_ceph_placement test_osd_media test_pve_storage
+          PYTHONPATH=tests "$binding_python" -m unittest test_topology test_workload_plan test_workload_capacity test_workload_pool test_workload_wrappers test_outage_analysis test_protected_topology test_topology_comparison test_manager_recovery
           PYTHONPATH=tests "$binding_python" -m unittest test_guest_handoff test_guest_plan test_guest_targets test_delegated_capacity test_delegated_capacity_handoff test_tier_template_baseline
           "$binding_python" scripts/skyview/check_control_database_counts.py --selection architecture/generated/manifest.json --check-defaults
           "$binding_python" -m unittest discover -s tests -p 'test_control_*.py'

@@ -98,7 +98,7 @@ metal installer, so the installed system retains the selected NoCloud network be
 | Input | Behavior |
 | --- | --- |
 | `iso_datastore_id` | ISO-capable, active storage on every target host; shared ISO storage is uploaded once, local storage once per host |
-| Each `nodes.<name>.datastore_id` | Live VM-image storage for that node's OS, EFI and fresh TPM state |
+| Each `nodes.<name>.datastore_id` | Proxmox ID `"vm-data"` for this design. The node's OS, EFI, fresh TPM state and any NoCloud drive use this [live VM datastore](../../../reference/platform-inputs.md#vm-disk-storage). |
 | `encrypt_system_disks = true` | Default: LUKS2 for STATE and EPHEMERAL with TPM slot 0 and Secure Boot checked at enrollment |
 | `encrypt_system_disks = false` | Explicit alternative: signed boot and a unique TPM, without these disk-encryption patches; decide before first deployment |
 

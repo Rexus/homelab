@@ -31,6 +31,11 @@ versionable, and never overwritten by upstream refresh. Successful Tier 0 templa
 apply updates its references; it contains no credentials, hashes, image paths, build
 settings, host inventory, or Terraform state.
 
+Tier 0 [stages the approved source](template-publication.md) in `cephfs:import/` or,
+when CephFS cannot be used, explicitly in `local:import/` on the publishing node.
+The template's own live disk and each clone's [VM disks](platform-inputs.md#vm-disk-storage)
+have independent storage selections.
+
 <a id="approve-a-reference"></a>
 
 ## Publish references and select a default

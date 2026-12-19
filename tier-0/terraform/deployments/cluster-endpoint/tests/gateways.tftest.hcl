@@ -13,7 +13,7 @@ variables {
   proxmox_template_catalog = {
     "9100" = { title = "approved-linux", family = "alma", node_name = "pve-image", tags = ["linux"] }
   }
-  proxmox_storage_classes = { local = { vm_disk = "local-lvm" } }
+  proxmox_storage_classes = { shared = { vm_disk = "vm-data" } }
   network_zones = {
     management = { bridge = "admin", cidr_ipv4 = "10.10.14.0/24", gateway_ipv4 = "10.10.14.1" }
   }
@@ -34,11 +34,11 @@ run "independent_gateway_pair" {
       module.environment.vm_instances["api-gw-1"].ipv4_address == "10.10.14.60/24" &&
       module.environment.vm_instances["api-gw-2"].ipv4_address == "10.10.14.61/24" &&
       alltrue([for vm in module.environment.vm_instances :
-        vm.bridge == "admin" && vm.vlan_id == null && vm.ipv4_gateway == "10.10.14.1"
+        vm.storage_class == "shared" && vm.bridge == "admin" && vm.vlan_id == null && vm.ipv4_gateway == "10.10.14.1"
       ]) &&
       module.environment.vm_instances["api-gw-1"].template_node_name == "pve-image"
     )
-    error_message = "The two native VMs must retain their placement, addresses and untagged admin VNet attachment."
+    error_message = "The two native VMs must retain shared storage, placement, addresses and untagged admin VNet attachment."
   }
 }
 

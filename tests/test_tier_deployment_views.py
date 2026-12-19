@@ -80,7 +80,7 @@ class DeploymentViews(unittest.TestCase):
         edges = {e.get("data-relation"): (e.get("data-from"), e.get("data-to"))
                  for e in svg.iter() if e.get("data-relation")}
         platform = "occurrence:HL-SYSTEM#Shared%20platform"
-        proxmox = "HL-PRODUCT-PROXMOX"
+        proxmox = "HL-MAINT-RUNTIMES"
         for request, action, assignment in (
             ("HL-FN-GUEST-PLAN", "HL-FN-PLATFORM-GUEST", "HL-ALLOC-PLATFORM-GUEST"),
             ("HL-FN-PROTECTION-PLAN", "HL-FN-PLATFORM-PROTECT-VMS", "HL-ALLOC-PROTECT-VMS"),
@@ -93,11 +93,15 @@ class DeploymentViews(unittest.TestCase):
         self.assertEqual(edges["HL-ALLOC-STORAGE-PRODUCT"], (platform + "/Guest%20storage/local",
                          f"occurrence:{proxmox}#Local%20guest%20disks"))
         self.assertEqual(edges["HL-ALLOC-REPLICATED-STORAGE"], (platform + "/Guest%20storage/replicated",
-                         "HL-PRODUCT-CEPH"))
+                         "HL-PROXMOX-SHARED-STORE"))
+        self.assertEqual(edges["HL-VM-DISK-RBD"], ("HL-PROXMOX-SHARED-STORE", "HL-MAINT-STORAGE"))
+        self.assertIn("Proxmox ID · vm-data", visible_label(svg))
+        self.assertIn("Ceph RBD · verify site pool", visible_label(svg))
         self.assertEqual(edges["HL-ALLOC-NETWORK-PRODUCT"], (platform + "/Guest%20network",
                          f"occurrence:{proxmox}#Guest%20attachment"))
-        self.assertEqual(edges["HL-CAP-HOSTS-SCOPE"], ("HL-CAP-HOSTS", "HL-REQ-HOST-HA"))
-        self.assertEqual(edges["HL-DEG-HOSTS"], ("HL-CAP-HOSTS", proxmox))
+        self.assertEqual(edges["HL-FN-HOST-MAINTENANCE-RULE"],
+                         ("HL-FN-HOST-MAINTENANCE", "HL-REQ-HOST-MAINTENANCE"))
+        self.assertEqual(edges["HL-ALLOC-HOST-MAINTENANCE"], ("HL-FN-HOST-MAINTENANCE", proxmox))
 
         selected = starter_proxmox_nodes("tier-0")
         self.assertEqual(len(selected), 3)
@@ -106,12 +110,32 @@ class DeploymentViews(unittest.TestCase):
             self.assertEqual(starter_proxmox_nodes(tier), selected, tier)
         runtimes = {e.get("data-model"): visible_label(e) for e in svg.iter()
                     if e.get("data-parent") == proxmox and "ProxmoxHostRuntime" in visible_label(e)}
-        self.assertEqual(set(runtimes), {f"occurrence:{proxmox}#{name}" for name in selected})
-        for slot, name in zip("ABC", selected):
-            runtime = f"occurrence:{proxmox}#{name}"
+        # The IaC starter assigns three voter VMs. The selected host pool also includes pve04.
+        self.assertEqual(set(runtimes), {f"HL-MAINT-RUNTIME-{i:02}" for i in range(1, 5)})
+        for i, name in enumerate([*selected, "pve04"], 1):
+            runtime = f"HL-MAINT-RUNTIME-{i:02}"
             self.assertIn(name, runtimes[runtime])
-            self.assertEqual(edges[f"HL-PLACE-PROXMOX-{slot}"], (
-                runtime, f"occurrence:HL-SYSTEM#Hardware/Physical%20servers/host{slot}"))
+            self.assertEqual(edges[f"HL-MAINT-PLACE-{i:02}"], (runtime, f"HL-MAINT-SERVER-{i:02}"))
+
+    def test_ceph_roles_are_nested_under_the_real_host_occurrence(self):
+        svg = ET.parse(UPSTREAM / "architecture/generated/platform/hosting/CephHostDeployment.svg")
+        nodes = {e.get("data-model"): e for e in svg.iter() if e.get("data-model")}
+        for i, letter in enumerate("ABCD", 1):
+            runtime = "VIEW-CEPH-" + letter
+            self.assertIn(f"pve{i:02}", visible_label(nodes[runtime]))
+            self.assertIn("ProxmoxHostRuntime", visible_label(nodes[runtime]))
+            services = f"occurrence:{runtime}#ceph"
+            self.assertEqual(nodes[services].get("data-parent"), runtime)
+            for role, expected in (("monitors", "1 MON"), ("objectStorageDaemons", "2 OSDs"),
+                                   ("dataTier", "CephHostDataTier")):
+                child = nodes[f"{services}/{role}"]
+                self.assertEqual(child.get("data-parent"), services)
+                self.assertIn(expected, visible_label(child))
+            enabled = i <= 2
+            self.assertIn("managerEnabled = " + str(enabled).lower(), visible_label(nodes[services]))
+            self.assertEqual(services + "/managers" in nodes, enabled)
+            if enabled:
+                self.assertEqual(nodes[services + "/managers"].get("data-parent"), services)
 
     def test_host_maintenance_uses_the_same_runtime_type_on_four_distinct_servers(self):
         svg = ET.parse(UPSTREAM / "architecture/generated/platform/hosting/HostMaintenanceWindow.svg")
@@ -137,7 +161,7 @@ class DeploymentViews(unittest.TestCase):
         platform = UPSTREAM / "architecture/generated/platform"
         solution = ET.parse(platform / "SharedPlatformSolution.svg")
         role = next(e for e in solution.iter()
-                    if e.get("data-model") == "occurrence:HL-PRODUCT-PROXMOX#Guest%20attachment")
+                    if e.get("data-model") == "occurrence:HL-MAINT-RUNTIMES#Guest%20attachment")
         self.assertIn("Prepared SDN VNet", visible_label(role))
         variants = visible_label(ET.parse(platform / "ProxmoxGuestAttachmentVariants.svg"))
         self.assertIn("IaC override only", variants)
@@ -366,6 +390,8 @@ class DeploymentViews(unittest.TestCase):
                  for e in platform.iter() if e.get("data-relation")}
         self.assertEqual(edges["HL-MANAGED-LINUX-IMPORT"],
                          ("HL-MANAGED-LINUX-SOURCE-DISK", "HL-MANAGED-LINUX-IMAGE"))
+        self.assertEqual(edges["HL-TEMPLATE-IMPORT-STORE"],
+                         ("HL-MANAGED-LINUX-IMAGE", "HL-TEMPLATE-IMAGE-STORE"))
         self.assertEqual(edges["HL-MANAGED-LINUX-INSTALL"],
                          ("HL-MANAGED-LINUX-AGENT", "HL-MANAGED-LINUX-PACKAGE"))
         self.assertEqual(edges["HL-MANAGED-LINUX-PROVISION"],

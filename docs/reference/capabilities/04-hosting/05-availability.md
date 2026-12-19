@@ -58,6 +58,7 @@ and select **Availability | Running-member failover**.
 - [How scaling changes the failure budget](#how-scaling-changes-the-failure-budget)
   - [Balance independent VM pairs](#balance-independent-vm-pairs)
   - [Check the whole workload](#check-the-whole-workload)
+  - [Size the surviving hardware](#size-the-surviving-hardware)
 - [Two scheduling layers](#two-scheduling-layers)
 - [Choose protection for the service](#choose-protection-for-the-service)
 - [Deployment and operation](#deployment-and-operation)
@@ -117,6 +118,15 @@ requires three votes. One offline host leaves three. A further loss leaves two, 
 voting arrangement cannot preserve cluster quorum through that failure. Refuse the drain
 unless the site's voting design covers both absences. An independent external vote needs
 its own qualification and supplies no guest capacity. [6]
+
+**Check the storage requirement before buying another host.** The
+[four-, five- and six-host comparison](../../../engineering/workload-capacity.md#compare-maintenance-topologies)
+keeps the same three VM pairs. With two hosts absent, preserving two copies for I/O
+requires at least four host-separated copies. Five storage hosts suffice in this
+example when space for all four copies is required at first failed-host return
+with the drain still excluded. Requiring that space before any return needs six.
+Both variants need three independent manager hosts to leave one through either
+loss order. A manager pair fails both orders. Verify continuous service separately.
 
 **Check the whole workload.** In [Figure 1](#figure-availability-cases), live migration
 transfers one VM between healthy hosts. It creates no replica. Account for local devices,
@@ -258,10 +268,10 @@ access to all required storage, including any EFI, TPM and initialization volume
 | Scenario | What must fit together |
 | --- | --- |
 | Healthy pool | All VMs fit on their selected hosts with peer separation and reserves intact. |
-| Any one host fails | Surviving members meet service and voting thresholds before restart. All required restarts fit together on eligible survivors. |
-| Maintenance with HA | For each target, find one evacuation that works for every possible subsequent single-host loss. Restart destinations may vary with the loss. |
+| Unexpected host losses | For every combination up to the SLA loss budget, surviving members meet service and voting thresholds before restart. All required restarts fit together. |
+| Maintenance with HA | For each target, find one evacuation that works for every covered combination of further losses. Restart destinations may vary with the loss. |
 
-For example, after draining `pve04`, test the loss of `pve01`, `pve02` and `pve03`
+For a one-host loss budget, after draining `pve04` test the loss of `pve01`, `pve02` and `pve03`
 separately from **the same evacuated placement**. The operator must choose where to
 move guests before knowing which host might fail.
 
@@ -274,6 +284,66 @@ because of voting, placement or storage constraints.
 Withhold approval on incomplete evidence or an inconclusive search. A feasible placement
 still requires [live checks](../../../operations/01-hosting/proxmox-ha.md#node-maintenance)
 of actual moves, provider health and service continuity.
+
+### Size the surviving hardware
+
+Start with the [shared VM sizes](../../../../shared/config/guest-sizes.json) and each
+deployment's effective overrides. For example, a `small-mem` VM with one socket uses
+2 vCPUs and 8 GiB of memory. A pair with a 30 GiB boot disk and a 250 GiB data disk
+per member needs 4 vCPUs, 16 GiB of memory and 560 GiB of logical disk space.
+Count each deployed VM once. Exclude its source template from VM demand and reserve
+space separately for stored images.
+
+[![VM demand, surviving host budgets and the checks for continued service](../../../../architecture/generated/platform/hosting/SurvivingHardware.svg)](../../../../architecture/generated/platform/hosting/SurvivingHardware.svg)
+
+*Figure. Compare the workload and its expected growth with the hardware left after
+the selected losses. Check voting and data availability independently of free space.*
+In SkyView, open [PlatformConfiguration.sysml](../../../../architecture/model/cloud-infrastructure/shared-platform/hosting/PlatformConfiguration.sysml) and select **Shared Platform | Size the surviving hardware**.
+
+If the SLA requires survival of two simultaneous host failures, evaluate each single
+loss and each pair. A maintenance window also removes its target before those checks.
+Size each destination separately. An idle server cannot help a VM that cannot reach
+its disks or network from that server.
+
+The [private hardware inventory](../../../engineering/workload-capacity.md#capture-the-physical-inventory)
+can compare each selected server with physical observations. Match the asset and its
+devices before crediting its online cores, usable memory or storage. A matching port
+still needs a working path to each required network.
+
+The following are Homelab planning choices. Record the approved growth allowance,
+reserves and peak-load evidence with the [workload assessment](../../../engineering/workload-capacity.md).
+
+| Resource | Check on the surviving hardware |
+| --- | --- |
+| CPU | Multiply cores per socket by sockets for each VM. Limit total vCPUs by both the allocation cap and the peak-load target. |
+| Memory | Allow no overcommit. Dedicated memory plus growth must fit physical RAM after platform reserves. |
+| Storage | Include growth on each backing store. For replicated Ceph, budget all copies and leave 20% of capacity free after reserves. |
+
+For example, a 200% allocation cap permits at most two vCPUs per available physical
+core. With an 80% utilization target and a measured peak of 40% per vCPU, the
+load limit is also two (`80 / 40`). Without site evidence, assume 100% peak.
+Ten available cores then support eight vCPUs at that target, even though the
+allocation cap alone would permit twenty.
+
+**Voting.** Keep the configured vote count fixed for each cluster and service.
+Meet a strict majority or the configured higher threshold. Five voters can retain
+a three-vote majority after losing two. Five hosts with only three voters can lose
+two voters and be left with one. A nonvoting host supplies no replacement vote.
+Count an independent witness only in its qualified domain while reachable.
+
+**Ceph.** In the [four-host deployment](../../../deployment/foundation/proxmox/README.md#ceph-deployment-by-host),
+each Proxmox host runs one monitor (MON) and two object storage daemons (OSDs).
+Only `pve01` and `pve02` run managers. Either can be active while the other stands by.
+Losing both managers [impairs management](https://docs.ceph.com/en/squid/rados/operations/health-checks/#mgr-down)
+but does not by itself establish an I/O outage. Check [MON quorum](https://docs.ceph.com/en/squid/rados/operations/add-or-rm-mons/)
+independently. Three of the four monitors must be available.
+
+Check [replica placement on physical media](../../../deployment/foundation/storage/README.md#step-1-record-live-storage-and-select-backup-interfaces)
+for each [storage service](../06-data/README.md#reference-realization). With three
+copies on distinct hosts and `min_size = 2`, losing two of those hosts leaves one
+copy. Refuse that two-loss guarantee, including a drain plus a failure, even if
+many more hosts run OSDs. Only hosts carrying a copy
+of the affected data count toward this check. [7]
 
 ## Two scheduling layers
 
@@ -323,3 +393,4 @@ Measure outage and data loss against the service's recovery time and recovery po
 4. [Kubernetes: pod topology spread](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/).
 5. [Microsoft: active-active and active-passive failover cluster models](https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview).
 6. [Proxmox VE Cluster Manager, Quorum and Corosync External Vote Support](https://github.com/proxmox/pve-docs/blob/master/pvecm.adoc).
+7. [Ceph pool configuration, number of object replicas and minimum replicas for I/O](https://docs.ceph.com/en/squid/rados/operations/pools/#setting-the-number-of-rados-object-replicas).

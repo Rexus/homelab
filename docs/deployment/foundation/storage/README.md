@@ -18,6 +18,8 @@ independent recovery copy. Storage administration remains a Tier 0 authority.
 
 **Live database data remains on Proxmox/Ceph-backed storage.** NAS backup
 destinations receive copies; they do not become the live database volume.
+For the four-host product, check the [Ceph membership and pool results](../proxmox/README.md#verify-the-commissioned-ceph-cluster)
+before accepting its datastore for live disks.
 
 The issuer, log receiver and verified-intake recipes select `scsi1` by its stable `/dev/disk/by-id/` link.
 Linux disk letters can change between guests. For an existing deployment, verify that the selected
@@ -43,12 +45,21 @@ and recovery custody remain the storage owner's work; guest IaC consumes those a
 
 1. Open **Proxmox > Datacenter > Storage** and record each existing datastore's
    **ID**, allowed **Content** types and eligible **Nodes**. Names alone do not imply features.
-2. Select a datastore accepting VM disks for live VM/CloudInit disks. The common
-   `local` Import/ISO datastore is not automatically suitable; `local-zfs` is a
-   separate datastore ID. Check every selected destination node.
+2. Verify each selected storage path before using it.
+   - **Shared VM disks.** Open `vm-data` and check the storage type. For the Ceph RBD
+     design, read **Pool** from that entry or the `pool` setting under `rbd: vm-data`
+     in `/etc/pve/storage.cfg`. Record the actual pool name independently of the datastore
+     ID. If the type or pool remains unknown, ask the storage owner before claiming Ceph
+     protection. Verify **Disk image** access on every eligible destination. [4][5]
+   - **Local VM disks.** Check `local-zfs` on each selected node. The same ID on
+     another host can refer to different disks. Check any separate Cloud-Init target too. [4]
+   - **Template imports.** Check **Import** content on `cephfs` at the publishing node.
+     If CephFS cannot be used, explicitly select `local` with **Import** enabled on that
+     node. Verify the approved source file there before importing it. [6]
 3. During [bootstrap Step 18](../bootstrap/README.md#step-18-configure-shared-platform-references),
-   map those actual IDs into **Shared `config/platform.tfvars` → `proxmox_storage_classes`**.
-   Keep Tier 0's **`templates/proxmox.yml` → `all.image_datastore_id`** pointed at Import storage.
+   map [VM disk classes](../../../reference/platform-inputs.md#vm-disk-storage) to the
+   recorded Proxmox IDs in **Shared `config/platform.tfvars` → `proxmox_storage_classes`**.
+   Record the selected Import ID for Tier 0's **`templates/proxmox.yml` → `all.image_datastore_id`**.
 4. Record selected backup interfaces from the table. For Foundation, follow **2a** for
    the VM backup target or retain an accepted existing backup destination. **2b** is needed
    only before an object-consuming application; it does not block the initial manual template.
@@ -58,6 +69,11 @@ and recovery custody remain the storage owner's work; guest IaC consumes those a
 **Design view:** *Figure: Where Ceph provides shared guest storage, trace each OSD’s required data extent and optional separate DB and WAL extents to the host’s configured media. Multiple extents can share one device. Confirm actual media, correlated failures and the CRUSH rule during storage qualification.*
 In SkyView, open [PlatformProductArchitecture.sysml](../../../../architecture/model/cloud-infrastructure/shared-platform/PlatformProductArchitecture.sysml)
 and select **Shared Platform | Ceph OSD backing and physical media**.
+
+Before admitting VM disks, [qualify observed storage](../../../engineering/workload-capacity.md#qualify-observed-storage)
+on each Proxmox host. Compare `local-zfs` and `vm-data` with their actual backends. Trace each
+OSD UUID, its data disk and any separate metadata devices. Check free space and replica
+placement before relying on the selected recovery budget.
 
 | Consumer | Interface used by the supplied implementation | Procedure |
 | --- | --- | --- |
@@ -164,8 +180,11 @@ is an acceptance gate before relying on this recovery path.
 
 ## References
 
-Checked 2026-10-27; qualify the actual product/software and client versions.
+References 1–3 checked 2026-10-27. Qualify the installed product and client versions.
 
 1. [GitLab chart requirements](https://docs.gitlab.com/charts/).
 2. [CloudNativePG backup interfaces and WAL requirements](https://cloudnative-pg.io/docs/current/backup/).
 3. [Restic file and remote repositories](https://restic.readthedocs.io/en/stable/030_preparing_a_new_repo.html).
+4. [Proxmox storage configuration and content types](https://raw.githubusercontent.com/proxmox/pve-docs/master/pvesm.adoc).
+5. [Proxmox RBD backend and pool selection](https://raw.githubusercontent.com/proxmox/pve-docs/master/pve-storage-rbd.adoc).
+6. [Proxmox CephFS storage plugin and supported content](https://raw.githubusercontent.com/proxmox/pve-storage/master/src/PVE/Storage/CephFSPlugin.pm).
