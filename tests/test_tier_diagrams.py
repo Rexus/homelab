@@ -298,6 +298,27 @@ class DiagramConventions(TierRepositoryTestCase):
         replication = federation.find(f".//{SVG_NS}path[@data-from='Primary'][@data-to='Replica']")
         self.assertIn("bidirectional", replication.get("class").split())
 
+    def test_issuer_streams_match_stage_three_sources_and_receiver(self):
+        guide = (UPSTREAM / "docs/deployment/stage-03-logging/README.md").read_text()
+        catalog = next(yaml.safe_load(block)["logging_producer_hosts"]
+                       for block in re.findall(r"```yaml\n(.*?)```", guide, re.S)
+                       if "logging_producer_hosts:" in block)
+        view = published_view("trust-and-evidence/ProtectedLoggingProducer.svg")
+        cards = {node.get("data-model"): node for node in view.iter() if node.get("data-model")}
+        streams = {stream["input"]: stream["name"] for stream in catalog["ca-1"]["streams"]}
+        self.assertEqual(len(catalog["ca-1"]["streams"]), 2)
+        self.assertIn("log-1", catalog)
+        self.assertIn("log-1", visible_labels(cards["HL-OPS-LOG-VM"]))
+        for key, mode, source in (("OS", "journal", "JOURNAL"), ("AUDIT", "files", "AUDIT")):
+            sender = f"HL-ISSUER-PRODUCT-{key}-STREAM"
+            self.assertIn(streams[mode], visible_labels(cards[sender]).split())
+            self.assertEqual(relationship(view, f"HL-PL-READ-{source}"),
+                             ("dependency", sender, f"HL-ISSUER-PRODUCT-{source}"))
+            self.assertEqual(relationship(view, f"HL-PL-{key}-TLS"),
+                             ("dependency", sender, "HL-OPS-LOG-SYSLOG-NG"))
+        self.assertEqual(relationship(view, "HL-PL-ACCEPT"),
+                         ("dependency", "HL-OPS-LOG-SYSLOG-NG", "HL-OPS-LOG-RECORDS-DISK"))
+
     def test_logging_steps_keep_deployment_boundaries_and_inventory_names(self):
         tier = UPSTREAM / "tier-0"
         inventory = yaml.safe_load((tier / "ansible/inventory/hosts.yml.example").read_text(encoding="utf-8"))

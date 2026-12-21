@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1750 840" role="img" aria-labelledby="title" data-view-id="protected-logging-solution">
+<title id="title">Protected logging | Collection and custody</title>
+<metadata>renderer=skyview-svg-12; source-sha256=5856622b7a9155f9fcf2968a01be9495d01ebca34e0952de50fe4bfd815d44a6; view-sha256=09070252717994509e0e3665d38f4764aca8cb0a5a876ee64845fa2585905e45</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1750" height="840" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-model="HL-PL-EARLY" data-parent=""><title>ProtectedLoggingProductArchitecture::Protected logging solution::ca-1 · local evidence</title>
+<g transform="translate(52 80)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 265 80" width="265" height="80"><title>ProtectedLoggingProductArchitecture::Protected logging solution::ca-1 · local evidence</title><rect class="diagram-card-outline" x=".75" y=".75" width="263.5" height="78.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">ca-1 · local evidence</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: IssuerGuestOperatingSystem</text></svg></g></g>
+<g data-model="HL-PL-JOURNAL" data-parent=""><title>ProtectedLoggingProductArchitecture::Protected logging solution::ca-1-os</title>
+<g transform="translate(484 80)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 80" width="250" height="80"><title>ProtectedLoggingProductArchitecture::Protected logging solution::ca-1-os</title><rect class="diagram-card-outline" x=".75" y=".75" width="248.5" height="78.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">ca-1-os</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: JournalStream[0..1]</text></svg></g></g>
+<g data-model="HL-PL-AUDIT-STREAM" data-parent=""><title>ProtectedLoggingProductArchitecture::Protected logging solution::ca-1-audit</title>
+<g transform="translate(290 188)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 70" width="220" height="70"><title>ProtectedLoggingProductArchitecture::Protected logging solution::ca-1-audit</title><rect class="diagram-card-outline" x=".75" y=".75" width="218.5" height="68.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">ca-1-audit</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: FileStream[0..1]</text></svg></g></g>
+<g data-model="HL-PL-READER" data-parent=""><title>ProtectedLoggingProductArchitecture::Protected logging solution::Authorized reader</title>
+<g transform="translate(922 80)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 295 80" width="295" height="80"><title>ProtectedLoggingProductArchitecture::Protected logging solution::Authorized reader</title><rect class="diagram-card-outline" x=".75" y=".75" width="293.5" height="78.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Authorized reader</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: AuthorizedOriginalEvidenceReader</text></svg></g></g>
+<g data-model="HL-PL-ISSUER" data-parent=""><title>ProtectedLoggingProductArchitecture::Protected logging solution::ca-1 · OpenXPKI</title>
+<g transform="translate(52 302)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 265 80" width="265" height="80"><title>ProtectedLoggingProductArchitecture::Protected logging solution::ca-1 · OpenXPKI</title><rect class="diagram-card-outline" x=".75" y=".75" width="263.5" height="78.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">ca-1 · OpenXPKI</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: OpenXPKIIssuer</text></svg></g></g>
+<g data-model="HL-PL-RECEIVER" data-parent=""><title>ProtectedLoggingProductArchitecture::Protected logging solution::syslog-ng</title>
+<g transform="translate(484 302)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 80" width="250" height="80"><title>ProtectedLoggingProductArchitecture::Protected logging solution::syslog-ng</title><rect class="diagram-card-outline" x=".75" y=".75" width="248.5" height="78.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">syslog-ng</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SyslogNgReceiver</text></svg></g></g>
+<g data-model="HL-PL-DISK" data-parent=""><title>ProtectedLoggingProductArchitecture::Protected logging solution::scsi1 · originals and queue</title>
+<g transform="translate(922 302)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 295 80" width="295" height="80"><title>ProtectedLoggingProductArchitecture::Protected logging solution::scsi1 · originals and queue</title><rect class="diagram-card-outline" x=".75" y=".75" width="293.5" height="78.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">scsi1 · originals and queue</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProtectedLogDataDisk</text></svg></g></g>
+<g data-model="HL-PL-ARCHIVE" data-parent=""><title>ProtectedLoggingProductArchitecture::Protected logging solution::NAS checkpoints</title>
+<g transform="translate(1385 302)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80" width="300" height="80"><title>ProtectedLoggingProductArchitecture::Protected logging solution::NAS checkpoints</title><rect class="diagram-card-outline" x=".75" y=".75" width="298.5" height="78.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">NAS checkpoints</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: Part[0..1]</text></svg></g></g>
+<g data-model="HL-PL-RECOVERY" data-parent=""><title>ProtectedLoggingProductArchitecture::Protected logging solution::Independent restic</title>
+<g transform="translate(1385 80)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80" width="300" height="80"><title>ProtectedLoggingProductArchitecture::Protected logging solution::Independent restic</title><rect class="diagram-card-outline" x=".75" y=".75" width="298.5" height="78.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independent restic</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: CheckpointVerifierAndRestic[0..1]</text></svg></g></g>
+<g data-model="HL-PL-SOURCE" data-parent=""><title>ProtectedLoggingProductArchitecture::Protected logging solution::Enrolled producers</title>
+<g transform="translate(52 529)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 265 80" width="265" height="80"><title>ProtectedLoggingProductArchitecture::Protected logging solution::Enrolled producers</title><rect class="diagram-card-outline" x=".75" y=".75" width="263.5" height="78.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Enrolled producers</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: Part</text></svg></g></g>
+<g data-model="HL-PL-ALIAS" data-parent=""><title>ProtectedLoggingProductArchitecture::Protected logging solution::logs · one target</title>
+<g transform="translate(484 529)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 80" width="250" height="80"><title>ProtectedLoggingProductArchitecture::Protected logging solution::logs · one target</title><rect class="diagram-card-outline" x=".75" y=".75" width="248.5" height="78.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">logs · one target</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SingleTargetLogsAlias</text></svg></g></g>
+<g data-model="HL-PL-GUEST" data-parent=""><title>ProtectedLoggingProductArchitecture::Protected logging solution::log-1</title>
+<g transform="translate(922 529)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 295 80" width="295" height="80"><title>ProtectedLoggingProductArchitecture::Protected logging solution::log-1</title><rect class="diagram-card-outline" x=".75" y=".75" width="293.5" height="78.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">log-1</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProtectedLogReceiverVm</text></svg></g></g>
+<g data-model="HL-PL-NETWORK" data-parent=""><title>ProtectedLoggingProductArchitecture::Protected logging solution::VM administration</title>
+<g transform="translate(922 712)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 295 80" width="295" height="80"><title>ProtectedLoggingProductArchitecture::Protected logging solution::VM administration</title><rect class="diagram-card-outline" x=".75" y=".75" width="293.5" height="78.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">VM administration</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: GuestNetworkSegment</text></svg></g></g>
+<g data-model="HL-PL-HOSTING" data-parent=""><title>ProtectedLoggingProductArchitecture::Protected logging solution::Proxmox execution</title>
+<g transform="translate(1385 529)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80" width="300" height="80"><title>ProtectedLoggingProductArchitecture::Protected logging solution::Proxmox execution</title><rect class="diagram-card-outline" x=".75" y=".75" width="298.5" height="78.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Proxmox execution</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProxmoxVirtualization</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PL-CERTS" data-kind="dependency" data-from="HL-PL-SOURCE" data-to="HL-PL-ISSUER"><title>ProtectedLoggingProductArchitecture::Protected logging solution::Producer identity</title><polyline class="relationship-line" points="182,529 182,382 "/>
+<path class="relationship-label-leader" d="M182 454.5 L196 454.5"/>
+<text x="258" y="458" class="relationship-label">Producer identity</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PL-TLS" data-kind="dependency" data-from="HL-PL-SOURCE" data-to="HL-PL-RECEIVER"><title>ProtectedLoggingProductArchitecture::Protected logging solution::Enrolled TLS</title><polyline class="relationship-line" points="317,563 398,563 398,452 554,452 554,382 "/>
+<path class="relationship-label-leader" d="M479 452 L479 438"/>
+<text x="479" y="433" class="relationship-label">Enrolled TLS</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PL-TARGET" data-kind="dependency" data-from="HL-PL-SOURCE" data-to="HL-PL-ALIAS"><title>ProtectedLoggingProductArchitecture::Protected logging solution::Send to logs</title><polyline class="relationship-line" points="317,589 484,589 "/>
+<path class="relationship-label-leader" d="M400 589 L400 598"/>
+<text x="400" y="610" class="relationship-label">Send to logs</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PL-RESOLVE" data-kind="dependency" data-from="HL-PL-ALIAS" data-to="HL-PL-GUEST"><title>ProtectedLoggingProductArchitecture::Protected logging solution::CNAME</title><polyline class="relationship-line" points="734,569 922,569 "/>
+<path class="relationship-label-leader" d="M828 569 L828 554"/>
+<text x="828" y="549" class="relationship-label">CNAME</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PL-SERVER-CERT" data-kind="dependency" data-from="HL-PL-RECEIVER" data-to="HL-PL-ISSUER"><title>ProtectedLoggingProductArchitecture::Protected logging solution::Receiver identity</title><polyline class="relationship-line" points="484,342 317,342 "/>
+<path class="relationship-label-leader" d="M400 342 L400 327"/>
+<text x="400" y="322" class="relationship-label">Receiver identity</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PL-RETAIN" data-kind="dependency" data-from="HL-PL-RECEIVER" data-to="HL-PL-DISK"><title>ProtectedLoggingProductArchitecture::Protected logging solution::Original records</title><polyline class="relationship-line" points="734,342 922,342 "/>
+<path class="relationship-label-leader" d="M828 342 L828 327"/>
+<text x="828" y="322" class="relationship-label">Original records</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PL-ON-VM" data-kind="dependency" data-from="HL-PL-RECEIVER" data-to="HL-PL-GUEST"><title>ProtectedLoggingProductArchitecture::Protected logging solution::Runs on</title><polyline class="relationship-line" points="668,382 668,452 1070,452 1070,529 "/>
+<path class="relationship-label-leader" d="M828 452 L828 438"/>
+<text x="828" y="433" class="relationship-label">Runs on</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PL-SDN" data-kind="dependency" data-from="HL-PL-GUEST" data-to="HL-PL-NETWORK"><title>ProtectedLoggingProductArchitecture::Protected logging solution::admin VNet</title><polyline class="relationship-line" points="1070,609 1070,712 "/>
+<path class="relationship-label-leader" d="M1070 659.5 L1089 659.5"/>
+<text x="1131" y="663" class="relationship-label">admin VNet</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PL-EXECUTION" data-kind="dependency" data-from="HL-PL-GUEST" data-to="HL-PL-HOSTING"><title>ProtectedLoggingProductArchitecture::Protected logging solution::Runtime</title><polyline class="relationship-line" points="1217,569 1385,569 "/>
+<path class="relationship-label-leader" d="M1300 569 L1300 554"/>
+<text x="1300" y="549" class="relationship-label">Runtime</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PL-COPY" data-kind="dependency" data-from="HL-PL-ARCHIVE" data-to="HL-PL-DISK"><title>ProtectedLoggingProductArchitecture::Protected logging solution::Completed input</title><polyline class="relationship-line" points="1385,342 1217,342 "/>
+<path class="relationship-label-leader" d="M1301 342 L1301 327"/>
+<text x="1301" y="322" class="relationship-label">Completed input</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PL-READ" data-kind="dependency" data-from="HL-PL-READER" data-to="HL-PL-DISK"><title>ProtectedLoggingProductArchitecture::Protected logging solution::Scoped read</title><polyline class="relationship-line" points="1070,160 1070,302 "/>
+<path class="relationship-label-leader" d="M1070 229.5 L1091 229.5"/>
+<text x="1135" y="233" class="relationship-label">Scoped read</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PL-AUDIT" data-kind="dependency" data-from="HL-PL-ISSUER" data-to="HL-PL-EARLY"><title>ProtectedLoggingProductArchitecture::Protected logging solution::Local audit</title><polyline class="relationship-line" points="182,302 182,160 "/>
+<path class="relationship-label-leader" d="M182 229.5 L158 229.5"/>
+<text x="117" y="233" class="relationship-label">Local audit</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PL-APP-INPUT" data-kind="dependency" data-from="HL-PL-AUDIT-STREAM" data-to="HL-PL-ISSUER"><title>ProtectedLoggingProductArchitecture::Protected logging solution::Audit file</title><polyline class="relationship-line" points="290,225 246,225 246,302 "/>
+<path class="relationship-label-leader" d="M246 280.5 L262 280.5"/>
+<text x="298" y="284" class="relationship-label">Audit file</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PL-APP-FORWARD" data-kind="dependency" data-from="HL-PL-AUDIT-STREAM" data-to="HL-PL-RECEIVER"><title>ProtectedLoggingProductArchitecture::Protected logging solution::Audit intake</title><polyline class="relationship-line" points="510,225 553,225 553,302 "/>
+<path class="relationship-label-leader" d="M510 225 L491.3693693693694 272"/>
+<text x="488" y="284" class="relationship-label">Audit intake</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PL-ORIGIN" data-kind="dependency" data-from="HL-PL-JOURNAL" data-to="HL-PL-EARLY"><title>ProtectedLoggingProductArchitecture::Protected logging solution::OS journal</title><polyline class="relationship-line" points="484,120 317,120 "/>
+<path class="relationship-label-leader" d="M400 120 L400 106"/>
+<text x="400" y="101" class="relationship-label">OS journal</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PL-FORWARD" data-kind="dependency" data-from="HL-PL-JOURNAL" data-to="HL-PL-RECEIVER"><title>ProtectedLoggingProductArchitecture::Protected logging solution::If enrolled</title><polyline class="relationship-line" points="610,160 610,302 "/>
+<path class="relationship-label-leader" d="M610 229.5 L637.5 229.5"/>
+<text x="676" y="233" class="relationship-label">If enrolled</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PL-PULL" data-kind="dependency" data-from="HL-PL-RECOVERY" data-to="HL-PL-ARCHIVE"><title>ProtectedLoggingProductArchitecture::Protected logging solution::Read-only pull</title><polyline class="relationship-line" points="1535,160 1535,302 "/>
+<path class="relationship-label-leader" d="M1535 229.5 L1557 229.5"/>
+<text x="1607" y="233" class="relationship-label">Read-only pull</text></g>
+</svg>

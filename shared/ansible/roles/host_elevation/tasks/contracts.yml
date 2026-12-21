@@ -1,0 +1,9 @@
+---
+- name: Copy the same request and command definitions to the isolated verifier
+  ansible.builtin.copy:
+    src: "{{ item }}"
+    dest: "{{ approval_review.path }}/{{ item }}"
+    mode: '0600'
+  loop:
+    - elevation_state.py
+    - elevation_commands.py

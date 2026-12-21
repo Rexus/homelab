@@ -1,11 +1,4 @@
 ---
-- name: Reject unsafe source-file paths
-  ansible.builtin.assert:
-    that:
-      - item is match('^/[A-Za-z0-9_./*-]+$')
-      - "'..' not in item.split('/')"
-  loop: "{{ stream.files | default([]) }}"
-
 - name: Copy public trust, current revocations and signed producer identity
   ansible.builtin.copy:
     src: "{{ log_forwarder_credentials }}/{{ item.src }}"

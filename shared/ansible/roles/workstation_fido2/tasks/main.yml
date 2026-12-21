@@ -1,0 +1,386 @@
+---
+- name: Select a single managed EL 10 workstation and explicit change
+  ansible.builtin.assert:
+    that:
+      - ansible_play_hosts_all | length == 1
+      - ansible_facts.distribution in ['AlmaLinux', 'Rocky']
+      - ansible_facts.distribution_major_version == '10'
+      - workstation_fido2 is mapping
+      - >-
+        workstation_fido2.keys() | difference(['host', 'uids', 'action', 'approval',
+        'recovery_verified', 'both_keys_verified', 'alternate_routes_closed', 'reviewed_sha256',
+        'audit', 'withdraw']) | length == 0
+      - workstation_fido2.host is string
+      - workstation_fido2.host is match('^[a-z0-9][a-z0-9.-]{1,250}[a-z0-9]\Z')
+      - workstation_fido2.host == ansible_facts.fqdn
+      - workstation_fido2.action | default('review') in ['review', 'stage', 'activate', 'rollback']
+      - not ansible_check_mode or workstation_fido2.action | default('review') == 'review'
+    fail_msg: Select one approved AlmaLinux or Rocky Linux 10 workstation by stable FQDN.
+
+- name: Identify the two local entry points for this change
+  ansible.builtin.set_fact:
+    fido_action: "{{ workstation_fido2.action | default('review') }}"
+    fido_services:
+      - /etc/pam.d/login
+      - /etc/pam.d/gdm-password
+
+- name: Select audited enrollment or an exact reduction of its active roster
+  ansible.builtin.assert:
+    that:
+      - >-
+        workstation_fido2.audit is undefined or
+        (workstation_fido2.audit is mapping and workstation_fido2.audit.classification == 'audit-required'
+         and workstation_fido2.audit.producer == 'workstation' and fido_action != 'rollback')
+      - >-
+        workstation_fido2.withdraw is undefined or
+        (workstation_fido2.audit is defined and fido_action == 'activate' and
+         workstation_fido2.withdraw is mapping and
+         workstation_fido2.withdraw.keys() | sort == ['approved_sha256', 'uid'] and
+         workstation_fido2.withdraw.approved_sha256 is match('^[a-f0-9]{64}\Z') and
+         workstation_fido2.withdraw.uid is string and workstation_fido2.withdraw.uid not in workstation_fido2.uids)
+    fail_msg: Audited mapping removal requires its original profile and an explicit withdrawal. Rollback is closed.
+
+- name: Require independent console access for PAM changes
+  ansible.builtin.assert:
+    that:
+      - workstation_fido2.recovery_verified is true
+      - workstation_fido2.approval == fido_action ~ ' ' ~ workstation_fido2.host
+  when: fido_action in ['activate', 'rollback']
+
+- name: Validate the complete local enrollment roster
+  when: fido_action != 'rollback'
+  block:
+    - name: Require distinct personal UIDs
+      ansible.builtin.assert:
+        that:
+          - workstation_fido2.uids is sequence
+          - workstation_fido2.uids is not string and workstation_fido2.uids is not mapping
+          - workstation_fido2.uids | length > 0
+          - workstation_fido2.uids | unique | length == workstation_fido2.uids | length
+
+    - name: Exclude privileged and automation names
+      ansible.builtin.assert:
+        that:
+          - item is string and item is match('^[a-z][a-z0-9_-]{0,26}\Z')
+          - item not in ['root', 'automation', 'ansible', 'admin', 'nobody']
+          - not item.endswith('_adm')
+      loop: "{{ workstation_fido2.uids }}"
+
+    - name: Bind the pending mapping to the approved workstation and complete roster
+      ansible.builtin.set_fact:
+        fido_pending: "pending-{{ (workstation_fido2.host ~ ':' ~ workstation_fido2.uids | join(':')) | hash('sha256') }}"
+
+    - name: Check for ambient pam_u2f defaults
+      ansible.builtin.stat:
+        path: /etc/security/pam_u2f.conf
+        follow: false
+      register: fido_global
+
+    - name: Refuse optional defaults that could change the authentication decision
+      ansible.builtin.assert:
+        that: not fido_global.stat.exists
+
+- name: Inspect vendor service files without following links
+  ansible.builtin.stat:
+    path: "{{ item }}"
+    follow: false
+  register: fido_service_files
+  loop: "{{ fido_services }}"
+
+- name: Require protected regular vendor service files
+  ansible.builtin.assert:
+    that:
+      - item.stat.isreg | default(false)
+      - item.stat.uid == 0
+      - item.stat.mode in ['0644', '0600']
+  loop: "{{ fido_service_files.results }}"
+  loop_control:
+    label: "{{ item.item }}"
+
+- name: Review proposed leading auth block without changing the workstation
+  ansible.builtin.debug:
+    msg: "{{ lookup('ansible.builtin.template', 'auth.j2') }}"
+  vars:
+    mapping: "{{ 'current/mapping' if workstation_fido2.audit is defined else 'approved-<reviewed_sha256>' }}"
+  when: fido_action == 'review'
+
+- name: Prevent an audited workstation from reverting to the legacy activation or rollback
+  become: true
+  when: workstation_fido2.audit is undefined and fido_action != 'review'
+  block:
+    - name: Check for an existing protected mapping selection
+      ansible.builtin.stat:
+        path: "/etc/homelab-fido2/{{ item }}"
+        follow: false
+      register: fido_audit_markers
+      loop: [policy.json, current, generations, receipts]
+
+    - name: Refuse implicit receipt downgrade
+      ansible.builtin.assert:
+        that: fido_audit_markers.results | selectattr('stat.exists') | list | length == 0
+
+    - name: Detect a missing audited registry still referenced by a PAM service
+      ansible.builtin.slurp:
+        src: "{{ item }}"
+      loop: "{{ fido_services }}"
+      register: fido_prior_pam
+
+    - name: Require independent recovery for a missing shared generation
+      ansible.builtin.assert:
+        that: "'/etc/homelab-fido2/current/mapping' not in (item.content | b64decode)"
+      loop: "{{ fido_prior_pam.results }}"
+      no_log: true
+
+- name: Reject redirected or writable receipt program and enrollment paths
+  become: true
+  when: workstation_fido2.audit is defined and fido_action in ['stage', 'activate']
+  block:
+    - name: Inspect protected paths before writing or running the workstation helper
+      ansible.builtin.stat:
+        path: "{{ item }}"
+        follow: false
+        get_checksum: false
+        get_mime: false
+      loop:
+        - /usr/local/libexec
+        - /usr/local/libexec/homelab
+        - /usr/local/libexec/homelab/workstation_fido2
+        - /usr/local/libexec/homelab/workstation_fido2/mapping_receipt.py
+        - /usr/local/libexec/homelab/workstation_fido2/withdraw_mapping.py
+        - /usr/local/libexec/homelab/workstation_fido2/audit_receipt.py
+        - /etc/homelab-fido2
+        - /etc/homelab-fido2/audit
+      register: fido_owner_paths
+
+    - name: Require protected directories and unlinked regular programs
+      ansible.builtin.assert:
+        that:
+          - item.stat.exists or fido_action == 'stage'
+          - not item.stat.exists or (item.stat.uid == 0 and item.stat.mode is match('^0[0-7][0145][0145]\Z'))
+          - not item.stat.exists or ((item.stat.isreg and item.stat.nlink == 1) if item.item.endswith('.py') else item.stat.isdir)
+      loop: "{{ fido_owner_paths.results }}"
+      loop_control:
+        label: "{{ item.item }}"
+
+- name: Prepare supervised local registration and the isolated authentication test
+  become: true
+  when: fido_action == 'stage'
+  block:
+    - name: Install only approved fixed packages from already configured repositories
+      ansible.builtin.dnf:
+        name: >-
+          {{ ['pam-u2f >= 1.3.2', 'pamu2fcfg >= 1.3.2', 'pamtester'] +
+             (['python3-cryptography'] if workstation_fido2.audit is defined else []) }}
+        state: present
+
+    - name: Protect all mapping material outside user home directories
+      ansible.builtin.file:
+        path: /etc/homelab-fido2
+        state: directory
+        owner: root
+        group: root
+        mode: '0700'
+
+    - name: Install the local enrollment program
+      ansible.builtin.template:
+        src: enroll.py.j2
+        dest: /usr/local/sbin/workstation-fido2-enroll
+        owner: root
+        group: root
+        mode: '0700'
+
+    - name: Prepare the PAM test service against the pending roster
+      ansible.builtin.template:
+        src: auth.j2
+        dest: /etc/pam.d/homelab-fido2-test
+        owner: root
+        group: root
+        mode: '0644'
+      vars:
+        mapping: "{{ fido_pending }}"
+
+- name: Install the isolated owner and independent receipt client for the selected workstation
+  become: true
+  when: fido_action == 'stage' and workstation_fido2.audit is defined
+  block:
+    - name: Create only missing shared program directories
+      ansible.builtin.file:
+        path: "{{ item.item }}"
+        state: directory
+        owner: root
+        group: root
+        mode: '0755'
+      loop: "{{ fido_owner_paths.results[:2] }}"
+      when: not item.stat.exists
+
+    - name: Prepare private client custody and protected program directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        owner: root
+        group: root
+        mode: '0700'
+        follow: false
+      loop:
+        - /etc/homelab-fido2/audit
+        - /usr/local/libexec/homelab/workstation_fido2
+
+    - name: Install only reviewed helper sources from this kit
+      ansible.builtin.copy:
+        src: "{{ item }}"
+        dest: "/usr/local/libexec/homelab/workstation_fido2/{{ item | basename }}"
+        owner: root
+        group: root
+        mode: '0500'
+      vars:
+        kit_root: "{{ role_path }}/../../../.."
+        upstream: >-
+          {{ role_path.endswith('/shared/ansible/roles/workstation_fido2') and
+             (kit_root ~ '/architecture/model/HomelabProject.sysml') is file and
+             (kit_root ~ '/scripts/tier-repos/payload.py') is file }}
+        receipt_roles: "{{ kit_root ~ '/tier-0/ansible/roles' if upstream | bool else role_path ~ '/..' }}"
+      loop:
+        - mapping_receipt.py
+        - withdraw_mapping.py
+        - "{{ receipt_roles }}/audit_receipt/files/audit_receipt.py"
+
+    - name: Bind a new enrollment before the first approval or verify the existing selection
+      ansible.builtin.command:
+        argv: [/usr/bin/python3, -IB, /usr/local/libexec/homelab/workstation_fido2/mapping_receipt.py, select]
+        stdin: "{{ {'selection': workstation_fido2, 'auth': lookup('ansible.builtin.template', 'auth.j2')} | to_json }}"
+      vars:
+        mapping: current/mapping
+      register: fido_audit_selection
+      changed_when: fido_audit_selection.rc == 0 and (fido_audit_selection.stdout | from_json).status == 'installed'
+      no_log: true
+
+- name: Verify the supervised stage before selecting it
+  become: true
+  when: fido_action == 'activate'
+  block:
+    - name: Require accepted tests and an independent mapping digest
+      ansible.builtin.assert:
+        that:
+          - workstation_fido2.both_keys_verified is true
+          - workstation_fido2.alternate_routes_closed is true
+          - workstation_fido2.reviewed_sha256 is match('^[a-f0-9]{64}\Z')
+
+    - name: Verify the installed PAM module release
+      ansible.builtin.package_facts:
+        manager: rpm
+
+    - name: Refuse missing or downgraded PAM modules
+      ansible.builtin.assert:
+        that:
+          - ansible_facts.packages['pam-u2f'] | length > 0
+          - ansible_facts.packages['pam-u2f'] | map(attribute='version') | reject('version', '1.3.2', '>=') | list | length == 0
+
+    - name: Read the approved mapping and isolated service checksums
+      ansible.builtin.stat:
+        path: "{{ item }}"
+        checksum_algorithm: sha256
+        follow: false
+      loop:
+        - "/etc/homelab-fido2/{{ fido_pending }}"
+        - /etc/pam.d/homelab-fido2-test
+        - /etc/homelab-fido2
+      register: fido_staged
+
+    - name: Match the reviewed credentials and exact tested policy
+      ansible.builtin.assert:
+        that:
+          - directory.isdir and directory.uid == 0 and directory.mode == '0700'
+          - pending.isreg and pending.uid == 0 and pending.mode == '0600' and pending.size > 0
+          - pending.checksum == workstation_fido2.reviewed_sha256
+          - service.isreg and service.uid == 0 and service.mode == '0644'
+          - service.checksum == lookup('ansible.builtin.template', 'auth.j2') | hash('sha256')
+      vars:
+        pending: "{{ fido_staged.results[0].stat }}"
+        service: "{{ fido_staged.results[1].stat }}"
+        directory: "{{ fido_staged.results[2].stat }}"
+        mapping: "{{ fido_pending }}"
+
+    - name: Inspect the position of any existing activation
+      ansible.builtin.slurp:
+        src: "{{ item }}"
+      loop: "{{ fido_services }}"
+      register: fido_existing
+
+    - name: Reject stale markers and changes before a previously installed block
+      ansible.builtin.assert:
+        that:
+          - >-
+            ('HOMELAB LOCAL FIDO2' not in service) or
+            (service.startswith('# BEGIN HOMELAB LOCAL FIDO2\n') and service.count('HOMELAB LOCAL FIDO2') == 2
+             and '\n# END HOMELAB LOCAL FIDO2\n' in service)
+      vars:
+        service: "{{ item.content | b64decode }}"
+      loop: "{{ fido_existing.results }}"
+      loop_control:
+        label: "{{ item.item }}"
+
+    - name: Snapshot the roster without overwriting an active mapping or transferring it to the controller
+      ansible.builtin.copy:
+        remote_src: true
+        src: "/etc/homelab-fido2/{{ fido_pending }}"
+        dest: "/etc/homelab-fido2/approved-{{ workstation_fido2.reviewed_sha256 }}"
+        force: false
+        owner: root
+        group: root
+        mode: preserve
+      diff: false
+      no_log: true
+
+    - name: Recheck the stable snapshot independently of subsequent enrollments
+      ansible.builtin.stat:
+        path: "/etc/homelab-fido2/approved-{{ workstation_fido2.reviewed_sha256 }}"
+        checksum_algorithm: sha256
+        follow: false
+      register: fido_selected
+
+    - name: Refuse a changed or unprotected snapshot before switching either service
+      ansible.builtin.assert:
+        that:
+          - selected.isreg and selected.uid == 0 and selected.mode == '0600'
+          - selected.checksum == workstation_fido2.reviewed_sha256
+      vars:
+        selected: "{{ fido_selected.stat }}"
+
+- name: Commit one audited mapping or refuse an unapproved or stale transition
+  become: true
+  ansible.builtin.command:
+    argv: [/usr/bin/python3, -IB, /usr/local/libexec/homelab/workstation_fido2/mapping_receipt.py, activate]
+    stdin: "{{ {'selection': workstation_fido2, 'auth': lookup('ansible.builtin.template', 'auth.j2')} | to_json }}"
+  vars:
+    mapping: current/mapping
+  register: fido_audit_transition
+  changed_when: fido_audit_transition.rc == 0 and (fido_audit_transition.stdout | from_json).status in ['initialized', 'withdrawn']
+  when: fido_action == 'activate' and workstation_fido2.audit is defined
+  no_log: true
+
+- name: Select or remove the leading local auth decision while preserving vendor account and session rules
+  become: true
+  ansible.builtin.blockinfile:
+    path: "{{ item }}"
+    insertbefore: BOF
+    marker: "# {mark} HOMELAB LOCAL FIDO2"
+    block: "{{ lookup('ansible.builtin.template', 'auth.j2') }}"
+    state: "{{ 'present' if fido_action == 'activate' else 'absent' }}"
+    backup: true
+  vars:
+    mapping: >-
+      {{ 'current/mapping' if workstation_fido2.audit is defined else
+         'approved-' ~ workstation_fido2.reviewed_sha256 | default('unused') }}
+  loop: "{{ fido_services }}"
+  when: fido_action in ['activate', 'rollback'] and workstation_fido2.withdraw is undefined
+
+- name: Read back both live PAM routes after the first audited activation
+  become: true
+  ansible.builtin.command:
+    argv: [/usr/bin/python3, -IB, /usr/local/libexec/homelab/workstation_fido2/mapping_receipt.py, verify]
+    stdin: "{{ {'selection': workstation_fido2, 'auth': lookup('ansible.builtin.template', 'auth.j2')} | to_json }}"
+  vars:
+    mapping: current/mapping
+  changed_when: false
+  when: fido_action == 'activate' and workstation_fido2.audit is defined and workstation_fido2.withdraw is undefined
+  no_log: true

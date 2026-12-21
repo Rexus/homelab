@@ -3,6 +3,135 @@
 SysML owns accepted intent; IaC and configuration own realization; checks own observed evidence.
 A binding connects those owners without generating expected design from the implementation.
 
+For `HL-REQ-IDENTITY-PASSWORDLESS`, compare the [workstation role](../../shared/ansible/roles/workstation_fido2/tasks/main.yml)
+inputs `workstation_fido2.host`, `uids` and `reviewed_sha256` with the local origin,
+root-owned registration file and effective PAM services. Compare the
+[Keycloak selection](../../tier-0/ansible/group_vars/identity_passwordless.yml.example)
+with the [role's readback](../../tier-0/ansible/roles/keycloak_passwordless/tasks/main.yml)
+of the realm policy, selected client UUID, browser execution, federated subjects and
+credential IDs. The roster defines the checks. The application still owns authorization.
+Keep the [Stage 5](../deployment/stage-05-identity/README.md#20a-enroll-the-ordinary-user-and-both-keys)
+operator checks for physical key separation, live refusal and independent recovery.
+
+For `HL-REQ-IDENTITY-ISSUE`, bind the [local proof helper](../../shared/ansible/roles/workstation_ssh/files/workstation-ssh-proof.py)
+to the approved workstation UID, host and public key. The
+[issuer play](../../tier-0/ansible/playbooks/deployment/ssh-issuer.yml) consumes the
+same `human_ssh` targets, jump and grants as the listener renderer, the verified
+`keycloak_passwordless_users` IDs and [device approvals](../../tier-0/ansible/group_vars/ssh_issuer.yml.example).
+Compare `HL-PW-ISSUE` with the [local issuer](../../tier-0/ansible/roles/ssh_issuer/files/ssh_issuer.py)
+and [signer](../../tier-0/ansible/roles/ssh_issuer/files/ssh_crypto.py). Challenge
+validity is capped at 120 seconds. Check the selected lifetime against the 300-second
+ceiling and all earlier expiries. Compare every signed principal, source and extension
+against the effective client and listener settings. Keep the SSH agent, registry,
+OIDC callback, approval evidence and private trust inputs with the authorized issuer.
+
+The [passwordless host access selection](../reference/capabilities/09-identity/02-passwordless-access.md)
+binds `HL-PW-ACCESS` to [review-only SSH inputs](../development/passwordless-ssh.md).
+Trace `human_ssh.audience`, `jump`, `targets` and `grants` to the rendered source
+restrictions, principals and forwarding rules. Compare effective `sshd -T` output for
+each user and source. [Bound decision records](privileged-access-checks.md) cover
+the person, client, route, target, paired identity and exact operation separately.
+Neither check establishes live MFA, broker enrollment, revocation or PAM enforcement.
+
+For `HL-REQ-IDENTITY-HOST`, follow [Stage 5, step 20c](../deployment/stage-05-identity/README.md#20c-authorize-administrator-actions-on-the-target)
+from one admitted SSH session through the following checks.
+
+| Model owner | Implementation | Compare against independent inputs |
+| --- | --- | --- |
+| `HL-PW-APPROVAL` | [Tier 0 play](../../tier-0/ansible/playbooks/deployment/admin-approval.yml), [broker](../../tier-0/ansible/roles/admin_approval/files/admin_approval.py) and [WebAuthn verifier](../../tier-0/ansible/roles/admin_approval/files/admin_webauthn.py) | Check the device binding, personal UID and administrator pair against the admitted session, directory and supervised primary and spare registrations. Verify the approved origin, credential ID, user handle, counter, presence and user verification. Pin the dedicated decision signer separately from the SSH user CA. |
+| `HL-PW-SESSION`, `HL-PW-GATE` | [Shared play](../../shared/ansible/playbooks/host-elevation.yml) and [target state](../../shared/ansible/roles/host_elevation/files/elevation_state.py) | Match the original user, Linux audit session, tier, target, operation and grant to protected target records. Never extend a permit beyond admission, session or grant expiry. Check consumption on replay and refusal after withdrawal. |
+| `HL-PW-SU`, `HL-PW-SUDO`, `HL-PW-SHELL` | [Linux gate](../../shared/ansible/roles/host_elevation/files/linux_elevation.py) and [command catalog](../../shared/ansible/roles/host_elevation/files/elevation_commands.py) | Compare both PAM services and the effective sudo rule with the target owner's assignment. Check the executable and every argument of the dispatched diagnostic against the approved request. Require a second fresh approval for an unrestricted assessment and verify that no shell runs. |
+
+Compare `host_elevation_admins` with the approved target roster. Trace the target's
+`policy.json` grants by ordinary UID to `admin`, `subject`, `admin_subject`, `paired`, `commands`,
+`root_shell` and `until`. Match `session-<id>.json` to the observed boot, audit
+session, device key ID and certificate serial. Check `broker.pub` against the
+independently held signing identity. Review the
+[paired switch](../../shared/ansible/roles/host_elevation/templates/paired-su.pam.j2)
+and [sudoers candidate](../../shared/ansible/roles/host_elevation/templates/diagnostics.sudoers.j2)
+together. The [PAM environment](https://man7.org/linux/man-pages/man8/pam_exec.8.html)
+can include caller-controlled values. Verify the kernel audit identity and session
+independently. Preserve the [empty argument restriction](https://man7.org/linux/man-pages/man5/sudoers.5.html)
+and exclude broader inherited rules. The [verification plan](verification.md)
+separates isolated policy checks from live enforcement and recovery evidence.
+
+For `HL-REQ-IDENTITY-WITHDRAWAL`, the [Tier 0 assessment](../../tier-0/ansible/playbooks/deployment/identity-withdrawal.yml)
+runs the [shared checker](../../shared/scripts/check_identity_withdrawal.py) locally.
+Bind `HL-PW-PLAN` to an independently approved case and path inventory. Compare
+`HL-PW-EVIDENCE` with that inventory owner by owner. Match identifiers as well as
+counts. For every path compare the last observed required effect with the approved
+decision time plus that owner's limit. The following actions require separate
+authorization under [Identity operations](../operations/identity-withdrawal.md).
+
+| Model owner | Enforcement input and check |
+| --- | --- |
+| `HL-PW-MAP` | Compare the [reduced PAM mapping](../../shared/ansible/roles/workstation_fido2/files/withdraw_mapping.py) with the active digest and ordered survivor roster. Use the existing two-key activation checks. Confirm the removed user is refused by both services. |
+| `HL-PW-IDP-CLOSE` | Bind the [Keycloak tool](../../tier-0/ansible/roles/identity_withdrawal/files/keycloak_withdrawal.py) to the issuer, federation ID, immutable subject, selected credential and online session IDs. Recheck inventory after each change. Departure requires the entire online set. Check offline and application-held credentials with their owners. |
+| `HL-PW-ISSUE`, `HL-PW-APPROVAL` | Check [issuer withdrawal](../../tier-0/ansible/roles/ssh_issuer/files/ssh_issuer.py) for each affected audience. For [administrator retirement](../../tier-0/ansible/roles/admin_approval/files/admin_approval.py), bind `retire` to the case, both immutable subjects, paired account, primary or spare registration and credential ID digest. Test pending approvals, new issuance, prior certificates and listener revocation independently. |
+| `HL-PW-SESSION`, `HL-PW-LOGIND` | Match `session-<id>.json` with `termination-<id>.json` at the [Linux target](../../shared/ansible/roles/host_elevation/files/terminate_session.py). Compare boot, login, subject, audit session, logind ID, leader and start ticks. Check retired permits and actual session absence separately, then recheck relays and consumers. |
+
+Use the [Keycloak administration API](https://www.keycloak.org/docs-api/latest/rest-api/index.html)
+and [loginctl session operations](https://www.freedesktop.org/software/systemd/man/latest/loginctl.html)
+to qualify the selected site versions. For loss scenarios, apply the
+[restoration assessment](../../shared/scripts/check_restoration.py) to the approved
+incident start, service probe and protection probe. Match the `startEventIdentity`
+and SLA revision on both observations. Preserve `priorMiss` when current service
+returns. A later successful repair cannot change a proven missed deadline.
+
+## Trust and Identity event sources
+
+The [owner correlation check](operations-evidence.md#trust-and-identity-event-correlation)
+compares a private plan to the effective producer catalogue, local events and receiver
+originals. Keep each `owner.operation` with its service. A shared producer handles
+capture and transport independently of the decision.
+
+| Selection | Configuration and verification boundary |
+| --- | --- |
+| `HL-TRUST-EVENTS` | Read the deployed OpenXPKI audit appender path. Resolve `logging_producer_hosts.ca-1.streams` in the [Tier 0 catalogue](../../tier-0/ansible/group_vars/logging_producers.yml.example) to the enrolled file reader. A reviewer must bind each line to the workflow. Preserve history before the first protected record. |
+| `HL-PW-JOURNALS` | The [shared play](../../shared/ansible/playbooks/identity-event.yml) selects one `identity_event_hosts` member. The [adapter](../../shared/ansible/roles/identity_event/files/identity_event.py) accepts only known decision triples. The OS owns the journal. Resolve the host to its [journal reader](../../shared/ansible/roles/log_forwarder/templates/sender.conf.j2) and receiver approval separately. Missing, ambiguous or timed-out output leaves the decision unconfirmed. |
+| `HL-PW-NODE-READERS` | Trace [realm events](../../tier-0/ansible/roles/control_applications/tasks/keycloak.yml) through [console settings](../../tier-0/ansible/roles/control_applications/templates/keycloak-values.yml.j2), actual pod placement and `HL-LOG-CONTROL-NODE-COLLECTION`. Verify effective log levels, privacy, local collection and each retained outcome after any rescheduling. |
+
+Use the [operations map](../operations/04-identity.md#where-is-the-protected-original-for-an-access-decision)
+to separate marker checks from native PAM, listener and realm evidence. Marker
+delivery cannot authorize, certify execution or satisfy a required durable receipt.
+
+For `HL-RC-RETIRE`, the broker pins either `policy.json.retirement` on an earlier
+retirement-only registry or `policy.json.audit` on the full selection at initialization.
+The [owner and authority binding](audit-receipts.md) traces the pending outbox,
+state witness, authenticated request and original receipt to `HL-RC-AUTHORITY`.
+Compare actual `etcd.memberIds`, endpoints and voter disks with `HL-RC-NODE-1`
+through `HL-RC-NODE-3`. The [offline review play](../../tier-0/ansible/playbooks/deployment/audit-receipt.yml)
+builds the API only. VM provisioning, admission and a qualified owner store remain open.
+
+### Security-sensitive operation coverage
+
+The [native inspector](../../scripts/skyview/InspectConfiguration.java) reads each
+selected item under `HL-OP-ISSUER` and `HL-OP-ACCESS`. Publication checks native
+ownership, membership and unique kinds before exporting the operation contracts.
+Use the [coverage comparison](audit-receipts.md#compare-coverage-with-the-selected-model)
+against each effective intake policy. It compares all selected rights and observations.
+For `HL-VC-PL-AUDIT-CONTINUITY` the inspector also exports voter names, count
+and quorum from `HL-RC-AUTHORITY` under `configurationAssessment.receiptAuthority`.
+The [continuity comparison](audit-receipts.md#verify-audit-continuity) joins these
+to the native withdrawal and required refusal selections, fresh owner records,
+authority rights, rejoin history and independently reviewed bypass results.
+Check actual member identities, privileges and failure domains at the site.
+
+| Model selection | Input and enforcing responsibility |
+| --- | --- |
+| `HL-OP-SSH-CLIENT` | The [issuer play](../../tier-0/ansible/roles/ssh_issuer/tasks/main.yml) projects `ssh_issuer_audit` to `policy.json.audit`. The [issuer](../../tier-0/ansible/roles/ssh_issuer/files/ssh_issuer.py) pins that profile in a new registry and checks enrollment and target serial receipts. |
+| `HL-RC-ADAPTER` | The [verifier](../../tier-0/ansible/roles/admin_approval/files/admin_approval.py) pins `policy.json.audit`, requires the upstream issuer selection and reuses the [receipt client](../../tier-0/ansible/roles/audit_receipt/files/audit_receipt.py) for its own decisions. |
+| `HL-OP-CA-GATE`, `HL-CA-GATE` | [Bundle selection](../../tier-0/ansible/roles/openxpki_bundle/tasks/receipts.yml) binds the native CSR and CRR transitions to the [receipt activity](../../tier-0/ansible/roles/openxpki/files/Receipt.pm). The [enrollment adapter](../../tier-0/ansible/roles/logging_pki/files/enroll.py) only observes a pending workflow. |
+| `HL-CA-OUTBOX`, `HL-CA-ESCROW` | [InnoDB triggers](../../tier-0/ansible/roles/openxpki/files/issuer_receipt.sql) commit the original and retain pending leaf bytes. The [installer](../../tier-0/ansible/roles/openxpki/files/install_receipt.py) checks the schema, direct grants, trigger bodies and public identity binding. |
+| `HL-CA-SERVICE` | [Issuer worker](../../tier-0/ansible/roles/openxpki/files/issuer_receipt.py) binds `openxpki_audit.profile` and the selected generation to the original. It calls the shared receipt client outside the SQL lock, then rechecks the owner and live witness inside the release transaction. [Commissioning and site evidence](../reference/openxpki.md#select-independent-issuer-receipts) remain separate. |
+| `HL-OP-REALM`, `HL-WD-REALM-OUTBOX`, `HL-PW-REALM-CLIENT` | The [controller](../../tier-0/ansible/roles/identity_withdrawal/files/keycloak_withdrawal.py) binds `authority.json.audit` to the [database policy and capture triggers](../../tier-0/ansible/roles/identity_withdrawal/files/realm_receipt.sql). Check the committed targets, actor evidence and final [worker](../../tier-0/ansible/roles/identity_withdrawal/files/realm_receipt.py) readback. |
+| `HL-OP-PAM`, `HL-PW-MAP-STATE`, `HL-PW-MAP-CLIENT` | The [role](../../shared/ansible/roles/workstation_fido2/tasks/main.yml) binds `workstation_fido2.audit` at enrollment. Verify `withdraw.approved_sha256`, retained UIDs and both PAM paths against the [active generation](../../shared/ansible/roles/workstation_fido2/files/mapping_receipt.py). The generated Shared repository receives the same receipt client from Tier 0. |
+| `HL-PW-TARGET-CLIENT`, `HL-PW-TARGET-OUTBOX` | [Shared](../../shared/ansible/roles/host_elevation/tasks/main.yml) validates `host_elevation_audit` as `audit.json`. [The target adapter](../../shared/ansible/roles/host_elevation/files/target_receipt.py) pins it during initialization of `elevation.db`. Compare its hash, receipt authority rights and current witness per host. [Loopback checks](../../tests/test_target_receipt.py) use disposable producer credentials and simulated storage. |
+| `HL-OP-PERMIT` | [Host authorization](../../shared/ansible/roles/host_elevation/files/elevation_state.py) consumes one request, commits authorization with its terminal, then checks the session and grant after the live reply. [Dispatch checks](../../tests/test_target_authorization.py) cover refusal, one use and recovery. Verify actual [PAM and sudo enforcement](../deployment/stage-05-identity/procedures/administrator-elevation.md#5-qualify-the-linux-boundary) and process results separately. |
+| `HL-OP-END`, `HL-PW-CLOSURE` | [The session verifier](../../shared/ansible/roles/host_elevation/files/terminate_session.py) binds `termination-<sid>.json` to the original admission, reservation and observed closure. [Fault checks](../../tests/test_terminate_session.py) simulate OS state. Verify [actual closure and timing](../operations/identity-withdrawal.md#end-a-target-session), independent storage and all surviving connections on site. |
+
+## Certificate profiles and rejoin checks
+
 [Reference certificate profile qualification](../../architecture/model/platform-services/trust/HomelabCertificateEnrollment.sysml)
 ties `HL-ENROLL-SELECTED-CRYPTO-PROFILE` to enrollment acceptance. Compare the effective
 issuer realm and public certificates with the [reference policy and source owners](../reference/capabilities/08-cryptography/02-algorithm-selection.md#apply-the-baseline).
@@ -74,6 +203,9 @@ procedure and the selected operating configuration owns its values.
 | `HL-UC-CERTIFICATE-ENROLLMENT`, `HL-UC-SCOPED-SECRET-ACCESS` | [Certificate authority](../reference/capabilities/08-cryptography/01-certificate-authority.md), [secret consumption](../reference/capabilities/08-cryptography/08-secrets.md), [issuer](../../tier-0/ansible/roles/openxpki/tasks/main.yml) | Configured clients, enrollment policy, scoped access and verified refusal paths remain implementation and site checks |
 | `HL-PROTECTED-LOGGING`, `HL-RECOVERY`, `HL-INDEPENDENT-HEALTH`, `HL-TELEMETRY` | [Receiver](../../tier-0/ansible/roles/syslog_ng/tasks/main.yml), [independent backup](../../tier-0/ansible/roles/logging_backup/tasks/main.yml), [health](../../tier-0/ansible/roles/infrastructure_monitoring/tasks/main.yml), [telemetry](../../tier-1/ansible/roles/observability_platform/tasks/main.yml) | Source-backed responsibilities; protected originals, approved copies, failure independence and clean-target recovery require their own acceptance |
 | `HL-HEALTH-HEARTBEAT` | [Independent monitoring](../deployment/stage-06-secrets/procedures/independent-monitoring.md), [heartbeat role](../../tier-0/ansible/roles/infrastructure_monitoring/tasks/heartbeat.yml) | Qualify the observer, notification route and acknowledgment owner for target failures and detector loss |
+| `HL-VC-TRUST-LEAF-LIFECYCLE` | [Service renewal and revocation](../operations/03-cryptography/certificate-authority.md#how-is-a-service-certificate-renewed), [producer renewal](../deployment/stage-03-logging/procedures/producer-trust.md) | Verify operation, request, certificate and peer per profile. Current publication and actual client enforcement need distinct observations. |
+| `HL-VC-PL-HANDOFF`, `HL-VC-PL-CUSTODY` | [First producer](../deployment/stage-03-logging/README.md#check-one-producer), [private handoff check](operations-evidence.md#issuer-handoff), [NAS protection](../deployment/stage-03-logging/step-7a-nas-archive.md) | Compare the first retained event with both early ranges. Separately qualify the protected copy, recovery and release authorization. No automatic replay, deletion or receipt follows from this check. |
+| `HL-VC-OBS-RESTORE-READS`, `HL-VC-OBS-RESTRICTED-COPY` | [Telemetry pipeline and reader policy](../../tier-1/ansible/roles/observability_platform/templates), [Stage 8 checks](../deployment/stage-08-observability/README.md#step-15-verify-readers-continuity-and-recovery) | Inspect every effective read target, source interval and gap, then verify the approved exporter fields and isolation of originals. Automatic catch-up exclusion and live policy enforcement remain to be demonstrated. |
 | `HL-VC-TRUST-LOGGING`, `HL-VC-OPS-INDEPENDENT-RESPONSE`, `HL-VC-OPS-WORKLOAD-VISIBILITY` | [Producer enrollment](../../tier-0/ansible/roles/logging_pki/files/enroll.py), [marker reconciliation](../../shared/scripts/log-evidence.py), [offline checker](../../scripts/skyview/check_operations.py) | Compare [private records](operations-evidence.md) per attempt. Source progress, receipt of an independent alert and a scoped query require separate evidence. Audit-required success remains open. |
 | `HL-REQ-CONTROL-AUDIT-RECEIPT` | [Logging pipeline](../reference/logging-pipeline.md#commit-and-failure-boundaries), [Vault audit configuration](../../tier-0/ansible/roles/control_applications/tasks/vault.yml) | The existing transport-release and asynchronous checkpoint path lacks a producer-visible durable receipt. Each applicable API needs a qualified terminal outcome, protected intake receipt and gate on its actual success response. The repository's local Vault audit configuration does not establish that gate. |
 | `HL-ALLOC-TELEMETRY-INGEST-SERVICES`, `HL-ALLOC-TELEMETRY-ANALYSIS-SERVICES` | [Observability design](../reference/capabilities/11-operations/03-observability.md), [Tier 1 observability role](../../tier-1/ansible/roles/observability_platform/tasks/main.yml) | The normal Services KaaS profile hosts central ingestion and analysis. The dedicated VM alternative realizes the same responsibilities when selected. Both profiles preserve tier-local collection and independent Tier 0 logging and health |
@@ -527,6 +659,8 @@ dependencies in the [workflow](../../.github/workflows/skyview-publication.yml) 
 
 ```bash
 python3 scripts/skyview/check_edge_disk_binding.py --profile all --native
+python3 scripts/skyview/check_issuer.py --native
+python3 -m unittest discover -s tests -p test_issuer_binding.py
 python3 -m unittest discover -s tests -p test_guest_iac_bindings.py
 python3 -m unittest discover -s tests -p test_cache_readback.py
 ```
@@ -537,6 +671,29 @@ initialized base deployment, use `--profile cache` or `--profile intake`, `--nat
 [saved plan and independent observations](software-intake-readback.md) with the same binding.
 Provider-resolved addresses, DHCP leases, overlays and effective site routing need their
 own evidence. A valid attachment never establishes firewall permission.
+
+### Infrastructure issuer starter
+
+The [issuer check](../../scripts/skyview/check_issuer.py) covers the public starter portion of
+`HL-VC-TRUST-ISSUER-READINESS`. It reads [Tier 0 foundation](../../tier-0/terraform/deployments/foundation/terraform.tfvars.example)
+and follows the environment and VM modules to the declaration of the Proxmox guest.
+Use `--native` for the additional selected model comparisons. The
+[issuer product](../../architecture/model/platform-services/trust/HomelabIssuerProductArchitecture.sysml)
+owns `HL-ISSUER-PRODUCT-VM` and uses the [four-host runtime](../../architecture/model/configurations/FourHostMaintenance.sysml).
+
+| Input and owner | Resolution and check |
+| --- | --- |
+| `vm_instances["ca-1"]` and [template recipe](../../tier-0/templates/proxmox.yml.example) | Compare `template_vm_id`, Debian build, full clone, enabled agent channel and fresh guest TPM. Confirm image promotion independently in the applied catalogue. |
+| `size` and [guest profiles](../../shared/config/guest-sizes.json) | Compare the profile key to `HL-ISSUER-PRODUCT-SIZE`. Resolve sockets, cores and dedicated memory without overrides. Account for the deployed guest once in the combined plan. |
+| [Network example](../../tier-0/terraform/common.tfvars.example) and [host IP map](../../tier-0/ansible/group_vars/foundation.yml.example) | Compare the network input key and VNet ID to the model. Check the static address against the selected subnet and gateway and reject an extra guest tag. Confirm actual name resolution at handoff. |
+| `storage_class`, `extra_disks`, [platform mapping](../../shared/config/platform.tfvars) and [issuer group](../../tier-0/ansible/group_vars/issuer.yml.example) | Check both explicit local disks, inherited initialization and TPM storage, the model class and example datastore. Follow `scsi1` to the required device and mount point. Verify disk identity, UUID, filesystem, bind mount and original state separately on the selected guest. |
+
+The Tier 0 operator records the [guest release before configuration](../deployment/stage-02-trust/README.md#step-4-provision-the-issuer-and-attached-storage).
+The automatic handoff for the cache and intake roots does not cover the Tier 0 foundation root.
+The check also requires the dedicated issuer and an empty connected root group in the
+[example inventory](../../tier-0/ansible/inventory/hosts.yml.example). It cannot qualify site
+overrides, placement, isolation, usable keys or recovery. The [deployment guide](../deployment/stage-02-trust/README.md)
+owns the operator checks and [acceptance evidence](../operations/03-cryptography/certificate-authority.md#acceptance-evidence).
 
 For the optional generated-repository cross-check, install Terraform and `ansible-playbook`
 and set `HOMELAB_TF_MIRROR` to an absolute filesystem mirror of the locked `hashicorp/external`
@@ -810,6 +967,24 @@ binds `runner-1` to the Tier 1 guest root and tagged Delivery edge attachment. T
 owns registration, scope and output checks. The [logging enrollment model](../../architecture/model/platform-services/trust/HomelabCertificateEnrollment.sysml)
 binds its producer path to the [Stage 3 enrollment procedure](../deployment/stage-03-logging/README.md#figure-4-logging-enrollment)
 and the [logging PKI role](../../tier-0/ansible/roles/logging_pki/tasks/main.yml).
+
+For `HL-REQ-PL-PRODUCER`, trace the [issuer selection](../deployment/stage-03-logging/README.md#step-3-select-producers)
+to the following inputs. The [producer design](../../architecture/model/security-and-privacy/trust-and-evidence/ProtectedLogProducerRealization.sysml)
+is reusable. The [issuer](../../architecture/model/platform-services/trust/HomelabIssuerProductArchitecture.sysml)
+selects the two members under `HL-ISSUER-PRODUCT-SENDER` when enrolled.
+The [receiver guest](../../architecture/model/cloud-service-management/operations/IndependentOperationsProductArchitecture.sysml)
+uses the same type under `HL-OPS-LOG-SENDER` for `log-1-os`. This path shares the receiver's
+failure domain. Its marker cannot establish delivery from the issuer's network.
+
+| Model selection | Implementation owner and check |
+| --- | --- |
+| `HL-LOG-FORWARDER-TYPE` and `HL-LOG-STREAM-COUNT` | Resolve [logging_producer_hosts](../../tier-0/ansible/group_vars/logging_producers.yml.example) against existing inventory and the [tier catalog](../../shared/ansible/roles/log_forwarder/tasks/catalog.yml). An explicit `streams` list replaces the implicit journal. Compare names and count with the selected members. The upstream active entry is `log-1` alone. |
+| `HL-LOG-INPUT-CHOICE` | [Validate each selection](../../shared/ansible/roles/log_forwarder/tasks/streams.yml) before preparation. Match journal or file input, separate state directory and peer in each [sender configuration](../../shared/ansible/roles/log_forwarder/templates/sender.conf.j2). Read the appender path from the installed issuer configuration. |
+| `HL-PL-SUBMISSION` and `HL-PL-ACCEPT` | Resolve the approved `logs` name to the chosen receiver and check the permitted network path separately. Match both TLS enrollments against the [receiver template](../../tier-0/ansible/roles/syslog_ng/templates/receiver.conf.j2), source catalog and retained originals. The peer address is the address observed at intake. |
+
+The [catalog tests](../../tests/test_tier_logging_catalog.py) and [workflow tests](../../tests/test_tier_logging_workflow.py)
+exercise starter selection, rendered inputs and refusal. The [per-stream evidence check](operations-evidence.md#producer-interruption-and-recovery)
+requires private observations. Check the full set against the same approved configuration before accepting the producer.
 
 [Proxmox HA behavior](../../architecture/model/cloud-infrastructure/shared-platform/hosting/ProxmoxHaBehavior.sysml) uses live
 enrollment, resource ownership, retry settings and protection readback as inputs. The

@@ -51,6 +51,7 @@ copies and the original package/configuration/schema binding.
 - [How is a certificate revoked and its CRL published?](#how-is-a-certificate-revoked-and-its-crl-published)
 - [Where are root and issuer CRLs served?](#where-are-root-and-issuer-crls-served)
 - [How are CA keys, packages or credentials changed?](#change-and-recovery)
+- [How do I resolve a pending issuer receipt?](#how-do-i-resolve-a-pending-issuer-receipt)
 - [What evidence is required before closing the change?](#acceptance-evidence)
 - [References](#references)
 
@@ -121,6 +122,20 @@ independent expiry alarms before calling the publication service HA.
 
 ## How is a service certificate renewed?
 
+[![Service enrollment, separate logging enrollment and client checks against the issuer CRL](../../../architecture/generated/trust/CertificateLifecycle.svg)](../../../architecture/generated/trust/CertificateLifecycle.svg)
+
+**Design view:** *Follow a service certificate from the OpenXPKI decision to the endpoint.
+The enforcing client needs both the expected peer identity and current revocation evidence.
+Logging producers use their own enrollment workflow.*
+In SkyView, open [CryptographicTrustProductArchitecture.sysml](../../../architecture/model/platform-services/trust/CryptographicTrustProductArchitecture.sysml)
+and select **Cryptographic Trust | Certificate renewal and revocation**.
+
+Use the [logging producer procedure](../../deployment/stage-03-logging/procedures/producer-trust.md)
+for a sender. For either profile, distinguish a retry of the original request from a
+renewal. Record the current serial and expiry, start a new operation for renewal and
+match the returned leaf to the approved request. Keep a pending request under its
+original identity. Only an issued, verified replacement can enter service.
+
 The supplied `tls_server` policy accepts client-held keys and approved DNS names.
 It does not provide client-auth, code-signing, subordinate-CA or automatic ACME
 issuance. Use the qualified consumer procedure for those different profiles.
@@ -170,6 +185,11 @@ issuance. Use the qualified consumer procedure for those different profiles.
 5. Install the leaf/key through the owning service's native certificate procedure;
    retain its key-encryption/unlock contract. Test verified TLS and protected audit
    events from a real client before retiring the old leaf.
+
+   Record the new serial seen by the client and the old serial's disposition. If
+   neither leaf is usable, withdraw the endpoint and invoke the service owner's
+   restoration plan within the agreed SLA. Check service return and restored
+   protection separately in the [lifecycle case](../../../architecture/model/platform-services/trust/CryptographicTrustVerificationCases.sysml).
 
 **Rollback:** retain the old certificate/key only while still valid and uncompromised.
 Use the service's native rollback if cutover fails; do not restore a revoked or
@@ -233,9 +253,64 @@ not the online issuer command. FreeIPA's CA uses its own native administration.
    as independent writers or return to older issuance/revocation state after new writes.
    A second HSM or VIP does not establish application/database/session HA.
 
+## How do I resolve a pending issuer receipt?
+
+Use this procedure for the [audited issuer](../../reference/openxpki.md#select-independent-issuer-receipts).
+Keep the original workflow ID. A new request or another signature would create a different operation.
+
+[![The issuer commits the event and withholds the leaf until confirmation](../../../architecture/generated/trust/IssuerReceipt.svg)](../../../architecture/generated/trust/IssuerReceipt.svg)
+
+*Figure: MariaDB holds a newly signed leaf outside normal certificate lookup.
+The workflow calls the separate receipt service on the same guest. That service checks
+the original record and contacts the independent authority before releasing the leaf.
+Revocation continues during an outage.*
+In SkyView, open [HomelabIssuerProductArchitecture.sysml](../../../architecture/model/platform-services/trust/HomelabIssuerProductArchitecture.sysml)
+and select **Trust | Issuer receipt and leaf release**.
+
+1. Check the original realm, CA generation, workflow, request and certificate identifier.
+   At `CHECK_RECEIPT`, keep issuing clients on that workflow. Inspect receiver health,
+   independent witness availability and the socket on `ca-1`. Never rerun NICE signing.
+2. For revocation, continue unpublishing, CRL production and distribution. Check the
+   affected serial and a relying client's rejection within the applicable SLA.
+   `CRL_ISSUANCE_PENDING` must advance to `REVOKED` before the worker can confirm it.
+   Do not wait for receipt repair before containing a compromise.
+3. From an approved local recovery session, run the following as `issuer-receipt`.
+   Prepare a private request file containing only `kind` (`issuer.issue` or
+   `issuer.revoke`), `realm`, `identifier` and `workflow` (decimal string).
+   Supply the five returned identifiers to the independent reviewer. Keep them private.
+
+   ```bash
+   python3 -B /usr/libexec/homelab-issuer/issuer_receipt.py describe < "$request"
+   ```
+
+4. Once the reviewer has supplied [current evidence](../../engineering/audit-receipts.md#select-the-broker-and-state-evidence),
+   the original workflow can retry its check. If the receipt reply was lost, use
+   `reconcile` with the same input to recover evidence. This command cannot release
+   the leaf or complete the workflow. A rejected or ambiguous request stays open.
+
+   ```bash
+   python3 -B /usr/libexec/homelab-issuer/issuer_receipt.py reconcile < "$request"
+   ```
+
+5. The receipt activity retries at five-minute intervals, up to 10 retries for issuance
+   and 300 for revocation to accommodate CRL scheduling. The CA owner must act within
+   the incident SLA even if retries remain. After exhaustion, inspect the saved state
+   and resume only the original receipt activity under custodian approval. If eligibility,
+   identity or durable state no longer matches, isolate the writer and follow
+   [original issuer recovery](issuer-recovery.md). Record return of service and
+   requalification separately.
+
 <a id="acceptance-evidence"></a>
 
 ## What evidence is required before closing the change?
+
+For [audit-required operations](../../engineering/audit-receipts.md#which-operations-use-this-decision),
+correlate the issuing workflow, CA generation, serial and terminal event with the
+independently accepted original. Require this check at the issuer on enrollment,
+renewal, direct administration and certificate retrieval. Test every approved entry
+and demonstrate refusal of alternate paths, including lookup before release. Preserve
+revocation, continue CRL publication and verify client rejection while investigating
+an outstanding receipt. Never sign a second certificate to resolve a lost reply.
 
 | Exercise | Required result |
 | --- | --- |

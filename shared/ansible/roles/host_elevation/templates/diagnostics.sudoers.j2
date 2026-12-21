@@ -1,0 +1,5 @@
+# Review on this target only. Empty command arguments are mandatory.
+{% for account in host_elevation_admins %}
+Defaults:{{ account }} env_reset, !setenv, use_pty, timestamp_timeout=0
+{{ account }} ALL=(root:root) NOPASSWD: NOSETENV: /usr/local/libexec/homelab/linux_elevation.py ""
+{% endfor %}

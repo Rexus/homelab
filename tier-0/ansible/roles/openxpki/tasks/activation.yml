@@ -1,5 +1,67 @@
 ---
 
+- name: Read the attempted and completed recovery identities before audited activation
+  ansible.builtin.stat:
+    path: "{{ openxpki_data_mount }}/{{ item }}"
+    follow: false
+    checksum_algorithm: sha256
+  loop: [restore-attempt.json, restore-verified.json]
+  register: openxpki_audit_restore
+  when: openxpki_audit is defined and openxpki_activate_runtime | bool
+
+- name: Block activation after an incomplete or mismatched recovery
+  ansible.builtin.assert:
+    that:
+      - >-
+        (not attempt.exists and not verified.exists) or
+        (attempt.isreg | default(false) and verified.isreg | default(false) and
+         attempt.checksum == verified.checksum)
+  vars:
+    attempt: "{{ openxpki_audit_restore.results[0].stat }}"
+    verified: "{{ openxpki_audit_restore.results[1].stat }}"
+  when: openxpki_audit is defined and openxpki_activate_runtime | bool
+
+- name: Check privately provisioned client material before enabling the receipt socket
+  ansible.builtin.stat:
+    path: "/etc/homelab-issuer/audit/{{ item.name }}"
+    follow: false
+    get_checksum: "{{ item.sha256 is defined }}"
+    checksum_algorithm: sha256
+  register: openxpki_client_file
+  failed_when: >-
+    not openxpki_client_file.stat.isreg | default(false) or
+    openxpki_client_file.stat.pw_name != 'issuer-receipt' or openxpki_client_file.stat.nlink != 1 or
+    openxpki_client_file.stat.mode not in ['0400', '0600'] or
+    (item.sha256 is defined and openxpki_client_file.stat.checksum != item.sha256)
+  loop:
+    - {name: authority-ca.pem, sha256: "{{ openxpki_audit.profile.authorityCAsha256 | default('') }}"}
+    - {name: qualification.pem, sha256: "{{ openxpki_audit.profile.qualificationKeySHA256 | default('') }}"}
+    - {name: client.pem}
+    - {name: client.key}
+  when: openxpki_audit is defined and openxpki_activate_runtime | bool
+
+- name: Bind the installed public generation on activation or verify the restored one
+  ansible.builtin.command:
+    argv: >-
+      {{ ['/usr/bin/python3', '-B', '/usr/libexec/homelab-issuer/install_receipt.py',
+          '--policy', '/etc/homelab-issuer/policy.json',
+          '--identity-dir', openxpki_data_mount ~ '/identity'] +
+         ([] if openxpki_audit_restore.results[0].stat.exists else ['--bind']) }}
+  register: openxpki_receipt_generation
+  changed_when: openxpki_receipt_generation.stdout == 'bound'
+  when: openxpki_audit is defined and openxpki_activate_runtime | bool
+  no_log: true
+
+- name: Follow audited issuer activation and load the socket before starting workflows
+  ansible.builtin.systemd_service:
+    name: issuer-receipt.socket
+    daemon_reload: "{{ openxpki_receipt_units.changed }}"
+    enabled: "{{ openxpki_activate_runtime | bool }}"
+    state: >-
+      {{ 'stopped' if not openxpki_activate_runtime | bool else
+         ('restarted' if openxpki_receipt_units.changed else 'started') }}
+  when: openxpki_audit is defined
+
 - name: Apply validated runtime and portal changes
   ansible.builtin.meta: flush_handlers
 

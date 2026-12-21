@@ -27,14 +27,69 @@ package ProtectedLogProducerRealization {
         item enrollment : EnrolledSourceBinding;
         port submitted : EnrolledEvidenceOutput;
     }
-    part def IssuerJournalProducer specializes AuthenticatedRawLogProducer {
-        ref part origin : HomelabIssuerProductArchitecture::IssuerGuestOperatingSystem;
-        doc /* The producer reads the selected OS journal. Application audit files have
-            their own stream enrollment. This role has no signing or approval authority. */
+    item def LocalLogRecord;
+    port def LocalRecordOutput { out item record : LocalLogRecord; }
+    port def LocalRecordInput { in item record : LocalLogRecord; }
+    abstract part def LocalLogSource {
+        port records : LocalRecordOutput;
     }
-    part def ProxmoxJournalProducer specializes AuthenticatedRawLogProducer {
+    part def PersistentJournal specializes LocalLogSource;
+    part def LogFile specializes LocalLogSource {
+        attribute absolutePath : ScalarValues::String;
+        doc /* The writer owns this path. Resolve the effective file, rotation and read
+            access before admitting its reader. The catalog cannot create an audit source. */
+    }
+    part def SenderState {
+        doc /* The sender retains its own input position and bounded disk queue under
+            log_forwarder_state/<stream>. Reconcile lost state, overflow and rotation
+            against source and receiver records before declaring continuity. */
+    }
+    abstract part def LinuxLogStream specializes AuthenticatedRawLogProducer {
+        ref part source[1..*] : LocalLogSource;
+        port collected : LocalRecordInput;
+        part cursorAndQueue : SenderState;
+        flow from source.records.record to collected.record;
+        doc /* One rsyslog service instance, client identity, input selection and state
+            directory per stream. Shared log_forwarder/templates/sender.conf.j2 uses
+            imjournal or imfile and verifies the configured peer before forwarding. */
+    }
+    part def JournalStream specializes LinuxLogStream {
+        ref part journal[1] : PersistentJournal :>> LinuxLogStream::source;
+    }
+    part def FileStream specializes LinuxLogStream {
+        ref part files[1..*] : LogFile :>> LinuxLogStream::source;
+    }
+    variation part <'HL-LOG-INPUT-CHOICE'> captureMethod[0..1] : LinuxLogStream {
+        variant part journalInput : JournalStream;
+        variant part fileInput : FileStream;
+    }
+    part def <'HL-LOG-FORWARDER-TYPE'> LinuxLogForwarder {
+        attribute streamCount : ScalarValues::Integer;
+        part stream : LinuxLogStream[streamCount] ordered;
+        assert constraint <'HL-LOG-STREAM-COUNT'> {
+            streamCount >= 1 and SequenceFunctions::size(stream) == streamCount
+        }
+        doc /* Select captureMethod independently for each stream. A host may select
+            one security journal and multiple independently named file readers.
+            logging_producer_hosts selects the host. An explicit streams list replaces
+            the implicit journal. Tier 0 must approve every stream at the receiver. */
+    }
+    part def JournalCapture {
+        part journal : PersistentJournal;
+        ref part forwarder[0..1] : LinuxLogForwarder;
+        ref part reader[0..1] : JournalStream {
+            ref part :>> journal = JournalCapture::journal;
+        }
+        assert constraint { if reader === null ? true else SequenceFunctions::includes(forwarder.stream, reader) }
+        doc /* One per Linux OS. A service uses the same local journal as its peers.
+            When selected, reader is the journal stream of that host's LinuxLogForwarder.
+            A missing enrollment retains only local evidence. Inspect the entire input
+            and the observed source before admitting a host. Never enroll by role name. */
+    }
+
+    part def ProxmoxJournalProducer specializes JournalStream {
         ref part hostPool : PlatformProductArchitecture::ProxmoxVirtualization;
-        doc /* Selected Proxmox OS/security journal or allowed added file stream. The Shared
+        doc /* Selected Proxmox OS/security journal. Use FileStream for added files. The Shared
             log_forwarder role configures native rsyslog forwarding under Tier 0's enrollment.
             This is hypervisor evidence, separate from a Talos VM and its Fluent Bit collector. */
     }
@@ -59,14 +114,16 @@ package ProtectedLogProducerRealization {
             ref part :>> NetworkDeviceProducer::equipment =
                 HomelabLogicalArchitecture::context.homelab.Hardware.'Network equipment';
         }
-        part <'HL-LOG-PRODUCER-OTHER'> 'Other approved tier producers'[0..*] : AuthenticatedRawLogProducer;
-        part <'HL-LOG-ISSUER-JOURNAL'> 'ca-1-os'[0..1] : IssuerJournalProducer subsets 'Other approved tier producers' {
-            ref part :>> origin =
-                HomelabIssuerProductArchitecture::'Infrastructure issuer reference'.'ca-1'.'Debian guest OS';
-            item :>> enrollment { attribute :>> streamName = "ca-1-os"; }
-            doc /* Optional Stage 3 producer in tier-0/ansible/group_vars/logging_producers.yml.example.
-                Inherits the approved tier submission to log-1 through the selected collection. */
-        }
+        ref part <'HL-LOG-PRODUCER-OTHER'> 'Other approved tier producers'[0..*] : AuthenticatedRawLogProducer;
+        ref part <'HL-LOG-RECEIVER-JOURNAL'> 'log-1-os' : JournalStream subsets 'Other approved tier producers' =
+            IndependentOperationsProductArchitecture::'Protected logging reference path'.'log-1'
+                .'EL10 guest OS'.'Receiver host forwarder'.'log-1-os';
+        ref part <'HL-LOG-ISSUER-JOURNAL'> 'ca-1-os'[0..1] : JournalStream subsets 'Other approved tier producers' =
+            HomelabIssuerProductArchitecture::'Infrastructure issuer reference'.'ca-1'
+                .'Debian guest OS'.'Log forwarder'.'ca-1-os';
+        ref part <'HL-LOG-ISSUER-AUDIT'> 'ca-1-audit'[0..1] : FileStream subsets 'Other approved tier producers' =
+            HomelabIssuerProductArchitecture::'Infrastructure issuer reference'.'ca-1'
+                .'Debian guest OS'.'Log forwarder'.'ca-1-audit';
         part <'HL-LOG-PRODUCER-READER'> 'Authorized security reader' : AuthorizedOriginalEvidenceReader;
         ref part <'HL-LOG-PRODUCER-INTAKE'> 'log-1 · syslog-ng TLS' : SyslogNgReceiver =
             IndependentOperationsProductArchitecture::'Protected logging reference path'.'log-1 (syslog-ng)' {
@@ -131,6 +188,8 @@ package ProtectedLogProducerRealization {
 
     part def ControlProtectedNodeCollectionReference;
     part <'HL-LOG-CONTROL-NODE-COLLECTION'> 'Control protected node collection reference' : ControlProtectedNodeCollectionReference {
+        ref part nodes[1..*] : ControlTalosLogCollection =
+            ('k8ctl-1 · Talos node collection', 'k8ctl-2 · Talos node collection', 'k8ctl-3 · Talos node collection');
         ref part controlCluster : HomelabLogicalArchitecture::KubernetesService =
             HomelabLogicalArchitecture::context.homelab.'Control KaaS';
         ref part controlNetwork : GuestNetworkSegment = PlatformNetworkArchitecture::'Platform network plan'.'Control'.'Control cluster';

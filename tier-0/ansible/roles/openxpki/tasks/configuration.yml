@@ -41,6 +41,13 @@
     creates: "{{ openxpki_release_dir }}/.extracted"
   no_log: true
 
+- name: Check the extracted bundle before configuring the issuer
+  ansible.builtin.import_tasks: receipt-marker.yml
+
+- name: Install the receipt activity before native workflow validation
+  ansible.builtin.import_tasks: receipts.yml
+  when: openxpki_audit is defined
+
 - name: Permit service traversal and reading of the non-secret logging configuration
   ansible.builtin.file:
     path: "{{ item.path }}"

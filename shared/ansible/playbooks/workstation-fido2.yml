@@ -1,0 +1,8 @@
+---
+- name: Qualify local workstation FIDO2 login and screen unlock
+  hosts: workstation_fido2_hosts
+  gather_facts: true
+  any_errors_fatal: true
+  serial: 1
+  roles:
+    - workstation_fido2

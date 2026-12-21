@@ -76,6 +76,19 @@ including preserved X509 authentication and cold-start issuer-outage acceptance.
 
 ### 10. Test identity, audit delivery and restoration
 
+Check the selected realm's user and admin event settings and the effective
+`jboss-logging` listener on the installed version. Keep admin representations
+disabled. The [Keycloak provider configuration](https://www.keycloak.org/server/all-provider-config#jboss-logging)
+lists distinct success and error levels. Verify that both reach the JSON console
+without exposing tokens, credentials or sensitive details. Avoid enabling broad
+debug logging to obtain a missing success event.
+
+Match a successful and a refused sign-in, a credential change and session logout
+to the original in the correct node's protected stream. Check placement for the
+event time, including after a pod move. Retain the private realm and workload
+evidence. The [controller withdrawal check](../../../operations/04-identity.md#where-is-the-protected-original-for-an-access-decision)
+is a different source. An absent or unsafe event leaves that path open.
+
 | Check | Evidence |
 | --- | --- |
 | Discovery | The HTTPS discovery document reports the exact selected issuer |
@@ -93,8 +106,9 @@ realm changes identity state and is not recovery.
 Exercise the complete application login during directory loss. Upstream tracks authentication errors
 when LDAP failover delays the login flow, which makes a real login part of release qualification. [5]
 
-Continue at [Stage 5, action 21](../README.md#step-21-roll-out-kubernetes-api-human-sso)
-for Kubernetes human SSO and the service-access gates before Stage 6.
+Continue with [ordinary user enrollment](../README.md#20a-enroll-the-ordinary-user-and-both-keys).
+Keep recovery independent while preparing the workstation and the browser policy.
+Then continue to [Kubernetes human SSO](../README.md#step-21-roll-out-kubernetes-api-human-sso).
 
 ## References
 

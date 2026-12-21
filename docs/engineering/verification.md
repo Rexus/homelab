@@ -49,6 +49,9 @@ One exercise can supply evidence for both. Keep the two conclusions separate.
 | --- | --- | --- |
 | [Foundation](../../architecture/model/cloud-service-management/foundation/FoundationVerificationCases.sysml) | `HL-VC-FOUNDATION` checks the preconditions for handing over to Stage 1. | `HL-VAL-FOUNDATION` asks whether the administrator can regain control without the failed execution path. |
 | [Bootstrap](../../architecture/model/cloud-service-management/bootstrap/BootstrapVerificationCases.sysml) | `HL-VC-BOOTSTRAP-ACCESS` checks the selected execution host and acquisition route. | Supply the results to `HL-VAL-FOUNDATION` for the same recovery walkthrough. |
+| [Certificate lifecycle](../../architecture/model/platform-services/trust/CryptographicTrustVerificationCases.sysml) | `HL-VC-TRUST-LEAF-LIFECYCLE` checks distinct renewal, failed cutover, expiry, revocation and observed rejection per profile. | For `HL-VAL-TRUST-LEAF-LIFECYCLE`, can the owner and operator withdraw an unsafe identity and explain when service may resume? |
+| [Protected originals](../../architecture/model/cloud-service-management/operations/ProtectedLoggingVerificationCases.sysml) | Check coverage from first use through collection. For `HL-VC-PL-PRODUCER`, compare [source and replay evidence](operations-evidence.md#producer-interruption-and-recovery) for every selected stream. Qualify custody and source release separately. | During the trust and logging handoff, can the owner identify a missing audit stream despite a healthy journal, preserve the affected interval and decide when protection has returned? |
+| [Observability](../../architecture/model/cloud-service-management/operations/ObservabilityVerificationCases.sysml) | Check query coverage per copy and restriction of Tier 0 projections separately. | For `HL-VAL-OBS-READS`, can an investigator recognize a gap and decide which conclusions the remaining history supports? |
 | [Trust and protected logging](../../architecture/model/security-and-privacy/trust-and-evidence/HomelabTrustAndEvidenceVerification.sysml) | `HL-VC-TRUST-LOGGING` checks the reviewed workflow, installed identity, authenticated source and retained original. | For `HL-VAL-TRUST-LOGGING`, can the owner account for early evidence and distinguish a pending write from an accepted one? |
 | [Operations visibility](../../architecture/model/cloud-service-management/operations/OperationsVisibilityVerificationCases.sysml) | Check [independent response and workload visibility](operations-evidence.md) separately, including refusal and recovery. | For `HL-VAL-OPS-VISIBILITY`, can the responder act without Tier 1 and can the workload owner investigate within the permitted scope? |
 | [Guest provisioning](../../architecture/model/cloud-infrastructure/shared-platform/PlatformVerificationCases.sysml) | Check [guest handoff](#platform-guest-handoff) and [disk independence](#reusable-vm-templates) separately. | `HL-VAL-PLATFORM` asks whether a service owner can use new capacity while existing services and authority boundaries survive a baseline change. |
@@ -91,6 +94,12 @@ does not restate requirement text or maintain a separate trace inventory.
 | --- | --- | --- | --- |
 | Operating independence | [System specification](../../architecture/model/HomelabSystemSpecification.sysml) | [Homelab cases](../../architecture/model/resilience/HomelabVerificationCases.sysml), including `HL-VC-TIER0-INDEPENDENCE` | Not executed; site Identity probes and loss window unresolved |
 | Human access and independent recovery | [Identity requirements](../../architecture/model/platform-services/identity/IdentityRequirements.sysml) | [`HL-VC-IDENTITY-ACCESS` and `HL-VC-IDENTITY-RECOVERY`](../../architecture/model/platform-services/identity/IdentityVerificationCases.sysml) | [Synthetic decisions](../../tests/fixtures/IdentityAccessProbe.sysml) cover permissions and withdrawal. Actual session expiry, direct and normal API access and restored federation need site evidence. |
+| Workstation and Keycloak enrollment | [Ordinary user and two independent keys](../../architecture/model/platform-services/identity/IdentityUseCases.sysml) | [`HL-VC-IDENTITY-FACTORS`](../../architecture/model/platform-services/identity/IdentityVerificationCases.sysml) | [Native decisions](../../tests/fixtures/HumanEnrollmentProbe.sysml) cover acceptance and individual refusals. [Local tests](../../tests/test_tier_workstation_fido2.py) redirect Ansible writes and exercise Linux-PAM control flags with permit and deny modules in a [private policy directory](https://man7.org/linux/man-pages/man3/pam_start.3.html). [Client tests](../../tests/test_tier_keycloak_passwordless.py) use a loopback TLS API. Confirm both real keys, denial, recovery and owner acceptance separately in [Stage 5](../deployment/stage-05-identity/README.md#20a-enroll-the-ordinary-user-and-both-keys). |
+| Workstation and SSH issuance | [`HL-REQ-IDENTITY-ISSUE`](../../architecture/model/platform-services/identity/IdentityRequirements.sysml) | [`HL-VC-IDENTITY-ISSUE`](../../architecture/model/platform-services/identity/IdentityVerificationCases.sysml) | [Model cases](../../tests/fixtures/WorkstationIssuanceProbe.sysml), [workstation fixtures](../../tests/test_tier_workstation_ssh.py), [issuer integration](../../tests/test_ssh_issuer.py) and [OpenSSH output](../../tests/test_ssh_crypto.py) check binding, timing, one-use proof and route limits. Confirm actual TPM evidence, current Keycloak claims, listener refusal, revocation and active session closure separately. |
+| Passwordless entry and privileged work | [Identity requirements](../../architecture/model/platform-services/identity/IdentityRequirements.sysml) | [`HL-VC-IDENTITY-FACTORS`, `-HOST`, `-TRANSITION`, `-CREDENTIAL-RECOVERY` and `HL-VAL-IDENTITY-HOST`](../../architecture/model/platform-services/identity/IdentityVerificationCases.sysml) | [Host predicates](../../tests/fixtures/HostAdministrationProbe.sysml), [review records](privileged-access-checks.md) and [listener tests](../development/passwordless-ssh.md) cover ordinary and paired users, direct and relayed routes, scope, command and shell refusals. Hardware, session closure, independent recovery and owner validation require separate evidence. |
+| [Administrator switch and diagnostic dispatch](../deployment/stage-05-identity/procedures/administrator-elevation.md) | [`HL-REQ-IDENTITY-HOST`](../../architecture/model/platform-services/identity/IdentityRequirements.sysml) | [`HL-VC-IDENTITY-HOST`](../../architecture/model/platform-services/identity/IdentityVerificationCases.sysml) | [Native cases](../../tests/fixtures/AdministratorElevationProbe.sysml) compare session, operation, freshness and command identities. Exercise [WebAuthn](../../tests/test_admin_webauthn.py), [one-use decisions](../../tests/test_elevation.py) and [Linux enforcement fixtures](../../tests/test_linux_elevation.py) separately. Require live evidence of enrollment, authenticated exchange, session provenance, actual UID change, exact command result, refusal and withdrawal. A root assessment grants no executable shell. |
+| [Human access withdrawal](../operations/identity-withdrawal.md) | [`HL-REQ-IDENTITY-WITHDRAWAL`](../../architecture/model/platform-services/identity/IdentityRequirements.sysml) | [`HL-VC-IDENTITY-WITHDRAWAL` and `HL-VC-IDENTITY-CREDENTIAL-RECOVERY`](../../architecture/model/platform-services/identity/IdentityVerificationCases.sysml) | Compare [native scenarios](../../tests/fixtures/IdentityWithdrawalProbe.sysml) with [case assessment](../../tests/test_identity_withdrawal.py), [federation](../../tests/test_keycloak_withdrawal.py), [administrator retirement](../../tests/test_elevation.py) and [Linux session](../../tests/test_terminate_session.py) fixtures. Include selective and complete withdrawal, missing or late evidence, unrelated access, and independent restoration deadlines. Require live inventory, actual denials, termination and recovery evidence separately. |
+| [Trust and Identity events](operations-evidence.md#trust-and-identity-event-correlation) | [`HL-REQ-TRUST-EVENTS`](../../architecture/model/platform-services/trust/CryptographicTrustRequirements.sysml) and [`HL-REQ-ID-EVENTS`](../../architecture/model/platform-services/identity/IdentityRequirements.sysml) | [`HL-VC-TRUST-EVENTS`](../../architecture/model/platform-services/trust/CryptographicTrustVerificationCases.sysml) and [`HL-VC-ID-EVENTS`](../../architecture/model/platform-services/identity/IdentityVerificationCases.sysml) | Compare [native scenarios](../../tests/fixtures/ProtectedEventProbe.sysml) with [local marker tests](../../tests/test_identity_event.py) and [protected original checks](../../tests/test_operations_evidence.py). Require coverage of expected decisions and refusals, correct scope, time, identity and content. Qualify actual sources, placement, replay, independent receipts and operator acceptance separately. |
 | Credential lifecycle, `HL-REQ-SECRET-LIFECYCLE` | [Secret boundary](../../architecture/model/platform-services/trust/HomelabSecretAccess.sysml) | `HL-VC-SECRET-LIFECYCLE` | Verify exact consumer identities, target refusal of retired material and safe restore. Removing permission to read the old value cannot establish its retirement. |
 | Serving revision, `HL-REQ-K8S-WORKLOAD-EXECUTION` | [Kubernetes requirements](../../architecture/model/platform-services/workload-execution/kubernetes/KubernetesRequirements.sysml) | [`HL-VC-LAB-CHECK-SERVING`](../../architecture/model/application-services/lab-environments/LabWorkloadProductArchitecture.sysml) | [Compare the live serving set](workload-execution.md) with the approved scope and revision. Physical placement and failure protection remain separate checks. |
 | Release authority and state, `HL-REQ-CHANGE-AUTHORITY` and `HL-REQ-CHANGE-STATE` | [System specification](../../architecture/model/HomelabSystemSpecification.sysml) | [`HL-VC-APPLICATION-HANDOFF`](../../architecture/model/platform-services/software-supply/software-delivery/DeliveryVerificationCases.sysml) | The recipe checks image syntax and waits for resources. Effective authorization, private HTTPS response and recovery require independent evidence. |
@@ -98,7 +107,7 @@ does not restate requirement text or maintain a separate trace inventory.
 | Commercial use, `HL-REQ-SOLUTION-RIGHTS` | [Selection criterion](../../architecture/model/HomelabSystemSpecification.sysml) | [HL-VC-SOLUTION-RIGHTS](../../architecture/model/resilience/HomelabVerificationCases.sysml) | Open. Review the required features, edition, dependencies, use limits and terms for each selected version. Recheck on substitution or growth. |
 | Tier recovery | [Recovery requirements](../../architecture/model/resilience/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml), `HL-VC-TIER0-RECOVERY` and `HL-VC-TIER1-RECOVERY` | Not executed; commissioned subjects, independent inputs and accepted recovery procedures remain unqualified |
 | Control write durability, `HL-REQ-CONTROL-WRITES` | [Recovery requirements](../../architecture/model/resilience/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml), `HL-VC-CONTROL-WRITES` | Not executed; complete dataset/success-boundary coverage, durable flushes and safe promotion/fencing remain unqualified |
-| Independent receipt for audit-required Control writes, `HL-REQ-CONTROL-AUDIT-RECEIPT` | [Recovery requirements](../../architecture/model/resilience/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml), `HL-VC-CONTROL-AUDIT-RECEIPT` | Planned; observe the durable state, corresponding independent logging receipt and subsequent client success across host loss, retries and recovery |
+| Independent receipt for audit-required Control writes, `HL-REQ-CONTROL-AUDIT-RECEIPT` | [Recovery requirements](../../architecture/model/resilience/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml), `HL-VC-CONTROL-AUDIT-RECEIPT` | [Administrator retirement reference](audit-receipts.md) with offline checks. Observe durable owner state, independent receipt and subsequent client success across actual loss, retries and recovery. |
 | Cluster authority, `HL-REQ-K8S-AUTHORITY` | [Kubernetes requirements](../../architecture/model/platform-services/workload-execution/kubernetes/KubernetesRequirements.sysml) | [Lab, Services and Control](../../architecture/model/platform-services/workload-execution/kubernetes/KubernetesVerificationCases.sysml) | [Isolated plan and observation cases](../../tests/test_control_plan.py) check each role's [topology and bootstrap target](implementation-binding.md#verify-the-selected-control-kaas-topology). Credentials, state isolation, API access and recovery need separate site checks. |
 | KaaS host loss, `HL-REQ-KAAS-HOST-LOSS` | [Recovery requirements](../../architecture/model/resilience/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml), `HL-VC-KAAS-HOST-LOSS` | Not executed; placement, endpoints, surviving capacity and numeric timing acceptance remain open |
 | Control/Lab independence, `HL-REQ-CONTROL-LAB-INDEPENDENCE` | [Recovery requirements](../../architecture/model/resilience/HomelabRecoveryRequirements.sysml) | [Recovery cases](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml), `HL-VC-CONTROL-LAB-LOSS` | Not executed; commissioned Control probes and independent startup/recovery inputs remain unqualified |
@@ -571,6 +580,83 @@ adding executable bindings or reporting coverage.
 
 ### Control audit receipt predicate
 
+For [`HL-VC-PL-AUDIT-CONTINUITY`](../../architecture/model/cloud-service-management/operations/ProtectedLoggingVerificationCases.sysml)
+review the [native cases](../../tests/fixtures/AuditContinuityProbe.sysml) for the
+selected three voters, a five-voter alternative and invalid boundaries.
+Run the four joined suites in the [publication workflow](../../.github/workflows/skyview-publication.yml)
+with the pinned issuer schema, disposable MariaDB and PostgreSQL tools and an
+unprivileged Linux account. All four must run without skips.
+
+| Exercise | Evidence and limits |
+| --- | --- |
+| [Authority matrix](../../tests/test_receipt_authority_matrix.py) | All twelve selected kinds across six client identities, every individual voter loss, lost replies, minority refusal, rejoin, indexes and conflicts. The real client and Go handler use mTLS with three simulated storage endpoints sharing one backing store. |
+| [Access chain](../../tests/test_access_receipt_chain.py) | Enrollment, direct and paired issuance, approval, target decisions and overlapping withdrawals use temporary registries. Verify PAM, sudo, process and session effects separately on the enrolled target. |
+| [Issuer and withdrawal chain](../../tests/test_owner_receipt_chain.py) | Original issuer and realm database transactions and workstation mapping changes share one receiver. The workflow, administration API, users and witnesses are fixtures. |
+| [Offline comparison](../../tests/test_audit_continuity.py) | Synthetic complete and conflicting reports exercise the [review contract](audit-receipts.md#verify-audit-continuity). The records demonstrate input checks only. |
+
+Review current observations from each real entry point, including alternate
+writers and release channels. The isolated suites leave physical quorum,
+durability, privilege boundaries and observed restoration times open. Record
+the operator's decision about recognizing and closing the incident separately.
+
+For `HL-VC-ID-TARGET-RECEIPTS`, the [20 native cases](../../tests/fixtures/TargetReceiptProbe.sysml)
+use the selected target operations. Require one live release for a switch or
+permitted command. Reject the root route, an exchanged operation, stale inputs,
+missing proof and release on replay. Confirm closure only with the original
+committed observation, exact frozen scope, absence and live receipt.
+
+Run [authorization](../../tests/test_target_authorization.py),
+[termination](../../tests/test_terminate_session.py) and [target interoperability](../../tests/test_target_receipt.py)
+with the Linux adapter and existing receipt suites. Exercise a failed owner
+commit, concurrent consumption, withdrawal during witness review, a lost reply,
+minority storage and a later check of the same original. The loopback handler
+uses test certificates and simulated storage peers. OS identities, dispatch
+and logind observations are simulated. Require separate site evidence of the
+actual login, effective policy, original store survival, live command result,
+absence of remaining access and SLA timing. Record operator acceptance separately.
+
+For `HL-VC-ID-WITHDRAW-RECEIPTS`, exercise the [withdrawal predicate](../../tests/fixtures/WithdrawalReceiptProbe.sysml)
+with the selected realm and workstation, missing or mismatched effects and
+pending recovery. Run the [database](../../tests/test_realm_receipt_database.py)
+and [realm worker](../../tests/test_realm_receipt.py) as an unprivileged user
+with PostgreSQL 16 `initdb`, `pg_ctl`, `psql` and psycopg 3. These tests use
+private sockets, selected table projections and a simulated Admin API.
+The [workstation exercises](../../tests/test_workstation_receipt.py) use
+disposable mapping generations. Check both producers against the
+[receipt API](../../tests/test_audit_receipt.py) as well. A skipped case
+leaves its scope open. On the selected site verify the real administrator
+events, session persistence, both PAM services, independent storage and
+witness, denied alternate routes, loss and restoration before admission.
+Review successful containment, spared access and timely recovery with the
+Identity owner separately from each receipt result.
+
+For `HL-VC-TRUST-RECEIPTS`, the [issuer probe](../../tests/fixtures/IssuerReceiptProbe.sysml)
+uses the native issue and revoke selections, tests both normal and pending
+outcomes and checks changed generation, serial, workflow and leaf. Review the
+[workflow](../../tests/test_openxpki_workflow_receipt.py),
+[installer](../../tests/test_openxpki_receipt_install.py),
+[permissions and socket](../../tests/test_issuer_receipt.py) and
+[database exercises](../../tests/test_openxpki_receipt_database.py) together.
+Use unprivileged Linux with an isolated MariaDB 10.11 installation, PyMySQL,
+the pinned configuration checkout, Perl and the controller dependencies.
+Database tests create private socket-only instances. Use `mariadb-dump` to
+exercise the same single-transaction, hex-blob export options as the backup role.
+After import on a second empty installation, compare the original operation and
+event identifiers, confirm that the leaf remains withheld and refuse a missing
+generation. The permission test uses disposable logins with the installed SQL
+grants. Verify OS peer authentication on the commissioned guest. A skipped fixture leaves
+its scope open. Use the actual Debian packages and independent receiver to
+qualify the five entry paths, denied alternatives, direct reads, CRL completion,
+restart, host loss, backup and recovery. Obtain operator acceptance separately.
+
+For `HL-VC-PL-SENSITIVE`, review the [operation fixture](../../tests/fixtures/SensitiveOperationProbe.sysml)
+and [coverage checker tests](../../tests/test_sensitive_operations.py). Inspect
+`sensitiveOperationAssessment` for the selected two issuer and ten Identity kinds,
+alternative route order, missing owner and route, bypass, mismatched terminal
+decision, pending denial and evidence-only recovery. Require [current owner evidence](audit-receipts.md)
+at each route separately. `HL-VC-TRUST-RECEIPTS` and `HL-VC-ID-RECEIPTS` retain
+the site and stakeholder exercises.
+
 The [synthetic SysML probe](../../tests/fixtures/ControlAuditReceiptProbe.sysml) calls
 `HL-CONTROL-AUDIT-SUCCESS-GATE`. It accepts a matching receipt and checks refusal when the
 receipt, authority or durable service state is missing, or when the operation, terminal event,
@@ -580,6 +666,14 @@ records the result and fixture digest in the generated manifest.
 `HL-VC-CONTROL-AUDIT-RECEIPT` still owns the planned observations of the service's durable
 commit, independent receiver authentication, durable receipt issuance, lost replies and
 client-visible acknowledgment during host loss and recovery.
+
+For `HL-VC-PL-RECEIPT`, the [independent receipt probe](../../tests/fixtures/IndependentReceiptProbe.sysml)
+checks the three selected members and their host bindings, a five-voter alternative on
+six hosts and refusals including colocated voters and a two-voter group. Check
+`independentReceiptAssessment` in the publication manifest. These 31 cases also cover
+quorum, conflicting or missing evidence and retry. The [broker exercise](../../tests/test_audit_receipt.py)
+uses synthetic state evidence and simulated store peers over loopback. Apply the
+[site and operator criteria](audit-receipts.md#acceptance-and-recovery) separately.
 
 ### Trust authorization and custody
 
@@ -591,6 +685,42 @@ unlock findings plus refusal of mismatched machine/TPM identities, missing enrol
 signatures, and recovery without independent access. These cases are run by the publication gate.
 Actual acceptance still requires the installed-disk cold boot, observed firmware enforcement and
 selected volume behavior, and an isolated restore of the original compatible recovery set.
+
+For `HL-VC-TRUST-ISSUER-READINESS`, start with the
+[issuer starter comparison](implementation-binding.md#infrastructure-issuer-starter).
+Publication checks direct native ownership of the guest, its devices, OS, services and
+mounts against the [placement view](../../architecture/generated/trust/HomelabIssuerProductArchitecture.svg).
+The [native fixture](../../tests/fixtures/InfrastructureTrustChainProbe.sysml) also exercises
+seven activation scenarios. Two different examples with matching public key fingerprints qualify.
+An empty identity, a different key, unavailable offline custody, dependent startup or
+missing retained records must each prevent release. These inputs exercise the scalar
+predicate only. The [activation review](../../architecture/model/platform-services/trust/CryptographicTrustFunctionalArchitecture.sysml)
+additionally requires a current finding for the same authority, provider and accepted
+infrastructure return. Test absent or substituted objects during qualification.
+
+Use the [readiness and recovery matrix](../reference/capabilities/08-cryptography/01-certificate-authority.md#issuer-readiness-and-recovery)
+to plan the authorized trials. For `HL-VC-TRUST-ISSUER-RETURN`, record the outage start,
+responsible owner, SLA deadlines, original history and key continuity, exclusion of the
+former writer and separate times for service return and requalification. Record
+`HL-VAL-TRUST-ISSUER-HANDOFF` as an owner decision in the
+[same native package](../../architecture/model/platform-services/trust/CryptographicTrustVerificationCases.sysml).
+The pinned SkyView presentation renderer omits generic cases from the saved technical view.
+Keep the validation decision in the native case and the reader's matrix.
+
+The same native fixture exercises 14 leaf decisions. It admits a matching first
+issue and a distinct renewal and refuses an incomplete outcome, a mismatch or reuse
+of an operation or leaf. It checks continued use against validity, revocation and
+suspected compromise. For revocation, require the exact serial, issuer verification,
+freshness and observed rejection. Confirm the cause with an otherwise valid target
+and a working unrevoked control in the planned client trial. The synthetic answers
+cannot establish client behavior.
+
+For the [first issuer handoff](operations-evidence.md#issuer-handoff), the
+[logging fixture](../../tests/fixtures/TrustLoggingProbe.sysml) evaluates coverage
+and permission to release early records separately. The [visibility fixture](../../tests/fixtures/OperationsVisibilityProbe.sysml)
+tests exact and wider coverage, short or gapped intervals, refusal and projection
+scope. Neither fixture reads a site log or configures a live route. Compare the
+latest private observations with each declared scope and keep untested scopes open.
 
 For `HL-VC-INFRASTRUCTURE-TRUST-CHAIN`, use the
 [infrastructure trust-chain model](../../architecture/model/platform-services/trust/HomelabInfrastructureTrustChain.sysml)

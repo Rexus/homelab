@@ -10,6 +10,7 @@ the [CA design](capabilities/08-cryptography/01-certificate-authority.md) owns t
 - [Preparation and portal TLS](#preparation-and-portal-tls)
 - [Storage](#storage)
 - [Production configuration bundle](#production-configuration-bundle)
+- [Select independent issuer receipts](#select-independent-issuer-receipts)
 - [Reconciliation and activation](#reconciliation-and-activation)
 - [References](#references)
 
@@ -171,6 +172,64 @@ from inventory or downloaded from a moving upstream branch during deployment.
 The software builder additionally includes secret `cli.pem` at archive root.
 It is copied to protected signing storage only when managed CLI is explicitly enabled.
 Treat it as a privileged custody credential, not a leaf or portal account.
+
+## Select independent issuer receipts
+
+Select this profile for a **new audited realm**. Use both the reviewed workflow
+bundle and the matching database extension. Leave the issuer inactive until the
+independent authority can accept the first transaction using separately retained
+trust material. A separate local policy without this selection cannot satisfy
+`HL-REQ-TRUST-RECEIPTS`. An existing issuer needs an authorized migration with
+history preservation, a fenced writer and a verified recovery point.
+
+| Input | Selection |
+| --- | --- |
+| Private bundle policy | Set `openxpki_bundle_audit_required: true` before building. Use upstream configuration [0aa2db0](https://github.com/openxpki/openxpki-config/tree/0aa2db093e6f0573dd296c69c98c0e61d03bdf48) with both supplied MariaDB schemas and the Local backend. The bundle carries a `receipt-required` marker. |
+| Private issuer configuration | Supply `openxpki_audit.profile` with the [shared client fields](../engineering/audit-receipts.md#select-the-broker-and-state-evidence). Use a distinct protected store, the independent receiver scope and the reviewed `ca-1` producer identity. Pin the matched 3.34.0 backend package. The realm comes from `openxpki_realm`. |
+| Receiver policy | Authorize exactly `issuer.issue` with decision `issued` and `issuer.revoke` with decision `revoked` for the issuer's authenticated certificate. Check all replicas. Keep client keys and reviewer custody separate. |
+| Client material | After inactive installation, provision `authority-ca.pem`, `qualification.pem`, `client.pem` and `client.key` privately in `/etc/homelab-issuer/audit/` owned by `issuer-receipt`. Use regular single-link files with mode 0400 or 0600. Keep the independent reviewer's signing key off this host. |
+
+During inactive installation, MariaDB accepts no certificate imports. On first
+authorized activation the helper binds the installed public root and issuer in the
+empty registry. It derives native lookup identifiers using the pinned
+[OpenXPKI parser convention](https://github.com/openxpki/openxpki/blob/5c0389789c6275095aec7d6db2dbd85cd5869405/core/server/OpenXPKI/Role/CertAndReqParser.pm#L365-L381).
+The import guard checks separate SHA-256 pins over each public certificate in
+OpenXPKI's normalized PEM form. It reserves both identifiers even for leaf requests.
+Verify the approved chain, SHA-256 fingerprints and signing identity independently.
+The existing generation must match on reactivation and after restore.
+
+The [native approval workflows](../../tier-0/ansible/roles/openxpki_bundle/tasks/receipts.yml)
+keep separate requester and approver roles. Submit renewals as new approved requests.
+The audited profile closes auxiliary enrollment, bulk and entity revocation. A
+custodian must use the same guarded workflows. Only permanent revocation is
+selected. Hold, reinstatement, alternate writers and additional CA generations
+need separate design and verification before admission.
+
+The [issuer database extension](../../tier-0/ansible/roles/openxpki/files/issuer_receipt.sql)
+uses [transactional triggers](https://mariadb.com/docs/server/server-usage/triggers-events/triggers/trigger-overview)
+on the [pinned backend schema](https://github.com/openxpki/openxpki-config/blob/0aa2db093e6f0573dd296c69c98c0e61d03bdf48/contrib/sql/mariadb-backend-schema.sql).
+Keep the native application, session account, socket worker, independent reviewer
+and database administrator separate. The application cannot select held bytes or
+edit the outbox. The worker has narrowly scoped write access to confirm the
+original and release its exact bytes. Review every other principal with database,
+signer, administrative API, backup or workflow access before qualifying the site.
+
+Provide a read-only independent observer for the original workflow and
+`homelab_outbox`. The [worker](../../tier-0/ansible/roles/openxpki/files/issuer_receipt.py)
+derives the canonical event from the frozen owner record, workflow and final
+status. Use its private `describe` response for correlation. Require a current
+[independent witness](../engineering/audit-receipts.md#select-the-broker-and-state-evidence)
+before live release. Keep the selected witness wait and network response within
+the 24-second worker budget and the 30-second workflow exchange. A missing proof,
+late response or changed original keeps the gate pending. Leaf release also requires
+the original workflow to be running in `CHECK_RECEIPT` before its reap deadline.
+The worker locks and rechecks that workflow after the remote exchange.
+
+Before admitting service, exercise [issuer receipt recovery](../operations/03-cryptography/certificate-authority.md#how-do-i-resolve-a-pending-issuer-receipt)
+and [compare all routes](../engineering/audit-receipts.md#compare-coverage-with-the-selected-model).
+Verify the portal, CLI, direct API, publication directory and every enabled
+integration against the same held leaf. Record actual storage durability,
+restoration and independent reviewer evidence separately.
 
 ## Reconciliation and activation
 

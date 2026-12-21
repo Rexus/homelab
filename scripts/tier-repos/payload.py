@@ -43,11 +43,32 @@ TIER_TREES = {
 }
 OWNED_TREES = {"bootstrap", "clusters", "environments", "workloads", "ci", "pipelines"}
 
+# These roles can have private inputs, database exports or local builds beside
+# their sources. Select files by name without admitting SQL or Go across the kit.
+RECEIPT_CLIENT = Path("ansible/roles/audit_receipt/files/audit_receipt.py")
+RECEIPT_FILES = {
+    "tier-0": {
+        "audit_receipt": ("authority/go.mod", "authority/main.go", "authority/etcd.go"),
+        "identity_withdrawal": ("keycloak_withdrawal.py", "realm_receipt.py", "realm_receipt.sql"),
+        "openxpki": ("Receipt.pm", "issuer_receipt.sql", "issuer_receipt.py", "install_receipt.py",
+                     "pkcs11-migration-bundle.py"),
+    },
+    "shared": {
+        "workstation_fido2": ("withdraw_mapping.py", "mapping_receipt.py"),
+        "host_elevation": ("elevation_commands.py", "elevation_state.py", "linux_elevation.py",
+                           "terminate_session.py", "target_receipt.py"),
+    },
+}
 
-def read_file(path):
+
+def checked_source(path):
     if path.is_symlink() or any(parent.is_symlink() for parent in path.parents):
         raise ValueError(f"Source must be a regular kit file: {path}")
-    return path.read_text(encoding="utf-8")
+    return path
+
+
+def read_file(path):
+    return checked_source(path).read_text(encoding="utf-8")
 
 
 def tier_setups(upstream, tier):
@@ -146,9 +167,16 @@ def copy_payload(writer, upstream, name, prefix):
                      source=path, automation=automation)
 
     trees = SHARED_TREES if name == "shared" else TIER_TREES
+    receipt_files = RECEIPT_FILES.get(name, {})
+    explicit_only = {root / "ansible/roles" / role / "files" for role in receipt_files}
+    if name == "shared":
+        # A local shadow role must never become another source for the client.
+        explicit_only.add(root / "ansible/roles/audit_receipt")
     for directory, patterns in trees.items():
         for path in sorted((root / directory).rglob("*")):
             relative = path.relative_to(root / directory)
+            if explicit_only.intersection(path.parents):
+                continue
             if any(part.startswith(".") or part == "tests" for part in relative.parts[:-1]):
                 continue
             if path.name.startswith(".") and path.name not in (".gitkeep", ".terraform.lock.hcl"):
@@ -158,6 +186,13 @@ def copy_payload(writer, upstream, name, prefix):
             if path.name == "override.tf" or path.name.endswith("_override.tf"):
                 continue
             copy(path)
+    if name in ("shared", "tier-0"):
+        # Both consumers use the same bytes. Only Tier 0 owns the authority.
+        source = checked_source(upstream / "tier-0" / RECEIPT_CLIENT)
+        writer.write(RECEIPT_CLIENT.as_posix(), source.read_bytes(), source=source, automation=True)
+    for role, files in receipt_files.items():
+        for source in files:
+            copy(root / "ansible/roles" / role / "files" / source)
     for relative in (("ansible/requirements.yml",) if name == "shared"
                      else (".deployment-setups", "env.local.example")):
         copy(root / relative)
@@ -174,7 +209,7 @@ def report_legacy_shared(writer, upstream):
             for path in (root / tree).rglob("*"):
                 if path.is_file():
                     relative = path.relative_to(root).as_posix()
-                    if not (upstream / "shared" / relative).exists():
+                    if relative != RECEIPT_CLIENT.as_posix() and not (upstream / "shared" / relative).exists():
                         candidates.add(relative)
     retained = sorted(path for path in candidates if (writer.root / path).exists())
     if retained:

@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1650 670" role="img" aria-labelledby="title" data-view-id="certificate-lifecycle">
+<title id="title">Cryptographic Trust | Certificate renewal and revocation</title>
+<metadata>renderer=skyview-svg-12; source-sha256=389eebf0762589bc8e68c8921e6e67222a72b40fcc16a19876f90b66c3ad1891; view-sha256=9e12e7ac597338639d82626a5b8b44c97b4e761d7ae5d65b2ddca6e2199954ab</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1650" height="670" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-model="HL-CERT-APP" data-parent=""><title>CryptographicTrustProductArchitecture::Certificate lifecycle::Service endpoint</title>
+<g transform="translate(45 90)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 225 82" width="225" height="82"><title>CryptographicTrustProductArchitecture::Certificate lifecycle::Service endpoint</title><rect class="diagram-card-outline" x=".75" y=".75" width="223.5" height="80.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Service endpoint</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: Parts::Part</text></svg></g></g>
+<g data-model="HL-CERT-LEAF" data-parent=""><title>CryptographicTrustProductArchitecture::Certificate lifecycle::Issued leaf and chain</title>
+<g transform="translate(432 90)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 82" width="260" height="82"><title>CryptographicTrustProductArchitecture::Certificate lifecycle::Issued leaf and chain</title><rect class="diagram-card-outline" x=".75" y=".75" width="258.5" height="80.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Issued leaf and chain</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: IssuedCertificate[0..1]</text></svg></g></g>
+<g data-model="HL-CERT-RESULT" data-parent=""><title>CryptographicTrustProductArchitecture::Certificate lifecycle::Enrollment outcome</title>
+<g transform="translate(841 90)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 82" width="288" height="82"><title>CryptographicTrustProductArchitecture::Certificate lifecycle::Enrollment outcome</title><rect class="diagram-card-outline" x=".75" y=".75" width="286.5" height="80.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Enrollment outcome</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: CertificateEnrollmentOutcome</text></svg></g></g>
+<g data-model="HL-CERT-ISSUER" data-parent=""><title>CryptographicTrustProductArchitecture::Certificate lifecycle::OpenXPKI</title>
+<g transform="translate(1325 90)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 82" width="250" height="82"><title>CryptographicTrustProductArchitecture::Certificate lifecycle::OpenXPKI</title><rect class="diagram-card-outline" x=".75" y=".75" width="248.5" height="80.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">OpenXPKI</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: OpenXPKIIssuer</text></svg></g></g>
+<g data-model="HL-CERT-LOG" data-parent=""><title>CryptographicTrustProductArchitecture::Certificate lifecycle::Logging producer</title>
+<g transform="translate(1325 322)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 82" width="250" height="82"><title>CryptographicTrustProductArchitecture::Certificate lifecycle::Logging producer</title><rect class="diagram-card-outline" x=".75" y=".75" width="248.5" height="80.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Logging producer</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: Parts::Part</text></svg></g></g>
+<g data-model="HL-CERT-CLIENT" data-parent=""><title>CryptographicTrustProductArchitecture::Certificate lifecycle::Enforcing client</title>
+<g transform="translate(45 322)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 225 82" width="225" height="82"><title>CryptographicTrustProductArchitecture::Certificate lifecycle::Enforcing client</title><rect class="diagram-card-outline" x=".75" y=".75" width="223.5" height="80.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Enforcing client</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ExternalClients</text></svg></g></g>
+<g data-model="HL-CERT-WEB" data-parent=""><title>CryptographicTrustProductArchitecture::Certificate lifecycle::Public distribution</title>
+<g transform="translate(432 322)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 82" width="260" height="82"><title>CryptographicTrustProductArchitecture::Certificate lifecycle::Public distribution</title><rect class="diagram-card-outline" x=".75" y=".75" width="258.5" height="80.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Public distribution</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: IssuerPublicWebEndpoint</text></svg></g></g>
+<g data-model="HL-CERT-CRL" data-parent=""><title>CryptographicTrustProductArchitecture::Certificate lifecycle::Signed issuer CRL</title>
+<g transform="translate(841 322)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 325 82" width="325" height="82"><title>CryptographicTrustProductArchitecture::Certificate lifecycle::Signed issuer CRL</title><rect class="diagram-card-outline" x=".75" y=".75" width="323.5" height="80.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Signed issuer CRL</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SignedCertificateRevocationList[0..*]</text></svg></g></g>
+<g data-model="HL-CERT-STATUS" data-parent=""><title>CryptographicTrustProductArchitecture::Certificate lifecycle::Revocation evidence</title>
+<g transform="translate(432 528)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 82" width="260" height="82"><title>CryptographicTrustProductArchitecture::Certificate lifecycle::Revocation evidence</title><rect class="diagram-card-outline" x=".75" y=".75" width="258.5" height="80.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Revocation evidence</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: RevocationFinding[0..1]</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CERT-APP-LEAF" data-kind="dependency" data-from="HL-CERT-APP" data-to="HL-CERT-LEAF"><title>CryptographicTrustProductArchitecture::Certificate lifecycle::Install or renew</title><polyline class="relationship-line" points="270,131 432,131 "/>
+<path class="relationship-label-leader" d="M351 131 L351 115"/>
+<text x="351" y="110" class="relationship-label">Install or renew</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CERT-LEAF-RESULT" data-kind="dependency" data-from="HL-CERT-LEAF" data-to="HL-CERT-RESULT"><title>CryptographicTrustProductArchitecture::Certificate lifecycle::Issued only</title><polyline class="relationship-line" points="692,131 841,131 "/>
+<path class="relationship-label-leader" d="M765 131 L765 115"/>
+<text x="765" y="110" class="relationship-label">Issued only</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CERT-RESULT-ISSUER" data-kind="dependency" data-from="HL-CERT-RESULT" data-to="HL-CERT-ISSUER"><title>CryptographicTrustProductArchitecture::Certificate lifecycle::Approved scope</title><polyline class="relationship-line" points="1129,131 1325,131 "/>
+<path class="relationship-label-leader" d="M1227 131 L1227 115"/>
+<text x="1227" y="110" class="relationship-label">Approved scope</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CERT-LOG-ISSUER" data-kind="dependency" data-from="HL-CERT-LOG" data-to="HL-CERT-ISSUER"><title>CryptographicTrustProductArchitecture::Certificate lifecycle::Separate workflow</title><polyline class="relationship-line" points="1493,322 1493,172 "/>
+<text x="1560" y="250" class="relationship-label">Separate workflow</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CERT-CLIENT-APP" data-kind="dependency" data-from="HL-CERT-CLIENT" data-to="HL-CERT-APP"><title>CryptographicTrustProductArchitecture::Certificate lifecycle::Verify peer</title><polyline class="relationship-line" points="157,322 157,172 "/>
+<path class="relationship-label-leader" d="M157 247.5 L171.5 247.5"/>
+<text x="214" y="251" class="relationship-label">Verify peer</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CERT-CLIENT-WEB" data-kind="dependency" data-from="HL-CERT-CLIENT" data-to="HL-CERT-WEB"><title>CryptographicTrustProductArchitecture::Certificate lifecycle::Read trust objects</title><polyline class="relationship-line" points="270,363 432,363 "/>
+<path class="relationship-label-leader" d="M351 363 L351 348"/>
+<text x="351" y="343" class="relationship-label">Read trust objects</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CERT-WEB-CRL" data-kind="dependency" data-from="HL-CERT-WEB" data-to="HL-CERT-CRL"><title>CryptographicTrustProductArchitecture::Certificate lifecycle::Publish</title><polyline class="relationship-line" points="692,363 841,363 "/>
+<path class="relationship-label-leader" d="M765 363 L765 348"/>
+<text x="765" y="343" class="relationship-label">Publish</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CERT-CRL-ISSUER" data-kind="dependency" data-from="HL-CERT-CRL" data-to="HL-CERT-ISSUER"><title>CryptographicTrustProductArchitecture::Certificate lifecycle::Sign issuer CRL</title><polyline class="relationship-line" points="985,322 985,250 1365,250 1365,172 "/>
+<path class="relationship-label-leader" d="M1175 250 L1175 234"/>
+<text x="1175" y="229" class="relationship-label">Sign issuer CRL</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CERT-CLIENT-STATUS" data-kind="dependency" data-from="HL-CERT-CLIENT" data-to="HL-CERT-STATUS"><title>CryptographicTrustProductArchitecture::Certificate lifecycle::Reject revoked leaf</title><polyline class="relationship-line" points="157,404 157,569 432,569 "/>
+<path class="relationship-label-leader" d="M295 569 L295 553"/>
+<text x="295" y="548" class="relationship-label">Reject revoked leaf</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CERT-STATUS-CRL" data-kind="dependency" data-from="HL-CERT-STATUS" data-to="HL-CERT-CRL"><title>CryptographicTrustProductArchitecture::Certificate lifecycle::Check exact serial</title><polyline class="relationship-line" points="692,569 985,569 985,404 "/>
+<path class="relationship-label-leader" d="M840 569 L840 553"/>
+<text x="840" y="548" class="relationship-label">Check exact serial</text></g>
+</svg>

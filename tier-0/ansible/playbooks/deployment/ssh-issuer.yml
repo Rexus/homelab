@@ -1,0 +1,20 @@
+---
+- name: Check the local issuer controller
+  ansible.builtin.import_playbook: ../control-node.yml
+  vars:
+    control_node_setup: ssh-issuer
+    control_node_require_terraform: false
+
+- name: Review one existing listener policy and prepare its isolated SSH issuer
+  hosts: localhost
+  connection: local
+  gather_facts: true
+  gather_subset: ["!all", "user"]
+  any_errors_fatal: true
+  vars:
+    ansible_python_interpreter: "{{ ansible_playbook_python }}"
+  vars_files:
+    - ../../group_vars/control_applications.yml
+  roles:
+    - human_ssh
+    - ssh_issuer

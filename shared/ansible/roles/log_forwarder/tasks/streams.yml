@@ -1,0 +1,37 @@
+---
+- name: Require a nonempty stream list per selected producer
+  ansible.builtin.assert:
+    that:
+      - log_forwarder_selected_streams | type_debug == 'list'
+      - log_forwarder_selected_streams | length > 0
+
+- name: Validate each fixed stream identity and input scope
+  ansible.builtin.assert:
+    that:
+      - stream is mapping
+      - stream.name is string and stream.name is match('^[a-z][a-z0-9_-]{0,62}\Z')
+      - stream.kind in ['security', 'application']
+      - stream.input in ['journal', 'files']
+      - stream.input != 'journal' or (stream.kind == 'security' and stream.files is not defined)
+      - stream.input != 'files' or (stream.files is defined and stream.files | type_debug == 'list' and stream.files | length > 0)
+    fail_msg: Select a security journal or a nonempty list of approved security or application files.
+  loop: "{{ log_forwarder_selected_streams }}"
+  loop_control:
+    loop_var: stream
+    label: "{{ stream.name | default('invalid stream') }}"
+
+- name: Require distinct certificate names and at most one security journal per producer
+  ansible.builtin.assert:
+    that:
+      - log_forwarder_selected_streams | map(attribute='name') | unique | length == log_forwarder_selected_streams | length
+      - log_forwarder_selected_streams | selectattr('input', 'equalto', 'journal') | length <= 1
+
+- name: Reject unsafe source-file paths before key preparation or installation
+  ansible.builtin.assert:
+    that:
+      - item.1 is string
+      - item.1 is match('^/[A-Za-z0-9_.*-]+(?:/[A-Za-z0-9_.*-]+)*\Z')
+      - "'..' not in item.1.split('/') and '.' not in item.1.split('/')"
+  loop: "{{ log_forwarder_selected_streams | subelements('files', skip_missing=true) }}"
+  loop_control:
+    label: "{{ item.0.name }}"

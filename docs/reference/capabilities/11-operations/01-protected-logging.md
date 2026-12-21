@@ -93,6 +93,12 @@ protected logging.*
 In SkyView, open [HomelabTrustAndEvidenceContracts.sysml](../../../../architecture/model/security-and-privacy/trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml)
 and select **Control | Independent audit receipt**.
 
+Review the [Trust and Identity selection](../../../operations/06-resilience/protected-logging.md#which-security-operations-need-an-independent-receipt)
+before accepting any operation. Follow [administrator registration retirement](../../../operations/06-resilience/protected-logging.md#how-is-an-audit-required-retirement-reconciled)
+from the broker's committed change to the dedicated Tier 0 voters. The
+[receipt contract](../../../engineering/audit-receipts.md) identifies which
+operations are covered and which still require an owner integration.
+
 
 Every tier submits approved security records to Tier 0. Tier 1 receives only
 approved projections; application owners read their own scope there. This is an
@@ -282,7 +288,27 @@ satisfy the same interface. A separate logging CA is an explicit independent-cus
 The issuer is needed for enrollment, renewal and fresh revocation material; it is not in the event
 transport path. An outage does not remove already retained evidence. Certificate/CRL validity,
 clock correctness and queued-record limits still bound continued authenticated intake.
-[Deployment order and authority choices](../../../deployment/stage-03-logging/README.md).
+
+Use the [collection and custody overview](../../../deployment/stage-03-logging/README.md)
+to follow the selected producer and the [handoff case](../../../../architecture/model/cloud-service-management/operations/ProtectedLoggingVerificationCases.sysml)
+to check what survives. Distinguish the first authenticated journal record from
+continuous coverage of the journal and application audit files. Keep the originals
+if either interval is unknown. The retention owner decides when a verified copy
+qualifies for release. Neither forwarding nor later search grants that authority.
+
+## Reuse a producer
+
+The producer owner selects the records that must reach intake. On a Linux guest the
+forwarder runs one sender for each approved stream. A journal-only host needs one.
+The [issuer example](../../../deployment/stage-03-logging/README.md#step-3-select-producers)
+needs two because OpenXPKI writes its own audit file. A new file reader can use the
+same sender design while keeping its own identity, position and disk queue.
+
+The receiver owner approves the stream identity and observed origin. An authorized
+reader checks the retained original. If the journal resumes while an audit file has
+rotated out of reach, keep the missing interval open and preserve the available records.
+Use the [recovery findings](../../../engineering/operations-evidence.md#producer-interruption-and-recovery)
+for each stream to distinguish restored collection from restored protection.
 
 ## References
 

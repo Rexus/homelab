@@ -62,6 +62,12 @@
 - name: Restrict auxiliary enrollment, revocation and portal actions
   ansible.builtin.import_tasks: enrollment.yml
 
+- name: Select the original-operation receipt gates after applying independent approval
+  ansible.builtin.include_tasks: receipts.yml
+  vars:
+    receipt_realm: "{{ openxpki_bundle_directory }}/bundle/config.d/realm/{{ openxpki_bundle_realm }}"
+  when: openxpki_bundle_audit_required
+
 - name: Set a daily CRL with early refresh
   ansible.builtin.copy:
     content: >-

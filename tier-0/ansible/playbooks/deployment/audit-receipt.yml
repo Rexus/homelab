@@ -1,0 +1,12 @@
+---
+# Offline review only. The controller must already have the local Go toolchain.
+- name: Review the Tier 0 receipt authority without starting any service
+  hosts: localhost
+  connection: local
+  become: false
+  gather_facts: false
+  any_errors_fatal: true
+  vars:
+    ansible_python_interpreter: "{{ ansible_playbook_python }}"
+  roles:
+    - audit_receipt

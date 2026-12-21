@@ -13,7 +13,7 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
-from selected_configurations import MODEL_ROOT, assess_selected
+from selected_configurations import MODEL_ROOT, assess_selected, native_timeout
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
@@ -52,6 +52,7 @@ INTAKE_CONFIG = HERE / "SoftwareIntakeProxyPair.views.json"
 LOCK = HERE / "toolchain.lock.json"
 PROVENANCE = ROOT / "third-party/sysmod/source.json"
 REVIEW_READER_FILES = (
+    "shared/ansible/roles/log_forwarder/tasks/streams.yml",
     "docs/engineering/engineering-plan.svg",
     "docs/engineering/connected-architecture.md",
     "docs/engineering/software-intake-readback.md",
@@ -92,6 +93,121 @@ REVIEW_READER_FILES = (
     "scripts/skyview/check_sizing.py",
     "scripts/skyview/check_foundation.py",
     "scripts/skyview/check_operations.py",
+    "scripts/skyview/check_issuer.py",
+    "scripts/skyview/check_privileged_access.py",
+    "docs/engineering/privileged-access-checks.md",
+    "docs/reference/capabilities/09-identity/02-passwordless-access.md",
+    "docs/development/passwordless-ssh.md",
+    "tests/test_privileged_access.py",
+    "tests/test_tier_human_ssh.py",
+    "shared/ansible/playbooks/render-human-ssh.yml",
+    "shared/ansible/roles/human_ssh/defaults/main.yml",
+    "shared/ansible/roles/human_ssh/tasks/main.yml",
+    "shared/ansible/roles/human_ssh/tasks/listener.yml",
+    "shared/ansible/roles/human_ssh/templates/sshd_config.j2",
+    "shared/ansible/playbooks/workstation-fido2.yml",
+    "shared/ansible/roles/workstation_fido2/tasks/main.yml",
+    "shared/ansible/roles/workstation_fido2/templates/auth.j2",
+    "shared/ansible/roles/workstation_fido2/templates/enroll.py.j2",
+    "tier-0/ansible/group_vars/identity_passwordless.yml.example",
+    "tier-0/ansible/playbooks/deployment/identity-passwordless.yml",
+    "tier-0/ansible/roles/keycloak_passwordless/defaults/main.yml",
+    "tier-0/ansible/roles/keycloak_passwordless/tasks/main.yml",
+    "tier-0/ansible/roles/keycloak_passwordless/tasks/flow.yml",
+    "tier-0/ansible/roles/keycloak_passwordless/tasks/client.yml",
+    "tier-0/ansible/roles/keycloak_passwordless/tasks/enrollment.yml",
+    "tests/test_tier_workstation_fido2.py",
+    "tests/test_tier_keycloak_passwordless.py",
+    "docs/deployment/stage-05-identity/procedures/workstation-fido2.md",
+    "docs/deployment/stage-05-identity/procedures/keycloak-passwordless.md",
+    "shared/ansible/playbooks/workstation-ssh.yml",
+    "shared/ansible/roles/workstation_ssh/tasks/main.yml",
+    "shared/ansible/roles/workstation_ssh/files/workstation-ssh-proof.py",
+    "tier-0/ansible/playbooks/deployment/ssh-issuer.yml",
+    "tier-0/ansible/group_vars/ssh_issuer.yml.example",
+    "tier-0/ansible/roles/ssh_issuer/tasks/main.yml",
+    "tier-0/ansible/roles/ssh_issuer/files/ssh_crypto.py",
+    "tier-0/ansible/roles/ssh_issuer/files/ssh_issuer.py",
+    "tests/test_tier_workstation_ssh.py",
+    "tests/test_ssh_crypto.py",
+    "tests/test_ssh_issuer.py",
+    "docs/deployment/stage-05-identity/procedures/workstation-ssh.md",
+    "docs/deployment/stage-05-identity/procedures/ssh-issuer.md",
+    "docs/deployment/stage-05-identity/procedures/administrator-elevation.md",
+    "shared/ansible/playbooks/host-elevation.yml",
+    "tier-0/ansible/playbooks/deployment/admin-approval.yml",
+    "shared/ansible/roles/host_elevation/tasks/main.yml",
+    "shared/ansible/roles/host_elevation/tasks/contracts.yml",
+    "shared/ansible/roles/host_elevation/templates/paired-su.pam.j2",
+    "shared/ansible/roles/host_elevation/templates/audit.json.j2",
+    "shared/ansible/roles/host_elevation/templates/diagnostics.sudoers.j2",
+    "shared/ansible/roles/host_elevation/files/linux_elevation.py",
+    "shared/ansible/roles/host_elevation/files/elevation_state.py",
+    "shared/ansible/roles/host_elevation/files/target_receipt.py",
+    "tests/test_target_receipt.py",
+    "tests/test_target_authorization.py",
+    "shared/ansible/roles/host_elevation/files/elevation_commands.py",
+    "tier-0/ansible/roles/admin_approval/tasks/main.yml",
+    "tier-0/ansible/roles/admin_approval/files/admin_approval.py",
+    "tier-0/ansible/roles/admin_approval/files/admin_webauthn.py",
+    "tier-0/ansible/roles/admin_approval/files/requirements.txt",
+    "tests/test_admin_webauthn.py",
+    "tests/test_linux_elevation.py",
+    "tests/test_elevation.py",
+    "shared/scripts/check_identity_withdrawal.py",
+    "tier-0/ansible/playbooks/deployment/identity-withdrawal.yml",
+    "tier-0/ansible/roles/identity_withdrawal/tasks/main.yml",
+    "tier-0/ansible/roles/identity_withdrawal/files/keycloak_withdrawal.py",
+    "tier-0/ansible/roles/identity_withdrawal/files/realm_receipt.sql",
+    "tier-0/ansible/roles/identity_withdrawal/files/realm_receipt.py",
+    "shared/ansible/roles/workstation_fido2/files/mapping_receipt.py",
+    "tests/test_workstation_receipt.py",
+    "tests/test_realm_receipt.py",
+    "tests/test_realm_receipt_database.py",
+    "shared/ansible/roles/host_elevation/files/terminate_session.py",
+    "shared/ansible/roles/workstation_fido2/files/withdraw_mapping.py",
+    "tests/test_identity_withdrawal.py",
+    "tests/test_terminate_session.py",
+    "tests/test_keycloak_withdrawal.py",
+    "tests/test_withdraw_mapping.py",
+    "docs/operations/identity-withdrawal.md",
+    "shared/ansible/playbooks/identity-event.yml",
+    "shared/ansible/roles/identity_event/files/identity_event.py",
+    "shared/ansible/roles/identity_event/tasks/main.yml",
+    "tests/test_identity_event.py",
+    "tier-0/ansible/playbooks/deployment/audit-receipt.yml",
+    "tier-0/ansible/roles/audit_receipt/tasks/main.yml",
+    "tier-0/ansible/roles/audit_receipt/files/audit_receipt.py",
+    "tier-0/ansible/roles/audit_receipt/files/authority/go.mod",
+    "tier-0/ansible/roles/audit_receipt/files/authority/main.go",
+    "tier-0/ansible/roles/audit_receipt/files/authority/etcd.go",
+    "tier-0/ansible/roles/audit_receipt/files/authority/main_test.go",
+    "tier-0/ansible/roles/audit_receipt/files/authority/etcd_test.go",
+    "tests/test_audit_receipt_role.py",
+    "tests/test_audit_receipt.py",
+    "tests/test_sensitive_operations.py",
+    "tests/test_receipt_authority_matrix.py",
+    "tests/test_access_receipt_chain.py",
+    "tests/test_owner_receipt_chain.py",
+    "tests/test_audit_continuity.py",
+    "scripts/skyview/check_audit_continuity.py",
+    "tier-0/ansible/roles/openxpki/files/Receipt.pm",
+    "tier-0/ansible/roles/openxpki/files/issuer_receipt.py",
+    "tier-0/ansible/roles/openxpki/files/issuer_receipt.sql",
+    "tier-0/ansible/roles/openxpki/files/install_receipt.py",
+    "tier-0/ansible/roles/openxpki_bundle/tasks/receipts.yml",
+    "tier-0/ansible/roles/openxpki/tasks/receipts.yml",
+    "tier-0/ansible/roles/openxpki/tasks/receipt-marker.yml",
+    "tier-0/ansible/roles/openxpki/tasks/receipt-verify.yml",
+    "tier-0/ansible/roles/openxpki/templates/issuer-receipt.socket.j2",
+    "tier-0/ansible/roles/openxpki/templates/issuer-receipt@.service.j2",
+    "tests/test_openxpki_receipt_database.py",
+    "tests/test_openxpki_workflow_receipt.py",
+    "tests/test_openxpki_receipt_install.py",
+    "tests/test_issuer_receipt.py",
+    "scripts/skyview/check_sensitive_operations.py",
+    "tests/fixtures/receipt_interop_test.go",
+    "docs/engineering/audit-receipts.md",
     "scripts/skyview/check_workload_execution.py",
     "tests/test_workload_execution.py",
     "docs/engineering/workload-execution.md",
@@ -100,6 +216,7 @@ REVIEW_READER_FILES = (
     "docs/engineering/service-continuity.md",
     "tests/test_foundation_handoff.py",
     "tests/test_operations_evidence.py",
+    "tests/test_issuer_binding.py",
     "docs/engineering/foundation-handoff.md",
     "docs/engineering/operations-evidence.md",
     "scripts/skyview/topology_comparison.py",
@@ -156,6 +273,14 @@ NAMES = {"system-context": "HomelabSystemContext.svg", "system-overall": "Homela
          "boot-integrity-key-protection": "trust/HomelabBootIntegrityAndKeyProtection.svg",
          "secret-access-and-recovery-context": "trust/ScopedSecretAccessAndRecovery.svg",
          "three-host-placement": "HomelabThreeHostPlacement.svg",
+         "cryptographic-trust-solution": "trust/CryptographicTrustSolution.svg",
+         "certificate-lifecycle": "trust/CertificateLifecycle.svg",
+         "issuer-receipt": "trust/IssuerReceipt.svg",
+         "protected-logging-solution": "trust-and-evidence/ProtectedLoggingSolution.svg",
+         "protected-logging-sensitive": "trust-and-evidence/SensitiveOperationCoverage.svg",
+         "protected-logging-producer": "trust-and-evidence/ProtectedLoggingProducer.svg",
+         "observability-solution": "trust-and-evidence/ObservabilitySolution.svg",
+         "trust-issuer-handoff": "trust/CryptographicTrustHandoff.svg",
          "infrastructure-issuer-realization": "trust/HomelabIssuerProductArchitecture.svg",
          "infrastructure-issuer-routine-public-objects": "trust/InfrastructureIssuerRoutinePublicObjects.svg",
          "original-infrastructure-issuer-recovery": "trust/OriginalIssuerRecovery.svg",
@@ -213,6 +338,16 @@ NAMES = {"system-context": "HomelabSystemContext.svg", "system-overall": "Homela
          "approved-artifact-delivery": "software-delivery/ApprovedArtifactDelivery.svg",
          "registry-publication-retrieval": "software-delivery/ArtifactRegistryAuthority.svg",
          "identity-reference-deployment": "control-services/IdentityReferenceDeployment.svg",
+         "identity-passwordless-access": "control-services/PasswordlessAccess.svg",
+         "identity-host-administration": "control-services/HostAdministration.svg",
+         "identity-human-enrollment": "control-services/HumanEnrollment.svg",
+         "identity-workstation-issuance": "control-services/WorkstationIssuance.svg",
+         "identity-administrator-elevation": "control-services/AdministratorElevation.svg",
+         "identity-withdrawal": "control-services/IdentityWithdrawal.svg",
+         "withdrawal-receipts": "control-services/WithdrawalReceipts.svg",
+         "target-receipts": "control-services/TargetReceipts.svg",
+         "identity-protected-evidence": "control-services/IdentityProtectedEvidence.svg",
+         "identity-audited-retirement": "trust-and-evidence/IndependentRetirementReceipt.svg",
          "private-kubernetes-api-endpoint": "platform/kubernetes/HomelabPrivateApiEndpoint.svg",
          "private-api-gateway-backing": "platform/kubernetes/PrivateApiGatewayBacking.svg",
          "published-service-reference": "service-access/PublicEdgeReference.svg",
@@ -325,6 +460,14 @@ VIEW_INPUTS = {"system-context": (RENDER_SOURCE, CONFIG), "system-overall": (REN
                "secret-access-and-recovery-context": (TRUST_ROOT / "HomelabSecretAccess.sysml",
                    HERE / "HomelabSecretAccess.views.json"),
                "three-host-placement": (PLACEMENT_SOURCE, PLACEMENT_CONFIG),
+               "cryptographic-trust-solution": (TRUST_ROOT / "CryptographicTrustProductArchitecture.sysml", HERE / "CryptographicTrustProductArchitecture.views.json"),
+               "certificate-lifecycle": (TRUST_ROOT / "CryptographicTrustProductArchitecture.sysml", HERE / "CryptographicTrustProductArchitecture.views.json"),
+               "issuer-receipt": (TRUST_ROOT / "HomelabIssuerProductArchitecture.sysml", HERE / "HomelabIssuerProductArchitecture.views.json"),
+               "protected-logging-solution": (OPERATIONS_ROOT / "ProtectedLoggingProductArchitecture.sysml", HERE / "ProtectedLoggingProductArchitecture.views.json"),
+               "protected-logging-sensitive": (OPERATIONS_ROOT / "ProtectedLoggingProductArchitecture.sysml", HERE / "ProtectedLoggingProductArchitecture.views.json"),
+               "protected-logging-producer": (OPERATIONS_ROOT / "ProtectedLoggingProductArchitecture.sysml", HERE / "ProtectedLoggingProductArchitecture.views.json"),
+               "observability-solution": (OPERATIONS_ROOT / "ObservabilityProductArchitecture.sysml", HERE / "ObservabilityProductArchitecture.views.json"),
+               "trust-issuer-handoff": (TRUST_ROOT / "CryptographicTrustVerificationCases.sysml", HERE / "CryptographicTrustVerificationCases.views.json"),
                "infrastructure-issuer-realization": (TRUST_ROOT / "HomelabIssuerProductArchitecture.sysml", HERE / "HomelabIssuerProductArchitecture.views.json"),
                "infrastructure-issuer-routine-public-objects": (TRUST_ROOT / "HomelabIssuerProductArchitecture.sysml", HERE / "HomelabIssuerProductArchitecture.views.json"),
                "original-infrastructure-issuer-recovery": (TRUST_ROOT / "HomelabIssuerProductArchitecture.sysml", HERE / "HomelabIssuerProductArchitecture.views.json"),
@@ -404,6 +547,26 @@ VIEW_INPUTS = {"system-context": (RENDER_SOURCE, CONFIG), "system-overall": (REN
                "registry-publication-retrieval": (DELIVERY_ROOT / "HomelabArtifactSupply.sysml",
                    HERE / "ApprovedArtifactDelivery.views.json"),
                "identity-reference-deployment": (IDENTITY_ROOT / "IdentityProductArchitecture.sysml",
+                   HERE / "IdentityProductArchitecture.views.json"),
+               "identity-passwordless-access": (IDENTITY_ROOT / "IdentityProductArchitecture.sysml",
+                   HERE / "IdentityProductArchitecture.views.json"),
+               "identity-host-administration": (IDENTITY_ROOT / "IdentityProductArchitecture.sysml",
+                   HERE / "IdentityProductArchitecture.views.json"),
+               "identity-human-enrollment": (IDENTITY_ROOT / "IdentityProductArchitecture.sysml",
+                   HERE / "IdentityProductArchitecture.views.json"),
+               "identity-workstation-issuance": (IDENTITY_ROOT / "IdentityProductArchitecture.sysml",
+                   HERE / "IdentityProductArchitecture.views.json"),
+               "identity-administrator-elevation": (IDENTITY_ROOT / "IdentityProductArchitecture.sysml",
+                   HERE / "IdentityProductArchitecture.views.json"),
+               "identity-withdrawal": (IDENTITY_ROOT / "IdentityProductArchitecture.sysml",
+                   HERE / "IdentityProductArchitecture.views.json"),
+               "withdrawal-receipts": (IDENTITY_ROOT / "IdentityProductArchitecture.sysml",
+                   HERE / "IdentityProductArchitecture.views.json"),
+               "target-receipts": (IDENTITY_ROOT / "IdentityProductArchitecture.sysml",
+                   HERE / "IdentityProductArchitecture.views.json"),
+               "identity-protected-evidence": (IDENTITY_ROOT / "IdentityProductArchitecture.sysml",
+                   HERE / "IdentityProductArchitecture.views.json"),
+               "identity-audited-retirement": (IDENTITY_ROOT / "IdentityProductArchitecture.sysml",
                    HERE / "IdentityProductArchitecture.views.json"),
                "private-kubernetes-api-endpoint": (KUBERNETES_ROOT / "HomelabPrivateApiEndpoint.sysml",
                    HERE / "HomelabPrivateApiEndpoint.views.json"),
@@ -554,6 +717,8 @@ PROJECT_SCOPED_VIEWS = {
     "platform-baseline-lifecycle", "managed-linux-template", "controlled-proxy-pair", "cache-full-clones", "cache-guest-realization", "cache-host-placement",
     "private-api-gateway-backing",
     "proxmox-direct-ceph-fabric",
+    "cryptographic-trust-solution", "trust-issuer-handoff", "infrastructure-issuer-realization",
+    "certificate-lifecycle", "issuer-receipt", "protected-logging-solution", "observability-solution",
     "infrastructure-issuer-routine-public-objects",
     "original-infrastructure-issuer-recovery",
     "delivery-kubernetes-job-image-start",
@@ -629,7 +794,19 @@ PROJECT_SCOPED_VIEWS = {
     "protected-checkpoint-recovery",
     "protected-logging-routing",
     "protected-logging-receiver",
+    "protected-logging-producer",
+    "protected-logging-sensitive",
     "identity-guest-realization",
+    "identity-passwordless-access",
+    "identity-host-administration",
+    "identity-human-enrollment",
+    "identity-workstation-issuance",
+    "identity-administrator-elevation",
+    "identity-withdrawal",
+    "withdrawal-receipts",
+    "target-receipts",
+    "identity-protected-evidence",
+    "identity-audited-retirement",
     "vault-audit-delivery-and-acceptance",
     "secret-access-and-recovery-context",
     "vault-persistence-and-placement",
@@ -726,9 +903,10 @@ def validate(binary, toolchain, lock, source_bytes):
             target = native_root / source.relative_to(MODEL_ROOT)
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
+        seconds = native_timeout(600)
         result = subprocess.run(
-            [binary, "lint", "-project-dir", str(native_root), *options, "-timeout", "10m",
-             "-report", str(report)], cwd=native_root, capture_output=True, text=True, timeout=660,
+            [binary, "lint", "-project-dir", str(native_root), *options, "-timeout", f"{seconds // 60}m",
+             "-report", str(report)], cwd=native_root, capture_output=True, text=True, timeout=seconds + 60,
         )
     (WORK / "native-validation.log").write_text(result.stdout + result.stderr, encoding="utf-8")
     if result.returncode or not report.exists():
@@ -811,9 +989,37 @@ def prepare_bundle(files):
 # Each fixture owns its scenarios and returns a bit mask. Evaluate the exact masks in
 # one model load. One bit per suite in the outer result keeps failures attributable.
 NATIVE_PROBES = {
+    "auditContinuityAssessment": (
+        "AuditContinuityProbe", 27,
+        "Required route refusals, voter loss, recovery and bypass checks. No independent site evidence.",
+    ),
+    "targetReceiptAssessment": (
+        "TargetReceiptProbe", 20,
+        "One-use target release and observed session closure. No PAM, command execution or live termination verdict.",
+    ),
+    "withdrawalReceiptAssessment": (
+        "WithdrawalReceiptProbe", 23,
+        "Realm and workstation originals, continued denial and proof. No deployed withdrawal verdict.",
+    ),
+    "issuerReceiptAssessment": (
+        "IssuerReceiptProbe", 28,
+        "Issuer commit, independent receipt, release and continuing revocation. No deployed CA verdict.",
+    ),
+    "sensitiveOperationAssessment": (
+        "SensitiveOperationProbe", 31,
+        "Trust and Identity operation selections, complete owner routes and receipt decisions. No vendor or site qualification.",
+    ),
+    "independentReceiptAssessment": (
+        "IndependentReceiptProbe", 31,
+        "Synthetic quorum, durable intake, replay, independent state evidence and response gates. Site qualification remains open.",
+    ),
+    "protectedEventAssessment": (
+        "ProtectedEventProbe", 20,
+        "Synthetic owner outcomes, event coverage and protected originals. No live journal, issuer or receiver was exercised.",
+    ),
     "trustChainAssessment": (
-        "InfrastructureTrustChainProbe", 8,
-        "Native predicate on synthetic public evidence values. Site verification remains planned.",
+        "InfrastructureTrustChainProbe", 29,
+        "Synthetic activation, public chain, replacement, expiry and revocation checks. No issuer or site was exercised.",
     ),
     "bootProtectionAssessment": (
         "BootProtectionProbe", 18,
@@ -888,16 +1094,40 @@ NATIVE_PROBES = {
         "Both execution hosts and routes, current approval, guest restore and new or retained state custody. No site verdict.",
     ),
     "trustLoggingAssessment": (
-        "TrustLoggingProbe", 16,
-        "Enrollment, renewal, classified completion and protected producer identity. No certificates issued or site evidence.",
+        "TrustLoggingProbe", 30,
+        "Enrollment, classified completion, producer identity, early evidence continuity and release decisions. No site evidence.",
+    ),
+    "logProducerAssessment": (
+        "ProtectedLogProducerProbe", 16,
+        "Selected streams, source coverage, interruption and recovery using synthetic findings. No site verdict.",
     ),
     "operationsVisibilityAssessment": (
-        "OperationsVisibilityProbe", 16,
-        "Source and detector silence, independent notification and scoped workload visibility. No site verdict.",
+        "OperationsVisibilityProbe", 26,
+        "Source and detector silence, independent notification, scoped workload visibility and observability paths. No site verdict.",
     ),
     "identityAccessAssessment": (
-        "IdentityAccessProbe", 16,
-        "Scoped human access, withdrawal and independent recovery. No site entitlement observed.",
+        "IdentityAccessProbe", 31,
+        "Scoped human access, passwordless proof, withdrawal and independent recovery. No site entitlement observed.",
+    ),
+    "hostAdministrationAssessment": (
+        "HostAdministrationProbe", 31,
+        "Entry, administrator pairing, privilege, commissioning and credential recovery predicates. No host exercised.",
+    ),
+    "administratorElevationAssessment": (
+        "AdministratorElevationProbe", 24,
+        "Paired account, one-use approval, protected session and exact diagnostic arguments. No live elevation.",
+    ),
+    "identityWithdrawalAssessment": (
+        "IdentityWithdrawalProbe", 30,
+        "Owner coverage, selective withdrawal, active session closure and separate restoration clocks. No site verdict.",
+    ),
+    "workstationIssuanceAssessment": (
+        "WorkstationIssuanceProbe", 30,
+        "Supervised workstation binding, current user and device proof, route, one-use and certificate bounds. No site evidence.",
+    ),
+    "humanEnrollmentAssessment": (
+        "HumanEnrollmentProbe", 22,
+        "Local and browser registration, primary and spare qualification, identity correlation and refusal. No real key used.",
     ),
     "secretLifecycleAssessment": (
         "SecretLifecycleProbe", 16,
@@ -945,25 +1175,33 @@ def assess_native_probes(args, standards, source_bytes):
     home = Path(args.toolchain).resolve()
     files = {path.relative_to(MODEL_ROOT).as_posix(): data.decode("utf-8") for path, data in source_bytes.items()}
     terms, assessments = [], {}
-    for index, (key, (name, cases, scope)) in enumerate(NATIVE_PROBES.items()):
+    for key, (name, cases, scope) in NATIVE_PROBES.items():
         fixture = ROOT / "tests/fixtures" / f"{name}.sysml"
         probe = normalized(fixture)
         if fixture.name in files:
             raise RuntimeError(f"Native fixture shadows a model file: {fixture.name}")
         files[fixture.name] = probe.decode("utf-8")
-        terms.append(f"(if {name}::Prove() == {(1 << cases) - 1} ? {1 << index} else 0)")
+        if not 1 <= cases <= 31:
+            raise RuntimeError(f"Native fixture {name} needs a positive case mask within 31 bits")
+        terms.append(f"{name}::Prove() == {(1 << cases) - 1}")
         assessments[key] = {"status": "passed", "fixtureSHA256": sha(probe), "casesChecked": cases, "scope": scope}
     suite = "PublicationProbes"
     if f"{suite}.sysml" in files:
         raise RuntimeError("Reserved native probe package name")
-    files[f"{suite}.sysml"] = (f"package {suite} {{ calc def Prove {{ return scenarioMask : ScalarValues::Integer = "
-                               + " + ".join(terms) + "; } }")
+    # The pinned pilot accepts signed 32-bit integer literals. Keep each fixture's
+    # exact case mask but report the first failing suite without a second bit mask.
+    result_expression = "0"
+    for ordinal, match in reversed(list(enumerate(terms, start=1))):
+        result_expression = f"(if {match} ? {result_expression} else {ordinal})"
+    files[f"{suite}.sysml"] = (f"package {suite} {{ calc def Prove {{ return firstFailure : ScalarValues::Integer = "
+                               + result_expression + "; } }")
     request = {"files": files, "calculation": {"file": f"{suite}.sysml",
                "name": f"{suite}::Prove", "arguments": []}}
     try:
         result = subprocess.run(["java", "-Xmx1g", "-Dfile.encoding=UTF-8", "-Djdk.serialFilter=!*",
                                  "-cp", str(home / "kernel.jar"), str(adapter), str(home / "sysml.library")],
-                                cwd=ROOT, input=json.dumps(request), capture_output=True, text=True, timeout=600)
+                                cwd=ROOT, input=json.dumps(request), capture_output=True, text=True,
+                                timeout=native_timeout(600))
     except subprocess.TimeoutExpired as error:
         raise RuntimeError(f"Native probes exceeded {error.timeout} seconds") from error
     report = WORK / f"{suite}.json"
@@ -976,9 +1214,11 @@ def assess_native_probes(args, standards, source_bytes):
     if (type(value) is not int or observed.get("diagnostics") or observed.get("evaluationError")
             or observed.get("filesChecked") != len(files) or sha(adapter.read_bytes()) != standards["adapterSHA256"]):
         raise RuntimeError(f"Native probe evaluation incomplete: {report}")
-    if value != (1 << len(terms)) - 1:
-        failed = [name for i, (name, _, _) in enumerate(NATIVE_PROBES.values()) if not (value & (1 << i))]
-        raise RuntimeError(f"Native probe mask {value} failed {failed}: {report}")
+    if not 0 <= value <= len(terms):
+        raise RuntimeError(f"Invalid native probe result {value}: {report}")
+    if value:
+        failed = list(NATIVE_PROBES.values())[value - 1][0]
+        raise RuntimeError(f"First failed native probe {failed}: {report}")
     return assessments
 
 
@@ -1003,7 +1243,106 @@ HOST_LINKS = {
 }
 LAB_CLUSTER = "HL-LAB-WORKLOAD-CLUSTER"
 LAB_NAMESPACE = "HL-LAB-WORKLOAD-NAMESPACE"
+ISSUER_CHILDREN = {
+    "VM": ("OS", "NIC", "CHANNEL", "INIT", "BOOT-DISK", "DATA-DISK", "VTPM", "TPM-STATE"),
+    "OS": ("QEMU-AGENT", "OPENXPKI", "DATABASE", "PUBLICATION", "MOUNT", "DB-MOUNT"),
+}
+ISSUER_PREFIX = "HL-ISSUER-PRODUCT-"
+ISSUER_RECEIPT_CHILDREN = {
+    ISSUER_PREFIX + "OS": (ISSUER_PREFIX + "OPENXPKI", ISSUER_PREFIX + "DATABASE", "HL-CA-SERVICE"),
+    ISSUER_PREFIX + "OPENXPKI": ("HL-CA-WRITER", "HL-CA-GATE"),
+    ISSUER_PREFIX + "DATABASE": ("HL-CA-OWNER", "HL-CA-OUTBOX", "HL-CA-ESCROW"),
+}
+PRODUCER_CHILDREN = {
+    ISSUER_PREFIX + "VM": ("OS",),
+    ISSUER_PREFIX + "OS": ("OPENXPKI", "JOURNAL", "SENDER"),
+    ISSUER_PREFIX + "OPENXPKI": ("AUDIT",),
+    ISSUER_PREFIX + "SENDER": ("OS-STREAM", "AUDIT-STREAM"),
+    "HL-OPS-LOG-VM": ("OS", "RECORDS-DISK"),
+    "HL-OPS-LOG-OS": ("SYSLOG-NG",),
+}
+RECEIPT_CHILDREN = {
+    "HL-PW-APPROVAL": ("RETIRE",),
+    "HL-RC-RETIRE": ("REGISTRY", "CLIENT", "RESULT"),
+    "HL-RC-REGISTRY": ("STATE", "OUTBOX"),
+    "HL-RC-CLIENT": ("TRUST",),
+    "HL-RC-AUTHORITY": ("NODE-1", "NODE-2", "NODE-3"),
+    "HL-RC-NODE-1": ("OS", "DISK"),
+    "HL-RC-OS": ("GATEWAY", "VOTER"),
+}
+ACCESS_REFERENCES = {"HL-PW-ISSUE-CAPTURE", "HL-PW-ADMIN-CAPTURE", "HL-PW-REVIEW-CAPTURE"}
+ACCESS_CHILDREN = {
+    "target-receipts": {
+        "T0": ("OS",),
+        "OS": ("SU", "SUDO", "GATE", "SESSION", "CLOSURE", "LOGIND", "TARGET-CLIENT"),
+        "SESSION": ("TARGET-OUTBOX",),
+    },
+    "withdrawal-receipts": {
+        "DESKTOP": ("PAM", "MAP-CLIENT"),
+        "PAM": ("MAP",),
+        "MAP": ("MAP-STATE",),
+        "WITHDRAW": ("REALM-CHECK", "REALM-CLIENT"),
+        "IDP": ("IDP-CLOSE",),
+    },
+    "identity-protected-evidence": {
+        "CLIENT": ("DESKTOP",),
+        "DESKTOP": ("PAM", "LOCAL-CAPTURE"),
+        "BROKER": ("ISSUE", "APPROVAL", "ISSUE-CAPTURE", "ADMIN-CAPTURE"),
+        "WITHDRAW": ("REALM-CHECK", "REVIEW-CAPTURE"),
+        "T0": ("OS",),
+        "OS": ("GATE", "LOGIND", "TARGET-CAPTURE"),
+        "IDP": ("WEB-FLOW", "IDP-CLOSE", "REALM-EVENTS"),
+    },
+    "identity-withdrawal": {
+        "CLIENT": ("DESKTOP",),
+        "DESKTOP": ("PAM",),
+        "PAM": ("MAP",),
+        "WITHDRAW": ("PLAN", "EVIDENCE"),
+        "T0": ("OS",),
+        "OS": ("LOGIND", "SESSION"),
+        "BROKER": ("ISSUE", "APPROVAL"),
+        "IDP": ("IDP-CLOSE",),
+    },
+    "identity-administrator-elevation": {
+        "T0": ("OS",),
+        "OS": ("SSHD", "SU", "SUDO", "SHELL", "GATE", "SESSION"),
+        "BROKER": ("APPROVAL", "GRANT"),
+        "KEY": ("ADMIN",),
+    },
+    "identity-workstation-issuance": {
+        "CLIENT": ("DEVICE", "DESKTOP", "TPM"),
+        "DESKTOP": ("REQUESTER", "AGENT", "SSH"),
+        "BROKER": ("ISSUE", "CERT", "GRANT"),
+        "CERT": ("SIGN",),
+        "GRANT": ("STATE",),
+    },
+    "identity-human-enrollment": {
+        "KEY": ("LOCAL", "USER"),
+        "SPARE": ("SPARE-LOCAL", "SPARE-USER"),
+        "CLIENT": ("DESKTOP",),
+        "DESKTOP": ("PAM",),
+        "PAM": ("MAP", "AUTH", "LOGIN-STACK", "UNLOCK-STACK"),
+        "IDP": ("WEB-REG", "WEB-FLOW", "WEB-CLIENT", "WEB-POLICY"),
+    },
+    "identity-passwordless-access": {
+        "KEY": ("LOCAL", "USER", "ADMIN"),
+        "CLIENT": ("DEVICE", "DESKTOP"),
+        "DESKTOP": ("PAM", "BROWSER", "SSH"),
+        "DIRECTORY": ("ACCOUNTS",),
+        "ACCOUNTS": ("UID", "ADM"),
+        "BROKER": ("CERT", "APPROVAL", "GRANT"),
+    },
+    "identity-host-administration": {
+        "T0": ("OS",),
+        "OS": ("SSHD", "SU", "SUDO", "SHELL"),
+    },
+}
 PART_OWNERS = {LAB_CLUSTER, LAB_NAMESPACE, NETWORK_PLAN, *NETWORK_ZONES, CACHE_SERVICE, CACHE_PAIR, CACHE_DEFINITION, CACHE_OS,
+               *PRODUCER_CHILDREN, *RECEIPT_CHILDREN, *ISSUER_RECEIPT_CHILDREN,
+               "HL-OP-ACCESS", "HL-OP-ISSUER",
+               "HL-IDENTITY-REFERENCE-DB",
+               *("HL-PW-" + key for group in ACCESS_CHILDREN.values() for key in group),
+               ISSUER_PREFIX + "REFERENCE", *(ISSUER_PREFIX + key for key in ISSUER_CHILDREN),
                "HL-MAINT-RUNTIMES", "HL-MAINT-SERVERS", "HL-MAINT-STORAGE",
                "HL-PROXMOX-RUNTIME-TYPE", "HL-CEPH-HOST-SERVICES-TYPE",
                CACHE_NETWORK, "HL-CACHE-EDGE-VNET",
@@ -1013,10 +1352,11 @@ PART_OWNERS = {LAB_CLUSTER, LAB_NAMESPACE, NETWORK_PLAN, *NETWORK_ZONES, CACHE_S
 
 def assess_containment(parts, views, placement):
     """Compare native composition with selected nesting before checking the rendered SVG."""
-    def require_owner(child, parent):
+    def require_owner(child, parent, *, composite=True):
         fact = parts.get(child, {})
-        if fact.get("owner") != parent or fact.get("composite") is not True:
-            raise RuntimeError(f"Expected native composite part {child} directly under {parent}, got {fact}")
+        if fact.get("owner") != parent or fact.get("composite") is not composite:
+            kind = "composite part" if composite else "part reference"
+            raise RuntimeError(f"Expected native {kind} {child} directly under {parent}, got {fact}")
 
     selected = {view["id"]: view for view in views}
 
@@ -1026,6 +1366,47 @@ def assess_containment(parts, views, placement):
             parent = parts[child]["owner"]
             if parent not in nodes or nodes.get(child) != parent:
                 raise RuntimeError(f"{name} must show {child} inside its native owner {parent}")
+
+    require_owner(ISSUER_PREFIX + "VM", ISSUER_PREFIX + "REFERENCE")
+    for owner, children in ISSUER_CHILDREN.items():
+        nested = {ISSUER_PREFIX + child for child in children}
+        for child in nested:
+            require_owner(child, ISSUER_PREFIX + owner)
+        check_view("infrastructure-issuer-realization", nested)
+
+    for owner, children in ISSUER_RECEIPT_CHILDREN.items():
+        for child in children:
+            require_owner(child, owner)
+        check_view("issuer-receipt", children)
+    require_owner("HL-CA-RECEIVER", ISSUER_PREFIX + "REFERENCE", composite=False)
+    require_owner("HL-WD-REALM-OUTBOX", "HL-IDENTITY-REFERENCE-DB")
+    check_view("withdrawal-receipts", {"HL-WD-REALM-OUTBOX"})
+    # All Identity clients must consume the same independent authority.
+    for name, clients in (("withdrawal-receipts", {"HL-PW-REALM-CLIENT", "HL-PW-MAP-CLIENT"}),
+                          ("target-receipts", {"HL-PW-TARGET-CLIENT"}),
+                          ("identity-audited-retirement", {"HL-RC-CLIENT"})):
+        if {edge["from"] for edge in selected[name]["edges"] if edge["to"] == "HL-RC-AUTHORITY"} != clients:
+            raise RuntimeError(f"{name} must use the shared receipt authority for each selected client")
+
+    for owner, children in PRODUCER_CHILDREN.items():
+        prefix = ISSUER_PREFIX if owner.startswith(ISSUER_PREFIX) else "HL-OPS-LOG-"
+        nested = {prefix + child for child in children}
+        for child in nested:
+            require_owner(child, owner)
+        check_view("protected-logging-producer", nested)
+
+    for owner, children in RECEIPT_CHILDREN.items():
+        nested = {"HL-RC-" + child for child in children}
+        for child in nested:
+            require_owner(child, owner)
+        check_view("identity-audited-retirement", nested)
+
+    for view, group in ACCESS_CHILDREN.items():
+        for owner, children in group.items():
+            nested = {"HL-PW-" + child for child in children}
+            for child in nested:
+                require_owner(child, "HL-PW-" + owner, composite=child not in ACCESS_REFERENCES)
+            check_view(view, nested)
 
     for link, children in HOST_LINKS.items():
         parent = "HL-UNDERLAY-" + link
@@ -1178,7 +1559,7 @@ def assess_containment(parts, views, placement):
                           "CloudInit%20drive", "Fresh%20vTPM%202.0", "vTPM%20state")
     return {"status": "passed", "cacheGuests": len(CACHE_GUESTS), "networkZones": len(NETWORK_ZONES),
             "networks": len(networks), "sdnZones": len(SDN_ZONES), "vnets": len(vnets),
-            "scope": "Template, guest, gateway, network, SDN, switched bonds and bridges, plus selected platform and guest view nesting"}
+            "scope": "Template, guest, gateway, network, SDN, switched bonds and bridges, issuer VM devices and OS services, log sources, senders and receiver, passwordless credentials, accounts, client, broker and target controls, plus selected platform and guest view nesting"}
 
 
 def publish(args):
@@ -1228,6 +1609,13 @@ def publish(args):
         raise RuntimeError("Saved view IDs do not match the publication registry")
     containment = assess_containment(configuration_assessment.pop("ownedParts", {}), views,
                                      configuration_assessment["placementConsistency"])
+    operations = configuration_assessment.pop("sensitiveOperations")
+    coverage = next(v for v in views if v["id"] == "protected-logging-sensitive")
+    shown = {n["element"]: n.get("parent") for n in coverage["nodes"]
+             if n.get("parent") in ("HL-OP-ACCESS", "HL-OP-ISSUER")}
+    if (shown != {key: op["owner"] for key, op in operations.items()}
+            or len({op["kind"] for op in operations.values()}) != len(operations)):
+        raise RuntimeError("Sensitive operation selection, owner or unique kind differs from the native review")
     outputs = {}
     with tempfile.TemporaryDirectory(prefix="homelab-project-render-") as temporary:
         project = Path(temporary)
@@ -1283,6 +1671,7 @@ def publish(args):
             "meaning": "Native static project validation; not standards conformance certification",
         },
         "configurationAssessment": configuration_assessment,
+        "sensitiveOperations": operations,
         "containmentAssessment": containment,
         **probe_assessments,
         "views": [{"id": v["id"], "subject": v["subject"], "output": NAMES[v["id"]],

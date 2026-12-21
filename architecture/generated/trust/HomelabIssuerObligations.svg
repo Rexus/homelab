@@ -126,8 +126,8 @@
 <g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-ISSUER-PRODUCT-SIGNING-KEY" data-kind="dependency" data-from="HL-ISSUER-PRODUCT-OPENXPKI" data-to="HL-ISSUER-PRODUCT-KEYS"><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::Uses original issuer signing identity</title><polyline class="relationship-line" points="807,384 1050,384 "/>
 <path class="relationship-label-leader" d="M970 384 L970 477"/>
 <text x="970" y="489" class="relationship-label">Uses original issuer signing identity</text></g>
-<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-ISSUER-PRODUCT-USES-DATABASE" data-kind="dependency" data-from="HL-ISSUER-PRODUCT-OPENXPKI" data-to="HL-ISSUER-PRODUCT-DATABASE"><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::Issuer workflow stores original state</title><polyline class="relationship-line" points="666,417 666,458 "/>
-<text x="673" y="440" class="relationship-label">Issuer workflow stores original state</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-ISSUER-PRODUCT-USES-DATABASE" data-kind="dependency" data-from="HL-ISSUER-PRODUCT-OPENXPKI" data-to="HL-ISSUER-PRODUCT-DATABASE"><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::Workflow history</title><polyline class="relationship-line" points="666,417 666,458 "/>
+<text x="673" y="440" class="relationship-label">Workflow history</text></g>
 <g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-ENROLL-CONTROL-SUCCESS" data-kind="dependency" data-from="HomelabCertificateEnrollment::IssuanceCompletion" data-to="HL-REQ-CONTROL-AUDIT-RECEIPT"><title>HomelabCertificateEnrollment::Applicable Control write success boundary</title><polyline class="relationship-line" points="790,807 1030,807 "/>
 <path class="relationship-label-leader" d="M910 807 L910 795"/>
 <text x="910" y="790" class="relationship-label">Applicable Control write success boundary</text></g>

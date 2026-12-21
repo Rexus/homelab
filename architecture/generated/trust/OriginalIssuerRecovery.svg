@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1760 870" role="img" aria-labelledby="title" data-view-id="original-infrastructure-issuer-recovery">
 <title id="title">Trust | Original issuer recovery</title>
-<metadata>renderer=skyview-svg-12; source-sha256=8ed8e1d3fad258effe97820f95473aeff9c8e7b3d03682031303945cddfe7234; view-sha256=4d5299f9496f75fc08fa67b38fc98626841cce97352fca200cc23a3d3647782f</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=7009c29b9615a4ff784301b95a1171fbea8357ff51829a1204f14e8665bcd7a3; view-sha256=4d5299f9496f75fc08fa67b38fc98626841cce97352fca200cc23a3d3647782f</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

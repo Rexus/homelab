@@ -7,6 +7,80 @@ permissions:
   contents: read
 
 jobs:
+  passwordless:
+    name: Test guarded CA and identity transactions offline
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Check out the proposed merge
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check out the selected OpenXPKI schemas and workflow definitions
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: openxpki/openxpki-config
+          ref: 0aa2db093e6f0573dd296c69c98c0e61d03bdf48
+          path: .tmp/openxpki-config-upstream
+          persist-credentials: false
+      - name: Prepare disposable database tools without starting a system database
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends mariadb-server-core mariadb-client
+          command -v mariadbd
+          command -v mariadb-install-db
+          command -v mariadb
+          command -v mariadb-dump
+          for tool in initdb pg_ctl psql; do
+            test -x "/usr/lib/postgresql/16/bin/$tool"
+          done
+          echo "/usr/lib/postgresql/16/bin" >> "$GITHUB_PATH"
+          perl -MJSON::PP -MIO::Socket::UNIX -e 1
+      - name: Check the independent receipt authority offline
+        working-directory: tier-0/ansible/roles/audit_receipt/files/authority
+        run: |
+          export GOTOOLCHAIN=local GOWORK=off GOPROXY=off
+          go test -race -count=1 ./...
+          go vet ./...
+      - name: Check the identity roles and their generated repositories
+        run: |
+          python3 -m venv "$RUNNER_TEMP/enrollment"
+          export PATH="$RUNNER_TEMP/enrollment/bin:$PATH" PYTHONPATH=tests
+          python -m pip install -r tier-0/ansible/runtime-requirements.txt
+          command -v ansible-playbook
+          command -v openssl
+          command -v ssh-keygen
+          command -v ssh-agent
+          test -x /usr/sbin/visudo
+          python -m pip install -r tier-0/ansible/roles/admin_approval/files/requirements.txt
+          python -m pip install 'PyMySQL>=1.1.1,<2' 'psycopg[binary]>=3.2,<4'
+          python -c "from test_realm_receipt_database import AVAILABLE; assert AVAILABLE"
+          export PKI_CONFIG_REPOSITORY="$PWD/.tmp/openxpki-config-upstream"
+          python -m pip check
+          python - <<'PY'
+          import unittest
+          names = ["test_audit_continuity", "test_receipt_authority_matrix",
+                   "test_access_receipt_chain", "test_owner_receipt_chain"]
+          suite = unittest.defaultTestLoader.loadTestsFromNames(names)
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          if not result.wasSuccessful() or result.skipped:
+              raise SystemExit("Audit continuity requires all joined exercises without skips")
+          PY
+          python -m unittest -v test_openxpki_receipt_database test_issuer_receipt \
+            test_openxpki_workflow_receipt test_openxpki_receipt_install \
+            test_tier_logging_pki.LoggingEnrollmentContract
+          python -m unittest -v test_tier_workstation_fido2 test_tier_keycloak_passwordless \
+            test_tier_workstation_ssh test_ssh_crypto test_ssh_issuer \
+            test_admin_webauthn test_linux_elevation test_elevation test_identity_event \
+            test_target_receipt test_target_authorization \
+            test_audit_receipt test_audit_receipt_role test_sensitive_operations \
+            test_identity_withdrawal test_terminate_session test_keycloak_withdrawal test_withdraw_mapping \
+            test_realm_receipt_database test_realm_receipt test_workstation_receipt \
+            test_tier_ansible_layout.AnsibleOwnership.test_passwordless_generated_ownership \
+            test_tier_ansible_layout.AnsibleOwnership.test_passwordless_payload_excludes_private_inputs \
+            test_tier_ansible_layout.AnsibleOwnership.test_passwordless_playbook_syntax \
+            test_tier_ansible_layout.AnsibleOwnership.test_generated_target_review
+
   verify:
     name: Verify SkyView publication
     runs-on: ubuntu-24.04
@@ -64,6 +138,9 @@ jobs:
           binding_python="$RUNNER_TEMP/homelab-model-binding/bin/python"
           "$binding_python" -m pip install 'python-hcl2==8.2.0' 'PyYAML==6.0.2' 'Jinja2==3.1.6'
           "$binding_python" scripts/skyview/check_edge_disk_binding.py --profile all --native
+          "$binding_python" scripts/skyview/check_issuer.py --native
+          PYTHONPATH=tests "$binding_python" -m unittest test_issuer_binding
+          PYTHONPATH=tests "$binding_python" -m unittest test_privileged_access
           PYTHONPATH=tests "$binding_python" -m unittest test_foundation_handoff test_operations_evidence test_workload_execution test_service_continuity
           PYTHONPATH=tests "$binding_python" -m unittest test_tier_platform_inputs.PlatformInputs.test_guest_disk_datastores_match_linux_and_talos_starters
           "$binding_python" -m unittest discover -s tests -p test_guest_iac_bindings.py

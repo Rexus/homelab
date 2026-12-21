@@ -240,6 +240,17 @@ package HomelabTrustAndEvidenceContracts {
         out item receipt : DurableEvidenceReceipt;
         bind receipt.record = record;
     }
+    constraint def <'HL-EVIDENCE-ELIGIBLE'> EvidenceReceiptEligible {
+        in producerAuthenticated : ScalarValues::Boolean;
+        in scopeAuthorized : ScalarValues::Boolean;
+        in contentVerified : ScalarValues::Boolean;
+        in identityNotConflicting : ScalarValues::Boolean;
+        in recordDurablyCommitted : ScalarValues::Boolean;
+        in singleHostFailureContractMet : ScalarValues::Boolean;
+        in writerAuthorityEstablished : ScalarValues::Boolean;
+        producerAuthenticated and scopeAuthorized and contentVerified and identityNotConflicting and
+            recordDurablyCommitted and singleHostFailureContractMet and writerAuthorityEstablished
+    }
     action def AcceptEvidenceSubmission {
         in item submission : ReceiptEligibleEvidenceSubmission;
         out item receipt[0..1] : DurableEvidenceReceipt =
@@ -247,11 +258,11 @@ package HomelabTrustAndEvidenceContracts {
         action assess : AssessEvidenceAcceptance {
             in item :>> submission = AcceptEvidenceSubmission::submission;
         }
-        attribute receiptEligible : ScalarValues::Boolean =
-            assess.finding.producerAuthenticated and assess.finding.scopeAuthorized and
-            assess.finding.contentVerified and assess.finding.identityNotConflicting and
-            assess.finding.recordDurablyCommitted and assess.finding.singleHostFailureContractMet and
-            assess.finding.writerAuthorityEstablished;
+        attribute receiptEligible : ScalarValues::Boolean = EvidenceReceiptEligible(
+            assess.finding.producerAuthenticated, assess.finding.scopeAuthorized,
+            assess.finding.contentVerified, assess.finding.identityNotConflicting,
+            assess.finding.recordDurablyCommitted, assess.finding.singleHostFailureContractMet,
+            assess.finding.writerAuthorityEstablished);
         action issue : IssueDurableEvidenceReceipt {
             in item :>> record = AcceptEvidenceSubmission::assess.finding.record;
         }

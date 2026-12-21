@@ -1,0 +1,108 @@
+---
+- name: Require the reviewed routes and a dedicated passwordless client on the issuer controller
+  ansible.builtin.assert:
+    that:
+      - inventory_hostname == 'localhost' and ansible_connection == 'local'
+      - not ansible_check_mode
+      - human_ssh_review.path is defined
+      - ssh_issuer_action | default('review') in ['review', 'stage']
+      - keycloak_passwordless_client == 'ssh-' ~ human_ssh.audience
+      - keycloak_passwordless_client_uuid | length > 0
+      - keycloak_passwordless_ordinary_gate_verified is true
+      - keycloak_passwordless_enrollment_verified is true
+      - control_applications_hosts.keycloak is match('^[a-z0-9][a-z0-9.-]*(:[0-9]{1,5})?\Z')
+      - control_applications_keycloak_realm is match('^[a-zA-Z0-9_-]+\Z')
+      - control_applications_keycloak_realm | lower != 'master'
+      - ssh_issuer_lifetime_seconds is integer and 0 < ssh_issuer_lifetime_seconds <= 300
+      - ssh_issuer_people is mapping
+      - ssh_issuer_people.keys() | list | sort == human_ssh.grants | map(attribute='uid') | sort
+      - ssh_issuer_audit is undefined or
+        (ssh_issuer_audit is mapping and ssh_issuer_audit.classification == 'audit-required')
+  no_log: true
+
+- name: Limit the optional receipt selection to public identifiers, endpoints and pins
+  when: ssh_issuer_audit is defined
+  ansible.builtin.assert:
+    that:
+      - ssh_issuer_audit.keys() | difference(['witnessWaitSeconds']) | sort ==
+        ['authorityCAsha256', 'classification', 'endpoints', 'producer', 'qualificationKeySHA256', 'scope', 'stateStore']
+      - ssh_issuer_audit.witnessWaitSeconds is undefined or
+        (ssh_issuer_audit.witnessWaitSeconds is integer and 0 <= ssh_issuer_audit.witnessWaitSeconds <= 120)
+      - ssh_issuer_audit.producer is match('^[a-z0-9][a-z0-9-]{0,62}\Z')
+      - ssh_issuer_audit.scope is match('^[a-z0-9][a-z0-9-]{0,62}\Z')
+      - ssh_issuer_audit.stateStore is match('^[a-z0-9][a-z0-9-]{0,62}\Z')
+      - ssh_issuer_audit.authorityCAsha256 is match('^[a-f0-9]{64}\Z')
+      - ssh_issuer_audit.qualificationKeySHA256 is match('^[a-f0-9]{64}\Z')
+      - ssh_issuer_audit.endpoints is sequence and ssh_issuer_audit.endpoints is not string
+      - 2 <= ssh_issuer_audit.endpoints | length <= 16
+      - ssh_issuer_audit.endpoints | reject('match', '^https://[a-z0-9][a-z0-9.-]*:[1-9][0-9]{0,4}\Z') | list == []
+      - ssh_issuer_audit.endpoints | map('urlsplit', 'hostname') | unique | length == ssh_issuer_audit.endpoints | length
+  no_log: true
+
+- name: Bind each approved ordinary person to the existing enrollment roster
+  ansible.builtin.assert:
+    that:
+      - item.value.keys() | sort == ['device', 'device_until', 'grant_until', 'grant_verified', 'public_key', 'review_id', 'subject', 'tpm_verified']
+      - item.value.tpm_verified is true and item.value.grant_verified is true
+      - item.value.public_key is match('^ecdsa-sha2-nistp256 [A-Za-z0-9+/]+=*\Z')
+      - item.value.review_id is match('^[A-Za-z0-9_-]{1,128}\Z')
+      - item.value.device_until is integer and item.value.device_until > 0
+      - item.value.grant_until is integer and item.value.grant_until > 0
+      - keycloak_passwordless_users | selectattr('uid', 'equalto', item.key) | map(attribute='id') | list == [item.value.subject]
+  loop: "{{ ssh_issuer_people | dict2items }}"
+  no_log: true
+
+- name: Prepare the issuing account without initializing custody, tokens or registry state
+  when: ssh_issuer_action | default('review') == 'stage'
+  block:
+    - name: Require a separately approved absolute issuer directory
+      ansible.builtin.assert:
+        that:
+          - ssh_issuer_home is match('^/([a-zA-Z0-9_-][a-zA-Z0-9._-]*/)+[a-zA-Z0-9_-][a-zA-Z0-9._-]*\Z')
+          - ssh_issuer_approval == 'stage ' ~ keycloak_passwordless_client ~ ' ' ~ ssh_issuer_home
+
+    - name: Inspect the operator-provisioned issuer directory
+      ansible.builtin.stat:
+        path: "{{ ssh_issuer_home }}"
+        follow: false
+      register: ssh_issuer_directory
+
+    - name: Require dedicated private state outside the checkout
+      ansible.builtin.assert:
+        that:
+          - ssh_issuer_directory.stat.isdir | default(false)
+          - ssh_issuer_directory.stat.mode == '0700'
+          - ssh_issuer_directory.stat.uid == ansible_facts.user_uid
+          - ssh_issuer_home | realpath == ssh_issuer_home
+          - not ssh_issuer_home.startswith((playbook_dir | dirname | dirname | dirname | dirname) ~ '/')
+
+    - name: Stage the broker and OpenSSH adapter
+      ansible.builtin.copy:
+        src: "{{ item }}"
+        dest: "{{ ssh_issuer_home }}/{{ item }}"
+        mode: '0500'
+      loop:
+        - ssh_issuer.py
+        - ssh_crypto.py
+
+    - name: Reuse the Tier 0 receipt client without bringing any live credentials
+      ansible.builtin.copy:
+        src: "{{ role_path | dirname }}/audit_receipt/files/audit_receipt.py"
+        dest: "{{ ssh_issuer_home }}/audit_receipt.py"
+        mode: '0400'
+
+    - name: Project the reviewed issuer inputs without copying credentials
+      ansible.builtin.copy:
+        dest: "{{ ssh_issuer_home }}/policy.json"
+        content: "{{ selection | combine(receipt) | to_nice_json }}\n"
+        mode: '0600'
+      vars:
+        receipt: "{{ {'audit': ssh_issuer_audit} if ssh_issuer_audit is defined else {} }}"
+        selection:
+          issuer: "https://{{ control_applications_hosts.keycloak }}/realms/{{ control_applications_keycloak_realm }}"
+          client_id: "{{ keycloak_passwordless_client }}"
+          lifetime_seconds: "{{ ssh_issuer_lifetime_seconds }}"
+          people: "{{ ssh_issuer_people }}"
+          human_ssh: "{{ human_ssh }}"
+      no_log: true
+      diff: false

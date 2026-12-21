@@ -218,6 +218,2911 @@
           "routeMoved": true
         }
       ]
+    },
+    {
+      "id": "identity-passwordless-access",
+      "title": "Identity | Passwordless sign-in and elevation",
+      "owner": ".",
+      "subject": "HL-PW-ACCESS",
+      "presentation": true,
+      "width": 1945,
+      "height": 750,
+      "compartments": {
+        "documentation": "hide",
+        "attributes": "hide",
+        "ports": "hide"
+      },
+      "boundaries": [
+        {
+          "id": "person",
+          "label": "Per person · FIDO2",
+          "kind": "group",
+          "x": 20,
+          "y": 48,
+          "width": 310,
+          "height": 673
+        },
+        {
+          "id": "client",
+          "label": "Tier 2 · managed endpoint",
+          "kind": "tier",
+          "x": 496,
+          "y": 48,
+          "width": 330,
+          "height": 673
+        },
+        {
+          "id": "control",
+          "label": "Tier 0 · identity and access decisions",
+          "kind": "tier",
+          "x": 1275,
+          "y": 48,
+          "width": 650,
+          "height": 673
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-PW-KEY",
+          "x": 40,
+          "y": 110,
+          "width": 270,
+          "height": 375,
+          "parent": "person"
+        },
+        {
+          "element": "HL-PW-LOCAL",
+          "x": 58,
+          "y": 192,
+          "width": 234,
+          "height": 79,
+          "parent": "HL-PW-KEY"
+        },
+        {
+          "element": "HL-PW-USER",
+          "x": 58,
+          "y": 289,
+          "width": 234,
+          "height": 79,
+          "parent": "HL-PW-KEY"
+        },
+        {
+          "element": "HL-PW-ADMIN",
+          "x": 58,
+          "y": 386,
+          "width": 234,
+          "height": 79,
+          "parent": "HL-PW-KEY"
+        },
+        {
+          "element": "HL-PW-SPARE",
+          "x": 40,
+          "y": 570,
+          "width": 270,
+          "height": 95,
+          "parent": "person"
+        },
+        {
+          "element": "HL-PW-CLIENT",
+          "x": 516,
+          "y": 110,
+          "width": 290,
+          "height": 555,
+          "parent": "client"
+        },
+        {
+          "element": "HL-PW-DESKTOP",
+          "x": 536,
+          "y": 191,
+          "width": 250,
+          "height": 350,
+          "parent": "HL-PW-CLIENT"
+        },
+        {
+          "element": "HL-PW-PAM",
+          "x": 552,
+          "y": 268,
+          "width": 218,
+          "height": 72,
+          "parent": "HL-PW-DESKTOP"
+        },
+        {
+          "element": "HL-PW-BROWSER",
+          "x": 552,
+          "y": 360,
+          "width": 218,
+          "height": 72,
+          "parent": "HL-PW-DESKTOP"
+        },
+        {
+          "element": "HL-PW-SSH",
+          "x": 552,
+          "y": 452,
+          "width": 218,
+          "height": 72,
+          "parent": "HL-PW-DESKTOP"
+        },
+        {
+          "element": "HL-PW-DEVICE",
+          "x": 536,
+          "y": 567,
+          "width": 250,
+          "height": 78,
+          "parent": "HL-PW-CLIENT"
+        },
+        {
+          "element": "HL-PW-IDP",
+          "x": 1295,
+          "y": 110,
+          "width": 248,
+          "height": 90,
+          "parent": "control"
+        },
+        {
+          "element": "HL-PW-DIRECTORY",
+          "x": 1629,
+          "y": 276,
+          "width": 276,
+          "height": 390,
+          "parent": "control"
+        },
+        {
+          "element": "HL-PW-ACCOUNTS",
+          "x": 1647,
+          "y": 359,
+          "width": 240,
+          "height": 288,
+          "parent": "HL-PW-DIRECTORY"
+        },
+        {
+          "element": "HL-PW-UID",
+          "x": 1667,
+          "y": 444,
+          "width": 200,
+          "height": 80,
+          "parent": "HL-PW-ACCOUNTS"
+        },
+        {
+          "element": "HL-PW-ADM",
+          "x": 1667,
+          "y": 546,
+          "width": 200,
+          "height": 80,
+          "parent": "HL-PW-ACCOUNTS"
+        },
+        {
+          "element": "HL-PW-BROKER",
+          "x": 1295,
+          "y": 276,
+          "width": 248,
+          "height": 390,
+          "parent": "control"
+        },
+        {
+          "element": "HL-PW-CERT",
+          "x": 1310,
+          "y": 359,
+          "width": 218,
+          "height": 80,
+          "parent": "HL-PW-BROKER"
+        },
+        {
+          "element": "HL-PW-APPROVAL",
+          "x": 1310,
+          "y": 462,
+          "width": 218,
+          "height": 80,
+          "parent": "HL-PW-BROKER"
+        },
+        {
+          "element": "HL-PW-GRANT",
+          "x": 1310,
+          "y": 565,
+          "width": 218,
+          "height": 80,
+          "parent": "HL-PW-BROKER"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-PW-PRESENT",
+          "from": "HL-PW-CLIENT",
+          "to": "HL-PW-KEY",
+          "points": [
+            [516, 304],
+            [310, 304]
+          ],
+          "label": [412, 287],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-LOGIN",
+          "from": "HL-PW-CLIENT",
+          "to": "HL-PW-IDP",
+          "points": [
+            [806, 155],
+            [1295, 155]
+          ],
+          "label": [1040, 138],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-LOOKUP",
+          "from": "HL-PW-IDP",
+          "to": "HL-PW-DIRECTORY",
+          "points": [
+            [1543, 155],
+            [1767, 155],
+            [1767, 276]
+          ],
+          "label": [1672, 138],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-ISSUER",
+          "from": "HL-PW-BROKER",
+          "to": "HL-PW-IDP",
+          "points": [
+            [1419, 276],
+            [1419, 200]
+          ],
+          "label": [1488, 240],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-PAIR",
+          "from": "HL-PW-BROKER",
+          "to": "HL-PW-DIRECTORY",
+          "points": [
+            [1419, 666],
+            [1419, 696],
+            [1767, 696],
+            [1767, 666]
+          ],
+          "label": [1595, 681],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-REQUEST",
+          "from": "HL-PW-CLIENT",
+          "to": "HL-PW-BROKER",
+          "points": [
+            [806, 463],
+            [1295, 463]
+          ],
+          "label": [1040, 443],
+          "routeMoved": true,
+          "labelMoved": true
+        }
+      ]
+    },
+    {
+      "id": "identity-host-administration",
+      "title": "Identity | SSH routes and target privileges",
+      "owner": ".",
+      "subject": "HL-PW-ACCESS",
+      "presentation": true,
+      "width": 2041,
+      "height": 805,
+      "compartments": {
+        "documentation": "hide",
+        "attributes": "hide",
+        "ports": "hide"
+      },
+      "boundaries": [
+        {
+          "id": "lab",
+          "label": "Tier 2 · ordinary sign-in from an enrolled client",
+          "kind": "tier",
+          "x": 20,
+          "y": 46,
+          "width": 2001,
+          "height": 160
+        },
+        {
+          "id": "services",
+          "label": "Tier 1 · Services",
+          "kind": "tier",
+          "x": 655,
+          "y": 235,
+          "width": 1366,
+          "height": 160
+        },
+        {
+          "id": "control",
+          "label": "Tier 0 · Control · common target policy expanded once",
+          "kind": "tier",
+          "x": 20,
+          "y": 424,
+          "width": 2001,
+          "height": 350
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-PW-CLIENT",
+          "x": 50,
+          "y": 97,
+          "width": 292,
+          "height": 85,
+          "parent": "lab"
+        },
+        {
+          "element": "HL-PW-T2",
+          "x": 1339,
+          "y": 97,
+          "width": 650,
+          "height": 85,
+          "parent": "lab"
+        },
+        {
+          "element": "HL-PW-J1",
+          "x": 691,
+          "y": 285,
+          "width": 270,
+          "height": 85,
+          "parent": "services"
+        },
+        {
+          "element": "HL-PW-T1",
+          "x": 1339,
+          "y": 285,
+          "width": 650,
+          "height": 85,
+          "parent": "services"
+        },
+        {
+          "element": "HL-PW-J0",
+          "x": 691,
+          "y": 475,
+          "width": 270,
+          "height": 85,
+          "parent": "control"
+        },
+        {
+          "element": "HL-PW-BROKER",
+          "x": 50,
+          "y": 647,
+          "width": 292,
+          "height": 85,
+          "parent": "control"
+        },
+        {
+          "element": "HL-PW-T0",
+          "x": 1339,
+          "y": 475,
+          "width": 650,
+          "height": 275,
+          "parent": "control"
+        },
+        {
+          "element": "HL-PW-OS",
+          "x": 1360,
+          "y": 550,
+          "width": 608,
+          "height": 179,
+          "parent": "HL-PW-T0"
+        },
+        {
+          "element": "HL-PW-SSHD",
+          "x": 1377,
+          "y": 623,
+          "width": 130,
+          "height": 86,
+          "parent": "HL-PW-OS"
+        },
+        {
+          "element": "HL-PW-SU",
+          "x": 1519,
+          "y": 623,
+          "width": 130,
+          "height": 86,
+          "parent": "HL-PW-OS"
+        },
+        {
+          "element": "HL-PW-SUDO",
+          "x": 1661,
+          "y": 623,
+          "width": 137,
+          "height": 86,
+          "parent": "HL-PW-OS"
+        },
+        {
+          "element": "HL-PW-SHELL",
+          "x": 1810,
+          "y": 623,
+          "width": 140,
+          "height": 86,
+          "parent": "HL-PW-OS"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-PW-DIRECT",
+          "from": "HL-PW-CLIENT",
+          "to": "HL-PW-T2",
+          "points": [
+            [342, 138],
+            [1339, 138]
+          ],
+          "label": [825, 121],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-SERVICES",
+          "from": "HL-PW-CLIENT",
+          "to": "HL-PW-J1",
+          "points": [
+            [290, 182],
+            [290, 328],
+            [691, 328]
+          ],
+          "label": [488, 310],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-CONTROL",
+          "from": "HL-PW-CLIENT",
+          "to": "HL-PW-J0",
+          "points": [
+            [120, 182],
+            [120, 518],
+            [691, 518]
+          ],
+          "label": [421, 500],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-SERVICES-HOP",
+          "from": "HL-PW-J1",
+          "to": "HL-PW-T1",
+          "points": [
+            [961, 328],
+            [1339, 328]
+          ],
+          "label": [1150, 310],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-CONTROL-HOP",
+          "from": "HL-PW-J0",
+          "to": "HL-PW-T0",
+          "points": [
+            [961, 518],
+            [1339, 518]
+          ],
+          "label": [1150, 500],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-CHECK",
+          "from": "HL-PW-T0",
+          "to": "HL-PW-BROKER",
+          "points": [
+            [1339, 689],
+            [342, 689]
+          ],
+          "label": [844, 672],
+          "routeMoved": true,
+          "labelMoved": true
+        }
+      ]
+    },
+    {
+      "id": "identity-human-enrollment",
+      "title": "Identity | Workstation and WebAuthn enrollment",
+      "owner": ".",
+      "subject": "HL-PW-ACCESS",
+      "presentation": true,
+      "width": 1710,
+      "height": 854,
+      "compartments": {
+        "documentation": "hide",
+        "attributes": "hide",
+        "ports": "hide"
+      },
+      "boundaries": [
+        {
+          "id": "custody",
+          "label": "Personal hardware · separate custody",
+          "kind": "group",
+          "x": 20,
+          "y": 49,
+          "width": 310,
+          "height": 777
+        },
+        {
+          "id": "local",
+          "label": "Tier 2 · local sign-in",
+          "kind": "tier",
+          "x": 630,
+          "y": 49,
+          "width": 1055,
+          "height": 427
+        },
+        {
+          "id": "web",
+          "label": "Tier 0 · federated sign-in",
+          "kind": "tier",
+          "x": 630,
+          "y": 500,
+          "width": 1055,
+          "height": 326
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-PW-KEY",
+          "x": 40,
+          "y": 143,
+          "width": 270,
+          "height": 276,
+          "parent": "custody"
+        },
+        {
+          "element": "HL-PW-LOCAL",
+          "x": 60,
+          "y": 221,
+          "width": 230,
+          "height": 80,
+          "parent": "HL-PW-KEY"
+        },
+        {
+          "element": "HL-PW-USER",
+          "x": 60,
+          "y": 318,
+          "width": 230,
+          "height": 80,
+          "parent": "HL-PW-KEY"
+        },
+        {
+          "element": "HL-PW-SPARE",
+          "x": 40,
+          "y": 500,
+          "width": 270,
+          "height": 276,
+          "parent": "custody"
+        },
+        {
+          "element": "HL-PW-SPARE-LOCAL",
+          "x": 60,
+          "y": 578,
+          "width": 230,
+          "height": 80,
+          "parent": "HL-PW-SPARE"
+        },
+        {
+          "element": "HL-PW-SPARE-USER",
+          "x": 60,
+          "y": 675,
+          "width": 230,
+          "height": 80,
+          "parent": "HL-PW-SPARE"
+        },
+        {
+          "element": "HL-PW-CLIENT",
+          "x": 650,
+          "y": 98,
+          "width": 1014,
+          "height": 360,
+          "parent": "local"
+        },
+        {
+          "element": "HL-PW-DESKTOP",
+          "x": 670,
+          "y": 151,
+          "width": 974,
+          "height": 287,
+          "parent": "HL-PW-CLIENT"
+        },
+        {
+          "element": "HL-PW-PAM",
+          "x": 690,
+          "y": 204,
+          "width": 934,
+          "height": 215,
+          "parent": "HL-PW-DESKTOP"
+        },
+        {
+          "element": "HL-PW-MAP",
+          "x": 708,
+          "y": 285,
+          "width": 240,
+          "height": 92,
+          "parent": "HL-PW-PAM"
+        },
+        {
+          "element": "HL-PW-AUTH",
+          "x": 1046,
+          "y": 285,
+          "width": 222,
+          "height": 92,
+          "parent": "HL-PW-PAM"
+        },
+        {
+          "element": "HL-PW-LOGIN-STACK",
+          "x": 1390,
+          "y": 248,
+          "width": 214,
+          "height": 65,
+          "parent": "HL-PW-PAM"
+        },
+        {
+          "element": "HL-PW-UNLOCK-STACK",
+          "x": 1390,
+          "y": 333,
+          "width": 214,
+          "height": 65,
+          "parent": "HL-PW-PAM"
+        },
+        {
+          "element": "HL-PW-IDP",
+          "x": 650,
+          "y": 550,
+          "width": 1014,
+          "height": 255,
+          "parent": "web"
+        },
+        {
+          "element": "HL-PW-WEB-REG",
+          "x": 708,
+          "y": 665,
+          "width": 240,
+          "height": 92,
+          "parent": "HL-PW-IDP"
+        },
+        {
+          "element": "HL-PW-WEB-FLOW",
+          "x": 1046,
+          "y": 665,
+          "width": 222,
+          "height": 92,
+          "parent": "HL-PW-IDP"
+        },
+        {
+          "element": "HL-PW-WEB-POLICY",
+          "x": 1410,
+          "y": 622,
+          "width": 231,
+          "height": 65,
+          "parent": "HL-PW-IDP"
+        },
+        {
+          "element": "HL-PW-WEB-CLIENT",
+          "x": 1410,
+          "y": 710,
+          "width": 231,
+          "height": 65,
+          "parent": "HL-PW-IDP"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-PW-MAP-PRIMARY",
+          "from": "HL-PW-MAP",
+          "to": "HL-PW-LOCAL",
+          "points": [
+            [708, 305],
+            [543, 305],
+            [543, 261],
+            [290, 261]
+          ],
+          "label": [420, 246],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-MAP-SPARE",
+          "from": "HL-PW-MAP",
+          "to": "HL-PW-SPARE-LOCAL",
+          "points": [
+            [708, 355],
+            [485, 355],
+            [485, 618],
+            [290, 618]
+          ],
+          "label": [393, 603],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-WEB-PRIMARY",
+          "from": "HL-PW-WEB-REG",
+          "to": "HL-PW-USER",
+          "points": [
+            [708, 685],
+            [550, 685],
+            [550, 503],
+            [399, 503],
+            [399, 358],
+            [290, 358]
+          ],
+          "label": [482, 488],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-WEB-SPARE",
+          "from": "HL-PW-WEB-REG",
+          "to": "HL-PW-SPARE-USER",
+          "points": [
+            [708, 735],
+            [443, 735],
+            [443, 715],
+            [290, 715]
+          ],
+          "label": [376, 700],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-PAM-READ",
+          "from": "HL-PW-AUTH",
+          "to": "HL-PW-MAP",
+          "points": [
+            [1046, 331],
+            [948, 331]
+          ],
+          "label": [998, 316],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-PAM-LOGIN",
+          "from": "HL-PW-LOGIN-STACK",
+          "to": "HL-PW-AUTH",
+          "points": [
+            [1390, 280],
+            [1324, 280],
+            [1324, 309],
+            [1268, 309]
+          ],
+          "label": [1330, 266],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-PAM-UNLOCK",
+          "from": "HL-PW-UNLOCK-STACK",
+          "to": "HL-PW-AUTH",
+          "points": [
+            [1390, 365],
+            [1268, 365]
+          ],
+          "label": [1330, 349],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-WEB-LOOKUP",
+          "from": "HL-PW-WEB-FLOW",
+          "to": "HL-PW-WEB-REG",
+          "points": [
+            [1046, 711],
+            [948, 711]
+          ],
+          "label": [998, 696],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-WEB-USES",
+          "from": "HL-PW-WEB-FLOW",
+          "to": "HL-PW-WEB-POLICY",
+          "points": [
+            [1268, 686],
+            [1324, 686],
+            [1324, 654],
+            [1410, 654]
+          ],
+          "label": [1358, 638],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-WEB-BIND",
+          "from": "HL-PW-WEB-CLIENT",
+          "to": "HL-PW-WEB-FLOW",
+          "points": [
+            [1410, 742],
+            [1268, 742]
+          ],
+          "label": [1338, 726],
+          "routeMoved": true,
+          "labelMoved": true
+        }
+      ]
+    },
+    {
+      "id": "identity-workstation-issuance",
+      "title": "Identity | Workstation proof and SSH issuance",
+      "owner": ".",
+      "subject": "HL-PW-ACCESS",
+      "presentation": true,
+      "width": 1570,
+      "height": 884,
+      "compartments": {
+        "documentation": "hide",
+        "attributes": "hide",
+        "ports": "hide"
+      },
+      "boundaries": [
+        {
+          "id": "t2",
+          "label": "Tier 2 · managed workstation",
+          "kind": "tier",
+          "x": 20,
+          "y": 45,
+          "width": 1530,
+          "height": 330
+        },
+        {
+          "id": "t0",
+          "label": "Tier 0 · identity and SSH signing authority",
+          "kind": "tier",
+          "x": 20,
+          "y": 404,
+          "width": 1530,
+          "height": 455
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-PW-CLIENT",
+          "x": 40,
+          "y": 85,
+          "width": 1490,
+          "height": 271,
+          "parent": "t2"
+        },
+        {
+          "element": "HL-PW-DESKTOP",
+          "x": 60,
+          "y": 140,
+          "width": 1040,
+          "height": 186,
+          "parent": "HL-PW-CLIENT"
+        },
+        {
+          "element": "HL-PW-SSH",
+          "x": 85,
+          "y": 221,
+          "width": 202,
+          "height": 78,
+          "parent": "HL-PW-DESKTOP"
+        },
+        {
+          "element": "HL-PW-REQUESTER",
+          "x": 450,
+          "y": 221,
+          "width": 230,
+          "height": 78,
+          "parent": "HL-PW-DESKTOP"
+        },
+        {
+          "element": "HL-PW-AGENT",
+          "x": 838,
+          "y": 221,
+          "width": 233,
+          "height": 78,
+          "parent": "HL-PW-DESKTOP"
+        },
+        {
+          "element": "HL-PW-DEVICE",
+          "x": 1230,
+          "y": 232,
+          "width": 256,
+          "height": 61,
+          "parent": "HL-PW-CLIENT"
+        },
+        {
+          "element": "HL-PW-TPM",
+          "x": 1230,
+          "y": 133,
+          "width": 256,
+          "height": 59,
+          "parent": "HL-PW-CLIENT"
+        },
+        {
+          "element": "HL-PW-BROKER",
+          "x": 387,
+          "y": 451,
+          "width": 1143,
+          "height": 382,
+          "parent": "t0"
+        },
+        {
+          "element": "HL-PW-ISSUE",
+          "x": 445,
+          "y": 531,
+          "width": 240,
+          "height": 83,
+          "parent": "HL-PW-BROKER"
+        },
+        {
+          "element": "HL-PW-CERT",
+          "x": 419,
+          "y": 685,
+          "width": 530,
+          "height": 126,
+          "parent": "HL-PW-BROKER"
+        },
+        {
+          "element": "HL-PW-SIGN",
+          "x": 443,
+          "y": 730,
+          "width": 480,
+          "height": 63,
+          "parent": "HL-PW-CERT"
+        },
+        {
+          "element": "HL-PW-GRANT",
+          "x": 1170,
+          "y": 500,
+          "width": 337,
+          "height": 204,
+          "parent": "HL-PW-BROKER"
+        },
+        {
+          "element": "HL-PW-STATE",
+          "x": 1193,
+          "y": 573,
+          "width": 290,
+          "height": 96,
+          "parent": "HL-PW-GRANT"
+        },
+        {
+          "element": "HL-PW-IDP",
+          "x": 65,
+          "y": 523,
+          "width": 225,
+          "height": 99,
+          "parent": "t0"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-PW-LOAD",
+          "from": "HL-PW-SSH",
+          "to": "HL-PW-REQUESTER",
+          "points": [
+            [287, 260],
+            [450, 260]
+          ],
+          "label": [370, 244],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-PROOF",
+          "from": "HL-PW-REQUESTER",
+          "to": "HL-PW-AGENT",
+          "points": [
+            [680, 260],
+            [838, 260]
+          ],
+          "label": [757, 244],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-USE-DEVICE",
+          "from": "HL-PW-AGENT",
+          "to": "HL-PW-DEVICE",
+          "points": [
+            [1071, 260],
+            [1230, 260]
+          ],
+          "label": [1151, 242],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-KEY-CUSTODY",
+          "from": "HL-PW-DEVICE",
+          "to": "HL-PW-TPM",
+          "points": [
+            [1358, 232],
+            [1358, 192]
+          ],
+          "label": [1422, 214],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-OBTAIN",
+          "from": "HL-PW-REQUESTER",
+          "to": "HL-PW-ISSUE",
+          "points": [
+            [565, 299],
+            [565, 531]
+          ],
+          "label": [642, 390],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-DEVICE-REGISTRATION",
+          "from": "HL-PW-GRANT",
+          "to": "HL-PW-DEVICE",
+          "points": [
+            [1358, 500],
+            [1358, 293]
+          ],
+          "label": [1425, 389],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-MFA",
+          "from": "HL-PW-ISSUE",
+          "to": "HL-PW-IDP",
+          "points": [
+            [445, 571],
+            [290, 571]
+          ],
+          "label": [366, 554],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-RECORD",
+          "from": "HL-PW-ISSUE",
+          "to": "HL-PW-GRANT",
+          "points": [
+            [685, 571],
+            [1170, 571]
+          ],
+          "label": [926, 554],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-APPROVED",
+          "from": "HL-PW-ISSUE",
+          "to": "HL-PW-CERT",
+          "points": [
+            [565, 614],
+            [565, 685]
+          ],
+          "label": [646, 650],
+          "routeMoved": true,
+          "labelMoved": true
+        }
+      ]
+    },
+    {
+      "id": "identity-administrator-elevation",
+      "title": "Identity | Controlled administrator elevation",
+      "owner": ".",
+      "subject": "HL-PW-ACCESS",
+      "presentation": true,
+      "width": 1420,
+      "height": 808,
+      "compartments": {
+        "documentation": "hide",
+        "attributes": "hide",
+        "ports": "hide"
+      },
+      "boundaries": [
+        {
+          "id": "t2",
+          "label": "Tier 2 · enrolled workstation",
+          "kind": "tier",
+          "x": 20,
+          "y": 44,
+          "width": 1375,
+          "height": 180
+        },
+        {
+          "id": "t0",
+          "label": "Tier 0 · managed target and approval service",
+          "kind": "tier",
+          "x": 20,
+          "y": 260,
+          "width": 1375,
+          "height": 525
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-PW-CLIENT",
+          "x": 38,
+          "y": 85,
+          "width": 646,
+          "height": 110,
+          "parent": "t2"
+        },
+        {
+          "element": "HL-PW-KEY",
+          "x": 947,
+          "y": 80,
+          "width": 426,
+          "height": 124,
+          "parent": "t2"
+        },
+        {
+          "element": "HL-PW-ADMIN",
+          "x": 1032,
+          "y": 126,
+          "width": 259,
+          "height": 59,
+          "parent": "HL-PW-KEY"
+        },
+        {
+          "element": "HL-PW-T0",
+          "x": 38,
+          "y": 304,
+          "width": 805,
+          "height": 458,
+          "parent": "t0"
+        },
+        {
+          "element": "HL-PW-OS",
+          "x": 58,
+          "y": 351,
+          "width": 765,
+          "height": 390,
+          "parent": "HL-PW-T0"
+        },
+        {
+          "element": "HL-PW-SSHD",
+          "x": 79,
+          "y": 397,
+          "width": 244,
+          "height": 64,
+          "parent": "HL-PW-OS"
+        },
+        {
+          "element": "HL-PW-SESSION",
+          "x": 530,
+          "y": 397,
+          "width": 267,
+          "height": 64,
+          "parent": "HL-PW-OS"
+        },
+        {
+          "element": "HL-PW-SU",
+          "x": 79,
+          "y": 488,
+          "width": 244,
+          "height": 64,
+          "parent": "HL-PW-OS"
+        },
+        {
+          "element": "HL-PW-SUDO",
+          "x": 79,
+          "y": 573,
+          "width": 244,
+          "height": 64,
+          "parent": "HL-PW-OS"
+        },
+        {
+          "element": "HL-PW-SHELL",
+          "x": 79,
+          "y": 659,
+          "width": 244,
+          "height": 64,
+          "parent": "HL-PW-OS"
+        },
+        {
+          "element": "HL-PW-GATE",
+          "x": 530,
+          "y": 562,
+          "width": 267,
+          "height": 86,
+          "parent": "HL-PW-OS"
+        },
+        {
+          "element": "HL-PW-BROKER",
+          "x": 947,
+          "y": 383,
+          "width": 426,
+          "height": 369,
+          "parent": "t0"
+        },
+        {
+          "element": "HL-PW-APPROVAL",
+          "x": 1032,
+          "y": 425,
+          "width": 259,
+          "height": 76,
+          "parent": "HL-PW-BROKER"
+        },
+        {
+          "element": "HL-PW-GRANT",
+          "x": 1032,
+          "y": 636,
+          "width": 259,
+          "height": 76,
+          "parent": "HL-PW-BROKER"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-PW-PRESENT",
+          "from": "HL-PW-CLIENT",
+          "to": "HL-PW-KEY",
+          "points": [
+            [684, 140],
+            [947, 140]
+          ],
+          "label": [813, 120],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-SESSION-ENTRY",
+          "from": "HL-PW-SESSION",
+          "to": "HL-PW-SSHD",
+          "points": [
+            [530, 429],
+            [323, 429]
+          ],
+          "label": [425, 411],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-SESSION-CHECK",
+          "from": "HL-PW-GATE",
+          "to": "HL-PW-SESSION",
+          "points": [
+            [664, 562],
+            [664, 461]
+          ],
+          "label": [729, 512],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-SWITCH-GATE",
+          "from": "HL-PW-SU",
+          "to": "HL-PW-GATE",
+          "points": [
+            [323, 520],
+            [480, 520],
+            [480, 581],
+            [530, 581]
+          ],
+          "label": [406, 502],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-COMMAND-GATE",
+          "from": "HL-PW-SUDO",
+          "to": "HL-PW-GATE",
+          "points": [
+            [323, 605],
+            [530, 605]
+          ],
+          "label": [425, 587],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-ROOT-GATE",
+          "from": "HL-PW-SHELL",
+          "to": "HL-PW-GATE",
+          "points": [
+            [323, 691],
+            [480, 691],
+            [480, 630],
+            [530, 630]
+          ],
+          "label": [404, 673],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-STEP-UP",
+          "from": "HL-PW-GATE",
+          "to": "HL-PW-APPROVAL",
+          "points": [
+            [797, 605],
+            [882, 605],
+            [882, 463],
+            [1032, 463]
+          ],
+          "label": [939, 446],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-ADMIN-SCOPE",
+          "from": "HL-PW-APPROVAL",
+          "to": "HL-PW-GRANT",
+          "points": [
+            [1162, 501],
+            [1162, 636]
+          ],
+          "label": [1228, 567],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-ADMIN-REGISTRATION",
+          "from": "HL-PW-APPROVAL",
+          "to": "HL-PW-ADMIN",
+          "points": [
+            [1162, 425],
+            [1162, 185]
+          ],
+          "label": [1249, 333],
+          "routeMoved": true,
+          "labelMoved": true
+        }
+      ]
+    },
+    {
+      "id": "identity-withdrawal",
+      "title": "Identity | Withdrawal and session termination",
+      "owner": ".",
+      "subject": "HL-PW-ACCESS",
+      "presentation": true,
+      "width": 1440,
+      "height": 860,
+      "compartments": {
+        "documentation": "hide",
+        "attributes": "hide",
+        "ports": "hide"
+      },
+      "boundaries": [
+        {
+          "id": "t2",
+          "label": "Tier 2 · local sign-in",
+          "kind": "tier",
+          "x": 20,
+          "y": 44,
+          "width": 1398,
+          "height": 259
+        },
+        {
+          "id": "t0",
+          "label": "Tier 0 · enforcement",
+          "kind": "tier",
+          "x": 20,
+          "y": 330,
+          "width": 1398,
+          "height": 504
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-PW-CLIENT",
+          "x": 46,
+          "y": 76,
+          "width": 1344,
+          "height": 214,
+          "parent": "t2"
+        },
+        {
+          "element": "HL-PW-DESKTOP",
+          "x": 258,
+          "y": 120,
+          "width": 1095,
+          "height": 160,
+          "parent": "HL-PW-CLIENT"
+        },
+        {
+          "element": "HL-PW-PAM",
+          "x": 485,
+          "y": 164,
+          "width": 824,
+          "height": 105,
+          "parent": "HL-PW-DESKTOP"
+        },
+        {
+          "element": "HL-PW-MAP",
+          "x": 501,
+          "y": 207,
+          "width": 270,
+          "height": 53,
+          "parent": "HL-PW-PAM"
+        },
+        {
+          "element": "HL-PW-T0",
+          "x": 41,
+          "y": 395,
+          "width": 362,
+          "height": 363,
+          "parent": "t0"
+        },
+        {
+          "element": "HL-PW-OS",
+          "x": 62,
+          "y": 445,
+          "width": 319,
+          "height": 292,
+          "parent": "HL-PW-T0"
+        },
+        {
+          "element": "HL-PW-SESSION",
+          "x": 86,
+          "y": 498,
+          "width": 270,
+          "height": 65,
+          "parent": "HL-PW-OS"
+        },
+        {
+          "element": "HL-PW-LOGIND",
+          "x": 86,
+          "y": 642,
+          "width": 270,
+          "height": 65,
+          "parent": "HL-PW-OS"
+        },
+        {
+          "element": "HL-PW-WITHDRAW",
+          "x": 547,
+          "y": 396,
+          "width": 366,
+          "height": 395,
+          "parent": "t0"
+        },
+        {
+          "element": "HL-PW-PLAN",
+          "x": 604,
+          "y": 476,
+          "width": 252,
+          "height": 75,
+          "parent": "HL-PW-WITHDRAW"
+        },
+        {
+          "element": "HL-PW-EVIDENCE",
+          "x": 604,
+          "y": 665,
+          "width": 252,
+          "height": 75,
+          "parent": "HL-PW-WITHDRAW"
+        },
+        {
+          "element": "HL-PW-BROKER",
+          "x": 1060,
+          "y": 378,
+          "width": 332,
+          "height": 250,
+          "parent": "t0"
+        },
+        {
+          "element": "HL-PW-ISSUE",
+          "x": 1088,
+          "y": 426,
+          "width": 275,
+          "height": 68,
+          "parent": "HL-PW-BROKER"
+        },
+        {
+          "element": "HL-PW-APPROVAL",
+          "x": 1088,
+          "y": 534,
+          "width": 275,
+          "height": 68,
+          "parent": "HL-PW-BROKER"
+        },
+        {
+          "element": "HL-PW-IDP",
+          "x": 1060,
+          "y": 665,
+          "width": 332,
+          "height": 136,
+          "parent": "t0"
+        },
+        {
+          "element": "HL-PW-IDP-CLOSE",
+          "x": 1080,
+          "y": 714,
+          "width": 292,
+          "height": 64,
+          "parent": "HL-PW-IDP"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-PW-CLOSE-LOCAL",
+          "from": "HL-PW-WITHDRAW",
+          "to": "HL-PW-MAP",
+          "points": [
+            [576, 396],
+            [576, 260]
+          ],
+          "label": [525, 315],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-CLOSE-STATE",
+          "from": "HL-PW-WITHDRAW",
+          "to": "HL-PW-SESSION",
+          "points": [
+            [547, 530],
+            [356, 530]
+          ],
+          "label": [466, 511],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-CLOSE-LIVE",
+          "from": "HL-PW-WITHDRAW",
+          "to": "HL-PW-LOGIND",
+          "points": [
+            [547, 674],
+            [356, 674]
+          ],
+          "label": [466, 655],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-CLOSE-PLAN",
+          "from": "HL-PW-EVIDENCE",
+          "to": "HL-PW-PLAN",
+          "points": [
+            [730, 665],
+            [730, 551]
+          ],
+          "label": [796, 604],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-CLOSE-SSH",
+          "from": "HL-PW-WITHDRAW",
+          "to": "HL-PW-ISSUE",
+          "points": [
+            [913, 460],
+            [1088, 460]
+          ],
+          "label": [986, 442],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-CLOSE-ADMIN",
+          "from": "HL-PW-WITHDRAW",
+          "to": "HL-PW-APPROVAL",
+          "points": [
+            [913, 568],
+            [1088, 568]
+          ],
+          "label": [986, 550],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-CLOSE-IDP",
+          "from": "HL-PW-WITHDRAW",
+          "to": "HL-PW-IDP-CLOSE",
+          "points": [
+            [913, 746],
+            [1080, 746]
+          ],
+          "label": [986, 728],
+          "routeMoved": true,
+          "labelMoved": true
+        }
+      ]
+    },
+    {
+      "id": "identity-protected-evidence",
+      "title": "Identity | Protected access evidence",
+      "owner": ".",
+      "subject": "HL-PW-EVENTS",
+      "presentation": true,
+      "width": 1605,
+      "height": 1175,
+      "compartments": {
+        "documentation": "hide",
+        "attributes": "hide",
+        "ports": "hide"
+      },
+      "boundaries": [
+        {
+          "id": "t2",
+          "label": "Tier 2 · user workstation",
+          "kind": "tier",
+          "x": 20,
+          "y": 42,
+          "width": 780,
+          "height": 237
+        },
+        {
+          "id": "t0",
+          "label": "Tier 0 · enforcement and review",
+          "kind": "tier",
+          "x": 20,
+          "y": 302,
+          "width": 780,
+          "height": 843
+        },
+        {
+          "id": "tr",
+          "label": "Tier 0 · Protected Logging",
+          "kind": "tier",
+          "x": 1250,
+          "y": 417,
+          "width": 330,
+          "height": 403
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-PW-CLIENT",
+          "x": 38,
+          "y": 78,
+          "width": 742,
+          "height": 188,
+          "parent": "t2"
+        },
+        {
+          "element": "HL-PW-DESKTOP",
+          "x": 61,
+          "y": 126,
+          "width": 700,
+          "height": 128,
+          "parent": "HL-PW-CLIENT"
+        },
+        {
+          "element": "HL-PW-PAM",
+          "x": 79,
+          "y": 178,
+          "width": 242,
+          "height": 62,
+          "parent": "HL-PW-DESKTOP"
+        },
+        {
+          "element": "HL-PW-LOCAL-CAPTURE",
+          "x": 494,
+          "y": 178,
+          "width": 247,
+          "height": 62,
+          "parent": "HL-PW-DESKTOP"
+        },
+        {
+          "element": "HL-PW-BROKER",
+          "x": 38,
+          "y": 337,
+          "width": 742,
+          "height": 196,
+          "parent": "t0"
+        },
+        {
+          "element": "HL-PW-ISSUE",
+          "x": 79,
+          "y": 383,
+          "width": 242,
+          "height": 55,
+          "parent": "HL-PW-BROKER"
+        },
+        {
+          "element": "HL-PW-ISSUE-CAPTURE",
+          "x": 494,
+          "y": 383,
+          "width": 247,
+          "height": 55,
+          "parent": "HL-PW-BROKER"
+        },
+        {
+          "element": "HL-PW-APPROVAL",
+          "x": 79,
+          "y": 460,
+          "width": 242,
+          "height": 55,
+          "parent": "HL-PW-BROKER"
+        },
+        {
+          "element": "HL-PW-ADMIN-CAPTURE",
+          "x": 494,
+          "y": 460,
+          "width": 247,
+          "height": 55,
+          "parent": "HL-PW-BROKER"
+        },
+        {
+          "element": "HL-PW-WITHDRAW",
+          "x": 38,
+          "y": 553,
+          "width": 742,
+          "height": 118,
+          "parent": "t0"
+        },
+        {
+          "element": "HL-PW-REALM-CHECK",
+          "x": 79,
+          "y": 595,
+          "width": 242,
+          "height": 55,
+          "parent": "HL-PW-WITHDRAW"
+        },
+        {
+          "element": "HL-PW-REVIEW-CAPTURE",
+          "x": 494,
+          "y": 595,
+          "width": 247,
+          "height": 55,
+          "parent": "HL-PW-WITHDRAW"
+        },
+        {
+          "element": "HL-PW-T0",
+          "x": 38,
+          "y": 692,
+          "width": 742,
+          "height": 226,
+          "parent": "t0"
+        },
+        {
+          "element": "HL-PW-OS",
+          "x": 61,
+          "y": 729,
+          "width": 700,
+          "height": 175,
+          "parent": "HL-PW-T0"
+        },
+        {
+          "element": "HL-PW-GATE",
+          "x": 79,
+          "y": 767,
+          "width": 242,
+          "height": 55,
+          "parent": "HL-PW-OS"
+        },
+        {
+          "element": "HL-PW-LOGIND",
+          "x": 79,
+          "y": 836,
+          "width": 242,
+          "height": 55,
+          "parent": "HL-PW-OS"
+        },
+        {
+          "element": "HL-PW-TARGET-CAPTURE",
+          "x": 494,
+          "y": 791,
+          "width": 247,
+          "height": 72,
+          "parent": "HL-PW-OS"
+        },
+        {
+          "element": "HL-PW-IDP",
+          "x": 38,
+          "y": 939,
+          "width": 742,
+          "height": 186,
+          "parent": "t0"
+        },
+        {
+          "element": "HL-PW-REALM-EVENTS",
+          "x": 494,
+          "y": 1008,
+          "width": 247,
+          "height": 78,
+          "parent": "HL-PW-IDP"
+        },
+        {
+          "element": "HL-PW-JOURNALS",
+          "x": 953,
+          "y": 393,
+          "width": 224,
+          "height": 269
+        },
+        {
+          "element": "HL-PW-NODE-READERS",
+          "x": 953,
+          "y": 1008,
+          "width": 224,
+          "height": 78
+        },
+        {
+          "element": "HL-PW-INTAKE",
+          "x": 1285,
+          "y": 514,
+          "width": 264,
+          "height": 78,
+          "parent": "tr"
+        },
+        {
+          "element": "HL-PW-ORIGINALS",
+          "x": 1285,
+          "y": 702,
+          "width": 264,
+          "height": 75,
+          "parent": "tr"
+        },
+        {
+          "element": "HL-PW-WEB-FLOW",
+          "x": 79,
+          "y": 980,
+          "width": 255,
+          "height": 54,
+          "parent": "HL-PW-IDP"
+        },
+        {
+          "element": "HL-PW-IDP-CLOSE",
+          "x": 55,
+          "y": 1054,
+          "width": 300,
+          "height": 60,
+          "parent": "HL-PW-IDP"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-PW-LOCAL-EVENT",
+          "from": "HL-PW-PAM",
+          "to": "HL-PW-LOCAL-CAPTURE",
+          "points": [
+            [321, 209],
+            [494, 209]
+          ],
+          "label": [406, 187],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-ISSUE-EVENT",
+          "from": "HL-PW-ISSUE",
+          "to": "HL-PW-ISSUE-CAPTURE",
+          "points": [
+            [321, 411],
+            [494, 411]
+          ],
+          "label": [405, 393],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-ADMIN-EVENT",
+          "from": "HL-PW-APPROVAL",
+          "to": "HL-PW-ADMIN-CAPTURE",
+          "points": [
+            [321, 487],
+            [494, 487]
+          ],
+          "label": [405, 469],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-REVIEW-EVENT",
+          "from": "HL-PW-REALM-CHECK",
+          "to": "HL-PW-REVIEW-CAPTURE",
+          "points": [
+            [321, 622],
+            [494, 622]
+          ],
+          "label": [405, 604],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-GATE-EVENT",
+          "from": "HL-PW-GATE",
+          "to": "HL-PW-TARGET-CAPTURE",
+          "points": [
+            [321, 795],
+            [462, 795],
+            [462, 811],
+            [494, 811]
+          ],
+          "label": [405, 777],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-CLOSE-EVENT",
+          "from": "HL-PW-LOGIND",
+          "to": "HL-PW-TARGET-CAPTURE",
+          "points": [
+            [321, 864],
+            [462, 864],
+            [462, 842],
+            [494, 842]
+          ],
+          "label": [405, 846],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-DESKTOP-READ",
+          "from": "HL-PW-JOURNALS",
+          "to": "HL-PW-LOCAL-CAPTURE",
+          "points": [
+            [1040, 393],
+            [1040, 209],
+            [741, 209]
+          ],
+          "label": [864, 190],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-ISSUER-READ",
+          "from": "HL-PW-JOURNALS",
+          "to": "HL-PW-ISSUE-CAPTURE",
+          "points": [
+            [953, 411],
+            [741, 411]
+          ],
+          "label": [864, 392],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-VERIFIER-READ",
+          "from": "HL-PW-JOURNALS",
+          "to": "HL-PW-ADMIN-CAPTURE",
+          "points": [
+            [953, 487],
+            [741, 487]
+          ],
+          "label": [864, 468],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-COORDINATOR-READ",
+          "from": "HL-PW-JOURNALS",
+          "to": "HL-PW-REVIEW-CAPTURE",
+          "points": [
+            [953, 622],
+            [741, 622]
+          ],
+          "label": [864, 603],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-HOST-READ",
+          "from": "HL-PW-JOURNALS",
+          "to": "HL-PW-TARGET-CAPTURE",
+          "points": [
+            [1040, 662],
+            [1040, 827],
+            [741, 827]
+          ],
+          "label": [864, 808],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-NODE-READ",
+          "from": "HL-PW-NODE-READERS",
+          "to": "HL-PW-REALM-EVENTS",
+          "points": [
+            [953, 1047],
+            [741, 1047]
+          ],
+          "label": [864, 1028],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-JOURNAL-PEER",
+          "from": "HL-PW-JOURNALS",
+          "to": "HL-PW-INTAKE",
+          "points": [
+            [1177, 539],
+            [1285, 539]
+          ],
+          "label": [1230, 517],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-REALM-PEER",
+          "from": "HL-PW-NODE-READERS",
+          "to": "HL-PW-INTAKE",
+          "points": [
+            [1177, 1047],
+            [1263, 1047],
+            [1263, 573],
+            [1285, 573]
+          ],
+          "label": [1318, 863],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-ORIGINAL-DISK",
+          "from": "HL-PW-INTAKE",
+          "to": "HL-PW-ORIGINALS",
+          "points": [
+            [1417, 592],
+            [1417, 702]
+          ],
+          "label": [1454, 643],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-IDP-LOGIN-EVENT",
+          "from": "HL-PW-WEB-FLOW",
+          "to": "HL-PW-REALM-EVENTS",
+          "points": [
+            [334, 1007],
+            [462, 1007],
+            [462, 1029],
+            [494, 1029]
+          ],
+          "label": [409, 989],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-IDP-WITHDRAW-EVENT",
+          "from": "HL-PW-IDP-CLOSE",
+          "to": "HL-PW-REALM-EVENTS",
+          "points": [
+            [355, 1084],
+            [460, 1084],
+            [460, 1064],
+            [494, 1064]
+          ],
+          "label": [413, 1064],
+          "routeMoved": true,
+          "labelMoved": true
+        }
+      ]
+    },
+    {
+      "id": "identity-audited-retirement",
+      "title": "Identity | Independent retirement receipt",
+      "owner": ".",
+      "subject": "HL-RC-RETIRE",
+      "presentation": true,
+      "width": 1570,
+      "height": 755,
+      "compartments": {
+        "documentation": "hide",
+        "attributes": "hide",
+        "ports": "hide"
+      },
+      "boundaries": [
+        {
+          "id": "tb",
+          "label": "Tier 0 · operation owner",
+          "kind": "tier",
+          "x": 20,
+          "y": 42,
+          "width": 777,
+          "height": 675
+        },
+        {
+          "id": "ta",
+          "label": "Tier 0 · independent logging",
+          "kind": "tier",
+          "x": 896,
+          "y": 42,
+          "width": 654,
+          "height": 675
+        }
+      ],
+      "nodes": [
+        {
+          "element": "HL-PW-APPROVAL",
+          "x": 44,
+          "y": 83,
+          "width": 730,
+          "height": 606,
+          "parent": "tb"
+        },
+        {
+          "element": "HL-RC-RETIRE",
+          "x": 68,
+          "y": 150,
+          "width": 680,
+          "height": 510,
+          "parent": "HL-PW-APPROVAL"
+        },
+        {
+          "element": "HL-RC-REGISTRY",
+          "x": 93,
+          "y": 204,
+          "width": 630,
+          "height": 152,
+          "parent": "HL-RC-RETIRE"
+        },
+        {
+          "element": "HL-RC-STATE",
+          "x": 121,
+          "y": 261,
+          "width": 218,
+          "height": 68,
+          "parent": "HL-RC-REGISTRY"
+        },
+        {
+          "element": "HL-RC-OUTBOX",
+          "x": 454,
+          "y": 261,
+          "width": 242,
+          "height": 68,
+          "parent": "HL-RC-REGISTRY"
+        },
+        {
+          "element": "HL-RC-RESULT",
+          "x": 121,
+          "y": 431,
+          "width": 218,
+          "height": 72,
+          "parent": "HL-RC-RETIRE"
+        },
+        {
+          "element": "HL-RC-CLIENT",
+          "x": 439,
+          "y": 417,
+          "width": 271,
+          "height": 136,
+          "parent": "HL-RC-RETIRE"
+        },
+        {
+          "element": "HL-RC-TRUST",
+          "x": 448,
+          "y": 480,
+          "width": 252,
+          "height": 56,
+          "parent": "HL-RC-CLIENT"
+        },
+        {
+          "element": "HL-RC-WITNESS",
+          "x": 406,
+          "y": 596,
+          "width": 289,
+          "height": 48,
+          "parent": "HL-RC-RETIRE"
+        },
+        {
+          "element": "HL-RC-AUTHORITY",
+          "x": 917,
+          "y": 83,
+          "width": 611,
+          "height": 606,
+          "parent": "ta"
+        },
+        {
+          "element": "HL-RC-NODE-1",
+          "x": 945,
+          "y": 150,
+          "width": 555,
+          "height": 366,
+          "parent": "HL-RC-AUTHORITY"
+        },
+        {
+          "element": "HL-RC-OS",
+          "x": 965,
+          "y": 212,
+          "width": 513,
+          "height": 171,
+          "parent": "HL-RC-NODE-1"
+        },
+        {
+          "element": "HL-RC-GATEWAY",
+          "x": 981,
+          "y": 280,
+          "width": 173,
+          "height": 81,
+          "parent": "HL-RC-OS"
+        },
+        {
+          "element": "HL-RC-VOTER",
+          "x": 1288,
+          "y": 280,
+          "width": 169,
+          "height": 81,
+          "parent": "HL-RC-OS"
+        },
+        {
+          "element": "HL-RC-DISK",
+          "x": 1230,
+          "y": 426,
+          "width": 228,
+          "height": 70,
+          "parent": "HL-RC-NODE-1"
+        },
+        {
+          "element": "HL-RC-NODE-2",
+          "x": 965,
+          "y": 584,
+          "width": 222,
+          "height": 72,
+          "parent": "HL-RC-AUTHORITY"
+        },
+        {
+          "element": "HL-RC-NODE-3",
+          "x": 1251,
+          "y": 584,
+          "width": 227,
+          "height": 72,
+          "parent": "HL-RC-AUTHORITY"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-RC-RETRY",
+          "from": "HL-RC-CLIENT",
+          "to": "HL-RC-OUTBOX",
+          "points": [
+            [575, 417],
+            [575, 329]
+          ],
+          "label": [631, 378],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-RC-VERIFY",
+          "from": "HL-RC-CLIENT",
+          "to": "HL-RC-WITNESS",
+          "points": [
+            [575, 553],
+            [575, 596]
+          ],
+          "label": [636, 573],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-RC-OUTCOME",
+          "from": "HL-RC-RESULT",
+          "to": "HL-RC-STATE",
+          "points": [
+            [230, 431],
+            [230, 329]
+          ],
+          "label": [294, 387],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-RC-REPLY",
+          "from": "HL-RC-RESULT",
+          "to": "HL-RC-CLIENT",
+          "points": [
+            [339, 465],
+            [439, 465]
+          ],
+          "label": [396, 442],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-RC-INTAKE",
+          "from": "HL-RC-CLIENT",
+          "to": "HL-RC-AUTHORITY",
+          "points": [
+            [710, 461],
+            [917, 461]
+          ],
+          "label": [844, 440],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-RC-READ",
+          "from": "HL-RC-GATEWAY",
+          "to": "HL-RC-VOTER",
+          "points": [
+            [1154, 321],
+            [1288, 321]
+          ],
+          "label": [1220, 299],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-RC-FLUSH",
+          "from": "HL-RC-VOTER",
+          "to": "HL-RC-DISK",
+          "points": [
+            [1374, 361],
+            [1374, 426]
+          ],
+          "label": [1412, 403],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-RC-PEER-2",
+          "from": "HL-RC-GATEWAY",
+          "to": "HL-RC-NODE-2",
+          "points": [
+            [1031, 361],
+            [1031, 584]
+          ],
+          "label": [1083, 551],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-RC-PEER-3",
+          "from": "HL-RC-GATEWAY",
+          "to": "HL-RC-NODE-3",
+          "points": [
+            [1120, 361],
+            [1120, 534],
+            [1365, 534],
+            [1365, 584]
+          ],
+          "label": [1308, 554],
+          "routeMoved": true,
+          "labelMoved": true
+        }
+      ]
+    },
+    {
+      "id": "target-receipts",
+      "title": "Identity | Target receipts",
+      "owner": ".",
+      "subject": "HL-PW-ACCESS",
+      "presentation": true,
+      "width": 1680,
+      "height": 710,
+      "compartments": {
+        "documentation": "hide",
+        "attributes": "hide",
+        "ports": "hide"
+      },
+      "nodes": [
+        {
+          "element": "HL-PW-T0",
+          "x": 18,
+          "y": 46,
+          "width": 1242,
+          "height": 636
+        },
+        {
+          "element": "HL-PW-OS",
+          "x": 40,
+          "y": 104,
+          "width": 1198,
+          "height": 556,
+          "parent": "HL-PW-T0"
+        },
+        {
+          "element": "HL-PW-SU",
+          "x": 64,
+          "y": 180,
+          "width": 244,
+          "height": 72,
+          "parent": "HL-PW-OS"
+        },
+        {
+          "element": "HL-PW-SUDO",
+          "x": 64,
+          "y": 282,
+          "width": 244,
+          "height": 72,
+          "parent": "HL-PW-OS"
+        },
+        {
+          "element": "HL-PW-GATE",
+          "x": 484,
+          "y": 229,
+          "width": 266,
+          "height": 77,
+          "parent": "HL-PW-OS"
+        },
+        {
+          "element": "HL-PW-SESSION",
+          "x": 428,
+          "y": 374,
+          "width": 378,
+          "height": 134,
+          "parent": "HL-PW-OS"
+        },
+        {
+          "element": "HL-PW-TARGET-OUTBOX",
+          "x": 450,
+          "y": 429,
+          "width": 334,
+          "height": 62,
+          "parent": "HL-PW-SESSION"
+        },
+        {
+          "element": "HL-PW-LOGIND",
+          "x": 64,
+          "y": 563,
+          "width": 244,
+          "height": 72,
+          "parent": "HL-PW-OS"
+        },
+        {
+          "element": "HL-PW-CLOSURE",
+          "x": 484,
+          "y": 563,
+          "width": 266,
+          "height": 72,
+          "parent": "HL-PW-OS"
+        },
+        {
+          "element": "HL-PW-TARGET-CLIENT",
+          "x": 954,
+          "y": 420,
+          "width": 258,
+          "height": 80,
+          "parent": "HL-PW-OS"
+        },
+        {
+          "element": "HL-RC-AUTHORITY",
+          "x": 1402,
+          "y": 420,
+          "width": 254,
+          "height": 80
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-PW-SWITCH-GATE",
+          "from": "HL-PW-SU",
+          "to": "HL-PW-GATE",
+          "points": [
+            [
+              308,
+              216
+            ],
+            [
+              398,
+              216
+            ],
+            [
+              398,
+              248
+            ],
+            [
+              484,
+              248
+            ]
+          ],
+          "label": [
+            392,
+            201
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-COMMAND-GATE",
+          "from": "HL-PW-SUDO",
+          "to": "HL-PW-GATE",
+          "points": [
+            [
+              308,
+              318
+            ],
+            [
+              398,
+              318
+            ],
+            [
+              398,
+              283
+            ],
+            [
+              484,
+              283
+            ]
+          ],
+          "label": [
+            397,
+            340
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-SESSION-CHECK",
+          "from": "HL-PW-GATE",
+          "to": "HL-PW-SESSION",
+          "points": [
+            [
+              617,
+              306
+            ],
+            [
+              617,
+              374
+            ]
+          ],
+          "label": [
+            687,
+            344
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-TARGET-ALLOW",
+          "from": "HL-PW-GATE",
+          "to": "HL-PW-TARGET-CLIENT",
+          "points": [
+            [
+              750,
+              267
+            ],
+            [
+              1083,
+              267
+            ],
+            [
+              1083,
+              420
+            ]
+          ],
+          "label": [
+            921,
+            252
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-TARGET-READ",
+          "from": "HL-PW-TARGET-CLIENT",
+          "to": "HL-PW-TARGET-OUTBOX",
+          "points": [
+            [
+              954,
+              460
+            ],
+            [
+              784,
+              460
+            ]
+          ],
+          "label": [
+            881,
+            445
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-TARGET-CLOSED",
+          "from": "HL-PW-CLOSURE",
+          "to": "HL-PW-SESSION",
+          "points": [
+            [
+              617,
+              563
+            ],
+            [
+              617,
+              508
+            ]
+          ],
+          "label": [
+            696,
+            537
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-TARGET-OBSERVE",
+          "from": "HL-PW-CLOSURE",
+          "to": "HL-PW-LOGIND",
+          "points": [
+            [
+              484,
+              599
+            ],
+            [
+              308,
+              599
+            ]
+          ],
+          "label": [
+            396,
+            582
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-TARGET-CONFIRM",
+          "from": "HL-PW-CLOSURE",
+          "to": "HL-PW-TARGET-CLIENT",
+          "points": [
+            [
+              750,
+              599
+            ],
+            [
+              1083,
+              599
+            ],
+            [
+              1083,
+              500
+            ]
+          ],
+          "label": [
+            921,
+            582
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PW-TARGET-LIVE",
+          "from": "HL-PW-TARGET-CLIENT",
+          "to": "HL-RC-AUTHORITY",
+          "points": [
+            [
+              1212,
+              460
+            ],
+            [
+              1402,
+              460
+            ]
+          ],
+          "label": [
+            1330,
+            445
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        }
+      ]
+    },
+    {
+      "id": "withdrawal-receipts",
+      "title": "Identity | Withdrawal receipts",
+      "owner": ".",
+      "subject": "HL-PW-ACCESS",
+      "presentation": true,
+      "width": 1570,
+      "height": 752,
+      "compartments": {
+        "documentation": "hide",
+        "attributes": "hide",
+        "ports": "hide"
+      },
+      "nodes": [
+        {
+          "element": "HL-PW-DESKTOP",
+          "x": 24,
+          "y": 44,
+          "width": 1064,
+          "height": 300
+        },
+        {
+          "element": "HL-PW-PAM",
+          "x": 48,
+          "y": 114,
+          "width": 506,
+          "height": 204,
+          "parent": "HL-PW-DESKTOP"
+        },
+        {
+          "element": "HL-PW-MAP",
+          "x": 68,
+          "y": 169,
+          "width": 465,
+          "height": 132,
+          "parent": "HL-PW-PAM"
+        },
+        {
+          "element": "HL-PW-MAP-STATE",
+          "x": 90,
+          "y": 223,
+          "width": 422,
+          "height": 61,
+          "parent": "HL-PW-MAP"
+        },
+        {
+          "element": "HL-PW-MAP-CLIENT",
+          "x": 788,
+          "y": 192,
+          "width": 270,
+          "height": 115,
+          "parent": "HL-PW-DESKTOP"
+        },
+        {
+          "element": "HL-PW-IDP",
+          "x": 24,
+          "y": 403,
+          "width": 317,
+          "height": 256
+        },
+        {
+          "element": "HL-PW-IDP-CLOSE",
+          "x": 46,
+          "y": 490,
+          "width": 273,
+          "height": 104,
+          "parent": "HL-PW-IDP"
+        },
+        {
+          "element": "HL-IDENTITY-REFERENCE-DB",
+          "x": 502,
+          "y": 403,
+          "width": 288,
+          "height": 256
+        },
+        {
+          "element": "HL-WD-REALM-OUTBOX",
+          "x": 523,
+          "y": 490,
+          "width": 244,
+          "height": 104,
+          "parent": "HL-IDENTITY-REFERENCE-DB"
+        },
+        {
+          "element": "HL-PW-WITHDRAW",
+          "x": 916,
+          "y": 403,
+          "width": 345,
+          "height": 321
+        },
+        {
+          "element": "HL-PW-REALM-CLIENT",
+          "x": 941,
+          "y": 490,
+          "width": 295,
+          "height": 91,
+          "parent": "HL-PW-WITHDRAW"
+        },
+        {
+          "element": "HL-PW-REALM-CHECK",
+          "x": 941,
+          "y": 639,
+          "width": 295,
+          "height": 66,
+          "parent": "HL-PW-WITHDRAW"
+        },
+        {
+          "element": "HL-RC-AUTHORITY",
+          "x": 1300,
+          "y": 174,
+          "width": 248,
+          "height": 142
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-WD-SWITCH",
+          "from": "HL-PW-MAP-CLIENT",
+          "to": "HL-PW-MAP-STATE",
+          "points": [
+            [
+              788,
+              254
+            ],
+            [
+              512,
+              254
+            ]
+          ],
+          "label": [
+            657,
+            237
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-WD-LOCAL-LIVE",
+          "from": "HL-PW-MAP-CLIENT",
+          "to": "HL-RC-AUTHORITY",
+          "points": [
+            [
+              1058,
+              248
+            ],
+            [
+              1300,
+              248
+            ]
+          ],
+          "label": [
+            1182,
+            231
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-WD-COMMIT",
+          "from": "HL-PW-IDP-CLOSE",
+          "to": "HL-WD-REALM-OUTBOX",
+          "points": [
+            [
+              319,
+              536
+            ],
+            [
+              523,
+              536
+            ]
+          ],
+          "label": [
+            420,
+            518
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-WD-READ",
+          "from": "HL-PW-REALM-CLIENT",
+          "to": "HL-WD-REALM-OUTBOX",
+          "points": [
+            [
+              941,
+              536
+            ],
+            [
+              767,
+              536
+            ]
+          ],
+          "label": [
+            850,
+            519
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-WD-RESULT",
+          "from": "HL-PW-REALM-CHECK",
+          "to": "HL-PW-REALM-CLIENT",
+          "points": [
+            [
+              1086,
+              639
+            ],
+            [
+              1086,
+              581
+            ]
+          ],
+          "label": [
+            1151,
+            613
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-WD-REALM-LIVE",
+          "from": "HL-PW-REALM-CLIENT",
+          "to": "HL-RC-AUTHORITY",
+          "points": [
+            [
+              1236,
+              536
+            ],
+            [
+              1424,
+              536
+            ],
+            [
+              1424,
+              316
+            ]
+          ],
+          "label": [
+            1476,
+            425
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        }
+      ]
     }
   ]
 }

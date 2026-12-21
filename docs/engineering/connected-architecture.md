@@ -273,6 +273,9 @@ traffic keeps that handoff open even if the cluster is healthy.
   [recovery cases](../../architecture/model/resilience/HomelabRecoveryVerificationCases.sysml)
   for qualification. The proposed Control storage realization still needs operational evidence.
   The [synthetic receipt probe](verification.md#control-audit-receipt-predicate) exercises the acknowledgment decision.
+  Follow [Trust and Identity operations](../operations/06-resilience/protected-logging.md#which-security-operations-need-an-independent-receipt)
+  through the enforcing owner to the common receipt authority. Review
+  [continuity](audit-receipts.md#verify-audit-continuity) across both owners before accepting recovery.
   [Reference state backing](../../architecture/generated/resilience/HomelabControlStateBacking.svg) maps the API, directory and issuer
   evidence scopes to their existing services and backing. Verify effective resources at the site.
 - [Database claims and backing](../../architecture/generated/control-services/ControlDatabaseClaimStorage.svg)
@@ -341,6 +344,53 @@ traffic keeps that handoff open even if the cluster is healthy.
   owns site inputs and observed evidence.
 
 ### Identity
+
+- From System Overall, follow Identity to the existing directory and provider, then
+  [passwordless access](../reference/capabilities/09-identity/02-passwordless-access.md).
+  Follow `HL-UC-IDENTITY-ENROLL` through `HL-REQ-IDENTITY-PASSWORDLESS` and
+  `HL-FN-IDENTITY-ENROLL` to the [two sign-in verifiers](../deployment/stage-05-identity/README.md#20a-enroll-the-ordinary-user-and-both-keys).
+  Trace both registrations per key back to the same ordinary person. Record local
+  and browser results separately under `HL-VC-IDENTITY-FACTORS`.
+  Continue through `HL-UC-IDENTITY-ISSUE`, `HL-REQ-IDENTITY-ISSUE` and
+  `HL-FN-IDENTITY-ISSUE` to the [workstation and broker](../deployment/stage-05-identity/README.md#20b-bind-the-workstation-and-issue-ssh-certificates).
+  Check the source, listener and grant in both directions. Follow the TPM key back
+  to the physical client, the human proof to the passwordless client and the CA to
+  its own agent. Review `HL-VC-IDENTITY-ISSUE` before using a credential as evidence
+  for subsequent host access.
+  Follow [host administration](../operations/04-identity.md#how-does-an-operator-reach-a-managed-host)
+  from `HL-UC-IDENTITY-HOST` and `HL-REQ-IDENTITY-HOST` through the
+  [host decision](../../architecture/model/platform-services/identity/IdentityFunctionalArchitecture.sysml)
+  `HL-FN-IDENTITY-HOST`. In the [selected Linux gates](../../architecture/model/platform-services/identity/IdentityProductArchitecture.sysml),
+  follow `HL-PW-GATE` back to the admitted session, the protected policy and
+  `HL-PW-APPROVAL`. Trace the latter to the administrator registration, its
+  paired directory account and the device grant. Follow the signed decision back
+  to the [target check](../deployment/stage-05-identity/README.md#20c-authorize-administrator-actions-on-the-target),
+  the one-use permit and the result in protected logging. Review `HL-VC-IDENTITY-HOST`
+  and `HL-VAL-IDENTITY-HOST` separately. [Offline checks](privileged-access-checks.md)
+  leave live admission, relay placement, effective grants, signing custody, termination
+  and operator validation open. Preserve Foundation commissioning and independent recovery.
+
+- [Protected access evidence](../operations/04-identity.md#where-is-the-protected-original-for-an-access-decision)
+  joins the decisions to their approved transport. Follow `HL-TRUST-EVENTS` from
+  issuance, renewal and revocation to OpenXPKI's audit appender, the enrolled file
+  reader and the [issuer path](../deployment/stage-03-logging/procedures/sources.md#trust-and-identity-sources).
+  Follow `HL-PW-EVENTS` from the workstation, broker, controller and each destination
+  to the existing journal on the executing OS. Trace Keycloak through the scheduled
+  pod and the Control node's own collector. Both paths reuse the same TLS receiver
+  and protected disk. Trace each original back to the enforcing owner and its private
+  outcome. Check `HL-VC-TRUST-EVENTS` and `HL-VC-ID-EVENTS` independently of the
+  operation's authorization, any durable receipt and the stakeholder decision.
+
+- [Identity withdrawal](../operations/identity-withdrawal.md) connects
+  `HL-UC-IDENTITY-WITHDRAWAL` and `HL-REQ-IDENTITY-WITHDRAWAL` through
+  `HL-FN-IDENTITY-WITHDRAWAL` to `hostAccess.withdrawalControl`. Follow
+  `HL-PW-WITHDRAW` to the local sign-in mapping, directory, federation, issuer,
+  administrator verifier, target state and active Linux sessions. Continue to
+  independent consumers that may retain a grant, token or session. Walk each
+  result back from `HL-PW-EVIDENCE` to the owner and window in `HL-PW-PLAN`.
+  [Verification](verification.md) separates observed closure, timely withdrawal
+  and restoration of service and protection. Keep the owner decision in
+  `HL-VAL-IDENTITY-ACCESS` separate from `HL-VC-IDENTITY-WITHDRAWAL`.
 
 - [Stage 5 human access](../deployment/stage-05-identity/README.md#step-22-commission-human-cli-login-and-namespace-access)
   connects directory and provider evidence to the consuming API's own role decision.
@@ -417,6 +467,20 @@ certificate enrollment, and routine service use.
 - [Infrastructure PKI chain evidence](../../architecture/generated/trust/HomelabInfrastructureTrustChain.svg)
   correlates the delivered leaf and TLS finding with the accepted ceremony return and the
   independently qualified public issuer certificate.
+- From **Trust** in System Overall follow [issuer, provider, publication and custody](../../architecture/model/platform-services/trust/CryptographicTrustLogicalArchitecture.sysml)
+  to the [certificate authority solution](../../architecture/model/platform-services/trust/CryptographicTrustProductArchitecture.sysml).
+  Commissioning and recovery share the [independent issuer requirement](../../architecture/model/platform-services/trust/CryptographicTrustRequirements.sysml).
+  The administrator [reviews activation](../../architecture/model/platform-services/trust/CryptographicTrustFunctionalArchitecture.sysml)
+  against the accepted infrastructure return. Follow the [use cases](../../architecture/model/platform-services/trust/CryptographicTrustUseCases.sysml)
+  back from the [readiness and recovery checks](../../architecture/model/platform-services/trust/CryptographicTrustVerificationCases.sysml).
+- Follow [renewal and revocation](../../architecture/generated/trust/CertificateLifecycle.svg)
+  from the TLS endpoint to its approved operation, returned leaf and chain. Trace the
+  relying client back through published trust objects to the same issuer. A retry
+  preserves the operation. Renewal replaces the leaf. Trace a logging producer through
+  [its own enrollment](../../architecture/model/platform-services/trust/HomelabCertificateEnrollment.sysml).
+  Check expiry, a failed change and refusal by each affected client separately.
+  Reconcile the retained first records with the later logging handoff. Keep Control write receipts
+  and client verification as separate decisions.
 - [Infrastructure issuer placement](../../architecture/generated/trust/HomelabIssuerProductArchitecture.svg) traces
   the selected `ca-1` VM, Debian, OpenXPKI, MariaDB and public endpoint to external platform resources.
 - The [enrollment](../../architecture/model/platform-services/trust/HomelabCertificateEnrollment.sysml),
@@ -445,7 +509,7 @@ Control writes. Continue to the product placement for VM disks, network and exec
 | --- | --- |
 | Responsibility | Trust owns the infrastructure **Certificate issuance** role. That authority approves and issues within its scope and retains its own original state. |
 | Behavior and obligation | [Certificate enrollment](../../architecture/model/platform-services/trust/HomelabCertificateEnrollment.sysml) describes the client/operator scenario, its workflow, the permitted-request and completion requirement, and the planned verification case. The issuing authority owns policy and completion. Applicable Control writes also need an independent protected logging receipt. The signing action belongs to the accepted key provider. |
-| Selected implementation | The [issuer product model](../../architecture/model/platform-services/trust/HomelabIssuerProductArchitecture.sysml) allocates the issuing role, policy assessment and workflow commit to **OpenXPKI** inside **Debian** inside **ca-1**. In the [placement view](../../architecture/generated/trust/HomelabIssuerProductArchitecture.svg), follow OpenXPKI to **MariaDB** for state and to the selected key provider. Apache serves approved public objects as a distinct responsibility. |
+| Selected implementation | The [issuer product model](../../architecture/model/platform-services/trust/HomelabIssuerProductArchitecture.sysml) allocates the issuing role, policy assessment and workflow commit to **OpenXPKI** inside **Debian** inside **ca-1**. In the [solution](../../architecture/generated/trust/CryptographicTrustSolution.svg), follow the issuer to the signing provider and Apache to the signed public objects. In the [placement view](../../architecture/generated/trust/HomelabIssuerProductArchitecture.svg), follow **MariaDB** to the bind mount and verify the volume on `scsi1`. |
 | Platform and evidence | The same VM attaches its NIC to the cryptographic-services network and uses Proxmox execution and disk backing. It binds the [platform boot contract](../../architecture/model/cloud-infrastructure/shared-platform/hosting/PlatformBootIntegrity.sysml) to its own boot boundary and vTPM. The host and datastore are site selections. Boot enforcement and any enrolled unlock require observations. |
 
 In the fresh `ca-1` example, the VM owns its vTPM state. The signed boot path checks the
@@ -686,9 +750,9 @@ Start with the exact source database and provider. End with a clean target, veri
 records, restored service and independent evidence of renewed protection.
 
 Follow the [issuer workflow](../../architecture/model/platform-services/trust/HomelabCertificateEnrollment.sysml)
-to the optional [`ca-1-os` journal](../../architecture/model/security-and-privacy/trust-and-evidence/ProtectedLogProducerRealization.sysml).
+to the [`ca-1-os` journal and `ca-1-audit` file](../../architecture/model/security-and-privacy/trust-and-evidence/ProtectedLogProducerRealization.sysml).
 Keep early issuer evidence under custody until the operator can reconcile it.
-At `log-1` check the authenticated stream, original and isolated restore. Then follow
+At `log-1` check each authenticated stream, original and isolated restore. Then follow
 the [independent response view](../operations/06-resilience/protected-logging.md#how-is-fault-survival-demonstrated)
 to the operator. [Check source silence, detector silence and workload visibility](operations-evidence.md)
 separately. A workload dashboard cannot establish delivery during a Tier 1 outage.
@@ -707,6 +771,31 @@ keep that readback distinct from isolated restore and from the independent audit
   follows the per-node agents, local queues and protected submission path. Each route is separate from
   the [write acknowledgment decision](verification.md#control-audit-receipt-predicate).
 
+- [Security-sensitive operations](../../architecture/generated/trust-and-evidence/SensitiveOperationCoverage.svg)
+  connects the issuer and access owner selections to `HL-UC-PL-SENSITIVE`. Follow
+  `HL-REQ-TRUST-RECEIPTS` and `HL-REQ-ID-RECEIPTS` through the two review actions
+  to the [actual writer and independent receipt authority](implementation-binding.md#security-sensitive-operation-coverage).
+  Check return paths under `HL-VC-TRUST-RECEIPTS`, `HL-VC-ID-RECEIPTS` and
+  `HL-VC-PL-SENSITIVE`. Receipt review cannot establish an operator's authorization.
+
+- [Target receipts](../operations/04-identity.md#when-can-a-target-release-a-command-or-confirm-closure)
+  follows host administration and withdrawal through the destination's authorization
+  and session custody roles. The selected Control target owns the OS, protected
+  session store, outbox and receipt client. Trace `HL-PW-TARGET-SEND` and
+  `HL-PW-TARGET-REPLY` to the same authority as the broker. Return through
+  `HL-VC-ID-TARGET-RECEIPTS`. Qualify every actual tier and session independently.
+- [Withdrawal receipts](../operations/identity-withdrawal.md#confirm-withdrawal-receipts)
+  follows the withdrawal coordinator to the selected Keycloak database and
+  the workstation to its active PAM mapping. Both writers use the shared
+  authority. Return through `HL-VC-ID-WITHDRAW-RECEIPTS` and check
+  the withdrawal SLA and active sessions independently.
+- [Independent retirement receipt](../../architecture/generated/trust-and-evidence/IndependentRetirementReceipt.svg)
+  follows `HL-UC-PL-RECEIPT` into the broker registry, its receipt client and the
+  independent Tier 0 authority. Follow `HL-RC-SEND` and `HL-RC-RETURN` to the
+  [three selected voters](audit-receipts.md#select-the-authority), their shared
+  platform host references, local state disks and approved admin attachment.
+  Return through `HL-VC-PL-RECEIPT` to the Identity withdrawal case.
+
 - [Evidence, telemetry and recovery](../../architecture/generated/trust-and-evidence/HomelabLoggingAndTelemetry.svg)
   distinguishes operational signals from protected originals. Follow [independent health](../../architecture/generated/trust-and-evidence/IndependentHealthRuntime.svg),
   [protected logging](../../architecture/generated/trust-and-evidence/ProtectedLoggingReferencePath.svg),
@@ -714,6 +803,23 @@ keep that readback distinct from isolated restore and from the independent audit
   to the relevant providers and retained resources.
 - Follow the [independent monitor guest](../../architecture/generated/trust-and-evidence/IndependentMonitoringPlacement.svg)
   to the management NIC, its local disk for boot and history, and the optional existing-host path.
+- In the [collection and custody solution](../../architecture/generated/trust-and-evidence/ProtectedLoggingSolution.svg),
+  follow `ca-1` into the [two issuer streams](../deployment/stage-03-logging/README.md#step-3-select-producers).
+  The Debian guest owns its journal and optional forwarder. OpenXPKI owns its audit file.
+  Each [sender](../../architecture/model/security-and-privacy/trust-and-evidence/ProtectedLogProducerRealization.sysml)
+  references the source it reads. Follow the [stream collection and flow](../../architecture/model/cloud-service-management/operations/ProtectedLoggingProductArchitecture.sysml)
+  to the existing receiver in the EL10 guest and the original on `log-1`'s data disk.
+  The [handoff and replay decisions](../../architecture/model/cloud-service-management/operations/ProtectedLoggingFunctionalArchitecture.sysml)
+  reuse the enrollment check. Trace them back through [continuity and release](../../architecture/model/cloud-service-management/operations/ProtectedLoggingRequirements.sysml)
+  to the [commissioning and custody scenarios](../../architecture/model/cloud-service-management/operations/ProtectedLoggingUseCases.sysml).
+  An incomplete selection withholds producer qualification even when one stream passes.
+- For the [Services KaaS solution](../../architecture/generated/trust-and-evidence/ObservabilitySolution.svg),
+  follow a reader back to the copies eligible for its source and interval. The
+  [query and projection decisions](../../architecture/model/cloud-service-management/operations/ObservabilityFunctionalArchitecture.sysml)
+  belong to [analysis and ingestion](../../architecture/model/cloud-service-management/operations/ObservabilityLogicalArchitecture.sysml).
+  Follow [each requirement](../../architecture/model/cloud-service-management/operations/ObservabilityRequirements.sysml)
+  to its [recovery or change scenario](../../architecture/model/cloud-service-management/operations/ObservabilityUseCases.sysml).
+  Remove search from the review path and check independent alerts and original recovery again.
 - The [Stage 08 native deployment choice](../../architecture/model/cloud-service-management/operations/ObservabilityDeploymentProfiles.sysml)
   selects one central telemetry runtime for each adopted deployment. Both variants take the same Tier 1
   responsibilities and share recovery and original-evidence boundaries. The site records the selected variant

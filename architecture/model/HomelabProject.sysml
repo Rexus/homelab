@@ -36,6 +36,12 @@ package HomelabProject {
     dependency <'HL-PROJECT-VERIFICATION'> from project to HomelabVerificationCases;
     dependency <'HL-PROJECT-CAPABILITIES'> from project to HomelabCapabilityArchitecture;
     dependency <'HL-PROJECT-VIEWS'> from project to HomelabViews;
+    dependency <'HL-PROJECT-TRUST-SCENARIOS'> from project to CryptographicTrustUseCases;
+    dependency <'HL-PROJECT-TRUST-SPEC'> from project to CryptographicTrustRequirements;
+    dependency <'HL-PROJECT-TRUST-FUNCTIONS'> from project to CryptographicTrustFunctionalArchitecture;
+    dependency <'HL-PROJECT-TRUST-LOGICAL'> from project to CryptographicTrustLogicalArchitecture;
+    dependency <'HL-PROJECT-TRUST-PRODUCT'> from project to CryptographicTrustProductArchitecture;
+    dependency <'HL-PROJECT-TRUST-CASES'> from project to CryptographicTrustVerificationCases;
     dependency <'HL-PROJECT-ISSUER-PRODUCT'> from project to HomelabIssuerProductArchitecture;
     dependency <'HL-PROJECT-INFRASTRUCTURE-TRUST-CHAIN'> from project to HomelabInfrastructureTrustChain;
     dependency <'HL-PROJECT-NETWORK-PLAN'> from project to PlatformNetworkArchitecture;
@@ -81,7 +87,12 @@ package HomelabProject {
     dependency <'HL-PROJECT-CEREMONY-ENVIRONMENT'> from project to CeremonyEnvironmentReference;
     dependency <'HL-PROJECT-RUNTIME-TRUST'> from project to HomelabRuntimeTrust;
     dependency <'HL-PROJECT-SECRET-ACCESS'> from project to HomelabSecretAccess;
+    dependency <'HL-PROJECT-IDENTITY-SCENARIOS'> from project to IdentityUseCases;
+    dependency <'HL-PROJECT-IDENTITY-SPEC'> from project to IdentityRequirements;
+    dependency <'HL-PROJECT-IDENTITY-FUNCTIONS'> from project to IdentityFunctionalArchitecture;
+    dependency <'HL-PROJECT-IDENTITY-LOGICAL'> from project to IdentityLogicalArchitecture;
     dependency <'HL-PROJECT-IDENTITY-PRODUCT-ARCHITECTURE'> from project to IdentityProductArchitecture;
+    dependency <'HL-PROJECT-IDENTITY-CASES'> from project to IdentityVerificationCases;
     dependency <'HL-PROJECT-PRIVATE-API-ENDPOINT'> from project to HomelabPrivateApiEndpoint;
     dependency <'HL-PROJECT-ACCESS-PRODUCT-ARCHITECTURE'> from project to HomelabAccessProductArchitecture;
     dependency <'HL-PROJECT-DELIVERY-REFERENCE-BEHAVIOR'> from project to HomelabDeliveryReferenceBehavior;
@@ -90,6 +101,17 @@ package HomelabProject {
     dependency <'HL-PROJECT-RECOVERY-ACCESS-ARCHITECTURE'> from project to RecoveryAccessArchitecture;
     dependency <'HL-PROJECT-GITLAB-DATA-BACKUP'> from project to GitLabDataBackupRealization;
     dependency <'HL-PROJECT-INDEPENDENT-OPERATIONS-PRODUCT-ARCHITECTURE'> from project to IndependentOperationsProductArchitecture;
+    dependency <'HL-PROJECT-PL-SCENARIOS'> from project to ProtectedLoggingUseCases;
+    dependency <'HL-PROJECT-PL-SPEC'> from project to ProtectedLoggingRequirements;
+    dependency <'HL-PROJECT-PL-FUNCTIONS'> from project to ProtectedLoggingFunctionalArchitecture;
+    dependency <'HL-PROJECT-PL-LOGICAL'> from project to ProtectedLoggingLogicalArchitecture;
+    dependency <'HL-PROJECT-PL-PRODUCT'> from project to ProtectedLoggingProductArchitecture;
+    dependency <'HL-PROJECT-PL-CASES'> from project to ProtectedLoggingVerificationCases;
+    dependency <'HL-PROJECT-OBS-SCENARIOS'> from project to ObservabilityUseCases;
+    dependency <'HL-PROJECT-OBS-SPEC'> from project to ObservabilityRequirements;
+    dependency <'HL-PROJECT-OBS-FUNCTIONS'> from project to ObservabilityFunctionalArchitecture;
+    dependency <'HL-PROJECT-OBS-LOGICAL'> from project to ObservabilityLogicalArchitecture;
+    dependency <'HL-PROJECT-OBS-CASES'> from project to ObservabilityVerificationCases;
     dependency <'HL-PROJECT-OBSERVABILITY-PRODUCT-ARCHITECTURE'> from project to ObservabilityProductArchitecture;
 
     dependency <'HL-PROJECT-OBSERVABILITY-VM-REALIZATION'> from project to ObservabilityVmRealization;

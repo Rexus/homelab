@@ -1,6 +1,6 @@
 # Root, issuer and ceremony figures
 
-The [editable SVG](stage2-trust.svg) opens the [trust deployment](../../deployment/stage-02-trust/README.md).
+The [editable SVG](stage2-trust.svg) accompanies [issuer key selection](../../deployment/stage-02-trust/README.md#step-1-prepare-issuer-and-key-custody).
 It shows the online issuer, its selected signing-provider interface and persistent application state.
 ORCA remains in separate offline custody below the connected runtime. Its dashed link carries signed
 public objects through controlled media; there is no network route to the root.

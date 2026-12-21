@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1550 545" role="img" aria-labelledby="title" data-view-id="protected-checkpoint-recovery">
 <title id="title">Protected logging | Original custody and checkpoint recovery</title>
-<metadata>renderer=skyview-svg-12; source-sha256=f8cbb3424bcdd34d040ed8d0843837f827ddd093f49735d772209aa602d80e31; view-sha256=61fb93895050a3791f5f548c577ff280dfb429fbfdbec6a9a457c83f71581385</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=48f3044c641d9b4b9d4f90e3fa9e88a5a47759a6f31002e5f03f34520bf9daf7; view-sha256=61fb93895050a3791f5f548c577ff280dfb429fbfdbec6a9a457c83f71581385</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

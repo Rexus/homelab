@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1380 875" role="img" aria-labelledby="title" data-view-id="protected-logging-sensitive">
+<title id="title">Protected logging | Security-sensitive operations</title>
+<metadata>renderer=skyview-svg-12; source-sha256=5856622b7a9155f9fcf2968a01be9495d01ebca34e0952de50fe4bfd815d44a6; view-sha256=7fdf586326299379c262cb9ea8a72c71762d2fc950ae285d3fc4fdc7d094065d</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1380" height="875" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-model="HL-OP-ACCESS" data-parent=""><title>IdentityProductArchitecture::accessOperations</title>
+<g transform="translate(40 60)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 743 549" width="743" height="549"><title>IdentityProductArchitecture::accessOperations</title><rect class="diagram-card-paper" x=".75" y=".75" width="741.5" height="547.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H738.5 A3 3 0 0 1 741.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="741.5" height="547.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">accessOperations</text></svg></g></g>
+<g data-model="HL-OP-ENROLL" data-parent="HL-OP-ACCESS"><title>IdentityProductArchitecture::accessOperations::Enroll workstation key</title>
+<g transform="translate(68 128)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332 76" width="332" height="76"><title>IdentityProductArchitecture::accessOperations::Enroll workstation key</title><rect class="diagram-card-outline" x=".75" y=".75" width="330.5" height="74.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Enroll workstation key</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SensitiveOperation</text></svg></g></g>
+<g data-model="HL-OP-SSH" data-parent="HL-OP-ACCESS"><title>IdentityProductArchitecture::accessOperations::Issue SSH credentials</title>
+<g transform="translate(422 128)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332 76" width="332" height="76"><title>IdentityProductArchitecture::accessOperations::Issue SSH credentials</title><rect class="diagram-card-outline" x=".75" y=".75" width="330.5" height="74.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Issue SSH credentials</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SensitiveOperation</text></svg></g></g>
+<g data-model="HL-OP-DEVICE" data-parent="HL-OP-ACCESS"><title>IdentityProductArchitecture::accessOperations::Withdraw workstation key</title>
+<g transform="translate(68 222)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332 76" width="332" height="76"><title>IdentityProductArchitecture::accessOperations::Withdraw workstation key</title><rect class="diagram-card-outline" x=".75" y=".75" width="330.5" height="74.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Withdraw workstation key</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SensitiveOperation</text></svg></g></g>
+<g data-model="HL-OP-SWITCH" data-parent="HL-OP-ACCESS"><title>IdentityProductArchitecture::accessOperations::Approve account switch</title>
+<g transform="translate(422 222)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332 76" width="332" height="76"><title>IdentityProductArchitecture::accessOperations::Approve account switch</title><rect class="diagram-card-outline" x=".75" y=".75" width="330.5" height="74.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approve account switch</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SensitiveOperation</text></svg></g></g>
+<g data-model="HL-OP-ROOT" data-parent="HL-OP-ACCESS"><title>IdentityProductArchitecture::accessOperations::Approve root request</title>
+<g transform="translate(68 316)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332 76" width="332" height="76"><title>IdentityProductArchitecture::accessOperations::Approve root request</title><rect class="diagram-card-outline" x=".75" y=".75" width="330.5" height="74.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approve root request</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SensitiveOperation</text></svg></g></g>
+<g data-model="HL-OP-RETIRE" data-parent="HL-OP-ACCESS"><title>IdentityProductArchitecture::accessOperations::Retire administrator key</title>
+<g transform="translate(422 316)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332 76" width="332" height="76"><title>IdentityProductArchitecture::accessOperations::Retire administrator key</title><rect class="diagram-card-outline" x=".75" y=".75" width="330.5" height="74.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Retire administrator key</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SensitiveOperation</text></svg></g></g>
+<g data-model="HL-OP-REALM" data-parent="HL-OP-ACCESS"><title>IdentityProductArchitecture::accessOperations::Remove realm access</title>
+<g transform="translate(68 410)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332 76" width="332" height="76"><title>IdentityProductArchitecture::accessOperations::Remove realm access</title><rect class="diagram-card-outline" x=".75" y=".75" width="330.5" height="74.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Remove realm access</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SensitiveOperation</text></svg></g></g>
+<g data-model="HL-OP-PAM" data-parent="HL-OP-ACCESS"><title>IdentityProductArchitecture::accessOperations::Remove local sign-in</title>
+<g transform="translate(422 410)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332 76" width="332" height="76"><title>IdentityProductArchitecture::accessOperations::Remove local sign-in</title><rect class="diagram-card-outline" x=".75" y=".75" width="330.5" height="74.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Remove local sign-in</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SensitiveOperation</text></svg></g></g>
+<g data-model="HL-OP-END" data-parent="HL-OP-ACCESS"><title>IdentityProductArchitecture::accessOperations::Terminate active session</title>
+<g transform="translate(68 504)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332 76" width="332" height="76"><title>IdentityProductArchitecture::accessOperations::Terminate active session</title><rect class="diagram-card-outline" x=".75" y=".75" width="330.5" height="74.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Terminate active session</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SensitiveOperation</text></svg></g></g>
+<g data-model="HL-OP-PERMIT" data-parent="HL-OP-ACCESS"><title>IdentityProductArchitecture::accessOperations::Authorize target command</title>
+<g transform="translate(422 504)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332 76" width="332" height="76"><title>IdentityProductArchitecture::accessOperations::Authorize target command</title><rect class="diagram-card-outline" x=".75" y=".75" width="330.5" height="74.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Authorize target command</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SensitiveOperation</text></svg></g></g>
+<g data-model="HL-OP-ISSUER" data-parent=""><title>CryptographicTrustProductArchitecture::issuerOperations</title>
+<g transform="translate(40 656)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 743 179" width="743" height="179"><title>CryptographicTrustProductArchitecture::issuerOperations</title><rect class="diagram-card-paper" x=".75" y=".75" width="741.5" height="177.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H738.5 A3 3 0 0 1 741.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="741.5" height="177.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">issuerOperations</text></svg></g></g>
+<g data-model="HL-OP-ISSUE" data-parent="HL-OP-ISSUER"><title>CryptographicTrustProductArchitecture::issuerOperations::Issue or renew a certificate</title>
+<g transform="translate(68 729)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332 76" width="332" height="76"><title>CryptographicTrustProductArchitecture::issuerOperations::Issue or renew a certificate</title><rect class="diagram-card-outline" x=".75" y=".75" width="330.5" height="74.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Issue or renew a certificate</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SensitiveOperation</text></svg></g></g>
+<g data-model="HL-OP-REVOKE" data-parent="HL-OP-ISSUER"><title>CryptographicTrustProductArchitecture::issuerOperations::Revoke a certificate</title>
+<g transform="translate(422 729)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332 76" width="332" height="76"><title>CryptographicTrustProductArchitecture::issuerOperations::Revoke a certificate</title><rect class="diagram-card-outline" x=".75" y=".75" width="330.5" height="74.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Revoke a certificate</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SensitiveOperation</text></svg></g></g>
+<g data-model="HL-RC-AUTHORITY" data-parent=""><title>ProtectedLoggingProductArchitecture::Independent receipt authority</title>
+<g transform="translate(1035 257)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 312 495" width="312" height="495"><title>ProtectedLoggingProductArchitecture::Independent receipt authority</title><rect class="diagram-card-paper" x=".75" y=".75" width="310.5" height="493.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H307.5 A3 3 0 0 1 310.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="310.5" height="493.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independent receipt authority</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ReceiptCluster</text></svg></g></g>
+<g data-model="HL-RC-NODE-1" data-parent="HL-RC-AUTHORITY"><title>ProtectedLoggingProductArchitecture::Independent receipt authority::receipt-1</title>
+<g transform="translate(1063 334)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 257 104" width="257" height="104"><title>ProtectedLoggingProductArchitecture::Independent receipt authority::receipt-1</title><rect class="diagram-card-outline" x=".75" y=".75" width="255.5" height="102.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">receipt-1</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ReceiptNode</text></svg></g></g>
+<g data-model="HL-RC-NODE-2" data-parent="HL-RC-AUTHORITY"><title>ProtectedLoggingProductArchitecture::Independent receipt authority::receipt-2</title>
+<g transform="translate(1063 468)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 257 104" width="257" height="104"><title>ProtectedLoggingProductArchitecture::Independent receipt authority::receipt-2</title><rect class="diagram-card-outline" x=".75" y=".75" width="255.5" height="102.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">receipt-2</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ReceiptNode</text></svg></g></g>
+<g data-model="HL-RC-NODE-3" data-parent="HL-RC-AUTHORITY"><title>ProtectedLoggingProductArchitecture::Independent receipt authority::receipt-3</title>
+<g transform="translate(1063 602)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 257 104" width="257" height="104"><title>ProtectedLoggingProductArchitecture::Independent receipt authority::receipt-3</title><rect class="diagram-card-outline" x=".75" y=".75" width="255.5" height="102.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">receipt-3</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ReceiptNode</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OP-ACCESS-AUTHORITY" data-kind="dependency" data-from="HL-OP-ACCESS" data-to="HL-RC-AUTHORITY"><title>IdentityProductArchitecture::Independent receipt</title><polyline class="relationship-line" points="783,360 1035,360 "/>
+<path class="relationship-label-leader" d="M906 360 L906 338"/>
+<text x="906" y="333" class="relationship-label">Independent receipt</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-OP-ISSUER-AUTHORITY" data-kind="dependency" data-from="HL-OP-ISSUER" data-to="HL-RC-AUTHORITY"><title>CryptographicTrustProductArchitecture::Independent receipt</title><polyline class="relationship-line" points="783,745 910,745 910,645 1035,645 "/>
+<path class="relationship-label-leader" d="M919 645 L919 624"/>
+<text x="919" y="619" class="relationship-label">Independent receipt</text></g>
+</svg>

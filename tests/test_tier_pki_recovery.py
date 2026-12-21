@@ -12,12 +12,16 @@ from tier_repo_test_support import TierRepositoryTestCase
 
 class RecoveryContracts(TierRepositoryTestCase):
     def test_native_runtime_prerequisites_keep_acl_and_trust_as_separate_packages(self):
-        task = yaml.safe_load((ROLE / 'tasks/packages.yml').read_text())[0]['ansible.builtin.apt']
-        self.assertIn('ca-certificates', task['name'])
-        self.assertIn('acl', task['name'])
-        self.assertTrue(all(isinstance(name, str) and not any(c.isspace() for c in name)
-                            for name in task['name']))
-        self.assertEqual(task['policy_rc_d'], 101)
+        tasks = yaml.safe_load((ROLE / 'tasks/packages.yml').read_text())
+        self.assertEqual(tasks[0]['ansible.builtin.import_tasks'], 'repository.yml')
+        repository = yaml.safe_load((ROLE / 'tasks/repository.yml').read_text())
+        for phase, required in ((repository, {'ca-certificates', 'python3-debian'}),
+                                (tasks, {'acl', 'python3-pymysql', 'python3-cryptography'})):
+            task = next(item['ansible.builtin.apt'] for item in phase if 'ansible.builtin.apt' in item)
+            self.assertTrue(required.issubset(task['name']))
+            self.assertTrue(all(isinstance(name, str) and not any(c.isspace() for c in name)
+                                for name in task['name']))
+            self.assertEqual(task['policy_rc_d'], 101)
 
     def test_recovery_tasks_are_shipped_with_the_owning_tier(self):
         self.generate()

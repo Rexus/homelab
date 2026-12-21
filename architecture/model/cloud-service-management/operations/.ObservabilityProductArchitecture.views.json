@@ -1661,6 +1661,54 @@
           ]
         }
       ]
+    },
+    {
+      "id": "observability-solution",
+      "title": "Observability | Services KaaS solution",
+      "owner": ".",
+      "subject": "HL-OBS-SOLUTION",
+      "presentation": true,
+      "width": 2160,
+      "height": 1100,
+      "compartments": {"documentation": "hide", "attributes": "hide", "ports": "hide"},
+      "boundaries": [
+        {"id": "services", "label": "Tier 1  |  Services KaaS", "kind": "group", "x": 373, "y": 49, "width": 1740, "height": 674},
+        {"id": "independent", "label": "Tier 0  |  Independent sources", "kind": "group", "x": 26, "y": 827, "width": 1280, "height": 226}
+      ],
+      "nodes": [
+        {"element": "HL-OBS-SOL-PRODUCERS", "x": 47, "y": 335, "width": 220, "height": 80},
+        {"element": "HL-OBS-SOL-GATEWAY", "x": 425, "y": 335, "width": 230, "height": 80, "parent": "services"},
+        {"element": "HL-OBS-SOL-METRICS", "x": 835, "y": 140, "width": 246, "height": 80, "parent": "services"},
+        {"element": "HL-OBS-SOL-PREP", "x": 835, "y": 335, "width": 246, "height": 80, "parent": "services"},
+        {"element": "HL-OBS-SOL-SEARCH", "x": 1260, "y": 335, "width": 238, "height": 80, "parent": "services"},
+        {"element": "HL-OBS-SOL-GRAFANA", "x": 1661, "y": 140, "width": 244, "height": 80, "parent": "services"},
+        {"element": "HL-OBS-SOL-QUERY", "x": 1260, "y": 140, "width": 238, "height": 80, "parent": "services"},
+        {"element": "HL-OBS-SOL-DB", "x": 1661, "y": 605, "width": 244, "height": 80, "parent": "services"},
+        {"element": "HL-OBS-SOL-DASH", "x": 1661, "y": 335, "width": 244, "height": 80, "parent": "services"},
+        {"element": "HL-OBS-SOL-DIAGNOSTICS", "x": 835, "y": 605, "width": 246, "height": 80, "parent": "services"},
+        {"element": "HL-OBS-SOL-CLUSTER", "x": 425, "y": 605, "width": 230, "height": 80, "parent": "services"},
+        {"element": "HL-OBS-SOL-MONITOR", "x": 48, "y": 914, "width": 250, "height": 80, "parent": "independent"},
+        {"element": "HL-OBS-SOL-BRIDGE", "x": 450, "y": 914, "width": 256, "height": 80, "parent": "independent"},
+        {"element": "HL-OBS-SOL-PROJECTION", "x": 882, "y": 914, "width": 285, "height": 80, "parent": "independent"},
+        {"element": "HL-OBS-SOL-NETMETRICS", "x": 1260, "y": 605, "width": 238, "height": 80, "parent": "services"}
+      ],
+      "edges": [
+        {"element": "HL-OBS-SOL-R1", "from": "HL-OBS-SOL-PRODUCERS", "to": "HL-OBS-SOL-GATEWAY", "points": [[267,375],[425,375]], "label": [301,300], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-OBS-SOL-R2", "from": "HL-OBS-SOL-GATEWAY", "to": "HL-OBS-SOL-METRICS", "points": [[602,335],[602,268],[460,268],[460,180],[835,180]], "label": [725,110], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-OBS-SOL-R3", "from": "HL-OBS-SOL-GATEWAY", "to": "HL-OBS-SOL-PREP", "points": [[655,375],[835,375]], "label": [797,240], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-OBS-SOL-R4", "from": "HL-OBS-SOL-PREP", "to": "HL-OBS-SOL-SEARCH", "points": [[1081,375],[1260,375]], "label": [1171,438], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-OBS-SOL-R5", "from": "HL-OBS-SOL-GRAFANA", "to": "HL-OBS-SOL-QUERY", "points": [[1661,180],[1498,180]], "label": [1580,159], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-OBS-SOL-R6", "from": "HL-OBS-SOL-QUERY", "to": "HL-OBS-SOL-METRICS", "points": [[1260,180],[1081,180]], "label": [1170,159], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-OBS-SOL-R7", "from": "HL-OBS-SOL-GRAFANA", "to": "HL-OBS-SOL-DB", "points": [[1905,180],[2055,180],[2055,645],[1905,645]], "label": [1990,625], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-OBS-SOL-R8", "from": "HL-OBS-SOL-DASH", "to": "HL-OBS-SOL-SEARCH", "points": [[1661,375],[1498,375]], "label": [1583,353], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-OBS-SOL-R9", "from": "HL-OBS-SOL-GATEWAY", "to": "HL-OBS-SOL-CLUSTER", "points": [[540,415],[540,605]], "label": [478,580], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-OBS-SOL-R10", "from": "HL-OBS-SOL-DIAGNOSTICS", "to": "HL-OBS-SOL-CLUSTER", "points": [[835,645],[655,645]], "label": [745,625], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-OBS-SOL-R11", "from": "HL-OBS-SOL-MONITOR", "to": "HL-OBS-SOL-BRIDGE", "points": [[298,954],[450,954]], "label": [382,1031], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-OBS-SOL-R12", "from": "HL-OBS-SOL-BRIDGE", "to": "HL-OBS-SOL-GATEWAY", "points": [[514,914],[514,784],[350,784],[350,470],[472,470],[472,415]], "label": [676,765], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-OBS-SOL-R13", "from": "HL-OBS-SOL-PROJECTION", "to": "HL-OBS-SOL-GATEWAY", "points": [[1024,914],[1024,792],[1590,792],[1590,504],[633,504],[633,415]], "label": [1050,480], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-OBS-SOL-R14", "from": "HL-OBS-SOL-NETMETRICS", "to": "HL-OBS-SOL-DIAGNOSTICS", "points": [[1260,645],[1081,645]], "label": [1170,624], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-OBS-SOL-R15", "from": "HL-OBS-SOL-NETMETRICS", "to": "HL-OBS-SOL-GATEWAY", "points": [[1380,605],[1380,561],[600,561],[600,415]], "label": [945,540], "routeMoved": true, "labelMoved": true}
+      ]
     }
   ]
 }

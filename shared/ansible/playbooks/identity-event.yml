@@ -1,0 +1,8 @@
+---
+- name: Stage the decision marker on one selected Linux producer
+  hosts: identity_event_hosts
+  gather_facts: true
+  become: true
+  any_errors_fatal: true
+  roles:
+    - identity_event

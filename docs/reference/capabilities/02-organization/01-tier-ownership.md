@@ -122,10 +122,12 @@ and clients also belong to Tier 2, without infrastructure credentials. Tier 1
 Internet-facing build runners and authoritative mirrors use separate DMZ subnets;
 sharing a zone never transfers ownership or grants peer access.
 
-Privileged jump hosts, bootstrap VMs and infrastructure runners belong to Tier 0
-on protected Control networks, not the public DMZ. A remote access boundary
-requires a separately isolated entry service and an explicit target-tier access
-contract; it must not place Tier 0 credentials on an ordinary edge host.
+Bootstrap VMs, infrastructure runners and the Control jump belong to Tier 0 on
+protected Control networks. Services owns its own Tier 1 jump. Each relay admits
+only the [approved ordinary client and destination](../09-identity/02-passwordless-access.md)
+for that tier. Privilege is decided on the destination. A remote access boundary
+requires an isolated entry service and a separate target-tier access contract.
+Keep Tier 0 service and recovery credentials off ordinary edge hosts.
 Internal control/API load balancers follow their target authority and remain
 independent of the Tier 2 public edge.
 

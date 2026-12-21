@@ -1,0 +1,35 @@
+---
+- name: Require an ordinary account with two independently approved credential IDs
+  ansible.builtin.assert:
+    that:
+      - _pw_user.uid is string and _pw_user.uid is match('^[a-z][a-z0-9_-]{0,26}\Z')
+      - _pw_user.uid not in ['root', 'automation', 'ansible', 'admin', 'nobody'] and not _pw_user.uid.endswith('_adm')
+      - _pw_user.id is match('^[a-zA-Z0-9-]+$')
+      - _pw_user.primary is match('^[a-zA-Z0-9-]+$') and _pw_user.spare is match('^[a-zA-Z0-9-]+$')
+      - _pw_user.primary != _pw_user.spare
+
+- name: Read the federated identity by stable ID
+  ansible.builtin.uri:
+    url: "{{ _pw_api }}/users/{{ _pw_user.id }}"
+  register: _pw_account
+
+- name: Refuse a stale, disabled or differently sourced identity
+  ansible.builtin.assert:
+    that:
+      - _pw_account.json.id == _pw_user.id and _pw_account.json.username == _pw_user.uid
+      - _pw_account.json.enabled is true and _pw_account.json.requiredActions == []
+      - _pw_account.json.federationLink == keycloak_passwordless_federation_id
+
+- name: Read credential metadata without requesting private material
+  ansible.builtin.uri:
+    url: "{{ _pw_api }}/users/{{ _pw_user.id }}/credentials"
+  register: _pw_credentials
+
+- name: Compare both passwordless registrations and their authenticator models
+  vars:
+    enrolled: "{{ _pw_credentials.json | selectattr('type', 'equalto', 'webauthn-passwordless') | list }}"
+  ansible.builtin.assert:
+    that:
+      - enrolled | map(attribute='id') | sort == [_pw_user.primary, _pw_user.spare] | sort
+      - (enrolled[0].credentialData | from_json).aaguid | lower in keycloak_passwordless_aaguids
+      - (enrolled[1].credentialData | from_json).aaguid | lower in keycloak_passwordless_aaguids

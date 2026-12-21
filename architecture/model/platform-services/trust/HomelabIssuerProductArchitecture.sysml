@@ -1,27 +1,48 @@
 package HomelabIssuerProductArchitecture {
+    private import ProtectedLogProducerRealization::PersistentJournal;
+    private import ProtectedLogProducerRealization::LogFile;
+    private import ProtectedLogProducerRealization::LinuxLogForwarder;
+    private import ProtectedLogProducerRealization::JournalStream;
+    private import ProtectedLogProducerRealization::FileStream;
+    private import PlatformProductArchitecture::ProxmoxQemuAgentChannel;
+    private import PlatformVerificationCases::assessIndependentTemplateClone;
     private import HomelabCapabilityArchitecture::CertificateIssuance;
     private import HomelabTrustAndEvidenceContracts::DedicatedAuthorityVmExecution;
     private import HomelabTrustAndEvidenceContracts::PublicTrustObjectOutput;
     private import HomelabTrustAndEvidenceContracts::PublicCaCertificate;
     private import HomelabTrustAndEvidenceContracts::SignedCertificateRevocationList;
-    private import PlatformProductArchitecture::LinuxScsiTemplate;
-    private import PlatformProductArchitecture::ProxmoxLinuxGuestOperatingSystem;
+    private import PlatformGuestTemplates::ManagedLinuxTemplate;
+    private import PlatformGuestTemplates::ManagedLinuxGuestOperatingSystem;
     private import PlatformProductArchitecture::LinuxVirtualGuest;
     private import PlatformProductArchitecture::TemplateDerivedLinuxGuest;
     private import PlatformProductArchitecture::LocalGuestDiskService;
+    private import PlatformProductArchitecture::ProxmoxHostRuntime;
+    private import PlatformProductArchitecture::ProxmoxSdnVNet;
     private import PlatformProductArchitecture::ProxmoxVirtualization;
     private import PlatformProductArchitecture::ProxmoxVirtualNic;
     private import PlatformProductArchitecture::QemuGuestAgent;
     private import PlatformProductArchitecture::VirtualGuestDisk;
     private import PlatformNetworkArchitecture::GuestNetworkLink;
     private import PlatformNetworkArchitecture::GuestNetworkSegment;
+    private import PlatformNetworkArchitecture::GuestIpv4Subnet;
+    private import PlatformNetworkArchitecture::StaticGuestIpv4;
 
     part def OpenXPKIIssuer {
+        ref part receiptClient[0..1] : HomelabTrustAndEvidenceContracts::EvidenceProducerContract {
+            doc /* Required for the audited workflow selection. Bind the writer's
+                transaction to the original event, independent evidence and release
+                decision. An enrollment client cannot supply this role. */
+        }
         doc /* Implements the infrastructure issuing authority, including admission, workflow
             state and leaf issuance. The accepted existing issuer key and published objects
             remain scoped separately from this installed service and from guest boot trust. */
     }
     part def IssuerDatabase;
+    part def IssuerReceiptService specializes HomelabTrustAndEvidenceContracts::EvidenceProducerContract {
+        doc /* The OS isolates this client from the application writer. Only the live
+            workflow gate can request release. Offline reconciliation preserves the
+            original event without granting delivery or invoking the signer. */
+    }
     part def IssuerPublicWebEndpoint {
         doc /* The selected Apache configuration serves the configured public directory under
             its download path, subject to the configured publication-network rules. The source
@@ -29,10 +50,14 @@ package HomelabIssuerProductArchitecture {
             path, access and reader checks remain site evidence. The role selects one colocated
             host for this reference. */
     }
-    part def IssuerGuestOperatingSystem specializes ProxmoxLinuxGuestOperatingSystem {
+    part def IssuerGuestOperatingSystem specializes ManagedLinuxGuestOperatingSystem {
         part openxpki : OpenXPKIIssuer;
         part database : IssuerDatabase;
         part publication : IssuerPublicWebEndpoint;
+    }
+    part def IssuerGuestDisk specializes VirtualGuestDisk {
+        attribute requestedSizeGiB : ScalarValues::Integer;
+        ref item storageClass : PlatformProductArchitecture::VmDiskStorageClass;
     }
     part def IssuerVirtualTpmState specializes PlatformBootIntegrity::VirtualTpm {
         doc /* Per-VM state for the fresh reference. This is separate from the host hardware TPM
@@ -73,22 +98,54 @@ package HomelabIssuerProductArchitecture {
     port def ProtectedIssuerArchiveInput { in item archive[0..1] : ProtectedIssuerArchive; }
 
     part <'HL-ISSUER-PRODUCT-REFERENCE'> 'Infrastructure issuer reference' {
+        ref part <'HL-CA-RECEIVER'> 'Independent receipt authority' : ProtectedLoggingProductArchitecture::ReceiptCluster =
+            ProtectedLoggingProductArchitecture::'Independent receipt authority';
         ref part <'HL-ISSUER-PRODUCT-AUTHORITY'> 'Infrastructure issuing authority' : CertificateIssuance =
             HomelabLogicalArchitecture::context.homelab.Trust.'Certificate issuance';
         ref part <'HL-ISSUER-PRODUCT-EXECUTION'> 'Dedicated issuer execution role' : DedicatedAuthorityVmExecution =
             HomelabLogicalArchitecture::context.homelab.Trust.'Certificate issuance'.execution;
+        ref item <'HL-ISSUER-PRODUCT-SIZE'> 'VM size profile' : PlatformConfiguration::GuestSize {
+            attribute :>> key = "small";
+            doc /* The starter selects shared/config/guest-sizes.json vm[small] without CPU
+                or memory overrides. Reconcile any override against the effective plan. */
+        }
         part <'HL-ISSUER-PRODUCT-VM'> 'ca-1' : TemplateDerivedLinuxGuest {
             ref item :>> sourceTemplate = 'Infrastructure issuer reference'.'Approved Debian 12 amd64 clone source';
+            item <'HL-ISSUER-PRODUCT-COMMITMENT'> 'Guest commitment'[1] : PlatformConfiguration::GuestCommitment
+                :>> PlatformProductArchitecture::ProxmoxVm::commitment {
+                ref item :>> profile = 'Infrastructure issuer reference'.'VM size profile';
+                attribute :>> coresPerSocket = 'Infrastructure issuer reference'.'VM size profile'.cores;
+                attribute :>> memoryMiB = 'Infrastructure issuer reference'.'VM size profile'.memoryMiB;
+                doc /* Count this deployed guest once. Resolve sockets in the VM module,
+                    bootGiB from disk_size_gb and dataGiB from the scsi1 extra disk.
+                    Exclude the stopped template from running guest demand. */
+            }
             part <'HL-ISSUER-PRODUCT-OS'> 'Debian guest OS' : IssuerGuestOperatingSystem
                 :>> PlatformProductArchitecture::LinuxVirtualGuest::linux {
+                ref item <'HL-ISSUER-PRODUCT-STATIC-IP'> 'Static IPv4' : StaticGuestIpv4;
                 part <'HL-ISSUER-PRODUCT-QEMU-AGENT'> 'QEMU guest agent'[1] : QemuGuestAgent
-                    :>> ProxmoxLinuxGuestOperatingSystem::'QEMU guest agent' {
+                    :>> ManagedLinuxGuestOperatingSystem::'QEMU guest agent' {
                     doc /* Stage 2 ca-1 selects the approved Debian derivative with the package
                         added during image preparation. Guest-agent operation needs clone
                         qualification. */
                 }
                 part <'HL-ISSUER-PRODUCT-OPENXPKI'> 'OpenXPKI' : OpenXPKIIssuer
                     :>> IssuerGuestOperatingSystem::openxpki {
+                    ref part :>> receiptClient = 'Debian guest OS'::'Receipt service';
+                    part <'HL-CA-WRITER'> 'Issue or revoke' {
+                        doc /* Local NICE backend. Retain the native workflow association
+                            under the same owner transaction. CRL generation can finish
+                            even when the receipt authority is unreachable. */
+                    }
+                    part <'HL-CA-GATE'> 'Workflow release check' {
+                        doc /* Resume only this activity after a lost response. Require
+                            the original workflow and a live confirmation before
+                            notification, publication of a new leaf or success. */
+                    }
+                    part <'HL-ISSUER-PRODUCT-AUDIT'> 'Audit appender file' : LogFile {
+                        doc /* Read the effective audit appender in /etc/openxpki/log.conf.
+                            Retain local history from first use, including before Stage 3. */
+                    }
                     port issuerCertificateSupply : PublicTrustObjectOutput {
                         out item objects[0..*] : PublicCaCertificate :>> PublicTrustObjectOutput::objects;
                         doc /* The native CA publication workflow supplies the existing approved
@@ -101,28 +158,117 @@ package HomelabIssuerProductArchitecture {
                             approved infrastructure issuance identity and its revoked leaves. */
                     }
                 }
+                part <'HL-ISSUER-PRODUCT-JOURNAL'> 'OS journal' : PersistentJournal;
+                part <'HL-ISSUER-PRODUCT-SENDER'> 'Log forwarder'[0..1] : LinuxLogForwarder {
+                    attribute :>> streamCount = 2;
+                    part :>> stream = ('ca-1-os', 'ca-1-audit');
+                    part <'HL-ISSUER-PRODUCT-OS-STREAM'> 'ca-1-os' : JournalStream subsets stream {
+                        ref part :>> journal = 'Debian guest OS'::'OS journal';
+                        item :>> enrollment { attribute :>> streamName = "ca-1-os"; }
+                    }
+                    part <'HL-ISSUER-PRODUCT-AUDIT-STREAM'> 'ca-1-audit' : FileStream subsets stream {
+                        ref part :>> files = 'Debian guest OS'::'OpenXPKI'.'Audit appender file';
+                        item :>> enrollment { attribute :>> streamName = "ca-1-audit"; }
+                    }
+                    doc /* Selected two-stream design when ca-1 is enrolled. The issuer starts
+                        independently, with both local sources. The starter catalog only
+                        enables log-1. Confirm the application path before selecting ca-1. */
+                }
                 part <'HL-ISSUER-PRODUCT-DATABASE'> 'MariaDB' : IssuerDatabase
-                    :>> IssuerGuestOperatingSystem::database;
+                    :>> IssuerGuestOperatingSystem::database {
+                    part <'HL-CA-OWNER'> 'Certificate and workflow state';
+                    part <'HL-CA-OUTBOX'> 'Durable event outbox' {
+                        doc /* InnoDB retains the exact issuer, serial, leaf digest,
+                            workflow, decision and retry identities. Bind the independent
+                            proof to this commit and the pinned authority profile. */
+                    }
+                    part <'HL-CA-ESCROW'> 'Withheld leaf' {
+                        doc /* Keep pending certificate bytes outside ordinary lookup,
+                            separate from the event. Never release a revoked, changed
+                            or expired certificate on receipt recovery. */
+                    }
+                    dependency <'HL-CA-ATOMIC'> 'Same transaction' from 'Certificate and workflow state' to 'Durable event outbox';
+                    dependency <'HL-CA-HOLD'> 'Seal on insert' from 'Certificate and workflow state' to 'Withheld leaf';
+                }
+                part <'HL-CA-SERVICE'> 'Receipt service' : IssuerReceiptService {
+                    doc /* Selected audited configuration. Separate local account, private
+                        receiver trust and witness key pin, Unix socket for the workflow.
+                        Initial issuer commissioning needs independent receipt credentials.
+                        The ordinary bootstrap profile cannot meet this obligation. */
+                }
+                dependency <'HL-CA-WRITE'> 'Commit' from 'OpenXPKI'::'Issue or revoke' to 'MariaDB'::'Certificate and workflow state';
+                dependency <'HL-CA-CALL'> 'Local socket' from 'OpenXPKI'::'Workflow release check' to 'Receipt service';
+                dependency <'HL-CA-ORIGINAL'> 'Check original' from 'Receipt service' to 'MariaDB'::'Durable event outbox';
+                dependency <'HL-CA-RELEASE'> 'Release if current' from 'Receipt service' to 'MariaDB'::'Withheld leaf';
+                dependency <'HL-PL-READ-JOURNAL'> 'Read journal'
+                    from 'Log forwarder'::'ca-1-os' to 'OS journal';
+                dependency <'HL-PL-READ-AUDIT'> 'Follow file'
+                    from 'Log forwarder'::'ca-1-audit' to 'OpenXPKI'::'Audit appender file';
                 part <'HL-ISSUER-PRODUCT-PUBLICATION'> 'Apache public-object endpoint' : IssuerPublicWebEndpoint
                     :>> IssuerGuestOperatingSystem::publication;
+                part <'HL-ISSUER-PRODUCT-MOUNT'> 'Issuer volume · /srv/openxpki' {
+                    doc /* The role checks the stable device, filesystem identity and UUID.
+                        Refuse an unqualified volume before installing or starting writers. */
+                }
+                part <'HL-ISSUER-PRODUCT-DB-MOUNT'> 'Bind mount · /var/lib/mysql' {
+                    doc /* Require the mysql directory on the same verified filesystem.
+                        Refuse a nested mount or ambiguous existing database state. */
+                }
+                dependency <'HL-ISSUER-PRODUCT-MYSQL-DIRECTORY'> 'Binds mysql directory'
+                    from 'Bind mount · /var/lib/mysql' to 'Issuer volume · /srv/openxpki';
+                dependency <'HL-ISSUER-PRODUCT-MYSQL-MOUNT'> 'Uses verified bind mount'
+                    from 'MariaDB' to 'Bind mount · /var/lib/mysql';
+                dependency <'HL-ISSUER-PRODUCT-APPLICATION-MOUNT'> 'Uses verified volume'
+                    from 'OpenXPKI' to 'Issuer volume · /srv/openxpki';
+            }
+            part <'HL-ISSUER-PRODUCT-CHANNEL'> 'Proxmox QEMU channel'
+                : ProxmoxQemuAgentChannel {
+                attribute :>> enabled = true;
             }
             part <'HL-ISSUER-PRODUCT-NIC'> 'VirtIO NIC' : ProxmoxVirtualNic
                 :>> PlatformProductArchitecture::LinuxVirtualGuest::nic {
                 port attachment : GuestNetworkLink
                     :>> PlatformProductArchitecture::ProxmoxVirtualNic::attachment;
             }
-            part <'HL-ISSUER-PRODUCT-BOOT-DISK'> 'scsi0 · OS disk' : VirtualGuestDisk
-                :>> PlatformProductArchitecture::LinuxVirtualGuest::bootDisk;
-            part <'HL-ISSUER-PRODUCT-DATA-DISK'> 'scsi1 · Issuer data disk' : VirtualGuestDisk {
-                doc /* `/srv/openxpki` is the reference data mount. MariaDB uses the same dedicated
-                    volume through its separately bound `/var/lib/mysql` runtime path. Storage
-                    availability, backup and successful restore require their own qualification. */
+            ref part <'HL-ISSUER-PRODUCT-VNET'> 'Prepared crypto VNet' : ProxmoxSdnVNet =
+                'Infrastructure issuer reference'.'Proxmox virtual execution'.guestSdn.Control.'Cryptographic services VNet' {
+                ref port crypto : GuestNetworkLink :>> ProxmoxSdnVNet::guestAttachment;
             }
+            connection <'HL-ISSUER-PRODUCT-SDN-LINK'> 'No guest tag'
+                connect 'VirtIO NIC'.attachment to 'Prepared crypto VNet'.crypto;
+            bind 'Debian guest OS'.'Static IPv4'.guestLink = 'VirtIO NIC'.attachment;
+            dependency <'HL-ISSUER-PRODUCT-OS-INTERFACE'> 'On this interface'
+                from 'Debian guest OS'::'Static IPv4' to 'VirtIO NIC';
+            part <'HL-ISSUER-PRODUCT-INIT'> 'CloudInit drive' : VirtualGuestDisk;
+            part <'HL-ISSUER-PRODUCT-BOOT-DISK'> 'scsi0 · OS disk' : IssuerGuestDisk
+                :>> PlatformProductArchitecture::LinuxVirtualGuest::bootDisk;
+            part <'HL-ISSUER-PRODUCT-DATA-DISK'> 'scsi1 · Issuer data disk' : IssuerGuestDisk {
+                doc /* Terraform attaches a separate volume. Its original history cannot be
+                    reconstructed from the template. Verify the existing disk before reuse. */
+            }
+            bind 'Guest commitment'.bootGiB = 'scsi0 · OS disk'.requestedSizeGiB;
+            bind 'Guest commitment'.dataGiB = 'scsi1 · Issuer data disk'.requestedSizeGiB;
             part <'HL-ISSUER-PRODUCT-VTPM'> 'Guest vTPM state' : IssuerVirtualTpmState {
                 ref item :>> machine = 'Infrastructure issuer reference'::'Boot boundary for ca-1';
             }
+            part <'HL-ISSUER-PRODUCT-TPM-STATE'> 'vTPM state disk' : VirtualGuestDisk;
+            dependency <'HL-ISSUER-PRODUCT-TPM-DEVICE'> 'Fresh TPM 2.0 state'
+                from 'Guest vTPM state' to 'vTPM state disk';
+            dependency <'HL-ISSUER-PRODUCT-BOOT'> 'Boots from' from 'Debian guest OS' to 'scsi0 · OS disk';
+            dependency <'HL-ISSUER-PRODUCT-OS-INIT'> 'Initializes from' from 'Debian guest OS' to 'CloudInit drive';
+            dependency <'HL-ISSUER-PRODUCT-STATIC-INIT'> 'Address and route'
+                from 'Debian guest OS'::'Static IPv4' to 'CloudInit drive';
+            dependency <'HL-ISSUER-PRODUCT-MOUNT-DISK'> 'Checks device and UUID'
+                from 'Debian guest OS'::'Issuer volume · /srv/openxpki' to 'scsi1 · Issuer data disk';
+            dependency <'HL-ISSUER-PRODUCT-CHANNEL-USE'> 'Needs enabled channel'
+                from 'Debian guest OS'::'QEMU guest agent' to 'Proxmox QEMU channel';
         }
-        item <'HL-ISSUER-PRODUCT-TEMPLATE'> 'Approved Debian 12 amd64 clone source' : LinuxScsiTemplate;
+        item <'HL-ISSUER-PRODUCT-TEMPLATE'> 'Approved Debian 12 amd64 clone source' : ManagedLinuxTemplate {
+            doc /* Select the separately qualified Debian build of the shared managed Linux
+                profile. Resolve template_vm_id against the applied catalog and verify
+                image, source host, guest-agent package and absence of populated TPM state.
+                A catalog example alone does not establish approval. */
+        }
         item <'HL-ISSUER-PRODUCT-BOOT-BOUNDARY'> 'Boot boundary for ca-1' : IssuerGuestBootBoundary {
             ref part :>> guest = 'Infrastructure issuer reference'::'ca-1';
             ref part :>> guestTpm = 'Infrastructure issuer reference'::'ca-1'.'Guest vTPM state';
@@ -143,11 +289,37 @@ package HomelabIssuerProductArchitecture {
         ref part <'HL-ISSUER-PRODUCT-NETWORK'> 'Cryptographic services' : GuestNetworkSegment =
             PlatformNetworkArchitecture::'Platform network plan'.'Control'.'Cryptographic services' {
             port guests : GuestNetworkLink :>> PlatformNetworkArchitecture::GuestNetworkSegment::guests;
+            item <'HL-ISSUER-PRODUCT-SUBNET'> 'IPv4 subnet and DNS' : GuestIpv4Subnet subsets subnet {
+                doc /* Resolve prefix and gateway from network_zones.cryptography or its
+                    applied SDN subnet. Verify resolver selection separately. The Terraform
+                    VM initialization supplies address and gateway only. */
+            }
+            item <'HL-ISSUER-PRODUCT-IP'> 'ca-1 address' : StaticGuestIpv4 subsets staticAddresses {
+                ref item :>> settings = 'IPv4 subnet and DNS';
+                doc /* tier-0/ansible/group_vars/foundation.yml supplies platform_host_ips[ca-1].
+                    Portal and public-object DNS names have separate publication checks. */
+            }
         }
         ref part <'HL-ISSUER-PRODUCT-HOSTING'> 'Proxmox virtual execution' : ProxmoxVirtualization =
-            PlatformProductArchitecture::virtualization;
+            FourHostMaintenance::runtimes;
+        ref part <'HL-ISSUER-PRODUCT-HOST'> 'Selected Proxmox host'[1] : ProxmoxHostRuntime
+            subsets 'Proxmox virtual execution'.hosts {
+            doc /* Resolve proxmox_node_name or the platform default before provisioning.
+                Verify the runtime, local volumes and any direct USB mapping together.
+                The template node does not select this host. */
+        }
         ref part <'HL-ISSUER-PRODUCT-STORAGE'> 'Proxmox local guest disks' : LocalGuestDiskService =
-            PlatformProductArchitecture::virtualization.'Local guest disks';
+            'Proxmox virtual execution'.'Local guest disks';
+        item <'HL-ISSUER-PRODUCT-DISK-CLASS'> 'Issuer disk class' : PlatformProductArchitecture::VmDiskStorageClass {
+            attribute :>> className = "local";
+            doc /* Both disks explicitly select local in the Tier 0 starter. Resolve
+                proxmox_storage_classes.local.vm_disk in shared/config/platform.tfvars.
+                CloudInit and TPM state inherit that datastore here. Check any override
+                separately. Available hosts alone cannot restore these local volumes. */
+        }
+        bind 'Issuer disk class'.datastore = 'Proxmox local guest disks';
+        bind 'ca-1'.'scsi0 · OS disk'.storageClass = 'Issuer disk class';
+        bind 'ca-1'.'scsi1 · Issuer data disk'.storageClass = 'Issuer disk class';
         ref part <'HL-ISSUER-PRODUCT-KEYS'> 'Accepted issuer key provider' : HomelabCapabilityArchitecture::KeyProtection =
             HomelabLogicalArchitecture::context.homelab.Trust.'Key protection';
         ref part <'HL-ISSUER-PRODUCT-PUBLIC-ROLE'> 'Public-object publication role'
@@ -156,23 +328,44 @@ package HomelabIssuerProductArchitecture {
 
         connection <'HL-ISSUER-PRODUCT-NETWORK-ATTACHMENT'> 'Attached to cryptographic services network'
             connect 'ca-1'.'VirtIO NIC'.attachment to 'Cryptographic services'.guests;
+        bind 'Attached to cryptographic services network' = 'ca-1'.'No guest tag';
+        bind 'ca-1'.'Debian guest OS'.'Static IPv4' = 'Cryptographic services'.'ca-1 address';
+        dependency <'HL-ISSUER-PRODUCT-VNET-REALIZATION'> 'Presents network'
+            from 'ca-1'::'Prepared crypto VNet' to 'Cryptographic services';
+        dependency <'HL-ISSUER-PRODUCT-IP-SETTINGS'> 'Prefix, gateway, DNS'
+            from 'ca-1'::'Debian guest OS'::'Static IPv4' to 'Cryptographic services'::'IPv4 subnet and DNS';
+        dependency <'HL-ISSUER-PRODUCT-FULL-CLONE'> 'Independent full clone'
+            from 'ca-1' to 'Approved Debian 12 amd64 clone source';
         dependency <'HL-ISSUER-PRODUCT-CLONE'> 'Derived from selected template'
             from 'ca-1'::'Debian guest OS' to 'Approved Debian 12 amd64 clone source';
+        dependency <'HL-ISSUER-PRODUCT-DISK-COPY'> 'Full boot disk copy'
+            from 'ca-1'::'scsi0 · OS disk' to 'Approved Debian 12 amd64 clone source'::'Template scsi0';
+        dependency <'HL-ISSUER-PRODUCT-NIC-DEFAULT'> 'Initial NIC'
+            from 'ca-1'::'VirtIO NIC' to 'Approved Debian 12 amd64 clone source'::'Initial NIC and CloudInit defaults';
+        dependency <'HL-ISSUER-PRODUCT-INIT-DEFAULT'> 'Initial device'
+            from 'ca-1'::'CloudInit drive' to 'Approved Debian 12 amd64 clone source'::'Initial NIC and CloudInit defaults';
         dependency <'HL-ISSUER-PRODUCT-AGENT-IMAGE'> 'Requires agent in approved Debian image'
             from 'ca-1'::'Debian guest OS'::'QEMU guest agent' to 'Approved Debian 12 amd64 clone source';
-        dependency <'HL-ISSUER-PRODUCT-AGENT-CHANNEL'> 'Uses enabled Proxmox agent channel'
-            from 'ca-1'::'Debian guest OS'::'QEMU guest agent' to 'Proxmox virtual execution';
+        dependency <'HL-ISSUER-PRODUCT-AGENT-CHANNEL'> 'Provided by Proxmox'
+            from 'ca-1'::'Proxmox QEMU channel' to 'Proxmox virtual execution';
         dependency <'HL-ISSUER-PRODUCT-VIRTUAL-EXECUTION'> 'Uses virtual execution'
             from 'ca-1' to 'Proxmox virtual execution';
+        allocation <'HL-ISSUER-PRODUCT-PLACEMENT'> 'Initial placement'
+            allocate 'ca-1' to 'Selected Proxmox host';
         dependency <'HL-ISSUER-PRODUCT-OS-BACKING'> 'OS disk backing'
             from 'ca-1'::'scsi0 · OS disk' to 'Proxmox local guest disks';
         dependency <'HL-ISSUER-PRODUCT-DATA-BACKING'> 'Issuer data disk backing'
             from 'ca-1'::'scsi1 · Issuer data disk' to 'Proxmox local guest disks';
+        dependency <'HL-ISSUER-PRODUCT-INIT-BACKING'> 'Initialization storage'
+            from 'ca-1'::'CloudInit drive' to 'Proxmox local guest disks';
+        dependency <'HL-ISSUER-PRODUCT-TPM-BACKING'> 'TPM state storage'
+            from 'ca-1'::'vTPM state disk' to 'Proxmox local guest disks';
+        dependency <'HL-CA-LIVE'> 'Live receipt' from 'ca-1'::'Debian guest OS'::'Receipt service' to 'Independent receipt authority';
         dependency <'HL-ISSUER-PRODUCT-ORIGINAL-STATE'> 'Retains original issuer and database state'
             from 'ca-1'::'Debian guest OS'::'OpenXPKI' to 'ca-1'::'scsi1 · Issuer data disk';
         dependency <'HL-ISSUER-PRODUCT-DATABASE-STATE'> 'Database uses bound data directory'
             from 'ca-1'::'Debian guest OS'::'MariaDB' to 'ca-1'::'scsi1 · Issuer data disk';
-        dependency <'HL-ISSUER-PRODUCT-USES-DATABASE'> 'Issuer workflow stores original state'
+        dependency <'HL-ISSUER-PRODUCT-USES-DATABASE'> 'Workflow history'
             from 'ca-1'::'Debian guest OS'::'OpenXPKI' to 'ca-1'::'Debian guest OS'::'MariaDB';
         dependency <'HL-ISSUER-PRODUCT-SIGNING-KEY'> 'Uses original issuer signing identity'
             from 'ca-1'::'Debian guest OS'::'OpenXPKI' to 'Accepted issuer key provider';
@@ -211,13 +404,31 @@ package HomelabIssuerProductArchitecture {
         action <'HL-ISSUER-PRODUCT-BOOT-QUALIFICATION'> assessIssuerBoot : PlatformBootIntegrity::AssessSignedBoot {
             in item :>> attempt = 'Infrastructure issuer reference'::'Signed boot attempt for ca-1';
         }
-        doc Sources /* Selected reference from tier-0/terraform/deployments/foundation/terraform.tfvars.example,
-            Debian-qualified issuer guide, and tier-0/ansible/roles/openxpki/tasks/storage.yml. The same VM
-            provides the native public-object path. No site-selected physical host, datastore identity,
-            provider variant, commissioned Secure Boot or operational result is asserted. Direct USB
-            requires the separately selected mapped hardware and matching host placement. */
+        doc Sources /* Follow vm_instances[ca-1] in tier-0/terraform/deployments/foundation/terraform.tfvars.example
+            through modules/environment_guests and modules/vm. Compare the plan with the qualified
+            Debian build in tier-0/templates/proxmox.yml, effective network and storage inputs and
+            selected runtime. tier-0/ansible/roles/openxpki/tasks/storage.yml qualifies the volume
+            and database mount before installation. This single issuer provides the native
+            public-object path. Host identity, signing provider, boot enforcement, service
+            availability and recovery remain separate checks. */
     }
 
+    action <'HL-ISSUER-CREATE'> provisionIssuer : PlatformFunctionalArchitecture::TemplateGuestProvisioning {
+        ref action :>> request = HomelabChangeFunctionalArchitecture::changeCapacity;
+        in part :>> guest = 'Infrastructure issuer reference'.'ca-1';
+        in attribute :>> guestKey = "ca-1";
+        doc /* The Tier 0 writer reviews the foundation root and original state. Keep the
+            approved birth revision with the full copy. Require the scoped guest release
+            before configuration. Activation under the original identity is a later decision. */
+    }
+    dependency <'HL-ISSUER-PROVENANCE'> 'Origin of ca-1'
+        from 'Infrastructure issuer reference'::'ca-1' to provisionIssuer;
+    dependency <'HL-ISSUER-PROVISIONING-APPROVAL'> 'Tier 0 capacity approval'
+        from provisionIssuer to HomelabChangeFunctionalArchitecture::changeCapacity;
+    satisfy PlatformRequirements::independentTemplateClone by 'Infrastructure issuer reference'.'ca-1';
+    verification <'HL-VC-ISSUER-CLONE'> checkIssuerClone : assessIndependentTemplateClone {
+        subject guest : TemplateDerivedLinuxGuest = 'Infrastructure issuer reference'.'ca-1';
+    }
 
     part <'HL-ISSUER-RECOVERY-REFERENCE'> 'Original infrastructure issuer recovery' {
         ref part <'HL-ISSUER-REC-SOURCE'> 'Original OpenXPKI writer' : OpenXPKIIssuer =

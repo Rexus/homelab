@@ -1,0 +1,56 @@
+# Offline review for a dedicated human {{ 'jump' if ssh_is_jump else 'target' }} listener on {{ ssh_listener.name }}.
+{% set trust = '/etc/ssh/human-access/' ~ human_ssh.audience %}
+AddressFamily inet
+ListenAddress {{ ssh_listener.address }}
+Port 22
+PermitRootLogin no
+DenyUsers root *_adm automation ansible admin nobody
+{% for grant in ssh_grants %}
+AllowUsers {{ grant.uid }}@{{ grant.workstation if ssh_is_jump or human_ssh.audience == 'tier2' else human_ssh.jump.address }}
+{% endfor %}
+UseDNS no
+UsePAM yes
+StrictModes yes
+AuthenticationMethods publickey
+PubkeyAuthentication yes
+PubkeyAcceptedAlgorithms ecdsa-sha2-nistp256-cert-v01@openssh.com
+TrustedUserCAKeys {{ trust }}/user-ca.pub
+RevokedKeys {{ trust }}/revoked.krl
+AuthorizedKeysFile none
+AuthorizedKeysCommand none
+AuthorizedPrincipalsFile {{ trust }}/{{ ssh_listener.name }}/principals/%u
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitEmptyPasswords no
+HostbasedAuthentication no
+IgnoreRhosts yes
+PermitUserEnvironment no
+PermitUserRC no
+AllowAgentForwarding no
+AllowStreamLocalForwarding no
+AllowTcpForwarding no
+PermitOpen none
+PermitListen none
+GatewayPorts no
+X11Forwarding no
+PermitTunnel no
+LoginGraceTime 30
+MaxAuthTries 3
+LogLevel VERBOSE
+{% if ssh_is_jump %}
+MaxSessions 0
+PermitTTY no
+{% else %}
+DisableForwarding yes
+MaxSessions 1
+PermitTTY yes
+{% endif %}
+Include /etc/crypto-policies/back-ends/opensshserver.config
+{% if ssh_is_jump %}
+{% for grant in ssh_grants %}
+
+Match User {{ grant.uid }} Address {{ grant.workstation }}
+    AllowTcpForwarding local
+    PermitOpen {{ human_ssh.targets | selectattr('name', 'in', grant.targets) | map(attribute='address') | join(':22 ') }}:22
+{% endfor %}
+{% endif %}

@@ -1,4 +1,7 @@
 package IndependentOperationsProductArchitecture {
+    private import PlatformGuestTemplates::ManagedLinuxTemplate;
+    private import PlatformGuestTemplates::ManagedLinuxGuestOperatingSystem;
+    private import PlatformProductArchitecture::ProxmoxSdnVNet;
     private import PlatformProductArchitecture::LinuxScsiTemplate;
     private import PlatformProductArchitecture::LinuxGuestOperatingSystem;
     private import PlatformProductArchitecture::LinuxVirtualGuest;
@@ -47,14 +50,31 @@ package IndependentOperationsProductArchitecture {
             reliable receiver disk buffer under `.state`. The accepted mount, capacity, physical
             disk and actual durable tail are site evidence. */
     }
-    part def ProtectedLogGuestOs specializes LinuxGuestOperatingSystem {
+    part def ProtectedLogGuestOs specializes ManagedLinuxGuestOperatingSystem {
         part receiver : SyslogNgReceiver;
+        ref item staticAddress : PlatformNetworkArchitecture::StaticGuestIpv4;
     }
     part def ProtectedLogReceiverVm specializes TemplateDerivedLinuxGuest,
         HomelabTrustAndEvidenceContracts::IndependentOperationsVmExecution {
         part linux : ProtectedLogGuestOs :>> LinuxVirtualGuest::linux;
         part recordsDisk : ProtectedLogDataDisk;
         ref part host[0..1] : ProxmoxHostRuntime;
+        part agentChannel : PlatformProductArchitecture::ProxmoxQemuAgentChannel {
+            attribute :>> enabled = true;
+        }
+        part initialization : VirtualGuestDisk;
+        item bootBoundary : PlatformBootIntegrity::GuestBootBoundary {
+            ref part :>> execution = HomelabLogicalArchitecture::context.homelab.'Shared platform'.Hosting;
+        }
+        part freshTpm[0..1] : PlatformBootIntegrity::VirtualTpm {
+            ref item :>> machine = ProtectedLogReceiverVm::bootBoundary;
+        }
+        ref part preparedVNet : ProxmoxSdnVNet;
+        connection <'HL-OPS-LOG-SDN'> 'Via prepared VNet' connect nic.attachment to preparedVNet.guestAttachment;
+        bind linux.staticAddress.guestLink = nic.attachment;
+        dependency <'HL-OPS-LOG-IP-INIT'> 'Static address and route' from linux::staticAddress to initialization;
+        dependency <'HL-OPS-LOG-AGENT'> 'Enabled channel' from linux::'QEMU guest agent' to agentChannel;
+        dependency <'HL-OPS-LOG-BOOT'> 'Boots from' from linux to LinuxVirtualGuest::bootDisk;
         flow from linux.receiver.originalEvidenceRecordOut.payload to recordsDisk.originalEvidenceRecordIn.payload;
         doc /* Both receivers, if provisioned, use the same OS, NIC and two separate disk roles.
             Selected host and storage identifiers come from site inputs. A vTPM is offered in
@@ -283,7 +303,30 @@ package IndependentOperationsProductArchitecture {
                 HomelabLogicalArchitecture::context.homelab.'Operations and recovery'.'Protected logging'.execution;
         part <'HL-OPS-LOG-VM'> 'log-1' : ProtectedLogReceiverVm {
             ref item :>> sourceTemplate = 'Protected logging reference path'.'Approved EL10 clone source';
+            ref part :>> preparedVNet = 'Protected logging reference path'.'Prepared admin VNet';
+            part <'HL-OPS-LOG-TPM'> 'Fresh vTPM 2.0'[1] : PlatformBootIntegrity::VirtualTpm
+                :>> ProtectedLogReceiverVm::freshTpm;
+            item <'HL-OPS-LOG-DEMAND'> 'Guest commitment'[1] : PlatformConfiguration::GuestCommitment
+                :>> PlatformProductArchitecture::ProxmoxVm::commitment {
+                ref item :>> profile = 'Protected logging reference path'.'Receiver size';
+                attribute :>> coresPerSocket = 'Protected logging reference path'.'Receiver size'.cores;
+                attribute :>> memoryMiB = 'Protected logging reference path'.'Receiver size'.memoryMiB;
+                doc /* Resolve sockets from the VM module. Count the boot size and the
+                    separate scsi1 size from vm_instances[log-1] once in combined demand. */
+            }
             part <'HL-OPS-LOG-OS'> 'EL10 guest OS' : ProtectedLogGuestOs :>> ProtectedLogReceiverVm::linux {
+                part <'HL-OPS-LOG-JOURNAL'> 'Local journal' : ProtectedLogProducerRealization::PersistentJournal;
+                part <'HL-OPS-LOG-SENDER'> 'Receiver host forwarder' : ProtectedLogProducerRealization::LinuxLogForwarder {
+                    attribute :>> streamCount = 1;
+                    part :>> stream = 'log-1-os';
+                    part <'HL-OPS-LOG-OS-STREAM'> 'log-1-os' : ProtectedLogProducerRealization::JournalStream subsets stream {
+                        ref part :>> journal = 'EL10 guest OS'::'Local journal';
+                        item :>> enrollment { attribute :>> streamName = "log-1-os"; }
+                    }
+                    doc /* The default log-1 entry selects its own journal through the same
+                        network intake as other producers. The local sender and receiver
+                        share one guest and provide no independent protection from its loss. */
+                }
                 part <'HL-OPS-LOG-SYSLOG-NG'> 'syslog-ng' : SyslogNgReceiver :>> ProtectedLogGuestOs::receiver;
             }
             part <'HL-OPS-LOG-NIC'> 'VirtIO NIC' : ProxmoxVirtualNic :>> LinuxVirtualGuest::nic {
@@ -292,24 +335,52 @@ package IndependentOperationsProductArchitecture {
             part <'HL-OPS-LOG-BOOT-DISK'> 'scsi0 · OS disk' : VirtualGuestDisk :>> LinuxVirtualGuest::bootDisk;
             part <'HL-OPS-LOG-RECORDS-DISK'> 'scsi1 · originals and queue' : ProtectedLogDataDisk
                 :>> ProtectedLogReceiverVm::recordsDisk;
-            doc /* Terraform syslog reference VMID 501, management network, 40 GiB boot disk and
-                separate 100 GiB data disk. These example sizes and identity are not site inventory. */
+            doc /* Follow tier-0/terraform/deployments/syslog/terraform.tfvars.example through
+                modules/environment_guests and modules/vm. Check the selected agent-bearing
+                EL10 source, full copy, fresh state from a TPM-free source, exact provider
+                placement and independent agent response before configuring the receiver. */
+        }
+        ref item <'HL-OPS-LOG-SIZE'> 'Receiver size' : PlatformConfiguration::GuestSize {
+            attribute :>> key = "small";
         }
         part <'HL-OPS-LOG-OPTIONAL-VM'> 'log-2 / optional'[0..1] : ProtectedLogReceiverVm {
             ref item :>> sourceTemplate = 'Protected logging reference path'.'Approved EL10 clone source';
+            ref part :>> preparedVNet = 'Protected logging reference path'.'Prepared admin VNet';
             doc /* The commented Terraform/Ansible example adds VMID 502 with its own local disks
                 and same management network and receiver recipe. Choose a separate physical host
                 and verify independence. Neither routing nor replication is installed by this. */
         }
-        item <'HL-OPS-LOG-TEMPLATE'> 'Approved EL10 clone source' : LinuxScsiTemplate;
+        item <'HL-OPS-LOG-TEMPLATE'> 'Approved EL10 clone source' : ManagedLinuxTemplate;
+        ref part <'HL-OPS-LOG-VNET'> 'Prepared admin VNet' : ProxmoxSdnVNet =
+            'Protected logging reference path'.'Proxmox virtual execution'.guestSdn.Control.'VM administration VNet';
         ref part <'HL-OPS-LOG-NETWORK'> 'VM administration' : GuestNetworkSegment =
             PlatformNetworkArchitecture::'Platform network plan'.'Control'.'VM administration' {
             port admin : GuestNetworkLink :>> GuestNetworkSegment::guests;
+            item <'HL-OPS-LOG-SUBNET'> 'IPv4 subnet and DNS' : PlatformNetworkArchitecture::GuestIpv4Subnet
+                subsets subnet;
+            item <'HL-OPS-LOG-IP'> 'log-1 address' : PlatformNetworkArchitecture::StaticGuestIpv4
+                subsets staticAddresses {
+                ref item :>> settings = 'IPv4 subnet and DNS';
+                doc /* platform_host_ips in tier-0/ansible/group_vars/syslog.yml supplies
+                    the guest address. management resolves admin, prefix and gateway.
+                    Leave the guest tag unset and verify site DNS separately. */
+            }
         }
         ref part <'HL-OPS-LOG-HOSTING'> 'Proxmox virtual execution' : ProxmoxVirtualization =
-            PlatformProductArchitecture::virtualization;
+            FourHostMaintenance::runtimes;
+        ref part <'HL-OPS-LOG-RUNTIME'> 'Selected receiver host'[1] : ProxmoxHostRuntime
+            subsets 'Proxmox virtual execution'.hosts;
+        bind 'log-1'.host = 'Selected receiver host';
+        allocation <'HL-OPS-LOG-PLACEMENT'> 'Initial placement' allocate 'log-1' to 'Selected receiver host';
         ref part <'HL-OPS-LOG-LOCAL-STORAGE'> 'Proxmox local guest disks' : LocalGuestDiskService =
-            PlatformProductArchitecture::virtualization.'Local guest disks';
+            'Proxmox virtual execution'.'Local guest disks';
+        item <'HL-OPS-LOG-DISK-CLASS'> 'Receiver disk class' : PlatformProductArchitecture::VmDiskStorageClass {
+            attribute :>> className = "local";
+            doc /* The starter explicitly selects local on scsi0 and scsi1. Check
+                effective backing and the data mount separately. Neither spare compute
+                nor another guest with the same datastore name recovers originals. */
+        }
+        bind 'Receiver disk class'.datastore = 'Proxmox local guest disks';
         part <'HL-OPS-LOG-DEFAULT-ALIAS'> 'logs service alias' : SingleTargetLogsAlias {
             ref part :>> receiver = 'Protected logging reference path'::'log-1';
         }
@@ -353,6 +424,10 @@ package IndependentOperationsProductArchitecture {
         allocation <'HL-OPS-LOG-EXECUTION-REALIZATION'> allocate 'Independent logging VM execution' to 'log-1';
         connection <'HL-OPS-LOG-NETWORK-ATTACHMENT'> 'Attached to management network'
             connect 'log-1'.'VirtIO NIC'.attachment to 'VM administration'.admin;
+        bind 'Attached to management network' = 'log-1'.'Via prepared VNet';
+        bind 'log-1'.'EL10 guest OS'.staticAddress = 'VM administration'.'log-1 address';
+        dependency <'HL-OPS-LOG-DISK-COPY'> 'Full boot disk copy'
+            from 'log-1'::'scsi0 · OS disk' to 'Approved EL10 clone source'::'Template scsi0';
         dependency <'HL-OPS-LOG-MANAGEMENT-ADMISSION'> 'Requires approved management attachment'
             from 'log-1'::'VirtIO NIC' to 'VM administration';
         dependency <'HL-OPS-LOG-TEMPLATE-CLONE'> 'Cloned from approved template'

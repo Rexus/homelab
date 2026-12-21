@@ -54,7 +54,7 @@ def progress(issuer, workflow_id, request):
         workflow = issuer.show(workflow_id)
         validate_context(workflow, request)
         state = workflow['state']
-        if state in ['SUCCESS', 'PENDING', 'PENDING_POLICY_VIOLATION', 'ONHOLD']:
+        if state in ['SUCCESS', 'PENDING', 'PENDING_POLICY_VIOLATION', 'ONHOLD', 'CHECK_RECEIPT']:
             return workflow
         if workflow['proc_state'] in ['running', 'pause', 'wakeup', 'retry_exceeded']:
             return workflow

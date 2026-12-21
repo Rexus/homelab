@@ -1,0 +1,35 @@
+---
+- name: Require independent local inputs and a read-only assessment
+  ansible.builtin.assert:
+    that:
+      - inventory_hostname == 'localhost' and ansible_connection == 'local'
+      - not ansible_check_mode and not (ansible_become | default(false) | bool)
+      - identity_withdrawal_report is undefined
+      - identity_withdrawal_plan is string and identity_withdrawal_plan.startswith('/')
+      - identity_withdrawal_evidence is string and identity_withdrawal_evidence.startswith('/')
+      - identity_withdrawal_plan != identity_withdrawal_evidence
+    fail_msg: Supply absolute paths to the approved plan and latest independent evidence.
+
+- name: Assess withdrawal and recovery clocks on the controller
+  ansible.builtin.command:
+    argv:
+      - "{{ ansible_playbook_python }}"
+      - -ISB
+      - "{{ identity_withdrawal_checker }}"
+      - --plan
+      - "{{ identity_withdrawal_plan }}"
+      - --evidence
+      - "{{ identity_withdrawal_evidence }}"
+    expand_argument_vars: false
+  register: identity_withdrawal_report
+  changed_when: false
+  failed_when: identity_withdrawal_report.rc not in [0, 1]
+  no_log: true
+
+- name: Withhold acceptance unless every required verdict meets its deadline
+  ansible.builtin.assert:
+    that:
+      - identity_withdrawal_report.rc == 0
+      - (identity_withdrawal_report.stdout | from_json).verdict == 'met'
+    fail_msg: A withdrawal or recovery check is open, missed or invalid. Review the private CLI report.
+    success_msg: Supplied owner evidence meets the selected windows. No provider was contacted.

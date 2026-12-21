@@ -5,3 +5,12 @@
 
 - name: Validate already mounted issuer storage
   ansible.builtin.import_tasks: preflight-storage.yml
+
+- name: Verify the installed bundle selection before any maintenance or recovery
+  ansible.builtin.import_tasks: receipt-marker.yml
+
+- name: Verify existing receipt protection without provisioning a new registry
+  ansible.builtin.import_tasks: receipt-verify.yml
+  vars:
+    openxpki_receipt_verify_identity: "{{ openxpki_activate_runtime | bool }}"
+  when: openxpki_audit is defined

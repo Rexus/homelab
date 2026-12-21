@@ -1,0 +1,132 @@
+---
+- name: Require an explicit controller-local Linux policy review
+  ansible.builtin.assert:
+    that:
+      - inventory_hostname == 'localhost' and ansible_connection == 'local'
+      - not ansible_check_mode
+      - human_ssh_review is undefined and ssh_listener is undefined and ssh_grants is undefined
+      - ssh_listeners is undefined and ssh_addresses is undefined and ssh_is_jump is undefined
+      - human_ssh is mapping and human_ssh.render is sameas true
+      - human_ssh.audience in ['tier0', 'tier1', 'tier2']
+      - human_ssh.keys() | difference(['render', 'audience', 'management_cidr', 'jump', 'targets', 'grants']) | length == 0
+      - human_ssh.targets is sequence and human_ssh.targets is not string and human_ssh.targets is not mapping
+      - human_ssh.targets | length > 0
+      - human_ssh.grants is sequence and human_ssh.grants is not string and human_ssh.grants is not mapping
+      - human_ssh.grants | length > 0
+      - (human_ssh.jump is defined) == (human_ssh.audience != 'tier2')
+      - human_ssh.management_cidr is string
+      - human_ssh.management_cidr | ansible.utils.ipv4('network/prefix') == human_ssh.management_cidr
+      - >-
+        ['10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16'] |
+        map('ansible.utils.network_in_network', human_ssh.management_cidr) | select('equalto', true) | list | length == 1
+    fail_msg: Select one private management network and a dedicated jump only for tier0 or tier1.
+
+- name: Validate every management listener before writing review files
+  ansible.builtin.assert:
+    that:
+      - item is mapping and item.keys() | difference(['name', 'address']) | length == 0
+      - item.name is string and item.name is match('^[a-z][a-z0-9-]{0,62}\Z')
+      - item.address is string and item.address | ansible.utils.ipv4('address') == item.address
+      - human_ssh.management_cidr | ansible.utils.network_in_network(item.address)
+      - item.address != human_ssh.management_cidr | ansible.utils.ipaddr('network')
+      - item.address != human_ssh.management_cidr | ansible.utils.ipaddr('broadcast')
+    fail_msg: Each listener needs a unique host name and a management IPv4 address.
+  loop: "{{ human_ssh.targets + ([human_ssh.jump] if human_ssh.jump is defined else []) }}"
+  loop_control:
+    label: "{{ item.name | default('invalid listener') }}"
+
+- name: Validate the complete per-person workstation and target grant
+  ansible.builtin.assert:
+    that:
+      - item is mapping and item.keys() | difference(['uid', 'workstation', 'targets']) | length == 0
+      - item.uid is string and item.uid is match('^[a-z][a-z0-9_-]{0,26}\Z')
+      - item.uid not in ['root', 'automation', 'ansible', 'admin', 'nobody'] and not item.uid.endswith('_adm')
+      - item.workstation is string and item.workstation | ansible.utils.ipv4('address') == item.workstation
+      - item.workstation.split('.')[0] | int in range(1, 224) and not item.workstation.startswith('127.')
+      - item.targets is sequence and item.targets is not string and item.targets is not mapping
+      - item.targets | length > 0 and item.targets | unique | length == item.targets | length
+      - item.targets | difference(human_ssh.targets | map(attribute='name') | list) | length == 0
+    fail_msg: Only ordinary accounts with an exact workstation and named targets are accepted.
+  loop: "{{ human_ssh.grants }}"
+  loop_control:
+    label: "{{ item.uid | default('invalid account') }}"
+
+- name: Reject ambiguous identities, unassigned targets and listener addresses used as clients
+  vars:
+    ssh_listeners: "{{ human_ssh.targets + ([human_ssh.jump] if human_ssh.jump is defined else []) }}"
+    ssh_addresses: "{{ ssh_listeners | map(attribute='address') | list }}"
+  ansible.builtin.assert:
+    that:
+      - ssh_listeners | map(attribute='name') | unique | length == ssh_listeners | length
+      - ssh_addresses | unique | length == ssh_listeners | length
+      - human_ssh.grants | map(attribute='uid') | unique | length == human_ssh.grants | length
+      - human_ssh.grants | map(attribute='workstation') | intersect(ssh_addresses) | length == 0
+      - >-
+        human_ssh.targets | map(attribute='name') |
+        difference(human_ssh.grants | map(attribute='targets') | flatten) | length == 0
+
+- name: Create a fresh private controller review directory
+  ansible.builtin.tempfile:
+    state: directory
+    prefix: homelab-human-ssh.
+  register: human_ssh_review
+
+- name: Render each listener with only its own principals
+  ansible.builtin.include_tasks: listener.yml
+  loop: "{{ human_ssh.targets + ([human_ssh.jump] if human_ssh.jump is defined else []) }}"
+  loop_control:
+    loop_var: ssh_listener
+    label: "{{ ssh_listener.name }}"
+  vars:
+    ssh_is_jump: "{{ ssh_listener == human_ssh.jump | default({}) }}"
+    ssh_grants: >-
+      {{ human_ssh.grants if ssh_is_jump else
+         human_ssh.grants | selectattr('targets', 'contains', ssh_listener.name) | list }}
+
+- name: Keep per-person client reviews separate from listener directories
+  ansible.builtin.file:
+    path: "{{ human_ssh_review.path }}/clients.d"
+    state: directory
+    mode: '0700'
+
+- name: Select a separate certificate for each approved SSH endpoint
+  ansible.builtin.copy:
+    dest: "{{ human_ssh_review.path }}/clients.d/{{ grant.uid }}.conf"
+    mode: '0600'
+    content: |
+      # Review only. The issuer and local hardware-backed agent supply the credentials.
+      {% for endpoint in approved_endpoints %}
+      Host {{ human_ssh.audience }}-{{ endpoint.name }}
+          HostName {{ endpoint.address }}
+          HostKeyAlias {{ human_ssh.audience }}-{{ endpoint.name }}
+          CertificateFile ~/.ssh/human-access/{{ human_ssh.audience }}/{{ endpoint.name }}-cert.pub
+      {% if human_ssh.jump is defined and endpoint.name != human_ssh.jump.name %}
+          ProxyJump {{ human_ssh.audience }}-{{ human_ssh.jump.name }}
+      {% endif %}
+
+      {% endfor %}
+      Host *
+          User {{ grant.uid }}
+          Port 22
+          IdentityFile ~/.ssh/human-access/device.pub
+          IdentitiesOnly yes
+          PreferredAuthentications publickey
+          PubkeyAcceptedAlgorithms ecdsa-sha2-nistp256-cert-v01@openssh.com
+          PasswordAuthentication no
+          KbdInteractiveAuthentication no
+          StrictHostKeyChecking yes
+          ForwardAgent no
+          ForwardX11 no
+          ControlPath none
+  vars:
+    approved_endpoints: >-
+      {{ ([human_ssh.jump] if human_ssh.jump is defined else []) +
+         (human_ssh.targets | selectattr('name', 'in', grant.targets) | list) }}
+  loop: "{{ human_ssh.grants }}"
+  loop_control:
+    loop_var: grant
+    label: "{{ grant.uid }}"
+
+- name: Report the completed review directory
+  ansible.builtin.debug:
+    msg: "Review only. No listener or account was changed. Files are in {{ human_ssh_review.path }}"

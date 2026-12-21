@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1740 765" role="img" aria-labelledby="title" data-view-id="cryptographic-trust-solution">
+<title id="title">Cryptographic Trust | Certificate authority solution</title>
+<metadata>renderer=skyview-svg-12; source-sha256=389eebf0762589bc8e68c8921e6e67222a72b40fcc16a19876f90b66c3ad1891; view-sha256=070b1fc533194712ce293e3fef2ac5f191dc7010c5cb51c555ab8f1b20e16ee1</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1740" height="765" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="online" data-boundary-kind="tier" data-parent=""><title>Layout annotation: Tier 0 · Infrastructure authority</title>
+<rect x="455" y="42" width="805" height="446" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="857.5" y="65" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 0 · Infrastructure authority</text></g>
+<g data-model="HL-TRUST-APACHE" data-parent="online"><title>CryptographicTrustProductArchitecture::Certificate authority solution::Apache certificates and CRLs</title>
+<g transform="translate(480 105)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 90" width="292" height="90"><title>CryptographicTrustProductArchitecture::Certificate authority solution::Apache certificates and CRLs</title><rect class="diagram-card-outline" x=".75" y=".75" width="290.5" height="88.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Apache certificates and CRLs</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: IssuerPublicWebEndpoint</text></svg></g></g>
+<g data-model="HL-TRUST-CA" data-parent="online"><title>CryptographicTrustProductArchitecture::Certificate authority solution::OpenXPKI issuer</title>
+<g transform="translate(480 325)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 90" width="292" height="90"><title>CryptographicTrustProductArchitecture::Certificate authority solution::OpenXPKI issuer</title><rect class="diagram-card-outline" x=".75" y=".75" width="290.5" height="88.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">OpenXPKI issuer</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: OpenXPKIIssuer</text></svg></g></g>
+<g data-model="HL-TRUST-RETURN" data-parent="online"><title>CryptographicTrustProductArchitecture::Certificate authority solution::Approved public chain</title>
+<g transform="translate(950 105)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 284 90" width="284" height="90"><title>CryptographicTrustProductArchitecture::Certificate authority solution::Approved public chain</title><rect class="diagram-card-outline" x=".75" y=".75" width="282.5" height="88.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved public chain</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: PublicCeremonyReturn[0..1]</text></svg></g></g>
+<g data-model="HL-TRUST-SIGNER" data-parent="online"><title>CryptographicTrustProductArchitecture::Certificate authority solution::One issuer key provider</title>
+<g transform="translate(950 325)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 284 90" width="284" height="90"><title>CryptographicTrustProductArchitecture::Certificate authority solution::One issuer key provider</title><rect class="diagram-card-outline" x=".75" y=".75" width="282.5" height="88.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">One issuer key provider</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: KeyProtection</text></svg></g></g>
+<g data-boundary="platform" data-boundary-kind="group" data-parent=""><title>Layout annotation: Tier 0 · Dedicated guest and shared platform providers</title>
+<rect x="17" y="533" width="1693" height="192" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="863.5" y="556" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 0 · Dedicated guest and shared platform providers</text></g>
+<g data-model="HL-TRUST-CA-VM" data-parent="platform"><title>CryptographicTrustProductArchitecture::Certificate authority solution::ca-1</title>
+<g transform="translate(480 607)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 88" width="292" height="88"><title>CryptographicTrustProductArchitecture::Certificate authority solution::ca-1</title><rect class="diagram-card-outline" x=".75" y=".75" width="290.5" height="86.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">ca-1</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: TemplateDerivedLinuxGuest</text></svg></g></g>
+<g data-model="HL-TRUST-PVE" data-parent="platform"><title>CryptographicTrustProductArchitecture::Certificate authority solution::Proxmox execution</title>
+<g transform="translate(948 607)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 286 88" width="286" height="88"><title>CryptographicTrustProductArchitecture::Certificate authority solution::Proxmox execution</title><rect class="diagram-card-outline" x=".75" y=".75" width="284.5" height="86.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Proxmox execution</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProxmoxVirtualization</text></svg></g></g>
+<g data-model="HL-TRUST-LOCAL-DISKS" data-parent="platform"><title>CryptographicTrustProductArchitecture::Certificate authority solution::Local OS and data storage</title>
+<g transform="translate(1406 607)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 278 88" width="278" height="88"><title>CryptographicTrustProductArchitecture::Certificate authority solution::Local OS and data storage</title><rect class="diagram-card-outline" x=".75" y=".75" width="276.5" height="86.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Local OS and data storage</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: LocalGuestDiskService</text></svg></g></g>
+<g data-model="HL-TRUST-CRYPTO-NET" data-parent="platform"><title>CryptographicTrustProductArchitecture::Certificate authority solution::Cryptographic services</title>
+<g transform="translate(42 607)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 88" width="260" height="88"><title>CryptographicTrustProductArchitecture::Certificate authority solution::Cryptographic services</title><rect class="diagram-card-outline" x=".75" y=".75" width="258.5" height="86.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Cryptographic services</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: GuestNetworkSegment</text></svg></g></g>
+<g data-boundary="offline" data-boundary-kind="group" data-parent=""><title>Layout annotation: Independent custody</title>
+<rect x="1380" y="42" width="330" height="446" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1545" y="65" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Independent custody</text></g>
+<g data-model="HL-TRUST-ORCA" data-parent="offline"><title>CryptographicTrustProductArchitecture::Certificate authority solution::Offline root CA (ORCA)</title>
+<g transform="translate(1406 105)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 278 90" width="278" height="90"><title>CryptographicTrustProductArchitecture::Certificate authority solution::Offline root CA (ORCA)</title><rect class="diagram-card-outline" x=".75" y=".75" width="276.5" height="88.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Offline root CA (ORCA)</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: RecoveryCustody</text></svg></g></g>
+<g data-model="HL-TRUST-RECOVERY" data-parent="offline"><title>CryptographicTrustProductArchitecture::Certificate authority solution::Original issuer recovery set</title>
+<g transform="translate(1406 325)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 278 90" width="278" height="90"><title>CryptographicTrustProductArchitecture::Certificate authority solution::Original issuer recovery set</title><rect class="diagram-card-outline" x=".75" y=".75" width="276.5" height="88.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Original issuer recovery set</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: OriginalIssuerRecoverySet</text></svg></g></g>
+<g data-model="HL-TRUST-CLIENT" data-parent=""><title>CryptographicTrustProductArchitecture::Certificate authority solution::Relying party</title>
+<g transform="translate(42 105)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 90" width="260" height="90"><title>CryptographicTrustProductArchitecture::Certificate authority solution::Relying party</title><rect class="diagram-card-outline" x=".75" y=".75" width="258.5" height="88.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Relying party</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ExternalClients</text></svg></g></g>
+<g data-model="HL-TRUST-APP" data-parent=""><title>CryptographicTrustProductArchitecture::Certificate authority solution::Enrolled application</title>
+<g transform="translate(42 325)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 90" width="260" height="90"><title>CryptographicTrustProductArchitecture::Certificate authority solution::Enrolled application</title><rect class="diagram-card-outline" x=".75" y=".75" width="258.5" height="88.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Enrolled application</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ApplicationService</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TRUST-PEER" data-kind="dependency" data-from="HL-TRUST-CLIENT" data-to="HL-TRUST-APP"><title>CryptographicTrustProductArchitecture::Certificate authority solution::Check installed leaf</title><polyline class="relationship-line" points="172,195 172,325 "/>
+<path class="relationship-label-leader" d="M172 250.5 L175 250.5"/>
+<text x="243" y="254" class="relationship-label">Check installed leaf</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TRUST-READ" data-kind="dependency" data-from="HL-TRUST-CLIENT" data-to="HL-TRUST-APACHE"><title>CryptographicTrustProductArchitecture::Certificate authority solution::Read public objects</title><polyline class="relationship-line" points="302,150 480,150 "/>
+<path class="relationship-label-leader" d="M391 150 L391 141"/>
+<text x="391" y="136" class="relationship-label">Read public objects</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TRUST-ENROLL" data-kind="dependency" data-from="HL-TRUST-APP" data-to="HL-TRUST-CA"><title>CryptographicTrustProductArchitecture::Certificate authority solution::Authorized enrollment</title><polyline class="relationship-line" points="302,370 480,370 "/>
+<path class="relationship-label-leader" d="M391 370 L391 360"/>
+<text x="391" y="355" class="relationship-label">Authorized enrollment</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TRUST-PUBLISH" data-kind="dependency" data-from="HL-TRUST-APACHE" data-to="HL-TRUST-CA"><title>CryptographicTrustProductArchitecture::Certificate authority solution::Signed public objects</title><polyline class="relationship-line" points="626,195 626,325 "/>
+<path class="relationship-label-leader" d="M626 246.5 L629 246.5"/>
+<text x="702" y="250" class="relationship-label">Signed public objects</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TRUST-CA-CHAIN" data-kind="dependency" data-from="HL-TRUST-CA" data-to="HL-TRUST-RETURN"><title>CryptographicTrustProductArchitecture::Certificate authority solution::Check before activation</title><polyline class="relationship-line" points="714,325 714,268 1092,268 1092,195 "/>
+<path class="relationship-label-leader" d="M894 268 L894 256"/>
+<text x="894" y="251" class="relationship-label">Check before activation</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TRUST-CA-ROOT" data-kind="dependency" data-from="HL-TRUST-RETURN" data-to="HL-TRUST-ORCA"><title>CryptographicTrustProductArchitecture::Certificate authority solution::Offline signature</title><polyline class="relationship-line" points="1234,150 1406,150 "/>
+<path class="relationship-label-leader" d="M1320 150 L1320 140"/>
+<text x="1320" y="135" class="relationship-label">Offline signature</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TRUST-CA-KEY" data-kind="dependency" data-from="HL-TRUST-CA" data-to="HL-TRUST-SIGNER"><title>CryptographicTrustProductArchitecture::Certificate authority solution::Original signing key</title><polyline class="relationship-line" points="772,370 950,370 "/>
+<path class="relationship-label-leader" d="M861 370 L861 360"/>
+<text x="861" y="355" class="relationship-label">Original signing key</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TRUST-CA-RESTORE" data-kind="dependency" data-from="HL-TRUST-CA" data-to="HL-TRUST-RECOVERY"><title>CryptographicTrustProductArchitecture::Certificate authority solution::Restore issuer state</title><polyline class="relationship-line" points="714,415 714,460 1545,460 1545,415 "/>
+<path class="relationship-label-leader" d="M1110 460 L1110 450"/>
+<text x="1110" y="445" class="relationship-label">Restore issuer state</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TRUST-CA-HOST" data-kind="dependency" data-from="HL-TRUST-CA" data-to="HL-TRUST-CA-VM"><title>CryptographicTrustProductArchitecture::Certificate authority solution::Dedicated guest</title><polyline class="relationship-line" points="626,415 626,607 "/>
+<path class="relationship-label-leader" d="M626 506.5 L648.5 506.5"/>
+<text x="705" y="510" class="relationship-label">Dedicated guest</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TRUST-CA-NETWORK" data-kind="dependency" data-from="HL-TRUST-CA-VM" data-to="HL-TRUST-CRYPTO-NET"><title>CryptographicTrustProductArchitecture::Certificate authority solution::Prepared VNet</title><polyline class="relationship-line" points="480,651 302,651 "/>
+<path class="relationship-label-leader" d="M391 651 L391 641"/>
+<text x="391" y="636" class="relationship-label">Prepared VNet</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TRUST-CA-EXECUTION" data-kind="dependency" data-from="HL-TRUST-CA-VM" data-to="HL-TRUST-PVE"><title>CryptographicTrustProductArchitecture::Certificate authority solution::Guest runtime</title><polyline class="relationship-line" points="772,651 948,651 "/>
+<path class="relationship-label-leader" d="M860 651 L860 641"/>
+<text x="860" y="636" class="relationship-label">Guest runtime</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TRUST-CA-STORAGE" data-kind="dependency" data-from="HL-TRUST-CA-VM" data-to="HL-TRUST-LOCAL-DISKS"><title>CryptographicTrustProductArchitecture::Certificate authority solution::Separate disks</title><polyline class="relationship-line" points="720,607 720,579 1545,579 1545,607 "/>
+<path class="relationship-label-leader" d="M1420 579 L1420 567"/>
+<text x="1420" y="562" class="relationship-label">Separate disks</text></g>
+</svg>

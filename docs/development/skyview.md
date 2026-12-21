@@ -76,11 +76,23 @@ for the selected VNet hierarchy.
    → SoftwareIntakeLogicalArchitecture.sysml**.
    For boot trust and recovery, open **cloud-infrastructure → shared-platform → hosting
    → PlatformBootIntegrity.sysml** in **Code**.
-6. Under **platform-services → trust**, open the **Diagrams** branch of `HomelabHsmAccess.sysml`,
+6. Under **platform-services → trust**, open **CryptographicTrustProductArchitecture.sysml → Diagrams
+   → Cryptographic Trust | Certificate authority solution**. Follow `ca-1` in
+   **HomelabIssuerProductArchitecture.sysml → Diagrams → Trust | Infrastructure issuer placement**
+   to see its Debian services, guest devices and shared providers. Open
+   **CryptographicTrustVerificationCases.sysml → Diagrams → Cryptographic Trust | Issuer readiness and recovery**
+   for the checks before release. For key custody, open the **Diagrams** branch of `HomelabHsmAccess.sysml`,
    `HomelabUsbHsm.sysml`, or `HomelabOfflineCertificateAuthority.sysml` for the
    [focused trust views](../reference/capabilities/08-cryptography/README.md#focused-trust-views).
 7. Under **security-and-privacy → service-access → HomelabRuntimeTrust.sysml → Diagrams**, open
    **Trust | Service certificates and client peer verification** for the separate runtime path.
+8. Back in **CryptographicTrustProductArchitecture.sysml**, select **Cryptographic Trust | Certificate renewal and revocation**.
+   Trace the logging producer to **cloud-service-management → operations → ProtectedLoggingProductArchitecture.sysml**
+   and open **Protected logging | Collection and custody**. In the same file, select
+   **Protected logging | Issuer journal and audit streams**. Follow the journal and OpenXPKI
+   file to the two senders inside `ca-1`, then through `syslog-ng` to the data disk in `log-1`.
+   In the same folder open **ObservabilityProductArchitecture.sysml**
+   and select **Observability | Services KaaS solution**. Follow only the approved copies across tiers.
 
 For [Foundation and Platform](../../architecture/README.md#foundation-and-platform), start in
 **cloud-service-management**. Foundation and Bootstrap are siblings in the project map.
@@ -124,11 +136,15 @@ Open the **Diagrams** branch of these sources for the additional saved views.
 | [Vault \| Audit delivery and independent acceptance](../../architecture/generated/control-services/VaultAuditDeliveryAndAcceptance.svg) | `application-services/applications/ControlServicesProductArchitecture.sysml` |
 | [Public Edge \| Load-balancer guest and platform backing](../../architecture/generated/service-access/PublicEdgeGuestRealization.svg) | `application-services/public-edge/HomelabAccessProductArchitecture.sysml` |
 | [Identity \| Dedicated FreeIPA guests](../../architecture/generated/control-services/IdentityGuestRealization.svg) | `HomelabLogicalArchitecture.sysml` |
+| [Protected logging \| Collection and custody](../../architecture/generated/trust-and-evidence/ProtectedLoggingSolution.svg) | `cloud-service-management/operations/ProtectedLoggingProductArchitecture.sysml` |
 | [Protected logging \| Receiver guest realization](../../architecture/generated/trust-and-evidence/ProtectedLoggingReceiverRealization.svg) | `cloud-service-management/operations/IndependentOperationsProductArchitecture.sysml` |
 | [Protected logging \| Receiver and routing choices](../../architecture/generated/trust-and-evidence/ProtectedLoggingRoutingChoices.svg) | `cloud-service-management/operations/IndependentOperationsProductArchitecture.sysml` |
 | [Protected logging \| Original custody and checkpoint recovery](../../architecture/generated/trust-and-evidence/ProtectedLoggingCheckpointRecovery.svg) | `cloud-service-management/operations/IndependentOperationsProductArchitecture.sysml` |
 | [Public Edge \| Approved template and cloned guest](../../architecture/generated/service-access/PublicEdgeCloneProvenance.svg) | `application-services/public-edge/HomelabAccessProductArchitecture.sysml` |
 | [Public Edge \| Approved Linux template contents](../../architecture/generated/service-access/PublicEdgeTemplateContents.svg) | `application-services/public-edge/HomelabAccessProductArchitecture.sysml` |
+| [Cryptographic Trust \| Certificate authority solution](../../architecture/generated/trust/CryptographicTrustSolution.svg) | `platform-services/trust/CryptographicTrustProductArchitecture.sysml` |
+| [Cryptographic Trust \| Certificate renewal and revocation](../../architecture/generated/trust/CertificateLifecycle.svg) | `platform-services/trust/CryptographicTrustProductArchitecture.sysml` |
+| [Cryptographic Trust \| Issuer readiness and recovery](../../architecture/generated/trust/CryptographicTrustHandoff.svg) | `platform-services/trust/CryptographicTrustVerificationCases.sysml` |
 | [Trust \| Infrastructure issuer placement](../../architecture/generated/trust/HomelabIssuerProductArchitecture.svg) | `platform-services/trust/HomelabIssuerProductArchitecture.sysml` |
 | [Vault \| Independent Transit unseal alternative](../../architecture/generated/control-services/VaultTransitUnsealRealization.svg) | `platform-services/trust/VaultTransitUnsealRealization.sysml` |
 | [Trust \| Optional network HSM issuer path](../../architecture/generated/trust/NetworkHsmIssuerRealization.svg) | `platform-services/trust/NetworkHsmIssuerRealization.sysml` |
@@ -156,6 +172,7 @@ Open the **Diagrams** branch of these sources for the additional saved views.
 | [Software Intake \| Retrieval goals and proxy checks](../../architecture/generated/software-intake/SoftwareIntakeUseCaseCoverage.svg) | `platform-services/software-supply/software-intake/SoftwareIntakeUseCases.sysml` |
 | [Availability \| Qualified HA maintenance path](../../architecture/generated/resilience/ClusterHaMaintenanceAcceptance.svg) | `cloud-infrastructure/shared-platform/hosting/ProxmoxHaBehavior.sysml` |
 | [Lab \| Workload telemetry placement](../../architecture/generated/trust-and-evidence/ObservabilityWorkloadPlacement.svg) | `cloud-service-management/operations/ObservabilityProductArchitecture.sysml` |
+| [Observability \| Services KaaS solution](../../architecture/generated/trust-and-evidence/ObservabilitySolution.svg) | `cloud-service-management/operations/ObservabilityProductArchitecture.sysml` |
 | [Observability \| Signal pipelines and queue placement](../../architecture/generated/trust-and-evidence/ObservabilityPipelinePlacement.svg) | `cloud-service-management/operations/ObservabilityProductArchitecture.sysml` |
 | [Availability \| Running-member failover](../../architecture/generated/resilience/PlatformRunningMemberFailover.svg) | `resilience/PlatformAvailabilityScenarios.sysml` |
 | [Availability \| Fenced VM restart](../../architecture/generated/resilience/PlatformFencedVmRestart.svg) | `resilience/PlatformAvailabilityScenarios.sysml` |
@@ -182,6 +199,13 @@ Open the **Diagrams** branch of these sources for the additional saved views.
 | [Software Delivery \| Approval and exact OCI pull](../../architecture/generated/software-delivery/ApprovedArtifactDelivery.svg) | `platform-services/software-supply/software-delivery/HomelabArtifactSupply.sysml` |
 | [Software Delivery \| Registry publication and retrieval](../../architecture/generated/software-delivery/ArtifactRegistryAuthority.svg) | `platform-services/software-supply/software-delivery/HomelabArtifactSupply.sysml` |
 | [Identity Reference Deployment](../../architecture/generated/control-services/IdentityReferenceDeployment.svg) | `platform-services/identity/IdentityProductArchitecture.sysml` |
+| [Identity \| Passwordless sign-in and elevation](../../architecture/generated/control-services/PasswordlessAccess.svg) | `platform-services/identity/IdentityProductArchitecture.sysml` |
+| [Identity \| SSH routes and target privileges](../../architecture/generated/control-services/HostAdministration.svg) | `platform-services/identity/IdentityProductArchitecture.sysml` |
+| [Identity \| Workstation proof and SSH issuance](../../architecture/generated/control-services/WorkstationIssuance.svg) | `platform-services/identity/IdentityProductArchitecture.sysml` |
+| [Identity \| Controlled administrator elevation](../../architecture/generated/control-services/AdministratorElevation.svg) | `platform-services/identity/IdentityProductArchitecture.sysml` |
+| [Identity \| Withdrawal and session termination](../../architecture/generated/control-services/IdentityWithdrawal.svg) | `platform-services/identity/IdentityProductArchitecture.sysml` |
+| [Identity \| Protected access evidence](../../architecture/generated/control-services/IdentityProtectedEvidence.svg) | `platform-services/identity/IdentityProductArchitecture.sysml` |
+| [Identity \| Workstation and WebAuthn enrollment](../../architecture/generated/control-services/HumanEnrollment.svg) | `platform-services/identity/IdentityProductArchitecture.sysml` |
 | [Private Control Kubernetes API Endpoint](../../architecture/generated/platform/kubernetes/HomelabPrivateApiEndpoint.svg) | `platform-services/workload-execution/kubernetes/HomelabPrivateApiEndpoint.sysml` |
 | [Public Edge Reference Deployment](../../architecture/generated/service-access/PublicEdgeReference.svg) | `application-services/public-edge/HomelabAccessProductArchitecture.sysml` |
 | [Homelab \| Service continuity across tiers](../../architecture/generated/resilience/ServiceContinuityReview.svg) | `resilience/HomelabVerificationCases.sysml` |
@@ -283,6 +307,8 @@ own structural questions and do not display every behavior or obligation.
 | Who detects loss of the monitoring service itself? | `HomelabCapabilityArchitecture.sysml` and `security-and-privacy/trust-and-evidence/HomelabTrustAndEvidenceVerification.sysml` |
 | Which Control writes count as successful and what does a host-loss check observe? | `resilience/HomelabControlWriteCoverage.sysml` |
 | When may an audit-required Control write report success? | `resilience/HomelabRecoveryRequirements.sysml` and `security-and-privacy/trust-and-evidence/HomelabTrustAndEvidenceContracts.sysml` |
+| Which issuer and access operations need that decision? | `cloud-service-management/operations/ProtectedLoggingProductArchitecture.sysml` → **Protected logging \| Security-sensitive operations**. Follow the [scope and route selection](../engineering/audit-receipts.md#which-operations-use-this-decision). |
+| How is an administrator key retirement reconciled? | `platform-services/identity/IdentityProductArchitecture.sysml` → **Identity \| Independent retirement receipt**. Follow the [authority and broker](../engineering/audit-receipts.md) to `cloud-service-management/operations/ProtectedLoggingProductArchitecture.sysml`. |
 | What still needs implementation or operational evidence? | `cloud-service-management/change-management/HomelabChangeVerification.sysml` and `security-and-privacy/trust-and-evidence/HomelabTrustAndEvidenceVerification.sysml` |
 
 The [readiness review](../engineering/readiness-review.md) records closure scope and remaining

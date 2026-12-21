@@ -227,6 +227,14 @@ Tier 2 normally retains collection during Tier 1 outages, not independent queryi
 
 ## Read boundaries
 
+The [Services KaaS solution](../../../deployment/stage-08-observability/README.md#figure-observability-runtime)
+uses separate paths for metrics, indexed logs and traces, and live diagnostics.
+For example, after a metrics store returns, the other copy can serve a complete
+query only if it covers the requested source and time window without a gap.
+Keep the returning copy out of complete-result routing until it passes the
+[same check](../../../../architecture/model/cloud-service-management/operations/ObservabilityFunctionalArchitecture.sysml).
+If neither copy qualifies, show the limitation to the investigator.
+
 OpenSearch can index approved application logs and scoped security projections.
 The export identity has no Tier 0 write/delete, retention or backup authority.
 Restrict what crosses the tier boundary before ingestion; Tier 1 search administration

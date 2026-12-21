@@ -9,6 +9,13 @@ rules. Successful configuration is not evidence of complete hardening or central
 [`host_security` role](../../../shared/ansible/roles/host_security/tasks/main.yml).
 Inventory, selected hosts, access policy and acceptance records remain tier-owned.
 
+**Check SSH ownership before selecting this profile.** The role installs a complete
+static-key policy for the selected automation accounts. It replaces SSH CA and principal
+settings and disables forwarding. Keep it off jump hosts and destinations using the
+[passwordless human access design](../../reference/capabilities/09-identity/02-passwordless-access.md).
+Review proposed human listeners [offline](../../development/passwordless-ssh.md).
+That review leaves existing hosts unchanged.
+
 **First deployment choice:** [Stage 1, option 8b](../../deployment/stage-01-software-intake/README.md#8b-apply-the-linux-security-profile--optional),
 after the cache VMs and their package access exist. Later Linux service deployments can reuse this recipe
 at their own post-install step. Return to that stage's verification after applying the profile.
@@ -88,7 +95,7 @@ first if no usable execution key/agent exists.
 | `host_security_profile` | `linux-host-v1` |
 | `host_security_hosts` | One pilot inventory name initially; default group is absent |
 | `host_security_operator_sources` | Non-default-route IPv4/IPv6 CIDRs; include the source seen by the guest after NAT/jump routing |
-| `host_security_ssh_users` | Existing non-root names and nonempty `public_key_files` lists; include the current Ansible user |
+| `host_security_ssh_users` | Existing non-root automation names and nonempty `public_key_files` lists. Include the current Ansible user. Exclude human and `*_adm` accounts. |
 | `host_security_time_servers` | Reachable NTP DNS names or addresses; no implicit public pool |
 | `host_security_service_rules` | Explicit inbound `{source, port, protocol}` entries; `[]` for an SSH-only host |
 | `host_security_vrrp_peers` | Explicit keepalived peer source `/32` or `/128` CIDRs; `[]` only without keepalived |
@@ -187,7 +194,10 @@ CIS/STIG claim, egress firewall, patch scheduler, MAC-policy installer or immuta
 
 ## Step 3: Accept and return
 
-1. Confirm a new operator SSH connection and sudo work; test password/root denial.
+1. Confirm the named automation account can reconnect with its approved key and perform
+   the required maintenance through sudo. Test password and root denial. This result
+   covers the automation path only. Keep independent console recovery available and
+   track withdrawal of temporary bootstrap access separately.
 2. Test each approved service from its allowed source and denial from an unrelated
    source, for every enabled IP family. A successful Ansible connection is not this test.
    On VIP hosts, verify exactly one owner and peer failover after hardening each member.

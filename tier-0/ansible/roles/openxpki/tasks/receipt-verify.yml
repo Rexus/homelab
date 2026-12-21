@@ -1,0 +1,36 @@
+---
+- name: Inspect installed issuer package versions during setup and recovery
+  ansible.builtin.package_facts:
+    manager: apt
+
+- name: Reject drift from the selected native release
+  ansible.builtin.assert:
+    that: ansible_facts.packages[item.key] | map(attribute='version') | list == [item.value]
+  loop: "{{ openxpki_package_versions | dict2items }}"
+
+- name: Read back the pinned private receipt policy
+  ansible.builtin.stat:
+    path: /etc/homelab-issuer/policy.json
+    follow: false
+    checksum_algorithm: sha256
+  register: openxpki_installed_policy
+
+- name: Reject a replaced policy or unsafe access before using the registry
+  ansible.builtin.assert:
+    that:
+      - openxpki_installed_policy.stat.isreg | default(false)
+      - openxpki_installed_policy.stat.nlink == 1
+      - openxpki_installed_policy.stat.pw_name == 'issuer-receipt'
+      - openxpki_installed_policy.stat.mode == '0600'
+      - openxpki_installed_policy.stat.checksum == openxpki_binding.receipt_policy_sha256
+
+- name: Initialize receipt protection only with the first schema import and verify it thereafter
+  ansible.builtin.command:
+    argv: >-
+      {{ ['/usr/bin/python3', '-B', '/usr/libexec/homelab-issuer/install_receipt.py',
+          '--policy', '/etc/homelab-issuer/policy.json'] +
+         (['--initialize'] if openxpki_receipt_initialize | default(false) | bool else []) +
+         (['--identity-dir', openxpki_data_mount ~ '/identity']
+          if openxpki_receipt_verify_identity | default(false) | bool else []) }}
+  changed_when: openxpki_receipt_initialize | default(false) | bool
+  no_log: true

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1396 433" role="img" aria-labelledby="title" data-view-id="observability-workload-export">
 <title id="title">Lab | Scoped workload telemetry</title>
-<metadata>renderer=skyview-svg-12; source-sha256=0c461aaed45a8291bce1ef05d07716c39a50b64b20a8c7e5cdf6be897fbcacd6; view-sha256=dfadbfd4f86bc08bb7c345cd9401e43b6aab0ab049737951599c8c86c490d180</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=98c7237645ad43940a04d693c8bda2a41c8015d089403abafa9cde79ac02227d; view-sha256=dfadbfd4f86bc08bb7c345cd9401e43b6aab0ab049737951599c8c86c490d180</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

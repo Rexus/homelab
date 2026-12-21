@@ -26,6 +26,10 @@ For planned teardown and a new installation, use [resource retirement](../../ope
 For an existing environment lost to failure, use [backup recovery](../../operations/06-resilience/README.md) with its original state.
 
 **Start on:** an independent privileged workstation with physical/console recovery access.
+
+Before creating temporary local access, record the named operator, workstation key,
+privilege scope, expiry and [pre-IAM password and handover checks](../../reference/capabilities/09-identity/02-passwordless-access.md#commission-access-before-iam).
+Keep independent recovery available while qualifying the replacement route.
 **Working repository:** `<prefix>-tier-0` after generation (source: `tier-0/`).
 **Continue on:** the selected execution host, then the generated `<prefix>-tier-0` repository.
 **Design:** [hosting](../../reference/capabilities/04-hosting/README.md) and

@@ -1,6 +1,14 @@
 ---
 # All tasks use controller-side actions. Running against all inventory hosts also
 # supports --limit <producer> without requiring localhost in the limit.
+# A failed run_once role can leave other hosts eligible for the next play. Do
+# not fall back to the legacy group or the partially populated catalog on failure.
+- name: Keep the sender play empty until the entire selection passes
+  ansible.builtin.set_fact:
+    log_forwarder_selected_pattern: 'all:!all'
+  delegate_to: localhost
+  delegate_facts: true
+
 - name: Read the owning tier's optional central producer inputs
   ansible.builtin.include_vars:
     file: "{{ item }}"
@@ -48,6 +56,27 @@
       {{ item.value.watchdog_url | default(hostvars[item.key].log_forwarder_watchdog_url | default('')) }}
   loop: "{{ logging_producer_hosts | default({}) | dict2items }}"
   no_log: true
+
+# The controller collects every selected public request as <stream>.csr. Reject
+# conflicts before serial execution can prepare one guest or overwrite a request.
+- name: Check each selected producer before preparing any host
+  ansible.builtin.include_tasks: streams.yml
+  vars:
+    log_forwarder_selected_streams: "{{ hostvars[log_forwarder_producer].log_forwarder_streams }}"
+  loop: "{{ logging_producer_hosts | default({}) | list }}"
+  loop_control:
+    loop_var: log_forwarder_producer
+
+- name: Resolve stream names across the tier including retained inventory identities
+  ansible.builtin.set_fact:
+    log_forwarder_catalog_names: >-
+      {{ logging_producer_hosts | default({}) | list | map('extract', hostvars, 'log_forwarder_streams') |
+         flatten | map(attribute='name') | list }}
+
+- name: Require one owning producer for each stream identity in this tier
+  ansible.builtin.assert:
+    that: log_forwarder_catalog_names | unique | length == log_forwarder_catalog_names | length
+    fail_msg: Each stream needs its own certificate name and public request path across selected producers.
 
 - name: Select the exact current catalog or retain legacy group selection
   ansible.builtin.set_fact:

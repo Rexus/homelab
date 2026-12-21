@@ -51,6 +51,8 @@ retain their separate selection and acceptance contracts.
 - [How is logging health checked?](#routine-checks)
 - [What happens during an outage or maintenance window?](#maintenance-and-incidents)
 - [How is fault survival demonstrated?](#fault-and-restore-evidence)
+- [Which security operations need an independent receipt?](#which-security-operations-need-an-independent-receipt)
+- [How is an audit-required retirement reconciled?](#how-is-an-audit-required-retirement-reconciled)
 - [Can evidence be read with the platform shut down?](#offline-investigation)
 - [How is receiver configuration reapplied?](#automation-boundary)
 - [How is an existing logging DNS name changed?](../01-hosting/service-domain-cutover.md#4-update-the-logging-service)
@@ -192,6 +194,113 @@ Use the [offline evidence check](../../engineering/operations-evidence.md) to co
 the enrollment and restore records, then assess independent notification separately.
 In SkyView, open [OperationsVisibilityVerificationCases.sysml](../../../architecture/model/cloud-service-management/operations/OperationsVisibilityVerificationCases.sysml)
 and select **Protected logging | From producer trust to an independent alert**.
+
+## Which security operations need an independent receipt?
+
+Start with the owner of the change. A successful login, an application log or a
+checkpoint does not prove that the owner can recover the change or that independent
+logging accepted its exact outcome.
+
+[![Trust and Identity operations subject to the independent receipt decision](../../../architecture/generated/trust-and-evidence/SensitiveOperationCoverage.svg)](../../../architecture/generated/trust-and-evidence/SensitiveOperationCoverage.svg)
+
+*Figure: The ten Identity operations and two issuer operations use the same receipt
+authority. Each operation has its own enforcing owner, producer, decision and entry paths.
+Issuance includes renewal. The diagram shows required coverage, including open integrations.*
+In SkyView, open [ProtectedLoggingProductArchitecture.sysml](../../../architecture/model/cloud-service-management/operations/ProtectedLoggingProductArchitecture.sysml)
+and select **Protected logging | Security-sensitive operations**.
+
+Check the [operation register and evidence comparison](../../engineering/audit-receipts.md#which-operations-use-this-decision)
+before accepting any path. For a realm or local sign-in removal, follow
+[withdrawal receipt recovery](../identity-withdrawal.md#confirm-withdrawal-receipts).
+For a switch or command, [recover the target decision](../04-identity.md#when-can-a-target-release-a-command-or-confirm-closure)
+without repeating it. For an active login, [check closure on the target](../identity-withdrawal.md#end-a-target-session)
+even while the receipt service is unavailable.
+Use the protected issuer or broker shell from the relevant
+deployment guide. For a profiled SSH transaction or administrator approval, exit 2
+and `pending` indicate an outstanding confirmation. Preserve the operation ID from
+stderr privately. If the response itself is missing, recover that ID from the
+original registry and approved incident record before proceeding.
+
+1. Keep the affected grant or response withheld. For withdrawal, continue denial,
+   session closure and revocation immediately. Track the applicable SLA separately.
+2. With the original operation ID, use `issuer describe --operation-id "$op"` or
+   `broker describe --operation-id "$op"`. Give the five correlation fields to
+   the independent reviewer through the approved private channel. Have the reviewer
+   verify the exact owner state, ingress controls and surviving storage before
+   supplying the [current witness](../../engineering/audit-receipts.md#select-the-broker-and-state-evidence).
+3. Use `issuer reconcile --operation-id "$op"` or `broker reconcile --operation-id "$op"`
+   at that same owner. A `reconciled` response confirms the evidence only. It cannot
+   return a certificate, authorize a switch or restart an expired action. Resolve
+   any previously issued serials and uncertain delivery before separately approving
+   a fresh request. Refuse mismatches and preserve the original histories.
+4. For administrator registration retirement, use the case-bound procedure below.
+   For an external writer, require its own protected record and witnessed response
+   ordering. Keep the path open when that evidence is unavailable.
+
+## Review an authority outage
+
+Use the operation figure above to identify the enforcing owner and consumer. Follow
+the [continuity comparison](../../engineering/audit-receipts.md#verify-audit-continuity)
+on records from an isolated, authorized exercise. Keep the latest failed trial open.
+This procedure grants no permission to interrupt a running authority.
+
+1. Establish normal service. Match the grants of all replicas to the selected six
+   producers. Observe the nineteen enabled routes through the actual release point
+   and confirm the target refuses a root shell, even after broker assessment.
+2. Check each path for direct changes, another producer's credentials, alternate
+   release routes and conflicting replays. Inspect the owner, receipt store and
+   consumer for any additional effect. Stop qualification if any route bypasses its gate.
+3. Review each voter loss separately. With the other two available, check one new
+   receipt for each of the twelve operations. Require a fully restored group and
+   read back every prior receipt and both indexes before accepting the next trial.
+4. Review loss of majority. Distinguish a missing reply after independent commit
+   from a change held at the owner without a receipt. In both cases success stays
+   withheld. Verify continued denial for withdrawals and observe actual session
+   closure independently. A cached reply cannot establish current authority.
+5. On quorum return, reconcile each original once. A missing reply must resolve
+   to the original receipt. Recovery supplies evidence only. Check for duplicate
+   side effects and any late credential, approval or command release. Compare
+   service return and full protection with their separate SLA limits, then have
+   the operator review whether the evidence is sufficient to close the incident.
+
+For the selected store, review [etcd majority failure](https://etcd.io/docs/v3.6/op-guide/failures/)
+and use [linearizable reads](https://etcd.io/docs/v3.6/learning/api/) for current
+state. A serializable read may return stale data. Check real storage durability,
+voter placement and independent custody separately from the isolated exercises.
+
+## How is an audit-required retirement reconciled?
+
+Use the [administrator withdrawal procedure](../identity-withdrawal.md#retire-an-administrator-registration)
+and record the approved case before the first attempt. Confirm the broker has the
+[audit-required profile](../../engineering/audit-receipts.md#select-the-broker-and-state-evidence).
+
+[![A retired administrator key, the pending event and the three independent receipt voters](../../../architecture/generated/trust-and-evidence/IndependentRetirementReceipt.svg)](../../../architecture/generated/trust-and-evidence/IndependentRetirementReceipt.svg)
+
+*Figure: The broker preserves the retirement and its terminal event together. The
+receipt client checks independent state evidence and obtains a matching live reply
+from the voting authority before reporting success.*
+In SkyView, open [IdentityProductArchitecture.sysml](../../../architecture/model/platform-services/identity/IdentityProductArchitecture.sysml)
+and select **Identity | Independent retirement receipt**.
+
+The reference places `receipt-1`, `receipt-2` and `receipt-3` on `pve01`, `pve02`
+and `pve03` respectively. The first member shows the OS, API, voter and disk used by
+each member. `pve04` has no fourth vote. Verify actual placement and all three members
+at admission. Two current votes are required after a loss.
+
+1. If the broker reports `pending`, preserve the operation, event and content identities.
+   The retired key remains disabled. Continue containment and session termination
+   within the withdrawal SLA. Keep the case open.
+2. Have Identity confirm the original retired row and outbox, fencing and current
+   independent state evidence. Have Protected Logging check the authorized producer,
+   membership, quorum and original indexes. Escalate a conflict immediately.
+   Preserve both histories. Never repair by overwriting the original.
+3. After recovery, repeat the **same** retirement request with the original case,
+   identity pair, slot and fingerprint. The broker retries the same event, even if a
+   new key now occupies the slot. Check the original result, durable matching receipt
+   and actual denial separately. A new case cannot resolve a missing reply.
+4. Record when acknowledgment resumed and when full protection returned. Restore
+   the missing member and verify all replicas within the assigned SLA. Keep further
+   maintenance on hold until the group and the owner store are requalified.
 
 <a id="offline-investigation"></a>
 

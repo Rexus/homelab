@@ -413,6 +413,12 @@ API acceptance alone did not test this UI. Do not repeat the API rollout or inst
 
 ## Step 20: Install independent monitoring and alerts
 
+Accept alert delivery with Tier 1 and normal SSO unavailable. Record how an
+operator detects a silent source and how they detect a silent monitor. A later
+[Stage 8 metrics bridge](../stage-08-observability/README.md#figure-observability-runtime)
+can export selected measurements. Keep the independent alert route available
+when the bridge or the entire search service is offline.
+
 Use **the same host prepared at action 12**. Review its
 [history and alert figures](procedures/independent-monitoring.md#figure-monitoring-history) now.
 Create missing local inputs from **`<prefix>-tier-0/`**:
@@ -453,9 +459,14 @@ alerts. No repeated VM provision/baseline is required. Two source boxes or a hea
 
 ## Step 21: Accept access and independent recovery
 
-**21a:** use the accepted authentication path, or add [**21b: hardware authentication**](step-21b-hardware-authentication.md)
-now that independent recovery exists. Both apply the [service SSO gate](../stage-05-identity/procedures/service-sso.md)
-and real allowed/denied/group-removal checks to each installed consumer.
+**21a** checks each installed consumer against the [passwordless human access design](../../reference/capabilities/09-identity/02-passwordless-access.md)
+and the [service SSO gate](../stage-05-identity/procedures/service-sso.md). Verify allowed and
+refused operations, group removal and existing sessions. Record any missing evidence.
+
+Use [**21b: hardware authentication**](step-21b-hardware-authentication.md) to review the
+workstation, WebAuthn, SSH and privilege checks. A successful service login leaves host
+administration unverified. Keep acceptance open for any unproven route. Neither step
+activates a new sign-in method or allows fallback to a temporary account.
 
 Preserve break-glass access, unseal custody, original inputs, database/media backups, external alerts and
 the tested restore route before restricting routine bootstrap credentials. Repeat critical access/alert
@@ -463,7 +474,7 @@ checks with IdP, Vault or Tier 1 services unavailable; record actual results rat
 
 ## Step 22: Record the selected services and continue
 
-Record Vault placement/seal, optional signing/authentication, operational tools and backup/restore/alert
+Record Vault placement/seal, optional signing, human access findings, operational tools and backup/restore/alert
 evidence in **`<prefix>-architecture/deployments.md`**. Keep ongoing tasks in the linked product runbooks;
 those runbooks need not restart this stage's resource provisioning. Complete Step 23 before closing it.
 

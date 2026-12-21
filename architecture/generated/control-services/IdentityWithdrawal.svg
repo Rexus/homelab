@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1440 860" role="img" aria-labelledby="title" data-view-id="identity-withdrawal">
+<title id="title">Identity | Withdrawal and session termination</title>
+<metadata>renderer=skyview-svg-12; source-sha256=23e0d91dd49680049cbe10bb5ad530cce79955ebb8fc1943ea3ec83eeefeecc3; view-sha256=c4f901f782afa03c1ba602d696ee4214fcec01bdd7b5f59ce44da83d2082f40b</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1440" height="860" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="t2" data-boundary-kind="tier" data-parent=""><title>Layout annotation: Tier 2 · local sign-in</title>
+<rect x="20" y="44" width="1398" height="259" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="719" y="67" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 2 · local sign-in</text></g>
+<g data-model="HL-PW-CLIENT" data-parent="t2"><title>IdentityProductArchitecture::Passwordless host access::Enrolled Tier 2 client</title>
+<g transform="translate(46 76)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1344 214" width="1344" height="214"><title>IdentityProductArchitecture::Passwordless host access::Enrolled Tier 2 client</title><rect class="diagram-card-paper" x=".75" y=".75" width="1342.5" height="212.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 33.25 V3 A3 3 0 0 1 3 0 H1339.5 A3 3 0 0 1 1342.5 3 V33.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="1342.5" height="212.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="12" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="29" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Enrolled Tier 2 client</text></svg></g></g>
+<g data-model="HL-PW-DESKTOP" data-parent="HL-PW-CLIENT"><title>IdentityProductArchitecture::Passwordless host access::Enrolled Tier 2 client::Linux workstation OS</title>
+<g transform="translate(258 120)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1095 160" width="1095" height="160"><title>IdentityProductArchitecture::Passwordless host access::Enrolled Tier 2 client::Linux workstation OS</title><rect class="diagram-card-paper" x=".75" y=".75" width="1093.5" height="158.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 33.25 V3 A3 3 0 0 1 3 0 H1090.5 A3 3 0 0 1 1093.5 3 V33.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="1093.5" height="158.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="12" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="29" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Linux workstation OS</text></svg></g></g>
+<g data-model="HL-PW-PAM" data-parent="HL-PW-DESKTOP"><title>IdentityProductArchitecture::Passwordless host access::Enrolled Tier 2 client::Linux workstation OS::Local PAM · pam_u2f</title>
+<g transform="translate(485 164)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 824 105" width="824" height="105"><title>IdentityProductArchitecture::Passwordless host access::Enrolled Tier 2 client::Linux workstation OS::Local PAM · pam_u2f</title><rect class="diagram-card-paper" x=".75" y=".75" width="822.5" height="103.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 33.25 V3 A3 3 0 0 1 3 0 H819.5 A3 3 0 0 1 822.5 3 V33.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="822.5" height="103.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="12" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="29" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Local PAM · pam_u2f</text></svg></g></g>
+<g data-model="HL-PW-MAP" data-parent="HL-PW-PAM"><title>IdentityProductArchitecture::Passwordless host access::Enrolled Tier 2 client::Linux workstation OS::Local PAM · pam_u2f::Protected UID mapping</title>
+<g transform="translate(501 207)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 53" width="270" height="53"><title>IdentityProductArchitecture::Passwordless host access::Enrolled Tier 2 client::Linux workstation OS::Local PAM · pam_u2f::Protected UID mapping</title><rect class="diagram-card-outline" x=".75" y=".75" width="268.5" height="51.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Protected UID mapping</text></svg></g></g>
+<g data-boundary="t0" data-boundary-kind="tier" data-parent=""><title>Layout annotation: Tier 0 · enforcement</title>
+<rect x="20" y="330" width="1398" height="504" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="719" y="353" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 0 · enforcement</text></g>
+<g data-model="HL-PW-T0" data-parent="t0"><title>IdentityProductArchitecture::Passwordless host access::Control target</title>
+<g transform="translate(41 395)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 362 363" width="362" height="363"><title>IdentityProductArchitecture::Passwordless host access::Control target</title><rect class="diagram-card-paper" x=".75" y=".75" width="360.5" height="361.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 45.25 V3 A3 3 0 0 1 3 0 H357.5 A3 3 0 0 1 360.5 3 V45.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="360.5" height="361.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="12" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="29" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Control target</text><text x="12" y="44" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ManagedTarget</text></svg></g></g>
+<g data-model="HL-PW-OS" data-parent="HL-PW-T0"><title>IdentityProductArchitecture::Passwordless host access::Control target::Target Linux OS</title>
+<g transform="translate(62 445)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 319 292" width="319" height="292"><title>IdentityProductArchitecture::Passwordless host access::Control target::Target Linux OS</title><rect class="diagram-card-paper" x=".75" y=".75" width="317.5" height="290.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H314.5 A3 3 0 0 1 317.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="317.5" height="290.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Target Linux OS</text></svg></g></g>
+<g data-model="HL-PW-SESSION" data-parent="HL-PW-OS"><title>IdentityProductArchitecture::Passwordless host access::Control target::Target Linux OS::Protected session state</title>
+<g transform="translate(86 498)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 65" width="270" height="65"><title>IdentityProductArchitecture::Passwordless host access::Control target::Target Linux OS::Protected session state</title><rect class="diagram-card-outline" x=".75" y=".75" width="268.5" height="63.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Protected session state</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ProtectedSessionState</text></svg></g></g>
+<g data-model="HL-PW-LOGIND" data-parent="HL-PW-OS"><title>IdentityProductArchitecture::Passwordless host access::Control target::Target Linux OS::systemd-logind</title>
+<g transform="translate(86 642)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 65" width="270" height="65"><title>IdentityProductArchitecture::Passwordless host access::Control target::Target Linux OS::systemd-logind</title><rect class="diagram-card-outline" x=".75" y=".75" width="268.5" height="63.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">systemd-logind</text></svg></g></g>
+<g data-model="HL-PW-WITHDRAW" data-parent="t0"><title>IdentityProductArchitecture::Passwordless host access::Withdrawal coordinator</title>
+<g transform="translate(547 396)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 366 395" width="366" height="395"><title>IdentityProductArchitecture::Passwordless host access::Withdrawal coordinator</title><rect class="diagram-card-paper" x=".75" y=".75" width="364.5" height="393.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H361.5 A3 3 0 0 1 364.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="364.5" height="393.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Withdrawal coordinator</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: WithdrawalCoordinator</text></svg></g></g>
+<g data-model="HL-PW-PLAN" data-parent="HL-PW-WITHDRAW"><title>IdentityProductArchitecture::Passwordless host access::Withdrawal coordinator::Approved scope and SLA</title>
+<g transform="translate(604 476)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 75" width="252" height="75"><title>IdentityProductArchitecture::Passwordless host access::Withdrawal coordinator::Approved scope and SLA</title><rect class="diagram-card-outline" x=".75" y=".75" width="250.5" height="73.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Approved scope and SLA</text></svg></g></g>
+<g data-model="HL-PW-EVIDENCE" data-parent="HL-PW-WITHDRAW"><title>IdentityProductArchitecture::Passwordless host access::Withdrawal coordinator::Path evidence</title>
+<g transform="translate(604 665)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 75" width="252" height="75"><title>IdentityProductArchitecture::Passwordless host access::Withdrawal coordinator::Path evidence</title><rect class="diagram-card-outline" x=".75" y=".75" width="250.5" height="73.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Path evidence</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">[1..*]</text></svg></g></g>
+<g data-model="HL-PW-BROKER" data-parent="t0"><title>IdentityProductArchitecture::Passwordless host access::Host access broker</title>
+<g transform="translate(1060 378)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332 250" width="332" height="250"><title>IdentityProductArchitecture::Passwordless host access::Host access broker</title><rect class="diagram-card-paper" x=".75" y=".75" width="330.5" height="248.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 33.25 V3 A3 3 0 0 1 3 0 H327.5 A3 3 0 0 1 330.5 3 V33.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="330.5" height="248.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="12" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="29" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Host access broker</text></svg></g></g>
+<g data-model="HL-PW-ISSUE" data-parent="HL-PW-BROKER"><title>IdentityProductArchitecture::Passwordless host access::Host access broker::Issuance decision</title>
+<g transform="translate(1088 426)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 275 68" width="275" height="68"><title>IdentityProductArchitecture::Passwordless host access::Host access broker::Issuance decision</title><rect class="diagram-card-outline" x=".75" y=".75" width="273.5" height="66.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Issuance decision</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: HostCredentialPolicy</text></svg></g></g>
+<g data-model="HL-PW-APPROVAL" data-parent="HL-PW-BROKER"><title>IdentityProductArchitecture::Passwordless host access::Host access broker::Admin WebAuthn RP</title>
+<g transform="translate(1088 534)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 275 68" width="275" height="68"><title>IdentityProductArchitecture::Passwordless host access::Host access broker::Admin WebAuthn RP</title><rect class="diagram-card-outline" x=".75" y=".75" width="273.5" height="66.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Admin WebAuthn RP</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: AdministratorVerifier</text></svg></g></g>
+<g data-model="HL-PW-IDP" data-parent="t0"><title>IdentityProductArchitecture::Passwordless host access::Keycloak · user MFA</title>
+<g transform="translate(1060 665)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332 136" width="332" height="136"><title>IdentityProductArchitecture::Passwordless host access::Keycloak · user MFA</title><rect class="diagram-card-paper" x=".75" y=".75" width="330.5" height="134.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 33.25 V3 A3 3 0 0 1 3 0 H327.5 A3 3 0 0 1 330.5 3 V33.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="330.5" height="134.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="12" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="29" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Keycloak · user MFA</text></svg></g></g>
+<g data-model="HL-PW-IDP-CLOSE" data-parent="HL-PW-IDP"><title>IdentityProductArchitecture::Passwordless host access::Keycloak · user MFA::Credential and session withdrawal</title>
+<g transform="translate(1080 714)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 64" width="292" height="64"><title>IdentityProductArchitecture::Passwordless host access::Keycloak · user MFA::Credential and session withdrawal</title><rect class="diagram-card-outline" x=".75" y=".75" width="290.5" height="62.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Credential and session withdrawal</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PW-CLOSE-LOCAL" data-kind="dependency" data-from="HL-PW-WITHDRAW" data-to="HL-PW-MAP"><title>IdentityProductArchitecture::Passwordless host access::Mapping</title><polyline class="relationship-line" points="576,396 576,260 "/>
+<path class="relationship-label-leader" d="M576 311.5 L556 311.5"/>
+<text x="525" y="315" class="relationship-label">Mapping</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PW-CLOSE-STATE" data-kind="dependency" data-from="HL-PW-WITHDRAW" data-to="HL-PW-SESSION"><title>IdentityProductArchitecture::Passwordless host access::Permits</title><polyline class="relationship-line" points="547,530 356,530 "/>
+<path class="relationship-label-leader" d="M466 530 L466 516"/>
+<text x="466" y="511" class="relationship-label">Permits</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PW-CLOSE-LIVE" data-kind="dependency" data-from="HL-PW-WITHDRAW" data-to="HL-PW-LOGIND"><title>IdentityProductArchitecture::Passwordless host access::Active sessions</title><polyline class="relationship-line" points="547,674 356,674 "/>
+<path class="relationship-label-leader" d="M466 674 L466 660"/>
+<text x="466" y="655" class="relationship-label">Active sessions</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PW-CLOSE-PLAN" data-kind="dependency" data-from="HL-PW-EVIDENCE" data-to="HL-PW-PLAN"><title>IdentityProductArchitecture::Passwordless host access::Withdrawal coordinator::Owner window</title><polyline class="relationship-line" points="730,665 730,551 "/>
+<path class="relationship-label-leader" d="M730 600.5 L744 600.5"/>
+<text x="796" y="604" class="relationship-label">Owner window</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PW-CLOSE-SSH" data-kind="dependency" data-from="HL-PW-WITHDRAW" data-to="HL-PW-ISSUE"><title>IdentityProductArchitecture::Passwordless host access::Device and serials</title><polyline class="relationship-line" points="913,460 1088,460 "/>
+<path class="relationship-label-leader" d="M986 460 L986 447"/>
+<text x="986" y="442" class="relationship-label">Device and serials</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PW-CLOSE-ADMIN" data-kind="dependency" data-from="HL-PW-WITHDRAW" data-to="HL-PW-APPROVAL"><title>IdentityProductArchitecture::Passwordless host access::Approvals</title><polyline class="relationship-line" points="913,568 1088,568 "/>
+<path class="relationship-label-leader" d="M986 568 L986 555"/>
+<text x="986" y="550" class="relationship-label">Approvals</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-PW-CLOSE-IDP" data-kind="dependency" data-from="HL-PW-WITHDRAW" data-to="HL-PW-IDP-CLOSE"><title>IdentityProductArchitecture::Passwordless host access::Federation</title><polyline class="relationship-line" points="913,746 1080,746 "/>
+<path class="relationship-label-leader" d="M986 746 L986 733"/>
+<text x="986" y="728" class="relationship-label">Federation</text></g>
+</svg>

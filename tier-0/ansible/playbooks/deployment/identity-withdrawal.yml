@@ -1,0 +1,17 @@
+---
+- name: Check the local withdrawal assessment controller
+  ansible.builtin.import_playbook: ../control-node.yml
+  vars:
+    control_node_setup: identity-withdrawal
+    control_node_require_terraform: false
+
+- name: Check owner evidence without changing credentials or sessions
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  any_errors_fatal: true
+  vars:
+    ansible_python_interpreter: "{{ ansible_playbook_python }}"
+    identity_withdrawal_checker: "{{ playbook_dir }}/../../../../shared/scripts/check_identity_withdrawal.py"
+  roles:
+    - identity_withdrawal

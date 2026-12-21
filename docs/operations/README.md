@@ -26,7 +26,7 @@ Start with [recovery order](06-resilience/README.md#recovery-order). Restore the
 | 1 | [Hosting](01-hosting/README.md) | Register hosts; manage templates, VMs, Kubernetes and Lab environments. [Design](../reference/capabilities/04-hosting/README.md) |
 | 2 | [Software intake](02-software-intake/README.md) | Update cache policy, check consumers and operate verified publication. [Design](../reference/capabilities/07-software-intake/README.md) |
 | 3 | [Cryptography](03-cryptography/README.md) | Maintain Cryptographic trust, issuers, key custody and Secrets. [Design](../reference/capabilities/08-cryptography/README.md) |
-| 4 | [Identity](04-identity.md) | Grant, revoke and verify access for people, devices and services. [Design](../reference/capabilities/09-identity/README.md) |
+| 4 | [Identity](04-identity.md) | Grant and verify access. [Withdraw credentials and terminate sessions](identity-withdrawal.md). [Design](../reference/capabilities/09-identity/README.md) |
 | 5 | [Delivery](05-delivery.md) | Maintain artifact supply, controllers and the Development platform. [Design](../reference/capabilities/10-delivery/README.md) |
 | 6 | [Operations and resilience](06-resilience/README.md) | Check Protected logging and Observability; verify backups and restore services. [Design](../reference/capabilities/11-operations/README.md) |
 

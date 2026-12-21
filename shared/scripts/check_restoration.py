@@ -81,16 +81,23 @@ def _late(start, end, deadline):
     return (end - start) // timedelta(microseconds=1) > deadline * 1_000_000
 
 
-def _milestone(plan, incident, kind, start, observed, qualified):
-    """HL-SLA-MILESTONE-VERDICT after checking the native evidence scope."""
+def milestone_matches(plan, incident, kind):
+    """Match one probe to the approved plan and selected event before using its evidence."""
     row = incident.get(kind)
-    if not (_target(plan, kind) and isinstance(row, dict) and _name(row.get("evidenceRef"))
+    return (_target(plan, kind) and isinstance(row, dict) and _name(row.get("evidenceRef"))
+            and _name(incident.get("startEventIdentity"))
             and row.get("startEventIdentity") == incident["startEventIdentity"]
             and row.get("affectedService") == plan["affectedService"]
             and row.get("slaRevision") == plan["sla"]["revision"]
-            and row.get("probe") == plan[kind + "Probe"]):
+            and row.get("probe") == plan[kind + "Probe"])
+
+
+def _milestone(plan, incident, kind, start, observed, qualified):
+    """HL-SLA-MILESTONE-VERDICT after checking the native evidence scope."""
+    if not milestone_matches(plan, incident, kind):
         return "open"
 
+    row = incident[kind]
     if row.get("priorMiss") is True:
         return "missed"
     if observed is None:

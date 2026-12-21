@@ -1,0 +1,14 @@
+---
+# An explicit operator selection is required even for review. No realm or client creation.
+keycloak_passwordless_action: review
+keycloak_passwordless_client: ""
+keycloak_passwordless_client_uuid: ""
+keycloak_passwordless_redirects: []
+keycloak_passwordless_federation_id: ""
+keycloak_passwordless_aaguids: []
+keycloak_passwordless_users: []
+keycloak_passwordless_max_session_seconds: 0
+keycloak_passwordless_change_approved: false
+keycloak_passwordless_recovery_verified: false
+keycloak_passwordless_ordinary_gate_verified: false
+keycloak_passwordless_enrollment_verified: false

@@ -11,6 +11,20 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(UPSTREAM / "scripts/tier-repos"))
 
 
+def isolated_identity_cli(source, work):
+    """Keep simulated decisions away from any installed identity journal adapter."""
+    tools = Path(work) / "identity-cli"
+    tools.mkdir(mode=0o700, exist_ok=True)
+    adapter = "/usr/local/libexec/homelab/identity_event.py"
+    original = Path(source).read_text()
+    text = original.replace(f'"{adapter}"', repr(str(tools / "absent/identity_event.py")))
+    if text == original or adapter in text:
+        raise AssertionError("Recheck this CLI's journal boundary before using the fixture")
+    target = tools / Path(source).name
+    target.write_text(text)
+    return target
+
+
 def template_guest_roots():
     """The connected ceremony builder uses a template. The offline session boots an ISO."""
     roots = {(tier, setup) for tier in range(3)

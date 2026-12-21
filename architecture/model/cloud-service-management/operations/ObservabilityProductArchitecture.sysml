@@ -1,5 +1,10 @@
 package ObservabilityProductArchitecture {
     private import KubernetesWorkloadArchitecture::KubernetesDeployment;
+    private import HomelabLogicalArchitecture::KubernetesService;
+    private import HomelabCapabilityArchitecture::IndependentHealth;
+    private import HomelabCapabilityArchitecture::CentralTelemetryIngest;
+    private import ObservabilityVmRealization::MetricsQuery;
+    private import ObservabilityVmRealization::SearchFrontend;
     doc /* Repository reference profile for Tier 1 operational telemetry and a scoped Lab producer.
         This product elaboration realizes central ingestion and analysis responsibilities.
         Deployment inputs, commissioned sources and successful fault checks remain site evidence. */
@@ -28,6 +33,38 @@ package ObservabilityProductArchitecture {
     }
     part def DataPrepperReplica;
     part def OpenSearchMember;
+    part def EnrolledProducers {
+        port selectedSignalsOut : SelectedSignalsOutput;
+    }
+    part def CollectionGateway specializes CentralTelemetryIngest {
+        port selectedSignalsIn : SelectedSignalsInput;
+        port approvedProjectionIn : ApprovedProjectionInput;
+        port metricSamplesIn : MetricSamplesInput;
+        port metricSamplesOut : MetricSamplesOutput;
+        port logAndTraceRecordsOut : LogAndTraceRecordsOutput;
+    }
+    part def PersistentMetricStore {
+        port metricSamplesIn : MetricSamplesInput;
+    }
+    part def IndexPipeline {
+        port logAndTraceRecordsIn : LogAndTraceRecordsInput;
+        port logAndTraceRecordsOut : LogAndTraceRecordsOutput;
+    }
+    part def SearchCluster {
+        port logAndTraceRecordsIn : LogAndTraceRecordsInput;
+    }
+    part def DiagnosticParent;
+    part def DiagnosticMetricExporter;
+    part def MetricsDashboard;
+    part def DashboardDatabase;
+    part def MetricBridge {
+        port metricSamplesIn : MetricSamplesInput;
+        port metricSamplesOut : MetricSamplesOutput;
+    }
+    part def ProjectionExporter {
+        port approvedProjectionIn : ApprovedProjectionInput;
+        port approvedProjectionOut : ApprovedProjectionOutput;
+    }
 
     part <'HL-OBS-SIGNALS'> 'Approved observability signal paths' {
         doc /* Selected Services KaaS reference from Stage 08 and the observability_platform
@@ -36,9 +73,8 @@ package ObservabilityProductArchitecture {
         doc Binding /* The preflight gates reference capacity floors and odd search membership.
             The effective IaC counts, claim template, storage inputs and TLS material remain
             owned by the role configuration. No deployed count or site acceptance is inferred. */
-        part <'HL-OBS-SIGNALS-PRODUCERS'> 'Approved producers' {
+        part <'HL-OBS-SIGNALS-PRODUCERS'> 'Approved producers' : EnrolledProducers {
             doc /* Tier-owned selected metrics, logs and traces. Producer authentication is scoped. */
-            port selectedSignalsOut : SelectedSignalsOutput;
         }
         ref part <'HL-OBS-SIGNALS-PROJECTION'> 'Approved protected copy' : HomelabCapabilityArchitecture::ProtectedLogging =
             HomelabLogicalArchitecture::context.homelab.'Operations and recovery'.'Protected logging' {
@@ -46,37 +82,28 @@ package ObservabilityProductArchitecture {
                 access. */
             port approvedProjectionOut : ApprovedProjectionOutput;
         }
-        ref part <'HL-OBS-SIGNALS-GATEWAY'> 'otel-gateway' : HomelabCapabilityArchitecture::CentralTelemetryIngest =
+        ref part <'HL-OBS-SIGNALS-GATEWAY'> 'otel-gateway' : CollectionGateway =
             HomelabLogicalArchitecture::context.homelab.'Operations and recovery'.'Operational telemetry'.Ingestion {
             doc /* Mutual TLS authenticates named producers. The reference keeps a file-backed
                 sending queue for each StatefulSet replica. */
             part <'HL-OBS-SIGNALS-GATEWAY-REPLICAS'> 'Collector replicas'[2..*] : GatewayReplica;
-            port selectedSignalsIn : SelectedSignalsInput;
-            port approvedProjectionIn : ApprovedProjectionInput;
-            port metricSamplesOut : MetricSamplesOutput;
-            port logAndTraceRecordsOut : LogAndTraceRecordsOutput;
         }
         part <'HL-OBS-SIGNALS-GATEWAY-CLAIMS'> 'Separate queue PVCs'[2..*] : GatewayQueueClaim;
         dependency <'HL-OBS-SIGNALS-GATEWAY-QUEUE'> 'One claim per replica'
             from 'otel-gateway'::'Collector replicas' to 'Separate queue PVCs';
-        part <'HL-OBS-SIGNALS-PREP'> 'data-prepper' {
+        part <'HL-OBS-SIGNALS-PREP'> 'data-prepper' : IndexPipeline {
             doc /* Accepts admitted logs and traces over verified TLS. */
             part <'HL-OBS-SIGNALS-PREP-REPLICAS'> 'Processor replicas'[2..*] : DataPrepperReplica;
-            port logAndTraceRecordsIn : LogAndTraceRecordsInput;
-            port logAndTraceRecordsOut : LogAndTraceRecordsOutput;
         }
-        part <'HL-OBS-SIGNALS-METRICS1'> 'metrics-1' {
+        part <'HL-OBS-SIGNALS-METRICS1'> 'metrics-1' : PersistentMetricStore {
             doc /* VictoriaMetrics write endpoint with separate persistent storage. */
-            port metricSamplesIn : MetricSamplesInput;
         }
-        part <'HL-OBS-SIGNALS-METRICS2'> 'metrics-2' {
+        part <'HL-OBS-SIGNALS-METRICS2'> 'metrics-2' : PersistentMetricStore {
             doc /* Second VictoriaMetrics write endpoint with separate persistent storage. */
-            port metricSamplesIn : MetricSamplesInput;
         }
-        part <'HL-OBS-SIGNALS-SEARCH'> 'opensearch' {
+        part <'HL-OBS-SIGNALS-SEARCH'> 'opensearch' : SearchCluster {
             doc /* Each member has separate persistent storage. The role rejects even counts. */
             part <'HL-OBS-SIGNALS-SEARCH-MEMBERS'> 'Search members'[3..*] : OpenSearchMember;
-            port logAndTraceRecordsIn : LogAndTraceRecordsInput;
         }
         flow <'HL-OBS-SIGNALS-R1'> 'Scoped OTLP / mTLS'
             from 'Approved producers'.selectedSignalsOut.payload
@@ -125,16 +152,16 @@ package ObservabilityProductArchitecture {
         part <'HL-OBS-READ-SEARCHREADER'> 'Search reader' {
             doc /* Approved logs and traces scope. */
         }
-        part <'HL-OBS-READ-GRAFANA'> 'grafana' {
+        part <'HL-OBS-READ-GRAFANA'> 'grafana' : MetricsDashboard {
             doc /* Metrics and dashboard configuration. Stateless replicas. */
         }
-        part <'HL-OBS-READ-DASH'> 'dashboards' {
+        part <'HL-OBS-READ-DASH'> 'dashboards' : SearchFrontend {
             doc /* OpenSearch Dashboards. Stateless replicas and distinct OIDC client. */
         }
-        part <'HL-OBS-READ-QUERY'> 'metrics-query (vmauth)' {
+        part <'HL-OBS-READ-QUERY'> 'metrics-query (vmauth)' : MetricsQuery {
             doc /* Routes reads to the selected allowlisted member. Reference default is metrics-1. */
         }
-        part <'HL-OBS-READ-DB'> 'grafana-db' {
+        part <'HL-OBS-READ-DB'> 'grafana-db' : DashboardDatabase {
             doc /* PostgreSQL with three members and live block PVCs. SQL via grafana-db-rw. */
         }
         ref part <'HL-OBS-READ-SEARCH'> 'opensearch' : Parts::Part =
@@ -148,13 +175,13 @@ package ObservabilityProductArchitecture {
         part <'HL-OBS-READ-DIAG'> 'Diagnostics operator' {
             doc /* Separate operator authorization for native diagnostics. */
         }
-        part <'HL-OBS-READ-NETDATA1'> 'netdata-1' {
+        part <'HL-OBS-READ-NETDATA1'> 'netdata-1' : DiagnosticParent {
             doc /* Diagnostic parent, local PVC and children enrolled by the selected chart. */
         }
-        part <'HL-OBS-READ-NETDATA2'> 'netdata-2' {
+        part <'HL-OBS-READ-NETDATA2'> 'netdata-2' : DiagnosticParent {
             doc /* Second diagnostic parent with a separate PVC. */
         }
-        part <'HL-OBS-READ-NETMETRICS'> 'netdata-metrics' {
+        part <'HL-OBS-READ-NETMETRICS'> 'netdata-metrics'[0..1] : DiagnosticMetricExporter {
             doc /* Exact metric allowlist from the selected parent. Reference default selects
                 netdata-1. */
         }
@@ -358,10 +385,8 @@ package ObservabilityProductArchitecture {
             port approvedProjectionIn : ApprovedProjectionInput;
             port approvedProjectionOut : ApprovedProjectionOutput;
         }
-        part <'HL-OBS-TIER0-EXPORT'> 'security-log-projection-operations' {
+        part <'HL-OBS-TIER0-EXPORT'> 'security-log-projection-operations' : ProjectionExporter {
             doc /* Local queue and persistent cursor. Push-only enrollment with no Tier 1 pull path. */
-            port approvedProjectionIn : ApprovedProjectionInput;
-            port approvedProjectionOut : ApprovedProjectionOutput;
         }
         ref part <'HL-OBS-TIER0-NETDATA'> 'Independent Netdata parent' : HomelabCapabilityArchitecture::IndependentHealth =
             HomelabLogicalArchitecture::context.homelab.'Operations and recovery'.'Independent health' {
@@ -369,10 +394,8 @@ package ObservabilityProductArchitecture {
                 exposure. */
             port metricSamplesOut : MetricSamplesOutput;
         }
-        part <'HL-OBS-TIER0-BRIDGE'> 'Allowlisted metric bridge' {
+        part <'HL-OBS-TIER0-BRIDGE'> 'Allowlisted metric bridge' : MetricBridge {
             doc /* Forwards only enrolled Prometheus metrics over approved OTLP. */
-            port metricSamplesIn : MetricSamplesInput;
-            port metricSamplesOut : MetricSamplesOutput;
         }
         flow <'HL-OBS-TIER0-R1'> 'Approved projection'
             from 'Original records on log-1'.approvedProjectionOut.payload
@@ -408,4 +431,103 @@ package ObservabilityProductArchitecture {
     doc NotificationScope /* The Tier 1 Grafana templates disable unified alerting.
         A selected application alert requires its own rule, delivery route, owner and
         recovery evidence. No installed notifier is inferred from query access. */
+
+    part <'HL-OBS-SOLUTION'> 'Services KaaS observability solution' {
+        doc /* Stage 8, normal runtime. The observability_platform role renders the
+            selected workloads. The guide selects Flux ownership. Verify a single
+            writer on adoption. Use the existing dedicated VM profile separately
+            when selected. Both profiles leave independent monitoring with Tier 0. */
+        ref part <'HL-OBS-SOL-PRODUCERS'> 'Approved producers' : EnrolledProducers =
+            'Approved observability signal paths'.'Approved producers';
+        ref part <'HL-OBS-SOL-GATEWAY'> 'otel-gateway' : CollectionGateway =
+            'Approved observability signal paths'.'otel-gateway';
+        ref part <'HL-OBS-SOL-METRICS'> 'metrics-1 and metrics-2'[2] : PersistentMetricStore = (
+            'Approved observability signal paths'.'metrics-1',
+            'Approved observability signal paths'.'metrics-2'
+        );
+        ref part <'HL-OBS-SOL-PREP'> 'data-prepper' : IndexPipeline =
+            'Approved observability signal paths'.'data-prepper';
+        ref part <'HL-OBS-SOL-SEARCH'> opensearch : SearchCluster =
+            'Approved observability signal paths'.opensearch;
+        ref part <'HL-OBS-SOL-GRAFANA'> grafana : MetricsDashboard =
+            'Observability reader authorization'.grafana;
+        ref part <'HL-OBS-SOL-QUERY'> 'metrics-query' : MetricsQuery =
+            'Observability reader authorization'.'metrics-query (vmauth)';
+        ref part <'HL-OBS-SOL-DB'> 'grafana-db' : DashboardDatabase =
+            'Observability reader authorization'.'grafana-db';
+        ref part <'HL-OBS-SOL-DASH'> dashboards : SearchFrontend =
+            'Observability reader authorization'.dashboards;
+        ref part <'HL-OBS-SOL-DIAGNOSTICS'> 'netdata-1 and netdata-2'[2] : DiagnosticParent = (
+            'Observability reader authorization'.'netdata-1',
+            'Observability reader authorization'.'netdata-2'
+        );
+        ref part <'HL-OBS-SOL-NETMETRICS'> 'netdata-metrics'[0..1] : DiagnosticMetricExporter =
+            KubernetesDiagnosticRealization::'Kubernetes diagnostic metric export'.'netdata-metrics' {
+            doc /* The starter selects a nonempty observability_netdata_scrape_metrics.
+                An empty list omits this Tier 1 release. Follow the diagnostic export
+                realization for the chosen parent, scoped scrape and OTLP delivery. */
+        }
+        ref part <'HL-OBS-SOL-CLUSTER'> 'Services KaaS' : KubernetesService =
+            ObservabilityDeploymentProfiles::'Services KaaS observability'.'Existing Services KaaS';
+        ref part <'HL-OBS-SOL-BRIDGE'> 'Allowlisted metric bridge'[0..1] : MetricBridge =
+            'Approved Tier 0 telemetry exports'.'Allowlisted metric bridge';
+        ref part <'HL-OBS-SOL-PROJECTION'> 'Approved evidence exporter'[0..1] : ProjectionExporter =
+            'Approved Tier 0 telemetry exports'.'security-log-projection-operations';
+        ref part <'HL-OBS-SOL-MONITOR'> 'Independent Netdata parent' : IndependentHealth =
+            'Approved Tier 0 telemetry exports'.'Independent Netdata parent' {
+            port metricSamplesOut : MetricSamplesOutput;
+        }
+
+        flow <'HL-OBS-SOL-R1'> 'Scoped OTLP'
+            from 'Approved producers'.selectedSignalsOut.payload to 'otel-gateway'.selectedSignalsIn.payload;
+        flow <'HL-OBS-SOL-R2'> 'Write both copies'
+            from 'otel-gateway'.metricSamplesOut.payload to 'metrics-1 and metrics-2'.metricSamplesIn.payload;
+        flow <'HL-OBS-SOL-R3'> 'Logs and traces'
+            from 'otel-gateway'.logAndTraceRecordsOut.payload to 'data-prepper'.logAndTraceRecordsIn.payload;
+        flow <'HL-OBS-SOL-R4'> 'Index records'
+            from 'data-prepper'.logAndTraceRecordsOut.payload to opensearch.logAndTraceRecordsIn.payload;
+        dependency <'HL-OBS-SOL-R5'> 'Scoped queries' from grafana to 'metrics-query';
+        dependency <'HL-OBS-SOL-R6'> 'Only qualified copies' from 'metrics-query' to 'metrics-1 and metrics-2';
+        dependency <'HL-OBS-SOL-R7'> 'PostgreSQL state' from grafana to 'grafana-db';
+        dependency <'HL-OBS-SOL-R8'> 'Scoped indices' from dashboards to opensearch;
+        dependency <'HL-OBS-SOL-R9'> 'Queue claims' from 'otel-gateway' to 'Services KaaS';
+        dependency <'HL-OBS-SOL-R10'> 'Agent access' from 'netdata-1 and netdata-2' to 'Services KaaS';
+        flow <'HL-OBS-SOL-R11'> 'Selected metrics'
+            from 'Independent Netdata parent'.metricSamplesOut.payload to 'Allowlisted metric bridge'.metricSamplesIn.payload;
+        flow <'HL-OBS-SOL-R12'> 'Optional metrics'
+            from 'Allowlisted metric bridge'.metricSamplesOut.payload to 'otel-gateway'.metricSamplesIn.payload;
+        flow <'HL-OBS-SOL-R13'> 'Optional projection'
+            from 'Approved evidence exporter'.approvedProjectionOut.payload to 'otel-gateway'.approvedProjectionIn.payload;
+        dependency <'HL-OBS-SOL-R14'> 'One selected parent' from 'netdata-metrics' to 'netdata-1 and netdata-2';
+        dependency <'HL-OBS-SOL-R15'> 'Requires OTLP receiver' from 'netdata-metrics' to 'otel-gateway';
+        doc Reads /* The two write targets remain independent. Authorize a separate subset
+            through observability_metrics_read_members. The query-values.yml.j2
+            first_available policy selects a reachable member without measuring catch-up.
+            Review each entry, initially metrics-1, before offering complete reads. */
+    }
+
+    dependency <'HL-OBS-SOLUTION-RUNTIME'> from 'Services KaaS observability solution'
+        to ObservabilityDeploymentProfiles::'Services KaaS observability';
+    dependency <'HL-OBS-SOLUTION-DIAGNOSTICS'> from 'Services KaaS observability solution'::'netdata-1 and netdata-2'
+        to KubernetesDiagnosticRealization::'Kubernetes diagnostic metric export';
+    dependency <'HL-OBS-SOLUTION-MONITOR'> 'Read-only selection from independent monitoring'
+        from 'Services KaaS observability solution'::'Allowlisted metric bridge'
+        to IndependentOperationsProductArchitecture::'Independent monitoring runtime'::'Netdata parent';
+    dependency <'HL-OBS-READ-ROUTE'> 'Review every allowed read member'
+        from ObservabilityFunctionalArchitecture::assessReadWindow
+        to 'Services KaaS observability solution'::'metrics-query';
+    dependency <'HL-OBS-READ-INDEX'> 'Review index and shard coverage'
+        from ObservabilityFunctionalArchitecture::assessReadWindow
+        to 'Services KaaS observability solution'::opensearch;
+    dependency <'HL-OBS-SCOPE-EXPORT'> 'Check enrolled fields and fixed index'
+        from ObservabilityFunctionalArchitecture::assessProjection
+        to 'Services KaaS observability solution'::'Approved evidence exporter';
+    satisfy ObservabilityRequirements::completeRead by ObservabilityLogicalArchitecture::telemetry {
+        doc /* Keep an incomplete member out of complete-result routing. This requires
+            measured coverage and an operator decision before changing the read set. */
+    }
+    satisfy ObservabilityRequirements::restrictedCopy by ObservabilityLogicalArchitecture::telemetry {
+        doc /* Source authorization, push-only export and restricted indexing are separate
+            controls. Confirm the effective scopes and negative tests at commissioning. */
+    }
 }

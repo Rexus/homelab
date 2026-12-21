@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1570 755" role="img" aria-labelledby="title" data-view-id="identity-audited-retirement">
+<title id="title">Identity | Independent retirement receipt</title>
+<metadata>renderer=skyview-svg-12; source-sha256=23e0d91dd49680049cbe10bb5ad530cce79955ebb8fc1943ea3ec83eeefeecc3; view-sha256=94a44025236ad68dbe3fd8afe89e8c4dd81fb22a4c4268fcce882f6cce6fd164</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1570" height="755" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="tb" data-boundary-kind="tier" data-parent=""><title>Layout annotation: Tier 0 · operation owner</title>
+<rect x="20" y="42" width="777" height="675" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="408.5" y="65" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 0 · operation owner</text></g>
+<g data-model="HL-PW-APPROVAL" data-parent="tb"><title>IdentityProductArchitecture::Passwordless host access::Host access broker::Admin WebAuthn RP</title>
+<g transform="translate(44 83)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 606" width="730" height="606"><title>IdentityProductArchitecture::Passwordless host access::Host access broker::Admin WebAuthn RP</title><rect class="diagram-card-paper" x=".75" y=".75" width="728.5" height="604.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H725.5 A3 3 0 0 1 728.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="728.5" height="604.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Admin WebAuthn RP</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: AdministratorVerifier</text></svg></g></g>
+<g data-model="HL-RC-RETIRE" data-parent="HL-PW-APPROVAL"><title>IdentityProductArchitecture::Passwordless host access::Host access broker::Admin WebAuthn RP::Audited retirement</title>
+<g transform="translate(68 150)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 510" width="680" height="510"><title>IdentityProductArchitecture::Passwordless host access::Host access broker::Admin WebAuthn RP::Audited retirement</title><rect class="diagram-card-paper" x=".75" y=".75" width="678.5" height="508.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H675.5 A3 3 0 0 1 678.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="678.5" height="508.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Audited retirement</text></svg></g></g>
+<g data-model="HL-RC-REGISTRY" data-parent="HL-RC-RETIRE"><title>IdentityProductArchitecture::Passwordless host access::Host access broker::Admin WebAuthn RP::Audited retirement::Broker registry</title>
+<g transform="translate(93 204)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 152" width="630" height="152"><title>IdentityProductArchitecture::Passwordless host access::Host access broker::Admin WebAuthn RP::Audited retirement::Broker registry</title><rect class="diagram-card-paper" x=".75" y=".75" width="628.5" height="150.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 43.25 V3 A3 3 0 0 1 3 0 H625.5 A3 3 0 0 1 628.5 3 V43.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="628.5" height="150.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Broker registry</text></svg></g></g>
+<g data-model="HL-RC-STATE" data-parent="HL-RC-REGISTRY"><title>IdentityProductArchitecture::Passwordless host access::Host access broker::Admin WebAuthn RP::Audited retirement::Broker registry::Retired credential</title>
+<g transform="translate(121 261)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 218 68" width="218" height="68"><title>IdentityProductArchitecture::Passwordless host access::Host access broker::Admin WebAuthn RP::Audited retirement::Broker registry::Retired credential</title><rect class="diagram-card-outline" x=".75" y=".75" width="216.5" height="66.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Retired credential</text></svg></g></g>
+<g data-model="HL-RC-OUTBOX" data-parent="HL-RC-REGISTRY"><title>IdentityProductArchitecture::Passwordless host access::Host access broker::Admin WebAuthn RP::Audited retirement::Broker registry::Terminal outbox</title>
+<g transform="translate(454 261)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 242 68" width="242" height="68"><title>IdentityProductArchitecture::Passwordless host access::Host access broker::Admin WebAuthn RP::Audited retirement::Broker registry::Terminal outbox</title><rect class="diagram-card-outline" x=".75" y=".75" width="240.5" height="66.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Terminal outbox</text></svg></g></g>
+<g data-model="HL-RC-RESULT" data-parent="HL-RC-RETIRE"><title>IdentityProductArchitecture::Passwordless host access::Host access broker::Admin WebAuthn RP::Audited retirement::Success decision</title>
+<g transform="translate(121 431)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 218 72" width="218" height="72"><title>IdentityProductArchitecture::Passwordless host access::Host access broker::Admin WebAuthn RP::Audited retirement::Success decision</title><rect class="diagram-card-outline" x=".75" y=".75" width="216.5" height="70.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Success decision</text></svg></g></g>
+<g data-model="HL-RC-CLIENT" data-parent="HL-RC-RETIRE"><title>IdentityProductArchitecture::Passwordless host access::Host access broker::Admin WebAuthn RP::Audited retirement::Receipt client</title>
+<g transform="translate(439 417)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 271 136" width="271" height="136"><title>IdentityProductArchitecture::Passwordless host access::Host access broker::Admin WebAuthn RP::Audited retirement::Receipt client</title><rect class="diagram-card-paper" x=".75" y=".75" width="269.5" height="134.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H266.5 A3 3 0 0 1 269.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="269.5" height="134.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Receipt client</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: EvidenceProducerContract</text></svg></g></g>
+<g data-model="HL-RC-TRUST" data-parent="HL-RC-CLIENT"><title>IdentityProductArchitecture::Passwordless host access::Host access broker::Admin WebAuthn RP::Audited retirement::Receipt client::Pinned intake CA and scope</title>
+<g transform="translate(448 480)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 56" width="252" height="56"><title>IdentityProductArchitecture::Passwordless host access::Host access broker::Admin WebAuthn RP::Audited retirement::Receipt client::Pinned intake CA and scope</title><rect class="diagram-card-outline" x=".75" y=".75" width="250.5" height="54.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Pinned intake CA and scope</text></svg></g></g>
+<g data-model="HL-RC-WITNESS" data-parent="HL-RC-RETIRE"><title>IdentityProductArchitecture::Passwordless host access::Host access broker::Admin WebAuthn RP::Audited retirement::Independent state evidence</title>
+<g transform="translate(406 596)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 289 48" width="289" height="48"><title>IdentityProductArchitecture::Passwordless host access::Host access broker::Admin WebAuthn RP::Audited retirement::Independent state evidence</title><rect class="diagram-card-outline" x=".75" y=".75" width="287.5" height="46.5" rx="3" fill="#d3f4fb" stroke="#4f7987" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref item»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independent state evidence</text></svg></g></g>
+<g data-boundary="ta" data-boundary-kind="tier" data-parent=""><title>Layout annotation: Tier 0 · independent logging</title>
+<rect x="896" y="42" width="654" height="675" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1223" y="65" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Tier 0 · independent logging</text></g>
+<g data-model="HL-RC-AUTHORITY" data-parent="ta"><title>ProtectedLoggingProductArchitecture::Independent receipt authority</title>
+<g transform="translate(917 83)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 611 606" width="611" height="606"><title>ProtectedLoggingProductArchitecture::Independent receipt authority</title><rect class="diagram-card-paper" x=".75" y=".75" width="609.5" height="604.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H606.5 A3 3 0 0 1 609.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="609.5" height="604.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independent receipt authority</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ReceiptCluster</text></svg></g></g>
+<g data-model="HL-RC-NODE-1" data-parent="HL-RC-AUTHORITY"><title>ProtectedLoggingProductArchitecture::Independent receipt authority::receipt-1</title>
+<g transform="translate(945 150)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 555 366" width="555" height="366"><title>ProtectedLoggingProductArchitecture::Independent receipt authority::receipt-1</title><rect class="diagram-card-paper" x=".75" y=".75" width="553.5" height="364.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 57.25 V3 A3 3 0 0 1 3 0 H550.5 A3 3 0 0 1 553.5 3 V57.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="553.5" height="364.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">receipt-1</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ReceiptNode</text></svg></g></g>
+<g data-model="HL-RC-OS" data-parent="HL-RC-NODE-1"><title>ProtectedLoggingProductArchitecture::Independent receipt authority::receipt-1::EL10 guest OS</title>
+<g transform="translate(965 212)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 513 171" width="513" height="171"><title>ProtectedLoggingProductArchitecture::Independent receipt authority::receipt-1::EL10 guest OS</title><rect class="diagram-card-paper" x=".75" y=".75" width="511.5" height="169.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H508.5 A3 3 0 0 1 511.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="511.5" height="169.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">EL10 guest OS</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ReceiptOperatingSystem</text></svg></g></g>
+<g data-model="HL-RC-GATEWAY" data-parent="HL-RC-OS"><title>ProtectedLoggingProductArchitecture::Independent receipt authority::receipt-1::EL10 guest OS::Receipt API</title>
+<g transform="translate(981 280)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 173 81" width="173" height="81"><title>ProtectedLoggingProductArchitecture::Independent receipt authority::receipt-1::EL10 guest OS::Receipt API</title><rect class="diagram-card-outline" x=".75" y=".75" width="171.5" height="79.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Receipt API</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ReceiptGateway</text></svg></g></g>
+<g data-model="HL-RC-VOTER" data-parent="HL-RC-OS"><title>ProtectedLoggingProductArchitecture::Independent receipt authority::receipt-1::EL10 guest OS::etcd voter</title>
+<g transform="translate(1288 280)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 169 81" width="169" height="81"><title>ProtectedLoggingProductArchitecture::Independent receipt authority::receipt-1::EL10 guest OS::etcd voter</title><rect class="diagram-card-outline" x=".75" y=".75" width="167.5" height="79.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">etcd voter</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ReceiptVoter</text></svg></g></g>
+<g data-model="HL-RC-DISK" data-parent="HL-RC-NODE-1"><title>ProtectedLoggingProductArchitecture::Independent receipt authority::receipt-1::scsi1 · durable log</title>
+<g transform="translate(1230 426)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 228 70" width="228" height="70"><title>ProtectedLoggingProductArchitecture::Independent receipt authority::receipt-1::scsi1 · durable log</title><rect class="diagram-card-outline" x=".75" y=".75" width="226.5" height="68.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">scsi1 · durable log</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: VirtualGuestDisk</text></svg></g></g>
+<g data-model="HL-RC-NODE-2" data-parent="HL-RC-AUTHORITY"><title>ProtectedLoggingProductArchitecture::Independent receipt authority::receipt-2</title>
+<g transform="translate(965 584)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 222 72" width="222" height="72"><title>ProtectedLoggingProductArchitecture::Independent receipt authority::receipt-2</title><rect class="diagram-card-outline" x=".75" y=".75" width="220.5" height="70.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">receipt-2</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ReceiptNode</text></svg></g></g>
+<g data-model="HL-RC-NODE-3" data-parent="HL-RC-AUTHORITY"><title>ProtectedLoggingProductArchitecture::Independent receipt authority::receipt-3</title>
+<g transform="translate(1251 584)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 227 72" width="227" height="72"><title>ProtectedLoggingProductArchitecture::Independent receipt authority::receipt-3</title><rect class="diagram-card-outline" x=".75" y=".75" width="225.5" height="70.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">receipt-3</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: ReceiptNode</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-RC-RETRY" data-kind="dependency" data-from="HL-RC-CLIENT" data-to="HL-RC-OUTBOX"><title>IdentityProductArchitecture::Passwordless host access::Host access broker::Admin WebAuthn RP::Audited retirement::Same event</title><polyline class="relationship-line" points="575,417 575,329 "/>
+<path class="relationship-label-leader" d="M575 374.5 L588.5 374.5"/>
+<text x="631" y="378" class="relationship-label">Same event</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-RC-VERIFY" data-kind="dependency" data-from="HL-RC-CLIENT" data-to="HL-RC-WITNESS"><title>IdentityProductArchitecture::Passwordless host access::Host access broker::Admin WebAuthn RP::Audited retirement::Current proof</title><polyline class="relationship-line" points="575,553 575,596 "/>
+<path class="relationship-label-leader" d="M575 569.5 L585 569.5"/>
+<text x="636" y="573" class="relationship-label">Current proof</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-RC-OUTCOME" data-kind="dependency" data-from="HL-RC-RESULT" data-to="HL-RC-STATE"><title>IdentityProductArchitecture::Passwordless host access::Host access broker::Admin WebAuthn RP::Audited retirement::Durable change</title><polyline class="relationship-line" points="230,431 230,329 "/>
+<path class="relationship-label-leader" d="M230 383.5 L241 383.5"/>
+<text x="294" y="387" class="relationship-label">Durable change</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-RC-REPLY" data-kind="dependency" data-from="HL-RC-RESULT" data-to="HL-RC-CLIENT"><title>IdentityProductArchitecture::Passwordless host access::Host access broker::Admin WebAuthn RP::Audited retirement::Verified reply</title><polyline class="relationship-line" points="339,465 439,465 "/>
+<path class="relationship-label-leader" d="M396 465 L396 447"/>
+<text x="396" y="442" class="relationship-label">Verified reply</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-RC-INTAKE" data-kind="dependency" data-from="HL-RC-CLIENT" data-to="HL-RC-AUTHORITY"><title>IdentityProductArchitecture::Passwordless host access::Host access broker::Admin WebAuthn RP::Audited retirement::Live mTLS</title><polyline class="relationship-line" points="710,461 917,461 "/>
+<path class="relationship-label-leader" d="M844 461 L844 445"/>
+<text x="844" y="440" class="relationship-label">Live mTLS</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-RC-READ" data-kind="dependency" data-from="HL-RC-GATEWAY" data-to="HL-RC-VOTER"><title>ProtectedLoggingProductArchitecture::Independent receipt authority::Commit and read</title><polyline class="relationship-line" points="1154,321 1288,321 "/>
+<path class="relationship-label-leader" d="M1220 321 L1220 304"/>
+<text x="1220" y="299" class="relationship-label">Commit and read</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-RC-FLUSH" data-kind="dependency" data-from="HL-RC-VOTER" data-to="HL-RC-DISK"><title>ProtectedLoggingProductArchitecture::Independent receipt authority::Persist</title><polyline class="relationship-line" points="1374,361 1374,426 "/>
+<path class="relationship-label-leader" d="M1374 399.5 L1382 399.5"/>
+<text x="1412" y="403" class="relationship-label">Persist</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-RC-PEER-2" data-kind="dependency" data-from="HL-RC-GATEWAY" data-to="HL-RC-NODE-2"><title>ProtectedLoggingProductArchitecture::Independent receipt authority::Same group</title><polyline class="relationship-line" points="1031,361 1031,584 "/>
+<path class="relationship-label-leader" d="M1031 547.5 L1040.5 547.5"/>
+<text x="1083" y="551" class="relationship-label">Same group</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-RC-PEER-3" data-kind="dependency" data-from="HL-RC-GATEWAY" data-to="HL-RC-NODE-3"><title>ProtectedLoggingProductArchitecture::Independent receipt authority::Same voters</title><polyline class="relationship-line" points="1120,361 1120,534 1365,534 1365,584 "/>
+<path class="relationship-label-leader" d="M1308 534 L1308 542"/>
+<text x="1308" y="554" class="relationship-label">Same voters</text></g>
+</svg>

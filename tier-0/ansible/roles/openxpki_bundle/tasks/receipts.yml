@@ -1,0 +1,169 @@
+---
+# This role runs on the controller. Read the actual, policy-restricted files,
+# including the independent approval rules applied earlier in the build.
+- name: Read both selected workflows before changing either release path
+  ansible.builtin.set_fact:
+    receipt_csr: >-
+      {{ lookup('ansible.builtin.file', definitions ~ '/certificate_signing_request_v2.yaml') | from_yaml }}
+    receipt_crr: >-
+      {{ lookup('ansible.builtin.file', definitions ~ '/certificate_revocation_request_v2.yaml') | from_yaml }}
+  vars:
+    definitions: "{{ receipt_realm }}/workflow/def"
+
+- name: Require the reviewed Local backend and original publication and unpublication transitions
+  ansible.builtin.assert:
+    that:
+      - openxpki_bundle_revision == '0aa2db093e6f0573dd296c69c98c0e61d03bdf48'
+      - (lookup('ansible.builtin.file', receipt_realm ~ '/nice.yaml') | from_yaml) == local_backend
+      - persisters.OpenXPKI.class == 'OpenXPKI::Server::Workflow::Persister::DBI'
+      - receipt_csr.head.prefix == 'csr' and receipt_crr.head.prefix == 'crr'
+      - issue.class == 'OpenXPKI::Server::Workflow::Activity::NICE::IssueCertificate'
+      - renew.class == issue.class
+      - operator_menu[1].key == 'request'
+      - receipt_csr.state.APPROVED.action == ['global_persist_csr global_nice_issue_certificate > PICKUP_CERTIFICATE']
+      - receipt_csr.state.PICKUP_CERTIFICATE.action == pickup
+      - receipt_csr.state.ISSUED.action == ['persist_metadata notify_issued publish_certificate > SUCCESS']
+      - receipt_crr.state.DISPATCH_REVOKE.action == dispatch
+      - receipt_crr.state.PENDING.action | last == 'cleanup > SUCCESS ? global_is_cert_revoked_or_pending'
+      - revoke.class == 'OpenXPKI::Server::Workflow::Activity::NICE::RevokeCertificate'
+      - unpublish.class == 'OpenXPKI::Server::Workflow::Activity::Tools::PublishCertificate'
+      - unpublish.param.unpublish == 1
+  vars:
+    local_backend: {backend: Local, api: {use_revocation_id: 1}}
+    persisters: "{{ lookup('ansible.builtin.file', receipt_realm ~ '/workflow/persister.yaml') | from_yaml }}"
+    global_actions: "{{ receipt_realm }}/workflow/global/action"
+    issue: "{{ lookup('ansible.builtin.file', global_actions ~ '/nice_issue_certificate.yaml') | from_yaml }}"
+    renew: "{{ lookup('ansible.builtin.file', global_actions ~ '/nice_renew_certificate.yaml') | from_yaml }}"
+    operator_menu: >-
+      {{ lookup('ansible.builtin.file', receipt_realm ~ '/uicontrol/RA Operator/main.yaml') | from_yaml }}
+    revoke: "{{ lookup('ansible.builtin.file', global_actions ~ '/nice_revoke_certificate.yaml') | from_yaml }}"
+    unpublish: "{{ lookup('ansible.builtin.file', global_actions ~ '/certificate_unpublish.yaml') | from_yaml }}"
+    pickup:
+      - global_noop > ISSUED ? global_has_cert_identifier
+      - global_nice_fetch_certificate > ISSUED ? !global_has_cert_identifier
+    dispatch:
+      - global_nice_revoke_certificate global_certificate_unpublish > SUCCESS ? !global_is_cert_revoked_or_pending
+      - global_noop > SUCCESS ? global_is_cert_revoked_or_pending
+
+- name: Refuse alternate success paths, repeated mutations or weakened independent approval
+  ansible.builtin.assert:
+    that:
+      - "'CHECK_RECEIPT' not in flow.state and 'homelab_receipt' not in flow.action"
+      - flow.head.persister | default('OpenXPKI') == 'OpenXPKI'
+      - flow.action[item.approval].class == 'OpenXPKI::Server::Workflow::Activity::Tools::Approve'
+      - flow.action[item.approval].param.check_creator == 1
+      - flow.condition.acl_can_approve.class == 'Workflow::Condition::LazyAND'
+      - flow.condition.acl_can_approve.param.condition1 == 'global_is_operator'
+      - flow.condition.acl_can_approve.param.condition2 == '!global_is_creator'
+      - flow.condition.is_approved.class == 'OpenXPKI::Server::Workflow::Condition::Approved'
+      - flow.condition.is_approved.param.role == 'RA Operator'
+      - edges | select('search', '> *SUCCESS') | length == item.successes
+      - edges | select('search', 'global_nice_(issue|renew|revoke)_certificate') | length == 1
+      - edges | select('search', '> *ISSUED') | length == item.issued
+      - edges | select('search', 'notify_issued|publish_certificate') | length == item.publishes
+  vars:
+    flow: "{{ receipt_csr if item.approval == 'approve_csr' else receipt_crr }}"
+    edges: >-
+      {{ flow.state | dict2items | map(attribute='value') | selectattr('action', 'defined')
+         | map(attribute='action') | list | flatten }}
+  loop:
+    - {approval: approve_csr, successes: 1, issued: 2, publishes: 1}
+    - {approval: approve_crr, successes: 3, issued: 0, publishes: 0}
+
+# Global NICE issuance normally catches a backend exception and pauses. A
+# failed owner mutation must instead roll back. Only the receipt action retries.
+- name: Fail closed on Local issuance and renewal errors
+  ansible.builtin.copy:
+    dest: "{{ source }}"
+    mode: "0600"
+    content: >-
+      {{ native | combine({'param': native.param | dict2items
+          | rejectattr('key', 'in', ['pause_on_error', 'error_key']) | items2dict}) | to_nice_yaml(indent=4) }}
+  vars:
+    source: "{{ receipt_realm }}/workflow/global/action/{{ item }}.yaml"
+    native: "{{ lookup('ansible.builtin.file', source) | from_yaml }}"
+  loop: [nice_issue_certificate, nice_renew_certificate]
+
+# Five-minute retries. Revocation can wait for the full daily CRL cycle.
+# Retry exhaustion withholds success and requires operator reconciliation.
+- name: Wait in a separate activity after owner commit and before reporting success
+  ansible.builtin.copy:
+    dest: "{{ receipt_realm }}/workflow/def/{{ item.name }}.yaml"
+    mode: "0600"
+    content: >-
+      {{ flow | combine({'state': transitions | combine({'CHECK_RECEIPT': {
+          'autorun': 1, 'action': ['homelab_receipt > ' ~ item.next_state]}}),
+          'action': {'homelab_receipt': {
+            'class': 'OpenXPKI::Server::Workflow::Activity::Homelab::Receipt',
+            'param': {'kind': item.kind, 'retry_count': item.retries, 'retry_interval': '+0000000005'}
+          }}}, recursive=true) | to_nice_yaml(indent=4, width=100) }}
+  vars:
+    flow: "{{ receipt_csr if item.kind == 'issuer.issue' else receipt_crr }}"
+    transitions: "{{ issue if item.kind == 'issuer.issue' else revoke }}"
+    issue:
+      PICKUP_CERTIFICATE:
+        action: "{{ flow.state.PICKUP_CERTIFICATE.action | map('replace', '> ISSUED', '> CHECK_RECEIPT') | list }}"
+    revoke:
+      DISPATCH_REVOKE:
+        action: "{{ flow.state.DISPATCH_REVOKE.action | map('replace', '> SUCCESS', '> CHECK_RECEIPT') | list }}"
+      PENDING:
+        action: "{{ flow.state.PENDING.action | map('replace', '> SUCCESS', '> CHECK_RECEIPT') | list }}"
+  loop:
+    - {name: certificate_signing_request_v2, kind: issuer.issue, next_state: ISSUED, retries: 10}
+    - {name: certificate_revocation_request_v2, kind: issuer.revoke, next_state: SUCCESS, retries: 300}
+
+# Keep workflow identities referenced by the portal and search configuration.
+# A batch parent's success cannot stand in for all of its children's receipts.
+- name: Close alternate enrollment, bulk revocation and entity revocation
+  ansible.builtin.copy:
+    dest: "{{ source }}"
+    mode: "0600"
+    content: >-
+      {{ {'head': native.head, 'acl': {'System': {'creator': 'any'}},
+          'state': {'INITIAL': {'action': ['global_noop > FAILURE']},
+                    'FAILURE': {'label': native.state.FAILURE.label, 'description': native.state.FAILURE.description}}
+         } | to_nice_yaml(indent=4) }}
+  vars:
+    source: "{{ receipt_realm }}/workflow/def/{{ item }}.yaml"
+    native: "{{ lookup('ansible.builtin.file', source) | from_yaml }}"
+  loop: [certificate_enroll, certificate_bulk_revoke, certificate_revoke_by_entity]
+
+- name: Remove the closed bulk action from the operator request menu
+  ansible.builtin.copy:
+    dest: "{{ source }}"
+    mode: "0600"
+    content: >-
+      {{ (menu[:1] + [menu[1] | combine({'entries': menu[1].entries
+          | rejectattr('key', 'equalto', 'workflow!index!wf_type!certificate_bulk_revoke') | list})] + menu[2:])
+          | to_nice_yaml(indent=4) }}
+  vars:
+    source: "{{ receipt_realm }}/uicontrol/RA Operator/main.yaml"
+    menu: "{{ lookup('ansible.builtin.file', source) | from_yaml }}"
+
+- name: Locate all native issuance and revocation actions in the selected realm
+  ansible.builtin.find:
+    paths: "{{ receipt_realm }}/workflow"
+    recurse: true
+    patterns: "*.yaml"
+    read_whole_file: true
+    contains: 'global_nice_(issue|renew|revoke)_certificate|NICE::(Issue|Renew|Revoke)Certificate'
+  register: receipt_routes
+
+- name: Refuse unknown writers before marking this as a receipt-bound bundle
+  ansible.builtin.assert:
+    that:
+      - receipt_routes.skipped_paths | length == 0
+      - receipt_routes.files | map(attribute='path') | map('basename') | sort == approved
+  vars:
+    approved:
+      - certificate_revocation_request_v2.yaml
+      - certificate_signing_request_v2.yaml
+      - nice_issue_certificate.yaml
+      - nice_renew_certificate.yaml
+      - nice_revoke_certificate.yaml
+
+- name: Bind the required issuer service to this immutable bundle
+  ansible.builtin.copy:
+    dest: "{{ openxpki_bundle_directory }}/bundle/receipt-required"
+    content: "v1\n"
+    mode: "0600"

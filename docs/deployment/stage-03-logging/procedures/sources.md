@@ -15,7 +15,7 @@ Edit **`ansible/group_vars/logging_producers.yml`** in the owning tier:
 log_forwarder_peer: logs.internal.example.com
 log_forwarder_target: "{{ log_forwarder_peer }}"
 logging_producer_hosts:
-  pve01: {}
+  log-1: {setup: syslog}
   ca-1:
     setup: foundation
     streams:
@@ -23,7 +23,7 @@ logging_producer_hosts:
       - name: ca-1-audit
         kind: security
         input: files
-        files: [/var/log/audit/audit.log]
+        files: []  # Fill with the verified audit appender path before enrollment.
 ```
 
 A key selects an existing inventory host; `{}` selects its `<host>-os` journal stream.
@@ -41,10 +41,35 @@ ANSIBLE_CONFIG=ansible/ansible.cfg ansible ca-1 --playbook-dir ansible \
   -m ansible.builtin.command -a 'cat /etc/openxpki/log.conf'
 ```
 
-Read the configured audit appender's file path and add that actual path to the selected security file
-stream above, alongside the OS audit file when present. Retain `ca-1-os` in the explicit list.
-The immutable bundle owns `log.conf`; selecting only the OS journal leaves file-based CA audit records
-outside forwarding. Generate a real CA approval/issuance event to verify that file capture in Step 2.
+Read the configured audit appender's file path and enter it in `files`. Confirm that the sender
+can read the file and follow rotation. If no such file is configured, keep application capture open.
+Preserve the existing audit history while resolving the writer configuration with the issuer owner.
+
+The immutable bundle owns `log.conf`. Linux auditd's `/var/log/audit/audit.log` is a different
+source. If an existing site assigned `ca-1-audit` to auditd, keep that binding and enroll a new
+approved name for OpenXPKI. Include the journal and every retained file stream in the explicit list.
+Use an authorized application event to verify capture in Step 2.
+
+### Trust and Identity sources
+
+On `ca-1`, map each issue, renewal and revocation decision to the exact audit line
+and its private workflow. Include pending and refused attempts. Check the installed
+appender and the receiver's retained copy across rotation. Reconcile the interval
+from [first use](../../stage-02-trust/README.md#first-issuer-evidence) separately.
+An OS marker only qualifies `ca-1-os`. Never manufacture an application record or
+assume the forwarder replayed history from before enrollment.
+
+As Identity comes online, select the actual Linux hosts in each owning tier.
+Use **one journal reader per OS**, including when multiple roles share a host.
+Reuse any existing reader in the explicit streams list. Review the entire journal
+before approving export. A narrow marker cannot filter other entries. Withhold
+enrollment if unrelated records could disclose secrets or prohibited data.
+Keycloak follows [Control pod collection](../../stage-05-identity/procedures/keycloak.md#accept-and-recover).
+
+Use the [correlation procedure](../../../engineering/operations-evidence.md#trust-and-identity-event-correlation)
+to compare each selected source with the original on `log-1`. Record the scope
+and time of any unproven interval. Neither successful delivery nor a subsequent
+checkpoint provides an independent receipt for a Control operation.
 
 ## 2. Install and test forwarding
 

@@ -7,36 +7,53 @@
       "owner": ".",
       "subject": "HL-ISSUER-PRODUCT-REFERENCE",
       "presentation": true,
-      "width": 1690,
-      "height": 839,
-      "boundaries": [
-        {"id": "tier0-issuer", "label": "Tier 0 · Managed infrastructure issuer", "kind": "tier", "x": 359, "y": 29, "width": 815, "height": 786},
-        {"id": "issuer-guest", "label": "ca-1 virtual guest", "kind": "group", "parent": "tier0-issuer", "x": 387, "y": 68, "width": 758, "height": 718},
-        {"id": "issuer-os", "label": "Debian guest OS", "kind": "group", "parent": "issuer-guest", "x": 412, "y": 220, "width": 711, "height": 293}
-      ],
+      "width": 2000,
+      "height": 1015,
+      "compartments": {"documentation": "hide", "attributes": "hide", "ports": "hide"},
       "nodes": [
-        {"element": "HL-ISSUER-PRODUCT-VM", "x": 436, "y": 114, "width": 224, "height": 82, "parent": "issuer-guest"},
-        {"element": "HL-ISSUER-PRODUCT-OS", "x": 436, "y": 263, "width": 224, "height": 82, "parent": "issuer-os"},
-        {"element": "HL-ISSUER-PRODUCT-OPENXPKI", "x": 436, "y": 408, "width": 193, "height": 82, "parent": "issuer-os"},
-        {"element": "HL-ISSUER-PRODUCT-DATABASE", "x": 659, "y": 408, "width": 193, "height": 82, "parent": "issuer-os"},
-        {"element": "HL-ISSUER-PRODUCT-PUBLICATION", "x": 896, "y": 408, "width": 202, "height": 82, "parent": "issuer-os"},
-        {"element": "HL-ISSUER-PRODUCT-NIC", "x": 436, "y": 575, "width": 193, "height": 87, "parent": "issuer-guest"},
-        {"element": "HL-ISSUER-PRODUCT-BOOT-DISK", "x": 659, "y": 575, "width": 193, "height": 87, "parent": "issuer-guest"},
-        {"element": "HL-ISSUER-PRODUCT-DATA-DISK", "x": 896, "y": 575, "width": 202, "height": 87, "parent": "issuer-guest"},
-        {"element": "HL-ISSUER-PRODUCT-VTPM", "x": 436, "y": 694, "width": 193, "height": 64, "parent": "issuer-guest"},
-        {"element": "HL-ISSUER-PRODUCT-TEMPLATE", "x": 27, "y": 263, "width": 255, "height": 82},
-        {"element": "HL-ISSUER-PRODUCT-NETWORK", "x": 27, "y": 575, "width": 255, "height": 87},
-        {"element": "HL-ISSUER-PRODUCT-HOSTING", "x": 1408, "y": 114, "width": 255, "height": 82},
-        {"element": "HL-ISSUER-PRODUCT-STORAGE", "x": 1408, "y": 575, "width": 255, "height": 87}
+        {"element": "HL-ISSUER-PRODUCT-VM", "x": 421, "y": 48, "width": 1165, "height": 920},
+        {"element": "HL-ISSUER-PRODUCT-OS", "x": 463, "y": 211, "width": 1082, "height": 389, "parent": "HL-ISSUER-PRODUCT-VM"},
+        {"element": "HL-ISSUER-PRODUCT-CHANNEL", "x": 506, "y": 102, "width": 264, "height": 75, "parent": "HL-ISSUER-PRODUCT-VM"},
+        {"element": "HL-ISSUER-PRODUCT-VTPM", "x": 944, "y": 102, "width": 227, "height": 75, "parent": "HL-ISSUER-PRODUCT-VM"},
+        {"element": "HL-ISSUER-PRODUCT-TPM-STATE", "x": 1300, "y": 102, "width": 213, "height": 75, "parent": "HL-ISSUER-PRODUCT-VM"},
+        {"element": "HL-ISSUER-PRODUCT-QEMU-AGENT", "x": 506, "y": 290, "width": 252, "height": 76, "parent": "HL-ISSUER-PRODUCT-OS"},
+        {"element": "HL-ISSUER-PRODUCT-PUBLICATION", "x": 506, "y": 403, "width": 252, "height": 73, "parent": "HL-ISSUER-PRODUCT-OS"},
+        {"element": "HL-ISSUER-PRODUCT-STATIC-IP", "x": 506, "y": 501, "width": 252, "height": 73, "parent": "HL-ISSUER-PRODUCT-OS"},
+        {"element": "HL-ISSUER-PRODUCT-OPENXPKI", "x": 824, "y": 290, "width": 264, "height": 76, "parent": "HL-ISSUER-PRODUCT-OS"},
+        {"element": "HL-ISSUER-PRODUCT-DATABASE", "x": 1242, "y": 290, "width": 264, "height": 76, "parent": "HL-ISSUER-PRODUCT-OS"},
+        {"element": "HL-ISSUER-PRODUCT-MOUNT", "x": 824, "y": 486, "width": 264, "height": 76, "parent": "HL-ISSUER-PRODUCT-OS"},
+        {"element": "HL-ISSUER-PRODUCT-DB-MOUNT", "x": 1242, "y": 486, "width": 264, "height": 76, "parent": "HL-ISSUER-PRODUCT-OS"},
+        {"element": "HL-ISSUER-PRODUCT-NIC", "x": 506, "y": 712, "width": 247, "height": 85, "parent": "HL-ISSUER-PRODUCT-VM"},
+        {"element": "HL-ISSUER-PRODUCT-INIT", "x": 506, "y": 848, "width": 247, "height": 75, "parent": "HL-ISSUER-PRODUCT-VM"},
+        {"element": "HL-ISSUER-PRODUCT-DATA-DISK", "x": 824, "y": 712, "width": 264, "height": 85, "parent": "HL-ISSUER-PRODUCT-VM"},
+        {"element": "HL-ISSUER-PRODUCT-BOOT-DISK", "x": 1242, "y": 712, "width": 264, "height": 85, "parent": "HL-ISSUER-PRODUCT-VM"},
+        {"element": "HL-ISSUER-PRODUCT-TEMPLATE", "x": 25, "y": 62, "width": 264, "height": 91},
+        {"element": "HL-ISSUER-PRODUCT-NETWORK", "x": 25, "y": 407, "width": 280, "height": 202},
+        {"element": "HL-ISSUER-PRODUCT-SUBNET", "x": 47, "y": 494, "width": 234, "height": 86, "parent": "HL-ISSUER-PRODUCT-NETWORK"},
+        {"element": "HL-ISSUER-PRODUCT-VNET", "x": 25, "y": 712, "width": 280, "height": 85},
+        {"element": "HL-ISSUER-PRODUCT-HOST", "x": 1710, "y": 62, "width": 264, "height": 85},
+        {"element": "HL-ISSUER-PRODUCT-HOSTING", "x": 1710, "y": 248, "width": 264, "height": 85},
+        {"element": "HL-ISSUER-PRODUCT-STORAGE", "x": 1710, "y": 712, "width": 264, "height": 85}
       ],
       "edges": [
-        {"element": "HL-ISSUER-PRODUCT-CLONE", "from": "HL-ISSUER-PRODUCT-OS", "to": "HL-ISSUER-PRODUCT-TEMPLATE", "points": [[436,304],[282,304]], "label": [356,277], "routeMoved": true, "labelMoved": true},
-        {"element": "HL-ISSUER-PRODUCT-VIRTUAL-EXECUTION", "from": "HL-ISSUER-PRODUCT-VM", "to": "HL-ISSUER-PRODUCT-HOSTING", "points": [[660,155],[1408,155]], "label": [986,139], "routeMoved": true, "labelMoved": true},
-        {"element": "HL-ISSUER-PRODUCT-NETWORK-ATTACHMENT", "from": "HL-ISSUER-PRODUCT-VM", "to": "HL-ISSUER-PRODUCT-NETWORK", "points": [[436,155],[312,155],[312,620],[282,620]], "label": [184,541], "routeMoved": true, "labelMoved": true},
-        {"element": "HL-ISSUER-PRODUCT-ORIGINAL-STATE", "from": "HL-ISSUER-PRODUCT-OPENXPKI", "to": "HL-ISSUER-PRODUCT-DATA-DISK", "points": [[533,490],[533,541],[947,541],[947,575]], "label": [718,527], "routeMoved": true, "labelMoved": true},
-        {"element": "HL-ISSUER-PRODUCT-DATABASE-STATE", "from": "HL-ISSUER-PRODUCT-DATABASE", "to": "HL-ISSUER-PRODUCT-DATA-DISK", "points": [[756,490],[756,563],[1027,563],[1027,575]], "label": [912,549], "routeMoved": true, "labelMoved": true},
-        {"element": "HL-ISSUER-PRODUCT-OS-BACKING", "from": "HL-ISSUER-PRODUCT-BOOT-DISK", "to": "HL-ISSUER-PRODUCT-STORAGE", "points": [[756,662],[756,703],[1281,703],[1281,634],[1408,634]], "label": [1114,687], "routeMoved": true, "labelMoved": true},
-        {"element": "HL-ISSUER-PRODUCT-DATA-BACKING", "from": "HL-ISSUER-PRODUCT-DATA-DISK", "to": "HL-ISSUER-PRODUCT-STORAGE", "points": [[1098,620],[1408,620]], "label": [1253,604], "routeMoved": true, "labelMoved": true}
+        {"element": "HL-ISSUER-PRODUCT-FULL-CLONE", "from": "HL-ISSUER-PRODUCT-VM", "to": "HL-ISSUER-PRODUCT-TEMPLATE", "points": [[421,109],[289,109]], "label": [354,90], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-ISSUER-PRODUCT-PLACEMENT", "from": "HL-ISSUER-PRODUCT-VM", "to": "HL-ISSUER-PRODUCT-HOST", "points": [[1586,106],[1710,106]], "label": [1648,39], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-ISSUER-PRODUCT-VIRTUAL-EXECUTION", "from": "HL-ISSUER-PRODUCT-VM", "to": "HL-ISSUER-PRODUCT-HOSTING", "points": [[1586,290],[1710,290]], "label": [1648,272], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-ISSUER-PRODUCT-CHANNEL-USE", "from": "HL-ISSUER-PRODUCT-QEMU-AGENT", "to": "HL-ISSUER-PRODUCT-CHANNEL", "points": [[697,290],[697,177]], "label": [789,195], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-ISSUER-PRODUCT-TPM-DEVICE", "from": "HL-ISSUER-PRODUCT-VTPM", "to": "HL-ISSUER-PRODUCT-TPM-STATE", "points": [[1171,139],[1300,139]], "label": [1236,122], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-ISSUER-PRODUCT-USES-DATABASE", "from": "HL-ISSUER-PRODUCT-OPENXPKI", "to": "HL-ISSUER-PRODUCT-DATABASE", "points": [[1088,328],[1242,328]], "label": [1165,305], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-ISSUER-PRODUCT-APPLICATION-MOUNT", "from": "HL-ISSUER-PRODUCT-OPENXPKI", "to": "HL-ISSUER-PRODUCT-MOUNT", "points": [[956,366],[956,486]], "label": [1038,424], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-ISSUER-PRODUCT-MYSQL-MOUNT", "from": "HL-ISSUER-PRODUCT-DATABASE", "to": "HL-ISSUER-PRODUCT-DB-MOUNT", "points": [[1374,366],[1374,486]], "label": [1453,424], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-ISSUER-PRODUCT-MYSQL-DIRECTORY", "from": "HL-ISSUER-PRODUCT-DB-MOUNT", "to": "HL-ISSUER-PRODUCT-MOUNT", "points": [[1242,524],[1088,524]], "label": [1165,506], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-ISSUER-PRODUCT-IP-SETTINGS", "from": "HL-ISSUER-PRODUCT-STATIC-IP", "to": "HL-ISSUER-PRODUCT-SUBNET", "points": [[506,537],[281,537]], "label": [390,519], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-ISSUER-PRODUCT-OS-INTERFACE", "from": "HL-ISSUER-PRODUCT-STATIC-IP", "to": "HL-ISSUER-PRODUCT-NIC", "points": [[632,574],[632,712]], "label": [695,649], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-ISSUER-PRODUCT-STATIC-INIT", "from": "HL-ISSUER-PRODUCT-STATIC-IP", "to": "HL-ISSUER-PRODUCT-INIT", "points": [[541,574],[541,665],[477,665],[477,884],[506,884]], "label": [520,827], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-ISSUER-PRODUCT-SDN-LINK", "from": "HL-ISSUER-PRODUCT-NIC", "to": "HL-ISSUER-PRODUCT-VNET", "points": [[506,754],[305,754]], "label": [321,695], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-ISSUER-PRODUCT-VNET-REALIZATION", "from": "HL-ISSUER-PRODUCT-VNET", "to": "HL-ISSUER-PRODUCT-NETWORK", "points": [[165,712],[165,609]], "label": [227,657], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-ISSUER-PRODUCT-MOUNT-DISK", "from": "HL-ISSUER-PRODUCT-MOUNT", "to": "HL-ISSUER-PRODUCT-DATA-DISK", "points": [[956,562],[956,712]], "label": [1041,649], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-ISSUER-PRODUCT-BOOT", "from": "HL-ISSUER-PRODUCT-OS", "to": "HL-ISSUER-PRODUCT-BOOT-DISK", "points": [[1374,600],[1374,712]], "label": [1426,649], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-ISSUER-PRODUCT-OS-BACKING", "from": "HL-ISSUER-PRODUCT-BOOT-DISK", "to": "HL-ISSUER-PRODUCT-STORAGE", "points": [[1506,754],[1710,754]], "label": [1608,736], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-ISSUER-PRODUCT-DATA-BACKING", "from": "HL-ISSUER-PRODUCT-DATA-DISK", "to": "HL-ISSUER-PRODUCT-STORAGE", "points": [[956,797],[956,881],[1842,881],[1842,797]], "label": [1323,859], "routeMoved": true, "labelMoved": true}
       ]
     },
     {
@@ -233,6 +250,41 @@
          "points": [[1414, 380], [1357, 380], [1357, 337], [1286, 337]], "label": [1305, 416]},
         {"element": "HL-ISSUER-REC-APPROVED-WRITER", "from": "HL-ISSUER-REC-WRITER", "to": "HL-ISSUER-REC-ACCEPT",
          "points": [[1558, 604], [1558, 461]], "label": [1548, 542]}
+      ]
+    },
+    {
+      "id": "issuer-receipt",
+      "title": "Trust | Issuer receipt and leaf release",
+      "owner": ".",
+      "subject": "HL-ISSUER-PRODUCT-OS",
+      "presentation": true,
+      "width": 1615,
+      "height": 669,
+      "compartments": {
+        "documentation": "hide",
+        "attributes": "hide",
+        "ports": "hide"
+      },
+      "nodes": [
+        {"element": "HL-ISSUER-PRODUCT-OS", "x": 20, "y": 42, "width": 1190, "height": 593},
+        {"element": "HL-ISSUER-PRODUCT-OPENXPKI", "x": 54, "y": 112, "width": 668, "height": 169, "parent": "HL-ISSUER-PRODUCT-OS"},
+        {"element": "HL-CA-WRITER", "x": 78, "y": 183, "width": 239, "height": 72, "parent": "HL-ISSUER-PRODUCT-OPENXPKI"},
+        {"element": "HL-CA-GATE", "x": 429, "y": 183, "width": 268, "height": 72, "parent": "HL-ISSUER-PRODUCT-OPENXPKI"},
+        {"element": "HL-ISSUER-PRODUCT-DATABASE", "x": 54, "y": 359, "width": 1121, "height": 231, "parent": "HL-ISSUER-PRODUCT-OS"},
+        {"element": "HL-CA-OWNER", "x": 78, "y": 456, "width": 249, "height": 84, "parent": "HL-ISSUER-PRODUCT-DATABASE"},
+        {"element": "HL-CA-OUTBOX", "x": 435, "y": 456, "width": 267, "height": 84, "parent": "HL-ISSUER-PRODUCT-DATABASE"},
+        {"element": "HL-CA-ESCROW", "x": 870, "y": 456, "width": 260, "height": 84, "parent": "HL-ISSUER-PRODUCT-DATABASE"},
+        {"element": "HL-CA-SERVICE", "x": 826, "y": 181, "width": 300, "height": 82, "parent": "HL-ISSUER-PRODUCT-OS"},
+        {"element": "HL-CA-RECEIVER", "x": 1285, "y": 181, "width": 299, "height": 82}
+      ],
+      "edges": [
+        {"element": "HL-CA-WRITE", "from": "HL-CA-WRITER", "to": "HL-CA-OWNER", "points": [[180,255],[180,456]], "label": [224,321], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CA-ATOMIC", "from": "HL-CA-OWNER", "to": "HL-CA-OUTBOX", "points": [[327,493],[435,493]], "label": [380,432], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CA-HOLD", "from": "HL-CA-OWNER", "to": "HL-CA-ESCROW", "points": [[249,540],[249,568],[994,568],[994,540]], "label": [610,555], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CA-CALL", "from": "HL-CA-GATE", "to": "HL-CA-SERVICE", "points": [[697,220],[826,220]], "label": [767,203], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CA-ORIGINAL", "from": "HL-CA-SERVICE", "to": "HL-CA-OUTBOX", "points": [[869,263],[869,316],[578,316],[578,456]], "label": [700,301], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CA-RELEASE", "from": "HL-CA-SERVICE", "to": "HL-CA-ESCROW", "points": [[1017,263],[1017,456]], "label": [1089,316], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CA-LIVE", "from": "HL-CA-SERVICE", "to": "HL-CA-RECEIVER", "points": [[1126,221],[1285,221]], "label": [1204,203], "routeMoved": true, "labelMoved": true}
       ]
     }
   ]

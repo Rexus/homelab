@@ -260,7 +260,10 @@ alone grants no control authority.
 | Ordinary outbound proxy/cache | 2 | `external_edge` or isolated egress subnet / DMZ | Approved outbound forwarding; no unsolicited WAN publication or artifact promotion authority |
 | Ordinary client device | 2 | separate `client` subnet / DMZ | Named service access; never implicit peer or administrative access |
 | General build runner / authoritative mirror | 1 | `delivery_edge` / DMZ | Scoped build or software-publication credentials; no Tier 0 credentials |
-| Privileged workstation, jump host, bootstrap VM or infrastructure runner | 0 | `management` / Control | Explicit Tier 0 administration and independent recovery |
+| Enrolled administration client | 2 | approved managed client segment | [Ordinary SSH](../09-identity/02-passwordless-access.md) to eligible Tier 2 targets or the approved destination-tier relay |
+| Services jump | 1 | protected Services management path | Forward only to granted Tier 1 SSH endpoints, no shell |
+| Control jump | 0 | protected Control management path | Forward only to granted Tier 0 SSH endpoints, no shell |
+| Privileged workstation, bootstrap VM or infrastructure runner | 0 | protected Control paths | Explicit Tier 0 provisioning and independent recovery |
 | Internal control/API load balancer | target tier | protected target network | Independent of public ingress; preserve target authority and recovery |
 
 USB signing uses a private Tier 0 endpoint on its service pool, not a

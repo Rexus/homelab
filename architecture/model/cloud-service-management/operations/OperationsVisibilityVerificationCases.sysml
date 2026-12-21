@@ -2,7 +2,7 @@ package OperationsVisibilityVerificationCases {
     verification <'HL-VC-OPS-INDEPENDENT-RESPONSE'> assessIndependentResponse {
         subject detector : HomelabCapabilityArchitecture::IndependentHealth =
             HomelabLogicalArchitecture::context.homelab.'Operations and recovery'.'Independent health';
-        ref part producer[0..1] : ProtectedLogProducerRealization::IssuerJournalProducer =
+        ref part producer[0..1] : ProtectedLogProducerRealization::JournalStream =
             ProtectedLogProducerRealization::'Authenticated producer and reader paths'.'ca-1-os';
         ref part receiver : IndependentOperationsProductArchitecture::SyslogNgReceiver =
             IndependentOperationsProductArchitecture::'Protected logging reference path'.'log-1 (syslog-ng)';

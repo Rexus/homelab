@@ -1,0 +1,26 @@
+---
+- name: Inspect the bundle receipt marker without following links
+  ansible.builtin.stat:
+    path: "{{ openxpki_release_dir }}/receipt-required"
+    follow: false
+    checksum_algorithm: sha256
+  register: openxpki_marker
+
+- name: Require exact agreement between the selected policy and the reviewed bundle
+  ansible.builtin.assert:
+    that:
+      - openxpki_marker.stat.exists == (openxpki_audit is defined)
+      - >-
+        not openxpki_marker.stat.exists or
+        (openxpki_marker.stat.isreg | default(false) and
+         openxpki_marker.stat.checksum == openxpki_receipt_marker_hash)
+
+- name: Check both native receipt schema inputs
+  ansible.builtin.stat:
+    path: "{{ openxpki_release_dir }}/{{ item.key }}"
+    follow: false
+    checksum_algorithm: sha256
+  register: openxpki_native_schema
+  failed_when: openxpki_native_schema.stat.checksum | default('') != item.value
+  loop: "{{ openxpki_receipt_schemas | dict2items }}"
+  when: openxpki_audit is defined

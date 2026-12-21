@@ -105,6 +105,10 @@ Run from [Tier 0](../${repo_prefix}-tier-0/README.md).
 
 - [ ] Directory pair deployed — [Steps 1-11](docs/auto-docs/deployment/stage-05-identity/README.md#step-1-select-and-initialize-the-directory-path).
 - [ ] Keycloak federation deployed — [Steps 12-20](docs/auto-docs/deployment/stage-05-identity/README.md#step-12-select-the-existing-cluster-and-identity-provider-inputs).
+- [ ] Primary and spare enrolled locally and in Keycloak, recovery verified — [Step 20a](docs/auto-docs/deployment/stage-05-identity/README.md#20a-enroll-the-ordinary-user-and-both-keys).
+- [ ] Managed SSH clients bound to approved hardware, listener credentials and withdrawal verified — [Step 20b](docs/auto-docs/deployment/stage-05-identity/README.md#20b-bind-the-workstation-and-issue-ssh-certificates).
+- [ ] Paired switch, diagnostic permissions, refusal and session closure verified on each applicable host — [Step 20c](docs/auto-docs/deployment/stage-05-identity/README.md#20c-authorize-administrator-actions-on-the-target).
+- [ ] Withdrawal, active session termination and separate restoration milestones checked against the approved SLAs — [Step 20d](docs/auto-docs/deployment/stage-05-identity/README.md#20d-qualify-withdrawal-and-recovery).
 - [ ] Kubernetes API OIDC and independent certificate recovery verified — [Step 21](docs/auto-docs/deployment/stage-05-identity/README.md#step-21-roll-out-kubernetes-api-human-sso).
 - [ ] Public CLI client and namespace RBAC accepted with real allowed/denied logins — [Steps 22-23](docs/auto-docs/deployment/stage-05-identity/README.md#step-22-commission-human-cli-login-and-namespace-access).
 - [ ] Human SSO and administrative roles connected — [Steps 20-23](docs/auto-docs/deployment/stage-05-identity/README.md#step-20-accept-federation-audit-and-restoration).

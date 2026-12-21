@@ -6,6 +6,9 @@ approved attempt with its observations. Choose one question per attempt.
 | Kind | Question | Verification case |
 | --- | --- | --- |
 | `logging` | Did the selected producer obtain the approved identity, and do received and restored records match the same run? | [HL-VC-TRUST-LOGGING](../../architecture/model/security-and-privacy/trust-and-evidence/HomelabTrustAndEvidenceVerification.sysml) |
+| `handoff` | Do the issuer's early journal and application audit records cover first use through the first protected journal event? | [HL-VC-PL-HANDOFF](../../architecture/model/cloud-service-management/operations/ProtectedLoggingVerificationCases.sysml) |
+| [`producer`](#producer-interruption-and-recovery) | Did the selected origin reach the right stream after interruption, and did collection and protection return on time? | [HL-VC-PL-PRODUCER](../../architecture/model/cloud-service-management/operations/ProtectedLoggingVerificationCases.sysml) |
+| [`correlation`](#trust-and-identity-event-correlation) | Can each independently selected decision be matched to one authenticated original on its expected stream? | [HL-VC-TRUST-EVENTS](../../architecture/model/platform-services/trust/CryptographicTrustVerificationCases.sysml) and [HL-VC-ID-EVENTS](../../architecture/model/platform-services/identity/IdentityVerificationCases.sysml) |
 | `independent` | Did an independent route reach the operator when source progress or detector liveness stopped? | [HL-VC-OPS-INDEPENDENT-RESPONSE](../../architecture/model/cloud-service-management/operations/OperationsVisibilityVerificationCases.sysml) |
 | `workload` | Can the owner query and replay one signal within the permitted scope and, if selected, verify notification? | [HL-VC-OPS-WORKLOAD-VISIBILITY](../../architecture/model/cloud-service-management/operations/OperationsVisibilityVerificationCases.sysml) |
 
@@ -19,13 +22,35 @@ Exclude keys, credentials and secret values from these inputs.
 Set `private` to the protected directory containing one subdirectory per attempt.
 The examples use the kind as the directory name. Use distinct directories for retries
 so the original findings survive. Supply UTF-8 JSON objects for the plan, observation
-and workflow. Supply the logging exports as UTF-8 JSON Lines.
+and workflow. Supply the logging exports as UTF-8 JSON Lines, except for the
+original native appender lines in the Trust comparison.
 
 ```bash
 python3 scripts/skyview/check_operations.py \
   --plan "$private/logging/plan.json" --observation "$private/logging/observed.json" \
   --workflow "$private/logging/workflow.json" --markers "$private/logging/expected.jsonl" \
   --received "$private/logging/received.jsonl" --restored "$private/logging/restored.jsonl"
+
+python3 scripts/skyview/check_operations.py \
+  --plan "$private/handoff/plan.json" --observation "$private/handoff/observed.json" \
+  --workflow "$private/handoff/workflow.json" --markers "$private/handoff/expected.jsonl" \
+  --received "$private/handoff/received.jsonl" --restored "$private/handoff/restored.jsonl" \
+  --event "$private/handoff/event.json" --journal "$private/handoff/journal.json" \
+  --audit "$private/handoff/audit.json"
+
+python3 scripts/skyview/check_operations.py \
+  --plan "$private/producer/plan.json" --observation "$private/producer/observed.json" \
+  --workflow "$private/producer/workflow.json" --markers "$private/producer/expected.jsonl" \
+  --received "$private/producer/received.jsonl" --restored "$private/producer/restored.jsonl" \
+  --catalogue "$private/producer/source-catalogue.json" --event "$private/producer/original.json" \
+  --protection "$private/producer/protection.json"
+
+python3 scripts/skyview/check_operations.py \
+  --plan "$private/correlation/plan.json" --observation "$private/correlation/observed.json" \
+  --workflow "$private/correlation/workflow.json" --markers "$private/correlation/expected.jsonl" \
+  --received "$private/correlation/received.jsonl" --restored "$private/correlation/restored.jsonl" \
+  --catalogue "$private/correlation/source-catalogue.json" --events "$private/correlation/events.txt" \
+  --originals "$private/correlation/originals.jsonl"
 
 python3 scripts/skyview/check_operations.py \
   --plan "$private/independent/plan.json" --observation "$private/independent/observed.json"
@@ -83,6 +108,181 @@ A marker match, local original or asynchronous checkpoint cannot establish the
 [independent durable receipt](../reference/logging-pipeline.md#commit-and-failure-boundaries)
 required for an applicable Control write. Reconcile a pending write against its
 original operation and terminal event before reporting success.
+
+## Issuer handoff
+
+Use `kind: "handoff"` with all [logging inputs and checks](#logging). The marker
+drill tests a generated batch. Use separate evidence to identify when the receiver
+first retained an authenticated journal event. The marker's creation time says
+nothing about its arrival. Keep the early records until the retention owner has
+separately approved release.
+
+1. In the approved plan, bind `issuer`, `source`, `auditStream` and `receiver` to
+   distinct identities. For example, use `ca-1`, `ca-1-os`, `ca-1-audit` and `log-1`.
+   Check the [actual file inputs](../deployment/stage-03-logging/procedures/sources.md).
+   The starter leaves the audit file list empty until the owner selects the actual
+   OpenXPKI audit appender. Compare that input with the retained records.
+   Attest `openxpki-audit` only for coverage of that application source. An OS audit
+   log alone leaves coverage open. Record `firstUseAt` from independent issuer history
+   and `firstEventId` from the identified source event. Include first use in the
+   exercise window.
+2. Locate that event in the receiver's retained original. Record the following
+   non-secret metadata in separate UTF-8 JSON files. Use the same stream names and
+   issuer as the plan. Retain the supporting records and attestations privately.
+
+| File | Required fields |
+| --- | --- |
+| `--event` | `attempt`, `issuer`, receiver-assigned journal `source`, `receiver`, `eventId` matching `firstEventId`, and the receiver's `receivedAt` timestamp. |
+| `--journal` | `attempt`, `issuer`, journal `source`, `origin` set to `os-journal`, `coveredFrom`, `coveredThrough`, `attested`, `readable`, `gapFree` and `holdPreserved`. |
+| `--audit` | Same fields as the journal record, with `source` equal to the planned `auditStream` and `origin` set to `openxpki-audit`. |
+
+3. Check each range independently against the accessible originals or verified
+   retained copies, including any restart or rotation. Require coverage from at
+   least `firstUseAt` through `receivedAt`, inclusive. Set the four range flags
+   true only after confirming the attestation, readability, absence of gaps and
+   preservation of held records. A late start, an early end, lost records or a
+   range extending beyond `observedAt` withholds the comparison.
+4. In the observation, repeat `issuer`, `auditStream`, `firstUseAt` and
+   `firstEventId`. Set `firstProtectedAt` to the observed receipt time and supply
+   `eventSHA256`, `journalSHA256` and `auditSHA256` over the exact three files.
+   Confirm `clocksVerified` and `firstRetained` only after independently checking
+   clock agreement and that this was the first retained event in scope.
+   The accepted order is `startedAt ≤ firstUseAt ≤ firstProtectedAt ≤ observedAt`.
+
+A match reports `earlyRanges` and `firstProtectedEvent` as `matched` alongside the
+marker counts. It checks the metadata, file digests and attestations. It cannot
+inspect the underlying journal or prove application forwarding, historical replay
+or an independent Control receipt. Unknown and audit-required classifications
+remain blocked. On any gap preserve the source, record the affected interval,
+recover available records under the approved procedure and repeat the comparison.
+`sourceRelease` stays `unassessed`. The [retention decision](../../architecture/model/cloud-service-management/operations/ProtectedLoggingRequirements.sysml)
+also needs an accepted protection boundary, verified copies and explicit authority.
+
+For administrator registration retirement, follow the [independent receipt contract](audit-receipts.md).
+The event checker continues to refuse an audit-required classification. Only the
+owning broker can reconcile committed state and the original receipt.
+
+## Producer interruption and recovery
+
+Use `kind: "producer"` for **one enrolled stream per attempt**. Include the
+[logging inputs](#logging) for the approved identity and marker drill. Use a separate
+original from the actual source to check replay. For the reference design, collect
+one result for each of the following inputs on `ca-1` with receiver `log-1`.
+
+| Source | Origin | Effective stream and evidence |
+| --- | --- | --- |
+| `ca-1-os` | `os-journal` | Security journal, with a record from the native journal. |
+| `ca-1-audit` | `openxpki-audit` | Security file input, with an issuer event from the approved appender in the installed `log.conf`. |
+
+Preserve issued names. If a separate stream already carries OS audit, select the
+issuer's own stream for the second check. A successful TLS probe leaves file
+capture open. Repeat for other approved producers with their own inputs.
+
+1. In the plan select the inventory `producer`, receiver-observed IPv4 `address`,
+   integer `tier`, `origin` and effective `stream` object from the
+   [selected producer inputs](../deployment/stage-03-logging/procedures/sources.md).
+   Match `stream.name` to `source`. Use `kind: security` and `input: journal` for
+   `os-journal`. For file origins use `input: files`, the approved `kind`,
+   absolute `files` list and a top-level `originFile` identifying the actual input.
+   Repeat `producer`, `origin`, `stream` and any `originFile` in the observation
+   based on installed configuration. Verify file identity independently.
+2. Record the approved [restoration plan](../operations/06-resilience/recovery/README.md#plan-for-every-failure)
+   as `restorationPlan` using the [shared plan fields](protected-capacity.md#select-the-service-and-restoration-plan).
+   Set `affectedService` to the stream name. Bind the planned `startEventIdentity`
+   to this exercise. In the observation include the matching
+   [incident and two milestones](protected-capacity.md#assess-the-incident) and use
+   the same `observedAt` for the incident and observation. Retain any prior miss.
+3. Use three distinct private files and record their exact digests in the
+   observation as `catalogueSHA256`, `eventSHA256` and `protectionSHA256`.
+
+| File | Comparison |
+| --- | --- |
+| `--catalogue` | Use the receiver's schema 1 `source-catalogue.json`. Check one TLS entry for the selected name, kind, tier, observed address and exact `CN=<source>`. Exclude legacy UDP and ambiguous names. |
+| `--event` | Export a single original [receiver row](../../tier-0/ansible/roles/syslog_ng/templates/receiver.conf.j2) with the selected TLS source, peer and tier. Compare its `message` to the end of `raw` and to `originMessageSHA256` in the observation, calculated over the exact UTF-8 message at the source. |
+| `--protection` | Record `attempt`, `source`, `startEventIdentity`, `observedAt` for this probe, `catalogueSHA256`, `eventSHA256` and `restoredSHA256`. Confirm `replayReconciled`, `gapFree`, `duplicatesAccounted` and `protectionRechecked` against the approved recovery scope, queue state and independent restore evidence. |
+
+4. Confirm `clocksVerified` and `originVerified` only after checking the source and
+   timestamps independently. Record `resumedAt` when transport returned. Require
+   `incident.startedAt ≤ reported_at < resumedAt ≤ received_at`. For this service probe
+   use the first qualifying replayed original, its `received_at` as `service.verifiedAt`
+   and `eventSHA256` as `service.evidenceRef`. Use the separate protection readback's
+   time and digest for `protection.verifiedAt` and `protection.evidenceRef`.
+5. In the observation confirm `wrongPeerDenied`, `wrongOriginDenied`,
+   `substitutionDenied`, `queuePreserved` and `sourceRetained` with the actual refusal,
+   queue and retention findings. Missing evidence or a missed deadline withholds the
+   result. Preserve the affected interval even after healthy delivery resumes.
+
+`replayedOriginal` and `producerTiming` report the scoped comparison. Review the
+[complete selection](../../architecture/model/cloud-service-management/operations/ProtectedLoggingRequirements.sysml)
+under `HL-PL-STREAM-SET` separately. Match one result per required stream to the
+same reviewed producer configuration and receiver catalogue. Duplicate, missing
+or substituted results leave the producer open. The checker
+relies on witnessed source identity, refusal and protection findings. It cannot
+independently verify appender ownership, queue contents or archive durability.
+Keep `sourceRelease` unassessed and evaluate any required Control receipt separately.
+
+## Trust and Identity event correlation
+
+Use `kind: "correlation"` for one enrolled producer and one stream. Start with
+the owner's independently retained decisions. A sample chosen from the receiver
+alone can hide missing events. Keep a private record of the selected exercise,
+system revisions and owner evidence so the reviewer can reconstruct this scope.
+
+1. Reuse the [logging checks](#logging), including the workflow for **producer
+   enrollment**, and the [stream and catalogue inputs](#producer-interruption-and-recovery).
+   Supply the same `producer`, `tier`, `address`, `origin`, `stream` and applicable
+   `originFile` in the plan. Match the installed inputs in the observation.
+   The interruption and protection readbacks belong to a separate `producer` check.
+2. Record the approved `eventKinds` as distinct `owner.operation` strings, for
+   example `ssh-issuer.complete`. Before comparing with the receiver, bind the
+   expected decisions to this plan as a nonempty `expectedEvents` list. Include
+   every selected kind. Preserve refusals and pending results alongside successes.
+
+| Field in each expected event | Source |
+| --- | --- |
+| `eventId` | Unique opaque identifier, 64 lowercase hexadecimal characters. Keep its link to the private owner evidence outside the log payload. |
+| `owner`, `operation`, `decision` | The emitting role and its specific outcome. An authorized action can still fail during execution. |
+| `at` | Event time in whole UTC epoch seconds. |
+| `messageSHA256` | Digest of the exact source message in UTF-8, excluding the line separator. Preserve whitespace and field order. |
+
+3. Use distinct files for the exact source messages (`--events`, one per line)
+   and the matching retained receiver rows (`--originals`, one JSON object per
+   line). Keep both in protected storage. Include `catalogueSHA256`, `eventsSHA256`
+   and `originalsSHA256` in the observation. Follow the relevant owner path below.
+
+   - **Trust** uses `openxpki-audit` from the actual application file on `ca-1`.
+     Witness the mapping from each native line to the workflow history and its
+     disposition. Assign an opaque event ID for each distinct outcome. Have a
+     second reviewer supply the matching event fields in the observation's
+     `issuerReview` list. Use `owner: openxpki` and operations `issue`, `renew`
+     or `revoke`. Their completed decisions are `issued`, `renewed` and `revoked`
+     respectively. Retain `pending`, `refused` or `failed` when applicable.
+     The checker compares this witnessed mapping and the exact message bytes.
+     The reviewer must interpret the installed appender format and establish
+     the actual workflow outcome. Withhold an ambiguous or multiline mapping.
+   - **Identity** uses `os-journal` on the actual emitting host. Verify the journal's
+     trusted service and process metadata and the associated owner record.
+     Export each `homelab-identity` entry's exact `MESSAGE` without prefixes.
+     The [identity event helper](../../shared/ansible/roles/identity_event/files/identity_event.py)
+     defines the allowed outcomes and minimal payload. Its event ID identifies one
+     emitted record. Verify any relationship to a user, grant or session privately.
+     For SSH withdrawal, `withdrawn` includes the already-inactive case. Require the
+     issuer's prior device state and retirement record to claim a new retirement.
+     Native PAM, Keycloak sign-in and SSH listener records require separate review.
+4. Confirm `originVerified`, `decisionsVerified`, `clocksVerified` and `sanitized`
+   only after checking the actual sources, outcomes, clocks and privacy boundary.
+   Reject exposed secrets or private identity fields. Keep the affected record
+   under restricted custody and leave its comparison open. Editing the message
+   would invalidate the comparison.
+
+The checker matches each event once, in any order, against the TLS scope, exact
+`message` and corresponding end of `raw`. It requires
+`startedAt ≤ at ≤ reported_at ≤ received_at ≤ observedAt`. Both the event and
+observation must be within `maxAgeSeconds` of the check. Missing, stale, changed,
+duplicate or unexpected records withhold the result. Inspect `matchedEvents` and
+`issuerInterpretation` in the findings. Check every required path separately.
+A match covers the reviewed events only. Independent Control receipts, credential
+enforcement, actual execution, service recovery and site acceptance remain open.
 
 ## Independent response
 

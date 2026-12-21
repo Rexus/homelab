@@ -1,0 +1,103 @@
+---
+- name: Read available browser flows
+  ansible.builtin.uri:
+    url: "{{ _pw_flows }}"
+  register: _pw_before
+
+- name: Create a dedicated empty flow only on explicit preparation
+  ansible.builtin.uri:
+    url: "{{ _pw_flows }}"
+    method: POST
+    status_code: 201
+    body_format: json
+    body:
+      alias: "{{ _pw_alias }}"
+      description: "{{ _pw_owner }}"
+      providerId: basic-flow
+      topLevel: true
+      builtIn: false
+  register: _pw_created
+  changed_when: true
+  when:
+    - keycloak_passwordless_action == 'prepare'
+    - _pw_before.json | selectattr('alias', 'equalto', _pw_alias) | list | length == 0
+    - _pw_client.json.authenticationFlowBindingOverrides == {}
+
+- name: Resolve the persisted flow ID
+  ansible.builtin.uri:
+    url: "{{ _pw_flows }}"
+  register: _pw_after
+  when: _pw_created is changed
+
+- name: Select the dedicated flow from the actual response
+  ansible.builtin.set_fact:
+    _pw_selected: >-
+      {{ (_pw_after.json if _pw_created is changed else _pw_before.json)
+         | selectattr('alias', 'equalto', _pw_alias) | list }}
+    cacheable: false
+
+- name: Reject a foreign flow, ambiguous selection or unrelated client binding
+  ansible.builtin.assert:
+    that:
+      - _pw_selected | length == 1 or (keycloak_passwordless_action == 'review' and _pw_selected == [])
+      - _pw_selected == [] or _pw_selected[0].description == _pw_owner
+      - _pw_selected == [] or (_pw_selected[0].topLevel is true and _pw_selected[0].builtIn is false)
+      - _pw_selected == [] or (_pw_selected[0].providerId == 'basic-flow' and _pw_selected[0].id is match('^[a-zA-Z0-9-]+$'))
+      - >-
+        _pw_client.json.authenticationFlowBindingOverrides == {} or
+        (_pw_selected | length == 1 and _pw_client.json.authenticationFlowBindingOverrides.browser == _pw_selected[0].id)
+
+- name: Configure only the newly created flow and inspect every active selection
+  when: _pw_selected | length == 1 and keycloak_passwordless_action != 'rollback'
+  block:
+    - name: Add loginless WebAuthn without copying the realm browser flow
+      ansible.builtin.uri:
+        url: "{{ _pw_executions }}/execution"
+        method: POST
+        status_code: 201
+        body_format: json
+        body: {provider: webauthn-authenticator-passwordless}
+      changed_when: true
+      when: _pw_created is changed
+
+    - name: Inspect all executions including nested alternatives
+      ansible.builtin.uri:
+        url: "{{ _pw_executions }}"
+      register: _pw_steps
+
+    - name: Refuse any additional login path or incomplete prior attempt
+      ansible.builtin.assert:
+        that:
+          - _pw_steps.json | length == 1
+          - _pw_steps.json[0].providerId == 'webauthn-authenticator-passwordless'
+          # Keycloak 26.8 sets authenticationFlow only for nested flows.
+          - _pw_steps.json[0].get('authenticationFlow') is none or _pw_steps.json[0].get('authenticationFlow') is false
+          - _pw_steps.json[0].get('flowId') is none
+          - _pw_steps.json[0].level == 0
+          - _pw_created is changed or _pw_steps.json[0].requirement == 'REQUIRED'
+
+    - name: Make the single authenticator mandatory
+      ansible.builtin.uri:
+        url: "{{ _pw_executions }}"
+        method: PUT
+        status_code: 204
+        body_format: json
+        body: "{{ _pw_steps.json[0] | combine({'requirement': 'REQUIRED'}) }}"
+      changed_when: true
+      when: _pw_created is changed and _pw_steps.json[0].requirement != 'REQUIRED'
+
+    - name: Read back the prepared authenticator
+      ansible.builtin.uri:
+        url: "{{ _pw_executions }}"
+      register: _pw_effective
+
+    - name: Require only the inspected execution with no password fallback
+      ansible.builtin.assert:
+        that:
+          - _pw_effective.json | length == 1
+          - _pw_effective.json[0].id == _pw_steps.json[0].id
+          - _pw_effective.json[0].providerId == 'webauthn-authenticator-passwordless'
+          - _pw_effective.json[0].requirement == 'REQUIRED'
+          - _pw_effective.json[0].get('authenticationFlow') is none or _pw_effective.json[0].get('authenticationFlow') is false
+          - _pw_effective.json[0].get('flowId') is none
+          - _pw_effective.json[0].level == 0

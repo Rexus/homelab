@@ -7,7 +7,10 @@
       - "'/../' not in openxpki_bundle_directory"
       - openxpki_bundle_directory not in ['/', '/tmp', '/var', '/home']
       - openxpki_bundle_revision is match('^[a-f0-9]{40}$')
+      - openxpki_bundle_audit_required is boolean
+      - not openxpki_bundle_audit_required or openxpki_bundle_revision == '0aa2db093e6f0573dd296c69c98c0e61d03bdf48'
       - openxpki_bundle_realm is match('^[a-z][a-z0-9-]+$')
+      - not openxpki_bundle_audit_required or openxpki_bundle_realm | length <= 63
       - openxpki_bundle_realm not in ['democa', 'rootca']
       - openxpki_bundle_portal_fqdn is match('^[a-zA-Z0-9.-]+$')
       - openxpki_bundle_publication_url is match('^https?://[a-zA-Z0-9.-]+/download/$')
@@ -58,6 +61,16 @@
   ansible.builtin.assert:
     that: not openxpki_bundle_existing.stat.exists
     fail_msg: Existing bundles are immutable. Use a new directory and the controlled upgrade procedure.
+
+- name: Check for partial output from a previous build
+  ansible.builtin.stat:
+    path: "{{ openxpki_bundle_directory }}/bundle"
+  register: openxpki_bundle_partial
+
+- name: Keep partial workflows and receipt selections out of fresh bundles
+  ansible.builtin.assert:
+    that: not openxpki_bundle_partial.stat.exists
+    fail_msg: Select a fresh private build directory. This one already contains a configuration tree.
 
 - name: Create the private build root
   ansible.builtin.file:

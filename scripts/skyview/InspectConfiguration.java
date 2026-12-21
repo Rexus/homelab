@@ -346,10 +346,69 @@ public class InspectConfiguration {
         if (request.has("partOwners"))
             request.getAsJsonArray("partOwners").forEach(id -> owners.add(id.getAsString()));
         var parts = new LinkedHashMap<String,Object>();
+        var operations = new TreeMap<String,Object>();
+        if (request.has("operationScopes")) {
+            for (var selector : request.getAsJsonArray("operationScopes")) {
+                var scope = (PartUsage)engine.resolve(selector.getAsString());
+                var selected = values(feature(scope, "operations"), new HashSet<>());
+                if (selected == null || selected.isEmpty())
+                    throw new IllegalArgumentException("Unselected audit operations");
+                for (var entry : selected) {
+                    if (!(entry instanceof ItemUsage op) || op.getOwningType() != scope ||
+                        !op.isComposite() || op.isReference() || op.getDeclaredShortName() == null)
+                        throw new IllegalArgumentException("Operation outside the selected owner: " + scope.getQualifiedName());
+                    var fields = new TreeMap<String,Object>();
+                    fields.put("owner", scope.getDeclaredShortName());
+                    for (String key : List.of("producer", "kind", "decision", "ingressPaths")) {
+                        var items = (List<?>)scalar(feature(op, key)).get("values");
+                        if (items == null || items.isEmpty() || items.stream().anyMatch(x -> !(x instanceof String s) || s.isBlank())
+                            || new HashSet<>(items).size() != items.size() || (!key.equals("ingressPaths") && items.size() != 1))
+                            throw new IllegalArgumentException("Invalid " + key + " on " + op.getQualifiedName());
+                        fields.put(key, key.equals("ingressPaths") ? items : items.getFirst());
+                    }
+                    var withdrawal = (List<?>)scalar(feature(op, "withdrawal")).get("values");
+                    if (withdrawal == null || withdrawal.size() != 1 || !(withdrawal.getFirst() instanceof Boolean))
+                        throw new IllegalArgumentException("Unselected access effect for " + op.getQualifiedName());
+                    fields.put("withdrawal", withdrawal.getFirst());
+                    var blocked = (List<?>)scalar(feature(op, "requiredBlockedPaths")).get("values");
+                    var routes = (List<?>)fields.get("ingressPaths");
+                    if (blocked != null && (!routes.containsAll(blocked) || blocked.size() >= routes.size()
+                            || new HashSet<>(blocked).size() != blocked.size()))
+                        throw new IllegalArgumentException("Invalid disabled ingress on " + op.getQualifiedName());
+                    fields.put("requiredBlockedPaths", blocked == null ? List.of() : blocked);
+                    if (operations.putIfAbsent(op.getDeclaredShortName(), fields) != null)
+                        throw new IllegalArgumentException("Duplicate audit operation " + op.getDeclaredShortName());
+                }
+            }
+            result.put("sensitiveOperations", operations);
+        }
         var groups = new TreeMap<String,Object>();
         var ruleType = request.has("groupType") ? (Type)engine.resolve(request.get("groupType").getAsString()) : null;
         var vmType = ruleType == null ? null : (Type)engine.resolve(request.get("vmType").getAsString());
         for (var resource : resources.values()) resource.getAllContents().forEachRemaining(object -> {
+            if (request.has("operationScopes") && object instanceof PartUsage group
+                    && "HL-RC-AUTHORITY".equals(group.getDeclaredShortName())) {
+                var authority = new TreeMap<String,Object>();
+                for (String key : List.of("voterCount", "quorum")) {
+                    var numbers = (List<?>)scalar(feature(group, key)).get("values");
+                    if (numbers == null || numbers.size() != 1 || !(numbers.getFirst() instanceof Number))
+                        throw new IllegalArgumentException("Unresolved receipt group " + key);
+                    authority.put(key, numbers.getFirst());
+                }
+                var members = values(feature(group, "members"), new HashSet<>());
+                var names = new ArrayList<String>();
+                if (members == null) throw new IllegalArgumentException("Missing receipt group membership");
+                for (var entry : members) {
+                    if (!(entry instanceof PartUsage node) || node.getOwningType() != group ||
+                        node.getDeclaredName() == null || names.contains(node.getDeclaredName()) ||
+                        !node.isComposite() || node.isReference())
+                        throw new IllegalArgumentException("Invalid receipt member");
+                    names.add(node.getDeclaredName());
+                }
+                authority.put("voters", names);
+                if (result.putIfAbsent("receiptAuthority", authority) != null)
+                    throw new IllegalArgumentException("Ambiguous receipt authority");
+            }
             if (ruleType != null && object instanceof PartUsage group && group.getDeclaredShortName() != null
                 && group.getType().contains(ruleType)) {
                 if (groups.putIfAbsent(group.getDeclaredShortName(), groupReference(group, vmType)) != null)

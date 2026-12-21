@@ -1,0 +1,88 @@
+---
+- name: Require a controller review of one target's approved administrators
+  ansible.builtin.assert:
+    that:
+      - inventory_hostname == 'localhost' and ansible_connection == 'local'
+      - not ansible_check_mode and not (ansible_become | default(false) | bool)
+      - host_elevation_review is undefined and host_elevation_visudo is undefined
+      - host_elevation_admins is sequence and host_elevation_admins is not mapping and host_elevation_admins is not string
+      - host_elevation_admins | length > 0
+      - host_elevation_admins | unique | length == host_elevation_admins | length
+    fail_msg: Supply one nonempty list of distinct paired administrator names on the local controller.
+
+- name: Reject unpaired names and sudoers syntax before creating any candidate
+  ansible.builtin.assert:
+    that:
+      - item is string and item is match('^[a-z][a-z0-9_-]{0,26}_adm\Z')
+      - item[:-4] not in ['root', 'automation', 'ansible', 'admin', 'nobody']
+      - not item[:-4].endswith('_adm')
+  loop: "{{ host_elevation_admins }}"
+  no_log: true
+
+- name: Find the controller's sudo policy validator
+  ansible.builtin.stat:
+    path: /usr/sbin/visudo
+    follow: true
+    get_checksum: false
+  register: host_elevation_visudo
+
+- name: Require the system visudo before writing candidates
+  ansible.builtin.assert:
+    that:
+      - host_elevation_visudo.stat.isreg | default(false)
+      - host_elevation_visudo.stat.uid == 0 and host_elevation_visudo.stat.executable
+    fail_msg: Install the controller's sudo package with /usr/sbin/visudo.
+
+- name: Create a fresh private directory for this review
+  ansible.builtin.tempfile:
+    state: directory
+    prefix: homelab-elevation.
+  register: host_elevation_review
+
+- name: Collect the exact target helpers and the common receipt client for review
+  ansible.builtin.copy:
+    src: "{{ item }}"
+    dest: "{{ host_elevation_review.path }}/{{ item | basename }}"
+    mode: '0600'
+  vars:
+    kit_root: "{{ role_path }}/../../../.."
+    upstream: >-
+      {{ role_path.endswith('/shared/ansible/roles/host_elevation') and
+         (kit_root ~ '/architecture/model/HomelabProject.sysml') is file and
+         (kit_root ~ '/scripts/tier-repos/payload.py') is file }}
+    receipt_roles: "{{ kit_root ~ '/tier-0/ansible/roles' if upstream | bool else role_path ~ '/..' }}"
+  loop:
+    - elevation_commands.py
+    - elevation_state.py
+    - linux_elevation.py
+    - terminate_session.py
+    - target_receipt.py
+    - "{{ receipt_roles }}/audit_receipt/files/audit_receipt.py"
+
+- name: Validate the target's selected receipt profile before rendering any access rules
+  ansible.builtin.template:
+    src: audit.json.j2
+    dest: "{{ host_elevation_review.path }}/audit.json"
+    mode: '0600'
+    validate: "/usr/bin/python3 -ISB {{ (host_elevation_review.path ~ '/target_receipt.py') | quote }} check %s"
+  when: host_elevation_audit is defined
+  no_log: true
+  diff: false
+
+- name: Render and validate the diagnostic dispatcher rule in isolation
+  ansible.builtin.template:
+    src: diagnostics.sudoers.j2
+    dest: "{{ host_elevation_review.path }}/diagnostics.sudoers"
+    mode: '0600'
+    validate: /usr/sbin/visudo -cf %s
+  diff: false
+
+- name: Render the paired su and su-l authentication gate
+  ansible.builtin.template:
+    src: paired-su.pam.j2
+    dest: "{{ host_elevation_review.path }}/paired-su.pam"
+    mode: '0600'
+
+- name: Report only the completed candidate directory
+  ansible.builtin.debug:
+    msg: "Review only. No account or system policy was changed. Files are in {{ host_elevation_review.path }}"

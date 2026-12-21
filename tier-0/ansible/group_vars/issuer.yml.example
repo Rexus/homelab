@@ -2,6 +2,18 @@
 # Input contract and production bundle: docs/reference/openxpki.md
 # Service DNS: docs/conventions/service-dns.md
 openxpki_deployment_id: infrastructure-ca-1
+# Only with a receipt-required bundle. Store the separate client material outside Git.
+# See docs/reference/openxpki.md#select-independent-issuer-receipts
+# openxpki_audit:
+#   profile:
+#     classification: audit-required
+#     producer: ca-1
+#     scope: control-audit
+#     stateStore: issuer-registry
+#     endpoints: [https://receipt-1.example.test:8443, https://receipt-2.example.test:8443, https://receipt-3.example.test:8443]
+#     witnessWaitSeconds: 3
+#     authorityCAsha256: REPLACE_WITH_PINNED_PEM_SHA256
+#     qualificationKeySHA256: REPLACE_WITH_REVIEWER_PUBLIC_KEY_PEM_SHA256
 openxpki_data_mount: /srv/openxpki
 # Stable identity of the dedicated scsi1 disk in the ca-1 Terraform inputs.
 openxpki_data_device: /dev/disk/by-id/scsi-0QEMU_QEMU_HARDDISK_drive-scsi1

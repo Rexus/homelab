@@ -94,6 +94,7 @@ to trace tier authority, independently owned state and Shared inputs.
 | Trace a failure from its first error | [Find and fix a bug](debugging.md) |
 | Prepare a checkout for development | [Local setup](local-setup.md) |
 | Work before hosted source control exists | [Private repository workflow](repository-workflow.md) |
+| Review the proposed human SSH policy without installing it | [Passwordless SSH renderer](passwordless-ssh.md) and [access decision checks](../engineering/privileged-access-checks.md) |
 | Change a diagram alongside its code | [Diagram conventions](diagrams.md) |
 | Navigate MBSE sources and views | [Architecture foundation](../../architecture/README.md) |
 | Design and publish views with SkyView | [SkyView guide](skyview.md) and [publication workflow](../engineering/publication.md) |

@@ -1,0 +1,7 @@
+---
+- name: Prepare supervised workstation SSH identity enrollment
+  hosts: workstation_fido2_hosts
+  gather_facts: true
+  any_errors_fatal: true
+  roles:
+    - workstation_ssh

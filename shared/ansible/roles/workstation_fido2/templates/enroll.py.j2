@@ -1,0 +1,89 @@
+#!/usr/bin/python3 -I
+"""Supervised local enrollment on one approved workstation. Never handle the PIN."""
+
+import base64
+from contextlib import suppress
+import hashlib
+import os
+import stat
+from pathlib import Path
+import pwd
+import re
+import subprocess
+import sys
+import tempfile
+
+
+ROOT = Path("/etc/homelab-fido2")
+HOST = "{{ workstation_fido2.host }}"
+USERS = {{ workstation_fido2.uids | to_json }}
+
+
+def register(uid, slot):
+    if input(f"{uid} • insert only the {slot} YubiKey. Type {slot} to proceed: ") != slot:
+        raise SystemExit("Enrollment cancelled.")
+    # pamu2fcfg conducts any required PIN conversation on the local terminal.
+    result = subprocess.run(
+        ["/usr/bin/pamu2fcfg", "-N", "-t", "ES256", "-u", uid, "-o", "pam://" + HOST],
+        stdout=subprocess.PIPE, check=True, text=True,
+    )
+    match = re.fullmatch(re.escape(uid) + r":([A-Za-z0-9+/=]+),([A-Za-z0-9+/=]+),es256,\+presence\+pin\n?",
+                         result.stdout)
+    if not match:
+        raise SystemExit("Unexpected registration format or missing PIN and touch policy.")
+    handle, public = (base64.b64decode(v, validate=True) for v in match.groups())
+    if not handle or len(public) != 64:
+        raise SystemExit("Invalid ES256 registration.")
+    return handle, public, result.stdout.rstrip("\n").split(":", 1)[1]
+
+
+def enroll():
+    handles, keys, numbers = set(), set(), set()
+    lines = []
+    for uid in USERS:
+        account = pwd.getpwnam(uid)
+        if account.pw_name != uid or account.pw_uid < 1000 or account.pw_uid in numbers:
+            raise SystemExit("Expected distinct canonical ordinary accounts.")
+        numbers.add(account.pw_uid)
+        entries = []
+        for slot in ("primary", "spare"):
+            handle, public, entry = register(uid, slot)
+            if handle in handles or public in keys:
+                raise SystemExit("Duplicate credential.")
+            handles.add(handle)
+            keys.add(public)
+            entries.append(entry)
+            if input("Remove the key. Supervisor, type removed to confirm: ") != "removed":
+                raise SystemExit("Enrollment cancelled.")
+        lines.append(":".join([uid, *entries]) + "\n")
+    return "".join(lines).encode()
+
+
+def main():
+    if os.geteuid() or not sys.stdin.isatty() or not sys.stdout.isatty() or os.environ.get("SSH_CONNECTION"):
+        raise SystemExit("Run under supervision at the workstation console with root permissions.")
+    os.umask(0o077)
+    outcome = "refused"
+    try:
+        data = enroll()
+        with tempfile.NamedTemporaryFile(dir=ROOT, delete=False) as pending:
+            pending.write(data)
+        os.replace(pending.name, ROOT / "{{ fido_pending }}")
+        outcome = "staged"
+    finally:
+        with suppress(OSError, subprocess.SubprocessError):
+            helper = Path("/usr/local/libexec/homelab/identity_event.py")
+            for component in (*reversed(helper.parents), helper):
+                info = component.lstat()
+                kind = stat.S_ISREG if component == helper else stat.S_ISDIR
+                if info.st_uid != 0 or info.st_mode & 0o022 or not kind(info.st_mode):
+                    raise PermissionError("Untrusted event adapter")
+            subprocess.run([str(helper),
+                            "workstation-fido2", "enroll", outcome],
+                           stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                           env={}, timeout=1, check=False)
+    print("New pending mapping SHA-256", hashlib.sha256(data).hexdigest())
+
+
+if __name__ == "__main__":
+    main()

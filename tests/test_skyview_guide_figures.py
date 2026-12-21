@@ -100,6 +100,32 @@ class ReaderPlacement(unittest.TestCase):
                 _, errors = figures.check_reader_placements(page, changed, REGISTERED)
                 self.assertTrue(any(diagnostic in error for error in errors), errors)
 
+    def test_protected_collection_precedes_receiver_producer_and_recovery(self):
+        names = {
+            "ProtectedLoggingSolution": "protected-logging-solution",
+            "ProtectedLoggingReceiverRealization": "protected-logging-receiver",
+            "ProtectedLoggingProducer": "protected-logging-producer",
+            "ProtectedLoggingCheckpointRecovery": "protected-checkpoint-recovery",
+        }
+        registered = {
+            figures.GENERATED / "trust-and-evidence" / f"{stem}.svg": (key, None, None)
+            for stem, key in names.items()
+        }
+        overview, guest, producer, recovery = [
+            f"![{stem}](../../../architecture/generated/trust-and-evidence/{stem}.svg)" for stem in names
+        ]
+        page = figures.ROOT / figures.LOGGING_STAGE
+        text = (f"# Stage 3\n{overview}\n## Step 2: VM\n{guest}\n"
+                f"## Step 3: Producers\n{producer}\n## Step 7: Retention\n{recovery}")
+        self.assertEqual(figures.check_reader_placements(page, text, registered), (set(registered), []))
+        for change, diagnostic in (
+            (text.replace(overview, recovery), "first figure"),
+            (text.replace("Step 3:", "Step 4:"), "protected-logging-producer"),
+            (text.replace("Step 7:", "Step 6:"), "protected-checkpoint-recovery"),
+        ):
+            _, errors = figures.check_reader_placements(page, change, registered)
+            self.assertTrue(any(diagnostic in error for error in errors), errors)
+
     def test_reader_baseline_keeps_chapter_and_stage_numbers(self):
         self.assertEqual(figures.current_path("docs/03-deployment/stage-01-software-intake/README.md"),
                          figures.INTAKE_STAGE)

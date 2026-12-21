@@ -180,6 +180,15 @@ class LoggingEnrollmentContract(unittest.TestCase):
                        'generation': 'initial', 'issuer_sha256': 'issuer', 'root_sha256': 'root',
                        'attempts': 1, 'interval': 1, 'request': self.request}
 
+    def test_receipt_wait_keeps_the_same_workflow_and_never_fetches_a_leaf(self):
+        issuer = NativeRequestDouble(self.request, 'CHECK_RECEIPT')
+        issuer.context['cert_identifier'] = 'withheld'
+        for _ in range(2):
+            status = self.adapter.enroll(self.config, issuer)
+            self.assertEqual((status['state'], status['workflow_id']), ('CHECK_RECEIPT', 17))
+            self.assertFalse((Path(status['directory']) / 'leaf.pem').exists())
+        self.assertEqual(issuer.creates, 1)
+
     def test_pending_approval_retains_private_workflow_receipt_and_retries_same_id(self):
         issuer = NativeRequestDouble(self.request)
         first = self.adapter.enroll(self.config, issuer)

@@ -95,6 +95,13 @@ Removing a namespace from the input does not prune its old binding: explicitly r
 
 ## 4. Verify real human access
 
+Before releasing the client to users, complete the [Keycloak passwordless procedure](keycloak-passwordless.md)
+with the actual `kubernetes-cli` UUID, exact loopback callback and S256 proof key.
+Verify that ordinary-only access is enforced by the consumer and its entitlement
+owners. A successful group mapping alone cannot exclude privileged identities.
+Repeat the flow readback after any client change. If the client is quarantined,
+keep the general client apply above suspended until an approved restoration.
+
 On **the same browser-capable human workstation**, set the rendered kubeconfig path and selected names.
 Keep this separate from the recovery kubeconfig. Use the private output directory selected above.
 

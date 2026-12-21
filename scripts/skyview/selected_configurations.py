@@ -40,6 +40,16 @@ def snapshot(models):
             for p in sorted(models.rglob("*")) if p.suffix in (".sysml", ".kerml")}
 
 
+def native_timeout(default):
+    """Allow a busy local machine more time for a complete native pass."""
+    minutes = os.environ.get("HOMELAB_NATIVE_TIMEOUT_MINUTES")
+    if minutes is None:
+        return default
+    require(minutes.isascii() and minutes.isdecimal() and 1 <= int(minutes) <= 60,
+            "HOMELAB_NATIVE_TIMEOUT_MINUTES must be a whole number from 1 through 60")
+    return max(default, 60 * int(minutes))
+
+
 def run_json(command, request=None, cwd=ROOT, timeout=300):
     result = subprocess.run(command, input=None if request is None else json.dumps(request),
                             capture_output=True, text=True, cwd=cwd, timeout=timeout)
@@ -608,6 +618,9 @@ def assess_selected(args, *, part_owners=()):
                 "owner": "ProxmoxHaBehavior::KeepSeparateRule", "feature": "resources"}
         if part_owners:
             request["partOwners"] = sorted(part_owners)
+        if "HL-OP-ACCESS" in part_owners:
+            request["operationScopes"] = ["IdentityProductArchitecture::accessOperations",
+                                          "CryptographicTrustProductArchitecture::issuerOperations"]
         if "HL-UNDERLAY-SWITCHED-DUAL-TYPE" in part_owners:
             request["hostVlanNetwork"] = "ProxmoxHostNetworkRealization::HostVlan::network"
         (work / "request.json").write_text(json.dumps(request, indent=2) + "\n")
@@ -619,10 +632,18 @@ def assess_selected(args, *, part_owners=()):
             require(build.returncode == 0, build.stdout + build.stderr)
             command = ["java", "-Xmx1g", "-Dfile.encoding=UTF-8", "-Djdk.serialFilter=!*", "-cp",
                        str(home / "kernel.jar") + os.pathsep + compiled, "InspectConfiguration", str(home / "sysml.library")]
-            inspection = run_json(command, request, Path(compiled))
+            inspection = run_json(command, request, Path(compiled), timeout=native_timeout(300))
         (work / "inspection.json").write_text(json.dumps(inspection, indent=2) + "\n")
         if part_owners:
             summary["ownedParts"] = inspection["ownedParts"]
+        if "operationScopes" in request:
+            summary["sensitiveOperations"] = inspection["sensitiveOperations"]
+            authority = inspection["receiptAuthority"]
+            count, quorum = authority["voterCount"], authority["quorum"]
+            require(len(set(authority["voters"])) == len(authority["voters"]) == count
+                    and count // 2 < quorum < count,
+                    "Receipt authority must retain its selected majority after a single voter loss")
+            summary["receiptAuthority"] = authority
         if "hostVlanNetwork" in request:
             summary["switchedHostVlans"] = check_host_vlans(inspection)
         expressions, pending = obligations(inspection, configuration)

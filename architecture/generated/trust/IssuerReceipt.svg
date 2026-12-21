@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1615 669" role="img" aria-labelledby="title" data-view-id="issuer-receipt">
+<title id="title">Trust | Issuer receipt and leaf release</title>
+<metadata>renderer=skyview-svg-12; source-sha256=7009c29b9615a4ff784301b95a1171fbea8357ff51829a1204f14e8665bcd7a3; view-sha256=494dc8548015d1e31a52bc696bcec03f447559b11f8df7cc55ce4d4cd7e03e80</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1615" height="669" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-model="HL-ISSUER-PRODUCT-OS" data-parent=""><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::ca-1::Debian guest OS</title>
+<g transform="translate(20 42)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1190 593" width="1190" height="593"><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::ca-1::Debian guest OS</title><rect class="diagram-card-paper" x=".75" y=".75" width="1188.5" height="591.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H1185.5 A3 3 0 0 1 1188.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="1188.5" height="591.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Debian guest OS</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: IssuerGuestOperatingSystem</text></svg></g></g>
+<g data-model="HL-ISSUER-PRODUCT-OPENXPKI" data-parent="HL-ISSUER-PRODUCT-OS"><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::ca-1::Debian guest OS::OpenXPKI</title>
+<g transform="translate(54 112)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 668 169" width="668" height="169"><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::ca-1::Debian guest OS::OpenXPKI</title><rect class="diagram-card-paper" x=".75" y=".75" width="666.5" height="167.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H663.5 A3 3 0 0 1 666.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="666.5" height="167.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">OpenXPKI</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: OpenXPKIIssuer</text></svg></g></g>
+<g data-model="HL-CA-WRITER" data-parent="HL-ISSUER-PRODUCT-OPENXPKI"><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::ca-1::Debian guest OS::OpenXPKI::Issue or revoke</title>
+<g transform="translate(78 183)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 239 72" width="239" height="72"><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::ca-1::Debian guest OS::OpenXPKI::Issue or revoke</title><rect class="diagram-card-outline" x=".75" y=".75" width="237.5" height="70.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Issue or revoke</text></svg></g></g>
+<g data-model="HL-CA-GATE" data-parent="HL-ISSUER-PRODUCT-OPENXPKI"><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::ca-1::Debian guest OS::OpenXPKI::Workflow release check</title>
+<g transform="translate(429 183)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 72" width="268" height="72"><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::ca-1::Debian guest OS::OpenXPKI::Workflow release check</title><rect class="diagram-card-outline" x=".75" y=".75" width="266.5" height="70.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Workflow release check</text></svg></g></g>
+<g data-model="HL-ISSUER-PRODUCT-DATABASE" data-parent="HL-ISSUER-PRODUCT-OS"><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::ca-1::Debian guest OS::MariaDB</title>
+<g transform="translate(54 359)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1121 231" width="1121" height="231"><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::ca-1::Debian guest OS::MariaDB</title><rect class="diagram-card-paper" x=".75" y=".75" width="1119.5" height="229.5" rx="3" fill="var(--diagram-paper, #ffffff)"/><path class="diagram-card-header" transform="translate(.75 .75)" d="M0 58.25 V3 A3 3 0 0 1 3 0 H1116.5 A3 3 0 0 1 1119.5 3 V58.25 Z" fill="#e2edf0"/><rect class="diagram-card-outline" x=".75" y=".75" width="1119.5" height="229.5" rx="3" fill="none" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">MariaDB</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: IssuerDatabase</text></svg></g></g>
+<g data-model="HL-CA-OWNER" data-parent="HL-ISSUER-PRODUCT-DATABASE"><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::ca-1::Debian guest OS::MariaDB::Certificate and workflow state</title>
+<g transform="translate(78 456)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 249 84" width="249" height="84"><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::ca-1::Debian guest OS::MariaDB::Certificate and workflow state</title><rect class="diagram-card-outline" x=".75" y=".75" width="247.5" height="82.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Certificate and workflow state</text></svg></g></g>
+<g data-model="HL-CA-OUTBOX" data-parent="HL-ISSUER-PRODUCT-DATABASE"><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::ca-1::Debian guest OS::MariaDB::Durable event outbox</title>
+<g transform="translate(435 456)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 267 84" width="267" height="84"><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::ca-1::Debian guest OS::MariaDB::Durable event outbox</title><rect class="diagram-card-outline" x=".75" y=".75" width="265.5" height="82.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Durable event outbox</text></svg></g></g>
+<g data-model="HL-CA-ESCROW" data-parent="HL-ISSUER-PRODUCT-DATABASE"><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::ca-1::Debian guest OS::MariaDB::Withheld leaf</title>
+<g transform="translate(870 456)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 84" width="260" height="84"><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::ca-1::Debian guest OS::MariaDB::Withheld leaf</title><rect class="diagram-card-outline" x=".75" y=".75" width="258.5" height="82.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Withheld leaf</text></svg></g></g>
+<g data-model="HL-CA-SERVICE" data-parent="HL-ISSUER-PRODUCT-OS"><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::ca-1::Debian guest OS::Receipt service</title>
+<g transform="translate(826 181)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 82" width="300" height="82"><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::ca-1::Debian guest OS::Receipt service</title><rect class="diagram-card-outline" x=".75" y=".75" width="298.5" height="80.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Receipt service</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: IssuerReceiptService</text></svg></g></g>
+<g data-model="HL-CA-RECEIVER" data-parent=""><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::Independent receipt authority</title>
+<g transform="translate(1285 181)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 299 82" width="299" height="82"><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::Independent receipt authority</title><rect class="diagram-card-outline" x=".75" y=".75" width="297.5" height="80.5" rx="3" fill="#e2edf0" stroke="#4e7186" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«ref part»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">Independent receipt authority</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">:</text><text x="12" y="69" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">ProtectedLoggingProductArchitecture::Recei…</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CA-WRITE" data-kind="dependency" data-from="HL-CA-WRITER" data-to="HL-CA-OWNER"><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::ca-1::Debian guest OS::Commit</title><polyline class="relationship-line" points="180,255 180,456 "/>
+<path class="relationship-label-leader" d="M180 317.5 L193.5 317.5"/>
+<text x="224" y="321" class="relationship-label">Commit</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CA-ATOMIC" data-kind="dependency" data-from="HL-CA-OWNER" data-to="HL-CA-OUTBOX"><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::ca-1::Debian guest OS::MariaDB::Same transaction</title><polyline class="relationship-line" points="327,493 435,493 "/>
+<path class="relationship-label-leader" d="M380 493 L380 437"/>
+<text x="380" y="432" class="relationship-label">Same transaction</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CA-HOLD" data-kind="dependency" data-from="HL-CA-OWNER" data-to="HL-CA-ESCROW"><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::ca-1::Debian guest OS::MariaDB::Seal on insert</title><polyline class="relationship-line" points="249,540 249,568 994,568 994,540 "/>
+<path class="relationship-label-leader" d="M610 568 L610 560"/>
+<text x="610" y="555" class="relationship-label">Seal on insert</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CA-CALL" data-kind="dependency" data-from="HL-CA-GATE" data-to="HL-CA-SERVICE"><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::ca-1::Debian guest OS::Local socket</title><polyline class="relationship-line" points="697,220 826,220 "/>
+<path class="relationship-label-leader" d="M767 220 L767 208"/>
+<text x="767" y="203" class="relationship-label">Local socket</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CA-ORIGINAL" data-kind="dependency" data-from="HL-CA-SERVICE" data-to="HL-CA-OUTBOX"><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::ca-1::Debian guest OS::Check original</title><polyline class="relationship-line" points="869,263 869,316 578,316 578,456 "/>
+<path class="relationship-label-leader" d="M700 316 L700 306"/>
+<text x="700" y="301" class="relationship-label">Check original</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CA-RELEASE" data-kind="dependency" data-from="HL-CA-SERVICE" data-to="HL-CA-ESCROW"><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::ca-1::Debian guest OS::Release if current</title><polyline class="relationship-line" points="1017,263 1017,456 "/>
+<path class="relationship-label-leader" d="M1017 312.5 L1025 312.5"/>
+<text x="1089" y="316" class="relationship-label">Release if current</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-CA-LIVE" data-kind="dependency" data-from="HL-CA-SERVICE" data-to="HL-CA-RECEIVER"><title>HomelabIssuerProductArchitecture::Infrastructure issuer reference::Live receipt</title><polyline class="relationship-line" points="1126,221 1285,221 "/>
+<path class="relationship-label-leader" d="M1204 221 L1204 208"/>
+<text x="1204" y="203" class="relationship-label">Live receipt</text></g>
+</svg>

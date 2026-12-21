@@ -1,0 +1,45 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "trust-issuer-handoff",
+      "title": "Cryptographic Trust | Issuer readiness and recovery",
+      "owner": ".",
+      "subject": "CryptographicTrustVerificationCases",
+      "presentation": true,
+      "width": 1650,
+      "height": 690,
+      "compartments": {"documentation": "hide", "attributes": "hide", "ports": "hide"},
+      "boundaries": [
+        {"id": "user", "label": "Operator scenarios", "kind": "group", "x": 25, "y": 38, "width": 367, "height": 615},
+        {"id": "review", "label": "Entry and release criteria", "kind": "group", "x": 460, "y": 38, "width": 363, "height": 615},
+        {"id": "technical", "label": "Authorization, service and recovery checks", "kind": "group", "x": 891, "y": 38, "width": 728, "height": 615}
+      ],
+      "nodes": [
+        {"element": "HL-UC-TRUST-COMMISSION", "x": 54, "y": 100, "width": 308, "height": 90, "parent": "user"},
+        {"element": "HL-UC-TRUST-USE", "x": 54, "y": 330, "width": 308, "height": 90, "parent": "user"},
+        {"element": "HL-UC-TRUST-RECOVER", "x": 54, "y": 535, "width": 308, "height": 90, "parent": "user"},
+        {"element": "HL-REQ-TRUST-INDEPENDENT-ISSUER", "x": 488, "y": 100, "width": 304, "height": 90, "parent": "review"},
+        {"element": "HL-VC-TRUST-ISSUER-READINESS", "x": 488, "y": 330, "width": 304, "height": 90, "parent": "review"},
+        {"element": "HL-FN-TRUST-ACTIVATION", "x": 920, "y": 100, "width": 270, "height": 90, "parent": "technical"},
+        {"element": "HL-VC-ISSUER-CLONE", "x": 1299, "y": 100, "width": 290, "height": 90, "parent": "technical"},
+        {"element": "HL-VC-PLATFORM-GUEST-HANDOFF", "x": 920, "y": 330, "width": 270, "height": 90, "parent": "technical"},
+        {"element": "HL-VC-INFRASTRUCTURE-TRUST-CHAIN", "x": 1299, "y": 330, "width": 290, "height": 90, "parent": "technical"},
+        {"element": "HL-VC-TRUST-ISSUER-RETURN", "x": 920, "y": 535, "width": 270, "height": 90, "parent": "technical"},
+        {"element": "HL-VC-ISSUER-ORIGINAL-RECOVERY", "x": 1299, "y": 535, "width": 290, "height": 90, "parent": "technical"}
+      ],
+      "edges": [
+        {"element": "HL-VC-TRUST-READINESS-USE", "from": "HL-VC-TRUST-ISSUER-READINESS", "to": "HL-UC-TRUST-USE", "points": [[488,375],[362,375]], "label": [425,359], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-VC-TRUST-READINESS-DECISION", "from": "HL-VC-TRUST-ISSUER-READINESS", "to": "HL-FN-TRUST-ACTIVATION", "points": [[735,330],[735,265],[1055,265],[1055,190]], "label": [880,250], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-VC-TRUST-READINESS-HANDOFF", "from": "HL-VC-TRUST-ISSUER-READINESS", "to": "HL-VC-PLATFORM-GUEST-HANDOFF", "points": [[792,375],[920,375]], "label": [855,357], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-VC-TRUST-READINESS-CHAIN", "from": "HL-VC-TRUST-ISSUER-READINESS", "to": "HL-VC-INFRASTRUCTURE-TRUST-CHAIN", "points": [[743,420],[743,470],[1444,470],[1444,420]], "label": [1060,452], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-VC-TRUST-READINESS-SLA", "from": "HL-VC-TRUST-ISSUER-READINESS", "to": "HL-VC-TRUST-ISSUER-RETURN", "points": [[640,420],[640,580],[920,580]], "label": [790,565], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-VC-TRUST-READINESS-RESTORE", "from": "HL-VC-TRUST-ISSUER-RETURN", "to": "HL-VC-ISSUER-ORIGINAL-RECOVERY", "points": [[1190,580],[1299,580]], "label": [1244,562], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-TRUST-ISSUER-ORIGIN", "from": "HL-REQ-TRUST-INDEPENDENT-ISSUER", "to": "HL-UC-TRUST-COMMISSION", "points": [[488,145],[362,145]], "label": [425,128], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-TRUST-ISSUER-RETURN", "from": "HL-REQ-TRUST-INDEPENDENT-ISSUER", "to": "HL-UC-TRUST-RECOVER", "points": [[530,190],[530,235],[426,235],[426,580],[362,580]], "label": [465,278], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-TRUST-ACTIVATION-REQUIREMENT", "from": "HL-FN-TRUST-ACTIVATION", "to": "HL-REQ-TRUST-INDEPENDENT-ISSUER", "points": [[920,145],[792,145]], "label": [855,128], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-VC-TRUST-READINESS-CLONE", "from": "HL-VC-TRUST-ISSUER-READINESS", "to": "HL-VC-ISSUER-CLONE", "points": [[792,344],[832,344],[832,296],[1444,296],[1444,190]], "label": [1270,276], "routeMoved": true, "labelMoved": true}
+      ]
+    }
+  ]
+}

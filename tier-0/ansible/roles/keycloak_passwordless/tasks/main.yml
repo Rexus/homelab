@@ -1,0 +1,148 @@
+---
+- name: Require an existing human realm and explicitly selected ordinary client
+  ansible.builtin.assert:
+    that:
+      - not ansible_check_mode
+      - keycloak_passwordless_action in ['review', 'prepare', 'activate', 'verify', 'rollback']
+      - control_applications_hosts.keycloak is match('^[a-zA-Z0-9][a-zA-Z0-9.-]*(:[0-9]{1,5})?$')
+      - control_applications_keycloak_realm is match('^[a-zA-Z0-9][a-zA-Z0-9_-]*$')
+      - control_applications_keycloak_realm | lower != 'master'
+      - keycloak_passwordless_client is match('^[a-z][a-z0-9_.-]+$')
+      - keycloak_passwordless_client not in ['admin-cli', 'security-admin-console', 'realm-management', 'account', 'account-console', 'broker']
+      - keycloak_passwordless_client_uuid is match('^[a-zA-Z0-9-]+$')
+      - lookup('ansible.builtin.env', 'KEYCLOAK_ADMIN_TOKEN') | length > 0
+      - >-
+        keycloak_passwordless_action in ['review', 'verify'] or
+        (keycloak_passwordless_change_approved is true and keycloak_passwordless_recovery_verified is true)
+    fail_msg: Select the exact ordinary client, trusted API and action. Use review instead of check mode.
+  no_log: true
+
+# The collection authentication module copies existing flows. Start empty so no
+# password, cookie, identity-provider redirect or recovery alternative is inherited.
+- name: Reconcile the scoped Keycloak selection over authenticated HTTPS
+  no_log: true
+  vars:
+    _pw_api: "https://{{ control_applications_hosts.keycloak }}/admin/realms/{{ control_applications_keycloak_realm }}"
+    _pw_client_url: "{{ _pw_api }}/clients/{{ keycloak_passwordless_client_uuid }}"
+    _pw_alias: "homelab-ordinary-{{ keycloak_passwordless_client_uuid }}"
+    _pw_owner: "Homelab loginless v1 for {{ keycloak_passwordless_client_uuid }}"
+    _pw_flows: "{{ _pw_api }}/authentication/flows"
+    _pw_executions: "{{ _pw_flows }}/{{ _pw_alias }}/executions"
+  module_defaults:
+    ansible.builtin.uri:
+      headers:
+        Authorization: "Bearer {{ lookup('ansible.builtin.env', 'KEYCLOAK_ADMIN_TOKEN') }}"
+      ca_path: "{{ control_applications_https_ca_path | default(omit, true) }}"
+      validate_certs: true
+      follow_redirects: none
+      use_netrc: false
+      use_proxy: false
+      timeout: 15
+      return_content: true
+  block:
+    - name: Read the exact client before any write
+      ansible.builtin.uri:
+        url: "{{ _pw_client_url }}"
+      register: _pw_client
+
+    - name: Match the pinned identity without adopting a foreign override
+      ansible.builtin.assert:
+        that:
+          - _pw_client.json.id == keycloak_passwordless_client_uuid
+          - _pw_client.json.clientId == keycloak_passwordless_client
+          - _pw_client.json.protocol == 'openid-connect'
+          - _pw_client.json.authenticationFlowBindingOverrides is mapping
+          - _pw_client.json.authenticationFlowBindingOverrides.keys() | list | difference(['browser']) | length == 0
+
+    - name: Inspect the existing realm without writing shared WebAuthn or session policy
+      ansible.builtin.uri:
+        url: "{{ _pw_api }}"
+      register: _pw_realm
+
+    - name: Reject a realm mismatch or a realm-wide use of the client flow
+      ansible.builtin.assert:
+        that:
+          - _pw_realm.json.realm == control_applications_keycloak_realm
+          - _pw_realm.json.browserFlow != _pw_alias
+
+    - name: Verify the supervised registration action is enabled without enrolling everyone
+      ansible.builtin.uri:
+        url: "{{ _pw_api }}/authentication/required-actions/webauthn-register-passwordless"
+      register: _pw_registration
+      when: keycloak_passwordless_action != 'rollback'
+
+    - name: Require loginless policy, short sessions and an authorization-code-only client
+      vars:
+        realm: "{{ _pw_realm.json }}"
+        client: "{{ _pw_client.json }}"
+        limits: "{{ keycloak_passwordless_max_session_seconds }}"
+      ansible.builtin.assert:
+        that:
+          - realm.enabled is true and realm.registrationAllowed is false and realm.resetPasswordAllowed is false
+          - realm.webAuthnPolicyPasswordlessRpId == control_applications_hosts.keycloak.split(':')[0]
+          - realm.webAuthnPolicyPasswordlessExtraOrigins | default([]) == []
+          - realm.webAuthnPolicyPasswordlessAttestationConveyancePreference == 'direct'
+          - realm.webAuthnPolicyPasswordlessAuthenticatorAttachment == 'cross-platform'
+          - realm.webAuthnPolicyPasswordlessAvoidSameAuthenticatorRegister is true
+          - keycloak_passwordless_aaguids | length > 0
+          - keycloak_passwordless_aaguids | reject('match', '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$') | list | length == 0
+          - "'00000000-0000-0000-0000-000000000000' not in keycloak_passwordless_aaguids"
+          - realm.webAuthnPolicyPasswordlessAcceptableAaguids | sort == keycloak_passwordless_aaguids | sort
+          - realm.webAuthnPolicyPasswordlessUserVerificationRequirement == 'required'
+          - realm.webAuthnPolicyPasswordlessResidentKey == 'required'
+          - _pw_registration.json.alias == 'webauthn-register-passwordless'
+          - _pw_registration.json.enabled is true and _pw_registration.json.defaultAction is false
+          - limits is integer and limits > 0
+          - realm.rememberMe is false
+          - 0 < realm.accessTokenLifespan <= limits
+          - 0 < realm.ssoSessionIdleTimeout <= limits
+          - 0 < realm.ssoSessionMaxLifespan <= limits
+          - client.enabled is true and client.standardFlowEnabled is true and client.fullScopeAllowed is false
+          - client.implicitFlowEnabled is false and client.directAccessGrantsEnabled is false
+          - client.serviceAccountsEnabled is false
+          - client.attributes.get('oauth2.device.authorization.grant.enabled', 'false') == 'false'
+          - client.attributes.get('oauth2.jwt.authorization.grant.enabled', 'false') == 'false'
+          - client.attributes.get('oidc.ciba.grant.enabled', 'false') == 'false'
+          - client.attributes.get('standard.token.exchange.enabled', 'false') == 'false'
+          - client.attributes.get('access.token.lifespan', '') == ''
+          - "'offline_access' not in client.optionalClientScopes + client.defaultClientScopes"
+          - client.redirectUris | length > 0 and client.redirectUris | sort == keycloak_passwordless_redirects | sort
+          - client.webOrigins | difference(client.redirectUris | map('regex_search', '^https://[^/]+') | list) | length == 0
+          - client.publicClient is false or client.attributes['pkce.code.challenge.method'] == 'S256'
+          - >-
+            (client.publicClient is true and client.redirectUris == ['http://localhost:8000'] and client.webOrigins == [])
+            if client.clientId == 'kubernetes-cli' else
+            client.redirectUris | reject('match', '^https://[a-zA-Z0-9.-]+(:[0-9]+)?(/[^\s*#]*)?\Z') | list | length == 0
+      when: keycloak_passwordless_action != 'rollback'
+
+    - name: Inspect or stage the single required authenticator
+      ansible.builtin.include_tasks: flow.yml
+
+    - name: Require separately qualified ordinary access and supervised enrollment
+      ansible.builtin.assert:
+        that:
+          - keycloak_passwordless_ordinary_gate_verified is true
+          - keycloak_passwordless_enrollment_verified is true
+          - keycloak_passwordless_federation_id is match('^[a-zA-Z0-9-]+$')
+          - keycloak_passwordless_users | length > 0
+          - keycloak_passwordless_users | map(attribute='id') | unique | length == keycloak_passwordless_users | length
+          - keycloak_passwordless_users | map(attribute='uid') | unique | length == keycloak_passwordless_users | length
+      when: keycloak_passwordless_action in ['activate', 'verify']
+
+    - name: Check both registrations for each approved user
+      ansible.builtin.include_tasks: enrollment.yml
+      loop: "{{ keycloak_passwordless_users }}"
+      loop_control:
+        loop_var: _pw_user
+      when: keycloak_passwordless_action in ['activate', 'verify']
+
+    - name: Bind, verify or withdraw one approved client
+      ansible.builtin.include_tasks: client.yml
+      when: keycloak_passwordless_action in ['activate', 'verify', 'rollback']
+
+- name: Report only the bounded API comparison
+  ansible.builtin.debug:
+    msg: >-
+      {{ keycloak_passwordless_action }} passed. Dedicated flow
+      {{ 'present' if _pw_selected | length else 'absent' }}.
+      Browser, policy enforcement, session withdrawal and recovery still require independent checks.

@@ -24,6 +24,18 @@ or administer Tier 0.
 
 ## Expected outcome: signal and query services
 
+[![Services KaaS gateway, metrics copies, search and readers with optional Tier 0 inputs](../../../architecture/generated/trust-and-evidence/ObservabilitySolution.svg)](../../../architecture/generated/trust-and-evidence/ObservabilitySolution.svg)
+
+**Design view:** *The gateway sends metrics to both stores and sends logs and traces
+through Data Prepper to OpenSearch. Grafana reads qualified metric copies. Tier 0
+chooses which metrics and evidence fields may cross into Services KaaS.*
+In SkyView, open [ObservabilityProductArchitecture.sysml](../../../architecture/model/cloud-service-management/operations/ObservabilityProductArchitecture.sysml)
+and select **Observability | Services KaaS solution**.
+
+The starter's metric list enables `netdata-metrics`. It reads one selected Tier 1
+parent and uses the OTLP gateway. An empty list omits this release. The Tier 0
+monitor and its separately approved metric bridge remain independent of that choice.
+
 Review the model-derived [approved signal paths](../../../architecture/generated/trust-and-evidence/ObservabilitySignalPaths.svg) and [authorized readers](../../../architecture/generated/trust-and-evidence/ObservabilityReaderPaths.svg) for the selected Services KaaS profile.
 
 
@@ -646,6 +658,15 @@ The UIs and their routing are already installed. Test their configured access no
    and retained Netdata history need their selected product integration or a recorded rebuild policy.
 6. In an authorized isolated exercise, verify the [independent Tier 0 alert paths](../stage-06-secrets/procedures/independent-monitoring.md#step-3-enable-and-verify-independent-alerts)
    with Tier 1 and normal SSO unavailable. Distinguish missing source progress from loss of the detector.
+
+Use the [observability cases](../../../architecture/model/cloud-service-management/operations/ObservabilityVerificationCases.sysml)
+to record two separate decisions. For each read target, compare the requested source and
+interval with the authorized reader scope and verified progress across that entire interval.
+Exclude a lagging or gapped copy until catch-up is demonstrated. If none qualifies, report
+the result as incomplete. For each Tier 0 projection, recheck current approval, permitted
+fields, destination access and isolation of originals. Withhold the copy on any unknown
+or failed check. Ask the operator to identify the missing coverage and the owner to
+confirm that the remaining results support the intended investigation.
 
 #### Verify one workload from emission to query
 

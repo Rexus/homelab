@@ -103,11 +103,17 @@ READER_BASELINE = "4eca4a105297b140ae65e7182c4ee39e6463fbce"
 FOUNDATION = "docs/deployment/foundation/README.md"
 BOOTSTRAP = "docs/deployment/foundation/bootstrap/README.md"
 PLATFORM = "docs/deployment/foundation/proxmox/README.md"
+TRUST_STAGE = "docs/deployment/stage-02-trust/README.md"
+TRUST_SOLUTION = "skyview:trust/CryptographicTrustSolution.svg"
+LOGGING_STAGE = "docs/deployment/stage-03-logging/README.md"
+OBSERVABILITY_STAGE = "docs/deployment/stage-08-observability/README.md"
 FOUNDATION_OVERVIEW = "skyview:foundation/HomelabFoundationReference.svg"
 BOOTSTRAP_OVERVIEW = "skyview:foundation/HomelabBootstrapExecutionRealization.svg"
 
 # Reviewed successors retain each original section, visibility and order.
 REPLACEMENTS = {
+    # D027 remains visible at the provider decision. The CA solution opens Stage 2.
+    (TRUST_STAGE, "svg:docs/08-reference/diagrams/stage2-trust.svg"): TRUST_SOLUTION,
     # M014 moves the authenticated log listener from Fabric to VM administration in Control.
     ("docs/reference/capabilities/05-networking/01-firewall-policy.md",
      "mermaid:90f5bf35d900dbc77421302bb9817431bd4fd5197d5aa1b03ea0e0debafbd8ab"):
@@ -136,9 +142,29 @@ OPENING_VIEWS = {
     BOOTSTRAP: (BOOTSTRAP_OVERVIEW, "foundation-bootstrap-guest-realization"),
     PLATFORM: ("skyview:platform/SharedPlatformSolution.svg", "shared-platform-solution"),
     INTAKE_STAGE: (INTAKE_SOLUTION, "controlled-proxy-pair"),
+    TRUST_STAGE: (TRUST_SOLUTION, "cryptographic-trust-solution"),
+    LOGGING_STAGE: ("skyview:trust-and-evidence/ProtectedLoggingSolution.svg", "protected-logging-solution"),
+    OBSERVABILITY_STAGE: ("skyview:trust-and-evidence/ObservabilitySolution.svg", "observability-solution"),
     INTAKE_OPERATIONS: (INTAKE_SOLUTION, "controlled-proxy-pair"),
 }
 READER_PLACEMENTS = {
+    "docs/deployment/stage-05-identity/README.md": {
+        "identity-human-enrollment": ("Step 20:", "20a. Enroll the ordinary user and both keys"),
+        "identity-workstation-issuance": ("Step 20:", "20b. Bind the workstation and issue SSH certificates"),
+        "identity-administrator-elevation": ("Step 20:", "20c. Authorize administrator actions on the target"),
+    },
+    "docs/reference/capabilities/09-identity/02-passwordless-access.md": {
+        "identity-passwordless-access": (),
+    },
+    "docs/operations/04-identity.md": {
+        "identity-host-administration": ("How does an operator reach a managed host?",),
+        "identity-withdrawal": ("How is withdrawal verified within the SLA?",),
+        "identity-protected-evidence": ("Where is the protected original for an access decision?",),
+        "target-receipts": ("When can a target release a command or confirm closure?",),
+    },
+    "docs/operations/identity-withdrawal.md": {
+        "withdrawal-receipts": ("Confirm withdrawal receipts",),
+    },
     FOUNDATION: {
         "foundation-bootstrap-reference": (),
         "foundation-bootstrap-guest-realization": ("Step 3:",),
@@ -147,6 +173,28 @@ READER_PLACEMENTS = {
     },
     BOOTSTRAP: {"foundation-bootstrap-guest-realization": ()},
     PLATFORM: {"shared-platform-solution": ()},
+    TRUST_STAGE: {
+        "cryptographic-trust-solution": (),
+        "infrastructure-issuer-realization": ("Step 4:",),
+        "offline-ca-ceremony": ("Step 11:",),
+        "infrastructure-issuer-obligations": ("Step 14:",),
+    },
+    "docs/reference/capabilities/08-cryptography/01-certificate-authority.md": {
+        "trust-issuer-handoff": ("Issuer readiness and recovery",),
+    },
+    "docs/operations/03-cryptography/certificate-authority.md": {
+        "certificate-lifecycle": ("How is a service certificate renewed?",),
+    },
+    LOGGING_STAGE: {
+        "protected-logging-solution": (),
+        "protected-logging-receiver": ("Step 2:",),
+        "protected-logging-producer": ("Step 3:",),
+        "protected-checkpoint-recovery": ("Step 7:",),
+    },
+    OBSERVABILITY_STAGE: {
+        "observability-solution": ("Expected outcome:",),
+        "observability-reader-paths": ("Step 15:",),
+    },
     INTAKE_STAGE: {
         "controlled-proxy-pair": (),
         "cache-full-clones": ("Step 3:", "Cache full-clone deployment"),
@@ -157,6 +205,10 @@ READER_PLACEMENTS = {
         "controlled-proxy-pair": (),
         "intake-continuity": ("Operating without Tier 2",),
         "cache-service": ("How is a cache recovered?",),
+    },
+    "docs/operations/06-resilience/protected-logging.md": {
+        "protected-logging-sensitive": ("Which security operations need an independent receipt?",),
+        "identity-audited-retirement": ("How is an audit-required retirement reconciled?",),
     },
     INTAKE_REFERENCE: {"controlled-proxy-pair": ("Realization",)},
 }

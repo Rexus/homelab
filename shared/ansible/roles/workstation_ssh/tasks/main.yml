@@ -1,0 +1,68 @@
+---
+- name: Select one approved EL 10 workstation from the local sign-in inventory
+  ansible.builtin.assert:
+    that:
+      - ansible_play_hosts_all | length == 1
+      - ansible_facts.distribution in ['AlmaLinux', 'Rocky']
+      - ansible_facts.distribution_major_version == '10'
+      - ansible_facts.architecture == 'x86_64'
+      - workstation_ssh is mapping
+      - workstation_ssh.keys() | difference(['host', 'action', 'approval']) | length == 0
+      - workstation_ssh.host is string and workstation_ssh.host == ansible_facts.fqdn
+      - workstation_ssh.host is match('^[a-z0-9][a-z0-9.-]{1,250}[a-z0-9]\Z')
+      - workstation_ssh.action | default('review') in ['review', 'stage']
+      - >-
+        workstation_ssh.action | default('review') == 'review' or
+        (not ansible_check_mode and workstation_ssh.approval == 'stage ' ~ workstation_ssh.host)
+
+- name: Inspect the kernel TPM resource manager without opening it
+  ansible.builtin.stat:
+    path: /dev/tpmrm0
+    follow: false
+    get_checksum: false
+    get_mime: false
+  register: workstation_ssh_tpm
+
+- name: Require a local TPM interface before preparing tools
+  ansible.builtin.assert:
+    that: workstation_ssh_tpm.stat.ischr | default(false)
+    success_msg: TPM interface found. Verify hardware provenance separately before enrollment.
+
+- name: Stage only public tooling and leave key creation to the local user
+  when: workstation_ssh.action | default('review') == 'stage'
+  become: true
+  block:
+    - name: Install the approved OpenSSH client and TPM PKCS11 provider
+      ansible.builtin.dnf:
+        name: [openssh-clients, opensc, tpm2-pkcs11, tpm2-tools, python3]
+        state: present
+
+    - name: Check packaged TPM provider and client tools
+      ansible.builtin.stat:
+        path: "{{ item }}"
+        follow: true
+      loop:
+        - /usr/lib64/pkcs11/libtpm2_pkcs11.so
+        - /usr/bin/pkcs11-tool
+        - /usr/bin/ssh-agent
+        - /usr/bin/ssh-add
+        - /usr/bin/ssh-keygen
+      register: workstation_ssh_tools
+
+    - name: Require protected system files
+      ansible.builtin.assert:
+        that:
+          - item.stat.isreg | default(false)
+          - item.stat.uid == 0
+          - item.stat.mode in ['0755', '0644', '0555']
+      loop: "{{ workstation_ssh_tools.results }}"
+      loop_control:
+        label: "{{ item.item }}"
+
+    - name: Install the local enrollment and challenge helper
+      ansible.builtin.copy:
+        src: workstation-ssh-proof.py
+        dest: /usr/local/bin/workstation-ssh-proof
+        owner: root
+        group: root
+        mode: '0755'

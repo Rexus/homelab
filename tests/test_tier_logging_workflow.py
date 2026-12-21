@@ -136,6 +136,13 @@ class LoggingWorkflow(unittest.TestCase):
             without=('logging_workflow_repository', 'logging_workflow_workspace'), platform_environment='sandbox')
         self.assertEqual(expected.stat().st_mode & 0o777, 0o700)
 
+    def test_receiver_and_producer_cannot_share_a_certificate_identity(self):
+        self.catalog['logging_producer_hosts']['node-b']['streams'][0]['name'] = 'log-1'
+        self.write_values('logging_producers', self.catalog)
+        result = self.run_tasks([self.workflow()], success=False)
+        self.assertIn('keep stream names distinct from receiver identities', result.stdout)
+        self.assertFalse(self.workspace.exists())
+
     def test_infrastructure_issuer_uses_distinct_issuer_settings_and_foundation_placement(self):
         self.run_tasks([self.workflow(), {'ansible.builtin.assert': {'that': [
             "logging_workflow_issuer_host == 'ca-1'",

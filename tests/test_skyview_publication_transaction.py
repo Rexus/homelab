@@ -26,6 +26,7 @@ def load_workflow():
     dependency = ModuleType('selected_configurations')
     dependency.MODEL_ROOT = SCRIPTS.parents[1] / 'architecture/model'
     dependency.assess_selected = None
+    dependency.native_timeout = lambda default: default
     spec = importlib.util.spec_from_file_location('publication_transaction_under_test', SCRIPTS / 'workflow.py')
     module = importlib.util.module_from_spec(spec)
     with patch.dict(sys.modules, {'selected_configurations': dependency}):
@@ -87,9 +88,16 @@ class PublicationTransaction(unittest.TestCase):
         self.layout = here / 'Homelab.views.json'
         placement = here / 'HomelabPlacement.views.json'
         configuration = here / 'HomelabConfiguration.views.json'
+        self.operations = {
+            'sample-issue': {'owner': 'HL-OP-ISSUER', 'kind': 'fixture.issue'},
+            'sample-approval': {'owner': 'HL-OP-ACCESS', 'kind': 'fixture.approve'},
+        }
+        coverage_nodes = [{'element': op['owner']} for op in self.operations.values()]
+        coverage_nodes.extend({'element': key, 'parent': op['owner']} for key, op in self.operations.items())
         for path, names in layouts.items():
             path.write_text(json.dumps({'views': [
-                {'id': name, 'subject': 'UNIT-FIXTURE', 'nodes': [], 'edges': []} for name in names]}))
+                {'id': name, 'subject': 'UNIT-FIXTURE', 'edges': [],
+                 'nodes': coverage_nodes if name == 'protected-logging-sensitive' else []} for name in names]}))
         lock = here / 'toolchain.lock.json'
         lock.write_text(json.dumps({'deploymentBaseline': {'commit': 'unit-fixture'}}))
         provenance = self.root / 'third-party/sysmod/source.json'
@@ -147,7 +155,12 @@ class PublicationTransaction(unittest.TestCase):
                 return json.dumps(identity)
             view_id = command[command.index('-view') + 1]
             destination = Path(command[command.index('-out') + 1])
-            destination.write_text('<svg data-view-id="' + view_id + '"/>')
+            nodes = ''
+            if view_id == 'protected-logging-sensitive':
+                nodes = ('<g data-model="HL-OP-ISSUER"/><g data-model="HL-OP-ACCESS"/>'
+                         '<g data-model="sample-issue" data-parent="HL-OP-ISSUER"/>'
+                         '<g data-model="sample-approval" data-parent="HL-OP-ACCESS"/>')
+            destination.write_text(f'<svg data-view-id="{view_id}">{nodes}</svg>')
             rendered.append(view_id)
             if mutation and len(rendered) == 1:
                 mutation()
@@ -155,6 +168,7 @@ class PublicationTransaction(unittest.TestCase):
 
         with patch.object(self.workflow, 'validate', side_effect=validate), \
              patch.object(self.workflow, 'assess_selected', return_value={
+                 'sensitiveOperations': self.operations,
                  'status': assessment, 'placementConsistency': {'cacheMemberIds': sorted(self.workflow.CACHE_GUESTS)}}), \
              patch.object(self.workflow, 'assess_containment', return_value={'status': 'passed'}), \
              patch.object(self.workflow, 'assess_native_probes',
@@ -172,15 +186,17 @@ class PublicationTransaction(unittest.TestCase):
         adapter.write_bytes(b"fixture")
         args = argparse.Namespace(adapter=adapter, toolchain=self.root)
         suites = self.workflow.NATIVE_PROBES
-        outputs = {"value": (1 << len(suites)) - 1, "filesChecked": len(suites) + 1, "diagnostics": []}
+        outputs = {"value": 0, "filesChecked": len(suites) + 1, "diagnostics": []}
 
         def run(command, **kwargs):
             files = json.loads(kwargs["input"])["files"]
             self.assertEqual(len(files), outputs["filesChecked"])
-            for index, (name, count, _) in enumerate(suites.values()):
+            expression = "0"
+            for index, (name, count, _) in reversed(list(enumerate(suites.values(), start=1))):
                 self.assertIn(f"{name}.sysml", files)
-                self.assertIn(f"{name}::Prove() == {(1 << count) - 1} ? {1 << index} else 0",
-                              files["PublicationProbes.sysml"])
+                self.assertLessEqual(count, 31)
+                expression = f"(if {name}::Prove() == {(1 << count) - 1} ? {expression} else {index})"
+            self.assertIn(expression, files["PublicationProbes.sysml"])
             return subprocess.CompletedProcess(command, 0, json.dumps(outputs), "")
 
         def evaluate():
@@ -190,9 +206,13 @@ class PublicationTransaction(unittest.TestCase):
             self.assertEqual(evaluate()["intakeContinuityAssessment"]["casesChecked"], 16)
             for i, (name, _, _) in enumerate(suites.values()):
                 with self.subTest(missing=name), self.assertRaisesRegex(RuntimeError, name):
-                    outputs["value"] = ((1 << len(suites)) - 1) ^ (1 << i)
+                    outputs["value"] = i + 1
                     evaluate()
-            outputs["value"] = (1 << len(suites)) - 1
+            for invalid in (-1, len(suites) + 1):
+                outputs["value"] = invalid
+                with self.assertRaisesRegex(RuntimeError, "Invalid native probe result"):
+                    evaluate()
+            outputs["value"] = 0
             outputs["diagnostics"] = ["fixture failed to resolve"]
             with self.assertRaisesRegex(RuntimeError, "incomplete"):
                 evaluate()
@@ -249,6 +269,19 @@ class PublicationTransaction(unittest.TestCase):
                 self.assertEqual(self.last_rendered, [])
                 self.assert_prior_publication_unchanged()
 
+    def test_incomplete_misowned_or_duplicate_kind_refuses_before_rendering(self):
+        approval = self.operations['sample-approval']
+        for change in (None, {'owner': 'HL-OP-ISSUER'}, {'kind': 'fixture.issue'}):
+            with self.subTest(change=change), patch.dict(self.operations):
+                if change is None:
+                    del self.operations['sample-approval']
+                else:
+                    self.operations['sample-approval'] = {**approval, **change}
+                with self.assertRaisesRegex(RuntimeError, 'Sensitive operation selection'):
+                    self.publish()
+                self.assertEqual(self.last_rendered, [])
+                self.assert_prior_publication_unchanged()
+
     def test_unchanged_inputs_publish_matching_manifest_and_captured_bundle(self):
         original = self.render_source.read_bytes()
         invocation = self.publish()
@@ -262,6 +295,7 @@ class PublicationTransaction(unittest.TestCase):
         relative = self.render_source.relative_to(self.root).as_posix()
         self.assertEqual(manifest['sources'][relative], hashlib.sha256(original).hexdigest())
         self.assertEqual(manifest['configurationAssessment']['status'], 'passed')
+        self.assertEqual(manifest['sensitiveOperations'], self.operations)
         self.assertEqual(manifest['containmentAssessment']['status'], 'passed')
         self.assertEqual(manifest['proxmoxHaAssessment']['status'], 'passed')
         self.assertEqual(manifest['controlAuditReceiptAssessment']['status'], 'passed')

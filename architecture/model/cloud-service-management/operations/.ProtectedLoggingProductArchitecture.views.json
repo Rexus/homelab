@@ -1,0 +1,432 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "protected-logging-sensitive",
+      "title": "Protected logging | Security-sensitive operations",
+      "owner": ".",
+      "subject": "HL-RC-AUTHORITY",
+      "presentation": true,
+      "width": 1380,
+      "height": 875,
+      "compartments": {
+        "documentation": "hide",
+        "attributes": "hide",
+        "ports": "hide"
+      },
+      "nodes": [
+        {
+          "element": "HL-OP-ACCESS",
+          "x": 40,
+          "y": 60,
+          "width": 743,
+          "height": 549
+        },
+        {
+          "element": "HL-OP-ENROLL",
+          "x": 68,
+          "y": 128,
+          "width": 332,
+          "height": 76,
+          "parent": "HL-OP-ACCESS"
+        },
+        {
+          "element": "HL-OP-SSH",
+          "x": 422,
+          "y": 128,
+          "width": 332,
+          "height": 76,
+          "parent": "HL-OP-ACCESS"
+        },
+        {
+          "element": "HL-OP-DEVICE",
+          "x": 68,
+          "y": 222,
+          "width": 332,
+          "height": 76,
+          "parent": "HL-OP-ACCESS"
+        },
+        {
+          "element": "HL-OP-SWITCH",
+          "x": 422,
+          "y": 222,
+          "width": 332,
+          "height": 76,
+          "parent": "HL-OP-ACCESS"
+        },
+        {
+          "element": "HL-OP-ROOT",
+          "x": 68,
+          "y": 316,
+          "width": 332,
+          "height": 76,
+          "parent": "HL-OP-ACCESS"
+        },
+        {
+          "element": "HL-OP-RETIRE",
+          "x": 422,
+          "y": 316,
+          "width": 332,
+          "height": 76,
+          "parent": "HL-OP-ACCESS"
+        },
+        {
+          "element": "HL-OP-REALM",
+          "x": 68,
+          "y": 410,
+          "width": 332,
+          "height": 76,
+          "parent": "HL-OP-ACCESS"
+        },
+        {
+          "element": "HL-OP-PAM",
+          "x": 422,
+          "y": 410,
+          "width": 332,
+          "height": 76,
+          "parent": "HL-OP-ACCESS"
+        },
+        {
+          "element": "HL-OP-END",
+          "x": 68,
+          "y": 504,
+          "width": 332,
+          "height": 76,
+          "parent": "HL-OP-ACCESS"
+        },
+        {
+          "element": "HL-OP-PERMIT",
+          "x": 422,
+          "y": 504,
+          "width": 332,
+          "height": 76,
+          "parent": "HL-OP-ACCESS"
+        },
+        {
+          "element": "HL-OP-ISSUER",
+          "x": 40,
+          "y": 656,
+          "width": 743,
+          "height": 179
+        },
+        {
+          "element": "HL-OP-ISSUE",
+          "x": 68,
+          "y": 729,
+          "width": 332,
+          "height": 76,
+          "parent": "HL-OP-ISSUER"
+        },
+        {
+          "element": "HL-OP-REVOKE",
+          "x": 422,
+          "y": 729,
+          "width": 332,
+          "height": 76,
+          "parent": "HL-OP-ISSUER"
+        },
+        {
+          "element": "HL-RC-AUTHORITY",
+          "x": 1035,
+          "y": 257,
+          "width": 312,
+          "height": 495
+        },
+        {
+          "element": "HL-RC-NODE-1",
+          "x": 1063,
+          "y": 334,
+          "width": 257,
+          "height": 104,
+          "parent": "HL-RC-AUTHORITY"
+        },
+        {
+          "element": "HL-RC-NODE-2",
+          "x": 1063,
+          "y": 468,
+          "width": 257,
+          "height": 104,
+          "parent": "HL-RC-AUTHORITY"
+        },
+        {
+          "element": "HL-RC-NODE-3",
+          "x": 1063,
+          "y": 602,
+          "width": 257,
+          "height": 104,
+          "parent": "HL-RC-AUTHORITY"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-OP-ACCESS-AUTHORITY",
+          "from": "HL-OP-ACCESS",
+          "to": "HL-RC-AUTHORITY",
+          "points": [
+            [
+              783,
+              360
+            ],
+            [
+              1035,
+              360
+            ]
+          ],
+          "label": [
+            906,
+            333
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-OP-ISSUER-AUTHORITY",
+          "from": "HL-OP-ISSUER",
+          "to": "HL-RC-AUTHORITY",
+          "points": [
+            [
+              783,
+              745
+            ],
+            [
+              910,
+              745
+            ],
+            [
+              910,
+              645
+            ],
+            [
+              1035,
+              645
+            ]
+          ],
+          "label": [
+            919,
+            619
+          ],
+          "routeMoved": true,
+          "labelMoved": true
+        }
+      ]
+    },
+    {
+      "id": "protected-logging-solution",
+      "title": "Protected logging | Collection and custody",
+      "owner": ".",
+      "subject": "HL-PL-SOLUTION",
+      "presentation": true,
+      "width": 1750,
+      "height": 840,
+      "compartments": {"documentation": "hide", "attributes": "hide", "ports": "hide"},
+      "nodes": [
+        {"element": "HL-PL-EARLY", "x": 52, "y": 80, "width": 265, "height": 80},
+        {"element": "HL-PL-JOURNAL", "x": 484, "y": 80, "width": 250, "height": 80},
+        {"element": "HL-PL-AUDIT-STREAM", "x": 290, "y": 188, "width": 220, "height": 70},
+        {"element": "HL-PL-READER", "x": 922, "y": 80, "width": 295, "height": 80},
+        {"element": "HL-PL-ISSUER", "x": 52, "y": 302, "width": 265, "height": 80},
+        {"element": "HL-PL-RECEIVER", "x": 484, "y": 302, "width": 250, "height": 80},
+        {"element": "HL-PL-DISK", "x": 922, "y": 302, "width": 295, "height": 80},
+        {"element": "HL-PL-ARCHIVE", "x": 1385, "y": 302, "width": 300, "height": 80},
+        {"element": "HL-PL-RECOVERY", "x": 1385, "y": 80, "width": 300, "height": 80},
+        {"element": "HL-PL-SOURCE", "x": 52, "y": 529, "width": 265, "height": 80},
+        {"element": "HL-PL-ALIAS", "x": 484, "y": 529, "width": 250, "height": 80},
+        {"element": "HL-PL-GUEST", "x": 922, "y": 529, "width": 295, "height": 80},
+        {"element": "HL-PL-NETWORK", "x": 922, "y": 712, "width": 295, "height": 80},
+        {"element": "HL-PL-HOSTING", "x": 1385, "y": 529, "width": 300, "height": 80}
+      ],
+      "edges": [
+        {"element": "HL-PL-CERTS", "from": "HL-PL-SOURCE", "to": "HL-PL-ISSUER", "points": [[182,529],[182,382]], "label": [258,458], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-PL-TLS", "from": "HL-PL-SOURCE", "to": "HL-PL-RECEIVER", "points": [[317,563],[398,563],[398,452],[554,452],[554,382]], "label": [479,433], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-PL-TARGET", "from": "HL-PL-SOURCE", "to": "HL-PL-ALIAS", "points": [[317,589],[484,589]], "label": [400,610], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-PL-RESOLVE", "from": "HL-PL-ALIAS", "to": "HL-PL-GUEST", "points": [[734,569],[922,569]], "label": [828,549], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-PL-SERVER-CERT", "from": "HL-PL-RECEIVER", "to": "HL-PL-ISSUER", "points": [[484,342],[317,342]], "label": [400,322], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-PL-RETAIN", "from": "HL-PL-RECEIVER", "to": "HL-PL-DISK", "points": [[734,342],[922,342]], "label": [828,322], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-PL-ON-VM", "from": "HL-PL-RECEIVER", "to": "HL-PL-GUEST", "points": [[668,382],[668,452],[1070,452],[1070,529]], "label": [828,433], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-PL-SDN", "from": "HL-PL-GUEST", "to": "HL-PL-NETWORK", "points": [[1070,609],[1070,712]], "label": [1131,663], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-PL-EXECUTION", "from": "HL-PL-GUEST", "to": "HL-PL-HOSTING", "points": [[1217,569],[1385,569]], "label": [1300,549], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-PL-COPY", "from": "HL-PL-ARCHIVE", "to": "HL-PL-DISK", "points": [[1385,342],[1217,342]], "label": [1301,322], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-PL-READ", "from": "HL-PL-READER", "to": "HL-PL-DISK", "points": [[1070,160],[1070,302]], "label": [1135,233], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-PL-AUDIT", "from": "HL-PL-ISSUER", "to": "HL-PL-EARLY", "points": [[182,302],[182,160]], "label": [117,233], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-PL-APP-INPUT", "from": "HL-PL-AUDIT-STREAM", "to": "HL-PL-ISSUER", "points": [[290,225],[246,225],[246,302]], "label": [298,284], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-PL-APP-FORWARD", "from": "HL-PL-AUDIT-STREAM", "to": "HL-PL-RECEIVER", "points": [[510,225],[553,225],[553,302]], "label": [488,284], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-PL-ORIGIN", "from": "HL-PL-JOURNAL", "to": "HL-PL-EARLY", "points": [[484,120],[317,120]], "label": [400,101], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-PL-FORWARD", "from": "HL-PL-JOURNAL", "to": "HL-PL-RECEIVER", "points": [[610,160],[610,302]], "label": [676,233], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-PL-PULL", "from": "HL-PL-RECOVERY", "to": "HL-PL-ARCHIVE", "points": [[1535,160],[1535,302]], "label": [1607,233], "routeMoved": true, "labelMoved": true}
+      ]
+    },
+    {
+      "id": "protected-logging-producer",
+      "title": "Protected logging | Issuer journal and audit streams",
+      "owner": ".",
+      "subject": "HL-PL-PATH",
+      "presentation": true,
+      "width": 1740,
+      "height": 720,
+      "compartments": {
+        "documentation": "hide",
+        "attributes": "hide"
+      },
+      "nodes": [
+        {
+          "element": "HL-ISSUER-PRODUCT-VM",
+          "x": 35,
+          "y": 60,
+          "width": 880,
+          "height": 616
+        },
+        {
+          "element": "HL-ISSUER-PRODUCT-OS",
+          "x": 68,
+          "y": 137,
+          "width": 816,
+          "height": 514,
+          "parent": "HL-ISSUER-PRODUCT-VM"
+        },
+        {
+          "element": "HL-ISSUER-PRODUCT-JOURNAL",
+          "x": 126,
+          "y": 213,
+          "width": 254,
+          "height": 128,
+          "parent": "HL-ISSUER-PRODUCT-OS"
+        },
+        {
+          "element": "HL-ISSUER-PRODUCT-OPENXPKI",
+          "x": 97,
+          "y": 361,
+          "width": 308,
+          "height": 261,
+          "parent": "HL-ISSUER-PRODUCT-OS"
+        },
+        {
+          "element": "HL-ISSUER-PRODUCT-AUDIT",
+          "x": 126,
+          "y": 490,
+          "width": 254,
+          "height": 112,
+          "parent": "HL-ISSUER-PRODUCT-OPENXPKI"
+        },
+        {
+          "element": "HL-ISSUER-PRODUCT-SENDER",
+          "x": 543,
+          "y": 209,
+          "width": 309,
+          "height": 413,
+          "parent": "HL-ISSUER-PRODUCT-OS"
+        },
+        {
+          "element": "HL-ISSUER-PRODUCT-OS-STREAM",
+          "x": 574,
+          "y": 270,
+          "width": 250,
+          "height": 128,
+          "parent": "HL-ISSUER-PRODUCT-SENDER"
+        },
+        {
+          "element": "HL-ISSUER-PRODUCT-AUDIT-STREAM",
+          "x": 574,
+          "y": 481,
+          "width": 250,
+          "height": 120,
+          "parent": "HL-ISSUER-PRODUCT-SENDER"
+        },
+        {
+          "element": "HL-OPS-LOG-VM",
+          "x": 1094,
+          "y": 60,
+          "width": 587,
+          "height": 616
+        },
+        {
+          "element": "HL-OPS-LOG-OS",
+          "x": 1123,
+          "y": 137,
+          "width": 526,
+          "height": 287,
+          "parent": "HL-OPS-LOG-VM"
+        },
+        {
+          "element": "HL-OPS-LOG-SYSLOG-NG",
+          "x": 1205,
+          "y": 235,
+          "width": 411,
+          "height": 149,
+          "parent": "HL-OPS-LOG-OS"
+        },
+        {
+          "element": "HL-OPS-LOG-RECORDS-DISK",
+          "x": 1205,
+          "y": 477,
+          "width": 411,
+          "height": 125,
+          "parent": "HL-OPS-LOG-VM"
+        }
+      ],
+      "edges": [
+        {
+          "element": "HL-PL-READ-JOURNAL",
+          "from": "HL-ISSUER-PRODUCT-OS-STREAM",
+          "to": "HL-ISSUER-PRODUCT-JOURNAL",
+          "points": [
+            [574, 319],
+            [380, 319]
+          ],
+          "label": [474, 292],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PL-READ-AUDIT",
+          "from": "HL-ISSUER-PRODUCT-AUDIT-STREAM",
+          "to": "HL-ISSUER-PRODUCT-AUDIT",
+          "points": [
+            [574, 525],
+            [380, 525]
+          ],
+          "label": [474, 501],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PL-OS-TLS",
+          "from": "HL-ISSUER-PRODUCT-OS-STREAM",
+          "to": "HL-OPS-LOG-SYSLOG-NG",
+          "points": [
+            [824, 294],
+            [1205, 294]
+          ],
+          "label": [1007, 271],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PL-AUDIT-TLS",
+          "from": "HL-ISSUER-PRODUCT-AUDIT-STREAM",
+          "to": "HL-OPS-LOG-SYSLOG-NG",
+          "points": [
+            [824, 521],
+            [972, 521],
+            [972, 357],
+            [1205, 357]
+          ],
+          "label": [1040, 380],
+          "routeMoved": true,
+          "labelMoved": true
+        },
+        {
+          "element": "HL-PL-ACCEPT",
+          "from": "HL-OPS-LOG-SYSLOG-NG",
+          "to": "HL-OPS-LOG-RECORDS-DISK",
+          "points": [
+            [1410, 384],
+            [1410, 477]
+          ],
+          "label": [1496, 452],
+          "routeMoved": true,
+          "labelMoved": true
+        }
+      ]
+    }
+  ]
+}

@@ -53,6 +53,12 @@
     name: age
     state: present
 
+- name: Require an active receipt socket before scheduling a backup pause and restart
+  ansible.builtin.command:
+    argv: [systemctl, is-active, --quiet, issuer-receipt.socket]
+  changed_when: false
+  when: openxpki_audit is defined
+
 - name: Inspect the intended encrypted backup path
   ansible.builtin.stat:
     path: "{{ openxpki_backup_directory }}/{{ openxpki_backup_id }}.tar.gz.age"
@@ -85,6 +91,12 @@
         state: stopped
       loop: [openxpki-crl.timer, apache2, openxpki-clientd, openxpki-serverd]
 
+    - name: Quiesce receipt workers before the database snapshot
+      ansible.builtin.systemd_service:
+        name: issuer-receipt.socket
+        state: stopped
+      when: openxpki_audit is defined
+
     - name: Copy the complete application custody and configuration set
       ansible.builtin.copy:
         src: "{{ openxpki_data_mount }}/{{ item }}"
@@ -114,6 +126,8 @@
               'realm': openxpki_realm,
               'signer_backend': openxpki_recovery_backend,
               'pkcs11_key_uri': openxpki_recovery_signer.key if openxpki_recovery_backend == 'pkcs11' else ''}
+              | combine({'receipt_policy_sha256': openxpki_binding.receipt_policy_sha256}
+                        if openxpki_audit is defined else {})
               | to_nice_json }}
         dest: "{{ openxpki_backup_workspace.path }}/recovery.json"
         owner: root
@@ -145,6 +159,12 @@
       loop:
         - "{{ openxpki_backup_workspace.path }}"
         - "{{ openxpki_backup_workspace.path }}.tar.gz"
+
+    - name: Restore receipt processing before resuming the issuer
+      ansible.builtin.systemd_service:
+        name: issuer-receipt.socket
+        state: started
+      when: openxpki_audit is defined
 
     - name: Resume the unchanged issuer after the backup attempt
       ansible.builtin.systemd_service:

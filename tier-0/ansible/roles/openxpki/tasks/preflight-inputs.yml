@@ -29,6 +29,26 @@
       configuration archive, dedicated guest storage and restricted networks. Check mode is
       not an installation preview; inspect the inputs and use a disposable host first.
 
+- name: Require matching receipt policy and bundle selection
+  ansible.builtin.assert:
+    that:
+      - openxpki_bundle_audit_required is undefined or openxpki_bundle_audit_required is boolean
+      - openxpki_bundle_audit_required is undefined or openxpki_bundle_audit_required == (openxpki_audit is defined)
+
+- name: Require a complete independent receipt policy on the qualified native release
+  ansible.builtin.assert:
+    that:
+      - openxpki_package_versions['libopenxpki-perl'] is match('^3[.]34[.]0(-[0-9A-Za-z.+~]+)?$')
+      - openxpki_audit is mapping
+      - openxpki_audit.keys() | list == ['profile']
+      - openxpki_audit.profile is mapping
+      - openxpki_audit.profile.classification == 'audit-required'
+      - >-
+        openxpki_audit.profile.keys() | difference(['witnessWaitSeconds']) | sort ==
+        ['authorityCAsha256', 'classification', 'endpoints', 'producer', 'qualificationKeySHA256', 'scope', 'stateStore']
+  when: openxpki_audit is defined
+  no_log: true
+
 - name: Reject package wildcards and unsafe Apache network arguments
   ansible.builtin.assert:
     that:
@@ -65,6 +85,55 @@
     that:
       - openxpki_configuration_stat.stat.isreg | default(false)
       - openxpki_configuration_stat.stat.checksum | default('') == openxpki_configuration_sha256
+
+# Unmodified v5 schemas from the bundle's pinned configuration revision.
+- name: Select the receipt marker and native schemas for both archive and installed checks
+  ansible.builtin.set_fact:
+    openxpki_receipt_marker_hash: "{{ marker | hash('sha256') }}"
+    openxpki_receipt_schemas:
+      schemas/backend.sql: 80dc4b2fe959c4d02718b06151735d1b6b4d9587e85b2b1ecfc7f58337a41300
+      schemas/frontend.sql: 8bbb95e35100960238594cbfed654d6d84c7df590e6b32951402a4af578749ef
+  vars:
+    marker: "v1\n"
+
+# Inspect private tar members without extracting configuration or credentials.
+- name: Check receipt selection in the reviewed archive before pinning the deployment
+  ansible.builtin.command:
+    argv:
+      - "{{ ansible_playbook_python }}"
+      - -I
+      - -c
+      - |
+        import hashlib, json, pathlib, sys, tarfile
+        path, digest, pins, marker = sys.argv[1:]
+        expected = json.loads(pins)
+        seen = {}
+        with open(path, "rb") as source:
+            if hashlib.file_digest(source, "sha256").hexdigest() != digest:
+                sys.exit("Configuration changed after review")
+            source.seek(0)
+            with tarfile.open(fileobj=source, mode="r:gz") as archive:
+                for member in archive:
+                    name = pathlib.PurePosixPath(member.name)
+                    if name.is_absolute() or ".." in name.parts or (str(name) == "schemas" and not member.isdir()):
+                        sys.exit("Invalid configuration archive path")
+                    key = str(name)
+                    if key not in expected and key != "receipt-required":
+                        continue
+                    if key in seen or not member.isfile() or not member.size:
+                        sys.exit("Missing, linked or duplicate receipt marker or schema")
+                    seen[key] = hashlib.file_digest(archive.extractfile(member), "sha256").hexdigest()
+        if seen.pop("receipt-required", "absent") != marker:
+            sys.exit("Bundle receipt marker disagrees with issuer policy")
+        if seen.keys() != expected.keys() or (marker != "absent" and seen != expected):
+            sys.exit("Incomplete bundle or incompatible receipt schema")
+      - "{{ openxpki_configuration_src }}"
+      - "{{ openxpki_configuration_sha256 }}"
+      - "{{ openxpki_receipt_schemas | to_json }}"
+      - "{{ openxpki_receipt_marker_hash if openxpki_audit is defined else 'absent' }}"
+  delegate_to: localhost
+  become: false
+  changed_when: false
 
 - name: Check any visible immutable binding before storage changes
   ansible.builtin.import_tasks: binding.yml

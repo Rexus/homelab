@@ -3,15 +3,15 @@
 Deploy an authenticated network receiver, collect selected Linux logs and protect retained records.
 Complete the actions below; the normal path requires no guest SSH session or manual certificate handoff.
 
+[![Enrolled producers, issuer records and the log-1 collection and custody paths](../../../architecture/generated/trust-and-evidence/ProtectedLoggingSolution.svg)](../../../architecture/generated/trust-and-evidence/ProtectedLoggingSolution.svg)
+
+**Design view:** *Enrolled producers reach syslog-ng through the single-target logs name.
+The shared platform hosts log-1, which retains originals on a separate disk. The issuer
+keeps its early evidence while the journal and application audit streams are qualified separately.*
+In SkyView, open [ProtectedLoggingProductArchitecture.sysml](../../../architecture/model/cloud-service-management/operations/ProtectedLoggingProductArchitecture.sysml)
+and select **Protected logging | Collection and custody**.
+
 <a id="figure-1-nas-retention-and-independent-recovery"></a>
-
-[![Originals on log-1, completed checkpoints on the NAS and an independent restic recovery copy](../../../architecture/generated/trust-and-evidence/ProtectedLoggingCheckpointRecovery.svg)](../../../architecture/generated/trust-and-evidence/ProtectedLoggingCheckpointRecovery.svg)
-
-**Design view:** *Log-1 retains the original records. Completed checkpoints travel asynchronously to the
-qualified NAS. The independent recovery host pulls verified checkpoints read-only and writes its
-encrypted restic copy. The separate Control receipt governs audit-required write success.*
-In SkyView, open [IndependentOperationsProductArchitecture.sysml](../../../architecture/model/cloud-service-management/operations/IndependentOperationsProductArchitecture.sysml)
-and select **Protected logging | Original custody and checkpoint recovery**.
 
 ![Protected logging retention and independent recovery](../../reference/diagrams/protected-logging.svg)
 
@@ -31,6 +31,8 @@ The [model view of evidence, telemetry and recovery](../../../architecture/gener
 locates protected originals, approved query copies and recovery. The [independent audit receipt design](../../../architecture/generated/trust-and-evidence/HomelabProtectedEvidenceReceipt.svg)
 defines the additional acknowledgment boundary for audit-required Control writes. Stage 3 here uses asynchronous
 NAS checkpoints with an exposed tail and supplies no independent durable operation receipt.
+For operations requiring a receipt, review the [separate Tier 0 authority](../../engineering/audit-receipts.md#select-the-authority)
+before admitting the writer. This stage leaves that authority unprovisioned.
 
 **Working repository:** `<prefix>-tier-0` on the bootstrap/controller.
 **Before starting:** completed [foundation](../foundation/README.md), accepted
@@ -187,26 +189,41 @@ and select **Protected logging | Receiver guest realization**.
 
 ## Step 3: Select producers
 
-Edit **Tier 0 `ansible/group_vars/logging_producers.yml`**. The receiver URL is common;
-each selected host gets its own security journal stream and certificate:
+[![Two separately enrolled streams from ca-1 to the protected originals on log-1](../../../architecture/generated/trust-and-evidence/ProtectedLoggingProducer.svg)](../../../architecture/generated/trust-and-evidence/ProtectedLoggingProducer.svg)
+
+**Design view:** *Dashed arrows point to what each part needs. On ca-1 the guest
+owns the journal and forwarder. OpenXPKI owns the audit file. The two senders
+use separate certificates and queue state. On log-1 the
+receiver checks each source before writing its original to the dedicated disk.*
+In SkyView, open [ProtectedLoggingProductArchitecture.sysml](../../../architecture/model/cloud-service-management/operations/ProtectedLoggingProductArchitecture.sysml)
+and select **Protected logging | Issuer journal and audit streams**.
+
+Edit **Tier 0 `ansible/group_vars/logging_producers.yml`**. The starter selects only
+`log-1` for its own journal, `log-1-os`. To add the issuer shown above, first
+[identify its installed audit appender](procedures/sources.md#1-prepare-tier-owned-streams).
+Fill the empty list below with that absolute path before running Step 4.
 
 ```yaml
 log_forwarder_peer: "logs.{{ platform_internal_domain | default(platform_domain) }}"
 log_forwarder_target: "{{ log_forwarder_peer }}"
 logging_producer_hosts:
   log-1: {setup: syslog}
-  ca-1: {setup: foundation}
-  pve01: {}
+  ca-1:
+    setup: foundation
+    streams:
+      - {name: ca-1-os, kind: security, input: journal}
+      - name: ca-1-audit
+        kind: security
+        input: files
+        files: []  # Required here. Copy the path from the installed OpenXPKI log.conf.
 ```
 
 Each key must already exist in `ansible/inventory/hosts.yml`. `setup` reuses the existing
 `platform_host_ips` map in that setup's group-vars file; `{}` keeps the inventory connection.
 Remove hosts that are not ready. No duplicate IP, login or per-host YAML file is needed.
-An explicit `streams` list adds [file/application streams](procedures/sources.md).
-
-The catalog above selects OS journals. Add the actual CA audit files through that source guide after
-checking the installed OpenXPKI `log.conf`; retain both its OS and CA audit streams in the explicit list.
-Selecting `ca-1: {setup: foundation}` alone supplies its journal stream.
+An explicit `streams` list **replaces** the default. Keep both entries for the issuer.
+For another journal-only host, a single entry such as `pve01: {}` selects `pve01-os`.
+Use the [source guide](procedures/sources.md) before changing an enrolled identity.
 
 **External heartbeat monitoring is optional.** A separate monitoring service supplies a unique HTTPS
 check-in URL for each host and alerts when check-ins stop. Add its `watchdog_url` only when that
@@ -379,8 +396,9 @@ External heartbeat coverage is reported separately. A port-open check alone is n
 
 For the infrastructure issuer path, follow one [selected source](procedures/sources.md)
 through the [enrollment and handoff](../../../architecture/model/platform-services/trust/HomelabCertificateEnrollment.sysml).
-The optional `ca-1-os` example sends the issuer host's OS journal to `log-1`.
-OpenXPKI application audit files require their own selected streams.
+Repeat the check for each selected stream. For `ca-1-os`, trace a journal event.
+For `ca-1-audit`, match an authorized OpenXPKI event in the actual appender file to
+its receiver original. An OS audit event or a successful TLS probe leaves file capture open.
 
 1. Reconcile the [early local records](../stage-02-trust/README.md#first-issuer-evidence)
    with the first retained event. Record where earlier records remain accessible and
@@ -398,6 +416,20 @@ OpenXPKI application audit files require their own selected streams.
 
 Retain the workflow and marker manifest for the [offline comparison](../../engineering/operations-evidence.md#logging).
 Complete the restore comparison when the protected copy is available.
+
+For `HL-VC-PL-PRODUCER`, keep a result per stream. Use the
+[interruption and recovery check](../../engineering/operations-evidence.md#producer-interruption-and-recovery)
+with evidence from a separately authorized exercise. Keep the two-stream verdict open
+if either stream is missing, duplicated or still has an unexplained gap.
+
+For `HL-VC-PL-HANDOFF`, compare each retained source range from first issuer use
+through the first matching protected event. Identify the event from the receiver's
+original and check clock agreement, source positions and gaps. The
+[issuer handoff check](../../engineering/operations-evidence.md#issuer-handoff)
+keeps that evidence separate from a later test marker. If either range is missing,
+unreadable or incomplete, preserve the sources and record the uncovered interval.
+The [custody case](../../../architecture/model/cloud-service-management/operations/ProtectedLoggingVerificationCases.sysml)
+requires a verified copy, an accepted protection boundary and separate release approval.
 
 **Keep pending outcomes separate.** A request awaiting approval has no authorized
 issuance yet. A committed issuance awaiting a required receipt must be reconciled
@@ -421,6 +453,14 @@ Keep `logs` pointing to the commissioned receiver until the routing integration 
 <a id="step-15-protect-retained-records"></a>
 
 ## Step 7: Protect retained records
+
+[![Originals on log-1, completed checkpoints on the NAS and an independent restic recovery copy](../../../architecture/generated/trust-and-evidence/ProtectedLoggingCheckpointRecovery.svg)](../../../architecture/generated/trust-and-evidence/ProtectedLoggingCheckpointRecovery.svg)
+
+**Design view:** *Log-1 retains the original records. Completed checkpoints travel asynchronously to the
+qualified NAS. The independent recovery host pulls verified checkpoints read-only and writes its
+encrypted restic copy. The separate Control receipt governs audit-required write success.*
+In SkyView, open [IndependentOperationsProductArchitecture.sysml](../../../architecture/model/cloud-service-management/operations/IndependentOperationsProductArchitecture.sysml)
+and select **Protected logging | Original custody and checkpoint recovery**.
 
 Select the custody boundary in [Figure 1](#figure-1-nas-retention-and-independent-recovery).
 

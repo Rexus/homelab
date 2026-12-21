@@ -29,6 +29,17 @@
       secret_digest: "{{ [openxpki_database_password, openxpki_session_password, openxpki_session_secret] | to_json | hash('sha256') }}"
   no_log: true
 
+- name: Bind receipt selection and the exact client policy without changing legacy bindings
+  ansible.builtin.set_fact:
+    openxpki_binding: "{{ openxpki_binding | combine({'receipt_policy_sha256': policy_json | hash('sha256')}) }}"
+    openxpki_receipt_policy: "{{ policy_json }}"
+  vars:
+    policy_json: >-
+      {{ {'realm': openxpki_realm, 'profile': openxpki_audit.profile}
+         | to_json(sort_keys=true, separators=[',', ':']) }}
+  when: openxpki_audit is defined
+  no_log: true
+
 - name: Refuse implicit configuration, schema or credential replacement
   ansible.builtin.assert:
     that:

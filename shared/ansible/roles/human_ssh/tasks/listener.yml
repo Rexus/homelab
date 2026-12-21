@@ -1,0 +1,24 @@
+---
+- name: Keep the listener configuration and its principal bindings private
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0700'
+  loop:
+    - "{{ human_ssh_review.path }}/{{ ssh_listener.name }}"
+    - "{{ human_ssh_review.path }}/{{ ssh_listener.name }}/principals"
+
+- name: Render the dedicated human listener configuration
+  ansible.builtin.template:
+    src: sshd_config.j2
+    dest: "{{ human_ssh_review.path }}/{{ ssh_listener.name }}/sshd_config"
+    mode: '0600'
+
+- name: Bind each approved account to its audience, role and destination
+  ansible.builtin.copy:
+    content: "{{ item.uid }}@{{ human_ssh.audience }}:{{ 'jump' if ssh_is_jump else 'target' }}:{{ ssh_listener.name }}\n"
+    dest: "{{ human_ssh_review.path }}/{{ ssh_listener.name }}/principals/{{ item.uid }}"
+    mode: '0600'
+  loop: "{{ ssh_grants }}"
+  loop_control:
+    label: "{{ item.uid }}"

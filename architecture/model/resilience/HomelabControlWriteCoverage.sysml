@@ -175,6 +175,7 @@ package <'HL-CONTROL-WRITE-COVERAGE-PACKAGE'> HomelabControlWriteCoverage {
             identity custody. A backed-up issuer or mirrored CRL cannot establish this result. */
     }
     item <'HL-WRITES-EVIDENCE'> 'Protected evidence originals' : DatasetWriteCoverage {
+        ref part :>> proposedProduct = ProtectedLoggingProductArchitecture::'Independent receipt authority';
         ref part :>> owner = HomelabLogicalArchitecture::context.homelab.'Operations and recovery'.'Protected logging';
         ref part <'HL-WRITES-EVIDENCE-RECEIVER'> 'log-1 syslog-ng receiver' : SyslogNgReceiver
             subsets DatasetWriteCoverage::referenceWriteRuntime =

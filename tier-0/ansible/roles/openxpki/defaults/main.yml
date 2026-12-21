@@ -26,6 +26,9 @@ openxpki_session_secret: "{{ lookup('ansible.builtin.env', 'OPENXPKI_SESSION_SEC
 openxpki_initialize_database: false
 openxpki_activate_runtime: false
 openxpki_realm: infrastructure
+# Leave openxpki_audit undefined for legacy installations. A fresh audit-required
+# registry pins openxpki_audit.profile and this realm before the signing ceremony.
+# Explicit activation binds the installed public generation in the issuer database.
 openxpki_portal_fqdn: "{{ platform_fqdn }}"
 # Existing deployments retain the portal name until a separate publication alias is selected.
 openxpki_publication_fqdn: "{{ openxpki_portal_fqdn }}"

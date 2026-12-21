@@ -1,0 +1,47 @@
+---
+- name: Read the target again immediately before the decision
+  ansible.builtin.uri:
+    url: "{{ _pw_client_url }}"
+  register: _pw_current
+
+- name: Refuse a concurrent change or withdrawal of an unrelated active client
+  ansible.builtin.assert:
+    that:
+      - _pw_current.json == _pw_client.json
+      - >-
+        keycloak_passwordless_action != 'rollback' or
+        _pw_client.json.authenticationFlowBindingOverrides.get('browser') == _pw_selected[0].id
+
+- name: Bind the approved client or quarantine it while preserving its mandatory flow
+  ansible.builtin.uri:
+    url: "{{ _pw_client_url }}"
+    method: PUT
+    status_code: 204
+    body_format: json
+    body:
+      clientId: "{{ keycloak_passwordless_client }}"
+      enabled: "{{ false if keycloak_passwordless_action == 'rollback' else omit }}"
+      # Keycloak may derive web origins from redirect URIs if this field is omitted.
+      webOrigins: "{{ _pw_client.json.webOrigins }}"
+      authenticationFlowBindingOverrides:
+        browser: "{{ _pw_selected[0].id }}"
+  changed_when: true
+  when: >-
+    (keycloak_passwordless_action == 'activate' and _pw_current.json.authenticationFlowBindingOverrides == {}) or
+    (keycloak_passwordless_action == 'rollback' and _pw_current.json.enabled is true)
+
+- name: Inspect exactly the selected client's effective configuration
+  ansible.builtin.uri:
+    url: "{{ _pw_client_url }}"
+  register: _pw_result
+
+- name: Confirm the binding and verify the other client settings survived
+  vars:
+    bindings:
+      browser: "{{ _pw_selected[0].id }}"
+  ansible.builtin.assert:
+    that:
+      - >-
+        _pw_result.json == _pw_client.json | combine({
+          'enabled': keycloak_passwordless_action != 'rollback',
+          'authenticationFlowBindingOverrides': bindings})

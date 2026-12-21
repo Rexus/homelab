@@ -1,6 +1,7 @@
 package KubernetesDiagnosticRealization {
     private import Parts::Part;
     private import ObservabilityProductArchitecture::MetricSamplesInput;
+    private import ObservabilityProductArchitecture::DiagnosticMetricExporter;
     private import ObservabilityProductArchitecture::MetricSamplesOutput;
     private import ObservabilityProductArchitecture::SelectedSignalsInput;
     private import ObservabilityProductArchitecture::SelectedSignalsOutput;
@@ -67,7 +68,7 @@ package KubernetesDiagnosticRealization {
                 identity and claims use the same parent admission rules. This release
                 adds no duplicate node or Kubernetes-state agent. */
         }
-        ref part <'HL-OBS-KAAS-DIAG-BRIDGE'> 'netdata-metrics'[0..1] : Part =
+        ref part <'HL-OBS-KAAS-DIAG-BRIDGE'> 'netdata-metrics'[0..1] : DiagnosticMetricExporter =
             ObservabilityProductArchitecture::'Observability reader authorization'.'netdata-metrics' {
             port parentSamples : MetricSamplesInput;
             port approvedMetrics : SelectedSignalsOutput;

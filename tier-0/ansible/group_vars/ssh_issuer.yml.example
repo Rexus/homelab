@@ -1,0 +1,18 @@
+---
+# Private controller input. Also supply the same human_ssh and dedicated
+# keycloak_passwordless client selections used for independently verified access.
+ssh_issuer_action: review
+ssh_issuer_home: ""  # Absolute, private directory on the authorized issuer
+ssh_issuer_lifetime_seconds: 300
+ssh_issuer_approval: ""
+ssh_issuer_people: {}
+# Supply exactly one entry per human_ssh grant. Public key only, no PIN or token.
+#   samplea:
+#     subject: REPLACE-WITH-FEDERATED-USER-ID
+#     device: client.example.test
+#     public_key: "ecdsa-sha2-nistp256 REPLACE"
+#     review_id: REPLACE-WITH-APPROVAL-REFERENCE
+#     tpm_verified: false
+#     grant_verified: false
+#     device_until: 0  # Absolute UTC epoch seconds
+#     grant_until: 0

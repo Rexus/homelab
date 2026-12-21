@@ -264,13 +264,13 @@ def select_network(profile, members, variables, declarations):
     return key, zones[key]
 
 
-def check_cache_clone_wiring(terraform, declarations, environment, guests, resource):
+def check_linux_clone_wiring(terraform, declarations, environment, guests, resource):
     """Follow the actual clone ID, distinct from the optional template tag alias."""
     for argument, variable in (("default_vm_template_id", "default_linux_vm_template_id"),
                                ("proxmox_template_catalog", "proxmox_template_catalog"),
                                ("linux_vm_template_catalog", "linux_vm_template_catalog")):
         if environment[argument] != "${var." + variable + "}":
-            raise ValueError("Cache template inputs must reach the guest resolver.")
+            raise ValueError("Linux template inputs must reach the guest resolver.")
     resolver = terraform / "modules/environment_guests"
     catalog = read_hcl(resolver / "template-catalog.tf")
     if (hcl_block(catalog, "locals", "resolved_vm_template_ids") !=
@@ -278,12 +278,12 @@ def check_cache_clone_wiring(terraform, declarations, environment, guests, resou
             "var.default_vm_template_id, 0)}}"
             or hcl_block(catalog, "locals", "template_metadata") !=
             "${merge(var.proxmox_template_catalog, var.linux_vm_template_catalog)}"):
-        raise ValueError("The cache resolver must select the per-VM or default clone source.")
+        raise ValueError("The guest resolver must select the per-VM or default clone source.")
     resolved = hcl_block(read_hcl(resolver / "main.tf"), "locals", "resolved_vm_instances")
     output = hcl_block(read_hcl(resolver / "outputs.tf"), "output", "vm_instances")
     if (output["value"] != "${local.resolved_vm_instances}"
             or "full_clone = optional(bool, true)" not in hcl_block(declarations, "variable", "vm_instances")["type"]):
-        raise ValueError("The cache root must default to full clones and consume the resolved population.")
+        raise ValueError("The deployment root must default to full clones and consume the resolved population.")
     clone, = resource["clone"]
     for field, expression, target in (
         ("template_vm_id", "local.resolved_vm_template_ids[key]", "vm_id"),
@@ -293,7 +293,7 @@ def check_cache_clone_wiring(terraform, declarations, environment, guests, resou
     ):
         if (f", {field} = {expression}," not in resolved
                 or guests[field] != "${each.value." + field + "}" or clone[target] != "${var." + field + "}"):
-            raise ValueError(f"The cache VM must receive its resolved {field} at clone.{target}.")
+            raise ValueError(f"The Linux VM must receive its resolved {field} at clone.{target}.")
 
 
 def cache_clone_inputs(vm, variables, initialized):
@@ -398,7 +398,7 @@ def check(profile="edge", starter=None, network_inputs=None, group_vars=None, in
         raise ValueError(f"Explicit {profile} VM IDs must be distinct integers.")
     declarations = read_hcl(deployment / "variables.tf")
     if profile == "cache":
-        check_cache_clone_wiring(terraform, declarations, environment, guests, resource)
+        check_linux_clone_wiring(terraform, declarations, environment, guests, resource)
         variables.setdefault("default_linux_vm_template_id",
                              hcl_block(declarations, "variable", "default_linux_vm_template_id")["default"])
     key, entry = select_network(profile, members, variables, declarations)

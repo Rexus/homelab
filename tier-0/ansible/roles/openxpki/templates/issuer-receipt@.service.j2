@@ -1,0 +1,34 @@
+[Unit]
+Description=Confirm one OpenXPKI terminal event
+PartOf=issuer-receipt.socket
+Requires=mariadb.service
+After=mariadb.service
+RequiresMountsFor={{ openxpki_data_mount }} /var/lib/mysql
+ConditionPathIsMountPoint={{ openxpki_data_mount }}
+ConditionPathIsMountPoint=/var/lib/mysql
+
+[Service]
+User=issuer-receipt
+Group=issuer-receipt
+StandardInput=socket
+StandardOutput=socket
+StandardError=null
+ExecStart=/usr/bin/python3 -B /usr/libexec/homelab-issuer/issuer_receipt.py serve
+RuntimeMaxSec=300
+TimeoutStopSec=10
+MemoryMax=128M
+TasksMax=8
+UMask=0077
+LimitCORE=0
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictSUIDSGID=yes
+LockPersonality=yes

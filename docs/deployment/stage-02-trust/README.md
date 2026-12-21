@@ -1,31 +1,21 @@
 # Stage 2: Cryptographic trust
 
-Create the **Offline Root CA (ORCA)**, prepare the issuer's **key provider**, then deploy and
-activate **`ca-1`**. Choose one PicoHSM, one YubiHSM or a software HSM for the issuer. Routine
-certificate requests use `ca-1`; reopen the retained ORCA only for root ceremonies.
+Create the **Offline Root CA (ORCA)**, select one **issuer key provider** and deploy **`ca-1`**.
+The online issuer handles routine requests. Clients verify the certificate installed on the
+application using their own trust store and current public objects. ORCA stays offline.
 
 <a id="figure-1-offline-root-and-online-issuer"></a>
 
-![Offline root and online infrastructure issuer](../../reference/diagrams/stage2-trust.svg)
+[![Certificate authority solution with the application, online issuer, shared platform and independent root custody](../../../architecture/generated/trust/CryptographicTrustSolution.svg)](../../../architecture/generated/trust/CryptographicTrustSolution.svg)
 
-**IaC / Ceremony:** *Figure 1: ORCA and the online issuer. `ca-1` uses its selected key provider and
-persistent CA state on the cryptography network. The separate ORCA signs its certificate; the dashed
-upward link carries public signed objects. The provider interface represents the selected software
-token or hardware device, not an additional VM. [Editable figure and rendering](../../reference/diagrams/trust-render.md).*
-
-<details>
-<summary>SkyView design view</summary>
-
-[![Offline root signing, infrastructure and directory issuers, and public-object handoffs](../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg)](../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg)
-
-**Design view:** *Figure: This stage uses the infrastructure issuer and ORCA handoff. The separately owned FreeIPA issuer is added in Stage 5.* [Offline CA model](../../../architecture/model/platform-services/trust/HomelabOfflineCertificateAuthority.sysml).
-In SkyView, open [HomelabOfflineCertificateAuthority.sysml](../../../architecture/model/platform-services/trust/HomelabOfflineCertificateAuthority.sysml)
-and select **Trust | Offline CA ceremony**.
-
-</details>
-
-
-The model-derived [offline CA ceremony](../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg) shows the authorized public-object handoff and independent offline custody boundary.
+**Design view:** *Figure 1. Certificate authority solution.* Follow the application to OpenXPKI for enrollment and the relying party to Apache
+for public certificates and revocation lists. Both services run on the same Tier 0 guest.
+The links to ORCA and the original recovery set describe the ceremony and recovery dependencies.
+Neither requires a live connection to the root.
+On recovery, fence the former writer first. A replacement VM may resume the same
+issuer identity and history under one authorized writer.
+In SkyView, open [CryptographicTrustProductArchitecture.sysml](../../../architecture/model/platform-services/trust/CryptographicTrustProductArchitecture.sysml)
+and select **Cryptographic Trust | Certificate authority solution**.
 
 Tier 0 [foundation inputs](../../../tier-0/terraform/deployments/foundation/terraform.tfvars.example),
 [network inputs](../../../tier-0/terraform/common.tfvars.example) and
@@ -51,9 +41,15 @@ ACME adapter qualification remains separate. See
 
 ### First issuer evidence
 
-Before the first request, record where the issuer journal and application audit records
-will survive a restart and who can recover them. Keep these records through the
-[first producer check](../stage-03-logging/README.md#check-one-producer).
+Before the first request, record the issuer identity, first use time and separate
+starting positions for the OS journal and OpenXPKI application audit files. Identify
+who can recover each stream after restart and where its originals are held. Keep both
+through the [first producer check](../stage-03-logging/README.md#check-one-producer)
+and until their own retention and release conditions are met.
+Keep a restricted workflow reference and disposition for each issue, renewal and
+revocation attempt, including pending and refused requests. After enrollment,
+[reconcile the application stream](../stage-03-logging/procedures/sources.md#trust-and-identity-sources)
+with the protected originals. Record the earliest verified coverage separately.
 Stage 2 must work with its own accepted access, name resolution, time and recovery inputs.
 Later SSO, Vault, centralized search and network log intake may all be unavailable.
 
@@ -109,6 +105,12 @@ never goes onto bootstrap or `ca-1`. The accepted ceremony VM explicitly trusts 
 it has no NIC and keeps root state on independent removable media. `root_ca` stays empty in connected
 inventory. The following choice protects **the issuer's different key**, not ORCA's key.
 
+![Offline root and online infrastructure issuer](../../reference/diagrams/stage2-trust.svg)
+
+**IaC / Ceremony:** *Key custody.* The signing interface can use a software token or a hardware device.
+Keep the issuer's persistent state separate from ORCA. The dashed link carries signed public
+objects on controlled media. See the [editable figure and its sources](../../reference/diagrams/trust-render.md).
+
 **Then choose one issuer-key path:**
 
 | Path | Select before installation | Key preparation later |
@@ -160,6 +162,17 @@ the starter contains example guests and values that need selecting and editing.
 
 Select the approved **Debian 12 amd64** issuer image from the shared template catalogue. This native
 OpenXPKI package path differs from the EL10 directory/other Linux hosts; see its [OS qualification](procedures/issuer.md).
+
+Check the source node, image approval and QEMU guest agent in the applied catalogue. The
+starter's template ID `9103` identifies an example build. Use a full clone with fresh vTPM
+state and the Proxmox agent channel enabled. Count the running `small` guest once in the
+combined host capacity check. The stopped template consumes storage only.
+
+The starter explicitly selects `local` for `scsi0` (30 GiB) and `scsi1` (40 GiB).
+The shared platform example maps that class to `local-zfs`. Check the selected node's
+capacity and any USB mapping together. A spare host cannot access those local disks
+after a node loss. Identify the independent recovery copy and the person responsible
+for restoring this issuer before accepting the placement.
 
 Edit in **`<prefix>-tier-0/`**:
 
@@ -225,10 +238,11 @@ before this first Terraform apply. Software custody leaves them absent.
 
 [![The ca-1 reference issuer with Debian, OpenXPKI, MariaDB and separate boot and data disks](../../../architecture/generated/trust/HomelabIssuerProductArchitecture.svg)](../../../architecture/generated/trust/HomelabIssuerProductArchitecture.svg)
 
-**Design view:** *Figure: The selected `ca-1` reference binds its virtual NIC to the cryptographic
-services network and its boot and issuer data disks to local Proxmox storage. Debian hosts OpenXPKI,
-MariaDB and the separate public-object endpoint. The exact host, datastore and signing provider
-follow the [issuer inputs](procedures/issuer.md). The guest vTPM represents the fresh guest profile.*
+**Design view:** *Guest placement.* Check the VirtIO NIC against the prepared `crypto` VNet and the static
+address against the cryptography subnet. Leave the guest VLAN tag unset. Follow `scsi1`
+through the verified `/srv/openxpki` mount to the MariaDB bind mount at `/var/lib/mysql`.
+The guest agent and the enabled Proxmox channel need separate checks. Confirm the effective
+node and storage against the [issuer inputs](procedures/issuer.md).
 In SkyView, open [HomelabIssuerProductArchitecture.sysml](../../../architecture/model/platform-services/trust/HomelabIssuerProductArchitecture.sysml)
 and select **Trust | Infrastructure issuer placement**.
 
@@ -246,6 +260,14 @@ For a fresh issuer-only setup, the VM to create is `ca-1`; unexpected directory 
 **Expected:** host and dedicated `scsi1` disk allocated. Ansible prepares the filesystem/UUID mount
 at action 5 for SoftHSM, or at action 9 for the other paths; action 9 owns the database bind.
 No guest disk-formatting or mounting step is required.
+
+**Release the guest before configuration.** The Tier 0 operator makes this decision manually.
+Compare the approved request and plan with current Proxmox and guest observations for the same
+VM ID. Check the actual host, full clone source, disk identities, memory and CPU, fresh vTPM,
+agent response, NIC, static address and administrative access. Record the evidence and allow
+configuration only for that guest. If a required observation is missing, stale or disagrees,
+retain the VM and state, correct the discrepancy and repeat the check before Step 5.
+This release permits configuration only. Issuer activation follows the separate ceremony.
 
 ## Step 5: Commission the selected issuer key provider
 
@@ -285,6 +307,7 @@ Edit **the selected private policy file**:
 | `openxpki_bundle_publication_url` | Approved public-object URL, e.g. `http://pki.internal.example.com/download/`; it becomes reachable after runtime installation |
 | `openxpki_bundle_dns_suffixes` | Approved certificate scope, e.g. `[internal.example.com]` with the actual internal suffix |
 | `openxpki_bundle_users` | Separate named requester/approver accounts and independent Argon2id hashes |
+| `openxpki_bundle_audit_required` | Select `true` for [independent issuer receipts](../../reference/openxpki.md#select-independent-issuer-receipts). Confirm a separately bootstrapped receiver and reviewer before committing to this bundle. |
 
 Retain the starter's `infrastructure` realm and `/srv/openxpki` data mount in both policy and runtime
 inputs. A selected different realm/mount must match `openxpki_bundle_realm` / `openxpki_bundle_data_mount`
@@ -416,6 +439,7 @@ Edit **`<prefix>-tier-0/ansible/group_vars/issuer.yml`**:
 | `openxpki_managed_cli` | `true` for either supplied bundle profile; external configurations follow their qualified native contract |
 | `openxpki_initialize_database` | `true` for the first empty database; return to `false` after Step 9 succeeds |
 | `openxpki_activate_runtime` | `false` through the unsigned installation; change at Step 12 |
+| `openxpki_audit.profile` | Required for the audited bundle. Pin the issuer's dedicated profile before initialization. Public CA identities are bound after the ceremony. |
 
 In the protected shell, run from **`<prefix>-tier-0/`**; restore the same values on retries:
 
@@ -499,6 +523,13 @@ do not rerun this initial key-creation operation.
 
 ## Step 11: Sign the approved request offline
 
+[![Offline root signing, infrastructure and directory issuers, and public-object handoffs](../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg)](../../../architecture/generated/trust/HomelabOfflineCertificateAuthority.svg)
+
+**Design view:** *Ceremony handoff.* Follow only the infrastructure request and its public return here.
+The FreeIPA request belongs to a separate authority commissioned in Stage 5.
+In SkyView, open [HomelabOfflineCertificateAuthority.sysml](../../../architecture/model/platform-services/trust/HomelabOfflineCertificateAuthority.sysml)
+and select **Trust | Offline CA ceremony**.
+
 Take the returned public CSR and independently approved subject/key fingerprint to the **same ORCA
 prepared in Step 1**. Follow its [second-visit signing actions](procedures/offline-root.md#sign-a-subordinate):
 verify the original root, sign that request, refresh the CRL and back up the changed root history.
@@ -556,10 +587,20 @@ configuration paths instead of `/srv/openxpki/keys/issuer.pem`; copy the paths f
 [software-HSM](step-1a-software-hsm.md) or [hardware binding](step-1d-single-usb.md#3-bind-the-inactive-issuer-to-its-original-key)
 operation. Software-token files remain part of the separately backed-up data volume.
 Set `hsm_provider_custody_ready: true` in `issuer.yml` for the accepted SoftHSM/hardware path.
+For an audited installation, provision the [independent client material](../../reference/openxpki.md#select-independent-issuer-receipts)
+and verify the receiver and reviewer first. The first activation binds this public
+generation on the empty registry. Stop on a changed identity or missing policy.
 Set `openxpki_activate_runtime: true`, then rerun **action 9's command** once to start that prepared backend.
 Hardware activation also requires its qualified provider and custody inputs. A running backend is not token import.
 
 ## Step 13: Activate the selected token and publish
+
+Before releasing the issuer, compare the public key in the accepted infrastructure
+subordinate with the usable provider key. Compare public keys in the same format.
+A fingerprint of the entire certificate cannot substitute for the key fingerprint.
+Confirm separate offline root custody, independent startup and recoverable
+[first issuer records](#first-issuer-evidence). Withhold release if a check is missing,
+stale or fails. Keep the existing identity and investigate the discrepancy.
 
 As the authorized custodian, perform [file-key token activation](procedures/issuer-token.md) once, or the
 selected [SoftHSM activation](step-1a-software-hsm.md) / [hardware token operation](step-1d-single-usb.md#5-complete-activation-and-acceptance).
@@ -577,6 +618,8 @@ not a second host/runtime installation. Keep the root offline throughout routine
 In SkyView, open [HomelabLogicalArchitecture.sysml](../../../architecture/model/HomelabLogicalArchitecture.sysml)
 and select **Trust | Infrastructure issuer roles and obligations**.
 
+Use the [readiness and recovery checks](../../reference/capabilities/08-cryptography/01-certificate-authority.md#issuer-readiness-and-recovery)
+to record the technical verdict and the owner's operating decision separately.
 Pass the [CA acceptance matrix](../../operations/03-cryptography/certificate-authority.md#acceptance-evidence):
 allowed/denied requests, separate approval, renewal, revocation, publication and an independent restore.
 Hardware paths additionally qualify device/host loss and original-key recovery. Verify portal TLS from an

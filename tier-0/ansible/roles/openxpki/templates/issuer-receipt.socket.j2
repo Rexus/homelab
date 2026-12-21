@@ -1,0 +1,15 @@
+[Unit]
+Description=OpenXPKI independent receipt socket
+
+[Socket]
+ListenStream=/run/homelab-issuer/receipt.sock
+SocketUser=root
+SocketGroup=openxpki
+SocketMode=0660
+DirectoryMode=0755
+Accept=yes
+MaxConnections=16
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

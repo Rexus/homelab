@@ -261,12 +261,12 @@ delegation, use service principals rather than forwarded user passwords, and pre
 scoped or short-lived SSH/API credentials. A compromised host must not acquire a
 reusable identity that grants unrelated service administration.
 
-Hardware-backed OTP/PIV and phishing-resistant FIDO2/WebAuthn are explicit integration
-choices, with different supported protocols. Harden privileged users first and retain
-the separately authorized recovery path; selecting an identity service does not
-configure every application or eliminate bootstrap/recovery passwords.
-See [hardware authentication choices](../../../deployment/stage-06-secrets/step-21b-hardware-authentication.md)
-for supplied integration and acceptance boundaries.
+Follow [passwordless access and host administration](02-passwordless-access.md)
+for the selected YubiKey FIDO2 profile, ordinary sign-in, optional personal administrator
+account and separate command and shell grants. A destination-tier jump carries ordinary
+SSH only. Keep the independent recovery route and withdraw commissioning credentials
+after testing the replacement. The [hardware authentication guide](../../../deployment/stage-06-secrets/step-21b-hardware-authentication.md)
+distinguishes compatibility pilots from this selection.
 
 ## Design constraints
 

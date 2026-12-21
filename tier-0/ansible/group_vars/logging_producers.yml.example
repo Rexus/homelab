@@ -9,11 +9,16 @@ log_forwarder_target: "{{ log_forwarder_peer }}"
 # An explicit streams list replaces that host's default and preserves assigned certificate names.
 logging_producer_hosts:
   log-1: {setup: syslog}
+  # For a new issuer enrollment, inspect /etc/openxpki/log.conf on ca-1. Insert the
+  # approved audit appender path in files before enabling this entry. An empty list
+  # fails preflight. The OS audit log alone cannot establish issuer audit coverage.
+  # If ca-1-audit already covers OS audit, preserve that binding and enroll a new
+  # stream for the issuer audit file. Review any change in coverage separately.
   # ca-1:
   #   setup: foundation
   #   streams:
   #     - {name: ca-1-os, kind: security, input: journal}
-  #     - {name: ca-1-audit, kind: security, input: files, files: [/var/log/audit/audit.log]}
+  #     - {name: ca-1-audit, kind: security, input: files, files: []}
 
 # Local queue/certificate/service checks always run. An optional unique HTTPS heartbeat URL
 # comes from an independent monitoring service configured to alert when this host stops checking in.

@@ -64,6 +64,7 @@
       - openxpki_restore_manifest.realm == openxpki_realm
       - openxpki_restore_manifest.issuer_fingerprint | lower == openxpki_issuer_fingerprint | lower
       - openxpki_restore_binding == openxpki_binding
+      - openxpki_restore_manifest.get('receipt_policy_sha256', '') == openxpki_binding.get('receipt_policy_sha256', '')
       - >-
         openxpki_restore_manifest.signer_backend | default(
           'software' if openxpki_restore_manifest.format == 1 else '') == openxpki_recovery_backend
@@ -95,6 +96,13 @@
     name: "{{ item }}"
     state: stopped
   loop: [openxpki-crl.timer, apache2, openxpki-clientd, openxpki-serverd]
+
+- name: Inhibit receipt processing throughout audited recovery
+  ansible.builtin.systemd_service:
+    name: issuer-receipt.socket
+    enabled: false
+    state: stopped
+  when: openxpki_audit is defined
 
 - name: Inspect the quiesced target's issuance and workflow history
   ansible.mariadb.mariadb_query:
@@ -128,6 +136,10 @@
     login_unix_socket: /run/mysqld/mysqld.sock
     config_file: ""
 
+- name: Refuse recovery of a missing or mismatched receipt registry
+  ansible.builtin.import_tasks: receipt-verify.yml
+  when: openxpki_audit is defined
+
 - name: Recover the original keys and signed public state
   ansible.builtin.copy:
     src: "{{ openxpki_restore_directory }}/{{ item.path }}/"
@@ -141,6 +153,16 @@
     - {path: identity, owner: root, group: openxpki}
     - {path: public, owner: openxpki, group: www-data}
   no_log: true
+
+- name: Mark completion only after verifying the restored registry and recovering original state
+  ansible.builtin.copy:
+    src: "{{ openxpki_data_mount }}/restore-attempt.json"
+    dest: "{{ openxpki_data_mount }}/restore-verified.json"
+    remote_src: true
+    owner: root
+    group: root
+    mode: "0600"
+  when: openxpki_audit is defined
 
 - name: Leave recovery inactive until identity, history and audit acceptance
   ansible.builtin.debug:

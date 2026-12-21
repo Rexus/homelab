@@ -438,7 +438,117 @@ authentication/admin events at protected intake; selected backup completion and 
 followed by a login. Test an application login with `idm-1` unavailable, restore it and verify directory
 replication again. Also test IdP replica and IdP outage behavior.
 The [federation acceptance table](procedures/keycloak.md#accept-and-recover) owns the detailed evidence contract.
+Before the following exercises, [select the event sources](../stage-03-logging/procedures/sources.md#trust-and-identity-sources)
+and [prepare the approved Linux producers](#prepare-the-linux-decision-markers).
+Use the [access evidence view](../../operations/04-identity.md#where-is-the-protected-original-for-an-access-decision)
+to identify the owner of each result.
 Do not reinstall the IdP after these checks.
+
+### Prepare the Linux decision markers
+
+For each approved workstation, SSH issuer, verifier, withdrawal controller and
+managed target, identify the OS where the command actually runs. Check that the
+host has a persistent systemd journal and a qualified security stream. Keep
+private or isolated controllers outside forwarding until explicitly admitted.
+The [shared playbook](../../../shared/ansible/playbooks/identity-event.yml)
+installs the local marker only. It leaves access policy, stream enrollment and
+the receiver untouched. An absent marker leaves evidence incomplete.
+
+In the private Ansible inventory, select the existing host in
+`identity_event_hosts`. From the generated **Shared** repository, substitute
+the approved inventory name and limit the run to that single host. Run once per OS.
+
+```bash
+producer='<approved-inventory-name>'
+ANSIBLE_ROLES_PATH="$PWD/ansible/roles" \
+  ansible-playbook -i "${inventory:?Set the private inventory path}" \
+  ansible/playbooks/identity-event.yml --limit "$producer" \
+  -e "{\"identity_event_approval\":\"stage $producer\"}"
+```
+
+Confirm that the actual service account can execute the installed adapter and
+write to the journal. Keep the executable and its ancestor directories root-owned
+and free of symlinks and group or other write access. For a supervised exercise
+retain the boot ID, invocation process, time window
+and expected decision privately. Look for `homelab-identity` in the local journal.
+Use `HOMELAB_DECISION_PID` only as a hint to find the corresponding invocation.
+Require a unique match to independent owner evidence. Preserve the exact
+`MESSAGE` and its opaque event ID for [receiver comparison](../../engineering/operations-evidence.md#trust-and-identity-event-correlation).
+Treat missing or ambiguous events as gaps, even if the command succeeded.
+
+### 20a. Enroll the ordinary user and both keys
+
+[![Personal and spare credentials feed the managed workstation and the selected browser client](../../../architecture/generated/control-services/HumanEnrollment.svg)](../../../architecture/generated/control-services/HumanEnrollment.svg)
+
+**Design view:** *Figure: Each physical key has separate local and WebAuthn registrations.
+Console login and graphical unlock share one protected mapping. The selected OIDC
+client uses a dedicated browser flow under the existing realm policy.*
+In SkyView, open [IdentityProductArchitecture.sysml](../../../architecture/model/platform-services/identity/IdentityProductArchitecture.sysml)
+and select **Identity | Workstation and WebAuthn enrollment**.
+
+Start with an independently tested recovery path and the [approved person and device](../../reference/capabilities/09-identity/02-passwordless-access.md#enroll-a-person-and-an-endpoint).
+Keep the operator's recovery session open. Match the ordinary UID to its immutable
+directory identity and workstation. Never put a PIN, mapping or enrollment token in Git.
+
+1. Follow [workstation enrollment](procedures/workstation-fido2.md). Stage both keys
+   with the [Shared workstation play](../../../shared/ansible/playbooks/workstation-fido2.yml)
+   and test the isolated PAM service before activation. Test login and unlock again
+   with each key after activation. Keep the spare in separate custody.
+2. Follow [Keycloak enrollment](procedures/keycloak-passwordless.md) for the same
+   ordinary person. Review the shared realm policy and supervise both browser
+   registrations. The [Tier 0 play](../../../tier-0/ansible/playbooks/deployment/identity-passwordless.yml)
+   requires an existing client. For a new `kubernetes-cli`, defer client preparation
+   and binding until [Step 22](#step-22-commission-human-cli-login-and-namespace-access).
+   Keep the consumer closed to general use while commissioning it.
+3. Before handover, demonstrate both registrations at each verifier. Check refusal
+   of a different person's key, a password, missing user verification and
+   unapproved privileged access. Compare issuer, client, account, recovery
+   and retained sessions using the [enrollment acceptance checks](../../operations/04-identity.md#how-is-passwordless-access-accepted).
+   Leave access unqualified if any step is pending. Local unlock cannot create
+   a browser session or SSH certificate.
+
+### 20b. Bind the workstation and issue SSH certificates
+
+[![A device key remains on the workstation while the broker checks the ordinary session and grant before issuing listener certificates](../../../architecture/generated/control-services/WorkstationIssuance.svg)](../../../architecture/generated/control-services/WorkstationIssuance.svg)
+
+**Design view:** *Figure: The workstation agent proves possession of the registered TPM key.
+The broker checks the Keycloak session and current grant, consumes the challenge once
+and uses its own signing agent. The public certificates return to the workstation.*
+In SkyView, open [IdentityProductArchitecture.sysml](../../../architecture/model/platform-services/identity/IdentityProductArchitecture.sysml)
+and select **Identity | Workstation proof and SSH issuance**.
+
+For managed SSH access, prepare a [local workstation key](procedures/workstation-ssh.md)
+and verify its origin separately from the YubiKey sign-in. Follow the
+[issuer procedure](procedures/ssh-issuer.md) for one audience at a time. Use
+a dedicated passwordless SSH client and the same [listener selection](../../development/passwordless-ssh.md)
+at both ends. Test direct entry to Tier 2 and separate jump and target credentials
+for protected tiers. Keep independent access until both admission and refusal have
+been demonstrated. Record [withdrawal and recovery](../../operations/04-identity.md#how-is-an-ssh-workstation-withdrawn).
+
+### 20c. Authorize administrator actions on the target
+
+[![A managed Linux target checks the admitted session and separate administrator approval before switching accounts or dispatching a diagnostic](../../../architecture/generated/control-services/AdministratorElevation.svg)](../../../architecture/generated/control-services/AdministratorElevation.svg)
+
+**Design view:** *Figure: The target checks the original SSH session and the paired
+administrator before accepting a switch. Each diagnostic has its own argument list.
+An unrestricted request needs another approval.*
+In SkyView, open [IdentityProductArchitecture.sysml](../../../architecture/model/platform-services/identity/IdentityProductArchitecture.sysml)
+and select **Identity | Controlled administrator elevation**.
+
+Follow [controlled elevation](procedures/administrator-elevation.md) only for people
+with a host-specific assignment. Keep the independent recovery route open. Review
+the PAM and sudoers candidates together with the existing access paths. Confirm
+that a denied switch, altered command or expired approval leaves access closed.
+The supplied profile keeps root shell execution disabled.
+
+### 20d. Qualify withdrawal and recovery
+
+Before granting production access, identify the owners and approved windows for
+each route. Use dedicated test identities in a separately authorized exercise.
+Follow [withdrawal and recovery](../../operations/identity-withdrawal.md) to check a
+lost key, lost device, narrower grant, departure and authority outage. Demonstrate
+active session termination, unaffected access and both recovery milestones.
+Keep untested paths open in the handoff.
 
 ## Step 21: Roll out Kubernetes API human SSO
 
@@ -459,6 +569,11 @@ An externally owned cluster retains its own qualified native SSO integration; th
 recipe does not adopt it. Keep Headlamp acceptance false while API access is unqualified.
 
 ## Step 22: Commission human CLI login and namespace access
+
+Once the public client exists, prepare and verify its [Keycloak passwordless binding](procedures/keycloak-passwordless.md)
+before accepting the user authentication flow. Recheck the binding after each client apply.
+Record the actual login method, alternative routes and expiry. The namespace test below covers application permissions.
+It cannot qualify the workstation, administrator pairing or [SSH jump path](../../operations/04-identity.md#how-does-an-operator-reach-a-managed-host).
 
 From **Tier 0 on a browser-capable authorized workstation**, complete the
 [CLI client/RBAC procedure](procedures/kubernetes-cli-access.md). Its inputs are

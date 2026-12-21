@@ -206,6 +206,15 @@ On a trusted recovery system with **encrypted working storage**, outside Git:
 
 ## What must pass before service resumes?
 
+For an [audited issuer](../../reference/openxpki.md#select-independent-issuer-receipts),
+keep the receipt socket and writers stopped until the original binding, public
+generation, triggers, separate grants, held leaves, event identities and confirmed
+receipts match the protected recovery history. Requalify the witness and receiver
+independently. Resolve every uncertain delivery against the original workflow.
+A restored receiver acknowledgment cannot unlock a held leaf. Recheck all
+revocations, current CRLs and relying-party denial before reactivation.
+Never initialize a replacement outbox or bind a different issuer during recovery.
+
 1. Compare the recovered fingerprint, token aliases, latest issued/revoked serials,
    public objects and DataVault readability with independent records.
 2. Return restore approval to `false`; leave schema initialization false. After

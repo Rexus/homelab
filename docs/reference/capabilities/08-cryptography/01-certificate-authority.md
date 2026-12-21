@@ -69,6 +69,7 @@ and select **Trust | Offline CA ceremony**.
 
 - [Trust hierarchy](#trust-hierarchy)
 - [Service boundaries](#service-boundaries)
+- [Issuer readiness and recovery](#issuer-readiness-and-recovery)
 - [Enrollment and publication](#enrollment-and-publication)
 - [Revocation and publication availability](#revocation-and-publication-availability)
 - [Custody and recovery](#custody-and-recovery)
@@ -95,6 +96,33 @@ The infrastructure issuer starts and recovers using local database/configuration
 independent administration and its selected key provider. It does not require FreeIPA,
 Keycloak, Vault, cluster ingress or Tier 1/2 services. Optional federated portal login
 retains independently tested recovery access.
+
+## Issuer readiness and recovery
+
+The [Stage 2 solution](../../../deployment/stage-02-trust/README.md#figure-1-offline-root-and-online-issuer)
+uses a single infrastructure issuer. The four-host platform supplies resources for that VM.
+Its local disks and the chosen key provider constrain where the original writer can restart.
+An independent full clone gives the issuer a separate boot disk. It cannot reconstruct a
+lost signing identity or the database of certificates already issued.
+
+[![Commissioning, service use and recovery connected to the issuer readiness checks](../../../../architecture/generated/trust/CryptographicTrustHandoff.svg)](../../../../architecture/generated/trust/CryptographicTrustHandoff.svg)
+
+**Issuer readiness.** Start with the three operator scenarios on the left. The central release
+rule applies at first startup and after recovery. Follow the checks on the right to the
+shared guest, the certificate a client actually sees and the retained issuer history.
+In SkyView, open [CryptographicTrustVerificationCases.sysml](../../../../architecture/model/platform-services/trust/CryptographicTrustVerificationCases.sysml)
+and select **Cryptographic Trust | Issuer readiness and recovery**.
+
+| Operator goal | Evidence for the technical decision | When to withhold acceptance |
+| --- | --- | --- |
+| Commission the issuer | Match the usable signing key to the accepted infrastructure subordinate. Demonstrate separate root custody, startup without later services and recovery of the first local records. | A different issuer or provider supplied the observations, or the return or current evidence is missing. |
+| Use the service | Exercise an allowed request and a refusal. Trace the delivered leaf through installation to the intended client. Check the trusted root, peer identity and current status independently. | A committed request lacks its required independent receipt. Keep the outcome pending and reconcile the same operation. |
+| Restore the original issuer | Exclude the old writer. Recover its signing identity, issuance and revocation history. Time service return and restoration of protection from the same SLA start event. | A clean replacement has no original history, the original key is unavailable, or either milestone lacks evidence. |
+
+Record each technical result against the [CA acceptance matrix](../../../operations/03-cryptography/certificate-authority.md#acceptance-evidence).
+Then have the administrator walk the owner through an interrupted request and a lost guest.
+The owner decides whether the access path, recovery time and manual duties are acceptable.
+Retain this decision separately, including any conditions on operation.
 
 ## Enrollment and publication
 

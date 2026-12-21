@@ -80,6 +80,14 @@ class NativeFirstRun(unittest.TestCase):
         docs = (UPSTREAM / 'docs/deployment/stage-03-logging/README.md').read_text()
         catalog = next(yaml.safe_load(block) for block in re.findall(r'```yaml\n(.*?)```', docs, re.S)
                        if 'logging_producer_hosts:' in block)
+        # Supply the site-specific appender from a fixture and exercise the optional journal-only host.
+        producers = catalog['logging_producer_hosts']
+        self.assertEqual(set(producers), {'ca-1', 'log-1'})
+        audit = producers['ca-1']['streams'][1]
+        self.assertEqual(audit['files'], [])
+        audit['files'] = ['/var/log/fixture/approved-appender.log']
+        self.assertIn('pve01: {}', docs)
+        producers['pve01'] = {}
         inventory = self.root / 'ansible/inventory'
         variables = self.root / 'ansible/group_vars'
         recipes = self.root / 'ansible/playbooks/deployment'
@@ -103,7 +111,14 @@ class NativeFirstRun(unittest.TestCase):
             "hostvars['pve01'].ansible_user == ansible_user",
             "hostvars['ca-1'].ansible_user == ansible_user",
             "hostvars['log-1'].log_forwarder_streams[0].name == 'log-1-os'",
+            "hostvars['pve01'].log_forwarder_streams[0].name == 'pve01-os'",
+            "hostvars['ca-1'].log_forwarder_streams | length == 2",
             "hostvars['ca-1'].log_forwarder_streams[0].name == 'ca-1-os'",
+            "hostvars['ca-1'].log_forwarder_streams[0].input == 'journal'",
+            "hostvars['ca-1'].log_forwarder_streams[1].name == 'ca-1-audit'",
+            "hostvars['ca-1'].log_forwarder_streams[1].kind == 'security'",
+            "hostvars['ca-1'].log_forwarder_streams[1].input == 'files'",
+            "hostvars['ca-1'].log_forwarder_streams[1].files == ['/var/log/fixture/approved-appender.log']",
             "log_forwarder_peer == 'logs.' ~ platform_internal_domain",
             "logging_run.target == log_forwarder_peer",
             "logging_run.requests == logging_run.workspace ~ '/requests'",

@@ -1,17 +1,19 @@
 # Step 21b: Hardware-backed authentication
 
-**Expected result — Integration:** selected operators use enrolled hardware credentials with the
-[existing identity authority](../stage-05-identity/README.md#figure-identity-federation), while independent
-recovery access remains usable. Enrollment and policy are product-specific work; no identity service
-or hardware-authentication installer is added by this option.
+Review the [passwordless access design](../../reference/capabilities/09-identity/02-passwordless-access.md)
+against each installed consumer and the
+[existing identity authority](../stage-05-identity/README.md#figure-identity-federation).
+Keep independent recovery available throughout. This step records which controls have evidence
+and which remain open. It does not activate authentication or grant access.
 
 **Working repository:** `<prefix>-tier-0` (source: `tier-0/`) for identity integration.
-Enrollment and authentication policy use product procedures; no complete installer is supplied.
+Start with the [Stage 5 workstation and browser checks](../stage-05-identity/README.md#20a-enroll-the-ordinary-user-and-both-keys).
+Repeat authorization and denial checks at each secrets consumer.
 
 <a id="hardware-backed-user-authentication"></a>
 
 **Branch from:** [Step 21](README.md#step-21-accept-access-and-independent-recovery), after directory and recovery access work.
-**Change:** Add stronger operator authentication.
+**Change:** Record the identity, route, privilege and recovery checks for each selected service.
 **Return:** [Action 21](README.md#step-21-accept-access-and-independent-recovery) to continue with service access and recovery checks.
 
 **Design:** [identity and authentication](../../reference/capabilities/09-identity/README.md).
@@ -30,53 +32,48 @@ Enrollment and authentication policy use product procedures; no complete install
 
 ## Purpose
 
-Use this guide to harden the identity foundation with hardware
-keys such as YubiKeys.
-
-The identity foundation still starts with passwords because the first domain
-must be recoverable and easy to validate. Hardware keys are the recommended
-operator hardening path once `FreeIPA`, DNS, and PKI are working.
+Check the entire human access path. A successful workstation login leaves the service,
+remote shell and privileged operation to authorize their own requests. Record each result
+against the same person, destination, tier and approved task.
 
 ## Default position
 
-The default domain design is:
+The selected human path uses passwordless MFA. FreeIPA supplies directory identities.
+Keycloak verifies the ordinary user's WebAuthn credential.[8] Each service still checks its
+own permissions. A hardware key's PIN unlocks its local verification function. Keep that
+PIN off remote hosts and out of records.
 
-```text
-FreeIPA + Kerberos = core identity authority
-PKI = user, host, and service trust anchor
-hardware keys = recommended user hardening
-passwords = available by default and reduced over time
-```
-
-Keep the security model simple:
-
-| Principle | Applied here |
-| --- | --- |
-| hardware key = identity proof | The token proves the operator's identity. It does not replace the root CA, but it becomes the strongest user root of trust. |
-| Kerberos = internal SSO | Kerberos stays the internal login fabric, with delegation limited to explicit service needs. |
-| SSH = short-lived or non-delegatable | Admin SSH should move toward OpenSSH user certificates, scoped keys, or credentials that cannot be reused by services. |
-| assume every host can be compromised | A compromised host should not expose reusable user passwords, unrestricted tokens, or broad delegation paths. |
-
-Do not make hardware keys a day-one dependency for the repo. Make them the
-first hardening step for admins and other privileged users.
+Before central identity is commissioned, keep any temporary local password in a private
+vault, under a named, expiring grant. Require at least 15 characters and separate secrets
+for different privilege levels. Never enable password SSH. Verify replacement and recovery
+access before closing those grants, credentials and sessions within the approved window.
+Loss of the identity provider must never reopen the temporary path.
 
 ## Recommended path
 
-Use these stages:
+Use independently observed results from an authorized pilot. Keep a separately enrolled spare
+under independent custody and verify the recovery path before retiring bootstrap access.
 
-| Stage | What changes | Use case |
-| --- | --- | --- |
-| password | default FreeIPA user password and Kerberos login | first deployment and break-glass access |
-| OTP hardware token | password plus OTP from a YubiKey or compatible token | practical MFA without smart-card rollout |
-| PIV smart card | certificate-backed login with the private key on the YubiKey | PKI-backed user authentication and stronger phishing resistance |
-| SSH user certificate | short-lived OpenSSH certificate issued after user authentication | SSH access without reusable credentials on target hosts |
+| Boundary | Positive and negative checks |
+| --- | --- |
+| Linux workstation | PAM verifies PIN and touch using the local FIDO2 registration. Reject missing verification and unapproved clients. |
+| Service sign-in | Verify ordinary passwordless WebAuthn at Keycloak, then allowed and refused operations at the consumer. Recheck retained sessions after group withdrawal. |
+| Remote shell | Follow the [SSH certificate path](#ssh-certificate-path). Reject direct privileged entry, unapproved destinations and expired certificates. |
+| Account switch | At the target, `su - <uid>_adm` requires a current personal pairing and grant for that resource and tier. An external broker verifies fresh administrator WebAuthn from the trusted client and binds approval to this target and switch. Reject replay and reuse of the ordinary credential. |
+| Elevation | Deny ordinary sudo. Under the switched identity verify the exact command and arguments. Deny `sudo -i` and equivalent unrestricted execution without a separate root-shell grant. |
 
-Keep at least one tested break-glass account and recovery process before
-enforcing stronger authentication on all administrators.
+Use distinct registrations for workstation access, ordinary WebAuthn and administrator WebAuthn.
+One physical key can carry separate credentials. For loss or expiry verify closure of affected
+credentials and sessions, access with a replacement and restoration of spare custody.
+
+**Keep unverified controls open.** The SSH review below cannot establish client enrollment,
+certificate issuance, target enforcement, broker approval or recovery. OTP and PIV below
+are separate compatibility options. Neither qualifies this ordinary human path.
 
 ## YubiKey OTP path
 
-Use this for the simplest YubiKey-backed FreeIPA hardening path.
+Use this only in a separately authorized compatibility pilot. Keep password-based OTP
+outside the selected login and recovery policies.
 FreeIPA supports OTP token workflows and a YubiKey-specific token enrollment
 command where the required tooling is available.[1]
 
@@ -90,21 +87,21 @@ Typical flow:
 
 Example CLI shape:
 
-Run on **the authorized identity-administration workstation**.
+Run only on **the authorized pilot workstation** as the named token enroller.
 
 ```bash
-kinit admin
+kinit
 ipa otptoken-add-yubikey --owner alice
 ipa user-mod alice --user-auth-type otp
 ```
 
 Use the exact command variants supported by the FreeIPA version in the target
-distribution. Test this on one non-admin user before applying it to operators.
+distribution. Limit this example to one non-admin pilot user.
 
 ## YubiKey PIV path
 
-Use this for certificate-backed login where the user's private key
-stays on the hardware key.
+Evaluate this separately for a service that requires smart-card compatibility.
+It supplies no approval for the paired administrator switch.
 
 YubiKey PIV exposes a smart-card interface where private key operations happen
 on the device through standards such as PKCS#11.[2][3] Red Hat IdM supports
@@ -126,44 +123,30 @@ certificate policy explicitly allows it. Prefer keys generated on the device.
 
 ## SSH certificate path
 
-For SSH, prefer short-lived OpenSSH user certificates over Kerberos/GSSAPI SSH
-login when the environment is ready.
-
-Use `FreeIPA` as the identity and policy source:
-
-| Step | Role |
-| --- | --- |
-| user authentication | the user proves identity with Kerberos, OTP, PIV, or another approved path |
-| certificate issuance | an SSH CA workflow signs the user's public key for minutes or hours |
-| host trust | managed hosts trust the SSH user CA key |
-| SSH login | the target host accepts the short-lived user certificate |
-
-This keeps reusable user passwords and delegatable Kerberos credentials away
-from target hosts.
-
-Current boundary: `FreeIPA` and SSSD provide centralized SSH public key
-management for users and hosts.[5] OpenSSH user certificates are a separate
-SSH certificate model where hosts trust an SSH CA key and the user presents a
-signed SSH certificate.[6] Treat this as a stronger hardening path built on
-top of the identity foundation, not as the same thing as uploaded SSH public
-keys.
+1. Verify the approved, enrolled workstation and its TPM-backed SSH key. Check that the SSH
+   authority issued a short-lived user certificate for the ordinary account and intended
+   destination. An uploaded public key alone cannot satisfy this check.[5][6]
+2. Verify the destination tier's approved `ProxyJump` route for Tier 1 and Tier 0.[7]
+   Deny direct access to either tier and attempts through a different tier's jump host.
+   A Tier 2 destination may accept an explicitly approved direct route.
+3. Check both listeners against the [offline SSH review](../../development/passwordless-ssh.md)
+   where applicable. Verify the accepted CA, source, principals, expiry and revocation
+   independently at each listener. Reject raw user keys, password login, `root` and
+   `*_adm` logins. Record live enforcement separately from rendered policy.
 
 ## Credential delegation rule
 
 Avoid designs where users give reusable passwords to services so the service
 can act as them later.
 
-Prefer these patterns:
+Keep each credential with its intended consumer.
 
 | Need | Preferred pattern |
 | --- | --- |
-| Linux login | Kerberos through SSSD, then hardware-backed OTP or PIV for users |
+| Linux login | Local PAM registration on the approved workstation |
 | service-to-service auth | service principals, keytabs, certificates, or secret-platform-issued credentials |
-| web login | OIDC/SAML through the access layer when that path exists |
-| admin access | personal identities, short-lived SSH certificates, hardware-backed auth, sudo policy, and audit logs |
-
-The goal is not to remove every password immediately. The goal is to keep
-passwords from becoming the normal delegated credential between systems.
+| web login | Ordinary WebAuthn sign-in with consumer-specific authorization |
+| admin access | Separate administrator proof, scoped target approval and attributable command records |
 
 ## Read more
 
@@ -180,3 +163,5 @@ passwords from becoming the normal delegated credential between systems.
 4. [Red Hat IdM smart-card authentication](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html-single/managing_smart_card_authentication/managing_smart_card_authentication)
 5. [Red Hat IdM SSH public key management](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/managing_idm_users_groups_hosts_and_access_control_rules/managing-public-ssh-keys-for-users-and-hosts)
 6. [OpenSSH certificate key specification](https://www.openssh.org/specs.html)
+7. [OpenSSH jump routing](https://man.openbsd.org/ssh_config#ProxyJump) and [trusted user CAs](https://man.openbsd.org/sshd_config#TrustedUserCAKeys)
+8. [Keycloak WebAuthn policies and authentication flows](https://www.keycloak.org/docs/latest/server_admin/)

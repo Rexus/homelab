@@ -223,8 +223,10 @@ package HomelabRecoveryVerificationCases {
             authorized isolated environment. No implementation or result is assumed. */
         doc ModelProbe /* tests/fixtures/ControlAuditReceiptProbe.sysml exercises the consumer
             predicate on one matching synthetic receipt and independent absence, authority,
-            durability and correlation negatives. Actual evidence at the commit, receipt and
-            response boundaries remains in this case's planned assessment. */
+            durability and correlation negatives. tests/fixtures/IndependentReceiptProbe.sysml
+            checks the selected voter layout and synthetic eligibility, replay, readback
+            and response conditions. Actual evidence at the commit, receipt and response
+            boundaries remains in this case's planned assessment. */
         doc Setup /* Enumerate commissioned audit-required operations and actual success interfaces.
             Identify the durable state/outcome and pending-evidence boundaries, operation and
             event identities, independent receipt authority and qualified host failure domains.
@@ -253,6 +255,8 @@ package HomelabRecoveryVerificationCases {
         from assessControlHostLossWrites to assessAuditRequiredControlWrites;
     dependency <'HL-VC-AUDIT-RECEIPT-GATE'> 'Assesses the correlated success predicate'
         from assessAuditRequiredControlWrites to HomelabRecoveryRequirements::AuditRequiredControlSuccess;
+    dependency <'HL-VC-AUDIT-RECEIPT-RECOVERY'> from assessAuditRequiredControlWrites
+        to ProtectedLoggingVerificationCases::assessReceiptRecovery;
     dependency <'HL-VC-AUDIT-RECEIPT-INTAKE'> 'Assesses independent receipt issuance'
         from assessAuditRequiredControlWrites to HomelabTrustAndEvidenceContracts::acceptEvidence;
     dependency <'HL-VC-AUDIT-RECEIPT-OBSERVED-LOGGING'> 'Compares the bounded-loss reference logging path'

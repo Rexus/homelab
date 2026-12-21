@@ -1,0 +1,55 @@
+---
+- name: Require explicit host selection with a native system journal
+  ansible.builtin.assert:
+    that:
+      - ansible_play_hosts_all | length == 1
+      - ansible_facts.os_family in ['RedHat', 'Debian']
+      - ansible_facts.service_mgr == 'systemd'
+      - identity_event_approval | default('') == 'stage ' ~ inventory_hostname
+      - not ansible_check_mode
+    fail_msg: Select one approved producer and supply identity_event_approval for that inventory name.
+
+- name: Inspect the native journal and local program directories without following links
+  ansible.builtin.stat:
+    path: "{{ item }}"
+    follow: false
+    get_checksum: false
+    get_mime: false
+  loop:
+    - /run/systemd/journal/socket
+    - /usr
+    - /usr/local
+    - /usr/local/libexec
+    - /usr/local/libexec/homelab
+    - /usr/local/libexec/homelab/identity_event.py
+  register: identity_event_paths
+
+- name: Require a journal socket and reject redirected or writable program paths
+  ansible.builtin.assert:
+    that:
+      - identity_event_paths.results[0].stat.issock | default(false)
+      - not item.stat.exists or (item.stat.uid == 0 and item.stat.mode is match('^0[0-7][0145][0145]\Z'))
+      - not item.stat.exists or (item.stat.isreg if item.item.endswith('.py') else item.stat.isdir)
+  loop: "{{ identity_event_paths.results[1:] }}"
+  loop_control:
+    label: "{{ item.item }}"
+
+- name: Create only missing program directories
+  ansible.builtin.file:
+    path: "{{ item.item }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+  loop: "{{ identity_event_paths.results[2:5] }}"
+  loop_control:
+    label: "{{ item.item }}"
+  when: not item.stat.exists
+
+- name: Stage the local marker without changing login policy or enrolling a stream
+  ansible.builtin.copy:
+    src: identity_event.py
+    dest: /usr/local/libexec/homelab/identity_event.py
+    owner: root
+    group: root
+    mode: '0755'

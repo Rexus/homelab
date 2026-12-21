@@ -127,6 +127,55 @@ class ProducerCatalog(unittest.TestCase):
         self.assertNotIn(endpoint, result.stdout + result.stderr)
         self.assertNotIn('watchdog_url', json.dumps(receipt['result']))
 
+    def test_reference_issuer_requires_an_explicit_file_then_renders_independent_senders(self):
+        sample = (UPSTREAM / 'tier-0/ansible/group_vars/logging_producers.yml.example').read_text()
+        self.assertEqual(yaml.safe_load(sample)['logging_producer_hosts'], {'log-1': {'setup': 'syslog'}})
+        # Select the actual commented issuer entry without duplicating its stream definitions.
+        start = sample.index('  # ca-1:')
+        end = sample.index('\n\n', start)
+        selected = yaml.safe_load(sample[:start] + sample[start:end].replace('  # ', '  ') + sample[end:])
+        for host in ('ca-1', 'log-1'):
+            self.inventory['all']['children']['existing']['hosts'][host] = {'ansible_connection': 'local'}
+        self.run_recipe(selected, success=False)
+        self.assertFalse((self.root / 'log-1.json').exists())
+
+        # Render the actual sender template into the fixture without starting services.
+        (self.role / 'tasks/install.yml').write_text(yaml.safe_dump([{
+            'ansible.builtin.template': {'src': 'sender.conf.j2',
+                                         'dest': str(self.root / '{{ stream.name }}.conf')},
+            'loop': '{{ log_forwarder_streams }}', 'loop_control': {'loop_var': 'stream'}}]))
+        streams = selected['logging_producer_hosts']['ca-1']['streams']
+        audit_path = '/var/log/fixture/approved-appender.log'
+        streams[1]['files'] = [audit_path]
+        self.run_recipe(selected, mode='install')
+        self.assertEqual(self.receipt('ca-1')['result']['streams'], [
+            {'name': 'ca-1-os', 'kind': 'security', 'input': 'journal'},
+            {'name': 'ca-1-audit', 'kind': 'security', 'input': 'files'}])
+        self.assertEqual(self.receipt('log-1')['result']['streams'][0]['name'], 'log-1-os')
+        for name in ('ca-1-os', 'ca-1-audit', 'log-1-os'):
+            sender = (self.root / f'{name}.conf').read_text()
+            self.assertIn(f'workDirectory="/var/lib/rsyslog/forwarder/{name}"', sender)
+            self.assertIn(f'CertFile="/etc/log-forwarder/{name}/client.pem"', sender)
+            self.assertIn('target="logs.internal.example.test"', sender)
+            self.assertEqual('module(load="imjournal"' in sender, name.endswith('-os'))
+            self.assertEqual(f'File="{audit_path}"' in sender, name == 'ca-1-audit')
+
+    def test_catalog_rejects_conflicting_or_unsafe_streams_before_first_guest(self):
+        journal = {'name': 'retained-os', 'kind': 'security', 'input': 'journal'}
+        files = {'name': 'audit', 'kind': 'security', 'input': 'files'}
+        self.inventory['all']['children']['existing']['hosts']['node-a']['log_forwarder_streams'] = [journal]
+        for streams in ([journal], [dict(journal, name='node-b-os'), dict(journal, name='second-os')],
+                        [dict(journal, name='app', kind='application')],
+                        [dict(journal, name='ambiguous', files=['/var/log/event.log'])],
+                        [dict(files, files='/var/log/event.log')],
+                        [dict(files, files=['/var/log/../event.log'])],
+                        [dict(files, files=['/var/log/event.log\n'])]):
+            with self.subTest(streams=streams):
+                result = self.run_recipe({'logging_producer_hosts': {
+                    'node-a': {}, 'node-b': {'streams': streams}}}, success=False)
+                self.assertNotIn('Gathering Facts', result.stdout)
+                self.assertEqual(list(self.root.glob('*.json')), [])
+
     def test_legacy_group_and_host_vars_keep_existing_identities_without_catalog(self):
         self.inventory['all']['children']['logging_producers']['hosts'] = {'node-a': {}}
         host_vars = self.root / 'tier-0/ansible/inventory/host_vars'

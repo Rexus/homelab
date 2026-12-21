@@ -23,8 +23,9 @@
     that:
       - logging_producer_hosts | default({}) | length > 0
       - logging_producer_hosts.keys() | difference(groups['all']) | length == 0
+      - log_forwarder_catalog_names | intersect(groups.foundation_logging) | length == 0
       - log_forwarder_peer | default('') | length > 0
-    fail_msg: Initialize syslog inputs, then list existing inventory hosts in logging_producers.yml; host_vars files are optional.
+    fail_msg: Select existing producer hosts in logging_producers.yml and keep stream names distinct from receiver identities.
 
 - name: Inspect the private controller workspace without following links
   ansible.builtin.stat:

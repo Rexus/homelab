@@ -116,16 +116,16 @@ class DeploymentPaths(TierRepositoryTestCase):
             root = docs / "deployment"
             foundation = (root / "foundation/README.md").read_text()
             self.assertTrue(foundation.startswith("# Foundation and prerequisites"))
-            self.assertIn("not a numbered capability stage", foundation)
+            self.assertIn("Foundation precedes **Stage 1: Software intake**", foundation)
             self.assertNotIn("## Step 4: Establish protected logging", foundation)
             self.assertIn("stage-03-logging/README.md", foundation)
             stages = sorted(root.glob("stage-*/README.md"), key=lambda path: int(path.parent.name.split("-")[1]))
             self.assertEqual(stages[0].parent.name, "stage-01-software-intake")
             self.assertFalse((root / "stage-01-foundation").exists())
             expected_steps = {
-                "stage-03-logging/README.md": [str(number) for number in range(1, 9)],
+                "stage-03-logging/README.md": [str(number) for number in range(1, 10)],
                 "stage-06-secrets/procedures/independent-monitoring.md": ["1", "2", "3"],
-                "stage-08-observability/README.md": [str(number) for number in range(1, 16)],
+                "stage-08-observability/README.md": [str(number) for number in range(1, 17)],
                 "stage-10-lab-environments/step-5b-telemetry.md": [str(number) for number in range(1, 9)],
             }
             for relative, expected in expected_steps.items():
@@ -181,7 +181,15 @@ class DeploymentPaths(TierRepositoryTestCase):
                 self.assertNotIn(manual_step, normal_commands)
             self.assertEqual(re.findall(r"(?m)^\| \*\*(\d+[a-z]):", logging),
                              ["6a", "6b", "7a", "7b"])
-            self.assertEqual(len(figure_sources(stages[2])), 4)
+            figures = figure_sources(stages[2])
+            # Keep the original four figures and check the position of each native view.
+            self.assertEqual([ET.fromstring(svg).get("data-view-id") if svg.lstrip().startswith("<") else None
+                              for svg in figures], [
+                "protected-logging-solution", None, None, "protected-logging-receiver",
+                "protected-logging-producer", None, "protected-log-producer-scope", None,
+                "logging-certificate-enrollment", "protected-checkpoint-recovery",
+            ])
+            self.assertIn("guest-hardening.md", actions[9])
             self.assertIn("neither a shared VIP", actions[6])
             for field in ("step-7a-nas-archive.md", "step-7b-retention-lock.md", "backup policy",
                           "uncheckpointed-tail", "duplicate/loss limits"):

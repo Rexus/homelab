@@ -1,0 +1,72 @@
+---
+- name: Create an isolated receipt worker group
+  ansible.builtin.group:
+    name: issuer-receipt
+    system: true
+
+- name: Separate the receipt worker and its local socket database identity from the issuer
+  ansible.builtin.user:
+    name: issuer-receipt
+    group: issuer-receipt
+    groups: ""
+    system: true
+    create_home: false
+    home: /etc/homelab-issuer
+    shell: /usr/sbin/nologin
+    password_lock: true
+
+- name: Prepare root-owned code and a private receipt policy directory
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: directory
+    owner: "{{ item.owner }}"
+    group: "{{ item.owner }}"
+    mode: "{{ item.mode }}"
+    follow: false
+  loop:
+    - {path: /usr/libexec/homelab-issuer, owner: root, mode: "0755"}
+    - {path: /usr/share/perl5/OpenXPKI/Server/Workflow/Activity/Homelab, owner: root, mode: "0755"}
+    - {path: /etc/homelab-issuer, owner: issuer-receipt, mode: "0700"}
+    - {path: /etc/homelab-issuer/audit, owner: issuer-receipt, mode: "0700"}
+
+- name: Install the issuer transaction verifier and shared independent receipt client
+  ansible.builtin.copy:
+    src: "{{ item }}"
+    dest: "/usr/libexec/homelab-issuer/{{ item | basename }}"
+    owner: root
+    group: root
+    mode: "0644"
+  loop:
+    - issuer_receipt.py
+    - issuer_receipt.sql
+    - install_receipt.py
+    - "{{ role_path }}/../audit_receipt/files/audit_receipt.py"
+
+- name: Install the native receipt workflow activity
+  ansible.builtin.copy:
+    src: Receipt.pm
+    dest: /usr/share/perl5/OpenXPKI/Server/Workflow/Activity/Homelab/Receipt.pm
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart OpenXPKI runtime
+
+- name: Install the immutable policy without replacing an earlier selection
+  ansible.builtin.copy:
+    content: "{{ openxpki_receipt_policy }}"
+    dest: /etc/homelab-issuer/policy.json
+    owner: issuer-receipt
+    group: issuer-receipt
+    mode: "0600"
+    force: false
+  no_log: true
+
+- name: Stage bounded socket activation without starting a worker
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "/etc/systemd/system/{{ item }}"
+    owner: root
+    group: root
+    mode: "0644"
+  loop: [issuer-receipt.socket, 'issuer-receipt@.service']
+  register: openxpki_receipt_units

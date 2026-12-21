@@ -1,0 +1,5 @@
+auth required pam_env.so
+auth [success=ok default=die] pam_faillock.so preauth silent
+auth [success=1 default=bad] pam_u2f.so authfile=/etc/homelab-fido2/{{ mapping }} origin=pam://{{ workstation_fido2.host }} pinverification=1 userverification=0 userpresence=1 cue
+auth [default=die] pam_faillock.so authfail
+auth [success=done default=die] pam_faillock.so authsucc

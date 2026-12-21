@@ -10,6 +10,8 @@ openxpki_bundle_dns_suffixes: [internal.example.invalid]
 # Secrets come from OPENXPKI_SIGNER_PASSWORD (software), HSM_ISSUER_PIN (pkcs11)
 # and the separate OPENXPKI_DATAVAULT_SECRET. The resulting artifact contains protected credentials.
 openxpki_bundle_signer_backend: software
+# New audited realm only. Pair with openxpki_audit.profile in the issuer inputs.
+# openxpki_bundle_audit_required: true
 # For pkcs11, set these three issuer-host values and supply the changed PIN through HSM_ISSUER_PIN.
 # Keep serial/id identical to hsm_issuer_key; set the paths from the installed provider packages.
 # openxpki_bundle_pkcs11_key_uri: "pkcs11:serial=REPLACE_WITH_ORIGINAL_SERIAL;id=%01;type=private"

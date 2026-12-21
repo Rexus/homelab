@@ -38,6 +38,19 @@ class CertificateAuthorityContracts(TierRepositoryTestCase):
                 self.assertIn(expected, issuer)
             self.assertIn('(../README.md)', issuer)
             installation = (docs / 'deployment/stage-02-trust/README.md').read_text()
+            figures = (
+                'CryptographicTrustSolution.svg', 'CryptographicTrustProductArchitecture.sysml',
+                '**Cryptographic Trust | Certificate authority solution**',
+                '## Step 1:', 'stage2-trust.svg', '## Step 3:', '## Step 4:',
+                'HomelabIssuerProductArchitecture.svg', '## Step 11:',
+                'HomelabOfflineCertificateAuthority.svg', '## Step 14:', 'HomelabIssuerObligations.svg',
+            )
+            offsets = [installation.index(mark) for mark in figures]
+            self.assertEqual(offsets, sorted(offsets))
+            self.assertNotIn('![', installation[:installation.index('![Certificate authority solution')])
+            reference = (docs / 'reference/capabilities/08-cryptography/01-certificate-authority.md').read_text()
+            self.assertIn('CryptographicTrustHandoff.svg', reference)
+            self.assertIn('**Cryptographic Trust | Issuer readiness and recovery**', reference)
             for expected in ('template_vm_id', '--plan-only', 'foundation --terraform-only',
                              'extra_disks', 'openxpki_required_state_paths'):
                 self.assertIn(expected, installation)

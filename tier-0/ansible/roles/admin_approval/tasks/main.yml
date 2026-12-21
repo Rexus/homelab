@@ -1,0 +1,47 @@
+---
+- name: Restrict the administrator verifier to an isolated local review
+  ansible.builtin.assert:
+    that:
+      - inventory_hostname == 'localhost' and ansible_connection == 'local'
+      - approval_review is undefined and not ansible_check_mode
+      - not (ansible_become | default(false) | bool)
+
+- name: Prepare a fresh private directory without opening any authority
+  ansible.builtin.tempfile:
+    state: directory
+    prefix: homelab-admin-approval.
+  register: approval_review
+
+- name: Include the same target request and diagnostic contracts
+  ansible.builtin.include_role:
+    name: host_elevation
+    tasks_from: contracts
+
+- name: Stage the approval verifier and its dependency manifest
+  ansible.builtin.copy:
+    src: "{{ item }}"
+    dest: "{{ approval_review.path }}/{{ item }}"
+    mode: '0600'
+  loop:
+    - admin_approval.py
+    - admin_webauthn.py
+    - requirements.txt
+
+- name: Stage the Tier 0 receipt client without site trust material
+  ansible.builtin.copy:
+    src: "{{ role_path | dirname }}/audit_receipt/files/audit_receipt.py"
+    dest: "{{ approval_review.path }}/audit_receipt.py"
+    mode: '0600'
+
+- name: Reuse the SSH registry reader and key validation implementation
+  ansible.builtin.copy:
+    src: "{{ role_path | dirname }}/ssh_issuer/files/{{ item }}"
+    dest: "{{ approval_review.path }}/{{ item }}"
+    mode: '0600'
+  loop:
+    - ssh_crypto.py
+    - ssh_issuer.py
+
+- name: Identify the unconfigured review directory
+  ansible.builtin.debug:
+    msg: "Review the verifier in {{ approval_review.path }}. No credentials, grants or active services were installed."

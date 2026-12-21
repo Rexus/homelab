@@ -1,0 +1,92 @@
+---
+- name: Restrict the build to an unprivileged local review
+  ansible.builtin.assert:
+    that:
+      - inventory_hostname == 'localhost' and ansible_connection == 'local'
+      - not ansible_check_mode and not (ansible_become | default(false) | bool)
+      - audit_receipt_review is undefined and audit_receipt_inputs is undefined
+    fail_msg: Run the offline receipt review on the Linux controller without privilege escalation.
+
+- name: Create a private directory for this review
+  ansible.builtin.tempfile:
+    state: directory
+    prefix: homelab-audit-receipt.
+  register: audit_receipt_review
+
+- name: Stage only the authority source and its standard-library module
+  ansible.builtin.copy:
+    src: "authority/{{ item }}"
+    dest: "{{ audit_receipt_review.path }}/{{ item }}"
+    mode: '0600'
+  loop:
+    - go.mod
+    - main.go
+    - etcd.go
+
+- name: Build the reviewed executable with the local toolchain and downloads disabled
+  ansible.builtin.command:
+    argv: [go, build, -mod=readonly, -buildvcs=false, -trimpath, -o, audit-receipt, .]
+    chdir: "{{ audit_receipt_review.path }}"
+    creates: "{{ audit_receipt_review.path }}/audit-receipt"
+    expand_argument_vars: false
+  environment:
+    GOENV: 'off'
+    GOFLAGS: ''
+    GOWORK: 'off'
+    GOTOOLCHAIN: local
+    GOPROXY: 'off'
+    GOSUMDB: 'off'
+    GOVCS: '*:off'
+    CGO_ENABLED: '0'
+
+- name: Restrict the executable to its reviewer
+  ansible.builtin.file:
+    path: "{{ audit_receipt_review.path }}/audit-receipt"
+    mode: '0700'
+    state: file
+
+- name: Check the optional private configuration in place
+  when: audit_receipt_config is defined
+  block:
+    - name: Require an absolute controller file without path redirection
+      ansible.builtin.assert:
+        that:
+          - audit_receipt_config is string and audit_receipt_config.startswith('/')
+          - audit_receipt_config | realpath == audit_receipt_config
+      no_log: true
+
+    - name: Inspect ownership without reading configuration contents
+      ansible.builtin.stat:
+        path: "{{ item }}"
+        follow: false
+        get_checksum: false
+        get_mime: false
+      loop:
+        - "{{ audit_receipt_review.path }}"
+        - "{{ audit_receipt_config }}"
+      register: audit_receipt_inputs
+      no_log: true
+
+    - name: Require a private regular file owned by the reviewer
+      ansible.builtin.assert:
+        that:
+          - selected.isreg | default(false)
+          - selected.uid == audit_receipt_inputs.results[0].stat.uid
+          - selected.nlink == 1 and selected.mode in ['0400', '0600']
+      vars:
+        selected: "{{ audit_receipt_inputs.results[1].stat }}"
+      no_log: true
+
+    - name: Validate local settings and certificates without contacting the store or binding a listener
+      ansible.builtin.command:
+        argv: ["{{ audit_receipt_review.path }}/audit-receipt", -config, "{{ audit_receipt_config }}", -check]
+        expand_argument_vars: false
+      changed_when: false
+      no_log: true
+
+- name: Report the offline review directory
+  ansible.builtin.debug:
+    msg: >-
+      Review {{ audit_receipt_review.path }}/audit-receipt.
+      {{ 'Local configuration checked.' if audit_receipt_config is defined else 'No configuration supplied.' }}
+      No listener or storage connection was opened.

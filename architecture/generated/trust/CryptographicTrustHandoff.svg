@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1650 690" role="img" aria-labelledby="title" data-view-id="trust-issuer-handoff">
+<title id="title">Cryptographic Trust | Issuer readiness and recovery</title>
+<metadata>renderer=skyview-svg-12; source-sha256=f388bde5d162e493d2f1217a7752db18ac59c2fb364419d3d7b97dcd15baa257; view-sha256=b68964eb1b9cd8bca264685b6076ff2aa8b464d19d5e33a8b351f0da8354027e</metadata>
+<style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
+:root, :root[data-theme="light"] {
+  --canvas-surface: #fcfcf9;
+  --grid-line: #e6e9e4;
+  --scope-border: #7a8887;
+  --scope-caption: #ffffff;
+  --diagram-paper: #ffffff;
+  --diagram-ink: #27383f;
+  --diagram-rule: #cbd3cf;
+  --diagram-hover: #f7faf9;
+  --relationship-stroke: #617178;
+  --relationship-label: #617178;
+  --relationship-label-background: var(--canvas-surface);
+}
+
+:root[data-theme="dark"] {
+  --canvas-surface: hsl(45 1% 24%);
+  --grid-line: hsl(45 1% 28%);
+  --scope-border: #72766e;
+  --scope-caption: #333432;
+  --diagram-paper: #ededed;
+  --diagram-ink: #292929;
+  --diagram-rule: #bcbcbc;
+  --diagram-hover: #dbdbdb;
+  --relationship-stroke: #c5c7bf;
+  --relationship-label: #cdcec8;
+}
+
+.diagram-presentation-label {
+  font-family: Arial, sans-serif;
+  font-style: italic;
+  text-anchor: start;
+  fill: var(--diagram-ink, #27383f);
+  paint-order: stroke;
+  stroke: var(--diagram-paper, #ffffff);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-line {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1.5;
+}
+.diagram-relationship[data-kind="dependency"] .relationship-line,
+.diagram-relationship[data-kind="satisfy"] .relationship-line,
+.diagram-relationship[data-kind="verify"] .relationship-line,
+.diagram-relationship[data-kind="message"] .relationship-line {
+  stroke-dasharray: 6 4;
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="allocation"] .relationship-line {
+  marker-end: var(--dependency-end);
+}
+.diagram-relationship[data-kind="flow"] .relationship-line,
+.diagram-relationship[data-kind="succession"] .relationship-line {
+  marker-end: var(--flow-end);
+}
+.diagram-relationship[data-kind="containment"] .relationship-line {
+  marker-start: var(--ownership-start);
+}
+.diagram-relationship .relationship-arrow { fill: var(--relationship-stroke, #627581); }
+.diagram-relationship .relationship-open-arrow,
+.diagram-relationship .relationship-ownership {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+}
+.diagram-relationship .relationship-ownership {
+  fill: var(--relationship-label-background, #fff);
+}
+.diagram-relationship .relationship-label {
+  font: 11px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--relationship-label, #1f2937);
+  paint-order: stroke;
+  stroke: var(--relationship-label-background, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.diagram-relationship .relationship-label-leader {
+  fill: none;
+  stroke: var(--relationship-stroke, #627581);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+</style>
+<rect x="0" y="0" width="1650" height="690" fill="var(--canvas-surface, #fcfcf9)"/>
+<defs class="diagram-relationship">
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-arrow" d="M0 0 L8 4 L0 8 Z"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="relationship-open-arrow" d="M1 1 L7 4 L1 7"/></marker>
+</defs>
+<g data-boundary="user" data-boundary-kind="group" data-parent=""><title>Layout annotation: Operator scenarios</title>
+<rect x="25" y="38" width="367" height="615" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="208.5" y="61" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Operator scenarios</text></g>
+<g data-model="HL-UC-TRUST-COMMISSION" data-parent="user"><title>CryptographicTrustUseCases::commissionIssuer</title>
+<g transform="translate(54 100)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 308 90" width="308" height="90"><title>CryptographicTrustUseCases::commissionIssuer</title><rect class="diagram-card-outline" x=".75" y=".75" width="306.5" height="88.5" rx="3" fill="#f3ecd9" stroke="#7d6b4b" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«use case»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">commissionIssuer</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::SystemUseCase</text></svg></g></g>
+<g data-model="HL-UC-TRUST-USE" data-parent="user"><title>CryptographicTrustUseCases::useInfrastructureTrust</title>
+<g transform="translate(54 330)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 308 90" width="308" height="90"><title>CryptographicTrustUseCases::useInfrastructureTrust</title><rect class="diagram-card-outline" x=".75" y=".75" width="306.5" height="88.5" rx="3" fill="#f3ecd9" stroke="#7d6b4b" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«use case»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">useInfrastructureTrust</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::SystemUseCase</text></svg></g></g>
+<g data-model="HL-UC-TRUST-RECOVER" data-parent="user"><title>CryptographicTrustUseCases::recoverIssuer</title>
+<g transform="translate(54 535)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 308 90" width="308" height="90"><title>CryptographicTrustUseCases::recoverIssuer</title><rect class="diagram-card-outline" x=".75" y=".75" width="306.5" height="88.5" rx="3" fill="#f3ecd9" stroke="#7d6b4b" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«use case»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">recoverIssuer</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::SystemUseCase</text></svg></g></g>
+<g data-boundary="review" data-boundary-kind="group" data-parent=""><title>Layout annotation: Entry and release criteria</title>
+<rect x="460" y="38" width="363" height="615" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="641.5" y="61" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Entry and release criteria</text></g>
+<g data-model="HL-REQ-TRUST-INDEPENDENT-ISSUER" data-parent="review"><title>CryptographicTrustRequirements::independentIssuer</title>
+<g transform="translate(488 100)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 304 90" width="304" height="90"><title>CryptographicTrustRequirements::independentIssuer</title><rect class="diagram-card-outline" x=".75" y=".75" width="302.5" height="88.5" rx="3" fill="#e8e4f3" stroke="#7a6089" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«requirement»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">independentIssuer</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: SYSMOD::ExtendedRequirement</text></svg></g></g>
+<g data-model="HL-VC-TRUST-ISSUER-READINESS" data-parent="review"><title>CryptographicTrustVerificationCases::assessIssuerReadiness</title>
+<g transform="translate(488 330)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 304 90" width="304" height="90"><title>CryptographicTrustVerificationCases::assessIssuerReadiness</title><rect class="diagram-card-outline" x=".75" y=".75" width="302.5" height="88.5" rx="3" fill="#edf0f3" stroke="#627885" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«verification»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">assessIssuerReadiness</text></svg></g></g>
+<g data-boundary="technical" data-boundary-kind="group" data-parent=""><title>Layout annotation: Authorization, service and recovery checks</title>
+<rect x="891" y="38" width="728" height="615" fill="none" stroke="var(--scope-border, #7a8887)" stroke-dasharray="7 4"/>
+<text x="1255" y="61" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="var(--relationship-label, #617178)">Authorization, service and recovery checks</text></g>
+<g data-model="HL-FN-TRUST-ACTIVATION" data-parent="technical"><title>CryptographicTrustFunctionalArchitecture::assessActivation</title>
+<g transform="translate(920 100)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 90" width="270" height="90"><title>CryptographicTrustFunctionalArchitecture::assessActivation</title><rect class="diagram-card-outline" x=".75" y=".75" width="268.5" height="88.5" rx="3" fill="#f1e3e3" stroke="#8b646c" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«action»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">assessActivation</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: AssessIssuerActivation</text></svg></g></g>
+<g data-model="HL-VC-ISSUER-CLONE" data-parent="technical"><title>HomelabIssuerProductArchitecture::checkIssuerClone</title>
+<g transform="translate(1299 100)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 90" width="290" height="90"><title>HomelabIssuerProductArchitecture::checkIssuerClone</title><rect class="diagram-card-outline" x=".75" y=".75" width="288.5" height="88.5" rx="3" fill="#edf0f3" stroke="#627885" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«verification»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">checkIssuerClone</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: assessIndependentTemplateClone</text></svg></g></g>
+<g data-model="HL-VC-PLATFORM-GUEST-HANDOFF" data-parent="technical"><title>PlatformVerificationCases::assessGuestHandoff</title>
+<g transform="translate(920 330)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 90" width="270" height="90"><title>PlatformVerificationCases::assessGuestHandoff</title><rect class="diagram-card-outline" x=".75" y=".75" width="268.5" height="88.5" rx="3" fill="#edf0f3" stroke="#627885" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«verification»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">assessGuestHandoff</text></svg></g></g>
+<g data-model="HL-VC-INFRASTRUCTURE-TRUST-CHAIN" data-parent="technical"><title>HomelabInfrastructureTrustChain::assessInfrastructureTrustPath</title>
+<g transform="translate(1299 330)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 90" width="290" height="90"><title>HomelabInfrastructureTrustChain::assessInfrastructureTrustPath</title><rect class="diagram-card-outline" x=".75" y=".75" width="288.5" height="88.5" rx="3" fill="#edf0f3" stroke="#627885" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«verification»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">assessInfrastructureTrustPath</text></svg></g></g>
+<g data-model="HL-VC-TRUST-ISSUER-RETURN" data-parent="technical"><title>CryptographicTrustVerificationCases::checkIssuerRestoration</title>
+<g transform="translate(920 535)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 90" width="270" height="90"><title>CryptographicTrustVerificationCases::checkIssuerRestoration</title><rect class="diagram-card-outline" x=".75" y=".75" width="268.5" height="88.5" rx="3" fill="#edf0f3" stroke="#627885" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«verification»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">checkIssuerRestoration</text><text x="12" y="54" font-size="11" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">: assessFailureRestoration</text></svg></g></g>
+<g data-model="HL-VC-ISSUER-ORIGINAL-RECOVERY" data-parent="technical"><title>HomelabIssuerProductArchitecture::assessOriginalIssuerRecovery</title>
+<g transform="translate(1299 535)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 90" width="290" height="90"><title>HomelabIssuerProductArchitecture::assessOriginalIssuerRecovery</title><rect class="diagram-card-outline" x=".75" y=".75" width="288.5" height="88.5" rx="3" fill="#edf0f3" stroke="#627885" stroke-width="1.2"/><text x="12" y="22" font-size="10" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">«verification»</text><text x="12" y="39" font-size="13" style="font-family:Arial,sans-serif;text-anchor:start;fill:#16232d;stroke:none">assessOriginalIssuerRecovery</text></svg></g></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VC-TRUST-READINESS-USE" data-kind="dependency" data-from="HL-VC-TRUST-ISSUER-READINESS" data-to="HL-UC-TRUST-USE"><title>CryptographicTrustVerificationCases::Service use</title><polyline class="relationship-line" points="488,375 362,375 "/>
+<path class="relationship-label-leader" d="M425 375 L425 364"/>
+<text x="425" y="359" class="relationship-label">Service use</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VC-TRUST-READINESS-DECISION" data-kind="dependency" data-from="HL-VC-TRUST-ISSUER-READINESS" data-to="HL-FN-TRUST-ACTIVATION"><title>CryptographicTrustVerificationCases::Check key, custody and startup</title><polyline class="relationship-line" points="735,330 735,265 1055,265 1055,190 "/>
+<path class="relationship-label-leader" d="M880 265 L880 255"/>
+<text x="880" y="250" class="relationship-label">Check key, custody and startup</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VC-TRUST-READINESS-HANDOFF" data-kind="dependency" data-from="HL-VC-TRUST-ISSUER-READINESS" data-to="HL-VC-PLATFORM-GUEST-HANDOFF"><title>CryptographicTrustVerificationCases::Guest checks</title><polyline class="relationship-line" points="792,375 920,375 "/>
+<path class="relationship-label-leader" d="M855 375 L855 362"/>
+<text x="855" y="357" class="relationship-label">Guest checks</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VC-TRUST-READINESS-CHAIN" data-kind="dependency" data-from="HL-VC-TRUST-ISSUER-READINESS" data-to="HL-VC-INFRASTRUCTURE-TRUST-CHAIN"><title>CryptographicTrustVerificationCases::Check the exact client path</title><polyline class="relationship-line" points="743,420 743,470 1444,470 1444,420 "/>
+<path class="relationship-label-leader" d="M1060 470 L1060 457"/>
+<text x="1060" y="452" class="relationship-label">Check the exact client path</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VC-TRUST-READINESS-SLA" data-kind="dependency" data-from="HL-VC-TRUST-ISSUER-READINESS" data-to="HL-VC-TRUST-ISSUER-RETURN"><title>CryptographicTrustVerificationCases::Time both milestones</title><polyline class="relationship-line" points="640,420 640,580 920,580 "/>
+<path class="relationship-label-leader" d="M790 580 L790 570"/>
+<text x="790" y="565" class="relationship-label">Time both milestones</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VC-TRUST-READINESS-RESTORE" data-kind="dependency" data-from="HL-VC-TRUST-ISSUER-RETURN" data-to="HL-VC-ISSUER-ORIGINAL-RECOVERY"><title>CryptographicTrustVerificationCases::Original state</title><polyline class="relationship-line" points="1190,580 1299,580 "/>
+<path class="relationship-label-leader" d="M1244 580 L1244 567"/>
+<text x="1244" y="562" class="relationship-label">Original state</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TRUST-ISSUER-ORIGIN" data-kind="dependency" data-from="HL-REQ-TRUST-INDEPENDENT-ISSUER" data-to="HL-UC-TRUST-COMMISSION"><title>CryptographicTrustRequirements::First start</title><polyline class="relationship-line" points="488,145 362,145 "/>
+<path class="relationship-label-leader" d="M425 145 L425 133"/>
+<text x="425" y="128" class="relationship-label">First start</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TRUST-ISSUER-RETURN" data-kind="dependency" data-from="HL-REQ-TRUST-INDEPENDENT-ISSUER" data-to="HL-UC-TRUST-RECOVER"><title>CryptographicTrustRequirements::Restart</title><polyline class="relationship-line" points="530,190 530,235 426,235 426,580 362,580 "/>
+<path class="relationship-label-leader" d="M426 274.5 L433.5 274.5"/>
+<text x="465" y="278" class="relationship-label">Restart</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-TRUST-ACTIVATION-REQUIREMENT" data-kind="dependency" data-from="HL-FN-TRUST-ACTIVATION" data-to="HL-REQ-TRUST-INDEPENDENT-ISSUER"><title>CryptographicTrustFunctionalArchitecture::Release rule</title><polyline class="relationship-line" points="920,145 792,145 "/>
+<path class="relationship-label-leader" d="M855 145 L855 133"/>
+<text x="855" y="128" class="relationship-label">Release rule</text></g>
+<g class="diagram-relationship" style="--flow-end:url(#flow);--dependency-end:url(#dependency)" data-relation="HL-VC-TRUST-READINESS-CLONE" data-kind="dependency" data-from="HL-VC-TRUST-ISSUER-READINESS" data-to="HL-VC-ISSUER-CLONE"><title>CryptographicTrustVerificationCases::Image and clone</title><polyline class="relationship-line" points="792,344 832,344 832,296 1444,296 1444,190 "/>
+<path class="relationship-label-leader" d="M1270 296 L1270 281"/>
+<text x="1270" y="276" class="relationship-label">Image and clone</text></g>
+</svg>

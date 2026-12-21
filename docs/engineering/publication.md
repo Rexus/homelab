@@ -52,6 +52,9 @@ native view filters.
 | `control-acknowledged-state-backing` | `HL-VIEW-CONTROL-STATE-BACKING` | [Control \| State backing for API, directory and issuer](../../architecture/generated/resilience/HomelabControlStateBacking.svg) | Which reference components and backing must a Control host-loss trial observe? |
 | `delivery-cross-tier-authority` | `HL-VIEW-DELIVERY-CROSS-TIER` | [Delivery \| Independent reconciliation and release scope](../../architecture/generated/software-delivery/CrossTierDeliveryAuthority.svg) | Which actor advances accepted Tier 1 application intent, and which reconciler may apply it? |
 | `resource-access-boundaries` | `HL-VIEW-RESOURCE-ACCESS-BOUNDARIES` | [Service access \| Resource authorization boundaries](../../architecture/generated/service-access/ResourceAccessBoundaries.svg) | Which existing responsibilities qualify a protected service operation? |
+| `cryptographic-trust-solution` | `HL-VIEW-CRYPTOGRAPHIC-TRUST-SOLUTION` | [Cryptographic Trust \| Certificate authority solution](../../architecture/generated/trust/CryptographicTrustSolution.svg) | Which online services, shared guest resources and independent custody inputs support application trust? |
+| `certificate-lifecycle` | `HL-VIEW-CERTIFICATE-LIFECYCLE` | [Certificate renewal and revocation](../../architecture/generated/trust/CertificateLifecycle.svg) | What permits replacement and how is client rejection of the old serial established? |
+| `trust-issuer-handoff` | `HL-VIEW-TRUST-ISSUER-HANDOFF` | [Cryptographic Trust \| Issuer readiness and recovery](../../architecture/generated/trust/CryptographicTrustHandoff.svg) | What must an operator demonstrate for initial use and for restoration? |
 | `infrastructure-issuer-realization` | `HL-VIEW-INFRASTRUCTURE-ISSUER-REALIZATION` | [Trust \| Infrastructure issuer placement](../../architecture/generated/trust/HomelabIssuerProductArchitecture.svg) | Which service processes and shared providers support the selected infrastructure issuer? |
 | `original-infrastructure-issuer-recovery` | `HL-VIEW-ISSUER-ORIGINAL-RECOVERY` | [Trust \| Original issuer recovery](../../architecture/generated/trust/OriginalIssuerRecovery.svg) | Which compatible inputs and separate approval let the original infrastructure issuer resume with the approved writer? |
 | `infrastructure-issuer-routine-public-objects` | `HL-VIEW-INFRASTRUCTURE-ISSUER-ROUTINE-PUBLIC-OBJECTS` | [Trust \| Routine issuer public objects](../../architecture/generated/trust/InfrastructureIssuerRoutinePublicObjects.svg) | Which public issuer objects reach the existing publication input? |
@@ -128,6 +131,18 @@ native view filters.
 | `approved-artifact-delivery` | `HL-VIEW-APPROVED-ARTIFACT-DELIVERY` | [Approved artifact delivery](../../architecture/generated/software-delivery/ApprovedArtifactDelivery.svg) | Which authorities publish, authorize and retrieve an approved OCI digest? |
 | `registry-publication-retrieval` | `HL-VIEW-ARTIFACT-REGISTRY-AUTHORITY` | [Registry publication and retrieval](../../architecture/generated/software-delivery/ArtifactRegistryAuthority.svg) | Which approved clients publish and retrieve versions at the registry boundary? |
 | `identity-reference-deployment` | `HL-VIEW-IDENTITY-REFERENCE-DEPLOYMENT` | [Identity Reference Deployment](../../architecture/generated/control-services/IdentityReferenceDeployment.svg) | Where do the reference directory, identity provider and its database run, and which paths join them? |
+| `identity-passwordless-access` | `HL-VIEW-IDENTITY-FACTORS` | [Identity \| Passwordless sign-in and elevation](../../architecture/generated/control-services/PasswordlessAccess.svg) | Which registrations and authorities distinguish ordinary use from administrator approval? |
+| `identity-host-administration` | `HL-VIEW-IDENTITY-SSH` | [Identity \| SSH routes and target privileges](../../architecture/generated/control-services/HostAdministration.svg) | Which routes reach each tier and where does the host enforce privileges? |
+| `identity-workstation-issuance` | `HL-VIEW-IDENTITY-ISSUE` | [Identity \| Workstation proof and SSH issuance](../../architecture/generated/control-services/WorkstationIssuance.svg) | Which user and device proofs authorize listener certificates? |
+| `identity-administrator-elevation` | `HL-VIEW-IDENTITY-ELEVATION` | [Identity \| Controlled administrator elevation](../../architecture/generated/control-services/AdministratorElevation.svg) | How does an admitted user switch accounts and obtain one narrowly scoped command permit? |
+| `identity-withdrawal` | `HL-VIEW-IDENTITY-WITHDRAWAL` | [Identity \| Withdrawal and session termination](../../architecture/generated/control-services/IdentityWithdrawal.svg) | Which owners must confirm denial and session closure by their deadlines? |
+| `withdrawal-receipts` | `HL-VIEW-WITHDRAWAL-RECEIPTS` | [Identity \| Withdrawal receipts](../../architecture/generated/control-services/WithdrawalReceipts.svg) | Which original and independent receipt establish each realm and workstation withdrawal? |
+| `target-receipts` | `HL-VIEW-TARGET-RECEIPTS` | [Identity \| Target receipts](../../architecture/generated/control-services/TargetReceipts.svg) | Which target decision releases one transition and which evidence confirms login closure? |
+| `identity-protected-evidence` | `HL-VIEW-IDENTITY-EVIDENCE` | [Identity \| Protected access evidence](../../architecture/generated/control-services/IdentityProtectedEvidence.svg) | Which journal or pod collector carries each decision to its protected original? |
+| `identity-audited-retirement` | `HL-VIEW-AUDITED-RETIREMENT` | [Identity \| Independent retirement receipt](../../architecture/generated/trust-and-evidence/IndependentRetirementReceipt.svg) | Which owner and independent records must agree before the broker reports retirement? |
+| `issuer-receipt` | `HL-VIEW-ISSUER-RECEIPT` | [Trust \| Issuer receipt and leaf release](../../architecture/generated/trust/IssuerReceipt.svg) | Which original, confirmation and current certificate status allow release? |
+| `protected-logging-sensitive` | `HL-VIEW-SENSITIVE` | [Protected logging \| Security-sensitive operations](../../architecture/generated/trust-and-evidence/SensitiveOperationCoverage.svg) | Which Identity and issuer decisions require independent evidence before acknowledgment? |
+| `identity-human-enrollment` | `HL-VIEW-IDENTITY-ENROLL` | [Identity \| Workstation and WebAuthn enrollment](../../architecture/generated/control-services/HumanEnrollment.svg) | Which credentials and controls protect ordinary sign-in at each verifier? |
 | `private-kubernetes-api-endpoint` | `HL-VIEW-PRIVATE-KUBERNETES-API-ENDPOINT` | [Private Control Kubernetes API Endpoint](../../architecture/generated/platform/kubernetes/HomelabPrivateApiEndpoint.svg) | How does the private Control API VIP reach Control KaaS through independent gateways? |
 | `private-api-gateway-backing` | `HL-VIEW-PRIVATE-API-GATEWAY-BACKING` | [Private Control API \| Gateway placement and VIP recovery](../../architecture/generated/platform/kubernetes/PrivateApiGatewayBacking.svg) | Which hosts run the two gateway examples and how does the private VIP recover after one gateway fails? |
 | `published-service-reference` | `HL-VIEW-PUBLISHED-SERVICE-REFERENCE` | [Public Edge Reference Deployment](../../architecture/generated/service-access/PublicEdgeReference.svg) | How do a configured VIP and the Tier 2 edge pool publish one approved application origin? |
@@ -155,6 +170,7 @@ native view filters.
 | `delivery-spinnaker-recovery` | `HL-VIEW-DELIVERY-SPINNAKER-RECOVERY` | [Spinnaker runtime and recovery](../../architecture/generated/software-delivery/SpinnakerRuntimeAndRecovery.svg) | Where does Spinnaker retain its state, and how does the file-backup path recover it? |
 | `delivery-harbor-runtime` | `HL-VIEW-DELIVERY-HARBOR-RUNTIME` | [Harbor registry reference](../../architecture/generated/software-delivery/HarborRegistryReference.svg) | Which endpoint, services and retained datasets support scoped OCI access? |
 | `delivery-boot-image-publication` | `HL-VIEW-DELIVERY-BOOT-IMAGE-PUBLICATION` | [Boot image publication](../../architecture/generated/software-delivery/BootImagePublication.svg) | How does a candidate bootable disk become an approved Tier 0 template? |
+| `observability-solution` | `HL-VIEW-OBSERVABILITY-SOLUTION` | [Services KaaS solution](../../architecture/generated/trust-and-evidence/ObservabilitySolution.svg) | Which stores and readers serve approved signals while Tier 0 retains custody and independent monitoring? |
 | `observability-signal-paths` | `HL-VIEW-OBSERVABILITY-SIGNAL-PATHS` | [Approved signal paths](../../architecture/generated/trust-and-evidence/ObservabilitySignalPaths.svg) | Where do approved operational signals go, and where does protected evidence retain separate authority? |
 | `observability-reader-paths` | `HL-VIEW-OBSERVABILITY-READER-PATHS` | [Authorized observability readers](../../architecture/generated/trust-and-evidence/ObservabilityReaderPaths.svg) | Which authorization and query paths serve metrics readers and search readers? |
 | `log-and-trace-queries` | `HL-VIEW-LOG-AND-TRACE-QUERIES` | [Log and trace queries](../../architecture/generated/trust-and-evidence/ObservabilityLogAndTraceQueries.svg) | How does OpenSearch Dashboards query its approved OpenSearch indices? |
@@ -183,6 +199,8 @@ native view filters.
 | `identity-guest-realization` | `HL-VIEW-IDENTITY-GUEST-REALIZATION` | [Dedicated FreeIPA guests](../../architecture/generated/control-services/IdentityGuestRealization.svg) | How do the existing directory primary and replica reach the approved EL image, network, guest disks, and Proxmox providers? |
 | `protected-logging-receiver` | `HL-VIEW-PROTECTED-LOGGING-RECEIVER` | [Protected logging receiver guest](../../architecture/generated/trust-and-evidence/ProtectedLoggingReceiverRealization.svg) | How does log-1 host syslog-ng, attach to the management network and preserve originals on a separate local disk? |
 | `protected-logging-routing` | `HL-VIEW-PROTECTED-LOGGING-ROUTING` | [Protected logging receiver and routing choices](../../architecture/generated/trust-and-evidence/ProtectedLoggingRoutingChoices.svg) | Which endpoint does the supplied sender use, and which unselected integrations can add sender redundancy or a shared endpoint? |
+| `protected-logging-solution` | `HL-VIEW-PROTECTED-LOGGING-SOLUTION` | [Collection and custody](../../architecture/generated/trust-and-evidence/ProtectedLoggingSolution.svg) | Where are the early issuer records, enrolled stream and retained originals? |
+| `protected-logging-producer` | `HL-VIEW-PROTECTED-LOGGING-PRODUCER` | [Issuer journal and audit streams](../../architecture/generated/trust-and-evidence/ProtectedLoggingProducer.svg) | Which local source does each sender read and where does log-1 retain its original? |
 | `protected-checkpoint-recovery` | `HL-VIEW-PROTECTED-CHECKPOINT-RECOVERY` | [Protected logging original custody and checkpoint recovery](../../architecture/generated/trust-and-evidence/ProtectedLoggingCheckpointRecovery.svg) | Where are regulatory originals, completed checkpoint copies and independent backups retained, and what is required separately for a durable receipt? |
 | `public-edge-clone-provenance` | `HL-VIEW-PUBLIC-EDGE-CLONE-PROVENANCE` | [Public edge approved template and cloned guest](../../architecture/generated/service-access/PublicEdgeCloneProvenance.svg) | Which boot image and device defaults does the template supply, and what does the cloned VM own and configure? |
 | `public-edge-template-contents` | `HL-VIEW-PUBLIC-EDGE-TEMPLATE-CONTENTS` | [Public edge approved Linux template contents](../../architecture/generated/service-access/PublicEdgeTemplateContents.svg) | Which approved OS and selected guest-agent package does the stopped template contain? |
@@ -241,6 +259,12 @@ update the guide checker to recognize that specific replacement in the same sect
 Until review, the checker requires each reference figure to stay visible.
 
 ## Publish and check
+
+On a busy workstation, `export HOMELAB_NATIVE_TIMEOUT_MINUTES=30` allows
+more wall time for each full native validation, selection and probe run.
+This optional setting accepts whole minutes from 1 through 60. The longer
+of the default and requested limits applies. Leave it unset for normal runs.
+The same native checks and acceptance criteria apply throughout.
 
 Software Intake and the boot-protection view are listed beside System Overall in
 `HomelabLogicalArchitecture.sysml`. They use the actual `HL-INTAKE` and `HL-TRUST` overview
@@ -317,6 +341,15 @@ the same native targets, types and semantic identities; they add no view-only sy
 When changing the renderer, check both the binding in the native source and the endpoints in
 the saved view before retiring this workaround.
 
+The [issuer producer detail](../deployment/stage-03-logging/README.md#step-3-select-producers)
+shows the native owners and the suppliers each part depends on. In the pinned CLI,
+selecting the leaf parts for a cross-file flow with nested dot paths produces an
+endpoint mismatch. The [product](../../architecture/model/cloud-service-management/operations/ProtectedLoggingProductArchitecture.sysml)
+keeps `HL-PL-SUBMISSION` and `HL-PL-STREAM-RECORDS` on the typed collection.
+The [receiver guest](../../architecture/model/cloud-service-management/operations/IndependentOperationsProductArchitecture.sysml)
+owns the flow to its disk. The dashed links in the detail identify prerequisites.
+Check the native flow separately and revisit leaf selection when changing the CLI.
+
 The placement view uses [HomelabPlacementViews.sysml](../../architecture/model/views/HomelabPlacementViews.sysml)
 as its single rendering input, with subject `HL-PLACEMENT-CONTEXT`. Its typed references and volume
 redefinitions bind existing contextual occurrences across the logical/product files; they do not
@@ -357,20 +390,28 @@ The deployment and maintenance figures use the same four runtime-to-server alloc
 The Ceph view expands real host-owned parts. The publication check resolves each column
 to the selected runtime, checks native ownership and matches the daemon counts and
 manager visibility against the selected host vectors.
-The 80 saved layout files select 156 views. The guide check verifies published embeds
+Use the count reported by `local_views.py --check` for the current selection.
+The guide check verifies published embeds
 and their exact native captions. It also checks that the original reader figures remain
 visible in order unless covered by a recorded replacement.
 
 The publisher evaluates the registered native fixtures in one load of the validated source set.
-Each fixture keeps its own `Prove()` calculation. Only an exact match for every case bit
-sets its suite bit in `.tmp/skyview/PublicationProbes.json`. A missing suite, diagnostic,
+Each fixture keeps its own `Prove()` calculation with up to 31 case bits, within the
+pinned pilot's integer range. Every fixture must match its exact expected mask.
+In `.tmp/skyview/PublicationProbes.json`, zero means all suites matched. A positive
+value identifies the first failing suite in registry order, counting from one.
+Later suites remain unqualified until the full run passes. A missing suite, diagnostic,
 invalid result or source change blocks publication. The manifest retains each fixture hash,
 case count and scope. `intakeContinuityAssessment` covers 16 synthetic cases for lower-tier
 dependencies and retained software. `availabilityAssessment` checks VM populations, host
 loss margins and synthetic SLA outcomes. `foundationHandoffAssessment` checks 31 cases for
 execution access, connected and offline acquisition, template selection and state custody.
-`trustLoggingAssessment` checks 16 producer enrollment, approval and retention decisions.
-`operationsVisibilityAssessment` checks 16 silence, response, query and notification decisions.
+`trustChainAssessment` checks 29 chain, activation, replacement, expiry and revocation decisions.
+`trustLoggingAssessment` checks 30 enrollment, approval, continuity and source release decisions.
+`logProducerAssessment` checks the [selected stream set and replay criteria](../../tests/fixtures/ProtectedLogProducerProbe.sysml)
+in 16 cases. The issuer selection has two members. The `log-1` starter has one.
+Empty, incomplete or duplicated selections and missing replay evidence must fail.
+`operationsVisibilityAssessment` checks 26 silence, response, query coverage, projection and notification decisions.
 The [private checks](operations-evidence.md) use separate observations for each exercise.
 
 The [Stage 10 application handoff](../deployment/stage-10-lab-environments/step-3a-application.md#verify-the-application-release)
@@ -378,7 +419,19 @@ and [cross-tier review](service-continuity.md) use the following synthetic asses
 
 | Manifest assessment | Native fixture | Cases | What it checks |
 | --- | --- | ---: | --- |
-| `identityAccessAssessment` | [IdentityAccessProbe](../../tests/fixtures/IdentityAccessProbe.sysml) | 16 | Scoped human access, withdrawal and independent recovery |
+| `identityAccessAssessment` | [IdentityAccessProbe](../../tests/fixtures/IdentityAccessProbe.sysml) | 31 | Scoped human access, commissioning, withdrawal and independent credential recovery |
+| `hostAdministrationAssessment` | [HostAdministrationProbe](../../tests/fixtures/HostAdministrationProbe.sysml) | 31 | Enrolled access, tier-specific routes, account pairing, exact commands and unrestricted approval |
+| `workstationIssuanceAssessment` | [WorkstationIssuanceProbe](../../tests/fixtures/WorkstationIssuanceProbe.sysml) | 30 | Device binding, challenge, lifetime, listener set and permission checks |
+| `administratorElevationAssessment` | [AdministratorElevationProbe](../../tests/fixtures/AdministratorElevationProbe.sysml) | 24 | Paired identity, one-use approval, protected session and exact diagnostic arguments |
+| `identityWithdrawalAssessment` | [IdentityWithdrawalProbe](../../tests/fixtures/IdentityWithdrawalProbe.sysml) | 30 | Owner deadlines, termination, unaffected access, coverage and separate recovery milestones |
+| `protectedEventAssessment` | [ProtectedEventProbe](../../tests/fixtures/ProtectedEventProbe.sysml) | 20 | Issuer and access outcomes, exact scope, origin, event identity, digest, timeliness, redaction and missing or duplicate records |
+| `independentReceiptAssessment` | [IndependentReceiptProbe](../../tests/fixtures/IndependentReceiptProbe.sysml) | 31 | Selected voters, placement alternatives, quorum, committed indexes, exact replay and owner acknowledgment |
+| `issuerReceiptAssessment` | [IssuerReceiptProbe](../../tests/fixtures/IssuerReceiptProbe.sysml) | 28 | Issuer commit, matching receipt, permitted release and continued revocation |
+| `withdrawalReceiptAssessment` | [WithdrawalReceiptProbe](../../tests/fixtures/WithdrawalReceiptProbe.sysml) | 23 | Realm and workstation effects, exact scope, active denial, live proof and evidence-only recovery |
+| `targetReceiptAssessment` | [TargetReceiptProbe](../../tests/fixtures/TargetReceiptProbe.sysml) | 20 | Switch and command release, blocked root, receipt loss, replay, frozen scope and current absence |
+| `auditContinuityAssessment` | [AuditContinuityProbe](../../tests/fixtures/AuditContinuityProbe.sysml) | 27 | Mandatory refusals, voter loss, no quorum, single effect, continued denial, evidence-only recovery and SLA requalification |
+| `sensitiveOperationAssessment` | [SensitiveOperationProbe](../../tests/fixtures/SensitiveOperationProbe.sysml) | 31 | Selected issuer and access operations, exact ingress and producer coverage, decision binding, denied access, evidence and release |
+| `humanEnrollmentAssessment` | [HumanEnrollmentProbe](../../tests/fixtures/HumanEnrollmentProbe.sysml) | 22 | Two independent keys per ordinary user, local and browser policy, refusal and recovery prerequisites |
 | `secretLifecycleAssessment` | [SecretLifecycleProbe](../../tests/fixtures/SecretLifecycleProbe.sysml) | 16 | Consumer scope, replacement, retirement and recovery |
 | `workloadExecutionAssessment` | [WorkloadExecutionProbe](../../tests/fixtures/WorkloadExecutionProbe.sysml) | 12 | Deployment revision, controller ownership, scheduled nodes and Service targets |
 | `deliveryHandoffAssessment` | [DeliveryHandoffProbe](../../tests/fixtures/DeliveryHandoffProbe.sysml) | 16 | Current revision, target, artifact, writer and application readiness |
@@ -553,7 +606,9 @@ tier bands and alternatives. A frame cannot own a network or a service.
 
 The manifest's `containmentAssessment` checks native composite ownership for the two cache guests,
 their OSs, devices and services, network plan zones and networks, gateway policy zones and the
-aligned Proxmox profile's SDN zones and VNets. It compares selected nesting in the proxy, guest,
+aligned Proxmox profile's SDN zones and VNets. It checks the issuer's journal, appender,
+forwarder and individual streams, the receiver under its OS and the data disk under its VM.
+It compares selected nesting in the proxy, guest,
 network and attachment views with the native parents. In the [Platform solution](../deployment/foundation/proxmox/README.md#figure-platform-solution)
 it checks the nesting of the selected provider roles, Proxmox runtimes and physical equipment.
 It also compares each runtime's server in the view with the native allocation.

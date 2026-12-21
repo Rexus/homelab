@@ -423,6 +423,30 @@ package HomelabViews {
         satisfy protectedEvidenceReceiptViewpoint;
         expose HomelabTrustAndEvidenceContracts::'Qualified audit receipt exchange';
     }
+    viewpoint def <'HL-VP-SENSITIVE'> SensitiveOperationViewpoint {
+        doc /* Which Trust and Identity operations must independently confirm their
+            committed outcome before reporting success? */
+    }
+    viewpoint sensitiveOperationViewpoint : SensitiveOperationViewpoint;
+    view <'HL-VIEW-SENSITIVE'> sensitiveOperationCoverage {
+        satisfy sensitiveOperationViewpoint;
+        expose CryptographicTrustProductArchitecture::issuerOperations;
+        expose IdentityProductArchitecture::accessOperations;
+        expose ProtectedLoggingProductArchitecture::'Independent receipt authority';
+        expose ProtectedLoggingFunctionalArchitecture::ReviewAuditContinuity;
+        expose ProtectedLoggingVerificationCases::assessAuditContinuity;
+    }
+    viewpoint def <'HL-VP-AUDITED-RETIREMENT'> AuditedRetirementViewpoint {
+        doc /* Where are retirement and its terminal outcome committed and which independent
+            evidence must be verified before an individual success can be returned? */
+    }
+    viewpoint auditedRetirementViewpoint : AuditedRetirementViewpoint;
+    view <'HL-VIEW-AUDITED-RETIREMENT'> auditedRetirement {
+        satisfy auditedRetirementViewpoint;
+        expose IdentityProductArchitecture::'Passwordless host access'::'Host access broker'::'Admin WebAuthn RP';
+        expose ProtectedLoggingProductArchitecture::'Independent receipt authority';
+        expose ProtectedLoggingFunctionalArchitecture::reviewReceipt;
+    }
     viewpoint def <'HL-VP-LOGGING-AND-TELEMETRY'> LoggingAndTelemetryViewpoint {
         doc /* Who owns protected originals, derived queries and compatible recovery copies? */
     }
@@ -463,6 +487,101 @@ package HomelabViews {
     view <'HL-VIEW-IDENTITY-REFERENCE-DEPLOYMENT'> identityReferenceDeployment {
         satisfy identityReferenceDeploymentViewpoint;
         expose IdentityProductArchitecture::'Identity deployment reference';
+    }
+    viewpoint def <'HL-VP-IDENTITY-FACTORS'> HumanSignInViewpoint {
+        doc /* Which credentials and authorities distinguish ordinary sign-in from approval of an account switch? */
+    }
+    viewpoint humanSignInViewpoint : HumanSignInViewpoint;
+    view <'HL-VIEW-IDENTITY-FACTORS'> passwordlessAccess {
+        satisfy humanSignInViewpoint;
+        expose IdentityProductArchitecture::'Passwordless host access';
+        expose IdentityFunctionalArchitecture::HumanProofAccepted;
+    }
+    viewpoint def <'HL-VP-IDENTITY-ENROLL'> HumanEnrollmentViewpoint {
+        doc /* Where are the personal and spare keys registered and which policies enforce each sign-in? */
+    }
+    viewpoint humanEnrollmentViewpoint : HumanEnrollmentViewpoint;
+    view <'HL-VIEW-IDENTITY-ENROLL'> humanEnrollment {
+        satisfy humanEnrollmentViewpoint;
+        expose IdentityProductArchitecture::'Passwordless host access';
+        expose IdentityFunctionalArchitecture::checkHumanEnrollment;
+    }
+    viewpoint def <'HL-VP-IDENTITY-ISSUE'> WorkstationIssuanceViewpoint {
+        doc /* How does the broker bind a verified sign-in and local device proof to a short-lived listener certificate? */
+    }
+    viewpoint workstationIssuanceViewpoint : WorkstationIssuanceViewpoint;
+    view <'HL-VIEW-IDENTITY-ISSUE'> workstationIssuance {
+        satisfy workstationIssuanceViewpoint;
+        expose IdentityProductArchitecture::'Passwordless host access';
+        expose IdentityFunctionalArchitecture::checkWorkstationIssuance;
+    }
+    viewpoint def <'HL-VP-IDENTITY-ELEVATION'> AdministratorElevationViewpoint {
+        doc /* How does a managed target distinguish the paired switch, a diagnostic and an unrestricted request? */
+    }
+    viewpoint administratorElevationViewpoint : AdministratorElevationViewpoint;
+    view <'HL-VIEW-IDENTITY-ELEVATION'> administratorElevation {
+        satisfy administratorElevationViewpoint;
+        expose IdentityProductArchitecture::'Passwordless host access';
+        expose IdentityFunctionalArchitecture::checkHostAccess;
+    }
+    viewpoint def <'HL-VP-TARGET-RECEIPTS'> TargetReceiptsViewpoint {
+        doc /* Which host decision permits one transition, and when can the
+            operator confirm an active session has ended? */
+    }
+    viewpoint targetReceiptsViewpoint : TargetReceiptsViewpoint;
+    view <'HL-VIEW-TARGET-RECEIPTS'> targetReceipts {
+        satisfy targetReceiptsViewpoint;
+        expose IdentityProductArchitecture::'Passwordless host access'::'Control target';
+        expose IdentityProductArchitecture::accessOperations::'Authorize target command';
+        expose IdentityProductArchitecture::accessOperations::'Terminate active session';
+        expose IdentityFunctionalArchitecture::TargetRelease;
+        expose IdentityFunctionalArchitecture::ClosureConfirmed;
+        expose ProtectedLoggingProductArchitecture::'Independent receipt authority';
+        expose IdentityVerificationCases::assessTargetReceipts;
+    }
+    viewpoint def <'HL-VP-WITHDRAWAL-RECEIPTS'> WithdrawalReceiptsViewpoint {
+        doc /* Which original supports each denial, and which live evidence
+            allows the operator to report that withdrawal as confirmed? */
+    }
+    viewpoint withdrawalReceiptsViewpoint : WithdrawalReceiptsViewpoint;
+    view <'HL-VIEW-WITHDRAWAL-RECEIPTS'> withdrawalReceipts {
+        satisfy withdrawalReceiptsViewpoint;
+        expose IdentityProductArchitecture::'Passwordless host access';
+        expose IdentityProductArchitecture::accessOperations::'Remove realm access';
+        expose IdentityProductArchitecture::accessOperations::'Remove local sign-in';
+        expose IdentityFunctionalArchitecture::WithdrawalAcknowledged;
+        expose ProtectedLoggingProductArchitecture::'Independent receipt authority';
+        expose IdentityVerificationCases::assessWithdrawalReceipts;
+    }
+
+    viewpoint def <'HL-VP-IDENTITY-WITHDRAWAL'> IdentityWithdrawalViewpoint {
+        doc /* Which owners must confirm denial and active session termination within their approved windows? */
+    }
+    viewpoint identityWithdrawalViewpoint : IdentityWithdrawalViewpoint;
+    view <'HL-VIEW-IDENTITY-WITHDRAWAL'> identityWithdrawal {
+        satisfy identityWithdrawalViewpoint;
+        expose IdentityProductArchitecture::'Passwordless host access';
+        expose IdentityFunctionalArchitecture::checkWithdrawal;
+        expose IdentityFunctionalArchitecture::checkCredentialRecovery;
+    }
+    viewpoint def <'HL-VP-IDENTITY-EVIDENCE'> AccessEvidenceViewpoint {
+        doc /* Which host or pod supplies each decision and where is its protected original? */
+    }
+    viewpoint accessEvidenceViewpoint : AccessEvidenceViewpoint;
+    view <'HL-VIEW-IDENTITY-EVIDENCE'> identityProtectedEvidence {
+        satisfy accessEvidenceViewpoint;
+        expose IdentityProductArchitecture::'Access lifecycle evidence';
+        expose IdentityProductArchitecture::'Passwordless host access';
+        expose IdentityFunctionalArchitecture::reviewAccessEvents;
+    }
+    viewpoint def <'HL-VP-IDENTITY-SSH'> HostAdministrationViewpoint {
+        doc /* Which SSH routes reach each tier and where is privileged work authorized? */
+    }
+    viewpoint hostAdministrationViewpoint : HostAdministrationViewpoint;
+    view <'HL-VIEW-IDENTITY-SSH'> hostAdministration {
+        satisfy hostAdministrationViewpoint;
+        expose IdentityProductArchitecture::'Passwordless host access';
+        expose IdentityFunctionalArchitecture::checkHostAccess;
     }
     viewpoint def <'HL-VP-PRIVATE-KUBERNETES-API-ENDPOINT'> PrivateKubernetesApiEndpointViewpoint {
         doc /* How does the private Control API VIP reach Control KaaS through independent gateways? */
@@ -738,6 +857,100 @@ package HomelabViews {
     view <'HL-VIEW-INFRASTRUCTURE-TRUST-CHAIN'> infrastructureTrustChain {
         satisfy infrastructureTrustChainViewpoint;
         expose HomelabInfrastructureTrustChain::infrastructureTrustChain;
+    }
+    viewpoint def <'HL-VP-CRYPTOGRAPHIC-TRUST-SOLUTION'> CryptographicTrustSolutionViewpoint {
+        doc /* What must be ready for an application to use the infrastructure CA?
+            Distinguish the offline ceremony, online issuer, publication, signing
+            provider, independent recovery and shared guest infrastructure. */
+    }
+    viewpoint cryptographicTrustSolutionViewpoint : CryptographicTrustSolutionViewpoint;
+    view <'HL-VIEW-CRYPTOGRAPHIC-TRUST-SOLUTION'> cryptographicTrustSolution {
+        satisfy cryptographicTrustSolutionViewpoint;
+        expose CryptographicTrustProductArchitecture::'Certificate authority solution';
+        expose HomelabIssuerProductArchitecture::'Infrastructure issuer reference';
+        expose HomelabOfflineCertificateAuthority::ceremony;
+        expose HomelabRuntimeTrust::runtimeTrust;
+    }
+    viewpoint def <'HL-VP-CERTIFICATE-LIFECYCLE'> CertificateLifecycleViewpoint {
+        doc /* When can the service install a replacement and how does a client
+            demonstrate rejection of the revoked certificate? */
+    }
+    viewpoint certificateLifecycleViewpoint : CertificateLifecycleViewpoint;
+    view <'HL-VIEW-CERTIFICATE-LIFECYCLE'> certificateLifecycle {
+        satisfy certificateLifecycleViewpoint;
+        expose CryptographicTrustProductArchitecture::'Certificate lifecycle';
+        expose CryptographicTrustUseCases::replaceOrWithdrawLeaf;
+        expose CryptographicTrustRequirements::leafLifecycle;
+        expose CryptographicTrustVerificationCases::assessLeafLifecycle;
+    }
+    viewpoint def <'HL-VP-ISSUER-RECEIPT'> IssuerReceiptViewpoint {
+        doc /* What withholds a new leaf, preserves denial and confirms the original
+            OpenXPKI workflow after the issuer commits its decision? */
+    }
+    viewpoint issuerReceiptViewpoint : IssuerReceiptViewpoint;
+    view <'HL-VIEW-ISSUER-RECEIPT'> issuerReceipt {
+        satisfy issuerReceiptViewpoint;
+        expose HomelabIssuerProductArchitecture::'Infrastructure issuer reference';
+        expose CryptographicTrustProductArchitecture::issuerOperations;
+        expose CryptographicTrustRequirements::issuerReceipts;
+        expose CryptographicTrustVerificationCases::assessIssuerReceipts;
+    }
+    viewpoint def <'HL-VP-PROTECTED-LOGGING-SOLUTION'> ProtectedLoggingSolutionViewpoint {
+        doc /* Which paths deliver enrolled records to the collector and who
+            retains the earlier issuer records and the subsequent originals? */
+    }
+    viewpoint protectedLoggingSolutionViewpoint : ProtectedLoggingSolutionViewpoint;
+    view <'HL-VIEW-PROTECTED-LOGGING-SOLUTION'> protectedLoggingSolution {
+        satisfy protectedLoggingSolutionViewpoint;
+        expose ProtectedLoggingProductArchitecture::'Protected logging solution';
+        expose ProtectedLoggingFunctionalArchitecture::reviewHandoff;
+        expose ProtectedLoggingVerificationCases::assessProtectedHandoff;
+        expose ProtectedLoggingVerificationCases::assessOriginalCustody;
+    }
+    viewpoint def <'HL-VP-PROTECTED-LOGGING-PRODUCER'> ProtectedLoggingProducerViewpoint {
+        doc /* Which local sources feed each enrolled stream, where does the receiver
+            retain the originals and how is continuity checked after interruption? */
+    }
+    viewpoint protectedLoggingProducerViewpoint : ProtectedLoggingProducerViewpoint;
+    view <'HL-VIEW-PROTECTED-LOGGING-PRODUCER'> protectedLoggingProducer {
+        satisfy protectedLoggingProducerViewpoint;
+        expose ProtectedLoggingProductArchitecture::'Issuer evidence path';
+        expose HomelabIssuerProductArchitecture::'Infrastructure issuer reference'::'ca-1';
+        expose IndependentOperationsProductArchitecture::'Protected logging reference path'::'log-1';
+        expose ProtectedLoggingFunctionalArchitecture::reviewProducer;
+        expose ProtectedLoggingVerificationCases::assessProducerContinuity;
+    }
+    viewpoint def <'HL-VP-OBSERVABILITY-SOLUTION'> ObservabilitySolutionViewpoint {
+        doc /* How do approved signals reach the Services KaaS readers while
+            original custody and independent monitoring remain available separately? */
+    }
+    viewpoint observabilitySolutionViewpoint : ObservabilitySolutionViewpoint;
+    view <'HL-VIEW-OBSERVABILITY-SOLUTION'> observabilitySolution {
+        satisfy observabilitySolutionViewpoint;
+        expose ObservabilityProductArchitecture::'Services KaaS observability solution';
+        expose ObservabilityRequirements::completeRead;
+        expose ObservabilityRequirements::restrictedCopy;
+        expose ObservabilityVerificationCases::assessQueryRecovery;
+        expose ObservabilityVerificationCases::assessSearchScope;
+    }
+    viewpoint def <'HL-VP-TRUST-ISSUER-HANDOFF'> TrustIssuerHandoffViewpoint {
+        doc /* Which commissioning, use and recovery scenarios must the operator
+            demonstrate, and what technical checks inform the owner's decision? */
+    }
+    viewpoint trustIssuerHandoffViewpoint : TrustIssuerHandoffViewpoint;
+    view <'HL-VIEW-TRUST-ISSUER-HANDOFF'> trustIssuerHandoff {
+        satisfy trustIssuerHandoffViewpoint;
+        expose CryptographicTrustUseCases::commissionIssuer;
+        expose CryptographicTrustUseCases::useInfrastructureTrust;
+        expose CryptographicTrustUseCases::recoverIssuer;
+        expose CryptographicTrustRequirements::independentIssuer;
+        expose CryptographicTrustFunctionalArchitecture::assessActivation;
+        expose CryptographicTrustVerificationCases::assessIssuerReadiness;
+        expose CryptographicTrustVerificationCases::checkIssuerRestoration;
+        expose HomelabIssuerProductArchitecture::checkIssuerClone;
+        expose PlatformVerificationCases::assessGuestHandoff;
+        expose HomelabInfrastructureTrustChain::assessInfrastructureTrustPath;
+        expose HomelabIssuerProductArchitecture::assessOriginalIssuerRecovery;
     }
     viewpoint def <'HL-VP-INFRASTRUCTURE-ISSUER-REALIZATION'> InfrastructureIssuerRealizationViewpoint {
         doc /* How is the selected OpenXPKI issuer deployed, attached and backed by shared providers? */

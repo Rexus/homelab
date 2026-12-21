@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1560 885" role="img" aria-labelledby="title" data-view-id="protected-control-node-collection">
 <title id="title">Protected logging | Control node collectors</title>
-<metadata>renderer=skyview-svg-12; source-sha256=d1cf2008acb53c4a36ab27e404b2d7196932d6cc3a289938f4f6f021a7c04dde; view-sha256=daa12f3888a53bfaae3ca0fc18a55ad2dc37d766798be7687cee8783234d1653</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=77ed922fca83be66d84b375b598366979c9fea2e411fc9a85961460db5815907; view-sha256=daa12f3888a53bfaae3ca0fc18a55ad2dc37d766798be7687cee8783234d1653</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

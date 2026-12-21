@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" data-theme="light" viewBox="0 0 1620 1025" role="img" aria-labelledby="title" data-view-id="observability-workload-placement">
 <title id="title">Lab | Workload telemetry placement</title>
-<metadata>renderer=skyview-svg-12; source-sha256=0c461aaed45a8291bce1ef05d07716c39a50b64b20a8c7e5cdf6be897fbcacd6; view-sha256=87fe5c04e5908a6e55d7738b3bc862c08f8e5b537f0ec18e3bd0743337f5e425</metadata>
+<metadata>renderer=skyview-svg-12; source-sha256=98c7237645ad43940a04d693c8bda2a41c8015d089403abafa9cde79ac02227d; view-sha256=87fe5c04e5908a6e55d7738b3bc862c08f8e5b537f0ec18e3bd0743337f5e425</metadata>
 <style>/* Shared by native glyphs, the interactive canvas and standalone SVG exports. */
 :root, :root[data-theme="light"] {
   --canvas-surface: #fcfcf9;

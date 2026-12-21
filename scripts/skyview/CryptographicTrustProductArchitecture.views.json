@@ -1,0 +1,81 @@
+{
+  "version": 2,
+  "views": [
+    {
+      "id": "cryptographic-trust-solution",
+      "title": "Cryptographic Trust | Certificate authority solution",
+      "owner": ".",
+      "subject": "HL-TRUST-SOLUTION",
+      "presentation": true,
+      "width": 1740,
+      "height": 765,
+      "compartments": {"documentation": "hide", "attributes": "hide", "ports": "hide"},
+      "boundaries": [
+        {"id": "online", "label": "Tier 0 · Infrastructure authority", "kind": "tier", "x": 455, "y": 42, "width": 805, "height": 446},
+        {"id": "platform", "label": "Tier 0 · Dedicated guest and shared platform providers", "kind": "group", "x": 17, "y": 533, "width": 1693, "height": 192},
+        {"id": "offline", "label": "Independent custody", "kind": "group", "x": 1380, "y": 42, "width": 330, "height": 446}
+      ],
+      "nodes": [
+        {"element": "HL-TRUST-CLIENT", "x": 42, "y": 105, "width": 260, "height": 90},
+        {"element": "HL-TRUST-APP", "x": 42, "y": 325, "width": 260, "height": 90},
+        {"element": "HL-TRUST-APACHE", "x": 480, "y": 105, "width": 292, "height": 90, "parent": "online"},
+        {"element": "HL-TRUST-CA", "x": 480, "y": 325, "width": 292, "height": 90, "parent": "online"},
+        {"element": "HL-TRUST-RETURN", "x": 950, "y": 105, "width": 284, "height": 90, "parent": "online"},
+        {"element": "HL-TRUST-SIGNER", "x": 950, "y": 325, "width": 284, "height": 90, "parent": "online"},
+        {"element": "HL-TRUST-ORCA", "x": 1406, "y": 105, "width": 278, "height": 90, "parent": "offline"},
+        {"element": "HL-TRUST-RECOVERY", "x": 1406, "y": 325, "width": 278, "height": 90, "parent": "offline"},
+        {"element": "HL-TRUST-CA-VM", "x": 480, "y": 607, "width": 292, "height": 88, "parent": "platform"},
+        {"element": "HL-TRUST-PVE", "x": 948, "y": 607, "width": 286, "height": 88, "parent": "platform"},
+        {"element": "HL-TRUST-LOCAL-DISKS", "x": 1406, "y": 607, "width": 278, "height": 88, "parent": "platform"},
+        {"element": "HL-TRUST-CRYPTO-NET", "x": 42, "y": 607, "width": 260, "height": 88, "parent": "platform"}
+      ],
+      "edges": [
+        {"element": "HL-TRUST-PEER", "from": "HL-TRUST-CLIENT", "to": "HL-TRUST-APP", "points": [[172,195],[172,325]], "label": [243,254], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-TRUST-READ", "from": "HL-TRUST-CLIENT", "to": "HL-TRUST-APACHE", "points": [[302,150],[480,150]], "label": [391,136], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-TRUST-ENROLL", "from": "HL-TRUST-APP", "to": "HL-TRUST-CA", "points": [[302,370],[480,370]], "label": [391,355], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-TRUST-PUBLISH", "from": "HL-TRUST-APACHE", "to": "HL-TRUST-CA", "points": [[626,195],[626,325]], "label": [702,250], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-TRUST-CA-CHAIN", "from": "HL-TRUST-CA", "to": "HL-TRUST-RETURN", "points": [[714,325],[714,268],[1092,268],[1092,195]], "label": [894,251], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-TRUST-CA-ROOT", "from": "HL-TRUST-RETURN", "to": "HL-TRUST-ORCA", "points": [[1234,150],[1406,150]], "label": [1320,135], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-TRUST-CA-KEY", "from": "HL-TRUST-CA", "to": "HL-TRUST-SIGNER", "points": [[772,370],[950,370]], "label": [861,355], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-TRUST-CA-RESTORE", "from": "HL-TRUST-CA", "to": "HL-TRUST-RECOVERY", "points": [[714,415],[714,460],[1545,460],[1545,415]], "label": [1110,445], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-TRUST-CA-HOST", "from": "HL-TRUST-CA", "to": "HL-TRUST-CA-VM", "points": [[626,415],[626,607]], "label": [705,510], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-TRUST-CA-NETWORK", "from": "HL-TRUST-CA-VM", "to": "HL-TRUST-CRYPTO-NET", "points": [[480,651],[302,651]], "label": [391,636], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-TRUST-CA-EXECUTION", "from": "HL-TRUST-CA-VM", "to": "HL-TRUST-PVE", "points": [[772,651],[948,651]], "label": [860,636], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-TRUST-CA-STORAGE", "from": "HL-TRUST-CA-VM", "to": "HL-TRUST-LOCAL-DISKS", "points": [[720,607],[720,579],[1545,579],[1545,607]], "label": [1420,562], "routeMoved": true, "labelMoved": true}
+      ]
+    },
+    {
+      "id": "certificate-lifecycle",
+      "title": "Cryptographic Trust | Certificate renewal and revocation",
+      "owner": ".",
+      "subject": "HL-CERT-LIFECYCLE",
+      "presentation": true,
+      "width": 1650,
+      "height": 670,
+      "compartments": {"documentation": "hide", "attributes": "hide", "ports": "hide"},
+      "nodes": [
+        {"element": "HL-CERT-APP", "x": 45, "y": 90, "width": 225, "height": 82},
+        {"element": "HL-CERT-LEAF", "x": 432, "y": 90, "width": 260, "height": 82},
+        {"element": "HL-CERT-RESULT", "x": 841, "y": 90, "width": 288, "height": 82},
+        {"element": "HL-CERT-ISSUER", "x": 1325, "y": 90, "width": 250, "height": 82},
+        {"element": "HL-CERT-LOG", "x": 1325, "y": 322, "width": 250, "height": 82},
+        {"element": "HL-CERT-CLIENT", "x": 45, "y": 322, "width": 225, "height": 82},
+        {"element": "HL-CERT-WEB", "x": 432, "y": 322, "width": 260, "height": 82},
+        {"element": "HL-CERT-CRL", "x": 841, "y": 322, "width": 325, "height": 82},
+        {"element": "HL-CERT-STATUS", "x": 432, "y": 528, "width": 260, "height": 82}
+      ],
+      "edges": [
+        {"element": "HL-CERT-APP-LEAF", "from": "HL-CERT-APP", "to": "HL-CERT-LEAF", "points": [[270,131],[432,131]], "label": [351,110], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CERT-LEAF-RESULT", "from": "HL-CERT-LEAF", "to": "HL-CERT-RESULT", "points": [[692,131],[841,131]], "label": [765,110], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CERT-RESULT-ISSUER", "from": "HL-CERT-RESULT", "to": "HL-CERT-ISSUER", "points": [[1129,131],[1325,131]], "label": [1227,110], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CERT-LOG-ISSUER", "from": "HL-CERT-LOG", "to": "HL-CERT-ISSUER", "points": [[1493,322],[1493,172]], "label": [1560,250], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CERT-CLIENT-APP", "from": "HL-CERT-CLIENT", "to": "HL-CERT-APP", "points": [[157,322],[157,172]], "label": [214,251], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CERT-CLIENT-WEB", "from": "HL-CERT-CLIENT", "to": "HL-CERT-WEB", "points": [[270,363],[432,363]], "label": [351,343], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CERT-WEB-CRL", "from": "HL-CERT-WEB", "to": "HL-CERT-CRL", "points": [[692,363],[841,363]], "label": [765,343], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CERT-CRL-ISSUER", "from": "HL-CERT-CRL", "to": "HL-CERT-ISSUER", "points": [[985,322],[985,250],[1365,250],[1365,172]], "label": [1175,229], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CERT-CLIENT-STATUS", "from": "HL-CERT-CLIENT", "to": "HL-CERT-STATUS", "points": [[157,404],[157,569],[432,569]], "label": [295,548], "routeMoved": true, "labelMoved": true},
+        {"element": "HL-CERT-STATUS-CRL", "from": "HL-CERT-STATUS", "to": "HL-CERT-CRL", "points": [[692,569],[985,569],[985,404]], "label": [840,548], "routeMoved": true, "labelMoved": true}
+      ]
+    }
+  ]
+}

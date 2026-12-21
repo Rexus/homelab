@@ -1,0 +1,8 @@
+---
+- name: Render a private review of one human SSH audience
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  become: false
+  roles:
+    - human_ssh

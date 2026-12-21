@@ -1,0 +1,5 @@
+# Review only. Authentication gate for su and su-l. Keep required account and session checks.
+# No earlier sufficient rule, user-supplied PAM environment, password fallback or loginuid reset.
+auth [success=ok default=die] pam_exec.so seteuid /usr/local/libexec/homelab/linux_elevation.py switch
+# pam_exec ignores setcred. Complete that phase only after the mandatory decision succeeds.
+auth required pam_permit.so
